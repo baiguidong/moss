@@ -1,0 +1,636 @@
+{
+  "cc": {
+    "evidence_id": "ev_376845f476da67dcc1882e2b10dc8387e2303954e37cb3e3bc90db440fa0930a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orders": [
+          {
+            "phase": 1,
+            "readNo": 0,
+            "summary": false,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 1,
+            "readNo": 1,
+            "summary": false,
+            "names": [
+              "FILE170_zeta"
+            ],
+            "paths": [
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 2,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 2,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 3,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 4,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 5,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cc2": {
+    "evidence_id": "ev_200bf69e1668cbc817975d7676576848d2e6099c32e53ef9bb727cb5cd6eb23c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orders": [
+          {
+            "phase": 1,
+            "readNo": 0,
+            "summary": false,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 1,
+            "readNo": 1,
+            "summary": false,
+            "names": [
+              "FILE170_zeta"
+            ],
+            "paths": [
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 2,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 2,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 3,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 4,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 5,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_60c1a4bbd36e2dab6359afc9f0d6a4eb4a7aa00bff537b22259ff2aa6668ddd8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orders": [
+          {
+            "phase": 1,
+            "readNo": 0,
+            "summary": false,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 1,
+            "readNo": 1,
+            "summary": false,
+            "names": [
+              "FILE170_zeta"
+            ],
+            "paths": [
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 2,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 2,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 3,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 4,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 5,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          }
+        ]
+      }
+    ]
+  },
+  "old2": {
+    "evidence_id": "ev_14a5faf0f71df621fd89aab36af3f6c44447886ede9e84227ce43b8ba1973190",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orders": [
+          {
+            "phase": 1,
+            "readNo": 0,
+            "summary": false,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 1,
+            "readNo": 1,
+            "summary": false,
+            "names": [
+              "FILE170_zeta"
+            ],
+            "paths": [
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 2,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 2,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 3,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 4,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 5,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": null
+          }
+        ]
+      }
+    ]
+  },
+  "final": {
+    "evidence_id": "ev_a755f8072dd445a8de9fbcad7369481e4af49d3ac79f7795d6a6caa7ad88eed5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "codes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "orders": [
+          {
+            "phase": 1,
+            "readNo": 0,
+            "summary": false,
+            "names": null,
+            "paths": null
+          },
+          {
+            "phase": 1,
+            "readNo": 1,
+            "summary": false,
+            "names": [
+              "FILE170_zeta"
+            ],
+            "paths": [
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 2,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt"
+            ]
+          },
+          {
+            "phase": 1,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 2,
+            "readNo": 3,
+            "summary": false,
+            "names": [
+              "FILE170_zeta",
+              "FILE170_alpha",
+              "FILE170_beta"
+            ],
+            "paths": [
+              "zeta.txt",
+              "alpha.txt",
+              "beta.txt"
+            ]
+          },
+          {
+            "phase": 3,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 4,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          },
+          {
+            "phase": 5,
+            "readNo": 3,
+            "summary": true,
+            "names": null,
+            "paths": [
+              "beta.txt",
+              "alpha.txt",
+              "zeta.txt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "newUI": [
+    {
+      "codes": [],
+      "orders": [
+        {
+          "phase": 1,
+          "readNo": 0,
+          "summary": false,
+          "names": null,
+          "paths": null
+        },
+        {
+          "phase": 1,
+          "readNo": 1,
+          "summary": false,
+          "names": [
+            "FILE170_zeta"
+          ],
+          "paths": [
+            "zeta.txt"
+          ]
+        },
+        {
+          "phase": 1,
+          "readNo": 2,
+          "summary": false,
+          "names": [
+            "FILE170_zeta",
+            "FILE170_alpha"
+          ],
+          "paths": [
+            "zeta.txt",
+            "alpha.txt"
+          ]
+        },
+        {
+          "phase": 1,
+          "readNo": 3,
+          "summary": false,
+          "names": [
+            "FILE170_zeta",
+            "FILE170_alpha",
+            "FILE170_beta"
+          ],
+          "paths": [
+            "zeta.txt",
+            "alpha.txt",
+            "beta.txt"
+          ]
+        },
+        {
+          "phase": 2,
+          "readNo": 3,
+          "summary": false,
+          "names": [
+            "FILE170_zeta",
+            "FILE170_alpha",
+            "FILE170_beta"
+          ],
+          "paths": [
+            "zeta.txt",
+            "alpha.txt",
+            "beta.txt"
+          ]
+        },
+        {
+          "phase": 3,
+          "readNo": 3,
+          "summary": true,
+          "names": null,
+          "paths": [
+            "alpha.txt",
+            "zeta.txt",
+            "beta.txt"
+          ]
+        }
+      ],
+      "ui": {
+        "label": "第 1 次压缩 · 已手动压缩上下文（压缩前约 26 tokens）\n查看详情",
+        "visible": "ANSWER165_3"
+      }
+    }
+  ]
+}
