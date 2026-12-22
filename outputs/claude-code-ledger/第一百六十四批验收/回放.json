@@ -1,0 +1,210 @@
+{
+  "cc": {
+    "evidence_id": "ev_f5354acddb010ba1f047f171b50ba2a9582ac0f2f5af38263749876f2e0095d7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-1999",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      },
+      {
+        "kind": "deny-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      },
+      {
+        "kind": "deny-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      },
+      {
+        "kind": "wide-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "wide-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      }
+    ]
+  },
+  "old": {
+    "evidence_id": "ev_81c3a72ade1c5fc519f82464d8f88fb4f9f943f3ab00caf7d0fc6667d261b5c2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-1999",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "deny-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      },
+      {
+        "kind": "deny-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      },
+      {
+        "kind": "wide-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "wide-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      }
+    ]
+  },
+  "new": {
+    "evidence_id": "ev_b1b27a4fc4d387ba41e735651114c551723eb2f7c51c4aedabb17ee347817bc0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "cases": [
+      {
+        "kind": "ask-1999",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "ask-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      },
+      {
+        "kind": "deny-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "WebFetch denied access to domain:fixture.invalid."
+      },
+      {
+        "kind": "deny-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      },
+      {
+        "kind": "wide-2000",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "Claude requested permissions to use WebFetch, but you haven't granted it yet."
+      },
+      {
+        "kind": "wide-2001",
+        "code": 0,
+        "signal": null,
+        "requests": 2,
+        "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+      }
+    ]
+  },
+  "oldUI": [
+    {
+      "kind": "ask-2001",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP164_USER"
+      },
+      "requests": 2,
+      "result": "User denied tool permission"
+    }
+  ],
+  "newUI": [
+    {
+      "kind": "ask-2000",
+      "ui": {
+        "prompted": true,
+        "visible": "CDP164_USER"
+      },
+      "requests": 2,
+      "result": "User denied tool permission"
+    },
+    {
+      "kind": "ask-2001",
+      "ui": {
+        "prompted": false,
+        "visible": "CDP164_LENGTH"
+      },
+      "requests": 2,
+      "result": "<tool_use_error>InputValidationError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"url\"\n    ],\n    \"message\": \"URL is longer than 2000 characters\"\n  }\n]</tool_use_error>"
+    }
+  ]
+}
