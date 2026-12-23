@@ -1,0 +1,319 @@
+{
+  "baseline": "d24cc1a5",
+  "platform": "darwin-arm64",
+  "official": "2.1.346",
+  "evidence_id": "ev_4abf4bf87b8bf45f73bd47f1658f994624daa65a0cc9f6fa97b586428bd1ed95",
+  "exit": 0,
+  "profile": {
+    "mcpNeedsAuthNoticed": 42
+  },
+  "capture": [
+    {
+      "app": "official",
+      "args": [
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: claude [options] [command] [prompt]",
+        "--agents <json-or-file>               JSON object defining custom agents, or",
+        "--bg, --background                    Start the session in the background and",
+        "`claude attach`, `logs`, `stop` and `rm`",
+        "take; `claude agents` lists them. With",
+        "session in the background under the same",
+        "background prefetches, keychain reads,",
+        "CLAUDE_CODE_SIMPLE=1. Anthropic auth is",
+        "apiKeyHelper via --settings (OAuth and",
+        "--settings, --agents, --plugin-dir.",
+        "description, or attach to an existing",
+        "ignored in this mode (no error dialog is"
+      ]
+    },
+    {
+      "app": "official",
+      "args": [
+        "agents",
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: claude agents [options]",
+        "Manage background agents",
+        "background sessions",
+        "--cwd <path>                          Show only background sessions started",
+        "background) as a JSON array and exit"
+      ]
+    },
+    {
+      "app": "official",
+      "args": [
+        "attach",
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: claude attach <id|name>",
+        "Open the background session in this terminal (← to return to agent view · ctrl+z to drop back to your shell). The session keeps running either way. Pa"
+      ]
+    },
+    {
+      "app": "official",
+      "args": [
+        "--bg",
+        "--help"
+      ],
+      "code": 1,
+      "signal": null,
+      "lines": []
+    },
+    {
+      "app": "moss",
+      "args": [
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: moss [options] [command] [prompt]",
+        "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"Yo",
+        "--bare                                            Minimal mode: skip hooks, LSP, attribution, auto-memory, background prefetches, keychain reads, and ",
+        "--mcp-debug                                       [DEPRECATED. Use --debug instead] Enable MCP debug mode (shows MCP server errors)",
+        "agents [options]                                  List configured agents"
+      ]
+    },
+    {
+      "app": "moss",
+      "args": [
+        "agents",
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: moss agents [options]",
+        "List configured agents"
+      ]
+    },
+    {
+      "app": "moss",
+      "args": [
+        "attach",
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: moss [options] [command] [prompt]",
+        "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"Yo",
+        "--bare                                            Minimal mode: skip hooks, LSP, attribution, auto-memory, background prefetches, keychain reads, and ",
+        "--mcp-debug                                       [DEPRECATED. Use --debug instead] Enable MCP debug mode (shows MCP server errors)",
+        "agents [options]                                  List configured agents"
+      ]
+    },
+    {
+      "app": "moss",
+      "args": [
+        "--bg",
+        "--help"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "Usage: moss [options] [command] [prompt]",
+        "--agents <json>                                   JSON object defining custom agents (e.g. '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"Yo",
+        "--bare                                            Minimal mode: skip hooks, LSP, attribution, auto-memory, background prefetches, keychain reads, and ",
+        "--mcp-debug                                       [DEPRECATED. Use --debug instead] Enable MCP debug mode (shows MCP server errors)",
+        "agents [options]                                  List configured agents"
+      ]
+    },
+    {
+      "app": "moss",
+      "args": [
+        "agents"
+      ],
+      "code": 0,
+      "signal": null,
+      "lines": [
+        "3 active agents",
+        "Built-in agents:"
+      ]
+    },
+    {
+      "app": "moss",
+      "args": [
+        "--bg"
+      ],
+      "code": 1,
+      "signal": null,
+      "lines": [
+        "error: unknown option '--bg'"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "CC-153-93ae634cbf",
+      "version": "2.1.153",
+      "line": 9427,
+      "text": "macOS: background agents now appear as \"Claude Code\" in Privacy & Security and keep their permission grants across upgrades",
+      "reason": "Moss 无独立 Claude Code 后台程序身份。若分发独立代理，再验升级后系统授权。"
+    },
+    {
+      "id": "CC-153-852cb11237",
+      "version": "2.1.153",
+      "line": 9448,
+      "text": "Fixed background-color bleed when attaching to a background agent from 256-color-only terminals after the agent had rendered file diffs",
+      "reason": "未开放 attach 终端重绘。启用后用 256 色终端复查差异背景。"
+    },
+    {
+      "id": "CC-157-528802fea9",
+      "version": "2.1.157",
+      "line": 9344,
+      "text": "Fixed background agent worktrees under `.claude/worktrees/` being orphaned after the 30-day job retention sweep",
+      "reason": "没有后台作业的 30 天工作树清扫。引入作业保留期后查孤立目录。"
+    },
+    {
+      "id": "CC-160-5230284fa4",
+      "version": "2.1.160",
+      "line": 9307,
+      "text": "Fixed mouse wheel scrolling prompt history instead of the transcript right after opening a session from the agents list",
+      "reason": "agents 输出配置后退出。若加入代理列表跳转，再核对滚轮焦点。"
+    },
+    {
+      "id": "CC-163-972d34029c",
+      "version": "2.1.163",
+      "line": 9232,
+      "text": "Background agent sessions now update to a new Claude Code version in the background, so opening a session after an update no longer waits on a cold restart",
+      "reason": "没有常驻作业的跨版本预升级。支持热更新后台会话后重查冷启动。"
+    },
+    {
+      "id": "CC-193-09de96f4df",
+      "version": "2.1.193",
+      "line": 8855,
+      "text": "Fixed pinned background agents being re-prompted to \"Continue from where you left off\" after every auto-update",
+      "reason": "没有置顶后台作业的自动升级恢复。引入后查重复继续提示。"
+    },
+    {
+      "id": "CC-195-69572becf4",
+      "version": "2.1.195",
+      "line": 8840,
+      "text": "Fixed background agent daemons running unreachable when the control socket fails to start, blocking restarts",
+      "reason": "后台控制套接字未启用。引入作业守护进程后查监听失败与重启。"
+    },
+    {
+      "id": "CC-199-a04f71c75c",
+      "version": "2.1.199",
+      "line": 8741,
+      "text": "Fixed background agents failing to cold-start over SSH on macOS with \"Could not switch to audit session\" (regression in 2.1.196)",
+      "reason": "无 macOS 后台作业的 SSH 审计会话切换。支持该启动方式后再验。"
+    },
+    {
+      "id": "CC-203-df0700ef62",
+      "version": "2.1.203",
+      "line": 8653,
+      "text": "Fixed opening or switching background agent sessions on macOS stalling for 15–20 seconds due to a false low-memory detection (regression in 2.1.196)",
+      "reason": "无后台作业切换时的内存判断。引入后查 macOS 冷启动耗时。"
+    },
+    {
+      "id": "CC-203-b3353d2fbd",
+      "version": "2.1.203",
+      "line": 8666,
+      "text": "Fixed the agent list crashing when opening a stopped session whose conversation was already open in another session",
+      "reason": "agents 不能打开已停止作业。引入后验证同一记录被两处打开。"
+    },
+    {
+      "id": "CC-205-1654b8180a",
+      "version": "2.1.205",
+      "line": 8625,
+      "text": "Fixed background jobs flipping from \"needs input\" back to \"working\" in the agent list when the agent's turn contained no readable text",
+      "reason": "无代理列表的等待输入状态转换。支持后用空文本轮次复核。"
+    },
+    {
+      "id": "CC-206-43daa0d3cb",
+      "version": "2.1.206",
+      "line": 8595,
+      "text": "Background agents now upgrade to a new version in the background right after a Claude Code update, instead of paying a slow stale-session upgrade when you attach",
+      "reason": "没有升级后后台作业换版再挂接的流程。支持后复测首次挂接。"
+    },
+    {
+      "id": "CC-208-bbbb6e6267",
+      "version": "2.1.208",
+      "line": 8552,
+      "text": "Attaching to a stopped background agent now shows its transcript immediately while the session warms up, instead of a blank \"Session is starting\" screen",
+      "reason": "无 attach 唤醒已停止作业。引入后查预热时首屏历史。"
+    },
+    {
+      "id": "CC-212-9d482c66d6",
+      "version": "2.1.212",
+      "line": 8419,
+      "text": "Improved background agent attach: cold-attaching now instantly shows the formatted transcript while the session boots, instead of a blank wait",
+      "reason": "没有终端冷挂接流程。启用后查会话启动期间格式化历史。"
+    },
+    {
+      "id": "CC-216-b7308e41b4",
+      "version": "2.1.216",
+      "line": 8299,
+      "text": "Fixed pressing Ctrl+X twice in the agent list failing to delete a session, and deleted sessions reappearing when their background worker had died",
+      "reason": "无代理列表双按 Ctrl+X 删除作业。支持后复核工作进程退出时删除。"
+    },
+    {
+      "id": "CC-218-867f9593fc",
+      "version": "2.1.218",
+      "line": 8227,
+      "text": "Fixed the left arrow key discarding the conversation with no undo: presses right after editing now ask to confirm, and Esc in the agent view returns to the conversation it backgrounded",
+      "reason": "无左箭头返回后台代理列表。引入后查刚编辑时确认及 Esc 返回。"
+    },
+    {
+      "id": "CC-221-66a3378755",
+      "version": "2.1.221",
+      "line": 8182,
+      "text": "Changed `/status` to show the session kind: `interactive`, or a background job that is `attached` or `unattended`",
+      "reason": "未启用后台作业挂接，暂不区分附着与无人值守状态。开放后重查。"
+    },
+    {
+      "id": "CC-225-b196dac300",
+      "version": "2.1.225",
+      "line": 8061,
+      "text": "Fixed hovering over a session in another project in the agents list changing the directory the next agent starts in",
+      "reason": "终端 agents 无跨项目悬停选择。开放后重查新建会话目录。"
+    },
+    {
+      "id": "CC-248-6860adb9ab",
+      "version": "2.1.248",
+      "line": 7474,
+      "text": "Fixed `claude agents` crashing on launch when the PR-status cache held a malformed entry",
+      "reason": "agents 读取代理定义，不读作业的 PR 缓存。引入状态缓存后查损坏项。"
+    },
+    {
+      "id": "CC-268-d64473b9db",
+      "version": "2.1.268",
+      "line": 6929,
+      "text": "Changed the \"N MCP servers need authentication\" startup notice to announce each server once instead of at every launch",
+      "reason": "按连接状态提示，跨启动去重需保存已告知名单。提示频次影响较低，优化通知时重查。"
+    },
+    {
+      "id": "CC-269-402163c83c",
+      "version": "2.1.269",
+      "line": 6795,
+      "text": "Fixed sessions run through the SDK or the desktop app showing an unknown status in other sessions' agent list",
+      "reason": "没有跨进程代理列表状态汇总。支持 SDK 会话注册后再查未知状态。"
+    },
+    {
+      "id": "CC-275-7c1f1c088d",
+      "version": "2.1.275",
+      "line": 6409,
+      "text": "Fixed a crash at launch when `~/.claude.json` holds a malformed `mcpNeedsAuthNoticed` value",
+      "reason": "未消费 mcpNeedsAuthNoticed。若引入跨启动去重，需验证异常名单。"
+    },
+    {
+      "id": "CC-337-36b0681fae",
+      "version": "2.1.337",
+      "line": 529,
+      "text": "Fixed read-only helper processes of the IDE extensions and the desktop app showing up as sessions in `/list-agents` and `claude agents` and accepting messages that nobody read",
+      "reason": "无 /list-agents 进程收件入口。新增进程发现后查只读助手是否误收消息。"
+    }
+  ]
+}
