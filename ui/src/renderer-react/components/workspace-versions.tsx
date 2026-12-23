@@ -4,7 +4,8 @@ import { Check, CircleCheck, CircleAlert, Info, History, Save, RotateCcw, X, Ref
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PreviewViewer } from '@/components/preview-drawer';
-import { WorkspaceToolbarButton } from '@/components/workspace-toolbar-button';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { Ellipsis } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { WorkspacePreviewData, WorkspaceRestorePlan, WorkspaceVersion, WorkspaceVersionChange, WorkspaceVersionFile, WorkspaceVersionStatus } from '@/types';
 
@@ -227,14 +228,27 @@ export function WorkspaceVersions({ sessionId, workspace, remote, busy, hasUnsav
 
   return <>
     <div ref={versionPanel} className="min-w-0 shrink-0 border-b border-border/70">
-      <div className="flex h-9 items-center justify-between gap-2 px-3">
-        <span className="shrink-0 text-xs font-medium">工作区版本</span>
-        <div className="flex shrink-0 items-center gap-1" onClick={() => setNotice(null)}>
-          {toolbarActions}
-          <WorkspaceToolbarButton aria-label="保存版本" tooltip={saveDisabledReason ? `保存版本：${saveDisabledReason}` : '保存版本'} aria-expanded={saving} disabled={disabled} onClick={() => { setSaving(value => !value); setError(''); setNotice(null); suggestedTag.current = nextTag; setLabel(nextTag); }}><Save className="h-3.5 w-3.5" /></WorkspaceToolbarButton>
-          <WorkspaceToolbarButton aria-label="历史版本" tooltip={status?.interruptedRestore ? '历史版本：上次恢复未完成，请恢复备份' : remote ? '历史版本：暂支持本地工作区' : operation ? `历史版本：${operation}` : versions.length ? '历史版本' : '历史版本：暂无保存的版本'} disabled={!versions.length || Boolean(operation) || remote} onClick={() => { setHistoryOpen(true); setSaving(false); setError(''); setNotice(null); setPlan(null); }} className={cn(status?.interruptedRestore && 'text-amber-600')}><History className="h-3.5 w-3.5" /></WorkspaceToolbarButton>
-          <WorkspaceToolbarButton aria-label="刷新工作区" tooltip={loading ? '正在刷新工作区…' : operation || error ? `刷新工作区：${operation || error}` : (remote ? '刷新工作区文件' : '刷新工作区文件和版本状态')} disabled={(remote && !onRefreshFiles) || loading || Boolean(operation)} onClick={() => { setError(''); void refresh(true); }} className={cn(error && 'text-destructive')}><RefreshCw className={cn('h-3.5 w-3.5', (loading || operation) && 'animate-spin')} /></WorkspaceToolbarButton>
-        </div>
+      <div className="flex h-9 min-w-0 items-center gap-1 px-2">
+        {toolbarActions}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button type="button" aria-label="更多工作区操作" title="更多工作区操作"
+              className={cn(iconButtonClass, 'ml-auto', status?.interruptedRestore && 'text-amber-600', error && 'text-destructive')}>
+              <Ellipsis size={15} />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" onCloseAutoFocus={event => { if (saving || historyOpen) event.preventDefault(); }}>
+            <DropdownMenuItem disabled={disabled} title={saveDisabledReason} onSelect={() => {
+              setSaving(value => !value); setError(''); setNotice(null); suggestedTag.current = nextTag; setLabel(nextTag);
+            }}><Save size={15} />保存版本</DropdownMenuItem>
+            <DropdownMenuItem disabled={!versions.length || Boolean(operation) || remote} onSelect={() => {
+              setHistoryOpen(true); setSaving(false); setError(''); setNotice(null); setPlan(null);
+            }}><History size={15} />历史版本</DropdownMenuItem>
+            <DropdownMenuItem disabled={(remote && !onRefreshFiles) || loading || Boolean(operation)} onSelect={() => {
+              setError(''); void refresh(true);
+            }}><RefreshCw size={15} />刷新工作区</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       {saving && <form aria-label="保存工作区版本" onSubmit={save} className="flex h-9 items-center gap-1.5 px-3" onKeyDown={event => { if (event.key === 'Escape' && !operation) { event.stopPropagation(); if (notice) setNotice(null); else setSaving(false); } }}>
         <label htmlFor={versionInputId} className="shrink-0 text-xs text-muted-foreground">版本:</label>
@@ -244,7 +258,7 @@ export function WorkspaceVersions({ sessionId, workspace, remote, busy, hasUnsav
       </form>}
       {notice && <VersionSaveNotice notice={notice} id={noticeId} onClose={() => {
         setNotice(null);
-        (versionPanel.current?.querySelector<HTMLInputElement>('input') || versionPanel.current?.querySelector<HTMLButtonElement>('button[aria-label="保存版本"]'))?.focus();
+        (versionPanel.current?.querySelector<HTMLInputElement>('input') || versionPanel.current?.querySelector<HTMLButtonElement>('button[aria-label="更多工作区操作"]'))?.focus();
       }} />}
       {status?.reason && <p role="status" className="px-3 pb-2 text-xs text-muted-foreground">{status.reason}</p>}
       {!historyOpen && <span className="sr-only" role={error ? 'alert' : 'status'}>{error || operation}</span>}

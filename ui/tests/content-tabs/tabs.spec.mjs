@@ -210,3 +210,17 @@ test('27 switch project code between tree, compact and temporary directory', asy
   await page.keyboard.press('Escape');
   await expect(tree).toBeHidden();
 });
+
+test('10 workspace actions use a single directory menu', async ({ page, host }, info) => {
+  const { mobile, action, capture } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+  } else await action('select', 'workspace');
+  await expect(page.getByLabel('打开工作区', { exact: true })).toContainText('Tabs');
+  await page.getByLabel('更多工作区操作').click();
+  await expect(page.getByRole('menuitem')).toHaveCount(3);
+  await capture('directory-menu');
+  await page.getByRole('menuitem', { name: '刷新工作区' }).click();
+  await expect(page.getByText('revenue.ts', { exact: true })).toBeVisible();
+});

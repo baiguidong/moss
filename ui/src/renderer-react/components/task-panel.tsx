@@ -262,9 +262,11 @@ export function TaskPanel({
   };
 
   const workspaceActions = <>
-    <WorkspaceToolbarButton aria-label="打开工作区" tooltip={sessionId ? "打开工作区" : "打开工作区：请先选择会话"} disabled={!sessionId} onClick={onOpenWorkspace}>
-      <FolderOpen className="h-3.5 w-3.5" />
-    </WorkspaceToolbarButton>
+    <button type="button" aria-label="打开工作区" title={workspace || "打开工作区"} disabled={!sessionId} onClick={onOpenWorkspace}
+      className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded px-1 text-xs hover:bg-muted">
+      <FolderOpen className="size-3.5 shrink-0" />
+      <span className="truncate">{workspace?.split(/[\\/]/).filter(Boolean).at(-1) || '工作区'}</span>
+    </button>
     <WorkspaceToolbarButton ref={searchButton} aria-label="搜索工作区文件" tooltip={searchVisible ? "收起搜索" : "搜索文件"} aria-expanded={searchVisible} aria-controls={searchVisible ? searchId : undefined} onClick={() => searchVisible ? closeSearch() : setSearchOpen(true)} className={cn(searchVisible && "bg-muted text-foreground")}>
       <Search className="h-3.5 w-3.5" />
     </WorkspaceToolbarButton>
