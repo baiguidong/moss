@@ -27,7 +27,8 @@ import { launchRepl } from './replLauncher.js';
 import type { McpSdkServerConfig, McpServerConfig, ScopedMcpServerConfig } from './services/mcp/types.js';
 import type { ToolInputJSONSchema } from './Tool.js';
 import { createSyntheticOutputTool, isSyntheticOutputToolEnabled } from './tools/SyntheticOutputTool/SyntheticOutputTool.js';
-import { getTools } from './tools.js';
+import { getAllBaseTools, getTools } from './tools.js';
+import { detectListPrompt } from './cli/listOptionPrompt.js';
 import { canUserConfigureAdvisor, getInitialAdvisorSetting, isAdvisorEnabled, isValidAdvisorModel, modelSupportsAdvisor } from './utils/advisor.js';
 import { isAgentSwarmsEnabled } from './utils/agentSwarmsEnabled.js';
 import { count, uniq } from './utils/array.js';
@@ -583,6 +584,16 @@ async function run(): Promise<CommanderCommand> {
   .option('--trust-directory <directory>', 'Trust this directory and its children for this invocation (repeatable; does not bypass tool permissions)', (directory: string, previous: string[]) => [...previous, directory], [] as string[])
   .option('--disable-slash-commands', 'Disable all skills', () => true).action(async (prompt, options) => {
     profileCheckpoint('action_handler_start');
+
+    if (prompt === undefined && (options.allowedTools?.length || options.tools?.length ||
+      options.disallowedTools?.length || options.addDir?.length || options.betas?.length ||
+      options.mcpConfig?.length)) {
+      const issue = detectListPrompt(process.argv.slice(2), new Set(getAllBaseTools().map(tool => tool.name)));
+      if (issue) {
+        console.error(issue.message);
+        if (issue.stop) process.exit(1);
+      }
+    }
 
     if (options.trustDirectory.length > 0 && isWorkspaceTrustedByDirectories(getOriginalCwd(), options.trustDirectory)) {
       setSessionTrustAccepted(true);
