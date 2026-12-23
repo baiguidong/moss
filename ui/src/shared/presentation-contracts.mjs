@@ -53,13 +53,14 @@ export function transitionPresentation(state, event) {
     const next = { ...state, seq: event.seq };
     if (event.mode === 'background' || !event.foreground || !state.autoFollow || state.pinnedId || state.dirty
       || state.manualHold || event.userIntentVersion !== state.userIntentVersion || event.turnId !== state.turnId) return next;
+    if (state.visible && state.activeId !== event.id) return next;
     if (event.fallback && state.visible && !['workspace', 'results', 'plugins'].includes(state.activeId)) return next;
     if (state.activeId === event.id && state.visible) return next;
     return { ...next, visible: true, activeId: event.id, activeOrigin: 'auto',
       openedIds: [...new Set([...state.openedIds, event.id])].slice(-32),
       back: [...state.back, state.activeId].slice(-32) };
   }
-  if (event.type === 'restore') return { ...initialPresentationState(), ...event.state, activeOrigin: 'restore', dirty: false, manualHold: true };
+  if (event.type === 'restore') return { ...initialPresentationState(), ...event.state, activeOrigin: 'restore', pinnedId: null, dirty: false, manualHold: true };
   const next = { ...state, userIntentVersion: state.userIntentVersion + 1, manualHold: true };
   switch (event.type) {
     case 'select': return { ...next, visible: true, activeId: event.id, activeOrigin: 'manual', pinnedId: state.activeId === event.id ? state.pinnedId : null,

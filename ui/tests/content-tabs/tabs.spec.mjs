@@ -72,3 +72,21 @@ test('02 rail collapses and restores content without duplicate controls', async 
   }
   await capture('restore');
 });
+
+test('03 reuse the same file without pinning', async ({ page, host }, info) => {
+  const { id, workspace, snapshot, capture, mobile } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+  }
+  for (let i = 0; i < 2; i++) {
+    await page.evaluate(({ sessionId, path }) => window.agentDesktop.presentation.open({
+      sessionId, input: { items: [{ path }] },
+    }), { sessionId: id, path: join(workspace, 'revenue.ts') });
+  }
+  await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
+  const value = await snapshot();
+  expect(value.state.openedIds.filter(key => key === value.state.activeId)).toHaveLength(1);
+  await expect(page.getByLabel('固定当前内容')).toHaveCount(0);
+  await capture('reuse');
+});

@@ -4,7 +4,7 @@ import { PanelRightClose } from 'lucide-react';
 import { countResults } from '@/lib/session-tools';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
-import { Pin, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
+import { FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuCheckboxItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import './presentation-panel.css';
@@ -123,11 +123,6 @@ export function PresentationToolbar({
             title={followHelp} onCheckedChange={value => action({ type: 'follow', value })}>
             跟随新结果
           </DropdownMenuCheckboxItem>
-          {!tasksActive && (activeResource?.kind !== 'file' || activeResource.availability === 'expired' || activeResource.availability === 'unavailable') &&
-            <DropdownMenuCheckboxItem className="text-xs" checked={Boolean(state?.pinnedId)} disabled={!state}
-              onCheckedChange={value => action({ type: 'pin', value })}>
-              固定当前内容
-            </DropdownMenuCheckboxItem>}
         </DropdownMenuContent>
       </DropdownMenu>
       {onCollapse && <button type="button" className={iconButton} aria-label="收起右侧栏" title="收起右侧栏" onClick={onCollapse}><PanelRightClose size={15}/></button>}
@@ -157,16 +152,7 @@ function ResourceNavigation({ resource, snapshot, action }: { resource: Presenta
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>;
-  const pinned = snapshot.state.pinnedId === resource.id;
-  const pinLabel = pinned ? '取消固定内容' : '固定当前内容';
-  return <div className="flex min-w-0 items-center gap-1">
-    {selector}
-    <button type="button" aria-label={pinLabel} aria-pressed={pinned} title={pinLabel}
-      className={cn('flex h-7 shrink-0 items-center gap-1 rounded px-1.5 text-xs text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', pinned && 'bg-muted text-primary')}
-      onClick={() => action({ type: 'pin', value: !pinned })}>
-      <Pin size={13}/>{pinned && <span>已固定</span>}
-    </button>
-  </div>;
+  return selector;
 }
 
 type RendererProps = { resource: PresentationResource; snapshot: PresentationSnapshot; action: Action; onReady: () => void; onError: (message: string) => void };
