@@ -48,6 +48,12 @@ import {
 } from './sessionStorage.js'
 import type { ContentReplacementRecord } from './toolResultStorage.js'
 
+function deltaStrings(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : []
+}
+
 function migrateLegacyMessage(message: Message): Message {
   if (message.type === 'user' && Array.isArray(message.message.content)) {
     // Older tools and hooks could persist arbitrary JSON as tool_result.content.
@@ -68,6 +74,32 @@ function migrateLegacyMessage(message: Message): Message {
   }
   if (message.type !== 'attachment') {
     return message
+  }
+
+  // Both prompt rendering and subsequent change detection consume these lists.
+  const delta = message.attachment
+  switch (delta.type) {
+    case 'deferred_tools_delta':
+      return { ...message, attachment: {
+        ...delta,
+        addedNames: deltaStrings(delta.addedNames),
+        addedLines: deltaStrings(delta.addedLines),
+        removedNames: deltaStrings(delta.removedNames),
+      } }
+    case 'agent_listing_delta':
+      return { ...message, attachment: {
+        ...delta,
+        addedTypes: deltaStrings(delta.addedTypes),
+        addedLines: deltaStrings(delta.addedLines),
+        removedTypes: deltaStrings(delta.removedTypes),
+      } }
+    case 'mcp_instructions_delta':
+      return { ...message, attachment: {
+        ...delta,
+        addedNames: deltaStrings(delta.addedNames),
+        addedBlocks: deltaStrings(delta.addedBlocks),
+        removedNames: deltaStrings(delta.removedNames),
+      } }
   }
 
   const attachment = message.attachment as {

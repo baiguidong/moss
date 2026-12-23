@@ -26,6 +26,13 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       const { enableConfigs } = await import('./src/utils/config.ts');
       enableConfigs();
       const { loadConversationForResume, deserializeMessages } = await import('./src/utils/conversationRecovery.ts');
+      const deltas = [
+        { type: 'agent_listing_delta', addedTypes: null, addedLines: ['agent', 3], isInitial: true },
+        { type: 'deferred_tools_delta', addedNames: 'invalid', removedNames: ['old'] },
+        { type: 'mcp_instructions_delta', addedNames: ['server'], addedBlocks: [null, 'keep', {}] },
+      ]
+      const attachments = deserializeMessages(deltas.map(attachment => ({ type: 'attachment', attachment })))
+        .filter(m => m.type === 'attachment').map(m => m.attachment)
       const legacy = [{ field: 'sample' }, 42, 0, true, false, 'plain', [{ type: 'text', text: 'ok' }]]
       const blocks = legacy.map((content, i) => ({ type: 'tool_result', tool_use_id: 'id-' + i, content, is_error: true }))
       const recovered = deserializeMessages([
@@ -33,7 +40,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         { type: 'user', message: { role: 'user', content: blocks } },
       ]).find(m => m.type === 'user')
       const result = await loadConversationForResume(undefined, process.env.TEST_TRANSCRIPT_PATH);
-      console.log(JSON.stringify({ original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
+      console.log(JSON.stringify({ attachments, deltas, original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
         customTitle: result?.customTitle, messages: result?.messages.map(m => m.message?.content) }));
     `], {
       cwd: new URL('../../..', import.meta.url).pathname,
@@ -47,6 +54,12 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
     expect({ exitCode, stderr }).toEqual({ exitCode: 0, stderr: '' })
     const result = JSON.parse(stdout.trim().split('\n').at(-1)!)
     expect(result.sessionId).toBe(sessionId)
+    expect(result.deltas[0].addedTypes).toBeNull()
+    expect(result.attachments).toEqual([
+      { type: 'agent_listing_delta', addedTypes: [], addedLines: ['agent'], removedTypes: [], isInitial: true },
+      { type: 'deferred_tools_delta', addedNames: [], addedLines: [], removedNames: ['old'] },
+      { type: 'mcp_instructions_delta', addedNames: ['server'], addedBlocks: ['keep'], removedNames: [] },
+    ])
     expect(result.original[0].content).toEqual({ field: 'sample' })
     expect(result.recovered).toEqual(result.original.map((block: { content: unknown }, i: number) =>
       i < 5 ? { ...block, content: JSON.stringify(block.content) } : block,
