@@ -13,7 +13,7 @@
     "build:native-voice": "node scripts/build-native-voice.mjs",
     "runtimes:download": "node scripts/download-runtimes.mjs",
     "runtimes:download:all": "node scripts/download-runtimes.mjs --all",
-    "start": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && node scripts/build-native-voice.mjs && electron .",
+    "start": "node scripts/build-hostd.mjs && node scripts/build-direct.mjs && node scripts/build-renderer.mjs && node scripts/build-native-voice.mjs && node scripts/build-macos-player.mjs && electron .",
     "dev": "node scripts/dev.mjs start",
     "dev:renderer": "vite",
     "test": "node scripts/run-tests.mjs",

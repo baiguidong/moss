@@ -1,4 +1,5 @@
 import { buildHostd } from './build-hostd.mjs';
+import { buildMacOSPlayer } from './build-macos-player.mjs';
 import './build-mcp-app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -207,6 +208,7 @@ async function shutdown(viteProcess) {
 async function main() {
   await import('./build-native-voice.mjs');
   buildHostd();
+  buildMacOSPlayer();
   await buildElectronDirect();
 
   let vitePort;

@@ -12,6 +12,7 @@ type EmbeddedAppSession = {
   embedId: string;
   url: string;
   preload: string;
+  nativeVideoSurface?: boolean;
   app?: {id:string;name:string;displayName:string;description:string};
 };
 
@@ -87,6 +88,7 @@ export function EmbeddedAppView({
         embedId: result.embedId,
         url: result.url,
         preload: result.preload,
+        nativeVideoSurface: result.nativeVideoSurface,
         app: result.app,
       });
     }).catch((err) => {
@@ -130,6 +132,36 @@ export function EmbeddedAppView({
       webview.removeEventListener("dom-ready", handleLoad);
       webview.removeEventListener("did-finish-load", handleLoad);
       webview.removeEventListener("did-fail-load", handleFail);
+    };
+  }, [session]);
+
+  React.useLayoutEffect(() => {
+    const guest = webviewRef.current;
+    if (!session?.nativeVideoSurface || !guest) return;
+    let visible = false;
+    const report = () => {
+      const { x, y, width, height } = guest.getBoundingClientRect();
+      void window.agentDesktop.ipcInvoke('app:embedded-video-bounds', {
+        embedId: session.embedId, bounds: { x, y, width, height, visible: visible && !document.hidden },
+      }).catch(() => {});
+    };
+    const resize = new ResizeObserver(report);
+    const intersection = new IntersectionObserver(([entry]) => {
+      // Chromium's occlusion tracking can mark an onscreen webview invisible.
+      visible = entry.isIntersecting;
+      report();
+    });
+    resize.observe(guest);
+    intersection.observe(guest);
+    window.addEventListener('scroll', report, true);
+    document.addEventListener('visibilitychange', report);
+    return () => {
+      resize.disconnect();
+      intersection.disconnect();
+      window.removeEventListener('scroll', report, true);
+      document.removeEventListener('visibilitychange', report);
+      visible = false;
+      report();
     };
   }, [session]);
 

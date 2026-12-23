@@ -1,5 +1,6 @@
 import { buildHostd } from './build-hostd.mjs';
 import { buildWindowsLauncher } from './build-windows-launcher.mjs';
+import { buildMacOSPlayer } from './build-macos-player.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -47,6 +48,7 @@ export default async function afterPack(context) {
   buildHostd({ directory: path.join(resourcesDir, 'hostd'), platform, arch, version: context.packager.appInfo.version });
   await requireFile(path.join(resourcesDir, 'cli', 'cli.js'), 'Moss terminal CLI');
   if (platform === 'darwin') {
+    buildMacOSPlayer({ directory: path.join(resourcesDir, 'native-player'), arch });
     const voiceRoot = path.join(resourcesDir, 'native-voice', 'macos');
     const voiceSource = path.join(voiceRoot, 'moss-speech.swift');
     const voiceHelper = path.join(voiceRoot, 'moss-speech');

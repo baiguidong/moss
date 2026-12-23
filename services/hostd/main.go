@@ -19,6 +19,7 @@ var enrichCounters func(*processRow)
 
 var version = "dev"
 var errBusy = errors.New("service already running")
+var runAppVideoSurface func(args []string) error
 
 func run(home string, idle time.Duration) error {
 	if home == "" || idle <= 0 {
@@ -117,6 +118,13 @@ func run(home string, idle time.Duration) error {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "app-video-surface" && runAppVideoSurface != nil {
+		if err := runAppVideoSurface(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	home := flag.String("home", os.Getenv("MOSS_HOME"), "Moss profile directory")
 	idle := flag.Duration("idle", time.Minute, "expire targets and exit after this duration without registrations")
 	flag.Parse()
