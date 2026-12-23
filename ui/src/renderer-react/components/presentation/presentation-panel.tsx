@@ -6,7 +6,7 @@ import { countResults } from '@/lib/session-tools';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import './presentation-panel.css';
 import { PreviewDrawer } from '@/components/preview-drawer';
@@ -163,8 +163,41 @@ export function registerPresentationRenderer(renderer: Renderer) {
 function Results({ snapshot, action, resource, onReady }: Partial<RendererProps> & { snapshot: PresentationSnapshot; action: Action }) {
   React.useEffect(() => { onReady?.(); }, [onReady]);
   const members = resource?.source.memberIds;
-  const resources = snapshot.resources.filter(item => members ? members.includes(item.id) : item.kind !== 'collection' && item.isResult !== false).slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  return <div className="flex-1 overflow-auto p-3"><h3 className="mb-3 text-sm font-medium">{resource?.title || '会话结果'}</h3>{resources.length ? resources.map(item => <button key={item.id} className="mb-2 flex w-full flex-col gap-1 rounded-lg border border-border/70 p-3 text-left hover:bg-muted/50" onClick={() => action({ type: 'select', id: item.id })}><span className="break-words text-sm">{item.title}</span><span className="break-all text-xs text-muted-foreground">{item.source.path || item.kind}</span></button>) : <p className="text-xs text-muted-foreground">文件、App 成果和本轮变更会显示在这里。</p>}</div>;
+  const resources = snapshot.resources.filter(item => item.kind !== 'collection' && item.source.type !== 'browser-tab'
+    && (members ? members.includes(item.id) : item.isResult !== false)).sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  const days = new Map<string, PresentationResource[]>();
+  const today = new Date().toLocaleDateString();
+  const seen = new Set<string>();
+  for (const item of resources) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    const day = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString() : '更早';
+    if (!days.has(day)) days.set(day, []);
+    days.get(day)!.push(item);
+  }
+  const [error, setError] = React.useState('');
+  return <div className="h-full overflow-auto px-4 pb-4" aria-label="结果列表">
+    {error && <p role="alert" className="py-2 text-xs text-destructive">{error}</p>}
+    {[...days].map(([day, items]) => <section key={day}>
+      <h3 className="pb-1 pt-4 text-xs text-muted-foreground">{day === today ? '今天' : day}</h3>
+      {items.map(item => <div key={item.id} className="flex items-center gap-1 border-b border-border/60 text-xs">
+        <button type="button" className="flex min-w-0 flex-1 items-center gap-2 py-3 text-left hover:text-primary"
+          title={item.source.path || item.title} onClick={() => action({ type: 'select', id: item.id })}>
+          <PanelsTopLeft size={14} className="shrink-0"/><span className="flex-1 truncate">{item.title}</span>
+          {item.updatedAt && <time className="text-muted-foreground">{new Date(item.updatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</time>}
+        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild><button className="rounded p-2 hover:bg-muted" aria-label={item.title + ' 操作'}><MoreHorizontal size={14}/></button></DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => action({ type:'select', id:item.id })}>打开</DropdownMenuItem>
+            {item.source.path && <DropdownMenuItem onSelect={() => void navigator.clipboard.writeText(item.source.path!).catch(reason => setError(String(reason)))}>复制路径</DropdownMenuItem>}
+            {item.capabilities.popout && <DropdownMenuItem onSelect={() => void window.agentDesktop.presentation.popout({sessionId:snapshot.sessionId,artifactId:item.id}).catch(reason => setError(String(reason)))}>在独立窗口打开</DropdownMenuItem>}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>)}
+    </section>)}
+    {!days.size && <p className="pt-4 text-xs text-muted-foreground">暂无结果</p>}
+  </div>;
 }
 
 function FileResource({ resource, snapshot, action, onReady, onError }: RendererProps) {

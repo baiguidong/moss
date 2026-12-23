@@ -433,3 +433,25 @@ test('23 open only the primary or a single batch list', async ({ page, host }, i
     await capture(primary?'primary':'collection');
   }
 });
+
+test('14 group and deduplicate result rows with scoped actions', async ({ page, host }, info) => {
+  const { mobile, id, workspace, capture, snapshot } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+  }
+  const second = join(workspace,'period.ts');
+  await writeFile(second, 'export const period = 10');
+  const items = [second, join(workspace,'revenue.ts'), second].map(path => ({ path }));
+  await page.evaluate(data => window.agentDesktop.presentation.open(data), { sessionId:id, input:{items} });
+  const list = page.getByLabel('结果列表');
+  await expect(list.getByText('今天')).toBeVisible();
+  await expect(list.getByText('period.ts',{exact:true})).toHaveCount(1);
+  await list.getByLabel('period.ts 操作').click();
+  await capture('result-actions');
+  await page.getByRole('menuitem', { name:'打开', exact:true }).click();
+  await expect.poll(async () => {
+    const value = await snapshot();
+    return value.resources.find(item => item.id === value.state.activeId)?.title;
+  }).toBe('period.ts');
+});
