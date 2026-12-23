@@ -99,7 +99,7 @@ type BrowserPanelProps = { sessionId?: string | null; tabId?: string; visible?: 
 
 export function BrowserPanel({ visible = true, onReady, ...props }: BrowserPanelProps) {
   const ready = visible ? onReady : undefined;
-  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) return <WebBrowserPanel onReady={ready} />;
+  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) return <WebBrowserPanel key={props.tabId || props.sessionId} blank={Boolean(props.tabId)} onReady={ready} />;
   return <DesktopBrowserPanel {...props} visible={visible} onReady={ready} />;
 }
 
@@ -315,6 +315,9 @@ function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPane
     };
   }, [processAuthNavigation, sessionKey]);
 
+  React.useEffect(() => {
+    if (visible && tabId && activeTab?.id === tabId && activeTab.url === DEFAULT_URL) inputRef.current?.focus();
+  }, [activeTab?.id, tabId, visible]);
   const tabTarget = activeTab ? { sessionId: sessionKey, tabId: activeTab.id } : null;
   const isSecure = !activeTab?.error && !activeTab?.certificate && Boolean(activeTab?.url.startsWith("https://"));
 

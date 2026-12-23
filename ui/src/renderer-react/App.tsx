@@ -3378,7 +3378,8 @@ export default function App() {
   const toolSession = activeDetail?.id === activeSessionId ? activeDetail : null;
   const taskCount = toolSession?.tasks?.length ?? 0;
   const activeResourceId = presentation.snapshot?.state.activeId;
-  const browserSelected = activeResourceId === 'browser' || (activePresentationResource?.source.type === 'browser-tab'
+  const pageId = activeResourceId?.startsWith('page:') ? activeResourceId.slice(5) : undefined;
+  const browserSelected = Boolean(pageId) || activeResourceId === 'browser' || (activePresentationResource?.source.type === 'browser-tab'
     && activePresentationResource.availability !== 'expired' && activePresentationResource.availability !== 'unavailable');
   const currentTool = auxiliary.current ?? (rightCollapsed ? null : browserSelected ? 'browser'
     : pluginsActive ? 'plugins' : activeResourceId === 'workspace' ? 'workspace' : 'results');
@@ -4110,7 +4111,7 @@ export default function App() {
                 externalTools
                 presentationHidden={Boolean(auxiliary.current) || sessionPanel.presentationHidden}
                 presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
-                browserTabId={presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
+                browserTabId={pageId || presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
                 navigation={!mobile || auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar

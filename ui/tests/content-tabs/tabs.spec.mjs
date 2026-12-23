@@ -110,3 +110,23 @@ test('04 first result, unread update and manual hold', async ({ page, host }, in
   await expect(page.getByText('跟随新结果')).toHaveCount(0);
   await capture('follow');
 });
+
+test('05 create separate blank pages and focus the address', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  for (let i = 0; i < 2; i++) {
+    await page.getByLabel('新建网页').click();
+    await expect(page.getByRole('textbox', { name: /云电脑网页地址|网址或 localhost/ })).toBeFocused();
+  }
+  await expect(page.getByRole('tab', { name: '新标签页' })).toHaveCount(2);
+  await capture('blank');
+});
