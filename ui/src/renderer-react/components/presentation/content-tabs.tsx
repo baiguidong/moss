@@ -4,6 +4,7 @@ import { FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { toolLabels, toolIcons } from '@/components/session-tools';
 import type { PresentationSnapshot } from '@/types';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
 type Tool = keyof typeof toolLabels;
@@ -21,6 +22,15 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const state = snapshot?.state;
   const active = conversation?.active ? undefined : state?.activeId;
   const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
+  const [menu, setMenu] = React.useState<{ id: string; x: number; y: number }>();
+  const target = snapshot?.resources.find(item => item.id === menu?.id);
+  const dismiss = (keys: string[]) => {
+    if (keys.some(key => snapshot?.resources.some(item => item.id === key && item.dirty))) {
+      window.alert('请先保存未保存的修改。');
+      return;
+    }
+    for (const key of keys) close(key);
+  };
   const newPage = async () => {
     if (!snapshot) return;
     const native = !window.mossWeb || window.mossWeb.capabilities?.features.nativeBrowser;
@@ -41,6 +51,18 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const Size = expanded ? Minimize2 : Maximize2;
   const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
   const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
+    {menu && <DropdownMenu open onOpenChange={open => { if (!open) setMenu(undefined); }}>
+      <DropdownMenuTrigger asChild><span style={{position: 'fixed', left: menu.x, top: menu.y}} /></DropdownMenuTrigger>
+      <DropdownMenuContent align="start" aria-label="标签操作">
+        {target?.capabilities.popout && snapshot && <DropdownMenuItem onSelect={() => {
+          void window.agentDesktop.presentation.popout({ sessionId: snapshot.sessionId, artifactId: target.id })
+            .catch(error => window.alert(String(error)));
+        }}>在独立窗口打开</DropdownMenuItem>}
+        <DropdownMenuItem onSelect={() => dismiss([menu.id])}>关闭当前标签页</DropdownMenuItem>
+        <DropdownMenuItem disabled={ids.length < 2} onSelect={() => dismiss(ids.filter(key => key !== menu.id))}>关闭其他标签页</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => dismiss(ids)}>关闭全部标签页</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>}
     <div role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
       {conversation && <button role="tab" aria-selected={conversation.active} onClick={conversation.show}
         className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:text-primary aria-selected:shadow-[inset_0_2px_var(--primary)]">主会话</button>}
@@ -49,14 +71,18 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         const label = id.startsWith('page:') ? '新标签页' : resource?.title || toolLabels[id as Tool];
         if (!label) return null;
         const Icon = id.startsWith('page:') ? toolIcons.browser : toolIcons[id as Tool] || FileText;
-        return <div key={id} className={cn('group flex h-full min-w-24 max-w-48 items-center border-r border-border/70 px-1 text-muted-foreground',
+        return <div key={id} onContextMenu={event => {
+          event.preventDefault();
+          const box = event.currentTarget.getBoundingClientRect();
+          setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
+        }} className={cn('group flex h-full min-w-24 max-w-48 items-center border-r border-border/70 px-1 text-muted-foreground',
           active === id && 'bg-background text-foreground shadow-[inset_0_2px_var(--primary)]')}>
           <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5"
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
           </button>
           {state?.unreadIds?.includes(id) && <span aria-label="有更新" className="size-1.5 shrink-0 rounded-full bg-primary" />}
-          <button type="button" className="rounded p-1 hover:bg-muted" aria-label={'关闭 ' + label} onClick={() => close(id)}><X size={13}/></button>
+          <button type="button" className="rounded p-1 hover:bg-muted" aria-label={'关闭 ' + label} onClick={() => dismiss([id])}><X size={13}/></button>
         </div>;
       })}
     </div>
