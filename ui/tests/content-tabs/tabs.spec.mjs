@@ -550,3 +550,19 @@ test('17 filter numbered prompts without showing answer excerpts', async ({ page
   await entry.click();
   if (!mobile) await expect(entry).toHaveAttribute('aria-current','true');
 });
+
+test('18 open an automatic recap and regenerate with a timestamp', async ({ page, host }, info) => {
+  const { mobile, action, capture } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', {name:'工作区与结果'}).tap();
+    await action('select','recap');
+  } else await page.getByRole('button',{name:/回顾会话.*有新消息/}).click({timeout:3500});
+  const recap = page.getByRole('region',{name:'会话回顾'});
+  await expect(recap.getByText('已自动复核月度退款。')).toBeVisible();
+  await expect(recap.locator('time')).toHaveAttribute('datetime','2026-12-23T10:00:00.000Z');
+  await page.evaluate(()=>{ window.agentDesktop.sessionRecap = async () => ({text:'重新核对通过。'}); });
+  await recap.getByText('重新生成').click();
+  await expect(recap.getByText('重新核对通过。')).toBeVisible();
+  await capture('recap');
+});
