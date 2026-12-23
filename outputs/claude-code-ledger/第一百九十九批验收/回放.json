@@ -1,0 +1,485 @@
+{
+  "platform": "macOS arm64",
+  "reference": "2.1.346",
+  "base": "1fbff0cb",
+  "repair": "b791800c",
+  "input": {
+    "dirGood": "[<tmp>/extraDirectory199]",
+    "dirBad": "[<tmp>/invalid199\\u0000tail]",
+    "dirMix": "[bad,good]",
+    "dirInline": "same as dirMix via --settings JSON",
+    "suffix": "Allow means permissions.deny = [], otherwise [\"Write\"]",
+    "model": "MOSS_TEST_197, Write new.txt = 写入样本 then DONE_197, bypassPermissions",
+    "CDP": "launchTestInstance with project .moss/settings.json, local third-party endpoint, match ID in URL, createSession, reload and click, fill then send, verify DONE_197 and file"
+  },
+  "ccDir": {
+    "rows": [
+      {
+        "key": "dirGood",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirBad",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": false,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character, so it can't be used as a working directory. Remove the null character from the path or from the settings entry that lists it.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMix",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character, so it can't be used as a working directory. Remove the null character from the path or from the settings entry that lists it.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMixAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it ",
+            "write": true
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character, so it can't be used as a working directory. Remove the null character from the path or from the settings entry that lists it.\n",
+        "warnings": [],
+        "file": "写入样本"
+      },
+      {
+        "key": "dirInline",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character, so it can't be used as a working directory. Remove the null character from the path or from the settings entry that lists it.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirInlineAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it ",
+            "write": true
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character, so it can't be used as a working directory. Remove the null character from the path or from the settings entry that lists it.\n",
+        "warnings": [],
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_d5e2949e06bd735825c9ffbcb9f002254a94ee32af7e5a8c56d971281123240e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "oldDir": {
+    "rows": [
+      {
+        "key": "dirGood",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirBad",
+        "hooks": [],
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "done": false,
+        "stderr": "Moss failed to start: Error: Path contains null bytes\n    at expandPath (file://<repo>/bin/cli.js:26382:11)\n    at validateDirectoryForWorkspace (file://<repo>/bin/cli.js:197157:34)\n    at file://<repo>/bin/cli.js:425788:85\n    at Array.map (<anonymous>)\n    at initializeToolPermissionContext (file://<repo>/bin/cli.js:425788:72)\n    at Command.<anonymous> (file://<repo>/bin/cli",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMix",
+        "hooks": [],
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "done": false,
+        "stderr": "Moss failed to start: Error: Path contains null bytes\n    at expandPath (file://<repo>/bin/cli.js:26382:11)\n    at validateDirectoryForWorkspace (file://<repo>/bin/cli.js:197157:34)\n    at file://<repo>/bin/cli.js:425788:85\n    at Array.map (<anonymous>)\n    at initializeToolPermissionContext (file://<repo>/bin/cli.js:425788:72)\n    at Command.<anonymous> (file://<repo>/bin/cli",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMixAllow",
+        "hooks": [],
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "done": false,
+        "stderr": "Moss failed to start: Error: Path contains null bytes\n    at expandPath (file://<repo>/bin/cli.js:26382:11)\n    at validateDirectoryForWorkspace (file://<repo>/bin/cli.js:197157:34)\n    at file://<repo>/bin/cli.js:425788:85\n    at Array.map (<anonymous>)\n    at initializeToolPermissionContext (file://<repo>/bin/cli.js:425788:72)\n    at Command.<anonymous> (file://<repo>/bin/cli",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirInline",
+        "hooks": [],
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "done": false,
+        "stderr": "Moss failed to start: Error: Path contains null bytes\n    at expandPath (file://<repo>/bin/cli.js:26382:11)\n    at validateDirectoryForWorkspace (file://<repo>/bin/cli.js:197157:34)\n    at file://<repo>/bin/cli.js:425788:85\n    at Array.map (<anonymous>)\n    at initializeToolPermissionContext (file://<repo>/bin/cli.js:425788:72)\n    at Command.<anonymous> (file://<repo>/bin/cli",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirInlineAllow",
+        "hooks": [],
+        "requests": [],
+        "code": 1,
+        "signal": null,
+        "done": false,
+        "stderr": "Moss failed to start: Error: Path contains null bytes\n    at expandPath (file://<repo>/bin/cli.js:26382:11)\n    at validateDirectoryForWorkspace (file://<repo>/bin/cli.js:197157:34)\n    at file://<repo>/bin/cli.js:425788:85\n    at Array.map (<anonymous>)\n    at initializeToolPermissionContext (file://<repo>/bin/cli.js:425788:72)\n    at Command.<anonymous> (file://<repo>/bin/cli",
+        "warnings": [],
+        "file": null
+      }
+    ],
+    "evidence_id": "ev_15ce4a8bb96dc332c8104651382f4276b97f61e6d7ded58830b97e74b78261af",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "newDir": {
+    "rows": [
+      {
+        "key": "dirGood",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirBad",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": false,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character. Remove it from the path or the settings entry before adding this directory.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMix",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character. Remove it from the path or the settings entry before adding this directory.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirMixAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character. Remove it from the path or the settings entry before adding this directory.\n",
+        "warnings": [],
+        "file": "写入样本"
+      },
+      {
+        "key": "dirInline",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character. Remove it from the path or the settings entry before adding this directory.\n",
+        "warnings": [],
+        "file": null
+      },
+      {
+        "key": "dirInlineAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "stderr": "Path \"<tmp>/invalid199\\u0000tail\" contains a null character. Remove it from the path or the settings entry before adding this directory.\n",
+        "warnings": [],
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_7aac57a02454340c49a2007af6138159d874a4372b4915d7a74862381112fea3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "uiDir": {
+    "rows": [
+      {
+        "key": "dirMix",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "mode": "bypassPermissions",
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "visible": "DONE_197",
+        "closed": true,
+        "file": null
+      },
+      {
+        "key": "dirMixAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "mode": "bypassPermissions",
+        "directory": {
+          "good": true,
+          "bad": false
+        },
+        "visible": "DONE_197",
+        "closed": true,
+        "file": "写入样本"
+      }
+    ]
+  }
+}
