@@ -26,10 +26,27 @@ async function main(): Promise<void> {
   } = await import('../utils/startupProfiler.js');
   profileCheckpoint('cli_entry');
 
+  // These launchers run before the normal option parser and cannot read
+  // settings or permissions sent in a stream-json initialize request.
+  const separator = args.indexOf('--');
+  const options = separator === -1 ? args : args.slice(0, separator);
+  const background = options.includes('--bg') || options.includes('--background');
+  const tmuxWorktree =
+    (options.includes('--tmux') || options.includes('--tmux=classic')) &&
+    options.some(arg => arg === '-w' || arg === '--worktree' || arg.startsWith('--worktree='));
+  if (options.includes('--await-initialize') && (background || tmuxWorktree)) {
+    console.error(
+      'Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. ' +
+      'These launchers cannot read the initialize request. Nothing was started. ' +
+      'Remove --await-initialize and pass settings and permissions as CLI options.',
+    );
+    process.exit(1);
+  }
+
   // Fast-path for `claude ps|logs|attach|kill` and `--bg`/`--background`.
   // Session management against the ~/.moss/sessions/ registry. Flag
   // literals are inlined so bg.js only loads when actually dispatching.
-  if (feature('BG_SESSIONS') && (args[0] === 'ps' || args[0] === 'logs' || args[0] === 'attach' || args[0] === 'kill' || args.includes('--bg') || args.includes('--background'))) {
+  if (feature('BG_SESSIONS') && (args[0] === 'ps' || args[0] === 'logs' || args[0] === 'attach' || args[0] === 'kill' || background)) {
     profileCheckpoint('cli_bg_path');
     const {
       enableConfigs
@@ -69,8 +86,7 @@ async function main(): Promise<void> {
   }
 
   // Fast-path for --worktree --tmux: exec into tmux before loading full CLI
-  const hasTmuxFlag = args.includes('--tmux') || args.includes('--tmux=classic');
-  if (hasTmuxFlag && (args.includes('-w') || args.includes('--worktree') || args.some(a => a.startsWith('--worktree=')))) {
+  if (tmuxWorktree) {
     profileCheckpoint('cli_tmux_worktree_fast_path');
     const {
       enableConfigs
