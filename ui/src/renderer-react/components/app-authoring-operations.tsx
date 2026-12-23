@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import * as React from 'react';
 import { Box, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,33 @@ export function useAppAuthoringOperations(sessionId?: string) {
     return () => { current = false; off?.(); window.clearInterval(timer); };
   }, [sessionId]);
   return { items, error, setError, sessionId };
+}
+
+export function BuildContent({ target, operations }: { target: HTMLElement; operations: ReturnType<typeof useAppAuthoringOperations> }) {
+  const { items, error, setError, sessionId } = operations;
+  const ordered = [...items].reverse().sort((a,b) => Number(terminal.has(a.status)) - Number(terminal.has(b.status)));
+  return createPortal(<div className="divide-y px-4 py-2 text-sm">
+    {error && <p className="py-2 text-destructive" role="alert">{error}</p>}
+    {ordered.map(item => {
+      const logs = item.result?.logs ?? item.result?.log;
+      const text = Array.isArray(logs) ? logs.filter(line => typeof line === 'string').join('\n') : typeof logs === 'string' ? logs : '';
+      return <div key={item.operationRef} className="py-3">
+        <div className="flex items-center gap-2">
+          <span className={item.status === 'failed' ? 'text-destructive' : !terminal.has(item.status) ? 'text-primary' : ''}>
+            {names[item.kind] || item.kind} · {statuses[item.status] || item.status}
+          </span>
+          {!terminal.has(item.status) && item.status !== 'committing' && <Button variant="ghost" size="sm" className="ml-auto"
+            onClick={() => void window.agentDesktop.cancelAppAuthoringOperation(sessionId!,item.operationRef).catch(e => setError(e.message))}>
+            {item.kind === 'preview' ? '关闭' : '取消'}
+          </Button>}
+        </div>
+        {item.error && <p className="mt-1 break-words text-xs text-destructive">{item.error}</p>}
+        <div className="mt-1 break-words text-xs text-muted-foreground">{String(item.result?.version || item.result?.appId || '')}</div>
+        {text && <details className="mt-2"><summary className="cursor-pointer text-xs">日志</summary><pre className="mt-1 whitespace-pre-wrap break-all text-xs">{text}</pre></details>}
+      </div>;
+    })}
+    {!ordered.length && !error && <p className="py-2 text-muted-foreground">暂无构建记录</p>}
+  </div>, target);
 }
 
 export function AppAuthoringOperations({ operations, inMenu }: {

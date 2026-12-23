@@ -29,6 +29,16 @@ async function session(page, host, info) {
     ]) await writeFile(join(folder, task.id + '.json'), JSON.stringify(task));
   }
   await page.reload();
+  if (info.title.startsWith('20 ')) {
+    await page.waitForFunction(() => window.agentDesktop?.getSession != null);
+    await page.evaluate(() => {
+      window.agentDesktop.getAppAuthoringOperations = async () => [
+        { operationRef:'1',kind:'build',status:'running' },
+        { operationRef:'2',kind:'test',status:'failed',error:'缺少测试文件',result:{logs:['验证日志']} },
+      ];
+      window.agentDesktop.cancelAppAuthoringOperation = async (_,ref) => { window.canceledBuild = ref; };
+    });
+  }
   if (/^(17|18) /.test(info.title)) {
     await page.waitForFunction(() => window.agentDesktop?.getSession != null);
     await page.evaluate(() => {
@@ -582,4 +592,26 @@ test('19 show essential status before expandable accounting details', async ({ p
   await panel.getByText('任务与资源').click();
   await expect(panel.getByText('后台任务',{exact:true})).toBeVisible();
   await capture('status');
+});
+
+test('20 inspect active builds, failed verification logs and cancellation', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.getByRole('button',{name:'构建与调试'}).click({timeout:4000});
+  const panel = page.getByRole('complementary',{name:'构建与调试'});
+  await expect(panel).toContainText(/构建 · 运行中.*验证 · 失败.*缺少测试文件/);
+  await panel.getByText('日志', {exact:true}).click();
+  await expect(panel.getByText('验证日志')).toBeVisible();
+  await panel.getByRole('button',{name:'取消'}).click();
+  expect(await page.evaluate(()=>window.canceledBuild)).toBe('1');
+  await capture('builds');
 });

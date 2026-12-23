@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Activity, Blocks, ChevronDown, ChevronUp, FolderOpen, Globe2, History, ListChecks, ListTree, MessageSquareText, Minus, PanelsTopLeft, Plus, RotateCcw, Settings2 } from 'lucide-react';
+import { Box, Activity, Blocks, ChevronDown, ChevronUp, FolderOpen, Globe2, History, ListChecks, ListTree, MessageSquareText, Minus, PanelsTopLeft, Plus, RotateCcw, Settings2 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
@@ -7,11 +7,11 @@ import { moveTool, toolOrder, toolPreferences, type AuxiliaryView, type SessionT
 import type { BrowserState } from '@/types';
 
 export const toolLabels = {
-  workspace: '工作区', browser: '浏览器', tasks: '会话任务', results: '结果', ask: '侧问', plugins: '插件',
+  build: '构建与调试', workspace: '工作区', browser: '浏览器', tasks: '会话任务', results: '结果', ask: '侧问', plugins: '插件',
   outline: '会话大纲', recap: '回顾会话', status: '会话状态', settings: '会话设置',
 };
 export const toolIcons = {
-  workspace: FolderOpen, browser: Globe2, tasks: ListChecks, results: PanelsTopLeft, ask: MessageSquareText,
+  build: Box, workspace: FolderOpen, browser: Globe2, tasks: ListChecks, results: PanelsTopLeft, ask: MessageSquareText,
   plugins: Blocks, outline: ListTree, recap: History, status: Activity, settings: Settings2,
 };
 
@@ -27,8 +27,8 @@ type Tools = {
   bound: boolean;
   browserPages?: { id: string; title: string }[];
   showPage?: (id: string) => void;
-  view: SessionTool | 'settings' | null;
-  select: (view: SessionTool | 'settings') => void;
+  view: SessionTool | 'settings' | 'build' | null;
+  select: (view: SessionTool | 'settings' | 'build') => void;
   target: HTMLDivElement | null;
   drafts: Map<string, string>;
   showConversation: () => void;

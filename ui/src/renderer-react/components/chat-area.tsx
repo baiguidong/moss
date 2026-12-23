@@ -13,7 +13,8 @@ import type { AgentEvent, StoredApp } from '@/types';
 import * as React from "react";
 import { createPortal } from 'react-dom';
 import { SessionToolsContext, ToolShortcut, toolIcons, toolLabels } from '@/components/session-tools';
-import { AppAuthoringOperations, useAppAuthoringOperations } from '@/components/app-authoring-operations';
+import { Box as BuildIcon } from 'lucide-react';
+import { BuildContent, AppAuthoringOperations, useAppAuthoringOperations } from '@/components/app-authoring-operations';
 import { latestAutomaticRecap, toolCapacity, visibleSessionTools, type SessionTool } from '@/lib/session-tools';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import {
@@ -312,7 +313,14 @@ export function SessionTabBar({
   const operations = useAppAuthoringOperations(operationSessionId);
   const browserTabs = tools?.browserPages?.length || 0;
   const counts = { browser: browserTabs, tasks: tools?.tasks, results: tools?.results };
-  const hasOperations = Boolean(operations.items.length || operations.error);
+  const buildVersion = JSON.stringify([operationSessionId, operations.items.map(item => [item.operationRef,item.status]), operations.error]);
+  const [seenBuild, setSeenBuild] = React.useState('');
+  const runningBuild = operations.items.some(item => !['succeeded','failed','closed','canceled','interrupted'].includes(item.status));
+  React.useEffect(() => {
+    if (tools?.view === 'build') setSeenBuild(buildVersion);
+  }, [buildVersion,tools?.view]);
+  const hasOperations = Boolean(operations.items.length || operations.error) &&
+    (mobileBack || runningBuild || seenBuild !== buildVersion || tools?.view === 'build');
   const buildShortcut = inGutter && capacity > 1 && hasOperations;
   const { visible, more } = tools ? visibleSessionTools(tools.prefs, inGutter ? capacity - Number(buildShortcut) : 0, {
     workspace: true, browser: true, tasks: tools.tasks > 0, plugins: tools.plugins, results: tools.results > 0 || tools.view === 'results',
@@ -404,7 +412,8 @@ export function SessionTabBar({
           <SessionToolPlacement host={inGutter ? toolHost : null}>
           {visible.map(id => <ToolShortcut key={id} id={id} active={tools?.view === id} unread={notifications.includes(id) && tools?.view !== id}
             count={id === 'browser' || id === 'tasks' || id === 'results' ? counts[id] : undefined} onClick={() => activate(id)} />)}
-          {buildShortcut && <AppAuthoringOperations operations={operations} />}
+          {tools?.target && tools.view === 'build' && <BuildContent target={tools.target} operations={operations}/>}
+          {buildShortcut && <button className="session-tool-button" title="构建与调试" aria-label="构建与调试" aria-pressed={tools?.view === 'build'} onClick={() => tools?.select('build')}><BuildIcon size={16}/></button>}
           <DropdownMenu modal={Boolean(mobileBack)} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : inGutter ? 'session-tool-button' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
@@ -427,7 +436,8 @@ export function SessionTabBar({
                     {tools.view === id ? <Check className="ml-auto" /> : notifications.includes(id) && <span className="ml-auto size-1.5 rounded-full bg-primary" />}
                   </DropdownMenuItem>;
                 })}
-                {hasOperations && !buildShortcut && <AppAuthoringOperations operations={operations} inMenu />}
+                {hasOperations && !buildShortcut && (mobileBack || !tools ? <AppAuthoringOperations operations={operations} inMenu /> :
+                  <DropdownMenuItem onSelect={() => tools.select('build')}><BuildIcon />构建与调试</DropdownMenuItem>)}
                 {(more.length > 0 || hasOperations) && <DropdownMenuSeparator />}
               </>}
               {mobileBack && !tools && <DropdownMenuItem onSelect={() => openPanel(onToggleRight)}><PanelRightOpen />工作区与结果</DropdownMenuItem>}

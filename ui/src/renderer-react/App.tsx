@@ -747,7 +747,7 @@ export default function App() {
   });
   // The Host keeps presentation visibility per session. A new session starts closed,
   // including when the previous session left the shared panel layout expanded.
-  const activeAuxiliary = (['tasks', 'ask', 'outline', 'recap', 'status', 'settings'] as const)
+  const activeAuxiliary = (['tasks', 'ask', 'outline', 'recap', 'status', 'settings', 'build'] as const)
     .find(id => presentation.snapshot?.state.visible && presentation.snapshot.state.activeId === id);
   const auxiliary = { ...toolsState, current: activeAuxiliary };
   const rightCollapsed = !presentation.snapshot?.state.visible;
@@ -3395,7 +3395,7 @@ export default function App() {
   };
   const currentTool = auxiliary.current ?? (rightCollapsed ? null : browserSelected ? 'browser'
     : pluginsActive ? 'plugins' : activeResourceId === 'workspace' ? 'workspace' : 'results');
-  const chooseTool = (id: SessionTool | 'settings') => {
+  const chooseTool = (id: SessionTool | 'settings' | 'build') => {
     if (currentTool === id && !sessionPanel.presentationHidden && (id !== 'results' || activeResourceId === 'results')) {
       toggleSidebar('right');
       return;
