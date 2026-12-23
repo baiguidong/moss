@@ -3664,6 +3664,7 @@ export default function App() {
         rightWidth={sessionPanel.rightWidth}
         sessionTabs={sessionPanelTabs}
         sessionActive={activeView === 'chat' && Boolean(activeSessionId)}
+        sessionToolbarVisible={!sessionPanel.conversationHidden}
         leftCollapsed={effectiveLeftCollapsed}
         rightCollapsed={rightCollapsed}
         onToggleLeft={() => toggleSidebar('left')}

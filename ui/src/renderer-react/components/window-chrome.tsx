@@ -12,7 +12,7 @@ export function WebSidebarActions() {
   return <>{React.useContext(SidebarActionsContext)}</>;
 }
 
-export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onToggleWorkspace, onToggleBrowser, browserActive, notifications, children }: {
+export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, rightWidth, sessionActive, sessionTabs, sessionToolbarVisible = true, leftCollapsed, rightCollapsed, onToggleLeft, canGoBack, canGoForward, onBack, onForward, onToggleWorkspace, onToggleBrowser, browserActive, notifications, children }: {
   desktop: boolean;
   web?: boolean;
   isMacOS: boolean;
@@ -20,6 +20,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   rightWidth: number;
   sessionActive: boolean;
   sessionTabs?: React.ReactNode;
+  sessionToolbarVisible?: boolean;
   leftCollapsed: boolean;
   rightCollapsed: boolean;
   onToggleLeft: () => void;
@@ -38,11 +39,11 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   const nativeMac = desktop && isMacOS;
   const showWorkspace = sessionActive && Boolean(onToggleWorkspace);
   const targets = React.useMemo(() => ({
-    session: desktop && sessionActive && !sessionTabs ? sessionTarget : null,
+    session: desktop && sessionActive && sessionToolbarVisible && !sessionTabs ? sessionTarget : null,
     presentation: desktop && sessionActive && !sessionTabs && !rightCollapsed ? presentationTarget : null,
     webActions: web && !desktop,
     presentationTabbed: sessionActive && Boolean(sessionTabs),
-  }), [web, desktop, sessionActive, sessionTabs, rightCollapsed, sessionTarget, presentationTarget]);
+  }), [web, desktop, sessionActive, sessionTabs, sessionToolbarVisible, rightCollapsed, sessionTarget, presentationTarget]);
   const showPresentation = sessionActive && !sessionTabs && !rightCollapsed;
   const controlsRight = desktop && !isMacOS ? 144 : 8;
   const controlsWidth = controlsRight + (notifications ? 36 : 0) + (onToggleBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
