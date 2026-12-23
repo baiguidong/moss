@@ -413,3 +413,23 @@ test('13 open tasks after a browser and inspect dependencies', async ({ page, ho
   await expect(page.getByRole('textbox',{name:/网址或 localhost/})).toHaveCount(0);
   await capture('tasks');
 });
+
+test('23 open only the primary or a single batch list', async ({ page, host }, info) => {
+  const { mobile, id, workspace, capture, snapshot } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+  }
+  const second = join(workspace,'period.ts');
+  await writeFile(second, 'export const period = 10');
+  for (const primary of [false,true]) {
+    const before = (await snapshot()).state.openedIds.length;
+    const items = [{ path: join(workspace,'revenue.ts') }, { path:second, role:primary ? 'primary' : 'supporting' }];
+    await page.evaluate(data => window.agentDesktop.presentation.open(data), { sessionId:id, input:{items} });
+    const value = await snapshot();
+    expect(value.state.openedIds).toHaveLength(before+1);
+    expect(value.resources.find(r=>r.id===value.state.activeId)?.kind).toBe(primary ? 'file':'collection');
+    if (!mobile) await expect(page.getByRole('tab',{ name:primary?'period.ts':'结果',selected:true })).toBeVisible();
+    await capture(primary?'primary':'collection');
+  }
+});

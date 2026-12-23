@@ -26,7 +26,11 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const list = React.useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = React.useState(false);
   const order = ids.join('|');
-  const labelFor = (id: string) => id.startsWith('page:') ? browserPages.find(page => page.id === id)?.title || '新标签页' : snapshot?.resources.find(item => item.id === id)?.title || toolLabels[id as Tool];
+  const labelFor = (id: string) => {
+    if (id.startsWith('page:')) return browserPages.find(page => page.id === id)?.title || '新标签页';
+    const resource = snapshot?.resources.find(item => item.id === id);
+    return resource?.kind === 'collection' ? '结果' : resource?.title || toolLabels[id as Tool];
+  };
   React.useLayoutEffect(() => {
     const node = list.current!;
     const update = () => {
@@ -104,7 +108,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         const resource = snapshot?.resources.find(item => item.id === id);
         const label = labelFor(id);
         if (!label) return null;
-        const Icon = id.startsWith('page:') ? toolIcons.browser : toolIcons[id as Tool] || FileText;
+        const Icon = id.startsWith('page:') ? toolIcons.browser : resource?.kind === 'collection' ? toolIcons.results : toolIcons[id as Tool] || FileText;
         return <div key={id} draggable onDragStart={event => event.dataTransfer.setData('application/x-moss-tab', id)}
           onDragOver={event => { if (event.dataTransfer.types.includes('application/x-moss-tab')) event.preventDefault(); }}
           onDrop={event => {
