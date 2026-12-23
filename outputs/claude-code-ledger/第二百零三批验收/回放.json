@@ -1,0 +1,2120 @@
+{
+  "batch": 203,
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "rea": {
+    "lcc": {
+      "evidence_id": "ev_2997fd33809f5422e1e7f63a152593d85a2cd6ac3dc61208b4560c75c880e3b5",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --add-dir, not as a prompt · put a prompt before --add-dir or after --\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --tools, not as a prompt · put a prompt before --tools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --tools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Permission deny rule \"check\" matches no known tool — check for typos.\nPermission deny rule \"the\" matches no known tool — check for typos.\nPermission deny rule \"203\" matches no known tool — check for typos.\nPermission deny rule \"sample\" matches no known tool — check for typos.\n\"check the 203 sample\" was read as a value of --disallowedTools, not as a prompt · put a prompt before --disallowedTools or after --\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--",
+            "check the 203 sample"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "check the 203 sample",
+            "--allowedTools",
+            "Read"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "-p"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowed-tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowed-tools, not as a prompt · put a prompt before --allowed-tools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowed-tools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "测试一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试一下\" was read as a value of --add-dir, not as a prompt · put a prompt before --add-dir or after --\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试 一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试 一下\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        }
+      ]
+    },
+    "ecc": {
+      "evidence_id": "ev_a39ef7e1af445886a55bcd436872176de903e9a63f09006a96192b75356a3ebe",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --add-dir, not as a prompt · put a prompt before --add-dir or after --\n"
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "Permission deny rule \"check\" matches no known tool — check for typos.\nPermission deny rule \"the\" matches no known tool — check for typos.\nPermission deny rule \"203\" matches no known tool — check for typos.\nPermission deny rule \"sample\" matches no known tool — check for typos.\n\"check the 203 sample\" was read as a value of --disallowedTools, not as a prompt · put a prompt before --disallowedTools or after --\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep",
+            "Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Check This",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"Check This\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x",
+            "y",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"x y\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试一下",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试一下\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "--",
+            "hello"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--allowedTools",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "mcp__demo__one",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read Grep",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "./some thing",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git log *)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "a very very very very very long prompt should not expose everything",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"a very very very very very long prompt …\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        }
+      ]
+    },
+    "xcc": {
+      "evidence_id": "ev_002cdfb802bac4ed7bb2b4200452fb3d62dacc76ad9f4cd7ae044a2a1d6077b6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--betas",
+            "one",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --betas, not as a prompt · put a prompt before --betas or after --\nWarning: Beta header 'one' is not allowed. Only the following betas are supported: context-1m-2025-08-07\nWarning: Beta header 'check the 203 sample' is not allowed. Only the following betas are supported: context-1m-2025-08-07\n"
+        },
+        {
+          "kind": [
+            "--mcp-config",
+            "{\"mcpServers\":{}}",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Invalid MCP configuration:\nMCP config file not found: <tmp>/work/check the 203 sample\n\"check the 203 sample\" was read as a value of --mcp-config, not as a prompt · put a prompt before --mcp-config or after --\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "--allowedTools: \"Bash(x,Write\" doesn't look like a complete rule, so this list may allow more or less than you meant. A rule looks like Bash or Bash(git *). Check for a missing \")\", a space before \"(\", or text after \")\". If a \")\" belongs inside your rule, the list may have split there and the quoted text is only part of it: move the whole rule to permissions.allow in settings this session reads.\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(foo)Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "--allowedTools: \"Bash(foo)Write\" doesn't look like a complete rule, so this list may allow more or less than you meant. A rule looks like Bash or Bash(git *). Check for a missing \")\", a space before \"(\", or text after \")\". If a \")\" belongs inside your rule, the list may have split there and the quoted text is only part of it: move the whole rule to permissions.allow in settings this session reads.\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,./foo",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"Read,./foo\" was read as a value of --allowedTools, not as a prompt · put a prompt before --allowedTools or after --\nClaude Code stopped before granting tools · for a tool list, use one value, such as --allowedTools \"Read,Grep\"\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x) Read",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x),Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(echo hello)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "lold": {
+      "evidence_id": "ev_ef4f26ec7b8657070e52ed73483eab0b50c4427fa8ede070dbc860333702d577",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--",
+            "check the 203 sample"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "check the 203 sample",
+            "--allowedTools",
+            "Read"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "-p"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowed-tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "测试一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试 一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        }
+      ]
+    },
+    "eold": {
+      "evidence_id": "ev_63c9a7b9d21b58f6ad981592fbe13f3341609dc8518d8aa95427f4f0cd61b143",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep",
+            "Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Check This",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x",
+            "y",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试一下",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "--",
+            "hello"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--allowedTools",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "mcp__demo__one",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read Grep",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "./some thing",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git log *)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "a very very very very very long prompt should not expose everything",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "xnew": {
+      "evidence_id": "ev_374514fbd0bba55d8206885044f5de0e1a40be2a0eeee9b00e136282f57874dc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--betas",
+            "one",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --betas. Put the prompt before --betas or after --.\nWarning: Beta header 'one' is not allowed. Only the following betas are supported: context-1m-2025-08-07\nWarning: Beta header 'check the 203 sample' is not allowed. Only the following betas are supported: context-1m-2025-08-07\n"
+        },
+        {
+          "kind": [
+            "--mcp-config",
+            "{\"mcpServers\":{}}",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --mcp-config. Put the prompt before --mcp-config or after --.\nError: Invalid MCP configuration:\nMCP config file not found: <tmp>/work/check the 203 sample\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(foo)Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,./foo",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x) Read",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x),Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(echo hello)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "lfinal": {
+      "evidence_id": "ev_6d1e4b9508680a740c889747817193ae0c9cc37bf02191dbcf1f4fca5c1a5a6b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --add-dir. Put the prompt before --add-dir or after --.\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --tools. Put the prompt before --tools or after --.\nMoss stopped before granting tools. Use a single list such as --tools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --disallowedTools. Put the prompt before --disallowedTools or after --.\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--",
+            "check the 203 sample"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "check the 203 sample",
+            "--allowedTools",
+            "Read"
+          ],
+          "requests": [
+            {
+              "prompt": true,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "-p"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "hello"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "Error: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowed-tools",
+            "Read",
+            "check the 203 sample"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --allowed-tools. Put the prompt before --allowed-tools or after --.\nMoss stopped before granting tools. Use a single list such as --allowed-tools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "测试一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试一下\" was read as a value of --add-dir. Put the prompt before --add-dir or after --.\nError: Input must be provided either through stdin or as a prompt argument when using --print\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试 一下"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试 一下\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        }
+      ]
+    },
+    "efinal": {
+      "evidence_id": "ev_ca57b450099d4998bbe60f060be473d055a0736d533d7280318fdf548e4cd3f6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --add-dir. Put the prompt before --add-dir or after --.\n"
+        },
+        {
+          "kind": [
+            "--disallowedTools",
+            "Read",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --disallowedTools. Put the prompt before --disallowedTools or after --.\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep",
+            "Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Check This",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"Check This\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x",
+            "y",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"x y\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "hello",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "测试一下",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"测试一下\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "check the 203 sample",
+            "--",
+            "hello"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "--allowedTools",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "mcp__demo__one",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read Grep",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "./some thing",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(git log *)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--add-dir",
+            "../alpha201",
+            "../beta201",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "a very very very very very long prompt should not expose everything",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"a very very very very very long prompt …\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        }
+      ]
+    },
+    "xfinal": {
+      "evidence_id": "ev_2fbe629d03c49f7ef09b5b7ef82f696987e3e78b332bb0de909be86f87688424",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "kind": [
+            "--betas",
+            "one",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": "\"check the 203 sample\" was read as a value of --betas. Put the prompt before --betas or after --.\nWarning: Beta header 'one' is not allowed. Only the following betas are supported: context-1m-2025-08-07\nWarning: Beta header 'check the 203 sample' is not allowed. Only the following betas are supported: context-1m-2025-08-07\n"
+        },
+        {
+          "kind": [
+            "--mcp-config",
+            "{\"mcpServers\":{}}",
+            "check the 203 sample",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"check the 203 sample\" was read as a value of --mcp-config. Put the prompt before --mcp-config or after --.\nError: Invalid MCP configuration:\nMCP config file not found: <tmp>/work/check the 203 sample\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(foo)Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "x,Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,./foo",
+            "stdin"
+          ],
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "stdout": "",
+          "stderr": "\"Read,./foo\" was read as a value of --allowedTools. Put the prompt before --allowedTools or after --.\nMoss stopped before granting tools. Use a single list such as --allowedTools \"Read,Grep\".\n"
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Read,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Grep,Bash(git status)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x) Read",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(x),Write",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        },
+        {
+          "kind": [
+            "--allowedTools",
+            "Read",
+            "Bash(echo hello)",
+            "stdin"
+          ],
+          "requests": [
+            {
+              "prompt": false,
+              "pipe": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "stdout": "DONE203\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "cdp": {}
+}
