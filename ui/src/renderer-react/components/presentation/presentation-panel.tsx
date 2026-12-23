@@ -4,7 +4,7 @@ import { PanelRightClose } from 'lucide-react';
 import { countResults } from '@/lib/session-tools';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
-import { ArrowLeft, Pin, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
+import { Pin, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuCheckboxItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import './presentation-panel.css';
@@ -77,7 +77,6 @@ export function PresentationToolbar({
 
   const toolbar = <div className={cn('presentation-navigation min-w-0 shrink-0', toolbarTarget ? 'presentation-navigation-chrome h-9' : 'border-b border-border/70')} aria-label="内容导航">
     <div className={cn('presentation-navigation-row flex min-w-0 items-center gap-1 px-2 text-xs', toolbarTarget ? 'h-full' : 'py-1.5', sessionTasks.length > 0 && 'has-tasks')}>
-      <button type="button" className={iconButton} aria-label="返回上一个内容" disabled={!state?.back.length} onClick={() => { onSelectPresentation?.(); action({ type: 'back' }); }}><ArrowLeft size={14}/></button>
       {onCollapse ? <span className="min-w-0 flex-1 truncate">{selected.title}</span> : <>
       <div className="presentation-navigation-tabs min-w-0 flex-1 items-center gap-0.5">
         {visibleViews.map(({ id, title, icon: Icon, count }) => <button key={id} type="button"

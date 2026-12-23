@@ -1,0 +1,52 @@
+import { test, expect, checkLayout } from '../mobile/fixtures.mjs';
+import { writeFile, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+async function session(page, host, info) {
+  const mobile = info.project.name === 'mobile';
+  const response = await page.request.post(host.origin + '/api/login', {
+    headers: { Origin: host.origin }, data: { token: host.token, mobile },
+  });
+  expect(response.ok()).toBe(true);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Page.enable');
+  await page.goto(host.origin + (mobile ? '/m' : '/'));
+  await page.waitForFunction(() => window.agentDesktop?.createSession != null);
+  const title = 'Tabs ' + randomUUID().slice(0, 8);
+  const workspace = join(host.home, title);
+  await mkdir(workspace);
+  await writeFile(join(workspace, 'revenue.ts'), 'export const revenue = 42');
+  const id = await page.evaluate(async args => (await window.agentDesktop.createSession(args)).summary.id,
+    { title, workspace, agentMode: 'local' });
+  await page.reload();
+  await page.getByRole('button', { name: new RegExp(title) }).first().click({ timeout: 6000 });
+  const action = (type, key) => page.evaluate(({ sessionId, type, key }) =>
+    window.agentDesktop.presentation.action({ sessionId, action: { type, id: key } }), { sessionId: id, type, key });
+  const snapshot = () => page.evaluate(sessionId => window.agentDesktop.presentation.snapshot({ sessionId }), id);
+  const capture = async name => {
+    await info.attach(name, { body: Buffer.from((await cdp.send('Page.captureScreenshot')).data, 'base64'), contentType: 'image/png' });
+    if (mobile) await checkLayout(page, name);
+  };
+  return { id, workspace, mobile, action, snapshot, capture, cdp };
+}
+
+test('01 close selects last used content and hides the empty panel', async ({ page, host }, info) => {
+  const { action, snapshot, capture, mobile } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+  } else await action('select', 'workspace');
+  await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
+  await capture('workspace');
+  await action('select', 'results');
+  await action('select', 'workspace');
+  await expect(page.getByLabel('返回上一个内容')).toHaveCount(0);
+  if (mobile) await action('dismiss', 'workspace');
+  else await page.getByLabel('关闭 工作区', { exact: true }).click();
+  await expect.poll(async () => (await snapshot()).state.activeId).toBe('results');
+  await action('dismiss', 'results');
+  await expect.poll(async () => (await snapshot()).state.visible).toBe(false);
+  await capture('closed');
+});

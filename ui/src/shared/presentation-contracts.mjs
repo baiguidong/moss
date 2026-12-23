@@ -68,8 +68,13 @@ export function transitionPresentation(state, event) {
     case 'back': return { ...next, visible: true, pinnedId: null, activeId: state.back.at(-1) || 'workspace', activeOrigin: 'manual', back: state.back.slice(0, -1) };
     case 'pin': return { ...next, pinnedId: event.value ? state.activeId : null };
     case 'follow': return { ...next, autoFollow: event.value, manualHold: !event.value, pinnedId: event.value ? null : state.pinnedId };
-    case 'dismiss': return { ...next, activeId: state.activeId === event.id ? 'results' : state.activeId,
-      pinnedId: state.pinnedId === event.id ? null : state.pinnedId, openedIds: state.openedIds.filter(id => id !== event.id), back: state.back.filter(id => id !== event.id) };
+    case 'dismiss': {
+      const openedIds = state.openedIds.filter(id => id !== event.id);
+      const back = state.back.filter(id => openedIds.includes(id));
+      const activeId = state.activeId === event.id ? back.at(-1) || openedIds.at(-1) || 'workspace' : state.activeId;
+      return { ...next, openedIds, activeId, visible: state.visible && openedIds.length > 0,
+        pinnedId: state.pinnedId === event.id ? null : state.pinnedId, back: back.filter(id => id !== activeId) };
+    }
     default: throw new Error('Unknown presentation action');
   }
 }

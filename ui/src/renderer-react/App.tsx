@@ -62,6 +62,7 @@ import { AboutView } from '@/components/about-view';
 import { UpdateModal } from '@/components/update-modal';
 import { TaskPanel, SessionTasks } from '@/components/task-panel';
 import { usePresentation } from '@/lib/use-presentation';
+import { ContentTabs } from '@/components/presentation/content-tabs';
 import { PresentationToolbar, PresentationContent } from '@/components/presentation/presentation-panel';
 import { SessionPluginsPanel, hasSessionPlugins } from '@/components/session-plugins-panel';
 import { startSessionTaskPolling } from '../session-tasks.mjs';
@@ -4091,14 +4092,24 @@ export default function App() {
         </aside>}
         {activeView === 'chat' && activeSessionId && (
             <div
-              className={`relative min-h-0 min-w-0 shrink-0 border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
+              className={`relative flex min-h-0 min-w-0 shrink-0 flex-col border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
               {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
+              {!mobile && !rightCollapsed && <ContentTabs snapshot={presentation.snapshot} auxiliary={auxiliary.stack}
+                select={id => {
+                  const tool = auxiliary.stack.find(item => item === id);
+                  if (tool) chooseTool(tool);
+                  else { auxiliary.setStack([]); presentation.action({ type: 'select', id }); }
+                }}
+                close={id => {
+                  if (auxiliary.stack.some(item => item === id)) auxiliary.setStack(auxiliary.stack.filter(item => item !== id));
+                  else presentation.action({ type: 'dismiss', id });
+                }}
+              />}
+              <div className="relative min-h-0 flex-1">
               {auxiliary.current && <aside className="absolute inset-0 flex min-h-0 flex-col bg-background" aria-label={toolLabels[auxiliary.current]}>
                 <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border/70 px-2 text-xs">
-                  {(auxiliary.stack.length > 1 || presentation.snapshot?.state.visible) &&
-                    <button type="button" aria-label="返回上一个内容" title="返回上一个内容" className="session-tool-button" onClick={() => auxiliary.setStack(auxiliary.stack.slice(0, -1))}><ArrowLeft size={15}/></button>}
                   <span className="flex-1">{!mobile && toolLabels[auxiliary.current]}</span>
                   <button type="button" aria-label="收起右侧栏" title="收起右侧栏" className="session-tool-button" onClick={() => toggleSidebar('right')}><PanelRightClose size={15}/></button>
                 </div>
@@ -4113,7 +4124,7 @@ export default function App() {
                 presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
                 browserTabId={presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
-                navigation={auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (
+                navigation={!mobile || auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar
                     onCollapse={mobile ? undefined : () => toggleSidebar('right')}
                     browserInTitleBar={!mobile}
@@ -4160,6 +4171,7 @@ export default function App() {
                 hasUnsavedEdits={Boolean(presentation.snapshot?.state.dirty) || previewTabs.some(tab => getPreviewTabMetadata(tab).dirty)}
                 onVersionRestored={handleRefreshWorkspace}
               />
+              </div>
               </div>
             </div>
         )}
