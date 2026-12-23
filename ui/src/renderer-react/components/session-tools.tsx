@@ -25,7 +25,7 @@ type Tools = {
   seen: Map<string, Partial<Record<SessionTool, string>>>;
   plugins: boolean;
   bound: boolean;
-  browserPages?: { id: string; title: string }[];
+  browserPages?: { id: string; title: string; isBlank?: boolean }[];
   showPage?: (id: string) => void;
   view: SessionTool | 'settings' | 'build' | null;
   select: (view: SessionTool | 'settings' | 'build') => void;

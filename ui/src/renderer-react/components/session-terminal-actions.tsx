@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link2, Plus, Terminal } from 'lucide-react';
-import { DropdownMenuItem, DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from './ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { AppToolSelectionContext } from '../lib/app-tool-selection';
 import type { SessionSummary } from '../types';
 
@@ -13,7 +13,7 @@ const actions = [
   { action: 'resume', label: '跟随会话', icon: Link2, description: '在终端中恢复当前 Moss 会话' },
 ] as const;
 
-export function SessionTerminalActions({ session, onOpened }: { session?: SessionSummary | null; onOpened: () => void }) {
+function useSessionTerminalMenu(session: SessionSummary | null | undefined, onOpened?: () => void) {
   const [opening, setOpening] = React.useState(false);
   const [error, setError] = React.useState('');
   const { apps } = React.useContext(AppToolSelectionContext);
@@ -45,20 +45,48 @@ export function SessionTerminalActions({ session, onOpened }: { session?: Sessio
     }
   };
 
+  return { opening, error, terminals, disabledReason, resumeDisabledReason, open };
+}
+
+function SessionTerminalMenuItems({ state }: { state: ReturnType<typeof useSessionTerminalMenu> }) {
+  const { opening, error, terminals, disabledReason, resumeDisabledReason, open } = state;
+  return <>
+    {actions.map(({ action, label, icon: Icon, description }) => {
+      if ((action === 'claude' || action === 'codex' || action === 'opencode') && (window.mossWeb || !terminals.has(action))) return null;
+      const reason = action === 'resume' ? resumeDisabledReason : disabledReason;
+      return <DropdownMenuItem key={action} disabled={opening || Boolean(reason)} title={reason || description}
+        onSelect={event => { event.preventDefault(); void open(action); }}>
+        <Icon />{label}
+      </DropdownMenuItem>;
+    })}
+    {error && <p role="alert" className="break-words px-2 py-1.5 text-xs text-destructive">{error}</p>}
+  </>;
+}
+
+export function SessionTerminalActions({ session, onOpened }: { session?: SessionSummary | null; onOpened: () => void }) {
+  const state = useSessionTerminalMenu(session, onOpened);
+
   return <DropdownMenuSub>
-    <DropdownMenuSubTrigger disabled={Boolean(disabledReason)} title={disabledReason || undefined}><Terminal />终端</DropdownMenuSubTrigger>
+    <DropdownMenuSubTrigger disabled={Boolean(state.disabledReason)} title={state.disabledReason || undefined}><Terminal />终端</DropdownMenuSubTrigger>
     <DropdownMenuPortal>
       <DropdownMenuSubContent aria-label="终端" collisionPadding={8} className="w-44">
-        {actions.map(({ action, label, icon: Icon, description }) => {
-          if ((action === 'claude' || action === 'codex' || action === 'opencode') && (window.mossWeb || !terminals.has(action))) return null;
-          const reason = action === 'resume' ? resumeDisabledReason : disabledReason;
-          return <DropdownMenuItem key={action} disabled={opening || Boolean(reason)} title={reason || description}
-            onSelect={event => { event.preventDefault(); void open(action); }}>
-            <Icon />{label}
-          </DropdownMenuItem>;
-        })}
-        {error && <p role="alert" className="break-words px-2 py-1.5 text-xs text-destructive">{error}</p>}
+        <SessionTerminalMenuItems state={state} />
       </DropdownMenuSubContent>
     </DropdownMenuPortal>
   </DropdownMenuSub>;
+}
+
+export function SessionTerminalButton({ session }: { session: SessionSummary | null | undefined }) {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const state = useSessionTerminalMenu(session, () => setMenuOpen(false));
+  return <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+    <DropdownMenuTrigger asChild>
+      <button type="button" className="session-tool-button relative" aria-label="终端" title={state.disabledReason || '终端'} disabled={Boolean(state.disabledReason)}>
+        <Terminal size={16} />
+      </button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent side="left" align="center" aria-label="终端" collisionPadding={8} className="w-44">
+      <SessionTerminalMenuItems state={state} />
+    </DropdownMenuContent>
+  </DropdownMenu>;
 }

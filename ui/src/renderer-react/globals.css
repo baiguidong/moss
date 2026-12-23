@@ -500,7 +500,7 @@
   --chat-gutter-end: clamp(68px, calc(var(--chat-gutter) + 32px), 132px);
 }
 .session-tool-host {
-  inset-inline-end: max(20px, calc(var(--chat-gutter-end, var(--chat-gutter, 44px)) / 2 - 8px));
+  inset-inline-end: max(20px, calc(var(--chat-gutter-end, var(--chat-gutter, 44px)) / 2 - 24px));
   width: 32px;
 }
 .session-tool-button {

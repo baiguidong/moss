@@ -3384,10 +3384,10 @@ export default function App() {
   const browserState = useBrowserPages(activeSessionId || undefined);
   const pageKeys = presentation.snapshot?.state.openedIds.filter(id => id.startsWith('page:')) || [];
   const browserPages = (browserState?.tabs || []).filter(tab =>
-    browserState!.tabs.length > 1 || tab.url !== 'about:blank' || tab.isNativeBlank || pageKeys.includes('page:' + tab.id)
-  ).map(tab => ({ id: 'page:' + tab.id, title: tab.title && tab.title !== 'about:blank' ? tab.title : tab.url !== 'about:blank' ? tab.url : '新标签页' }));
+    tab.url !== 'about:blank' || tab.isNativeBlank || pageKeys.includes('page:' + tab.id)
+  ).map(tab => ({ id: 'page:' + tab.id, title: tab.title && tab.title !== 'about:blank' ? tab.title : tab.url !== 'about:blank' ? tab.url : '新标签页', isBlank: tab.url === 'about:blank' }));
   if (window.mossWeb && !window.mossWeb.capabilities?.features.nativeBrowser) {
-    for (const key of pageKeys) browserPages.push({ id: key, title: '新标签页' });
+    for (const key of pageKeys) browserPages.push({ id: key, title: '新标签页', isBlank: false });
   }
   const showPage = (id: string) => {
     sessionPanel.selectTab('presentation');
@@ -4127,7 +4127,8 @@ export default function App() {
         </aside>}
         {activeView === 'chat' && activeSessionId && (
             <div
-              className={`relative flex min-h-0 min-w-0 shrink-0 flex-col border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
+              data-session-content-panel
+              className={`relative flex min-h-0 min-w-0 shrink-0 flex-col ${combined ? '' : 'border-l border-border/70'} ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
               {!mobile && !rightCollapsed && (!sessionPanel.tabbed || layout.rightExpanded) && <PanelResizeHandle

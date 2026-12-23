@@ -100,7 +100,7 @@ import {
 } from "@/components/coordinator-workers-view";
 import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
-import { SessionTerminalActions } from "./session-terminal-actions";
+import { SessionTerminalActions, SessionTerminalButton } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
 import { SessionRecap } from "./chat/session-recap";
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
@@ -311,7 +311,7 @@ export function SessionTabBar({
   }, [toolHost]);
   const inGutter = Boolean(tools && toolHost && capacity && !mobileBack);
   const operations = useAppAuthoringOperations(operationSessionId);
-  const browserTabs = tools?.browserPages?.length || 0;
+  const browserTabs = tools?.browserPages?.filter(page => !page.isBlank).length || 0;
   const counts = { browser: browserTabs, tasks: tools?.tasks, results: tools?.results };
   const buildVersion = JSON.stringify([operationSessionId, operations.items.map(item => [item.operationRef,item.status]), operations.error]);
   const [seenBuild, setSeenBuild] = React.useState('');
@@ -322,8 +322,9 @@ export function SessionTabBar({
   const hasOperations = Boolean(operations.items.length || operations.error) &&
     (mobileBack || runningBuild || seenBuild !== buildVersion || tools?.view === 'build');
   const buildShortcut = inGutter && capacity > 1 && hasOperations;
-  const { visible, more } = tools ? visibleSessionTools(tools.prefs, inGutter ? capacity - Number(buildShortcut) : 0, {
-    workspace: true, browser: true, tasks: tools.tasks > 0, plugins: tools.plugins, results: tools.results > 0 || tools.view === 'results',
+  const terminalShortcut = inGutter && Boolean(terminalSession) && capacity > 1;
+  const { visible, more } = tools ? visibleSessionTools(tools.prefs, inGutter ? capacity - Number(buildShortcut) - Number(terminalShortcut) : 0, {
+    workspace: true, browser: browserTabs > 0, tasks: tools.tasks > 0, plugins: tools.plugins, results: tools.results > 0 || tools.view === 'results',
     ask: Boolean(onSideQuestion), status: Boolean(sessionInfo), recap: Boolean(onRecap), outline: Boolean(onOutline),
   }, tools.bound, notifications) : { visible: [], more: [] };
   const moreNews = (hasOperations && !buildShortcut) || more.some(id => notifications.includes(id) && tools?.view !== id);
@@ -410,8 +411,10 @@ export function SessionTabBar({
           {sessionActions}
           {appWorkbenchAction}
           <SessionToolPlacement host={inGutter ? toolHost : null}>
-          {visible.map(id => <ToolShortcut key={id} id={id} active={tools?.view === id} unread={notifications.includes(id) && tools?.view !== id}
+          {visible.filter(id => id !== 'ask').map(id => <ToolShortcut key={id} id={id} active={tools?.view === id} unread={notifications.includes(id) && tools?.view !== id}
             count={id === 'browser' || id === 'tasks' || id === 'results' ? counts[id] : undefined} onClick={() => activate(id)} />)}
+          {terminalShortcut && <SessionTerminalButton session={terminalSession} />}
+          {visible.includes('ask') && <ToolShortcut id="ask" active={tools?.view === 'ask'} unread={notifications.includes('ask') && tools?.view !== 'ask'} onClick={() => activate('ask')} />}
           {tools?.target && tools.view === 'build' && <BuildContent target={tools.target} operations={operations}/>}
           {buildShortcut && <button className="session-tool-button" title="构建与调试" aria-label="构建与调试" aria-pressed={tools?.view === 'build'} onClick={() => tools?.select('build')}><BuildIcon size={16}/></button>}
           <DropdownMenu modal={Boolean(mobileBack)} open={menuOpen} onOpenChange={setMenuOpen}>
@@ -480,7 +483,7 @@ export function SessionTabBar({
               {onTogglePin && <DropdownMenuItem onSelect={onTogglePin}><Pin />{isPinned ? '取消置顶会话' : '置顶会话'}</DropdownMenuItem>}
               <DropdownMenuItem disabled={!messages.length} onSelect={() => void handleCopyTranscript()}><Copy />复制全部对话</DropdownMenuItem>
               <DropdownMenuItem disabled={!onExport} onSelect={() => void onExport?.()}><Download />导出会话</DropdownMenuItem>
-              <SessionTerminalActions session={terminalSession} onOpened={() => setMenuOpen(false)} />
+              {!terminalShortcut && <SessionTerminalActions session={terminalSession} onOpened={() => setMenuOpen(false)} />}
               {tools && <>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => openPanel(() => tools.select('settings'))}><toolIcons.settings />会话设置</DropdownMenuItem>
