@@ -167,6 +167,11 @@ export async function execHttpHook(
           : hookVars
       const allowedEnvVars = new Set(effectiveVars)
       for (const [name, value] of Object.entries(hook.headers)) {
+        // Let the HTTP client frame the serialized body.
+        const normalized = name.trim().toLowerCase()
+        if (normalized === 'content-length' || normalized === 'transfer-encoding') {
+          continue
+        }
         headers[name] = interpolateEnvVars(value, allowedEnvVars)
       }
     }
