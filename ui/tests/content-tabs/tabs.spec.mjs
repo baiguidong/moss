@@ -474,3 +474,29 @@ test('12 file toolbar keeps editing and file actions accessible', async ({ page,
   await capture('file');
   if (mobile) await page.getByLabel('返回会话',{exact:true}).tap();
 });
+
+test('15 preserve an independent side question draft across close and reopen', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  const ask = page.getByRole('button',{name:'侧问',exact:true});
+  await ask.click({timeout:4000});
+  const draft = page.getByLabel('侧问内容');
+  await draft.fill('退款怎样计入？');
+  await page.getByRole('tab',{name:'工作区'}).click();
+  await page.getByRole('tab',{name:'侧问'}).click();
+  await expect(draft).toHaveValue('退款怎样计入？');
+  await page.getByLabel('关闭 侧问',{exact:true}).click();
+  await expect(draft).toHaveCount(0);
+  await ask.click();
+  await expect(draft).toHaveValue('退款怎样计入？');
+  await capture('side-ask');
+});

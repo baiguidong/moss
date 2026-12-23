@@ -48,7 +48,7 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
   const lock = React.useRef(false);
   const draftRef = React.useRef(draft); draftRef.current = draft;
   const answers = items.filter(item => item.kind === 'side_question');
-  const running = answers.some(item => item.status === 'running');
+  const running = answers.find(item => item.status === 'running');
   React.useEffect(() => {
     if (open && answerList.current) answerList.current.scrollTop = answerList.current.scrollHeight;
   }, [open, tools?.target, answers.length, answers.at(-1)?.status]);
@@ -72,13 +72,10 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
   const content = <>
     <div ref={answerList} className="min-h-0 flex-1 overflow-y-auto p-4">
       {!answers.length && <p className="text-sm text-muted-foreground">随时问问当前进展，主任务会继续进行。</p>}
-      {answers.map((item, index) => <details key={item.id} open={item.status === 'running' || index === answers.length - 1} className="mb-3 rounded-lg border border-border/60 p-3 text-sm">
+      {answers.map((item, index) => <details key={item.id} open={item.status === 'running' || index === answers.length - 1} className="mb-3 border-b border-border/60 pb-3 text-sm">
         <summary className="cursor-pointer break-words">{item.prompt}<span className="ml-2 text-xs text-muted-foreground">{labels[item.status] || item.status}</span></summary>
         {item.response && <div className="mt-3 min-w-0 border-t border-border/40 pt-3"><MarkdownRenderer content={item.response} sessionId={sessionId} /></div>}
         {item.error && <p className="mt-2 text-xs text-destructive">{item.error}</p>}
-        {item.status === 'running' && <button type="button" className="mt-3 text-xs underline" onClick={() => {
-          void window.agentDesktop.sessionInteraction({ sessionId, action: 'cancel_side', id: item.id }).catch(error => setError(String(error.message || error)));
-        }}>取消侧问</button>}
       </details>)}
     </div>
     <form className="shrink-0 border-t border-border/60 p-3" onSubmit={event => { event.preventDefault(); void submit(); }}>
@@ -87,7 +84,9 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
         onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void submit(); } }} />
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="text-xs text-muted-foreground">独立回答，不改变主任务</span>
-        <button type="submit" aria-label="发送侧问" disabled={!draft.trim() || pending || running || Boolean(readOnlyReason)} className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground disabled:opacity-40"><Send className="h-3.5 w-3.5" />发送</button>
+        {running ? <button type="button" className="rounded px-2 py-1 text-xs hover:bg-muted" onClick={() => {
+          void window.agentDesktop.sessionInteraction({ sessionId, action: 'cancel_side', id: running.id }).catch(error => setError(String(error.message || error)));
+        }}>停止回答</button> : <button type="submit" aria-label="发送侧问" disabled={!draft.trim() || pending || Boolean(readOnlyReason)} className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground disabled:opacity-40"><Send className="h-3.5 w-3.5" />发送</button>}
       </div>
       {(error || readOnlyReason) && <p role="alert" className="mt-2 text-xs text-destructive">{error || readOnlyReason}</p>}
     </form>
