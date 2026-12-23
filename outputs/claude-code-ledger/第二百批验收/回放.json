@@ -1,0 +1,697 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "before": "258f80a1",
+  "after": "5701446d",
+  "input": {
+    "seed": "-p HISTORY_200 --session-id <uuid>",
+    "resume": "-p MOSS_TEST_197 --resume <uuid>",
+    "construction": "Insert a fresh UUID with the same session and parent before last assistant, point assistant.parentUuid at inserted id. addedNames or addedTypes = [\"fixture\"], removedNames or removedTypes = [], addedBlocks (MCP) or addedLines (tool/agent) = [\"KEEP_200\"].",
+    "Missing": "omit text list",
+    "String": "text list = \"BAD_200\"",
+    "Mixed": "text list = [null,\"KEEP_200\",{\"v\":\"BAD_200\"}]",
+    "Names": "removed list = null"
+  },
+  "ccDelta": {
+    "evidence_id": "ev_5b4e2fd598538346c8d47811785ca8f674302ec1306a7127c76f4f0ef08ac389",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "deltaMcp",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgent",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaTool",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      }
+    ]
+  },
+  "oldDelta": {
+    "evidence_id": "ev_c4635b0ff88cb43e0220d06c2172896082cffac7738f31a0e4f0e6df893d7017",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "deltaMcp",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpMissing",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of undefined (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaMcpString",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "attachment.addedBlocks.join is not a function\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaMcpMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpNames",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of null (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaAgent",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentMissing",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of undefined (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaAgentString",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "attachment.addedLines.join is not a function\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaAgentMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentNames",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of null (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaTool",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolMissing",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of undefined (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaToolString",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "attachment.addedLines.join is not a function\n",
+        "error": "",
+        "modelRequests": 0
+      },
+      {
+        "key": "deltaToolMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolNames",
+        "seed": 0,
+        "code": 1,
+        "signal": null,
+        "output": "Cannot read properties of null (reading 'length')\n",
+        "error": "",
+        "modelRequests": 0
+      }
+    ]
+  },
+  "finalDelta": {
+    "evidence_id": "ev_e652978af0c1e4fec8ffee70b78be4107435c80fdf8210d3db91db7db1756bee",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "deltaMcp",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaMcpNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgent",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaAgentNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaTool",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolMissing",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolString",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": false,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolMixed",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      },
+      {
+        "key": "deltaToolNames",
+        "seed": 0,
+        "code": 0,
+        "signal": null,
+        "delivery": {
+          "history": true,
+          "prompt": true,
+          "kept": true,
+          "bad": false
+        },
+        "output": "DONE_197\n",
+        "error": "",
+        "modelRequests": 1
+      }
+    ]
+  },
+  "uiDelta": [
+    {
+      "key": "deltaAll",
+      "hooks": [],
+      "requests": [
+        {
+          "tool": false,
+          "write": true
+        },
+        {
+          "tool": false,
+          "write": true
+        }
+      ],
+      "initial": {
+        "mode": "bypassPermissions",
+        "visible": "SAVED_200",
+        "closed": true
+      },
+      "delivery": {
+        "history": true,
+        "prompt": true,
+        "kept": true,
+        "bad": false
+      },
+      "visible": "DONE_197",
+      "prior": true,
+      "closed": true,
+      "file": null
+    }
+  ]
+}
