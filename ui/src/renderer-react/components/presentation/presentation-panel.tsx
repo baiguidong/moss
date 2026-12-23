@@ -149,7 +149,7 @@ function ResourceNavigation({ resource, snapshot, action }: { resource: Presenta
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>;
-  return directory || selector;
+  return directory || (window.document.documentElement.classList.contains('moss-mobile') ? selector : null);
 }
 
 type RendererProps = { resource: PresentationResource; snapshot: PresentationSnapshot; action: Action; onReady: () => void; onError: (message: string) => void };

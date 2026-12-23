@@ -512,12 +512,39 @@ export function PreviewDrawer({
     onCloseDrawer();
   };
 
+  const embedded = Boolean(navigation) && !window.document.documentElement.classList.contains('moss-mobile');
   return (
     <div className={cn(
       "relative flex h-full min-h-0 flex-col bg-[linear-gradient(180deg,color-mix(in_oklab,var(--card)_94%,transparent),color-mix(in_oklab,var(--background)_92%,transparent))]",
       standalone ? "" : "border-r border-border/70",
     )}>
-      <div data-preview-header-row="tabs" className="office-preview-header flex h-10 min-w-0 shrink-0 items-center border-b border-border/70 bg-background/72">
+      {embedded ? <div data-preview-header-row="actions" className="flex h-9 min-w-0 shrink-0 items-center gap-1 border-b px-2">
+        <div className="min-w-0 flex-1">{navigation}</div>
+        {headerStatus}{headerActions}
+        <div data-office-toolbar={compactOffice || undefined} ref={setViewerToolbarContainer} className="flex min-w-0 items-center gap-1 overflow-x-auto empty:hidden"/>
+        {editable && <Button variant="ghost" size="icon-sm" className="size-7 shrink-0"
+          title={editMode ? '查看' : '编辑'} aria-label={editMode ? '查看' : '编辑'} onClick={() => setEditMode(value => !value)}>
+          {editMode ? <Eye size={15}/> : <Pencil size={15}/>}
+        </Button>}
+        {(editable || persistable) && <Button variant={activeDirty ? 'default' : 'ghost'} size="icon-sm" className="size-7 shrink-0"
+          title="保存" aria-label="保存" disabled={!saveable || !activeDirty || saveBusy}
+          onClick={() => void handleSaveToWorkspace()}><Save size={15}/></Button>}
+        {!compactOffice && <DropdownMenu>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" title="文件操作" aria-label="文件操作" className="size-7 shrink-0"><MoreHorizontal size={15}/></Button></DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="max-h-[70vh] overflow-auto">
+            <DropdownMenuItem disabled={activeFile.contentType !== 'url' && (isVirtualPreview || !externalOpenPath)}
+              onSelect={() => void handleOpenInSystem()}>用系统应用打开</DropdownMenuItem>
+            {externalOpenPath && <DropdownMenuItem onSelect={() => void navigator.clipboard.writeText(externalOpenPath).catch(() => setActionNotice('复制失败。'))}>复制路径</DropdownMenuItem>}
+            {downloadablePath && <DropdownMenuItem onSelect={() => void handleDownload()}>下载</DropdownMenuItem>}
+            {activeDirty && <DropdownMenuItem onSelect={handleRevertChanges}>撤销修改</DropdownMenuItem>}
+            {persistable && <DropdownMenuItem onSelect={() => void handleSaveSnapshot()}>保存快照</DropdownMenuItem>}
+            {persistable && historyItems.length > 0 && <><DropdownMenuSeparator/><DropdownMenuLabel>历史快照</DropdownMenuLabel>
+              {historyItems.slice(0,12).map(item => <DropdownMenuItem key={item.id} onSelect={() => void handleLoadSnapshot(item.id)}>
+                {new Date(item.createdAt).toLocaleString()}
+              </DropdownMenuItem>)}</>}
+          </DropdownMenuContent>
+        </DropdownMenu>}
+      </div> : <div data-preview-header-row="tabs" className="office-preview-header flex h-10 min-w-0 shrink-0 items-center border-b border-border/70 bg-background/72">
         {navigation ? <div className="flex min-w-0 flex-1 items-center pl-2 pr-1">
           {activeDirty && <span className="shrink-0 text-xs text-primary" aria-label="未保存修改" title="未保存修改">*</span>}
           <div className="min-w-0 flex-1">{navigation}</div>
@@ -588,9 +615,9 @@ export function PreviewDrawer({
         >
           <X className="h-4 w-4" />
         </Button></>}
-      </div>
+      </div>}
 
-      {!compactOffice && !activeMetadata.interactiveVisualization && <div data-preview-header-row="actions" className="flex h-9 shrink-0 items-center border-b border-border/70 bg-background/55">
+      {!embedded && !compactOffice && !activeMetadata.interactiveVisualization && <div data-preview-header-row="actions" className="flex h-9 shrink-0 items-center border-b border-border/70 bg-background/55">
         <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:thin]">
           <div className="flex w-max items-center gap-1 px-2">
             <div ref={setViewerToolbarContainer} className="flex shrink-0 items-center gap-1 empty:hidden" />

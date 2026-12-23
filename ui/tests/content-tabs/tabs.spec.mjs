@@ -455,3 +455,22 @@ test('14 group and deduplicate result rows with scoped actions', async ({ page, 
     return value.resources.find(item => item.id === value.state.activeId)?.title;
   }).toBe('period.ts');
 });
+
+test('12 file toolbar keeps editing and file actions accessible', async ({ page, host }, info) => {
+  const { action, mobile, capture } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name:'工作区与结果' }).tap();
+  } else await action('select','workspace');
+  await page.getByText('revenue.ts',{exact:true}).first().click();
+  await expect(page.locator('code').first()).toContainText('revenue');
+  if (!mobile) {
+    await expect(page.locator('[data-preview-header-row]')).toHaveCount(1);
+    await page.getByRole('button',{name:'编辑',exact:true}).click();
+    await expect(page.locator('[data-workspace-split] textarea')).toHaveValue('export const revenue = 42');
+    await page.getByLabel('文件操作',{exact:true}).click();
+    await expect(page.getByRole('menuitem',{name:'复制路径'})).toBeVisible();
+  }
+  await capture('file');
+  if (mobile) await page.getByLabel('返回会话',{exact:true}).tap();
+});
