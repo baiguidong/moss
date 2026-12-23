@@ -29,6 +29,21 @@ async function session(page, host, info) {
     ]) await writeFile(join(folder, task.id + '.json'), JSON.stringify(task));
   }
   await page.reload();
+  if (/^(17|18) /.test(info.title)) {
+    await page.waitForFunction(() => window.agentDesktop?.getSession != null);
+    await page.evaluate(() => {
+      const getSession = window.agentDesktop.getSession;
+      window.agentDesktop.getSession = async args => {
+        const detail = await getSession(args);
+        const history = Array.from({length:15},(_,i)=>[
+          { type:'user', uuid:'question-'+i, message:{role:'user', content:'统计口径第'+(i+1)+'轮'} },
+          { type:'assistant', uuid:'response-'+i, message:{role:'assistant', content:[{type:'text',text:'示例回复'+i}]} },
+        ]).flat();
+        return { ...detail, history:[...history, { type:'system', subtype:'away_summary', uuid:'auto-1',
+          timestamp:'2026-12-23T10:00:00Z', content:'已自动复核月度退款。' }] };
+      };
+    });
+  }
   await page.getByRole('button', { name: new RegExp(title) }).first().click({ timeout: 6000 });
   const action = (type, key) => page.evaluate(({ sessionId, type, key }) =>
     window.agentDesktop.presentation.action({ sessionId, action: { type, id: key } }), { sessionId: id, type, key });
@@ -516,4 +531,22 @@ test('16 show populated plugin groups with tools initially closed', async ({ pag
   const groups = await page.locator('[data-plugin-group]').evaluateAll(els => els.map(el=>el.dataset.pluginGroup));
   expect(groups).toEqual(['apps','skills','experts','tools'].filter(key=>groups.includes(key)));
   await capture('catalog');
+});
+
+test('17 filter numbered prompts without showing answer excerpts', async ({ page, host }, info) => {
+  const { mobile, action, capture } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', {name:'工作区与结果'}).tap();
+  }
+  await action('select','outline');
+  const panel = page.getByRole('complementary',{name:'会话大纲'});
+  await expect(panel.getByText(/示例回复/)).toHaveCount(0);
+  await expect(panel.getByLabel('搜索提问')).toBeVisible();
+  await panel.getByLabel('搜索提问').fill('第12轮');
+  const entry = panel.getByRole('button',{name:/12.*第12轮/});
+  await expect(entry).toBeVisible();
+  await capture('search');
+  await entry.click();
+  if (!mobile) await expect(entry).toHaveAttribute('aria-current','true');
 });

@@ -2947,6 +2947,9 @@ export function ChatArea({
   homeShortcuts?: HomeShortcutOptions;
   plainConversation?: boolean;
 }) {
+  const [outlineQuery, setOutlineQuery] = React.useState('');
+  const [outlineSelection, setOutlineSelection] = React.useState('');
+  React.useEffect(() => { setOutlineQuery(''); setOutlineSelection(''); }, [sessionId]);
   const [outlineOpen, setOutlineOpen] = React.useState(false);
   const tools = React.useContext(SessionToolsContext);
   const [toolHost, setToolHost] = React.useState<HTMLDivElement | null>(null);
@@ -3427,13 +3430,18 @@ export function ChatArea({
       {tools && openRecap && sessionId && <SessionRecap ref={recapRef} key={sessionId} sessionId={sessionId} automaticRecap={automaticRecap} />}
       {tools?.target && tools.view === 'status' && createPortal(<div className="p-3">{sessionInfo}</div>, tools.target)}
       {tools?.target && tools.view === 'outline' && createPortal(<div className="space-y-1 p-2">
-        {outline.map(item => <button type="button" key={item.messageId} className="block w-full rounded px-2 py-2 text-left text-sm hover:bg-muted" onClick={() => {
-          tools.showConversation();
-          requestAnimationFrame(() => handleJumpToOutlineItem(item.messageId));
-        }}>
-          <span className="block truncate">{item.question || '附件'}</span>
-          {item.answerPreview && <span className="mt-1 line-clamp-2 break-words text-xs text-muted-foreground">{item.answerPreview}</span>}
-        </button>)}
+        {outline.length > 12 && <input type="search" aria-label="搜索提问" placeholder="搜索提问" value={outlineQuery}
+          onChange={event => setOutlineQuery(event.target.value)} className="mb-2 w-full rounded border bg-background px-2 py-1.5 text-xs"/>}
+        {outline.map((item,index) => outline.length > 12 && !item.question.toLowerCase().includes(outlineQuery.trim().toLowerCase()) ? null :
+          <button key={item.messageId} type="button" title={item.question} aria-current={item.messageId === (outlineSelection || outline.at(-1)?.messageId)}
+            className="flex w-full items-center gap-3 rounded px-2 py-2 text-left text-sm hover:bg-muted aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary" onClick={() => {
+              setOutlineSelection(item.messageId);
+              tools.showConversation();
+              requestAnimationFrame(() => handleJumpToOutlineItem(item.messageId));
+            }}>
+            <span className="text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2,'0')}</span>
+            <span className="truncate">{item.question || '附件'}</span>
+          </button>)}
       </div>, tools.target)}
       {sessionId && onInteraction && <SideQuestionPanel draftHandle={sideDraft} key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={tools ? tools.view === 'ask' : sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
     </div>
