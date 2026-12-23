@@ -66,6 +66,14 @@ export function transitionPresentation(state, event) {
   if (event.type === 'restore') return { ...initialPresentationState(), ...event.state, activeOrigin: 'restore', pinnedId: null, autoFollow: true, dirty: false, manualHold: Boolean(event.state.userIntentVersion) };
   const next = { ...state, userIntentVersion: state.userIntentVersion + 1, manualHold: true };
   switch (event.type) {
+    case 'move': {
+      const openedIds = [...state.openedIds];
+      const from = openedIds.indexOf(event.id);
+      const to = openedIds.indexOf(event.target);
+      if (from < 0 || to < 0) return state;
+      openedIds.splice(to, 0, ...openedIds.splice(from, 1));
+      return { ...state, openedIds };
+    }
     case 'select': return { ...next, unreadIds: state.unreadIds?.filter(id => id !== event.id), visible: true, activeId: event.id, activeOrigin: 'manual', pinnedId: state.activeId === event.id ? state.pinnedId : null,
       openedIds: [...new Set([...state.openedIds, event.id])].slice(-32), back: state.activeId === event.id ? state.back : [...state.back, state.activeId].slice(-32) };
     case 'close': return { ...next, visible: false };

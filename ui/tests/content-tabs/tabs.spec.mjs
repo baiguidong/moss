@@ -279,3 +279,29 @@ test('08 hover, middle click and unsaved close cancellation', async ({ page, hos
   await expect(file).toBeVisible();
   await capture('unsaved');
 });
+
+test('09 drag, activate and navigate overflowing tabs', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await action('select','results');
+  const result = page.getByRole('tab', { name:'结果' });
+  const folder = page.getByRole('tab', { name:'工作区' });
+  await result.dragTo(folder);
+  await expect.poll(async () => (await snapshot()).state.openedIds[0]).toBe('results');
+  for (const item of ['outline','recap','status','settings']) await action('select', item);
+  await page.getByLabel('所有标签页').click({ timeout:4000 });
+  await capture('overflow');
+  await page.getByRole('menuitem', { name:'工作区' }).click();
+  await expect(folder).toHaveAttribute('aria-selected','true');
+  await folder.press('Home');
+  await expect(result).toHaveAttribute('aria-selected','true');
+});

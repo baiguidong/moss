@@ -203,7 +203,7 @@ export function createPresentationService({ storageRoot, getSessionRecord, getSe
     },
     async action(id, action) {
       const value = await session(id);
-      if (!action || !['select', 'dismiss', 'close', 'back', 'pin', 'follow', 'dirty'].includes(action.type) || Object.keys(action).some(key => !['type', 'id', 'value'].includes(key))) throw new Error('Invalid presentation action');
+      if (!action || !['move', 'select', 'dismiss', 'close', 'back', 'pin', 'follow', 'dirty'].includes(action.type) || Object.keys(action).some(key => !['type', 'id', 'value'].includes(key) && !(action.type === 'move' && key === 'target'))) throw new Error('Invalid presentation action');
       if (['pin', 'follow', 'dirty'].includes(action.type) && typeof action.value !== 'boolean') throw new Error('Invalid presentation value');
       if (['select', 'dismiss'].includes(action.type) && (typeof action.id !== 'string' || action.id.length > 128)) throw new Error('Invalid resource id');
       if (action.type === 'select' && !['workspace', 'browser', 'results', 'plugins', 'tasks', 'settings', 'ask', 'recap', 'outline', 'status'].includes(action.id) && !/^page:[\w-]{1,100}$/.test(action.id) && !value.resources.has(action.id)) throw new Error('Resource is unavailable');

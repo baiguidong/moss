@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
+import { ChevronDown, FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { toolLabels, toolIcons } from '@/components/session-tools';
 import type { PresentationSnapshot } from '@/types';
@@ -22,6 +22,22 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const state = snapshot?.state;
   const active = conversation?.active ? undefined : state?.activeId;
   const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
+  const list = React.useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = React.useState(false);
+  const order = ids.join('|');
+  const labelFor = (id: string) => id.startsWith('page:') ? '新标签页' : snapshot?.resources.find(item => item.id === id)?.title || toolLabels[id as Tool];
+  React.useLayoutEffect(() => {
+    const node = list.current!;
+    const update = () => {
+      const hasOverflow = node.scrollWidth > node.clientWidth + (overflow ? 31 : 1);
+      setOverflow(hasOverflow);
+      node.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    update();
+    return () => observer.disconnect();
+  }, [order, active, overflow, presentation]);
   const [menu, setMenu] = React.useState<{ id: string; x: number; y: number }>();
   const target = snapshot?.resources.find(item => item.id === menu?.id);
   const dismiss = (keys: string[]) => {
@@ -61,22 +77,42 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         <DropdownMenuItem onSelect={() => dismiss(ids)}>关闭全部标签页</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>}
-    <div role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
+    <div ref={list} onWheel={event => {
+      if (event.deltaY) event.currentTarget.scrollLeft += event.deltaY;
+    }} onKeyDown={event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const tabs = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const i = tabs.indexOf(event.target as HTMLButtonElement);
+      if (i < 0) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+        (i + tabs.length + (event.key === 'ArrowLeft' ? -1 : 1)) % tabs.length;
+      tabs[next].focus();
+      tabs[next].click();
+    }} role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
       {conversation && <button role="tab" aria-selected={conversation.active} onClick={conversation.show}
         className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:text-primary aria-selected:shadow-[inset_0_2px_var(--primary)]">主会话</button>}
       {ids.map(id => {
         const resource = snapshot?.resources.find(item => item.id === id);
-        const label = id.startsWith('page:') ? '新标签页' : resource?.title || toolLabels[id as Tool];
+        const label = labelFor(id);
         if (!label) return null;
         const Icon = id.startsWith('page:') ? toolIcons.browser : toolIcons[id as Tool] || FileText;
-        return <div key={id} onAuxClick={event => {
+        return <div key={id} draggable onDragStart={event => event.dataTransfer.setData('application/x-moss-tab', id)}
+          onDragOver={event => { if (event.dataTransfer.types.includes('application/x-moss-tab')) event.preventDefault(); }}
+          onDrop={event => {
+            const from = event.dataTransfer.getData('application/x-moss-tab');
+            if (!snapshot || !ids.includes(from) || from === id) return;
+            event.preventDefault();
+            const action = { type: 'move', id: from, target: id };
+            void window.agentDesktop.presentation.action({ sessionId: snapshot.sessionId, action });
+          }} onAuxClick={event => {
           if (event.button === 1) { event.preventDefault(); dismiss([id]); }
         }} onContextMenu={event => {
           event.preventDefault();
           const box = event.currentTarget.getBoundingClientRect();
           setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
         }} className={cn('group flex h-full min-w-24 max-w-48 items-center border-r border-border/70 px-1 text-muted-foreground',
-          active === id && 'bg-background text-foreground shadow-[inset_0_2px_var(--primary)]')}>
+          active === id && 'shrink-0 bg-background text-foreground shadow-[inset_0_2px_var(--primary)]')}>
           <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5"
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
@@ -87,6 +123,12 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
       })}
     </div>
     <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>
+    {overflow && <DropdownMenu>
+      <DropdownMenuTrigger asChild><button type="button" className="shrink-0 rounded p-2 hover:bg-muted" aria-label="所有标签页" title="所有标签页"><ChevronDown size={15}/></button></DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="max-h-[70vh] overflow-auto">
+        {ids.map(id => <DropdownMenuItem key={id} onSelect={() => select(id)} className={cn(active === id && 'text-primary')}>{labelFor(id)}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>}
     {!conversation && <button type="button" className="ml-auto shrink-0 rounded p-2 hover:bg-muted" title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>}
   </div>;
   return presentation ? createPortal(bar, presentation) : bar;
