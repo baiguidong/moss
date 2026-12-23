@@ -147,10 +147,14 @@ export interface TraceHostOutputMap {
 export interface TraceHostEventMap {
 }
 export interface CloudStorageHostInputMap {
+  "state.get": { "account"?: string }
+  "state.put": { "account": string; "revision": string; "document": string }
   "status.get": Record<string, never>
   "quota.get": Record<string, never>
   "files.list": { "parentId"?: string | null; "cursor"?: string; "limit"?: number }
   "files.get": { "fileId": string }
+  "streams.open": { "fileId": string; "revision": string }
+  "streams.close": { "streamId": string }
   "folders.create": { "name": string; "parentId"?: string | null }
   "files.update": { "fileId": string; "name"?: string; "parentId"?: string | null }
   "files.delete": { "fileId": string }
@@ -167,10 +171,14 @@ export interface CloudStorageHostInputMap {
   "shares.revoke": { "shareId": string }
 }
 export interface CloudStorageHostOutputMap {
+  "state.get": { "account": string; "revision": string; "document": string }
+  "state.put": { "account": string; "revision": string; "document": string }
   "status.get": CloudStorageStatus
   "quota.get": { "usedBytes": number; "reservedBytes": number; "limitBytes": number }
   "files.list": { "files": Array<CloudFile>; "nextCursor": string | null }
   "files.get": CloudFile
+  "streams.open": { "streamId": string; "url": string }
+  "streams.close": { "ok": true }
   "folders.create": CloudFile
   "files.update": CloudFile
   "files.delete": { "ok": true }

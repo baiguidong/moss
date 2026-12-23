@@ -21,7 +21,7 @@ var schemas embed.FS
 
 // The two dialect files own the ordered migrations. Through is the last
 // source schema version that needs to execute the group.
-const currentSchemaVersion = 15
+const currentSchemaVersion = 16
 
 type migrationStep struct {
 	SQL           string

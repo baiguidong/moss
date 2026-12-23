@@ -41,10 +41,14 @@ Source: `src/*` contract modules. DTO definitions: [generated types](src/generat
 | moss.session-source/v1 / session.export | session-source:read | sessionId* | ui, backend |  |
 | moss.session-source/v1 / session.open | session-source:open | sessionId*, toolUseId | ui, backend |  |
 | moss.trace/v1 / status | trace:capture | {} | ui, backend |  |
+| moss.cloud-storage/v1 / state.get | cloud-storage:read | account | ui, backend |  |
+| moss.cloud-storage/v1 / state.put | cloud-storage:write | account*, revision*, document* | ui, backend |  |
 | moss.cloud-storage/v1 / status.get | cloud-storage:read | {} | ui, backend |  |
 | moss.cloud-storage/v1 / quota.get | cloud-storage:read | {} | ui, backend |  |
 | moss.cloud-storage/v1 / files.list | cloud-storage:read | parentId, cursor, limit | ui, backend |  |
 | moss.cloud-storage/v1 / files.get | cloud-storage:read | fileId* | ui, backend |  |
+| moss.cloud-storage/v1 / streams.open | cloud-storage:read | fileId*, revision* | ui, backend |  |
+| moss.cloud-storage/v1 / streams.close | cloud-storage:read | streamId* | ui, backend |  |
 | moss.cloud-storage/v1 / folders.create | cloud-storage:write | name*, parentId | ui, backend |  |
 | moss.cloud-storage/v1 / files.update | cloud-storage:write | fileId*, name, parentId | ui, backend |  |
 | moss.cloud-storage/v1 / files.delete | cloud-storage:delete | fileId* | ui, backend |  |

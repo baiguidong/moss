@@ -95,3 +95,30 @@ test('Host normalizes public share URLs without exposing login credentials and r
     await expect(host.handle('shares.list',{}, {appId:'drive',instanceId:'default'})).rejects.toMatchObject({code:'SHARING_UNSUPPORTED'})
   } finally {await host.close();await rm(root,{recursive:true,force:true})}
 })
+
+test('app state is bound to host identity and rejects writes after an account switch', async () => {
+  const { CloudStorageHost } = await import('../src/apps/cloud-storage.mjs')
+  const { mkdtemp, rm } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const directory = await mkdtemp(join(tmpdir(),'moss-app-state-'))
+  const urls:string[] = []
+  const host = new CloudStorageHost({
+    directory, getSettings:()=>({enterpriseAccount:{serverUrl:'http://server.test',credentialMode:'password',accessToken:'test-token'}}),
+    resolveConnection:async()=>({serverUrl:'http://server.test',userId:'u',orgId:'o',authToken:'token'}),
+    authorizeApp:async()=>true,
+    fetchImpl:async(url:string,init:RequestInit)=>{
+      urls.push(url)
+      return Response.json(init.body ? JSON.parse(String(init.body)) : {revision:'',document:'{}'})
+    }
+  })
+  try {
+    const context={appId:'moss.player',instanceId:'default'}
+    const client=createCloudStorageClient({request:(_protocol:string,method:string,input:unknown)=>host.handle(method,input,context)} as any)
+    const state=await client.request('state.get',{})
+    await client.request('state.put',state)
+    await expect(client.request('state.put',{...state,account:'wrong'})).rejects.toMatchObject({code:'ACCOUNT_CHANGED'})
+    expect(()=>validateCloudStorageHostInput('state.get',{appId:'other'})).toThrow()
+    expect(urls).toEqual(Array(2).fill('http://server.test/api/v1/cloud-storage/app-state/moss.player'))
+  } finally { await host.close(); await rm(directory,{recursive:true,force:true}) }
+})

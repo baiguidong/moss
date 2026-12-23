@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { cloudMediaStream } from './cloud-media-stream.mjs'
 import { constants, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { open, stat, lstat, realpath, link, unlink } from 'node:fs/promises'
 import path from 'node:path'
@@ -39,6 +40,7 @@ export class CloudStorageHost {
     this.statePath = path.join(directory, 'transfers.json')
     this.tasks = new Map(); this.handles = new Map(); this.running = new Map(); this.cancellations = new Map(); this.requests = new Set()
     this.contexts = new Map(); this.lastStatus = null; this.lastStatusProbe = 0
+    this.streams = new Map()
     this.epoch = 0; this.connectionCache = null; this.closed = false; this.slots = 0
     if (existsSync(this.statePath)) {
       const saved = JSON.parse(readFileSync(this.statePath, 'utf8'))
@@ -88,6 +90,13 @@ export class CloudStorageHost {
     if (this.closed) return
     const current = this.fingerprint()
     if (current !== this.lastSettings) this.invalidate('REMOTE_CONNECTION_CHANGED')
+    for (const [id, stream] of this.streams) {
+      try {
+        if (!stream.expired()) { await this.allowed(stream.context, 'cloud-storage:read'); continue }
+      } catch { /* Permission revoked. */ }
+      stream.close()
+      this.streams.delete(id)
+    }
     for (const [id, running] of [...this.running, ...this.cancellations]) {
       const t = this.tasks.get(id)
       try { await this.allowed(t.context, t.permission) } catch {
@@ -101,6 +110,8 @@ export class CloudStorageHost {
     if (this.contexts.size && Date.now() - this.lastStatusProbe > 30000) await this.status()
   }
   invalidate(reason = 'REMOTE_CONNECTION_CHANGED') {
+    for (const stream of this.streams.values()) stream.close()
+    this.streams.clear()
     this.epoch++; this.connectionCache = null; this.handles.clear()
     for (const [id, controller] of [...this.running, ...this.cancellations]) {
       const t = this.tasks.get(id); if (!terminal(t)) { t.state = 'paused'; t.error = reason; this.changed(t) }; controller.abort()
@@ -199,6 +210,14 @@ export class CloudStorageHost {
     await this.allowed(context, permission)
     this.contexts.set(`${context.appId}/${context.instanceId}`, { appId: context.appId, instanceId: context.instanceId })
     if (method === 'status.get') return this.status()
+    if (method === 'streams.close') {
+      const stream = this.streams.get(input.streamId)
+      if (stream && stream.context.appId === context.appId && stream.context.instanceId === context.instanceId) {
+        stream.close()
+        this.streams.delete(input.streamId)
+      }
+      return { ok: true }
+    }
     if (method === 'transfers.list') {
       const conn = await this.transferAccount(), limit = input.limit ?? 100
       if (!Number.isInteger(limit) || limit < 1 || limit > 200) error('INVALID_INPUT', 'Limit must be 1..200')
@@ -223,6 +242,33 @@ export class CloudStorageHost {
       return this.publicTask(t)
     }
     const conn = await this.connection(), binding = this.binding(conn)
+    if (method === 'streams.open') {
+      const file = await this.request(binding, '/files/' + encodeURIComponent(input.fileId))
+      if (file.kind !== 'file' || file.id !== input.fileId || file.revision !== input.revision ||
+          !Number.isSafeInteger(file.size) || file.size <= 0) error('REVISION_CHANGED', 'Refresh the file list')
+      const stream = await cloudMediaStream(this, {appId:context.appId,instanceId:context.instanceId}, binding, file)
+      try {
+        await this.connection(binding)
+        await this.allowed(context, permission)
+        if (this.streams.size >= 16) error('STREAM_LIMIT', 'Too many open streams')
+        const streamId = randomUUID()
+        this.streams.set(streamId,stream)
+        return {streamId,url:stream.url}
+      } catch (err) { stream.close(); throw err }
+    }
+    if (method === 'state.get' || method === 'state.put') {
+      const account = createHash('sha256').update(JSON.stringify([binding.serverUrl, binding.orgId, binding.userId, context.appId])).digest('hex')
+      if (input.account !== account && (method === 'state.put' || input.account !== undefined)) {
+        error('ACCOUNT_CHANGED', 'Sync belongs to another account')
+      }
+      const path = '/app-state/' + encodeURIComponent(context.appId)
+      const result = method === 'state.get'
+        ? await this.request(binding, path)
+        : await this.json(binding, path, 'PUT', { revision: input.revision, document: input.document })
+      await this.connection(binding)
+      await this.allowed(context, permission)
+      return { account, document: result.document, revision: result.revision }
+    }
     if (method === 'local-files.pick') {
       const selected = await this.pickFiles()
       const files = []

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss · 内容标签与自适应工作区</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#24302b;background:#ecefed;font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-radius:5px;padding:5px 8px}
+button:hover,button:focus-visible{background:var(--hover,#dde6e1)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--a,#19805c)}
+svg{flex:none;display:inline-block;vertical-align:middle}
+#review{padding:14px 2vw;display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;border-bottom:1px solid #d5dcd7;color:#20332a}
+#review b{font-size:15px;font-weight:600;margin-right:10px}
+#review label{display:flex;align-items:center;gap:7px;font-size:13px}
+#review input{accent-color:#188153;max-width:28vw;width:194px}
+#review select{background:#f2f5f3;padding:6px;border-radius:5px;border:0;max-width:86vw}
+#review button{border:1px solid #dce2df}
+#readout{font-variant-numeric:tabular-nums;color:#0e794c;font-size:13px}
+#frame{position:relative;margin:16px auto 0;box-shadow:0 5px 26px #0b372012;overflow:hidden;border-radius:9px}
+#note{margin:12px auto 22px;padding:0 2vw;font-size:13px;color:#4d6056;text-align:center}
+#window{--bg:#fff;--side:#f5f6f5;--panel:#f8f9f8;--ink:#212623;--sub:#626d66;--line:#e3e7e4;--hover:#eef1ef;--tint:#e2f2e9;--a:#117549;--solid:#148256;--error:#b24536;--warn:#a45e12;--code:#34363c;--kw:#94318e;--fn:#265ab1;--str:#11765d;--num:#90531e;--ty:#097485;--ln:#88918c;--cm:#6e7f74;--hl:#eff8f3;background:var(--bg);color:var(--ink);display:flex;transform-origin:0 0;position:absolute;inset:0 auto auto 0;overflow:hidden;user-select:none}
+#window.night{--bg:#181c1b;--panel:#1b201e;--side:#121615;--ink:#e1e7e3;--sub:#a5aea7;--line:#343b38;--hover:#29302d;--tint:#183e30;--a:#71dca9;--solid:#25875b;--error:#f29b8e;--warn:#f2ba69;--code:#e0e6e3;--kw:#e2a3ff;--fn:#9ec2ff;--str:#93d4ae;--num:#efb480;--ty:#67cfd4;--ln:#818e87;--cm:#91a296;--hl:#20352d;color-scheme:dark}
+#window *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#window h2,#window h3,#window p{margin:0}
+.row,.bar,.tab,.item,.titlebar,.tools,.topline,.crumb,.action{display:flex;align-items:center;gap:8px;min-width:0}
+.col{display:flex;flex-direction:column;min-height:0;min-width:0}
+.fill{flex:1;min-height:0;min-width:0}
+.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{overflow:auto}
+.muted,small{color:var(--sub);font-size:12px}
+.fg{color:var(--ink)}
+.positive{color:var(--a)}
+button.selected,.selected{background:var(--tint);color:var(--a)}
+.ico{width:29px;height:29px;padding:0;align-items:center;justify-content:center;color:var(--sub);position:relative;flex:none}
+.badge{padding:0 3px;font:600 10px/15px -apple-system,sans-serif;border-radius:9px;background:var(--solid);color:white;position:absolute;top:-2px;right:-2px;text-align:center;min-width:15px;box-shadow:0 0 0 1px var(--bg)}
+.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--a);flex:none}
+.titlebar{height:40px;padding:0 10px;gap:3px;font-size:13px;font-weight:500;flex:none;border-bottom:1px solid var(--line)}
+.left{background:var(--side);width:214px;flex:none;border-right:1px solid var(--line);font-size:13px}
+.lights{display:flex;gap:7px;margin:0 9px 0 4px}
+.lights i{height:11px;width:11px;border-radius:50%;background:#f66c61}
+.lights i+i{background:#efbc46}.lights i+i+i{background:#57bf6a}
+.brand{display:flex;align-items:center;gap:6px;padding:13px 12px 10px;font-size:17px;font-weight:650}
+.logo{display:inline-grid;place-items:center;width:21px;height:21px;background:var(--tint);border-radius:6px;color:var(--a);font-size:14px;font-weight:800}
+.leftnav{padding:0 9px;gap:2px}
+.leftnav button{height:33px;width:100%;gap:10px;text-align:left}
+.leftnav .group{margin:17px 8px 5px;font-size:12px;color:var(--sub)}
+.leftnav .sub{font-size:13px;padding-left:14px}
+.foot{padding:12px;font-size:13px;border-top:1px solid var(--line)}
+.avatar{width:26px;height:26px;background:var(--tint);color:var(--a);display:grid;place-items:center;border-radius:50%;font-size:12px}
+.chat{position:relative;flex:1;min-width:0}
+.chat .titlebar{justify-content:center}
+.thread{padding:26px clamp(44px,10% - 60px,100px) 13px;position:relative;flex:1;min-height:0}
+.transcript{overflow:auto;line-height:1.8;font-size:14px;gap:18px;flex:1;min-height:0;user-select:text}
+.bubble{align-self:flex-end;padding:10px 14px;background:var(--hover);border-radius:16px 16px 4px 16px;max-width:92%}
+.response{display:grid;gap:12px}
+.filelink{color:var(--a);padding:2px 0;font-size:13px;display:inline-flex;width:max-content;max-width:100%}
+.filelink:hover{text-decoration:underline;background:none}
+.rail{position:absolute;top:44%;transform:translateY(-50%);right:6px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.rail.l{left:6px;right:auto}
+.rail .ico{width:32px;height:32px}
+.ticks{width:20px;display:grid;justify-items:center;gap:10px;margin:3px 0}
+.ticks i{display:block;width:8px;height:1px;background:var(--sub)}
+.ticks i:last-child{background:var(--a);width:16px;height:2px}
+.compose{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 10px 8px;box-shadow:0 2px 10px #00150008;margin-top:14px}
+.compose textarea{width:100%;border:0;background:none;resize:none;outline:none;height:46px;padding:3px;font-size:13px}
+.send{background:var(--solid);color:white;border-radius:50%}
+.compose:focus-within{border-color:var(--a)}
+.editorArea{position:relative;display:flex;flex:1;min-height:0}
+.right{position:relative;border-left:1px solid var(--line);min-height:0;flex:none;container-type:inline-size}
+.divider{position:absolute;top:0;left:-4px;bottom:0;width:8px;cursor:col-resize;z-index:9;touch-action:none;display:grid;align-items:center}
+.divider:hover:before,.divider:focus-within:before,.divider.demo:before{content:'';position:absolute;inset:0 3px;background:var(--a)}
+.divider .ico{transform:translateX(-9px);border:1px solid var(--line);background:var(--bg);border-radius:13px;opacity:0;width:25px;height:38px;box-shadow:0 3px 9px #0001}
+.divider:hover .ico,.divider:focus-within .ico,.divider.demo .ico{opacity:1}
+.tabs{display:flex;align-items:stretch;height:40px;flex:none;gap:2px;padding-right:6px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tabscroll{display:flex;align-items:stretch;min-width:0;overflow-x:auto;scrollbar-width:none!important}
+.tabs .ico{align-self:center}
+.tab{gap:7px;padding:0 9px 0 11px;flex:0 1 auto;max-width:184px;min-width:min(110px,38cqw);font-size:12px;border-right:1px solid var(--line);color:var(--sub);position:relative;cursor:pointer}
+.tab:hover{background:var(--hover)}.tab:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+.tab.active{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:inset 0 2px var(--a)}
+.tab.active:after{content:'';position:absolute;height:1px;bottom:-1px;left:0;right:0;background:var(--bg)}
+.tab .dismiss{padding:0;width:16px;height:18px;justify-content:center;opacity:0;flex:none}
+.tab:is(.active,:hover,:focus-within) .dismiss{opacity:1}.tab:not(:is(.active,:hover,:focus-within)) .dismiss{pointer-events:none}
+.tab .dirty{background:var(--warn)}.tab.active{flex-shrink:0;min-width:96px;max-width:min(184px,49cqw)}.tab:not(.active) .dismiss{position:absolute;right:6px;background:var(--hover)}.tab:not(.active):is(:hover,:focus-within) .dismiss{box-shadow:-5px 0 4px var(--hover)}.tab:not(.active):is(:hover,:focus-within) .dot{visibility:hidden}
+.tab .dot{margin:0 2px}
+.strip{height:37px;display:flex;align-items:center;gap:4px;flex:none;padding:0 9px;font-size:12px;border-bottom:1px solid var(--line)}
+.tree{flex:none;background:var(--panel);border-right:1px solid var(--line);position:relative}
+.tree.solo{width:100%;border-right:0;background:var(--bg)}
+.tree .strip{gap:4px}
+.treeList{padding:6px 6px 15px;font-size:13px;overflow:auto}
+.entry{width:100%;text-align:left;display:flex;align-items:center;gap:6px;padding:0 5px;height:27px;border-radius:4px;color:var(--ink)}
+.entry .dir{color:var(--sub)}
+.entry .mark{margin-left:auto;font-size:10px;color:var(--a);font-weight:600}
+.vert{position:absolute;inset:0 -3px 0 auto;width:6px;cursor:col-resize;z-index:3;touch-action:none}
+.vert:hover{background:var(--a);opacity:.45}
+.crumb{font-size:12px;gap:5px;color:var(--sub)}
+.ts{font-size:10px;color:#4189ce;font-weight:700;width:16px;text-align:center;flex:none;line-height:14px}
+.editor{min-width:0;flex:1;position:relative}
+.code{padding:13px 0;font:13px/22px 'SF Mono',Menlo,Consolas,monospace;color:var(--code);overflow:auto;tab-size:2;user-select:text;white-space:pre;flex:1;outline:none;counter-reset:line}
+.code>div{min-height:22px;min-width:max-content;counter-increment:line;padding-right:20px;position:relative}
+.code>div:before{content:counter(line);text-align:right;display:inline-block;width:29px;margin-right:18px;padding-left:7px;color:var(--ln);user-select:none;font-size:12px}
+.code>div.hot{background:var(--hl);box-shadow:inset 2px 0 var(--a)}
+.code .token.keyword,.code .token.operator{color:var(--kw)}
+.code .token.function,.code .token.property{color:var(--fn)}
+.code .token.string{color:var(--str)}
+.code .token.number,.code .token.boolean{color:var(--num)}
+.code .token.class-name,.code .token.builtin,.code .token.constant{color:var(--ty)}
+.code .token.comment{color:var(--cm)}
+.code .token.punctuation{color:var(--sub)}
+.conflict{background:color-mix(in srgb,var(--warn) 8%,var(--bg));color:var(--warn);padding:9px 11px;font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.conflict button{color:var(--ink);font-size:12px}
+.list{padding:16px 20px;overflow:auto;flex:1;min-width:0}
+.list .item{width:100%;border-bottom:1px solid var(--line);border-radius:0;min-height:43px;gap:11px;font-size:13px;text-align:left;padding:10px 5px;white-space:normal}
+.item time{color:var(--sub);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.label{font-size:12px;color:var(--sub);padding:14px 4px 5px;font-weight:500}
+.list p{line-height:1.85;margin:9px 0 16px!important;user-select:text}
+.list h3{font-size:15px;margin-top:19px!important}
+.progress{height:4px;background:var(--hover);border-radius:4px;overflow:hidden}
+.progress:before{content:'';display:block;height:4px;width:60%;background:var(--a)}
+.menu{position:absolute;min-width:194px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 22px #051a101c;border-radius:8px;z-index:50;padding:5px;font-size:13px;max-height:80%;overflow:auto}
+.menu button{width:100%;height:33px;justify-content:flex-start;gap:10px}
+.menu hr{height:1px;border:0;background:var(--line);margin:4px}
+.menu svg{color:var(--sub)}
+.sheet{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+.sheet th,.sheet td{border:1px solid var(--line);font-weight:400;padding:7px 12px;text-align:right}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet th{background:var(--panel);color:var(--sub)}
+.site{padding:23px 26px;overflow:auto;user-select:text}
+.site .kpi{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.site .chart{display:flex;height:172px;align-items:end;gap:14px;border-bottom:1px solid var(--line);margin:18px 0 7px}
+.chart i{background:var(--solid);flex:1;border-radius:3px 3px 0 0}
+.fullNote{margin:auto;text-align:center;padding:50px 10px;color:var(--sub)}
+.shade{position:absolute;inset:0;background:#081b1830;display:grid;place-items:center;z-index:80}
+.dialog{width:min(390px,90%);border:1px solid var(--line);background:var(--bg);padding:18px;border-radius:8px;box-shadow:0 12px 38px #0002}
+.dialog button{justify-content:center;font-size:13px}
+.reopened{position:absolute;inset:37px auto 0 0;background:var(--bg);width:min(276px,85%);z-index:30;box-shadow:8px 0 28px #0001;border-right:1px solid var(--line)}.tab[data-id=chat]{position:sticky;left:0;z-index:2;background:var(--panel)}.tab[data-id=chat].active{background:var(--bg)}.reopened .tree,.tree.solo{flex:1}.code:focus{box-shadow:inset 2px 0 var(--tint)}.entry .ts{width:20px}
+@container (max-width:420px){.tab{min-width:88px;padding-inline:7px;gap:4px}.strip{gap:1px;padding-inline:6px}.list{padding-inline:12px}.site{padding-inline:12px}}
+@media(max-width:780px){#review{gap:5px;font-size:12px;padding:6px}#note{font-size:12px}#review b{font-size:13px}}
+</style>
+<div id="review">
+<b>Moss · 设计评审</b>
+<label>场景 <select id="scenes" aria-label="评审场景"></select></label>
+<label>内容区 <input id="width" type="range" min="300" max="920" step="1"><span id="readout"></span></label>
+<span class="fill"></span><button id="theme"></button><button id="reset">重置场景</button>
+</div>
+<div id="frame"><div id="window"></div></div>
+<div id="note"></div>
+<script>
+/* ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2026 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2026.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2026 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const icons={"MessageCircle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-circle\" aria-hidden=\"true\"><path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"></path></svg>","FolderOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-open\" aria-hidden=\"true\"><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"></path></svg>","Globe2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-earth\" aria-hidden=\"true\"><path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\"></path><path d=\"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\"></path><path d=\"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"></path><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>","FileCode2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-code-corner\" aria-hidden=\"true\"><path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"m5 16-3 3 3 3\"></path><path d=\"m9 22 3-3-3-3\"></path></svg>","FileText":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg>","ListChecks":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-checks\" aria-hidden=\"true\"><path d=\"M13 5h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 19h8\"></path><path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path></svg>","MessageSquareText":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square-text\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path><path d=\"M7 11h10\"></path><path d=\"M7 15h6\"></path><path d=\"M7 7h8\"></path></svg>","PanelsTopLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panels-top-left\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M9 21V9\"></path></svg>","Sheet":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sheet\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\"></line><line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\"></line><line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\"></line><line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\"></line></svg>","Blocks":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-blocks\" aria-hidden=\"true\"><path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\"></path><rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\"></rect></svg>","ListTree":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-tree\" aria-hidden=\"true\"><path d=\"M8 5h13\"></path><path d=\"M13 12h8\"></path><path d=\"M13 19h8\"></path><path d=\"M3 10a2 2 0 0 0 2 2h3\"></path><path d=\"M3 5v12a2 2 0 0 0 2 2h3\"></path></svg>","History":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-history\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path><path d=\"M12 7v5l4 2\"></path></svg>","Activity":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-activity\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"></path></svg>","Box":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-box\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>","Ellipsis":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ellipsis\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg>","PanelLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panel-left\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M9 3v18\"></path></svg>","ArrowLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>","ArrowRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>","Inbox":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","SquarePen":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-pen\" aria-hidden=\"true\"><path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"></path><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"></path></svg>","FolderKanban":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder-kanban\" aria-hidden=\"true\"><path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z\"></path><path d=\"M8 10v4\"></path><path d=\"M12 10v2\"></path><path d=\"M16 10v6\"></path></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","MessageSquare":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-square\" aria-hidden=\"true\"><path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"></path></svg>","Settings":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>","AtSign":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-at-sign\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8\"></path></svg>","Mic":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-mic\" aria-hidden=\"true\"><path d=\"M12 19v3\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"></rect></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>","ArrowUp":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\"></path><path d=\"M12 19V5\"></path></svg>","FileDiff":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-diff\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M9 10h6\"></path><path d=\"M12 13V7\"></path><path d=\"M9 17h6\"></path></svg>","Bookmark":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bookmark\" aria-hidden=\"true\"><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path></svg>","CheckCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check-check\" aria-hidden=\"true\"><path d=\"M18 6 7 17l-5-5\"></path><path d=\"m22 10-7.5 7.5L13 16\"></path></svg>","CircleDot":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-dot\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\"></circle></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>","Minimize2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minimize2 lucide-minimize-2\" aria-hidden=\"true\"><path d=\"m14 10 7-7\"></path><path d=\"M20 10h-6V4\"></path><path d=\"m3 21 7-7\"></path><path d=\"M4 14h6v6\"></path></svg>","Maximize2":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-maximize2 lucide-maximize-2\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"m21 3-7 7\"></path><path d=\"m3 21 7-7\"></path><path d=\"M9 21H3v-6\"></path></svg>","ChevronRight":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>","Folder":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-folder\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg>","TriangleAlert":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>","Pencil":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>","Save":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-save\" aria-hidden=\"true\"><path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"></path><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"></path><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"></path></svg>","RotateCw":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate-cw\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path></svg>","ChartNoAxesColumn":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-no-axes-column\" aria-hidden=\"true\"><path d=\"M5 21v-6\"></path><path d=\"M12 21V3\"></path><path d=\"M19 21V9\"></path></svg>","Minus":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg>","CircleCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>","Circle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>","Wrench":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wrench\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"></path></svg>","UserRound":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"></circle><path d=\"M20 21a8 8 0 0 0-16 0\"></path></svg>","Hammer":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-hammer\" aria-hidden=\"true\"><path d=\"m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9\"></path><path d=\"m18 15 4-4\"></path><path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\"></path></svg>","RefreshCw":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>","Info":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-info\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg>","CircleAlert":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-alert\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg>","ChevronLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-left\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg>","ExternalLink":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg>","PanelLeftClose":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panel-left-close\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M9 3v18\"></path><path d=\"m16 15-3-3 3-3\"></path></svg>","Copy":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-copy\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg>","Download":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-download\" aria-hidden=\"true\"><path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path></svg>"},files={"code":["<span class=\"token keyword\">import</span> <span class=\"token keyword\">type</span> <span class=\"token punctuation\">{</span> Order<span class=\"token punctuation\">,</span> Refund <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'./types'</span>","<span class=\"token keyword\">import</span> <span class=\"token punctuation\">{</span> inPeriod <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'./period'</span>","","<span class=\"token keyword\">export</span> <span class=\"token keyword\">function</span> <span class=\"token function\">monthlyRevenue</span><span class=\"token punctuation\">(</span>","  orders<span class=\"token operator\">:</span> Order<span class=\"token punctuation\">[</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span>","  refunds<span class=\"token operator\">:</span> Refund<span class=\"token punctuation\">[</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span>","  month<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span><span class=\"token punctuation\">,</span>","<span class=\"token punctuation\">)</span><span class=\"token operator\">:</span> <span class=\"token builtin\">number</span> <span class=\"token punctuation\">{</span>","  <span class=\"token keyword\">let</span> total <span class=\"token operator\">=</span> <span class=\"token number\">0</span>","","  <span class=\"token comment\">// 按支付日期计入订单，跳过已取消的记录</span>","  <span class=\"token keyword\">for</span> <span class=\"token punctuation\">(</span><span class=\"token keyword\">const</span> order <span class=\"token keyword\">of</span> orders<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span>","    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>order<span class=\"token punctuation\">.</span>cancelled<span class=\"token punctuation\">)</span> <span class=\"token keyword\">continue</span>","    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span><span class=\"token operator\">!</span><span class=\"token function\">inPeriod</span><span class=\"token punctuation\">(</span>order<span class=\"token punctuation\">.</span>paidAt<span class=\"token punctuation\">,</span> month<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span> <span class=\"token keyword\">continue</span>","","    total <span class=\"token operator\">+=</span> order<span class=\"token punctuation\">.</span>amount","  <span class=\"token punctuation\">}</span>","","  <span class=\"token comment\">// 跨月退款只在实际发生月份扣除</span>","  <span class=\"token keyword\">for</span> <span class=\"token punctuation\">(</span><span class=\"token keyword\">const</span> refund <span class=\"token keyword\">of</span> refunds<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span>","    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span><span class=\"token operator\">!</span><span class=\"token function\">inPeriod</span><span class=\"token punctuation\">(</span>refund<span class=\"token punctuation\">.</span>refundedAt<span class=\"token punctuation\">,</span> month<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span> <span class=\"token keyword\">continue</span>","","    total <span class=\"token operator\">-=</span> refund<span class=\"token punctuation\">.</span>amount","  <span class=\"token punctuation\">}</span>","","  <span class=\"token keyword\">return</span> total","<span class=\"token punctuation\">}</span>","","<span class=\"token keyword\">export</span> <span class=\"token keyword\">function</span> <span class=\"token function\">formatRevenue</span><span class=\"token punctuation\">(</span>cents<span class=\"token operator\">:</span> <span class=\"token builtin\">number</span><span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span>","  <span class=\"token keyword\">return</span> <span class=\"token punctuation\">(</span>cents <span class=\"token operator\">/</span> <span class=\"token number\">100</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span><span class=\"token function\">toFixed</span><span class=\"token punctuation\">(</span><span class=\"token number\">2</span><span class=\"token punctuation\">)</span>","<span class=\"token punctuation\">}</span>"],"test":["<span class=\"token keyword\">import</span> <span class=\"token punctuation\">{</span> expect<span class=\"token punctuation\">,</span> test <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'bun:test'</span>","<span class=\"token keyword\">import</span> <span class=\"token punctuation\">{</span> monthlyRevenue <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'../src/domain/revenue'</span>","","<span class=\"token function\">test</span><span class=\"token punctuation\">(</span><span class=\"token string\">'跨月退款按发生月份计入'</span><span class=\"token punctuation\">,</span> <span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span> <span class=\"token operator\">=></span> <span class=\"token punctuation\">{</span>","  <span class=\"token keyword\">const</span> orders <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">{</span>","    paidAt<span class=\"token operator\">:</span> <span class=\"token string\">'2026-11-15'</span><span class=\"token punctuation\">,</span>","    amount<span class=\"token operator\">:</span> <span class=\"token number\">10000</span><span class=\"token punctuation\">,</span>","    cancelled<span class=\"token operator\">:</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">,</span>","  <span class=\"token punctuation\">}</span><span class=\"token punctuation\">]</span>","  <span class=\"token keyword\">const</span> refunds <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">{</span>","    refundedAt<span class=\"token operator\">:</span> <span class=\"token string\">'2026-12-02'</span><span class=\"token punctuation\">,</span>","    amount<span class=\"token operator\">:</span> <span class=\"token number\">10000</span><span class=\"token punctuation\">,</span>","  <span class=\"token punctuation\">}</span><span class=\"token punctuation\">]</span>","","  <span class=\"token keyword\">const</span> <span class=\"token function-variable function\">sales</span> <span class=\"token operator\">=</span> <span class=\"token punctuation\">(</span>month<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span><span class=\"token punctuation\">)</span> <span class=\"token operator\">=></span>","    <span class=\"token function\">monthlyRevenue</span><span class=\"token punctuation\">(</span>orders<span class=\"token punctuation\">,</span> refunds<span class=\"token punctuation\">,</span> month<span class=\"token punctuation\">)</span>","","  <span class=\"token function\">expect</span><span class=\"token punctuation\">(</span><span class=\"token function\">sales</span><span class=\"token punctuation\">(</span><span class=\"token string\">'2026-11'</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span><span class=\"token function\">toBe</span><span class=\"token punctuation\">(</span><span class=\"token number\">10000</span><span class=\"token punctuation\">)</span>","  <span class=\"token function\">expect</span><span class=\"token punctuation\">(</span><span class=\"token function\">sales</span><span class=\"token punctuation\">(</span><span class=\"token string\">'2026-12'</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span><span class=\"token function\">toBe</span><span class=\"token punctuation\">(</span><span class=\"token operator\">-</span><span class=\"token number\">10000</span><span class=\"token punctuation\">)</span>","<span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span>"],"date":["<span class=\"token keyword\">export</span> <span class=\"token keyword\">function</span> <span class=\"token function\">inPeriod</span><span class=\"token punctuation\">(</span>","  date<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span><span class=\"token punctuation\">,</span> month<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span><span class=\"token punctuation\">,</span>","<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span>","  <span class=\"token keyword\">return</span> date<span class=\"token punctuation\">.</span><span class=\"token function\">slice</span><span class=\"token punctuation\">(</span><span class=\"token number\">0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">7</span><span class=\"token punctuation\">)</span> <span class=\"token operator\">===</span> month","<span class=\"token punctuation\">}</span>"],"model":["<span class=\"token keyword\">export</span> <span class=\"token keyword\">interface</span> <span class=\"token class-name\">Order</span> <span class=\"token punctuation\">{</span>","  amount<span class=\"token operator\">:</span> <span class=\"token builtin\">number</span>","  cancelled<span class=\"token operator\">:</span> <span class=\"token builtin\">boolean</span>","  paidAt<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span>","<span class=\"token punctuation\">}</span>","","<span class=\"token keyword\">export</span> <span class=\"token keyword\">interface</span> <span class=\"token class-name\">Refund</span> <span class=\"token punctuation\">{</span>","  amount<span class=\"token operator\">:</span> <span class=\"token builtin\">number</span>","  refundedAt<span class=\"token operator\">:</span> <span class=\"token builtin\">string</span>","<span class=\"token punctuation\">}</span>"],"chart":["<span class=\"token keyword\">import</span> <span class=\"token punctuation\">{</span> formatRevenue <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'../domain/revenue'</span>","","<span class=\"token keyword\">export</span> <span class=\"token keyword\">function</span> <span class=\"token function\">Trend</span><span class=\"token punctuation\">(</span><span class=\"token punctuation\">{</span> cents <span class=\"token punctuation\">}</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span> cents<span class=\"token operator\">:</span> <span class=\"token builtin\">number</span> <span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span>","  <span class=\"token keyword\">return</span> <span class=\"token function\">formatRevenue</span><span class=\"token punctuation\">(</span>cents<span class=\"token punctuation\">)</span>","<span class=\"token punctuation\">}</span>"],"app":["<span class=\"token keyword\">export</span> <span class=\"token punctuation\">{</span> monthlyRevenue <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'./domain/revenue'</span>","<span class=\"token keyword\">export</span> <span class=\"token punctuation\">{</span> Trend <span class=\"token punctuation\">}</span> <span class=\"token keyword\">from</span> <span class=\"token string\">'./components/Trend'</span>"]};
+const $ = id => document.getElementById(id);
+const W=$('window'), range=$('width'), picker=$('scenes');
+const scenes=[
+ ['01-code','宽栏 · 文件树与编辑器',850,'code','向右拖动会话分隔线，低于 700 px 时收起目录。向左拖回 760 px，文件树自动恢复。也可以用上方滑杆试试。'],
+ ['02-compact','窄栏 · 继续编辑',528,'code','同一个文件保持在前台。点编辑器左上角的文件树图标临时找文件，选中后自动收起。'],
+ ['03-focus','最大化 · 深色',850,'code','最大化仍保留一排标签和文件树。按 Esc 复原，分栏宽度和编辑位置保持不变。'],
+ ['04-folder','工作区 · 目录与操作',392,'folder','点击源文件，直接打开文件标签。保存版本、历史版本和刷新收在目录右侧的更多菜单。'],
+ ['05-web','网页 · 独立标签',688,'web','网页直接占用一个内容标签。加号新建空白页，右键点击浏览器图标可切换网页。'],
+ ['06-menu','标签 · 右键菜单',702,'code','右键可独立打开支持的内容或批量关闭。只在未保存时请求确认。'],
+ ['07-more','标签 · 溢出列表',475,'code','向下箭头仅在溢出时显示。滚轮横移或拖动标签，选中项自动滚入视野。'],
+ ['08-single','窄窗 · 单层标签',560,'code','主会话固定在第一位。选择主会话即可继续对话。此场景按桌面极窄窗口绘制。'],
+ ['09-conflict','文件 · 外部更新',810,'code','草稿保留在编辑器中。发生冲突时才出现处理入口。'],
+ ['10-tasks','会话任务',462,'tasks','点任务查看负责人和依赖。图标角标表示任务总数，进度行表示已完成数。'],
+ ['11-results','结果与交付物',482,'results','点击交付物打开独立标签，同一文件只保留一条记录。'],
+ ['12-ask','侧问',466,'ask','侧问草稿独立保留。切到其他标签再回来，草稿仍在。'],
+ ['13-sheet','表格预览',700,'sheet','表格使用右侧全部宽度，文件名只在标签中出现。'],
+ ['14-plugins','插件',468,'plugins','按类型分组。点击分组标题可折叠，具体能力按需展开。'],
+ ['15-outline','会话大纲',468,'outline','选中提问定位到主会话。长对话才显示搜索。'],
+ ['16-recap','会话回顾',490,'recap','已有回顾直接阅读，重新生成由用户发起。'],
+ ['17-status','会话状态',448,'status','运行信息直接展示，技术信息按需展开。'],
+ ['18-build','构建与调试',490,'build','运行中置顶。失败记录直接显示错误原因，其他记录点开查看。'],
+ ['19-fold','收起与恢复',750,'code','悬停分隔线显示箭头。点按收起，再点边缘箭头恢复原页。拖动分隔线只改变宽度。'],
+ ['20-peek','窄栏 · 临时文件树',470,'code','选文件后回到单栏编辑。按 Esc 取消选择，保留原始编辑位置。'],
+ ['21-batch','批量关闭确认',780,'code','只列出未保存文件。确认前不关闭任何标签，取消后恢复原状态。']
+];
+picker.innerHTML=scenes.map((s,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+'　'+s[1]+'</option>').join('');
+const icon=(name,n=16)=>icons[name].replace('<svg ','<svg width="'+n+'" height="'+n+'" ');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const control=(act,name,label,extra='',tail='')=>'<button type="button" class="ico '+extra+'" data-act="'+act+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+icon(name)+tail+'</button>';
+const cmd=(act,label,ic='',cl='')=>'<button class="'+cl+'" data-act="'+act+'">'+(ic?icon(ic,15):'')+label+'</button>';
+const labels={chat:['主会话','MessageCircle'],folder:['工作区','FolderOpen'],web:['销售看板','Globe2'],docweb:['接口文档','Globe2'],code:['revenue.ts','FileCode2'],test:['revenue.test.ts','FileCode2'],date:['period.ts','FileCode2'],model:['types.ts','FileCode2'],chart:['Trend.tsx','FileCode2'],app:['index.ts','FileCode2'],readme:['README.md','FileText'],tasks:['会话任务','ListChecks'],ask:['侧问','MessageSquareText'],results:['结果','PanelsTopLeft'],sheet:['月度销售额.xlsx','Sheet'],plugins:['插件','Blocks'],outline:['会话大纲','ListTree'],recap:['会话回顾','History'],status:['会话状态','Activity'],build:['构建与调试','Box'],report:['口径说明.md','FileText']};
+let S,scale=1,drag=null;
+const isWeb=id=>labels[id]?.[1]==='Globe2';
+const file=id=>files[id]!==undefined;
+const kind=id=>file(id)?'<span class="ts">'+(id==='chart'?'TSX':'TS')+'</span>':icon(labels[id][1],15);
+const width=()=>S.full||S.single?S.win:S.width;
+const chatActive=()=>!S.full&&(!S.single||S.active==='chat');
+function setup(i){
+ const [key,title,w,active,note]=scenes[i];
+ S={i,key,width:w,win:i===7?560:1500,height:i===7?740:808,single:i===7,full:i===2,dark:i===2,active,order:['folder','code','web','test'],recent:[active, ...['code','folder'].filter(x=>x!==active)],docked:w>=760,tree:214,manual:false,fold:false,expanded:new Set(['src','domain','components','tests']),peek:i===19,notes:{},positions:{},dirty:new Set(i===8?['code']:i===20?['code','test']:[]),unread:new Set(['test']),search:false,conflict:i===8,theme:i===2,menu:null,prompt:'',draft:'',disabled:false,blank:0,details:new Set(),auto:i===0};
+ if(i===6||i===7) S.order=['folder','web','docweb','test','sheet','tasks','ask','code','results'];
+ if(!S.order.includes(active)) S.order=['folder','code',active,'web'];
+ if(i===7) S.order=['chat','folder','code','web'];
+ if(active==='web')S.order=['folder','code','web','docweb'];
+ if(i===19)S.order=['folder','code','web'];
+ if(i===3)S.order=['folder','code'];
+ if(i===20)S.dialog='batch';
+ picker.value=i;range.disabled=S.full||S.single;range.value=w;
+ $('note').textContent=note;
+ paint(false);
+ if(i===3) menu('treeMenu');
+ if(i===5) menu('context','code');
+ if(i===6) menu('tabs');
+}
+function rail(){
+ const tools=['folder','web','tasks','results','ask'];
+ if(S.active==='build')tools.push('build');
+ const counts={web:S.order.filter(isWeb).length,tasks:5,results:3};
+ return '<div class="rail">'+tools.map(id=>control('go:'+id,labels[id][1],id==='web'?'浏览器':labels[id][0],!S.fold&&(S.active===id||id==='web'&&isWeb(S.active))?'selected':'',counts[id]?'<span class="badge">'+counts[id]+'</span>':'')).join('')+control('other','Ellipsis','更多')+'</div>';
+}
+function sidebar(){
+ return '<aside class="left col"><div class="titlebar"><div class="lights"><i></i><i></i><i></i></div>'+control('pass','PanelLeft','会话侧栏')+control('pass','ArrowLeft','后退')+control('pass','ArrowRight','前进')+'</div><div class="brand"><span class="logo">M</span>moss<span class="fill"></span>'+control('pass','Inbox','待处理与消息中心')+control('pass','Search','搜索会话')+'</div><div class="col leftnav fill">'+cmd('pass','新会话','SquarePen')+cmd('pass','项目','FolderKanban')+cmd('go:plugins','插件','Blocks')+cmd('other','更多','Ellipsis')+'<div class="group row">最近项目<span class="fill"></span>'+icon('Plus',14)+'</div>'+cmd('go:folder','sales-console','FolderOpen')+cmd('go:code','修正月度销售额','MessageSquare','sub selected')+cmd('go:test','补齐边界测试','MessageSquare','sub')+cmd('go:web','销售看板预览','MessageSquare','sub')+'<div class="group">最近会话</div>'+cmd('go:report','统一报表统计口径')+cmd('go:sheet','复核本月数据')+cmd('go:results','整理导出文件')+'</div><div class="foot row"><span class="avatar">林</span>林澈<span class="fill"></span>'+icon('Settings',16)+'</div></aside>';
+}
+function composer(ask=false){
+ return '<div class="compose"><textarea aria-label="'+(ask?'侧问':'会话')+'草稿" id="'+(ask?'draft':'prompt')+'" placeholder="'+(ask?'想了解什么？':'继续输入，使用 @ 引用文件')+'">'+esc(ask?S.draft:S.prompt)+'</textarea><div class="row">'+(ask?'<small>独立回答，不改变主任务</small>':control('pass','Plus','添加附件')+control('pass','AtSign','引用')+control('pass','Mic','语音输入'))+'<span class="fill"></span>'+(ask?'':'<small>默认</small>'+icon('ChevronDown',13))+control('pass','ArrowUp','发送','send')+'</div></div>';
+}
+function chat(){
+ return '<section class="chat col">'+(S.single?'':'<div class="titlebar">修正月度销售额</div>')+'<div class="thread col"><div class="rail l">'+control('pass','Search','会话搜索')+control('go:test','FileDiff','本轮改动')+control('pass','Bookmark','收藏')+'<div class="ticks"><i></i><i></i><i></i><i></i><i></i></div></div><div class="transcript col"><div class="bubble">销售看板里的退款好像重复扣了，帮我核对一下月度销售额。</div><div class="response"><div class="row muted">'+icon('CheckCheck')+'已检查 3 个文件</div><p>重复扣款出现在月度汇总里。订单金额已经扣过退款，报表又减了一次。</p><p>我把计算统一到了订单明细。现在每笔退款只扣一次，已取消的订单不计入销售额。</p>'+cmd('go:code','revenue.ts','FileCode2','filelink')+'</div><div class="bubble">再检查一下全额退款和跨月的情况。</div><div class="response"><p>全额退款后净额为 0。跨月退款按退款发生日入账，我正在补这两种情况的测试。</p>'+cmd('go:test','revenue.test.ts','FileCode2','filelink')+cmd('go:tasks','已完成 3/5 项','CircleDot','filelink')+'</div></div>'+composer()+rail()+'</div></section>';
+}
+function tabs(){
+ return '<div class="tabs"><div class="tabscroll" role="tablist" aria-label="已打开的内容">'+S.order.map(id=>{
+ const label=labels[id][0],locked=id==='chat';
+ const sign=S.dirty.has(id)?'<i class="dot dirty" title="未保存"></i>':S.unread.has(id)&&S.active!==id?'<i class="dot" title="有更新"></i>':'';
+ return '<div role="tab" tabindex="0" aria-selected="'+(S.active===id)+'" draggable="'+!locked+'" class="tab '+(S.active===id?'active':'')+'" data-id="'+id+'" data-act="go:'+id+'" title="'+esc(label)+'">'+kind(id)+'<span class="cut">'+esc(label)+'</span>'+sign+(locked?'':'<button class="dismiss" data-act="close:'+id+'" aria-label="关闭 '+esc(label)+'">'+icon('X',13)+'</button>')+'</div>';
+ }).join('')+'</div>'+control('new','Plus','新建网页')+'<span class="fill"></span>'+control('tabs','ChevronDown','所有标签页','overflow')+(S.single?'':control('full',S.full?'Minimize2':'Maximize2',S.full?'恢复分栏':'最大化'))+'</div>';
+}
+const entries=[['public',0],['src',0],['components',1],['chart',2],['domain',1],['date',2],['code',2],['model',2],['app',1],['tests',0],['test',1],['readme',0]];
+const pathOf={chart:'src / components',date:'src / domain',code:'src / domain',model:'src / domain',app:'src',test:'tests'};
+function tree(solo=false){
+ const tw=Math.min(width()-501,S.tree);
+ let parents=[];
+ return '<div class="tree col '+(solo?'solo':'')+'" style="width:'+(solo?'100%':tw+'px')+'"><div class="strip">'+cmd('pass','sales-console','FolderOpen','cut')+'<span class="fill"></span>'+control('search','Search','搜索文件')+control('treeMenu','Ellipsis','更多工作区操作')+'</div>'+(S.search?'<input class="strip" id="filter" aria-label="搜索文件" value="'+esc(S.filter||'')+'" placeholder="搜索文件" style="background:var(--bg);border:1px solid var(--line)">':'')+'<div class="treeList">'+entries.map(([id,level])=>{
+ parents=parents.slice(0,level);
+ const dir=!labels[id],expanded=S.expanded.has(id);
+ const parentClosed=parents.some(p=>!S.expanded.has(p));
+ if(dir)parents.push(id);
+ if(parentClosed)return '';
+ const name=dir?id:labels[id][0];
+ return '<button data-act="'+(dir?'dir:':'go:')+id+'" class="entry '+(S.active===id?'selected':'')+'" style="padding-left:'+(level*15+4)+'px">'+(dir?icon(expanded?'ChevronDown':'ChevronRight',13)+icon(expanded?'FolderOpen':'Folder',15):'<span style="width:13px;flex:none"></span>'+kind(id))+'<span class="cut">'+name+'</span>'+(id==='code'||id==='test'?'<span class="mark" title="已修改">M</span>':'')+'</button>';
+ }).join('')+'</div>'+(solo?'':'<div class="vert" data-drag="tree" title="调整文件树宽度"></div>')+'</div>';
+}
+function editor(id){
+ const path=pathOf[id];
+ const msg=S.conflict&&id==='code'?'<div class="conflict">'+icon('TriangleAlert')+'磁盘文件已更新，草稿已保留。'+cmd('diff','查看差异')+cmd('load','加载新版本')+cmd('keep','保留当前修改')+'</div>':'';
+ return '<div class="editorArea">'+(S.docked&&!S.manual?tree():'')+'<div class="editor col"><div class="strip">'+control('toggleTree','PanelLeft',S.docked&&!S.manual?'隐藏文件树':'显示文件树')+'<span class="crumb cut fill" title="'+path+'">'+path.split(' / ').join(' '+icon('ChevronRight',12)+' ')+'</span>'+control('edit','Pencil','编辑')+control('save','Save','保存')+control('fileMenu','Ellipsis','文件操作')+'</div>'+msg+'<div class="code" id="source" aria-label="代码预览">'+files[id].map((l,k)=>'<div class="'+(id==='code'&&k===13?'hot':'')+'">'+(l||' ')+'</div>').join('')+'</div></div>'+(S.peek?'<div class="reopened col">'+tree(true)+'</div>':'')+'</div>';
+}
+
+function website(id){
+ const blank=id.startsWith('new'),url=S.notes[id]||(blank?'':id==='web'?'localhost:5173/sales':'localhost:5173/reference');
+ const bar='<div class="strip">'+control('pass','ArrowLeft','后退')+control('pass','ArrowRight','前进')+control('pass','RotateCw','刷新')+'<input id="address" style="border:0;border-radius:6px;background:var(--hover);padding:4px 9px;min-width:0;flex:1" aria-label="地址" placeholder="搜索或输入网址" value="'+esc(url)+'">'+control('webMenu','Ellipsis','浏览器操作')+'</div>';
+ if(blank)return bar+'<div class="fullNote">'+icon('Globe2',32)+'</div>';
+ if(id==='docweb')return bar+'<div class="list"><h3>数据接口</h3><p>GET /reports/monthly</p><p>金额单位为分。退款按实际发生时间纳入本月统计。</p></div>';
+ return bar+'<div class="site"><div class="row muted">'+icon('ChartNoAxesColumn')+' 晴川零售　 /　经营分析</div><div style="margin:32px 0 22px" class="row"><h2 class="fill" style="font-size:21px">月度销售额</h2><small>2026 年 7 至 12 月</small></div><div class="row" style="gap:32px;flex-wrap:wrap">'+['本月净销售额|¥ 184,200','订单数|1,842','退款率|2.1%'].map(x=>'<div><small>'+x.split('|')[0]+'</small><div class="kpi">'+x.split('|')[1]+'</div></div>').join('')+'</div><div class="chart">'+[57,64,60,73,84,96].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div><div class="row muted" style="justify-content:space-around">'+[7,8,9,10,11,12].map(n=>'<span>'+n+' 月</span>').join('')+'</div><div class="label" style="margin-top:24px">最近三个月</div>'+sheet(false)+'</div>';
+}
+function sheet(full){
+ const rows=[['月份','销售额','退款','净销售额'],['7 月','112,360','2,990','109,370'],['8 月','125,100','2,280','122,820'],['9 月','117,860','2,740','115,120'],['10 月','143,400','3,200','140,200'],['11 月','164,340','3,160','161,180'],['12 月','188,200','4,000','184,200']];
+ return (full?'<div class="strip">'+cmd('pass','编辑','Pencil')+'<span class="fill"></span>'+control('pass','Minus','缩小')+'100%'+control('pass','Plus','放大')+control('fileMenu','Ellipsis','文件操作')+'</div>':'')+'<div class="scroll"><table class="sheet">'+rows.map((r,i)=>!full&&i&&i<4?'':'<tr>'+r.map(c=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table></div>';
+}
+const expand=(id,label,info,ic,tail='',opened=false)=>cmd('detail:'+id,'<span class="fill">'+label+'</span>'+(tail?'<time>'+tail+'</time>':'')+icon(S.details.has(id)!==opened?'ChevronDown':'ChevronRight',14),ic,'item')+(S.details.has(id)!==opened?'<div class="muted" style="padding:10px 10px 12px 32px;white-space:pre-line">'+info+'</div>':'');
+function content(id){
+ if(file(id))return editor(id);
+ if(isWeb(id))return website(id);
+ if(id==='folder')return tree(true);
+ if(id==='chat')return chat();
+ if(id==='sheet')return sheet(true);
+ if(id==='ask')return '<div class="list col" style="gap:14px"><div class="bubble">全额退款会不会算作负销售额？</div><p>如果销售和退款在同一个月，这笔订单的净额就是 0。跨月退款会冲减退款发生月的销售额。</p><div class="bubble">能举个例子吗？</div><p>11 月支付 100 元，12 月整单退回。11 月记入 100 元，12 月扣除 100 元。两个月合计为 0 元。</p><div class="fill"></div>'+composer(true)+'</div>';
+ let inner='';
+ if(id==='tasks') inner='<div class="row" style="margin:6px 4px 16px"><span class="muted">已完成 3/5</span><div class="progress fill"></div></div>'+['核对订单和退款字段','定位重复扣款逻辑','统一月度净额计算','补充跨月退款测试','复核并导出月报'].map((t,i)=>expand('t'+i,'<span class="'+(i===3?'positive':i<3?'muted':'')+'">'+t+'</span>',i===3?'负责人　测试助手<br>依赖　统一月度净额计算':'负责人　Moss',i<3?'CircleCheck':i===3?'CircleDot':'Circle')).join('');
+ if(id==='results') inner='<div class="label">今天</div>'+[['sheet','月度销售额.xlsx','10:26'],['report','口径说明.md','10:15'],['test','revenue.test.ts','10:08']].map(([file,name,time])=>cmd('go:'+file,name+'<time>'+time+'</time>',labels[file][1],'item')).join('');
+ if(id==='plugins')inner=expand('apps','App','Moss 浏览器<br>数据看板','Blocks','2',true)+expand('skills','技能','电子表格<br>文档处理<br>代码审查','Wrench','3',true)+expand('expert','专家','财务分析','UserRound','1')+expand('tools','工具','文件读取、查找、编辑等工具','Hammer','36');
+ if(id==='outline')inner=['核对月报中的订单数量','检查取消订单','统一报表统计口径','排查重复扣款','检查全额退款与跨月退款'].map((q,i)=>cmd('jump:'+i,'<small>0'+(i+1)+'</small>　'+q,'','item '+(i===4?'selected':''))).join('');
+ if(id==='recap')inner='<div class="row muted">12 月 23 日 10:26<span class="fill"></span>'+cmd('pass','重新生成','RefreshCw')+'</div><p>月度销售额偏低的原因已定位。汇总时减去了已经从订单净额扣除的退款。</p><h3>已完成</h3><p>统一净额计算，排除了取消订单。核对了 7 至 12 月数据。</p><h3>待完成</h3><p>验证跨月退款的入账规则，复核报表后导出。</p>';
+ if(id==='status')inner=[['运行状态','执行中'],['当前模型','GPT-5.5'],['运行时长','3 分 25 秒'],['上下文使用','60%']].map(([a,b])=>'<div class="item">'+a+'<time>'+b+'</time></div>').join('')+'<div class="progress" style="margin:8px 3px 16px"></div>'+expand('tokens','Token 用量','输入　24,315　输出　3,100','ChartNoAxesColumn')+expand('bg','后台任务','运行单元测试','ListChecks')+expand('details','会话详情','项目　sales-console','Info');
+ if(id==='build')inner='<div class="item positive">'+icon('CircleDot')+' 构建销售看板<span class="fill"></span>'+cmd('pass','取消')+'</div>'+expand('failed','<span style="color:var(--error)">验证失败</span>','跨月退款用例未通过。期望 12 月扣减 100 元，实际扣减 200 元。','CircleAlert','10:18',true)+expand('ok','已完成构建','生成 sales-console 应用包','CircleCheck','10:15');
+ if(id==='report'||id==='readme')inner='<div class="row">'+cmd('pass','编辑','Pencil')+'<span class="fill"></span>'+control('fileMenu','Ellipsis','更多')+'</div><h3>销售额计算</h3><p>销售额按支付日计入，退款按实际退款日扣减。取消订单不计入销售额。</p><h3>月结核对</h3><p>对比订单明细、退款流水和报表汇总。确保同笔退款只入账一次。</p>';
+ return '<div class="list">'+inner+'</div>';
+}
+function dialog(){
+ if(!S.dialog)return '';
+ const batch=S.dialog==='batch',diff=S.dialog==='diff';
+ return '<div class="shade"><div class="dialog" role="dialog"><h3>'+(diff?'磁盘版本与当前草稿':batch?'关闭前保存修改？':'保留当前修改？')+'</h3><div style="margin:14px 0">'+(diff?'<pre style="color:var(--error)">− total -= order.refund</pre><pre class="positive">+ total -= refund.amount</pre>':[...S.dirty].map(id=>'<div class="item">'+kind(id)+labels[id][0]+'</div>').join(''))+'</div><div class="row" style="justify-content:flex-end">'+cmd('cancel','取消')+cmd('discard',diff?'加载新版本':'放弃修改')+cmd('saveall',diff?'保留当前修改':'保存','', 'selected')+'</div></div></div>';
+}
+
+function fit(){
+ const raw=document.body.classList.contains('raw');
+ scale=raw?1:Math.min((innerWidth-24)/S.win,Math.max(430,innerHeight-$('review').offsetHeight-76)/S.height,1.2);
+ const f=$('frame');
+ f.style.width=S.win*scale+'px';f.style.height=S.height*scale+'px';
+ W.style.transform='scale('+scale+')';
+}
+function paint(keep=true){
+ const before=$('source');
+ const treeList=W.querySelector('.treeList');
+ if(keep&&treeList)S.treeTop=treeList.scrollTop;
+ const sel=getSelection(),mark=node=>{
+  const route=[];
+  while(node&&node!==before){route.unshift([...node.parentNode.childNodes].indexOf(node));node=node.parentNode}
+  return route;
+ };
+ if(keep&&before&&before.contains(sel.anchorNode)&&before.contains(sel.focusNode)){
+  (S.carets??={})[before.dataset.name]=[mark(sel.anchorNode),sel.anchorOffset,mark(sel.focusNode),sel.focusOffset];
+ }
+ if(keep&&before)S.positions[before.dataset.name]=[before.scrollTop,before.scrollLeft];
+ if(keep&&$('draft'))S.draft=$('draft').value;
+ if(keep&&$('prompt'))S.prompt=$('prompt').value;
+ const w=width();
+ if(S.full&&!S.original)S.original={docked:S.docked};if(!S.full&&S.original){S.docked=S.original.docked;S.original=null} if(w>=760)S.docked=true;
+ if(w<700)S.docked=false;
+ if(S.docked&&!S.manual)S.peek=false;
+ if(S.single&&!S.order.includes('chat'))S.order.unshift('chat');
+ if(!S.single)S.order=S.order.filter(x=>x!=='chat');
+ S.menu=null;
+ W.className=S.dark?'night':'';
+ W.style.width=S.win+'px';W.style.height=S.height+'px';
+ const handle='<div class="divider '+(S.i===18?'demo':'')+'" data-drag="outer">'+control('fold',S.fold?'ChevronLeft':'ChevronRight',S.fold?'恢复右栏':'收起右栏')+'</div>';
+ W.innerHTML=(S.single||S.full?'':sidebar()+chat())+'<section class="right col" style="width:'+(S.fold?0:w)+'px">'+(!S.full&&!S.single?handle:'')+(S.fold?'':tabs()+content(S.active))+'</section>'+dialog();
+ const t=W.querySelector('.tabscroll'),of=W.querySelector('.overflow');
+ if(t){
+ of.style.display='none';
+ if(t.scrollWidth>t.clientWidth+1)of.style.display='inline-flex';
+ const active=t.querySelector('.active');
+ if(active)t.scrollLeft=Math.max(0,active.offsetLeft+active.offsetWidth-t.offsetLeft-t.clientWidth);
+ t.onwheel=e=>{if(t.scrollWidth>t.clientWidth){t.scrollLeft+=e.deltaY+e.deltaX;e.preventDefault()}};
+ }
+ if($('source')){
+ const el=$('source');el.dataset.name=S.active;const pos=S.positions[S.active]||[0,0];
+ if(S.notes[S.active]!=null)el.innerHTML=S.notes[S.active];
+ if(S.editId===S.active)el.contentEditable='plaintext-only';
+ if(S.carets?.[S.active]&&!S.dialog&&!S.peek){
+   const [a,x,b,y]=S.carets[S.active],resolve=arr=>arr.reduce((n,i)=>n?.childNodes[i],el);
+   if(resolve(a)&&resolve(b)&&document.activeElement!==range)sel.setBaseAndExtent(resolve(a),x,resolve(b),y);
+ }
+ el.scrollTop=pos[0];el.scrollLeft=pos[1];
+ el.oninput=()=>{
+   S.dirty.add(S.active);S.notes[S.active]=el.innerHTML;
+   const t=W.querySelector('.tab.active');
+   if(!t.querySelector('.dirty'))t.querySelector('.dismiss').insertAdjacentHTML('beforebegin','<i class="dot dirty" title="未保存"></i>');
+ };
+ }
+ if($('filter')){
+   $('filter').oninput=e=>{
+     S.filter=e.target.value;
+     W.querySelectorAll('.entry').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(S.filter.toLowerCase())?'':'none');
+   };
+   $('filter').dispatchEvent(new Event('input'));
+ }
+ if(W.querySelector('.treeList'))W.querySelector('.treeList').scrollTop=S.treeTop||0;
+ range.disabled=S.full||S.single||S.fold;
+ range.value=S.width;
+ $('readout').textContent=S.fold?'已收起':w+' px'+(file(S.active)?' · '+(S.docked&&!S.manual?'双栏':'单栏'):'');
+ $('theme').textContent=S.dark?'浅色':'深色';fit();
+}
+function openTab(id,rail=false){
+ if(id==='web'&&rail){
+   if(isWeb(S.active)&&!S.fold){action('fold');return}
+   id=S.recent.find(x=>isWeb(x)&&S.order.includes(x))||S.order.find(isWeb);
+   if(!id){action('new');return}
+ }
+ if(rail&&id===S.active&&!S.fold&&!S.single){action('fold');return}
+ if(!S.order.includes(id))S.order.push(id);
+ S.active=id;S.unread.delete(id);S.fold=false;S.peek=false;
+ S.recent=[id,...S.recent.filter(t=>t!==id)];
+ paint();
+}
+function closeTabs(ids,force=false){
+ ids=ids.filter(id=>id!=='chat');
+ if(!force&&ids.some(id=>S.dirty.has(id))){S.pending=ids;S.dialog='batch';paint();return}
+ S.order=S.order.filter(t=>!ids.includes(t));S.recent=S.recent.filter(t=>S.order.includes(t));
+ if(!S.order.includes(S.active)){S.active=S.recent[0]||S.order.at(-1);if(!S.active){S.full=false;S.active='folder';S.fold=true}}
+ paint();
+}
+function menu(type,id=S.active,ev){
+ W.querySelector('.menu')?.remove();
+ const m=document.createElement('div');m.className='menu';m.setAttribute('role','menu');
+ const option=(act,label,ic)=>cmd(act,label,ic);
+ let anchor=W.querySelector('[data-act="'+type+'"]');
+ if(type==='tabs'||type==='webs'){
+ m.innerHTML=S.order.filter(k=>type==='tabs'||isWeb(k)).map(k=>'<div class="row">'+cmd('go:'+k,esc(labels[k][0]),labels[k][1],(k===S.active?'selected ':'')+'fill')+(k==='chat'?'':control('close:'+k,'X','关闭标签页'))+'</div>').join('')||(option('new','新建网页','Plus'));
+ }else if(type==='context'){
+ anchor=W.querySelector('.tab[data-id="'+id+'"]');
+ m.innerHTML=(file(id)||['sheet','report','readme'].includes(id)?option('pass','在独立窗口打开','ExternalLink')+'<hr>':'')+option('close:'+id,'关闭当前标签页','X')+option('others:'+id,'关闭其他标签页','PanelLeftClose')+option('all','关闭全部标签页','PanelsTopLeft');
+ }else if(type==='other'){
+ m.innerHTML=['plugins','outline','recap','status','build'].map(k=>option('go:'+k,labels[k][0],labels[k][1])).join('')+'<hr>'+option('pass','会话设置','Settings');
+ }else if(type==='treeMenu'){
+ m.innerHTML=option('pass','保存版本','Save')+option('pass','历史版本','History')+'<hr>'+option('pass','刷新','RefreshCw');
+ }else if(type==='webMenu')m.innerHTML=option('pass','在系统浏览器中打开','ExternalLink')+option('pass','开发者工具','Wrench');
+ else m.innerHTML=option('pass','复制路径','Copy')+option('pass','在文件夹中显示','FolderOpen')+option('pass','使用系统应用打开','ExternalLink')+option('pass','下载','Download');
+ W.appendChild(m);
+ const start=W.getBoundingClientRect(),r=anchor?.getBoundingClientRect()||start;
+ const x=ev?(ev.clientX-start.left)/scale:(r.right-start.left)/scale-(type==='context'?52:m.offsetWidth);
+ const y=ev?(ev.clientY-start.top)/scale:(r.bottom-start.top)/scale+3;
+ m.style.left=Math.max(6,Math.min(S.win-m.offsetWidth-8,x))+'px';
+ m.style.top=Math.max(6,Math.min(S.height-m.offsetHeight-8,y))+'px';
+}
+function action(a,rail=false){
+ const [task,id]=a.split(':');
+ switch(task){
+ case 'go':openTab(id,rail);return;
+ case 'new':{const key='new'+(++S.blank);labels[key]=['新标签页','Globe2'];openTab(key);$('address')?.focus();return}
+ case 'close':closeTabs([id]);return;
+ case 'all':closeTabs(S.order);return;
+ case 'others':closeTabs(S.order.filter(t=>t!==id));return;
+ case 'fold':S.fold=!S.fold;if(!S.order.length)S.order=['folder'];break;
+ case 'full':S.full=!S.full;break;
+ case 'dir':S.expanded.has(id)?S.expanded.delete(id):S.expanded.add(id);break;
+ case 'search':S.search=!S.search;break;
+ case 'toggleTree':if(S.docked)S.manual=!S.manual;else S.peek=!S.peek;break;
+ case 'webMenu':case 'fileMenu':case 'treeMenu':case 'tabs':case 'other':menu(task);return;
+ case 'edit':S.editId=S.active;$('source').contentEditable='plaintext-only';$('source').focus();return;
+ case 'save':if(S.conflict&&S.active==='code'){S.dialog='diff';break} S.dirty.delete(S.active);S.editId=null;break;
+ case 'detail':S.details.has(id)?S.details.delete(id):S.details.add(id);break;
+ case 'jump':if(S.full)S.full=false;if(S.single)openTab('chat');else paint();W.querySelector('.transcript')?.scrollTo({top:+id>2?500:0});return;
+ case 'diff':case 'load':S.dialog='diff';break;
+ case 'keep':S.conflict=false;break;
+ case 'cancel':S.dialog=null;break;
+ case 'discard':case 'saveall':{
+ const d=S.dialog;S.dialog=null;
+ if(d==='batch'){const ids=S.pending||S.order;ids.forEach(t=>{S.dirty.delete(t);if(task==='discard'){delete S.notes[t];delete S.carets?.[t]}});closeTabs(ids,true);return}
+ if(task==='discard'){delete S.notes.code;delete S.carets?.code;getSelection().removeAllRanges();S.dirty.delete('code')}S.conflict=false;break;
+ }
+ default:$('note').textContent='此项为界面示意。评审稿只模拟本地交互，不会修改真实文件或发送消息。';return;
+ }
+ paint();if(task==='search')$('filter')?.focus();
+}
+W.onclick=e=>{
+ if(S.dialog&&!e.target.closest('.dialog'))return;
+ if(S.peek&&!e.target.closest('.reopened')&&!e.target.closest('.menu')){S.peek=false;paint();return}
+ const b=e.target.closest('[data-act]');
+ W.querySelector('.menu')?.remove();
+ if(b)action(b.dataset.act,!!b.closest('.rail'));
+};
+W.oncontextmenu=e=>{
+ const t=e.target.closest('.tab');
+ if(t&&t.dataset.id!=='chat'){e.preventDefault();menu('context',t.dataset.id,e)}
+ else if(e.target.closest('.rail [data-act="go:web"]')){e.preventDefault();menu('webs',null,e)}
+};
+W.onauxclick=e=>{const t=e.target.closest('.tab');if(t&&e.button===1)closeTabs([t.dataset.id])};
+W.onkeydown=e=>{
+ if(e.key==='Enter'&&e.target.id==='address'){S.notes[S.active]=e.target.value;labels[S.active][0]=e.target.value.split('/').filter(Boolean)[0]||'新标签页';paint()}
+ if(e.target.matches('.tab')&&(e.key==='Enter'||e.key===' '))openTab(e.target.dataset.id);
+};
+let from;
+W.ondragstart=e=>{from=e.target.closest('.tab')?.dataset.id};
+W.ondragover=e=>{if(from&&e.target.closest('.tab'))e.preventDefault()};
+W.ondrop=e=>{
+ const to=e.target.closest('.tab')?.dataset.id;
+ if(from&&to&&to!=='chat'&&from!=='chat'){
+ e.preventDefault();const order=S.order;order.splice(order.indexOf(to),0,order.splice(order.indexOf(from),1)[0]);from=null;paint()
+ }
+};
+W.onpointerdown=e=>{
+ const d=e.target.closest('[data-drag]');
+ if(!d||e.target.closest('button'))return;
+ e.preventDefault();drag={x:e.clientX,kind:d.dataset.drag,w:S.width,t:S.tree};
+};
+window.onpointermove=e=>{
+ if(!drag)return;
+ const delta=Math.round((e.clientX-drag.x)/scale);
+ if(drag.kind==='tree')S.tree=Math.min(280,Math.max(180,drag.t+delta),width()-501);
+ else{S.fold=false;S.width=Math.max(300,Math.min(920,drag.w-delta))}
+ paint();
+};
+window.onpointerup=window.onpointercancel=()=>drag=null;
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(W.querySelector('.menu'))W.querySelector('.menu').remove();
+ else if(S.dialog){S.dialog=null;paint()}
+ else if(S.peek){S.peek=false;paint()}
+ else if(S.full){S.full=false;paint()}
+});
+picker.onchange=()=>setup(+picker.value);
+range.oninput=()=>{S.width=+range.value;paint()};
+$('theme').onclick=()=>{S.dark=!S.dark;paint()};
+$('reset').onclick=()=>setup(S.i);
+window.onresize=fit;
+setup(0);
+
+</script>
+</html>

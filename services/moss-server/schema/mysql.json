@@ -331,5 +331,13 @@
         "sql": "CREATE INDEX session_shares_expiry_idx ON session_shares(expiresAt)"
       }
     ]
+  },
+  {
+    "through": 15,
+    "steps": [
+      {
+        "sql": "CREATE TABLE IF NOT EXISTS cloud_app_state (\n    orgId VARCHAR(128) NOT NULL, ownerUserId VARCHAR(128) NOT NULL,\n    appId VARCHAR(128) NOT NULL, revision VARCHAR(36) NOT NULL, document MEDIUMTEXT NOT NULL,\n    PRIMARY KEY(orgId,ownerUserId,appId)\n  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
+      }
+    ]
   }
 ]

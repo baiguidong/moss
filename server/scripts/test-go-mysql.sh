@@ -19,7 +19,7 @@ for i in $(seq 1 90); do
   if docker exec "$db" sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -uparity -e "SELECT 1" parity' >/dev/null 2>&1; then break; fi
   sleep 1
 done
-for version in $(seq 1 13); do
+for version in $(seq 1 15); do
   echo "CREATE DATABASE moss_upgrade_v$version; GRANT ALL ON moss_upgrade_v$version.* TO 'parity'@'%';"
 done | docker exec -i "$db" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot'
 docker cp "$binary" "$db:/tmp/schema.test"

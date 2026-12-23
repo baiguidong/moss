@@ -10,10 +10,15 @@ const share = record({ id, fileId: id, name, size: count, url: { ...text(16384),
 export const cloudTypes = { CloudFile: file, CloudTransfer: transfer, CloudShare: share, CloudStorageStatus: status }
 const read = (input, output) => method('cloud-storage:read', input, output)
 const write = (input, output) => method('cloud-storage:write', input, output)
+const state = record({ account: text(64), revision: { type:'string', maxLength:36 }, document: {type:'string',maxLength:131072} })
 export const cloudContracts = { 'moss.cloud-storage/v1': { types: 'CloudStorage', methods: {
+  'state.get': read(record({account:text(64)},[]), state),
+  'state.put': write(state, state),
   'status.get': read(empty, status), 'quota.get': read(empty, record({ usedBytes: count, reservedBytes: count, limitBytes: count })),
   'files.list': read(record({ parentId: nullable(id), ...page }, []), record({ files: array(file), nextCursor: cursor })),
   'files.get': read(record({ fileId: id }), file),
+  'streams.open': read(record({fileId:id, revision:id}), record({streamId:id,url:text(256)})),
+  'streams.close': read(record({streamId:id}), record({ok:{const:true}})),
   'folders.create': write(record({ name, parentId: nullable(id) }, ['name']), file),
   'files.update': write(record({ fileId: id, name, parentId: nullable(id) }, ['fileId']), file),
   'files.delete': method('cloud-storage:delete', record({ fileId: id }), record({ ok: { const: true } })),

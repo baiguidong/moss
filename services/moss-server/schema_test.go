@@ -38,7 +38,7 @@ func verifyHistoricalSchemas(t *testing.T, driver string, fixture func(*testing.
 	if err := json.Unmarshal(raw, &groups); err != nil {
 		t.Fatal(err)
 	}
-	for previous := 1; previous <= 13; previous++ {
+	for previous := 1; previous < currentSchemaVersion; previous++ {
 		t.Run(fmt.Sprint(previous), func(t *testing.T) {
 			db, err := openDatabase(fixture(t, previous))
 			if err != nil {

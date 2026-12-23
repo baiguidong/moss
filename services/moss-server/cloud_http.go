@@ -123,6 +123,8 @@ func (s control) cloudRequest(w http.ResponseWriter, r *http.Request, a *accessC
 	status := 200
 	parts := strings.Split(strings.TrimPrefix(path, "/"), "/")
 	switch {
+	case len(parts) == 2 && parts[0] == "app-state" && (r.Method == "GET" || r.Method == "PUT"):
+		result, err = s.cloudAppState(r, a, parts[1], check)
 	case path == "/uploads" && r.Method == "POST":
 		f, e := readCloudBody(r, "name", "size", "parentId", "requestKey")
 		if e != nil {
