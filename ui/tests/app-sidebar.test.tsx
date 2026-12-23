@@ -129,12 +129,12 @@ describe('app sidebar pending work', () => {
   test('shows one icon after the computer selector with a count badge', () => {
     for (const collapsed of [false, true]) {
       const html = renderSidebar({ pendingCount: 2, collapsed });
-      expect(html.match(/title="待处理"/g)).toHaveLength(1);
+      expect(html.match(/title="待处理与消息中心"/g)).toHaveLength(1);
       expect(html).not.toContain('按会话状态筛选');
       expect(html).toContain('aria-label="待处理，2 项"');
       expect(html).toContain('>2</span>');
-      expect(html.indexOf('aria-label="选择工作电脑"')).toBeLessThan(html.indexOf('title="待处理"'));
-      expect(html.indexOf('title="待处理"')).toBeLessThan(html.indexOf('title="搜索会话"'));
+      expect(html.indexOf('aria-label="选择工作电脑"')).toBeLessThan(html.indexOf('title="待处理与消息中心"'));
+      expect(html.indexOf('title="待处理与消息中心"')).toBeLessThan(html.indexOf('title="搜索会话"'));
     }
     expect(renderSidebar({ pendingCount: 0 })).not.toContain('aria-label="待处理，0 项"');
     expect(renderSidebar({ pendingCount: 100 })).toContain('>99+</span>');

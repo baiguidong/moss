@@ -32,8 +32,9 @@ test('renders loaded expert and App plugins as cards', () => {
   expect(html).toContain('data-session-plugins');
   expect(html).toContain('演示专家');
   expect(html).toContain('演示 App');
-  expect(html).toContain('>专家</h2>');
-  expect(html).toContain('>App</h2>');
+  expect(html).toContain('data-plugin-group="experts"');
+  expect(html).toContain('data-plugin-group="apps"');
+  expect(html.indexOf('data-plugin-group="apps"')).toBeLessThan(html.indexOf('data-plugin-group="experts"'));
 });
 
 test('renders the model resource snapshot in a responsive tool card grid', () => {
@@ -67,5 +68,5 @@ test('renders the model resource snapshot for skills', () => {
   />);
 
   expect(html).toContain('writing-helper');
-  expect(html).toContain('>技能</h2>');
+  expect(html).toContain('data-plugin-group="skills"');
 });

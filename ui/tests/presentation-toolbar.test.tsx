@@ -53,7 +53,8 @@ test('promotes views with content into the main tab row', () => {
 
   expect(html).toContain('aria-label="结果 1 项"');
   expect(html).toContain('aria-label="浏览器"');
-  expect(html).toContain('aria-label="右栏更多操作"');
+  expect(html).not.toContain('aria-label="右栏更多操作"');
+  expect(html).not.toContain('返回上一个内容');
 });
 
 test('shows the plugin view only when the session has loaded plugins', () => {

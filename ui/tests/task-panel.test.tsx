@@ -72,11 +72,11 @@ test('task panel auto-switches to session tasks when they are available', () => 
   expect(html.indexOf('内容导航测试')).toBeLessThan(html.indexOf('aria-label="会话任务"'));
   expect(html).not.toContain('已打开文档预览');
   expect(html).toContain('data-session-tasks');
-  expect(html).toContain('2 项');
+  expect(html).toContain('已完成 0/2');
   expect(html).toContain('正在实现任务展示');
   expect(html).toContain('实现任务展示');
-  expect(html).toContain('@moss');
-  expect(html).toContain('阻塞于 #1');
+  expect(html).toContain('负责人　moss');
+  expect(html).toContain('依赖　实现任务展示');
 });
 
 test('browser toolbar exposes a fullscreen command', () => {
