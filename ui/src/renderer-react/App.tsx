@@ -4136,6 +4136,7 @@ export default function App() {
                 width={sessionPanel.rightWidth}
                 alwaysShowToggle={layout.rightExpanded}
                 toggleLabel={layout.rightExpanded ? '恢复分栏' : undefined}
+                toggleDirection={layout.rightExpanded ? 'right' : 'left'}
               />}
               {!combined && contentTabs}
               <div className="relative min-h-0 flex-1">
