@@ -42,6 +42,7 @@ import {
   setCachedSettingsForSource,
   setSessionSettingsCache,
 } from './settingsCache.js'
+import { copySettingsForLoad } from './settingsDepth.js'
 import { type SettingsJson, SettingsSchema } from './types.js'
 import {
   filterSettingsForLoad,
@@ -210,10 +211,11 @@ function parseSettingsFileUncached(path: string): {
       return { settings: {}, errors: [] }
     }
 
-    const data = clone(safeParseJSON(content, false))
-
-    // Filter a private copy. The JSON parser caches the original document.
-    const warnings = filterSettingsForLoad(data, path)
+    const { data, warnings: depthWarnings } = copySettingsForLoad(
+      safeParseJSON(content, false),
+      path,
+    )
+    const warnings = depthWarnings.concat(filterSettingsForLoad(data, path))
 
     const result = SettingsSchema().safeParse(data)
 
@@ -485,7 +487,7 @@ export function updateSettingsForSource(
           }
         }
         if (rawData && typeof rawData === 'object') {
-          existingSettings = clone(rawData) as SettingsJson
+          existingSettings = copySettingsForLoad(rawData, filePath).data as SettingsJson
           logForDebugging(
             `Using raw settings from ${filePath} to preserve unparsed fields`,
           )

@@ -10,7 +10,7 @@ export function formatPrintSettingsErrors(errors: readonly ValidationError[]): s
   const sources = new Map<string, ValidationError[]>()
   for (const error of errors) {
     if (!error.file || error.mcpErrorMetadata) continue
-    if (error.severity === 'warning' && !error.ruleWarning) continue
+    if (error.severity === 'warning' && !error.ruleWarning && !error.depthWarning) continue
     const group = sources.get(error.file)
     if (group) group.push(error)
     else sources.set(error.file, [error])

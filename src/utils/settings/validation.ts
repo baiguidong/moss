@@ -55,6 +55,8 @@ export type ValidationError = {
   fileRejected?: boolean
   /** A valid permission rule with a surprising match pattern. */
   ruleWarning?: boolean
+  /** One or more nested settings were omitted before schema validation. */
+  depthWarning?: boolean
   /** Relative file path */
   file?: string
   /** Field path in dot notation */
