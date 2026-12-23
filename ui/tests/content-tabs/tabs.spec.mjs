@@ -20,6 +20,14 @@ async function session(page, host, info) {
   await writeFile(join(workspace, 'revenue.ts'), 'export const revenue = 42');
   const id = await page.evaluate(async args => (await window.agentDesktop.createSession(args)).summary.id,
     { title, workspace, agentMode: 'local' });
+  if (info.title.startsWith('13 ')) {
+    const folder = join(host.home, 'tasks', id);
+    await mkdir(folder, {recursive:true});
+    for (const task of [
+      { id:'1', subject:'检查订单', status:'completed', blockedBy:[] },
+      { id:'2', subject:'验证退款', status:'in_progress', owner:'测试助手', blockedBy:['1'] },
+    ]) await writeFile(join(folder, task.id + '.json'), JSON.stringify(task));
+  }
   await page.reload();
   await page.getByRole('button', { name: new RegExp(title) }).first().click({ timeout: 6000 });
   const action = (type, key) => page.evaluate(({ sessionId, type, key }) =>
@@ -382,4 +390,26 @@ test('26 resize without collapsing and restore by edge', async ({ page, host }, 
   await page.getByLabel('恢复内容区').click({timeout:3000});
   await expect(handle).toHaveAttribute('aria-valuenow',width);
   await expect(page.getByRole('tab', { name:'工作区' })).toBeVisible();
+});
+
+test('13 open tasks after a browser and inspect dependencies', async ({ page, host }, info) => {
+  const { mobile, capture, action } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+  } else {
+    await action('select','workspace');
+    await page.getByLabel('新建网页').click();
+    await expect(page.getByRole('textbox',{name:/网址或 localhost/})).toBeVisible();
+  }
+  if (mobile) {
+    await page.getByLabel('切换右侧视图').tap();
+    await page.getByRole('menuitemradio', {name:/会话任务/}).tap({timeout:4000});
+  } else await page.getByRole('button',{name:/会话任务 2 项/}).first().click({timeout:4000});
+  await expect(page.getByText('已完成 1/2')).toBeVisible();
+  await page.getByText('验证退款',{exact:true}).click();
+  await expect(page.getByText(/负责人.*测试助手/)).toBeVisible();
+  await expect(page.getByText(/依赖.*检查订单/)).toBeVisible();
+  await expect(page.getByRole('textbox',{name:/网址或 localhost/})).toHaveCount(0);
+  await capture('tasks');
 });

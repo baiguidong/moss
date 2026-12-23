@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   CheckCircle2,
+  ChevronRight,
   Circle,
   CircleDot,
   Cloud,
@@ -15,7 +16,6 @@ import {
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { WorkspaceSplit } from '@/components/presentation/workspace-split';
 import { BrowserPanel } from "@/components/browser-panel";
 import { FileTree } from "@/components/file-tree";
@@ -86,12 +86,11 @@ export function SessionTasks({
 
   return (
     <section className="min-h-0 flex-1 overflow-y-auto p-3" aria-label="会话任务" data-session-tasks>
-      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
-        <span className="text-sm font-medium text-foreground">{projectName ? "项目任务" : "会话任务"}</span>
-        <Badge variant="default">{tasks.length} 项</Badge>
-        <span className="ml-auto">{taskCounts.in_progress} 进行中 · {taskCounts.pending} 待处理 · {taskCounts.completed} 已完成</span>
+      <div className="mb-2 flex items-center gap-3 text-xs text-muted-foreground" title={projectName || undefined}>
+        <span>已完成 {taskCounts.completed}/{tasks.length}</span>
+        <progress aria-label="任务进度" className="h-1 min-w-0 flex-1 accent-primary" value={taskCounts.completed} max={tasks.length || 1} />
       </div>
-      <div className="space-y-1.5">
+      <div className="divide-y divide-border/60">
         {tasks.length > 0 ? tasks.map((task) => {
           const meta = taskStatusMeta[task.status];
           const Icon = meta.icon;
@@ -103,34 +102,19 @@ export function SessionTasks({
           const title = showOriginal ? `${displayText}\n${task.subject}` : displayText;
 
           return (
-            <div
-              key={task.id}
-              className={cn("flex gap-2 rounded-md border px-2 py-2", meta.rowClassName)}
-            >
-              <Icon className={cn("mt-0.5 h-3.5 w-3.5 shrink-0", meta.iconClassName)} />
-              <div className="min-w-0 flex-1">
-                <div
-                  className={cn(
-                    "line-clamp-2 whitespace-pre-line break-words text-xs leading-4 text-foreground",
-                    task.status === "in_progress" && "font-medium",
-                    task.status === "completed" && "text-muted-foreground line-through",
-                  )}
-                >
-                  {title}
-                </div>
-                {task.owner || task.blockedBy.length > 0 ? (
-                  <div className="mt-1 flex flex-wrap gap-1 text-[10px] text-muted-foreground">
-                    {task.owner ? <span>@{task.owner}</span> : null}
-                    {task.blockedBy.length > 0 ? (
-                      <span>阻塞于 #{task.blockedBy.join(", #")}</span>
-                    ) : null}
-                  </div>
-                ) : null}
+            <details key={task.id} className="group py-2 text-xs">
+              <summary className="flex cursor-pointer list-none items-start gap-2 py-1">
+                <Icon aria-label={meta.label} className={cn("mt-0.5 size-3.5 shrink-0", meta.iconClassName)} />
+                <span className={cn("min-w-0 flex-1 whitespace-pre-line break-words",
+                  task.status === "in_progress" && "text-primary", task.status === "completed" && "text-muted-foreground")}>{title}</span>
+                <ChevronRight className="size-3.5 shrink-0 text-muted-foreground group-open:rotate-90" />
+              </summary>
+              <div className="space-y-1 break-words pl-6 pt-1 text-muted-foreground">
+                <p>状态　{meta.label}</p>
+                {task.owner && <p>负责人　{task.owner}</p>}
+                {task.blockedBy.length > 0 && <p>依赖　{task.blockedBy.map(id => tasks.find(item => item.id === id)?.subject || '#' + id).join('、')}</p>}
               </div>
-              <span className="shrink-0 self-start rounded border border-border/55 bg-background/55 px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                {meta.label}
-              </span>
-            </div>
+            </details>
           );
         }) : (
           <div className="rounded-md border border-dashed border-border/60 px-2 py-2 text-center text-[11px] text-muted-foreground">
