@@ -47,7 +47,7 @@ export function PanelResizeHandle({ onBeginResize, onToggle, onRestoreSplit, wid
     }}>
     {onToggle && <button aria-label={title} type="button" title={title} onPointerDown={event => event.stopPropagation()}
       onKeyDown={event => event.stopPropagation()} onClick={onToggle}
-      className={`absolute -right-4 top-1/2 z-10 flex h-9 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-background shadow-sm ${alwaysShowToggle ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100'}`}>
+      className={`absolute -right-5 top-1/2 z-10 flex h-9 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-background shadow-sm ${alwaysShowToggle ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100'}`}>
       <Toggle size={14}/>
     </button>}
   </div>;
