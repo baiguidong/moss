@@ -305,3 +305,27 @@ test('09 drag, activate and navigate overflowing tabs', async ({ page, host }, i
   await folder.press('Home');
   await expect(result).toHaveAttribute('aria-selected','true');
 });
+
+test('11 embedded browser uses one address row', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.getByLabel('新建网页').click();
+  await expect(page.getByRole('textbox', { name:/网址或 localhost/ })).toBeFocused();
+  await expect(page.getByLabel('浏览器标签页')).toHaveCount(0);
+  await expect(page.getByLabel('全屏', {exact:true})).toHaveCount(0);
+  await page.getByLabel('浏览器操作').click();
+  await expect(page.getByRole('menuitem', {name:'在系统浏览器中打开'})).toBeVisible();
+  await capture('browser-menu');
+  await page.keyboard.press('Escape');
+  await page.getByRole('tab', { name:'工作区' }).click();
+  await expect(page.getByText('revenue.ts', {exact:true})).toBeVisible();
+});

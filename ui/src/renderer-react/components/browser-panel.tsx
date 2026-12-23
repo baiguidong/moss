@@ -34,6 +34,9 @@ import type {
   BrowserTabState,
 } from "@/types";
 
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Ellipsis } from 'lucide-react';
+
 const DEFAULT_URL = "about:blank";
 const FALLBACK_SESSION_KEY = "__global__";
 const pendingAuthNavigationIds = new Set<string>();
@@ -95,7 +98,7 @@ export function openBrowserPanelUrl(
   });
 }
 
-type BrowserPanelProps = { sessionId?: string | null; tabId?: string; visible?: boolean; onReady?: () => void };
+type BrowserPanelProps = { embedded?: boolean; sessionId?: string | null; tabId?: string; visible?: boolean; onReady?: () => void };
 
 export function BrowserPanel({ visible = true, onReady, ...props }: BrowserPanelProps) {
   const ready = visible ? onReady : undefined;
@@ -103,7 +106,7 @@ export function BrowserPanel({ visible = true, onReady, ...props }: BrowserPanel
   return <DesktopBrowserPanel {...props} visible={visible} onReady={ready} />;
 }
 
-function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPanelProps) {
+function DesktopBrowserPanel({ embedded, sessionId, tabId, visible, onReady }: BrowserPanelProps) {
   const cloud = isWebUI();
   const sessionKey = sessionId || FALLBACK_SESSION_KEY;
   const hostRef = React.useRef<HTMLDivElement | null>(null);
@@ -342,7 +345,7 @@ function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPane
       "moss-no-drag flex min-h-0 flex-1 flex-col bg-background",
       isFullscreen && "fixed inset-x-0 bottom-0 top-9 z-[70]",
     )}>
-      <div className="flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1">
+      {!embedded && <div className="flex h-9 shrink-0 items-end gap-1 border-b border-border/80 bg-muted/35 px-1.5 pt-1">
         <div className="flex min-w-0 flex-1 items-end gap-0.5 overflow-x-auto" role="tablist" aria-label="浏览器标签页">
           {state?.tabs.map((tab) => {
             const isActive = tab.id === activeTab?.id;
@@ -388,7 +391,7 @@ function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPane
         >
           <Plus className="h-3.5 w-3.5" />
         </button>
-      </div>
+      </div>}
 
       <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border/80 bg-background px-1.5">
         <button
@@ -459,6 +462,19 @@ function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPane
             )}
           />
         </form>
+        {embedded ? <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="rounded p-1.5 hover:bg-muted" type="button" aria-label="浏览器操作" title="浏览器操作"><Ellipsis size={16}/></button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem disabled={!activeTab || activeTab.url === DEFAULT_URL}
+              onSelect={() => void openActiveTabInSystemBrowser()}><ExternalLink size={14}/>在系统浏览器中打开</DropdownMenuItem>
+            {!cloud && <DropdownMenuItem disabled={!tabTarget}
+              onSelect={() => tabTarget && void applyState(window.agentDesktop.browser.toggleDevTools(tabTarget))}>
+              <Braces size={14}/>{activeTab?.devToolsOpen ? '关闭开发者工具' : '打开开发者工具'}
+            </DropdownMenuItem>}
+          </DropdownMenuContent>
+        </DropdownMenu> : <>
         {!cloud && <button
           type="button"
           disabled={!activeTab || (activeTab.url === DEFAULT_URL && !activeTab.isNativeBlank)}
@@ -497,6 +513,7 @@ function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPane
         >
           {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
         </button>
+        </>}
       </div>
 
       {commandError ? (
