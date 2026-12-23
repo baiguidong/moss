@@ -130,3 +130,26 @@ test('05 create separate blank pages and focus the address', async ({ page, host
   await expect(page.getByRole('tab', { name: '新标签页' })).toHaveCount(2);
   await capture('blank');
 });
+
+test('06 maximize and restore the same content and split width', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  const bar = page.getByRole('tablist', { name: '已打开的内容' }).locator('..');
+  const width = () => bar.evaluate(el => el.clientWidth);
+  const before = await width();
+  await page.getByLabel('最大化内容').click();
+  await expect.poll(width).toBeGreaterThan(before + 100);
+  await capture('maximized');
+  await page.keyboard.press('Escape');
+  await expect.poll(width).toBe(before);
+  await expect(page.getByRole('tab', { name: '工作区', selected: true })).toBeVisible();
+});

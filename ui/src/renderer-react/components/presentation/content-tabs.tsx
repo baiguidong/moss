@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { FileText, Plus, X } from 'lucide-react';
+import { FileText, Maximize2, Minimize2, Plus, X } from 'lucide-react';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { toolLabels, toolIcons } from '@/components/session-tools';
 import type { PresentationSnapshot } from '@/types';
@@ -9,11 +9,13 @@ import { cn } from '@/lib/utils';
 type Tool = keyof typeof toolLabels;
 type Props = {
   snapshot: PresentationSnapshot | null;
+  expanded: boolean;
+  toggleSize: () => void;
   select: (id: string) => void;
   close: (id: string) => void;
 };
 
-export function ContentTabs({ snapshot, select, close }: Props) {
+export function ContentTabs({ snapshot, select, close, expanded, toggleSize }: Props) {
   const { presentation } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
   const active = state?.activeId;
@@ -25,6 +27,18 @@ export function ContentTabs({ snapshot, select, close }: Props) {
       : crypto.randomUUID();
     if (key) select('page:' + key);
   };
+  React.useEffect(() => {
+    if (!expanded) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing ||
+        document.querySelector('[role="dialog"],[role="menu"],[role="alertdialog"],[data-radix-popper-content-wrapper]')) return;
+      toggleSize();
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [expanded, toggleSize]);
+  const Size = expanded ? Minimize2 : Maximize2;
+  const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
   const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
     <div role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
       {ids.map(id => {
@@ -44,6 +58,7 @@ export function ContentTabs({ snapshot, select, close }: Props) {
       })}
     </div>
     <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>
+    <button type="button" className="ml-auto shrink-0 rounded p-2 hover:bg-muted" title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>
   </div>;
   return presentation ? createPortal(bar, presentation) : bar;
 }

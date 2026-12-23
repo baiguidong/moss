@@ -3412,7 +3412,7 @@ export default function App() {
   React.useEffect(() => {
     if (pluginsActive && !pluginsAvailable) void presentation.action({ type: 'select', id: 'workspace' });
   }, [pluginsActive, pluginsAvailable, presentation.action]);
-  const sessionPanelTabs = !mobile && sessionPanel.tabbed ? <SessionPanelTabs
+  const sessionPanelTabs = !mobile && sessionPanel.tabbed && !layout.rightExpanded ? <SessionPanelTabs
     conversationTitle={activeDetail ? displaySessionTitle(activeDetail) : '会话'}
     presentationTitle={auxiliary.current ? toolLabels[auxiliary.current] : activePresentationResource?.title || (pluginsActive ? '插件' : presentation.snapshot?.state.activeId === 'browser' ? '浏览器' : presentation.snapshot?.state.activeId === 'workspace' ? '工作区' : '结果')}
     activeTab={sessionPanel.activeTab}
@@ -4095,8 +4095,13 @@ export default function App() {
               className={`relative flex min-h-0 min-w-0 shrink-0 flex-col border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
-              {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
+              {!mobile && !sessionPanel.tabbed && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
               {!mobile && !rightCollapsed && <ContentTabs snapshot={presentation.snapshot}
+                expanded={layout.rightExpanded}
+                toggleSize={() => {
+                  sessionPanel.selectTab('presentation');
+                  updateSessionPanelLayout({ rightExpanded: !layout.rightExpanded });
+                }}
                 select={id => presentation.action({ type: 'select', id })}
                 close={id => presentation.action({ type: 'dismiss', id })}
               />}
