@@ -25,10 +25,8 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const [menu, setMenu] = React.useState<{ id: string; x: number; y: number }>();
   const target = snapshot?.resources.find(item => item.id === menu?.id);
   const dismiss = (keys: string[]) => {
-    if (keys.some(key => snapshot?.resources.some(item => item.id === key && item.dirty))) {
-      window.alert('请先保存未保存的修改。');
-      return;
-    }
+    const dirty = snapshot?.resources.filter(item => keys.includes(item.id) && item.dirty) || [];
+    if (dirty.length && !window.confirm('以下文件尚未保存，确认关闭？\n' + dirty.map(item => item.title).join('\n'))) return;
     for (const key of keys) close(key);
   };
   const newPage = async () => {
@@ -71,7 +69,9 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         const label = id.startsWith('page:') ? '新标签页' : resource?.title || toolLabels[id as Tool];
         if (!label) return null;
         const Icon = id.startsWith('page:') ? toolIcons.browser : toolIcons[id as Tool] || FileText;
-        return <div key={id} onContextMenu={event => {
+        return <div key={id} onAuxClick={event => {
+          if (event.button === 1) { event.preventDefault(); dismiss([id]); }
+        }} onContextMenu={event => {
           event.preventDefault();
           const box = event.currentTarget.getBoundingClientRect();
           setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
@@ -81,8 +81,8 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
           </button>
-          {state?.unreadIds?.includes(id) && <span aria-label="有更新" className="size-1.5 shrink-0 rounded-full bg-primary" />}
-          <button type="button" className="rounded p-1 hover:bg-muted" aria-label={'关闭 ' + label} onClick={() => dismiss([id])}><X size={13}/></button>
+          {resource?.dirty ? <span aria-label="未保存" title="未保存" className="size-1.5 shrink-0 rounded-full bg-amber-600" /> : state?.unreadIds?.includes(id) && <span aria-label="有更新" className="size-1.5 shrink-0 rounded-full bg-primary" />}
+          <button type="button" className={cn('rounded p-1 hover:bg-muted', active !== id && 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100')} aria-label={'关闭 ' + label} onClick={() => dismiss([id])}><X size={13}/></button>
         </div>;
       })}
     </div>

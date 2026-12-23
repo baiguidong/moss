@@ -248,3 +248,34 @@ test('07 contextual open and bulk closing', async ({ page, host }, info) => {
   await page.getByRole('menuitem', { name: '关闭全部标签页' }).click();
   await expect(file).toHaveCount(0);
 });
+
+test('08 hover, middle click and unsaved close cancellation', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.getByText('revenue.ts', { exact: true }).first().click();
+  const file = page.getByRole('tab', { name: 'revenue.ts' });
+  await expect(file).toBeVisible();
+  const workspaceTab = page.getByRole('tab', { name: '工作区' });
+  await file.hover();
+  await expect(page.getByLabel('关闭 工作区', { exact: true })).toHaveCSS('opacity', '0');
+  await workspaceTab.hover();
+  await expect(page.getByLabel('关闭 工作区', { exact: true })).toHaveCSS('opacity', '1');
+  await workspaceTab.click({ button: 'middle' });
+  await expect(workspaceTab).toHaveCount(0);
+  const key = (await snapshot()).state.activeId;
+  await page.evaluate(({sessionId, key}) => window.agentDesktop.presentation.action({sessionId, action:{type:'dirty', id:key, value:true}}), {sessionId:id,key});
+  await expect(page.getByLabel('未保存', { exact: true })).toBeVisible();
+  page.once('dialog', dialog => dialog.dismiss());
+  await file.click({ button: 'middle' });
+  await expect(file).toBeVisible();
+  await capture('unsaved');
+});
