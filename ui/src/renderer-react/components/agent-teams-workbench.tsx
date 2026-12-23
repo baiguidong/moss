@@ -55,9 +55,11 @@ function latestRun(state: AgentTeamsSessionState): AgentTeamRun | null {
 export function AgentTeamsStatus({
   state,
   onOpen,
+  active = false,
 }: {
   state: AgentTeamsSessionState;
   onOpen: () => void;
+  active?: boolean;
 }) {
   const run = latestRun(state);
   const snapshot = run?.snapshots.at(-1);
@@ -75,7 +77,14 @@ export function AgentTeamsStatus({
     <button
       type="button"
       onClick={onOpen}
-      className="group inline-flex h-7 max-w-[220px] shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-muted/25 px-2 text-left transition-colors hover:border-primary/40 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      role="tab"
+      aria-selected={active}
+      className={cn(
+        "group inline-flex h-9 max-w-[220px] shrink-0 items-center gap-1.5 border-r border-border/70 px-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active
+          ? "bg-emerald-500/10 text-emerald-700 shadow-[inset_0_2px_var(--color-success)] dark:bg-emerald-500/15 dark:text-emerald-300"
+          : "text-muted-foreground",
+      )}
       aria-label={`Agent Teams ${statusLabel}，${phaseLabel}，完成 ${counts.completed}/${counts.total}`}
       title={`Agent Teams · ${statusLabel} · ${phaseLabel} · 完成 ${counts.completed}/${counts.total} · 进行中 ${counts.inProgress} · 待领 ${unclaimedCount} · ${live ? `跟随 ${activeMembers} 位成员` : `${members.length} 位成员`}`}
     >

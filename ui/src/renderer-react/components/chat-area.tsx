@@ -260,6 +260,7 @@ export function SessionTabBar({
   sessionActions,
   appWorkbenchAction,
   agentTeamsStatus,
+  coordinatorWorkersActive,
 }: {
   toolHost?: HTMLElement | null;
   notifications?: SessionTool[];
@@ -297,6 +298,7 @@ export function SessionTabBar({
   sessionActions?: React.ReactNode;
   appWorkbenchAction?: React.ReactNode;
   agentTeamsStatus?: React.ReactNode;
+  coordinatorWorkersActive?: boolean;
 }) {
   const { session: toolbarTarget, webActions } = React.useContext(WindowToolbarContext);
   const tools = React.useContext(SessionToolsContext);
@@ -401,9 +403,9 @@ export function SessionTabBar({
         </div>
 
         {!mobileBack && (agentTeamsStatus || childSessions.length > 0) ? (
-          <div className="flex shrink-0 items-center gap-1.5 border-r border-border/80 pr-2" role="group" aria-label="Agent 协作状态">
+          <div className="flex h-9 shrink-0 items-stretch border-l border-r border-border/80" role="tablist" aria-label="Agent 协作状态">
             {agentTeamsStatus}
-            <CoordinatorWorkersSummary workers={childSessions} onOpen={onOpenWorkers} />
+            <CoordinatorWorkersSummary workers={childSessions} onOpen={onOpenWorkers} active={coordinatorWorkersActive} />
           </div>
         ) : null}
 
@@ -3292,7 +3294,7 @@ export function ChatArea({
           if (appWorkbench.open) appWorkbench.close();
           else { setAgentTeamsOpen(false); setCoordinatorWorkersOpen(false); appWorkbench.show(); }
         }}/>}
-        agentTeamsStatus={agentTeams && agentTeams.teams.length > 0 ? <AgentTeamsStatus state={agentTeams} onOpen={() => {
+        agentTeamsStatus={agentTeams && agentTeams.teams.length > 0 ? <AgentTeamsStatus state={agentTeams} active={agentTeamsOpen} onOpen={() => {
           appWorkbench.close();
           setCoordinatorWorkersOpen(false);
           setAgentTeamsOpen(true);
@@ -3303,6 +3305,7 @@ export function ChatArea({
           setSelectedCoordinatorWorkerId(null);
           setCoordinatorWorkersOpen(true);
         }}
+        coordinatorWorkersActive={showCoordinatorWorkers}
         onSelectWorker={(workerId) => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
