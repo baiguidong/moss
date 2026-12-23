@@ -566,3 +566,20 @@ test('18 open an automatic recap and regenerate with a timestamp', async ({ page
   await expect(recap.getByText('重新核对通过。')).toBeVisible();
   await capture('recap');
 });
+
+test('19 show essential status before expandable accounting details', async ({ page, host }, info) => {
+  const { mobile, action, capture } = await session(page,host,info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem',{name:'工作区与结果'}).tap();
+  }
+  await action('select','status');
+  const panel = page.getByRole('complementary',{name:'会话状态'});
+  for (const label of ['运行状态','当前模型','最近一轮耗时','最近上下文']) await expect(panel.getByText(label,{exact:true})).toBeVisible();
+  await expect(panel.getByText('累计 Token')).toBeHidden();
+  await panel.getByText('Token 用量',{exact:true}).click();
+  await expect(panel.getByText('累计 Token')).toBeVisible();
+  await panel.getByText('任务与资源').click();
+  await expect(panel.getByText('后台任务',{exact:true})).toBeVisible();
+  await capture('status');
+});

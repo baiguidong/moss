@@ -65,21 +65,29 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
     ? '本会话用量账本；仅含已记录请求，不含分叉前及独立子会话用量。'
     : '按已保留的会话历史统计；可能不完整，分叉会话包含继承的历史用量。';
 
-  return <div className="space-y-6 p-5">
-    <section aria-label="会话概览" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+  return <div className="divide-y divide-border/60 px-1">
+    <dl className="pb-2">
+      <Field label="运行状态">{status}</Field>
+      <Field label="当前模型">{info.currentModel || '暂无记录'}</Field>
+      <Field label="最近一轮耗时">{formatSessionDuration(info.lastTurnDurationMs)}</Field>
+      <Field label="最近上下文">{number(info.latestContext?.totalTokens)}{info.latestContext ? ' Token（约）' : ''}</Field>
+    </dl>
+    {session.resumeReadOnlyReason && <p role="status" className="py-2 text-xs text-amber-600">{session.resumeReadOnlyReason}</p>}
+    {info.tools.error > 0 && <p role="status" className="py-2 text-xs text-destructive">{info.tools.error} 次工具调用失败</p>}
+    <details className="py-2">
+      <summary className="cursor-pointer py-1 text-sm">Token 用量</summary>
+    <section aria-label="会话概览" className="grid grid-cols-2 gap-2 py-2">
       {[
         ['累计 Token', number(usage?.totals.totalTokens)],
         ['模型请求', number(usage?.totals.requestCount)],
         ['对话轮次', number(userTurns)],
         ['工具调用', number(info.tools.total)],
-      ].map(([label, value]) => <div key={label} className="rounded-xl border border-border/60 bg-muted/20 px-3 py-3">
+      ].map(([label, value]) => <div key={label} className="px-1 py-1">
         <div className="text-[11px] text-muted-foreground">{label}</div>
         <div className="mt-1 break-words text-lg font-semibold tabular-nums">{value}</div>
       </div>)}
     </section>
 
-    <section aria-labelledby="session-info-tokens">
-      <h3 id="session-info-tokens" className="mb-2 text-sm font-medium">Token 用量</h3>
       <p className="mb-3 text-[11px] leading-5 text-muted-foreground">
         {usageLoading ? '正在读取用量账本… ' : usageError ? '用量账本暂不可用。' : ''}{sourceLabel}
       </p>
@@ -90,9 +98,6 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
         ].map(([label, value]) => <div key={String(label)} className="flex flex-wrap justify-between gap-2">
           <dt className="text-muted-foreground">{label}</dt><dd className="tabular-nums">{number(value as number | undefined)}</dd>
         </div>)}
-      </dl>
-      <dl className="mt-2">
-        <Field label="最近上下文">{number(info.latestContext?.totalTokens)}{info.latestContext ? ' Token（约）' : ''}</Field>
       </dl>
       <p className="text-[11px] leading-5 text-muted-foreground">上下文取最近一次主线程模型请求的输入、缓存及输出；累计用量为多次请求之和。</p>
       {usage && usage.models.length > 0 && <details className="mt-3 rounded-lg border border-border/60 px-3 py-2">
@@ -106,10 +111,10 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
           </table>
         </div>
       </details>}
-    </section>
+    </details>
 
-    <section aria-labelledby="session-info-tools">
-      <h3 id="session-info-tools" className="mb-2 text-sm font-medium">工具调用</h3>
+    <details className="py-2">
+      <summary className="mb-2 cursor-pointer py-1 text-sm">工具调用</summary>
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <span>成功 <span className="tabular-nums text-emerald-600 dark:text-emerald-400">{number(info.tools.success)}</span></span>
         <span>失败 <span className={info.tools.error ? 'tabular-nums text-destructive' : 'tabular-nums'}>{number(info.tools.error)}</span></span>
@@ -129,15 +134,13 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
         </table>
       </div> : <p className="rounded-xl bg-muted/20 p-3 text-xs text-muted-foreground">暂无工具调用</p>}
       <p className="mt-2 text-[11px] leading-5 text-muted-foreground">统计当前历史中的调用，含记录在其中的子代理调用；独立子会话单独统计。耗时仅计有起止时间的已完成调用。</p>
-    </section>
+    </details>
 
-    <section aria-labelledby="session-info-basic">
-      <h3 id="session-info-basic" className="mb-2 text-sm font-medium">基本信息</h3>
+    <details className="py-2">
+      <summary className="mb-2 cursor-pointer py-1 text-sm">基本信息</summary>
       <dl>
         <Field label="会话名称">{session.title || '新会话'}</Field>
-        <Field label="状态">{status}</Field>
         <Field label="运行位置">{session.agentMode === 'remote-direct' ? '云端' : '本地'}</Field>
-        <Field label="当前模型">{info.currentModel || '暂无记录'}</Field>
         <Field label="会话模式">{session.runtimeMode === 'project-coordinator' ? '项目协作' : session.runtimeMode === 'coordinator' || session.composerIntent === 'boss' ? 'Boss 协作' : '普通对话'}</Field>
         <Field label="权限模式">{getPermissionModeLabel(session.permissionMode)}</Field>
         <Field label="工作目录">{session.workspace ? <CopyValue value={session.workspace} /> : '未设置'}</Field>
@@ -145,17 +148,16 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
         {session.assistantName && <Field label="使用专家">{session.assistantName}</Field>}
         <Field label="创建时间">{date(session.createdAt)}</Field>
         <Field label="最近更新">{date(session.updatedAt)}</Field>
-        <Field label="最近一轮耗时">{formatSessionDuration(info.lastTurnDurationMs)}</Field>
         <Field label="会话 ID"><CopyValue value={session.id} /></Field>
         {session.sessionId && session.sessionId !== session.id && <Field label="运行会话 ID"><CopyValue value={session.sessionId} /></Field>}
         {session.sourceSessionId && <Field label="来源会话"><CopyValue value={session.sourceSessionId} /></Field>}
         {session.parentSessionId && <Field label="主会话"><CopyValue value={session.parentSessionId} /></Field>}
         {session.resumeReadOnlyReason && <Field label="只读原因">{session.resumeReadOnlyReason}</Field>}
       </dl>
-    </section>
+    </details>
 
-    <section aria-labelledby="session-info-related">
-      <h3 id="session-info-related" className="mb-2 text-sm font-medium">任务与资源</h3>
+    <details className="py-2">
+      <summary className="mb-2 cursor-pointer py-1 text-sm">任务与资源</summary>
       <dl>
         <Field label="会话来源">{session.sessionKind === 'cron' ? '定时任务' : session.sessionKind === 'agent-mail' ? 'Agent 邮件' : '聊天'}{session.originChannel ? ` · ${session.originChannel}` : ''}</Field>
         <Field label="任务进度">{tasks.filter((task) => task.status === 'completed').length} / {tasks.length} 已完成</Field>
@@ -163,7 +165,7 @@ export function SessionInfoContent({ session, messages, childSessions = [], back
         <Field label="后台任务">{backgroundTasks.length} 个 · {backgroundTasks.filter((task) => task.status === 'running').length} 个运行中</Field>
         <Field label="上下文压缩">{info.compactionCount} 次（当前历史记录）</Field>
       </dl>
-    </section>
+    </details>
   </div>;
 }
 
