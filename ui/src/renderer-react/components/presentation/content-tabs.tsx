@@ -138,7 +138,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
       tabs[next].click();
     }} role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
       {conversation && <button role="tab" aria-selected={conversation.active} onClick={conversation.show}
-        className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:text-primary aria-selected:shadow-[inset_0_2px_var(--primary)]">主会话</button>}
+        className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:bg-emerald-500/10 aria-selected:text-emerald-700 aria-selected:shadow-[inset_0_2px_var(--color-success)] dark:aria-selected:bg-emerald-500/15 dark:aria-selected:text-emerald-300">主会话</button>}
       {ids.map(id => {
         const resource = snapshot?.resources.find(item => item.id === id);
         const label = labelFor(id);
@@ -159,7 +159,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
           const box = event.currentTarget.getBoundingClientRect();
           setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
         }} className={cn('group flex h-full min-w-24 max-w-48 items-center border-r border-border/70 px-1 text-muted-foreground',
-          active === id && 'shrink-0 bg-background text-foreground shadow-[inset_0_2px_var(--primary)]')}>
+          active === id && 'shrink-0 bg-emerald-500/10 text-emerald-700 shadow-[inset_0_2px_var(--color-success)] dark:bg-emerald-500/15 dark:text-emerald-300')}>
           <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5"
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
