@@ -153,3 +153,27 @@ test('06 maximize and restore the same content and split width', async ({ page, 
   await expect.poll(width).toBe(before);
   await expect(page.getByRole('tab', { name: '工作区', selected: true })).toBeVisible();
 });
+
+test('25 keep conversation available on a single narrow strip', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.setViewportSize({ width: 560, height: 750 });
+  const chat = page.getByRole('tab', { name: '主会话' });
+  await expect(chat).toBeVisible();
+  await chat.click();
+  await expect(chat).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('tab', { name: '工作区' }).click();
+  await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
+  await capture('narrow');
+  await page.setViewportSize({ width: 1500, height: 860 });
+  await expect(chat).toHaveCount(0);
+});

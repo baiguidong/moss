@@ -9,16 +9,17 @@ import { cn } from '@/lib/utils';
 type Tool = keyof typeof toolLabels;
 type Props = {
   snapshot: PresentationSnapshot | null;
+  conversation?: { active: boolean; show: () => void };
   expanded: boolean;
   toggleSize: () => void;
   select: (id: string) => void;
   close: (id: string) => void;
 };
 
-export function ContentTabs({ snapshot, select, close, expanded, toggleSize }: Props) {
+export function ContentTabs({ snapshot, select, close, expanded, toggleSize, conversation }: Props) {
   const { presentation } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
-  const active = state?.activeId;
+  const active = conversation?.active ? undefined : state?.activeId;
   const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
   const newPage = async () => {
     if (!snapshot) return;
@@ -41,6 +42,8 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize }: P
   const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
   const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
     <div role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
+      {conversation && <button role="tab" aria-selected={conversation.active} onClick={conversation.show}
+        className="sticky left-0 z-10 shrink-0 border-r bg-background px-3 aria-selected:text-primary aria-selected:shadow-[inset_0_2px_var(--primary)]">主会话</button>}
       {ids.map(id => {
         const resource = snapshot?.resources.find(item => item.id === id);
         const label = id.startsWith('page:') ? '新标签页' : resource?.title || toolLabels[id as Tool];
@@ -58,7 +61,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize }: P
       })}
     </div>
     <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>
-    <button type="button" className="ml-auto shrink-0 rounded p-2 hover:bg-muted" title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>
+    {!conversation && <button type="button" className="ml-auto shrink-0 rounded p-2 hover:bg-muted" title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>}
   </div>;
   return presentation ? createPortal(bar, presentation) : bar;
 }

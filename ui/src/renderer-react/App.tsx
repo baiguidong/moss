@@ -34,7 +34,6 @@ import { ComposerResourceSelectionArea } from '@/components/composer-resource-se
 import type { InstalledSkillOption } from '@/components/skill-selection-area';
 import { WebSidebarActions, WindowChrome } from '@/components/window-chrome';
 import { PanelResizeHandle } from '@/components/panel-resize-handle';
-import { SessionPanelTabs } from '@/components/session-panel-tabs';
 import { MIN_PRESENTATION_WIDTH, useSessionPanelLayout, type SessionPanelLayout } from '@/lib/use-session-panel-layout';
 import { useNavigationHistory, type NavigationEntry } from '@/lib/use-navigation-history';
 import { deriveContextUsage, getRemoteModelContext } from '@/lib/context-usage';
@@ -3412,14 +3411,22 @@ export default function App() {
   React.useEffect(() => {
     if (pluginsActive && !pluginsAvailable) void presentation.action({ type: 'select', id: 'workspace' });
   }, [pluginsActive, pluginsAvailable, presentation.action]);
-  const sessionPanelTabs = !mobile && sessionPanel.tabbed && !layout.rightExpanded ? <SessionPanelTabs
-    conversationTitle={activeDetail ? displaySessionTitle(activeDetail) : '会话'}
-    presentationTitle={auxiliary.current ? toolLabels[auxiliary.current] : activePresentationResource?.title || (pluginsActive ? '插件' : presentation.snapshot?.state.activeId === 'browser' ? '浏览器' : presentation.snapshot?.state.activeId === 'workspace' ? '工作区' : '结果')}
-    activeTab={sessionPanel.activeTab}
-    onSelect={sessionPanel.selectTab}
-    onRestoreSplit={sessionPanel.restoreSplit}
-    onClosePresentation={() => toggleSidebar('right')}
+  const combined = !mobile && sessionPanel.tabbed && !layout.rightExpanded;
+  const contentTabs = !mobile && !rightCollapsed && activeSessionId ? <ContentTabs
+    snapshot={presentation.snapshot}
+    conversation={combined ? { active: sessionPanel.activeTab === 'conversation', show: () => sessionPanel.selectTab('conversation') } : undefined}
+    expanded={layout.rightExpanded}
+    toggleSize={() => {
+      sessionPanel.selectTab('presentation');
+      updateSessionPanelLayout({ rightExpanded: !layout.rightExpanded });
+    }}
+    select={id => {
+      sessionPanel.selectTab('presentation');
+      presentation.action({ type: 'select', id });
+    }}
+    close={id => presentation.action({ type: 'dismiss', id })}
   /> : undefined;
+  const sessionPanelTabs = combined ? contentTabs : undefined;
   const mobileViewTitles: Record<MainView, string> = {
     chat: '新会话', projects: '项目', common: '插件', settings: '设置', about: '关于',
     skills: '技能', experts: '专家', connectors: '连接器', apps: 'App', 'enterprise-apps': '企业 App',
@@ -4096,15 +4103,7 @@ export default function App() {
               style={{ width: sessionPanel.rightWidth }}
             >
               {!mobile && !sessionPanel.tabbed && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
-              {!mobile && !rightCollapsed && <ContentTabs snapshot={presentation.snapshot}
-                expanded={layout.rightExpanded}
-                toggleSize={() => {
-                  sessionPanel.selectTab('presentation');
-                  updateSessionPanelLayout({ rightExpanded: !layout.rightExpanded });
-                }}
-                select={id => presentation.action({ type: 'select', id })}
-                close={id => presentation.action({ type: 'dismiss', id })}
-              />}
+              {!combined && contentTabs}
               <div className="relative min-h-0 flex-1">
               {auxiliary.current && <aside className="absolute inset-0 flex min-h-0 flex-col bg-background" aria-label={toolLabels[auxiliary.current]}>
                 {auxiliary.current === 'tasks' ? <SessionTasks tasks={toolSession?.tasks || []} projectName={toolSession?.projectName} />
