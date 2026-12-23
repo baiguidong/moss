@@ -329,3 +329,32 @@ test('11 embedded browser uses one address row', async ({ page, host }, info) =>
   await page.getByRole('tab', { name:'工作区' }).click();
   await expect(page.getByText('revenue.ts', {exact:true})).toBeVisible();
 });
+
+test('22 browser rail restores pages and tracks native close', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  for (let i = 1; i <= 2; i++) {
+    await page.getByLabel('新建网页').click();
+    await expect(page.getByRole('button', {name: '浏览器 ' + i + ' 个标签页'})).toBeVisible();
+    await expect(page.getByRole('tab', {name:'新标签页'}).nth(i-1)).toHaveAttribute('aria-selected','true');
+  }
+  await action('select','status');
+  await expect(page.getByRole('textbox', {name:/网址或 localhost/})).toHaveCount(0);
+  const rail = page.getByRole('button', {name: '浏览器 2 个标签页'});
+  await rail.click({button:'right'});
+  await expect(page.getByRole('menuitem', {name:'新标签页'})).toHaveCount(2);
+  await capture('page-list');
+  await page.getByRole('menuitem', {name:'新标签页'}).first().click();
+  await expect(page.getByRole('textbox', {name:/网址或 localhost/})).toBeVisible();
+  await page.getByRole('tab', {name:'新标签页'}).first().click({button:'middle'});
+  await expect(page.getByRole('button', {name:'浏览器 1 个标签页'})).toBeVisible();
+});

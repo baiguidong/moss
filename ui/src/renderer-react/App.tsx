@@ -61,6 +61,7 @@ import { AboutView } from '@/components/about-view';
 import { UpdateModal } from '@/components/update-modal';
 import { TaskPanel, SessionTasks } from '@/components/task-panel';
 import { usePresentation } from '@/lib/use-presentation';
+import { useBrowserPages } from '@/components/session-tools';
 import { ContentTabs } from '@/components/presentation/content-tabs';
 import { PresentationToolbar, PresentationContent } from '@/components/presentation/presentation-panel';
 import { SessionPluginsPanel, hasSessionPlugins } from '@/components/session-plugins-panel';
@@ -3380,6 +3381,18 @@ export default function App() {
   const pageId = activeResourceId?.startsWith('page:') ? activeResourceId.slice(5) : undefined;
   const browserSelected = Boolean(pageId) || activeResourceId === 'browser' || (activePresentationResource?.source.type === 'browser-tab'
     && activePresentationResource.availability !== 'expired' && activePresentationResource.availability !== 'unavailable');
+  const browserState = useBrowserPages(activeSessionId || undefined);
+  const pageKeys = presentation.snapshot?.state.openedIds.filter(id => id.startsWith('page:')) || [];
+  const browserPages = (browserState?.tabs || []).filter(tab =>
+    browserState!.tabs.length > 1 || tab.url !== 'about:blank' || tab.isNativeBlank || pageKeys.includes('page:' + tab.id)
+  ).map(tab => ({ id: 'page:' + tab.id, title: tab.title && tab.title !== 'about:blank' ? tab.title : tab.url !== 'about:blank' ? tab.url : '新标签页' }));
+  if (window.mossWeb && !window.mossWeb.capabilities?.features.nativeBrowser) {
+    for (const key of pageKeys) browserPages.push({ id: key, title: '新标签页' });
+  }
+  const showPage = (id: string) => {
+    sessionPanel.selectTab('presentation');
+    presentation.action({ type: 'select', id });
+  };
   const currentTool = auxiliary.current ?? (rightCollapsed ? null : browserSelected ? 'browser'
     : pluginsActive ? 'plugins' : activeResourceId === 'workspace' ? 'workspace' : 'results');
   const chooseTool = (id: SessionTool | 'settings') => {
@@ -3395,7 +3408,14 @@ export default function App() {
       if (id === 'browser' && rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
         updateSessionPanelLayout({ rightWidth: 440 });
       }
-      presentation.action({ type: 'select', id: id === 'browser' && browserSelected && activeResourceId ? activeResourceId : id });
+      if (id === 'browser') {
+        const recent = browserPages.find(page => page.id === 'page:' + browserState?.activeTabId) || browserPages.at(-1);
+        if (recent) showPage(recent.id);
+        else if (window.mossWeb && !window.mossWeb.capabilities?.features.nativeBrowser) showPage('page:' + crypto.randomUUID());
+        else if (activeSessionId) void window.agentDesktop.browser.getState({ sessionId: activeSessionId }).then(state => {
+          if (state.activeTabId) showPage('page:' + state.activeTabId);
+        }).catch(error => showPermissionNotice(String(error), 'error', 4000));
+      } else presentation.action({ type: 'select', id });
     } else if (auxiliary.current !== id) {
       presentation.action({ type: 'select', id });
     }
@@ -3414,6 +3434,7 @@ export default function App() {
   const combined = !mobile && sessionPanel.tabbed && !layout.rightExpanded;
   const contentTabs = !mobile && !rightCollapsed && activeSessionId ? <ContentTabs
     snapshot={presentation.snapshot}
+    browserPages={browserPages}
     conversation={combined ? { active: sessionPanel.activeTab === 'conversation', show: () => sessionPanel.selectTab('conversation') } : undefined}
     expanded={layout.rightExpanded}
     toggleSize={() => {
@@ -3424,7 +3445,12 @@ export default function App() {
       sessionPanel.selectTab('presentation');
       presentation.action({ type: 'select', id });
     }}
-    close={id => presentation.action({ type: 'dismiss', id })}
+    close={id => {
+      if (id.startsWith('page:') && (!window.mossWeb || window.mossWeb.capabilities?.features.nativeBrowser)) {
+        void window.agentDesktop.browser.closeTab({ sessionId: activeSessionId, tabId: id.slice(5) }).catch(error => showPermissionNotice(String(error), 'error', 4000));
+      }
+      presentation.action({ type: 'dismiss', id });
+    }}
   /> : undefined;
   const sessionPanelTabs = combined ? contentTabs : undefined;
   const mobileViewTitles: Record<MainView, string> = {
@@ -3620,7 +3646,7 @@ export default function App() {
           });
         }} />}
       <SessionToolsContext.Provider value={{
-        ...toolPreferences, tasks: taskCount, results: countResults(presentation.snapshot),
+        ...toolPreferences, browserPages, showPage, tasks: taskCount, results: countResults(presentation.snapshot),
         seen: auxiliary.seen,
         taskVersion: JSON.stringify(toolSession?.tasks?.map(task => [task.id, task.status, task.subject]) ?? []),
         resultVersion: JSON.stringify(presentation.snapshot?.resources.filter(item => item.kind !== 'collection'

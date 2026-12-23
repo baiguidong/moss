@@ -1269,7 +1269,7 @@ export type PresentationResource = {
 };
 export type PresentationSnapshot = {
   sessionId: string; epoch: string; version: number;
-  state: { visible: boolean; activeId: string; activeOrigin: string; autoFollow: boolean; pinnedId: string | null; dirty: boolean; openedIds: string[]; unreadIds?: string[]; back: string[]; turnId: string | null };
+  state: { visible: boolean; activeId: string; activeOrigin: string; userIntentVersion?: number; autoFollow: boolean; pinnedId: string | null; dirty: boolean; openedIds: string[]; unreadIds?: string[]; back: string[]; turnId: string | null };
   resources: PresentationResource[];
   results?: PresentationResult[];
   request?: { requestId: string; artifactId: string; revision: string; epoch: string };

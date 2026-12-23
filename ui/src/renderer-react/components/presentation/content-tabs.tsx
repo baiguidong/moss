@@ -11,13 +11,14 @@ type Tool = keyof typeof toolLabels;
 type Props = {
   snapshot: PresentationSnapshot | null;
   conversation?: { active: boolean; show: () => void };
+  browserPages: {id: string; title: string}[];
   expanded: boolean;
   toggleSize: () => void;
   select: (id: string) => void;
   close: (id: string) => void;
 };
 
-export function ContentTabs({ snapshot, select, close, expanded, toggleSize, conversation }: Props) {
+export function ContentTabs({ snapshot, select, close, expanded, toggleSize, conversation, browserPages }: Props) {
   const { presentation } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
   const active = conversation?.active ? undefined : state?.activeId;
@@ -25,7 +26,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const list = React.useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = React.useState(false);
   const order = ids.join('|');
-  const labelFor = (id: string) => id.startsWith('page:') ? '新标签页' : snapshot?.resources.find(item => item.id === id)?.title || toolLabels[id as Tool];
+  const labelFor = (id: string) => id.startsWith('page:') ? browserPages.find(page => page.id === id)?.title || '新标签页' : snapshot?.resources.find(item => item.id === id)?.title || toolLabels[id as Tool];
   React.useLayoutEffect(() => {
     const node = list.current!;
     const update = () => {
@@ -48,9 +49,16 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const newPage = async () => {
     if (!snapshot) return;
     const native = !window.mossWeb || window.mossWeb.capabilities?.features.nativeBrowser;
-    const key = native ? (await window.agentDesktop.browser.openTab({ sessionId: snapshot.sessionId, url: 'about:blank' })).activeTabId
-      : crypto.randomUUID();
-    if (key) select('page:' + key);
+    if (!native) return select('page:' + crypto.randomUUID());
+    const sessionId = snapshot.sessionId;
+    try {
+      const state = browserPages.length ? await window.agentDesktop.browser.openTab({ sessionId, url: 'about:blank' })
+        : await window.agentDesktop.browser.getState({ sessionId });
+      if (state.activeTabId) {
+        const action = { type: 'select', id: 'page:' + state.activeTabId, expectedIntent: snapshot.state.userIntentVersion };
+        await window.agentDesktop.presentation.action({ sessionId, action });
+      }
+    } catch (error) { window.alert(String(error)); }
   };
   React.useEffect(() => {
     if (!expanded) return;

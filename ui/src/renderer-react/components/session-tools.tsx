@@ -1,8 +1,9 @@
 import * as React from 'react';
 import { Activity, Blocks, ChevronDown, ChevronUp, FolderOpen, Globe2, History, ListChecks, ListTree, MessageSquareText, Minus, PanelsTopLeft, Plus, RotateCcw, Settings2 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
-import { countBrowserTabs, moveTool, toolOrder, toolPreferences, type AuxiliaryView, type SessionTool, type ToolPreferences } from '@/lib/session-tools';
+import { moveTool, toolOrder, toolPreferences, type AuxiliaryView, type SessionTool, type ToolPreferences } from '@/lib/session-tools';
 import type { BrowserState } from '@/types';
 
 export const toolLabels = {
@@ -24,6 +25,8 @@ type Tools = {
   seen: Map<string, Partial<Record<SessionTool, string>>>;
   plugins: boolean;
   bound: boolean;
+  browserPages?: { id: string; title: string }[];
+  showPage?: (id: string) => void;
   view: SessionTool | 'settings' | null;
   select: (view: SessionTool | 'settings') => void;
   target: HTMLDivElement | null;
@@ -32,15 +35,14 @@ type Tools = {
 };
 export const SessionToolsContext = React.createContext<Tools | null>(null);
 
-export function useBrowserTabCount(sessionId?: string) {
-  const [current, setCurrent] = React.useState<{ id: string; count: number }>();
+export function useBrowserPages(sessionId?: string) {
+  const [current, setCurrent] = React.useState<{ id: string; state: BrowserState }>();
   React.useEffect(() => {
     if (!sessionId || (window.mossWeb && !window.mossWeb.capabilities?.features.nativeBrowser)) return;
     const browser = window.agentDesktop.browser;
     let revision = 0;
     const accept = (state: BrowserState) => {
-      const count = countBrowserTabs(state.tabs);
-      setCurrent(prev => prev?.id === sessionId && prev.count === count ? prev : { id: sessionId, count });
+      setCurrent({ id: sessionId, state });
     };
     const refresh = () => {
       const request = ++revision;
@@ -57,7 +59,7 @@ export function useBrowserTabCount(sessionId?: string) {
     window.addEventListener('moss:reconnected', refresh);
     return () => { revision++; off(); window.removeEventListener('moss:reconnected', refresh); };
   }, [sessionId]);
-  return current && current.id === sessionId ? current.count : 0;
+  return current && current.id === sessionId ? current.state : undefined;
 }
 
 function readPrefs(key: string) {
@@ -131,10 +133,16 @@ export function SessionToolSettings() {
 export function ToolShortcut({ id, count, active, unread, onClick }: {
   id: SessionTool; count?: number; active: boolean; unread?: boolean; onClick: () => void;
 }) {
+  const tools = React.useContext(SessionToolsContext);
+  const [list, setList] = React.useState<DOMRect>();
   const Icon = toolIcons[id];
   const name = toolLabels[id] + (count ? ' ' + count + (id === 'browser' ? ' 个标签页' : ' 项') : '') + (unread ? '，有新消息' : '');
-  return <Tooltip><TooltipTrigger asChild>
-    <button type="button" aria-label={name} aria-pressed={active} onClick={onClick} className="session-tool-button relative">
+  return <><Tooltip><TooltipTrigger asChild>
+    <button type="button" onContextMenu={event => {
+      if (id !== 'browser' || !tools?.browserPages?.length) return;
+      event.preventDefault();
+      setList(event.currentTarget.getBoundingClientRect());
+    }} aria-label={name} aria-pressed={active} onClick={onClick} className="session-tool-button relative">
       <Icon size={16}/>
       {unread && !count && <span aria-hidden="true" className="pointer-events-none absolute right-0.5 top-0.5 size-1.5 rounded-full bg-primary ring-1 ring-background" />}
       {count != null && count > 0 && (
@@ -143,7 +151,10 @@ export function ToolShortcut({ id, count, active, unread, onClick }: {
         </span>
       )}
     </button>
-  </TooltipTrigger><TooltipContent side="left">{name}</TooltipContent></Tooltip>;
+  </TooltipTrigger><TooltipContent side="left">{name}</TooltipContent></Tooltip>
+    {list && <DropdownMenu open onOpenChange={open => { if (!open) setList(undefined); }}><DropdownMenuTrigger asChild><span style={{ position: 'fixed', left: list.right + 6, top: list.top }} /></DropdownMenuTrigger>
+      <DropdownMenuContent side="right" align="start" aria-label="打开的网页">{tools?.browserPages?.map(page => <DropdownMenuItem key={page.id} onSelect={() => tools.showPage?.(page.id)}>{page.title}</DropdownMenuItem>)}</DropdownMenuContent>
+    </DropdownMenu>}</>;
 }
 
 export function useAuxiliaryViews(scope: string, sessionId: string | null) {

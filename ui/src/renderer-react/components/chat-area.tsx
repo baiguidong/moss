@@ -12,7 +12,7 @@ import type { AgentEvent, StoredApp } from '@/types';
 
 import * as React from "react";
 import { createPortal } from 'react-dom';
-import { SessionToolsContext, ToolShortcut, toolIcons, toolLabels, useBrowserTabCount } from '@/components/session-tools';
+import { SessionToolsContext, ToolShortcut, toolIcons, toolLabels } from '@/components/session-tools';
 import { AppAuthoringOperations, useAppAuthoringOperations } from '@/components/app-authoring-operations';
 import { latestAutomaticRecap, toolCapacity, visibleSessionTools, type SessionTool } from '@/lib/session-tools';
 import { WindowToolbarContext } from '@/components/window-chrome';
@@ -310,7 +310,7 @@ export function SessionTabBar({
   }, [toolHost]);
   const inGutter = Boolean(tools && toolHost && capacity && !mobileBack);
   const operations = useAppAuthoringOperations(operationSessionId);
-  const browserTabs = useBrowserTabCount(operationSessionId);
+  const browserTabs = tools?.browserPages?.length || 0;
   const counts = { browser: browserTabs, tasks: tools?.tasks, results: tools?.results };
   const hasOperations = Boolean(operations.items.length || operations.error);
   const buildShortcut = inGutter && capacity > 1 && hasOperations;
