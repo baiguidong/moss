@@ -189,6 +189,7 @@ export function PreviewDrawer({
   onCloseOthers,
   onCloseAll,
   onCloseDrawer,
+  readingKey,
   standalone = false,
   navigation,
   headerStatus,
@@ -207,6 +208,7 @@ export function PreviewDrawer({
   onCloseOthers: (path: string) => void;
   onCloseAll: () => void;
   onCloseDrawer: () => void;
+  readingKey?: string;
   standalone?: boolean;
   navigation?: React.ReactNode;
   headerStatus?: React.ReactNode;
@@ -242,7 +244,14 @@ export function PreviewDrawer({
   const [historyItems, setHistoryItems] = React.useState<PreviewSnapshotInfo[]>([]);
   const [historyBusy, setHistoryBusy] = React.useState(false);
   const [actionNotice, setActionNotice] = React.useState<string | null>(null);
-  const [editMode, setEditMode] = React.useState(false);
+  const position = React.useMemo(() => {
+    if (!readingKey) return;
+    try { return JSON.parse(sessionStorage.getItem(readingKey) || '{}') as {
+      editing?: boolean; start?: number; end?: number; top?: number; left?: number;
+    }; } catch { return {}; }
+  }, [readingKey]);
+  const [editMode, setEditMode] = React.useState(Boolean(position?.editing));
+  const viewer = React.useRef<HTMLDivElement>(null);
   const [saveBusy, setSaveBusy] = React.useState(false);
   const [viewerToolbarContainer, setViewerToolbarContainer] = React.useState<HTMLDivElement | null>(null);
   const activeTabRef = React.useRef<HTMLButtonElement | null>(null);
@@ -299,8 +308,24 @@ export function PreviewDrawer({
   }, [actionNotice]);
 
   React.useEffect(() => {
-    setEditMode(false);
-  }, [activeFile?.path]);
+    setEditMode(Boolean(position?.editing));
+  }, [activeFile?.path, position]);
+  React.useLayoutEffect(() => {
+    const container = viewer.current;
+    if (!container || !readingKey || !position || (editMode && !editable)) return;
+    const editor = container.querySelector('textarea');
+    const scroller = editor || [...container.querySelectorAll<HTMLElement>('*')].find(el => el.scrollHeight > el.clientHeight && /scroll|auto/.test(getComputedStyle(el).overflowY));
+    if (editor && position.start !== undefined) editor.setSelectionRange(position.start, position.end ?? position.start);
+    if (scroller) scroller.scrollTo(position.left || 0, position.top || 0);
+    const remember = () => {
+      try {
+        sessionStorage.setItem(readingKey, JSON.stringify({ editing:editMode, start:editor?.selectionStart, end:editor?.selectionEnd,
+          top:scroller?.scrollTop, left:scroller?.scrollLeft }));
+      } catch { /* Private browsing may disable storage. */ }
+    };
+    window.addEventListener('pagehide', remember);
+    return () => { remember(); window.removeEventListener('pagehide', remember); };
+  }, [readingKey, position, editMode, editable]);
 
   React.useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -713,7 +738,7 @@ export function PreviewDrawer({
         </div>
       ) : null}
 
-      <div className="min-h-0 flex-1">
+      <div ref={viewer} className="min-h-0 flex-1">
         {editMode && editable ? (
           <div className="h-full p-3">
             <Textarea

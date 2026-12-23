@@ -1257,6 +1257,7 @@ export type PreviewOpenPayload =
     };
 
 export type PresentationResource = {
+  dirty?: boolean;
   creation?: Record<string, unknown>;
   bindings?: Array<{ turnId?: string; sourceToolUseId?: string; role?: string }>;
   isResult?: boolean;

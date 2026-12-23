@@ -615,3 +615,32 @@ test('20 inspect active builds, failed verification logs and cancellation', asyn
   expect(await page.evaluate(()=>window.canceledBuild)).toBe('1');
   await capture('builds');
 });
+
+test('21 restore editor selection, draft and session order', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.getByText('revenue.ts',{exact:true}).first().click();
+  const edit = page.getByRole('button',{name:'编辑',exact:true});
+  await edit.click({timeout:4000});
+  const editor = page.locator('[data-workspace-split] textarea');
+  await editor.fill('export const revenue = 46');
+  await editor.evaluate(el=>el.setSelectionRange(7,12));
+  await expect(page.getByLabel('未保存',{exact:true})).toBeVisible();
+  const before = (await snapshot()).state;
+  await page.getByRole('tab',{name:'工作区'}).click();
+  await expect(page.getByRole('region',{name:'工作区目录'})).toBeVisible();
+  await page.getByRole('tab',{name:'revenue.ts'}).click();
+  await expect(editor).toHaveValue('export const revenue = 46');
+  expect(await editor.evaluate(el=>[el.selectionStart,el.selectionEnd])).toEqual([7,12]);
+  expect((await snapshot()).state.openedIds).toEqual(before.openedIds);
+  await capture('restore');
+});

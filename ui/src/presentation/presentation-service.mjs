@@ -28,6 +28,25 @@ export function createPresentationService({ storageRoot, getSessionRecord, getSe
         if (saved?.schema === 'moss.presentation-session/v1' && saved.signature === value.signature) {
           value.resources = new Map((saved.resources || []).map(resource => [resource.id, resource.persistence === 'ephemeral' ? { ...resource, availability: 'expired' } : resource]));
           value.state = transitionPresentation(value.state, { type: 'restore', state: saved.state });
+          const valid = [];
+          for (const key of value.state.openedIds) {
+            if (key.startsWith('page:') || key === 'browser' || key === 'build') continue;
+            const item = value.resources.get(key);
+            if (!item && !['workspace','results','plugins','tasks','settings','ask','recap','outline','status'].includes(key)) continue;
+            if (item && !item.dirty) {
+              if (['expired','unavailable'].includes(item.availability)) continue;
+              if (item.source.type === 'file' && item.source.path && !item.source.remote) {
+                try { await fs.access(item.source.path); } catch { item.availability = 'unavailable'; continue; }
+              }
+            }
+            valid.push(key);
+          }
+          value.state.openedIds = valid;
+          value.state.back = value.state.back.filter(key => valid.includes(key));
+          if (!valid.includes(value.state.activeId)) {
+            value.state.activeId = value.state.back.at(-1) || valid.at(-1) || 'workspace';
+            if (!valid.length) value.state.visible = false;
+          }
           value.seq = Math.max(saved.seq || 0, value.state.seq || 0, ...[...value.resources.values()].map(resource => resource.sequence || 0));
           value.results = new Map((saved.results || []).map(result => [result.request_id, result]));
           for (const result of value.results.values()) if (result.presentation?.state === 'pending') result.presentation = { state: 'deferred', reason: 'host_restarted', target: 'right' };

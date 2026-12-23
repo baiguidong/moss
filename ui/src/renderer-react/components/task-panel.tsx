@@ -300,7 +300,7 @@ export function TaskPanel({
 
       {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : browserSelected ? (
         <BrowserPanel embedded={externalTools && !document.documentElement.classList.contains('moss-mobile')} sessionId={sessionId} tabId={browserTabId} visible={browserVisible} onReady={onBrowserReady} />
-      ) : <WorkspaceSplit key={sessionId} path={codePath} workspace={workspace} expanded={maximized} directory={(
+      ) : <WorkspaceSplit scope={sessionId || undefined} key={sessionId} path={codePath} workspace={workspace} expanded={maximized} directory={(
         <>
 
           {sessionId && workspace ? <WorkspaceVersions

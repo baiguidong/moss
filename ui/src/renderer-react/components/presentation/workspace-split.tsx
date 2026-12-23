@@ -4,19 +4,32 @@ import { cn } from '@/lib/utils';
 
 export const DirectoryControl = React.createContext<React.ReactNode>(null);
 
-export function WorkspaceSplit({ path, workspace, directory, children, expanded }: {
+export function WorkspaceSplit({ path, workspace, directory, children, expanded, scope }: {
   path?: string;
   workspace?: string;
   directory: React.ReactNode;
   children: React.ReactNode;
   expanded?: boolean;
+  scope?: string;
 }) {
   const root = React.useRef<HTMLDivElement>(null);
   const tree = React.useRef<HTMLDivElement>(null);
   const trigger = React.useRef<HTMLButtonElement>(null);
   const [width, setWidth] = React.useState(0);
-  const [preferred, setPreferred] = React.useState(214);
-  const [hidden, setHidden] = React.useState(false);
+  const key = 'moss-directory:' + scope;
+  const [preferred, setPreferred] = React.useState(() => {
+    try { return Math.max(180,Math.min(280,Number(sessionStorage.getItem(key)) || 214)); } catch { return 214; }
+  });
+  const [hidden, setHidden] = React.useState(() => {
+    try { return sessionStorage.getItem(key + ':hidden') === 'true'; } catch { return false; }
+  });
+  React.useEffect(() => {
+    if (!scope) return;
+    try {
+      sessionStorage.setItem(key, String(preferred));
+      sessionStorage.setItem(key + ':hidden', String(hidden));
+    } catch { /* Prefer the in-memory setting. */ }
+  }, [scope, key, preferred, hidden]);
   const [peek, setPeek] = React.useState(false);
   const [docked, setDocked] = React.useState(false);
   const lastSplit = React.useRef(false);
