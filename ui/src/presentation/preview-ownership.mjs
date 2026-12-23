@@ -99,7 +99,23 @@ export function createPreviewOwnership({ storageRoot, getSessionRecord, getSessi
       return serial(input.id, async () => {
         const doc = owned(input, client);
         if (typeof input.content !== 'string' || Buffer.byteLength(input.content) > 8 * 1024 * 1024) throw new Error('草稿内容过大');
-        doc.content = input.content; doc.sequence++;
+        if (input.resolution !== undefined) {
+          if (!['reload', 'keep'].includes(input.resolution)) throw new Error('未知的版本操作');
+          const { session, target } = await resolve(doc.ownerSessionId, doc.path);
+          if (target !== doc.path) throw new Error('文件身份已变化');
+          const disk = await readStable(session, target);
+          if (disk.content !== input.diskContent) throw new Error('磁盘版本再次更新，请重新比较。');
+          if (input.resolution === 'reload' && doc.content !== disk.content) {
+            const folder = path.join(getSessionStorageRoot(session), 'runtime', 'preview-drafts', 'backups');
+            await fs.mkdir(folder, { recursive: true, mode: 0o700 });
+            await fs.writeFile(path.join(folder, doc.id + '.before-reload'), doc.content, { mode: 0o600 });
+          }
+          owned(input, client);
+          doc.originalContent = disk.content;
+          doc.baseHash = disk.baseHash;
+          doc.content = input.resolution === 'reload' ? disk.content : doc.content;
+        } else doc.content = input.content;
+        doc.sequence++;
         await persist(doc); notify(doc); return publicState(doc);
       });
     },

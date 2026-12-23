@@ -1817,7 +1817,7 @@ declare global {
       };
       previewDocument: {
         acquire(input: { sessionId: string; filePath: string; clientId: string; takeOwnership?: boolean }): Promise<PreviewDocumentState>;
-        update(input: { id: string; generation: number; clientId: string; content: string }): Promise<PreviewDocumentState>;
+        update(input: { id: string; generation: number; clientId: string; content: string; diskContent?: string; resolution?: 'keep' | 'reload' }): Promise<PreviewDocumentState>;
         save(input: { id: string; generation: number; clientId: string; sessionId: string }): Promise<{ state: PreviewDocumentState; file: WorkspacePreviewData }>;
         acknowledge(input: { id: string; transferId: string; clientId: string }): Promise<unknown>;
         release(input: { id: string; generation: number; clientId: string }): Promise<unknown>;

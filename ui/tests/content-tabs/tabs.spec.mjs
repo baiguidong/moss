@@ -1,5 +1,5 @@
 import { test, expect, checkLayout } from '../mobile/fixtures.mjs';
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { initialPresentationState, transitionPresentation } from '../../src/shared/presentation-contracts.mjs';
@@ -307,8 +307,8 @@ test('08 hover, middle click and unsaved close cancellation', async ({ page, hos
   const key = (await snapshot()).state.activeId;
   await page.evaluate(({sessionId, key}) => window.agentDesktop.presentation.action({sessionId, action:{type:'dirty', id:key, value:true}}), {sessionId:id,key});
   await expect(page.getByLabel('未保存', { exact: true })).toBeVisible();
-  page.once('dialog', dialog => dialog.dismiss());
   await file.click({ button: 'middle' });
+  await page.getByRole('dialog',{name:'关闭前保存修改'}).getByText('取消').click();
   await expect(file).toBeVisible();
   await capture('unsaved');
 });
@@ -643,4 +643,80 @@ test('21 restore editor selection, draft and session order', async ({ page, host
   expect(await editor.evaluate(el=>[el.selectionStart,el.selectionEnd])).toEqual([7,12]);
   expect((await snapshot()).state.openedIds).toEqual(before.openedIds);
   await capture('restore');
+});
+
+test('24 compare an external update before saving and closing', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  const path = join(workspace, 'revenue.ts');
+  await page.getByText('revenue.ts',{exact:true}).first().click();
+  await page.getByRole('button',{name:'编辑',exact:true}).click({timeout:4500});
+  const editor = page.locator('[data-workspace-split] textarea').first();
+  await editor.fill('export const mine = 100');
+  await expect(page.getByLabel('未保存',{exact:true})).toBeVisible();
+  await writeFile(path, 'export const disk = 150');
+  await page.getByLabel('保存',{exact:true}).click();
+  const conflict = page.getByRole('region',{name:'文件版本冲突'});
+  await expect.poll(async () => (await page.locator('[data-workspace-split]').innerText()).slice(-260), {timeout:1500}).toContain('磁盘版本');
+  await expect(conflict).toBeVisible();
+  await expect(conflict.getByLabel('磁盘版本')).toHaveValue('export const disk = 150');
+  await capture('conflict');
+  await conflict.getByText('保留当前修改').click();
+  await expect(conflict).toHaveCount(0);
+  expect(await readFile(path,'utf8')).toBe('export const disk = 150');
+  await page.getByRole('tab',{name:'revenue.ts'}).click({button:'right'});
+  await page.getByRole('menuitem',{name:'关闭全部标签页'}).click();
+  const dialog = page.getByRole('dialog',{name:'关闭前保存修改'});
+  await capture('batch-close');
+  await dialog.getByRole('button',{name:'保存'}).click({timeout:4000});
+  await expect(dialog).toHaveCount(0);
+  expect(await readFile(path,'utf8')).toBe('export const mine = 100');
+});
+
+test('24 reload disk and save two modified documents in a single confirmation', async ({ page, host }, info) => {
+  const { id,workspace,action,capture,mobile } = await session(page,host,info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem',{name:'工作区与结果'}).tap();
+  } else await action('select','workspace');
+  const path = join(workspace,'revenue.ts');
+  await page.getByText('revenue.ts',{exact:true}).first().click();
+  await page.getByRole('button',{name:'编辑',exact:true}).click({timeout:4500});
+  const editor = page.locator('[data-workspace-split] textarea').first();
+  await editor.fill('temporary local draft');
+  await writeFile(path, 'external change');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  const conflict = page.getByRole('region',{name:'文件版本冲突'});
+  await expect(conflict).toBeVisible();
+  await conflict.getByText('加载新版本').click();
+  await expect(conflict).toHaveCount(0);
+  await expect(editor).toHaveValue('external change');
+  await capture('reload-disk');
+  if (mobile) return;
+  await editor.fill('saved first');
+  await expect(page.getByLabel('未保存',{exact:true})).toHaveCount(1);
+  const second = join(workspace, 'test.ts');
+  await writeFile(second,'test');
+  await page.evaluate(data => window.agentDesktop.presentation.open(data), {sessionId:id,input:{items:[{path:second}]}});
+  await page.getByRole('button',{name:'编辑',exact:true}).click({timeout:4500});
+  await editor.fill('saved second');
+  await expect(page.getByLabel('未保存',{exact:true})).toHaveCount(2);
+  await page.getByRole('tab',{name:'test.ts'}).click({button:'right'});
+  await page.getByRole('menuitem',{name:'关闭全部标签页'}).click();
+  const dialog = page.getByRole('dialog',{name:'关闭前保存修改'});
+  await expect(dialog.getByRole('listitem')).toHaveCount(2);
+  await capture('batch');
+  await dialog.getByRole('button',{name:'保存'}).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await readFile(path,'utf8')).toBe('saved first');
+  expect(await readFile(second,'utf8')).toBe('saved second');
 });

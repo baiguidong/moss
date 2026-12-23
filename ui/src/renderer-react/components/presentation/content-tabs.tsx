@@ -5,6 +5,7 @@ import { WindowToolbarContext } from '@/components/window-chrome';
 import { toolLabels, toolIcons } from '@/components/session-tools';
 import type { PresentationSnapshot } from '@/types';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import { finishDraft } from '@/lib/use-preview-document';
 import { cn } from '@/lib/utils';
 
 type Tool = keyof typeof toolLabels;
@@ -45,9 +46,29 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   }, [order, active, overflow, presentation]);
   const [menu, setMenu] = React.useState<{ id: string; x: number; y: number }>();
   const target = snapshot?.resources.find(item => item.id === menu?.id);
+  const [pending, setPending] = React.useState<string[]>([]);
+  const [busy, setBusy] = React.useState(false);
+  const [failure, setFailure] = React.useState('');
+  const finish = async (save: boolean) => {
+    if (!snapshot || busy) return;
+    setBusy(true);
+    setFailure('');
+    try {
+      for (const id of pending) {
+        const item = snapshot.resources.find(row => row.id === id);
+        if (!item?.dirty) continue;
+        if (!item.source.path || item.source.remote) throw new Error('请先在原标签页处理 ' + item.title);
+        await finishDraft(snapshot.sessionId, item.source.path, save);
+      }
+      pending.forEach(close);
+      setPending([]);
+    } catch (error) {
+      setFailure(String(error));
+    } finally { setBusy(false); }
+  };
   const dismiss = (keys: string[]) => {
     const dirty = snapshot?.resources.filter(item => keys.includes(item.id) && item.dirty) || [];
-    if (dirty.length && !window.confirm('以下文件尚未保存，确认关闭？\n' + dirty.map(item => item.title).join('\n'))) return;
+    if (dirty.length) { setFailure(''); setPending(keys); return; }
     for (const key of keys) close(key);
   };
   const newPage = async () => {
@@ -77,6 +98,20 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const Size = expanded ? Minimize2 : Maximize2;
   const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
   const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
+    {pending.length > 0 && createPortal(<dialog aria-label="关闭前保存修改" ref={element => {
+      if (element && !element.open) element.showModal();
+    }} onCancel={event => { event.preventDefault(); if (!busy) setPending([]); }}
+      className="moss-no-drag m-auto w-96 max-w-[90vw] rounded-lg border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/25">
+      <h3 className="text-sm font-medium">关闭前保存修改？</h3>
+      <ul className="my-3 max-h-60 overflow-auto text-sm">{snapshot?.resources.filter(item => pending.includes(item.id) && item.dirty)
+        .map(item => <li className="truncate py-1" key={item.id} title={item.source.path}>{item.title}</li>)}</ul>
+      {failure && <p className="mb-2 break-words text-xs text-destructive" role="alert">{failure}</p>}
+      <div className="flex justify-end gap-3 text-sm">
+        <button disabled={busy} onClick={() => setPending([])}>取消</button>
+        <button disabled={busy} onClick={() => void finish(false)}>放弃修改</button>
+        <button disabled={busy} onClick={() => void finish(true)} className="rounded bg-primary px-3 py-1 text-primary-foreground">保存</button>
+      </div>
+    </dialog>, document.body)}
     {menu && <DropdownMenu open onOpenChange={open => { if (!open) setMenu(undefined); }}>
       <DropdownMenuTrigger asChild><span style={{position: 'fixed', left: menu.x, top: menu.y}} /></DropdownMenuTrigger>
       <DropdownMenuContent align="start" aria-label="标签操作">

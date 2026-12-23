@@ -17,6 +17,22 @@ function enqueue<T>(current: DocumentController, operation: () => Promise<T>): P
   return result;
 }
 
+const editors = new Map<string, (save: boolean) => Promise<void>>();
+
+export async function finishDraft(sessionId: string, filePath: string, save: boolean) {
+  const active = editors.get(sessionId + ':' + filePath);
+  if (active) return active(save);
+  const api = window.agentDesktop.previewDocument;
+  const clientId = crypto.randomUUID();
+  const state = await api.acquire({ sessionId, filePath, clientId });
+  if (!state.client || state.owner !== state.client) throw new Error('文件正在其他窗口编辑，请在原窗口处理。');
+  const args = {id:state.id, generation:state.generation, clientId};
+  try {
+    if (save) await api.save({ ...args, sessionId });
+    else await api.update({ ...args, content:state.originalContent });
+  } finally { await api.release(args); }
+}
+
 export function usePreviewDocument(file: WorkspacePreviewData | null, updateTab: (path: string, patch: Partial<WorkspacePreviewData>) => void) {
   const metadata = file?.metadata || {};
   const enabled = Boolean(file && !file.path.startsWith('preview:') && !metadata.remote && metadata.sessionId && metadata.previewEditable !== false && !file.truncated && ['text', 'code', 'markdown', 'html', 'diff', 'ofv', 'unsupported'].includes(file.contentType));
@@ -153,6 +169,35 @@ export function usePreviewDocument(file: WorkspacePreviewData | null, updateTab:
       else current.state = saved; // Cleanup flush/release runs after this save.
     });
   } : undefined;
+  const resolveConflict = async (resolution: 'keep' | 'reload', diskContent: string) => {
+    const current = controller.current;
+    if (!current?.state || current.frozen || current.offline) throw new Error('编辑尚未就绪');
+    await enqueue(current, async () => {
+      await current.flush();
+      const state = current.state!;
+      const version = current.editVersion;
+      const resolved = await window.agentDesktop.previewDocument.update({
+        id: state.id, generation: state.generation, clientId: current.clientId, content: state.content, resolution, diskContent,
+      });
+      if (version === current.editVersion) await current.publish(resolved);
+      else {
+        const content = current.state!.content;
+        await current.publish({ ...resolved, content, dirty: content !== resolved.originalContent });
+      }
+    });
+  };
+  React.useEffect(() => {
+    if (!key || !save || !writable) return;
+    const finish = async (persist: boolean) => {
+      if (persist) return save();
+      const current = controller.current;
+      if (!current?.state || current.offline) throw new Error('文档未就绪');
+      update(file!.path, { content: current.state.originalContent });
+      await current.queue;
+    };
+    editors.set(key, finish);
+    return () => { if (editors.get(key) === finish) editors.delete(key); };
+  }, [key, writable, save]);
   const takeOwnership = async () => {
     const current = controller.current; if (!current || current.offline) return;
     try {
@@ -167,5 +212,5 @@ export function usePreviewDocument(file: WorkspacePreviewData | null, updateTab:
     } catch (error) { if (current.active) setNotice(String(error)); }
   };
   const restoreRecovery = () => { if (recovery && writable) { update(file!.path, { content: recovery.local }); setRecovery(null); setNotice('已恢复为当前草稿，请审阅后保存。'); } };
-  return { file: currentFile, update, save, notice, recovery, restoreRecovery, dismissRecovery: () => setRecovery(null), readOnly: enabled && state && !writable, takeOwnership };
+  return { file: currentFile, update, save, resolveConflict, notice, recovery, restoreRecovery, dismissRecovery: () => setRecovery(null), readOnly: enabled && state && !writable, takeOwnership };
 }

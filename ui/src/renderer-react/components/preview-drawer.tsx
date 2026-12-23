@@ -189,6 +189,7 @@ export function PreviewDrawer({
   onCloseOthers,
   onCloseAll,
   onCloseDrawer,
+  workspacePath,
   readingKey,
   standalone = false,
   navigation,
@@ -208,6 +209,7 @@ export function PreviewDrawer({
   onCloseOthers: (path: string) => void;
   onCloseAll: () => void;
   onCloseDrawer: () => void;
+  workspacePath?: string;
   readingKey?: string;
   standalone?: boolean;
   navigation?: React.ReactNode;
@@ -462,6 +464,12 @@ export function PreviewDrawer({
     });
   };
 
+  const [disk, setDisk] = React.useState<string | null>(null);
+  const compareDisk = async () => {
+    if (!activeFile || !document.save || !activeMetadata.sessionId) return;
+    const next = await window.agentDesktop.readWorkspaceFile({sessionId: String(activeMetadata.sessionId), filePath:workspacePath || activeFile.path});
+    if (!next.truncated) setDisk(next.content);
+  };
   const handleSaveToWorkspace = async () => {
     if (!saveable) return;
     const sessionId = activeMetadata.sessionId;
@@ -491,7 +499,9 @@ export function PreviewDrawer({
       autoSavedContentRef.current.set(activeFile.path, activeFile.content);
       setActionNotice("已保存到工作区文件。");
     } catch (error) {
-      setActionNotice(error instanceof Error ? error.message : "保存失败。");
+      if (error instanceof Error && error.message.includes('外部修改')) {
+        await compareDisk().catch(reason => setActionNotice(String(reason)));
+      } else setActionNotice(error instanceof Error ? error.message : "保存失败。");
     } finally {
       setSaveBusy(false);
     }
@@ -561,6 +571,7 @@ export function PreviewDrawer({
               onSelect={() => void handleOpenInSystem()}>用系统应用打开</DropdownMenuItem>
             {externalOpenPath && <DropdownMenuItem onSelect={() => void navigator.clipboard.writeText(externalOpenPath).catch(() => setActionNotice('复制失败。'))}>复制路径</DropdownMenuItem>}
             {downloadablePath && <DropdownMenuItem onSelect={() => void handleDownload()}>下载</DropdownMenuItem>}
+            {activeDirty && document.save && <DropdownMenuItem onSelect={() => void compareDisk().catch(reason => setActionNotice(String(reason)))}>查看差异</DropdownMenuItem>}
             {activeDirty && <DropdownMenuItem onSelect={handleRevertChanges}>撤销修改</DropdownMenuItem>}
             {persistable && <DropdownMenuItem onSelect={() => void handleSaveSnapshot()}>保存快照</DropdownMenuItem>}
             {persistable && historyItems.length > 0 && <><DropdownMenuSeparator/><DropdownMenuLabel>历史快照</DropdownMenuLabel>
@@ -730,6 +741,19 @@ export function PreviewDrawer({
         </div>
       </div>}
 
+      {disk !== null && <section aria-label="文件版本冲突" className="shrink-0 border-b bg-muted/30 p-3 text-xs">
+        <div className="grid grid-cols-2 gap-2">
+          <label>磁盘版本<textarea readOnly className="mt-1 h-28 w-full border bg-background p-1 font-mono" value={disk}/></label>
+          <label>当前草稿<textarea readOnly className="mt-1 h-28 w-full border bg-background p-1 font-mono" value={activeFile.content}/></label>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {(['reload','keep'] as const).map(choice => <Button key={choice} variant="ghost" size="sm" onClick={() => {
+            void document.resolveConflict(choice, disk).then(() => { setDisk(null); setActionNotice(''); })
+              .catch(reason => { setActionNotice(String(reason)); void compareDisk().catch(() => {}); });
+          }}>{choice === 'reload' ? '加载新版本' : '保留当前修改'}</Button>)}
+          <Button variant="ghost" size="sm" onClick={() => setDisk(null)}>取消</Button>
+        </div>
+      </section>}
       {document.recovery && <details className="border-b p-3 text-xs" open><summary>恢复未同步草稿</summary><div className="grid grid-cols-2 gap-2 py-2"><label>当前 Host 草稿<textarea readOnly className="h-32 w-full border bg-background" value={document.recovery.host} /></label><label>本页未同步草稿<textarea readOnly className="h-32 w-full border bg-background" value={document.recovery.local} /></label></div><button disabled={!!document.readOnly} className="mr-3 underline" onClick={document.restoreRecovery}>使用本页草稿继续编辑</button><button className="underline" onClick={document.dismissRecovery}>保留副本并关闭比较</button></details>}
       {document.notice || document.readOnly ? <div role="status" className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><span>{document.notice || "此文件正在其他视图中编辑。"}</span>{document.readOnly ? <button className="ml-auto shrink-0 underline" onClick={() => void document.takeOwnership()}>在此编辑</button> : null}</div> : null}
       {actionNotice ? (
