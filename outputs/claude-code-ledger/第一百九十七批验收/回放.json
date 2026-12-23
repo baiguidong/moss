@@ -1,0 +1,1520 @@
+{
+  "platform": "macOS arm64",
+  "reference": "2.1.346",
+  "input": {
+    "CLI": "-p MOSS_TEST_197 --tools Read,Write,Edit --model claude-sonnet-4-6 --permission-mode bypassPermissions --no-session-persistence",
+    "model": "Write new.txt = 写入样本, then DONE_197",
+    "headers": {
+      "normal": {
+        "X-Probe": "fixture",
+        "X-Content-Length": "keep"
+      },
+      "length": {
+        "Content-Length": "1"
+      },
+      "mixed": {
+        "cOnTeNt-LeNgTh": "1"
+      },
+      "transfer": {
+        "Transfer-Encoding": "chunked"
+      },
+      "both": {
+        "TRANSFER-encoding": "chunked",
+        "content-length": "1"
+      },
+      "spaces": {
+        " Content-Length ": "1"
+      },
+      "bothAllow": "both with {} response instead of PreToolUse.permissionDecision deny"
+    },
+    "depth": "Extra containers under key extra, object key level or single-item array, scalar 1. Sibling permissions.deny = [\"Write\"] except Allow uses [].",
+    "CDP": "launchTestInstance, match run id, createSession(workspace, bypassPermissions), click session, fill MOSS_TEST_197, click 发送, expect DONE_197, inspect requests and new.txt."
+  },
+  "cc": {
+    "rows": [
+      {
+        "key": "normal",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "length",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "mixed",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "transfer",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "both",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "spaces",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"PreToolUse:Write hook error: blocked_197\\n\\n<system-reminder>\\n<total_tokens>14999892 tokens left</total_tokens>\\n</system-reminder>\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "bothAllow",
+        "hooks": [
+          {
+            "length": "788",
+            "transfer": null,
+            "bytes": 788,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it ",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "deep63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep65",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it ",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_0f072fced361a1a27ce32563c8c75a6e72a8bf09e9b7c42e9086138bda4ea058",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "old": {
+    "rows": [
+      {
+        "key": "normal",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "length",
+        "hooks": [
+          {
+            "length": "1",
+            "transfer": null,
+            "bytes": 1,
+            "valid": false,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_METHOD",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "mixed",
+        "hooks": [
+          {
+            "length": "1",
+            "transfer": null,
+            "bytes": 1,
+            "valid": false,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_METHOD",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "transfer",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_CONTENT_LENGTH",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "both",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_CONTENT_LENGTH",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "spaces",
+        "hooks": [
+          {
+            "length": "1",
+            "transfer": null,
+            "bytes": 1,
+            "valid": false,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_METHOD",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "bothAllow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "parseError": "HPE_INVALID_CONTENT_LENGTH",
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "deep63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep65",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_485ff7c7b0b3bc35426ad5253e18416501d2193a28c33bd02d536069581d69df",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "newHook": {
+    "rows": [
+      {
+        "key": "normal",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "length",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "mixed",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "transfer",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "both",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "spaces",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "bothAllow",
+        "hooks": [
+          {
+            "length": "635",
+            "transfer": null,
+            "bytes": 635,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_2cc71e1e8e590ef7619fb4884bc4a4c26e4eb5f5040b4a96b89ae25577113c4a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "ccDepth": {
+    "rows": [
+      {
+        "key": "deep63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deep65",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deepArr63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deepArr64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.0.0.0.0.0.…"
+      },
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt (file state is current in your context — no need to Read it ",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本",
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deepArr10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>149998",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.0.0.0.0.0.…"
+      }
+    ],
+    "evidence_id": "ev_795459cce085862676b4e53ca2449a85e13e8501573eba9f7d05a6c68abc33aa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "oldDepth": {
+    "rows": [
+      {
+        "key": "deep63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep65",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deepArr63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deepArr64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      },
+      {
+        "key": "deepArr10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本"
+      }
+    ],
+    "evidence_id": "ev_bebba643cea1aaf914f345a5e7c2793306dd6aa58265d598d4f8ed919816ef39",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "depthFinal": {
+    "rows": [
+      {
+        "key": "deep63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deep64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deep65",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deepArr63",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null
+      },
+      {
+        "key": "deepArr64",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.0.0.0.0.0.…"
+      },
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": "写入样本",
+        "warning64": true,
+        "path": "extra.level.level.level.level.level.…"
+      },
+      {
+        "key": "deepArr10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "done": true,
+        "file": null,
+        "warning64": true,
+        "path": "extra.0.0.0.0.0.…"
+      }
+    ],
+    "evidence_id": "ev_0f4d849a061f17f88518243175fa8af1c74fab694d0c37100c9cbc76b16c7836",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    }
+  },
+  "uiHook2": {
+    "rows": [
+      {
+        "key": "normal",
+        "hooks": [
+          {
+            "length": "604",
+            "transfer": null,
+            "bytes": 604,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "mode": "bypassPermissions",
+        "visible": "DONE_197",
+        "closed": true,
+        "file": null
+      },
+      {
+        "key": "both",
+        "hooks": [
+          {
+            "length": "604",
+            "transfer": null,
+            "bytes": 604,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"blocked_197\"",
+            "write": true
+          }
+        ],
+        "mode": "bypassPermissions",
+        "visible": "DONE_197",
+        "closed": true,
+        "file": null
+      },
+      {
+        "key": "bothAllow",
+        "hooks": [
+          {
+            "length": "604",
+            "transfer": null,
+            "bytes": 604,
+            "event": "PreToolUse",
+            "valid": true,
+            "custom": "fixture",
+            "near": "keep"
+          }
+        ],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "mode": "bypassPermissions",
+        "visible": "DONE_197",
+        "closed": true,
+        "file": "写入样本"
+      }
+    ]
+  },
+  "uiDepthFinal": {
+    "rows": [
+      {
+        "key": "deep10000",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": false
+          },
+          {
+            "tool": false,
+            "error": true,
+            "reply": "\"<tool_use_error>Error: No such tool available: Write</tool_use_error>\"",
+            "write": false
+          }
+        ],
+        "mode": "bypassPermissions",
+        "visible": "DONE_197",
+        "closed": true,
+        "file": null
+      },
+      {
+        "key": "deep10000Allow",
+        "hooks": [],
+        "requests": [
+          {
+            "tool": true,
+            "write": true
+          },
+          {
+            "tool": false,
+            "reply": "\"File created successfully at: <tmp>/work/new.txt\"",
+            "write": true
+          }
+        ],
+        "mode": "bypassPermissions",
+        "visible": "DONE_197",
+        "closed": true,
+        "file": "写入样本"
+      }
+    ]
+  }
+}
