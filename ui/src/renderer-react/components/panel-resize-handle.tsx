@@ -1,7 +1,9 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import * as React from 'react';
 import { acquireNativeOverlayVisibility } from '@/lib/native-overlay-visibility';
 
-export function PanelResizeHandle({ onBeginResize, onRestoreSplit, width, label = '调整会话与内容宽度', edge = 'left' }: {
+export function PanelResizeHandle({ onBeginResize, onToggle, onRestoreSplit, width, label = '调整会话与内容宽度', edge = 'left' }: {
+  onToggle?: () => void;
   onBeginResize: () => (delta: number) => void;
   onRestoreSplit: () => void;
   width: number;
@@ -19,9 +21,11 @@ export function PanelResizeHandle({ onBeginResize, onRestoreSplit, width, label 
     return () => { window.removeEventListener('blur', stop); stop(); };
   }, []);
 
+  const Toggle = width ? ChevronRight : ChevronLeft;
+  const title = width ? '收起内容区' : '恢复内容区';
   return <div role="separator" aria-label={label} aria-orientation="vertical"
     aria-valuenow={Math.round(width)} tabIndex={0} title="拖动调整宽度，双击恢复分栏"
-    className={`session-panel-resize-handle absolute inset-y-0 z-30 w-3 touch-none cursor-col-resize focus-visible:outline-none ${edge === 'right' ? 'right-0' : '-left-1.5'}`}
+    className={`group session-panel-resize-handle absolute inset-y-0 z-30 w-3 touch-none cursor-col-resize focus-visible:outline-none ${edge === 'right' ? 'right-0' : '-left-1.5'}`}
     onPointerDown={event => {
       if (event.button !== 0) return;
       event.preventDefault();
@@ -36,6 +40,12 @@ export function PanelResizeHandle({ onBeginResize, onRestoreSplit, width, label 
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         onBeginResize()(event.key === 'ArrowLeft' ? -32 : 32);
-      } else if (event.key === 'Enter') { event.preventDefault(); onRestoreSplit(); }
-    }} />;
+      } else if (event.key === 'Enter') { event.preventDefault(); (onToggle || onRestoreSplit)(); }
+    }}>
+    {onToggle && <button aria-label={title} type="button" title={title} onPointerDown={event => event.stopPropagation()}
+      onKeyDown={event => event.stopPropagation()} onClick={onToggle}
+      className="pointer-events-none absolute right-0 top-1/2 z-10 flex h-9 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-background opacity-0 shadow-sm group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+      <Toggle size={14}/>
+    </button>}
+  </div>;
 }

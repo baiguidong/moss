@@ -358,3 +358,28 @@ test('22 browser rail restores pages and tracks native close', async ({ page, ho
   await page.getByRole('tab', {name:'新标签页'}).first().click({button:'middle'});
   await expect(page.getByRole('button', {name:'浏览器 1 个标签页'})).toBeVisible();
 });
+
+test('26 resize without collapsing and restore by edge', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  const handle = page.getByRole('separator', {name:'调整会话与内容宽度'});
+  await handle.press('ArrowLeft');
+  await handle.hover({position:{x:4,y:80}});
+  const width = await handle.getAttribute('aria-valuenow');
+  await capture('edge');
+  await page.getByLabel('收起内容区').click({timeout:3000});
+  await expect(page.getByRole('tab', {name:'工作区'})).toHaveCount(0);
+  await handle.hover({position:{x:4,y:80}});
+  await page.getByLabel('恢复内容区').click({timeout:3000});
+  await expect(handle).toHaveAttribute('aria-valuenow',width);
+  await expect(page.getByRole('tab', { name:'工作区' })).toBeVisible();
+});
