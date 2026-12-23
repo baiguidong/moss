@@ -66,7 +66,7 @@ function getTaskDisplayText(task: SessionTask): string {
   return task.subject;
 }
 
-function SessionTasks({
+export function SessionTasks({
   tasks,
   projectName,
 }: {
@@ -148,6 +148,8 @@ export type TaskPanelNavigationProps = {
 };
 
 export function TaskPanel({
+  externalTools = false,
+  presentationHidden = false,
   collapsed,
   searchQuery,
   onSearchChange,
@@ -177,6 +179,8 @@ export function TaskPanel({
   browserTabId,
   onBrowserReady,
 }: {
+  externalTools?: boolean;
+  presentationHidden?: boolean;
   collapsed: boolean;
   searchQuery: string;
   onSearchChange: (value: string) => void;
@@ -207,7 +211,7 @@ export function TaskPanel({
   onBrowserReady?: () => void;
 }) {
   const [activeView, setActiveView] = React.useState<TaskPanelView>("files");
-  const [tasksActive, setTasksActive] = React.useState(() => sessionTasks.length > 0);
+  const [tasksActive, setTasksActive] = React.useState(() => !externalTools && sessionTasks.length > 0);
   const previousTaskScope = React.useRef<{ sessionId?: string | null; count: number }>({ sessionId, count: sessionTasks.length });
   const [searchOpen, setSearchOpen] = React.useState(false);
   const searchButton = React.useRef<HTMLButtonElement>(null);
@@ -217,6 +221,7 @@ export function TaskPanel({
   React.useEffect(() => { setSearchOpen(false); }, [sessionId, workspace]);
 
   React.useEffect(() => {
+    if (externalTools) return;
     const previous = previousTaskScope.current;
     const sessionChanged = previous.sessionId !== sessionId;
     if (sessionChanged) {
@@ -227,7 +232,7 @@ export function TaskPanel({
       setTasksActive(false);
     }
     previousTaskScope.current = { sessionId, count: sessionTasks.length };
-  }, [sessionId, sessionTasks.length]);
+  }, [sessionId, sessionTasks.length, externalTools]);
 
   React.useEffect(() => {
     if (!browserOpenSignal) return;
@@ -260,7 +265,8 @@ export function TaskPanel({
     </WorkspaceToolbarButton>
   </>;
 
-  const browserVisible = !collapsed && !tasksActive && (showBrowser ?? activeView === 'browser');
+  const browserSelected = !collapsed && !tasksActive && (showBrowser ?? activeView === 'browser');
+  const browserVisible = browserSelected && !presentationHidden;
   React.useLayoutEffect(() => {
     onBrowserVisibilityChange?.(browserVisible);
     return () => onBrowserVisibilityChange?.(false);
@@ -301,8 +307,8 @@ export function TaskPanel({
         </div>
       </div>)}
 
-      {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : browserVisible ? (
-        <BrowserPanel sessionId={sessionId} tabId={browserTabId} onReady={onBrowserReady} />
+      {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : browserSelected ? (
+        <BrowserPanel sessionId={sessionId} tabId={browserTabId} visible={browserVisible} onReady={onBrowserReady} />
       ) : content || (
         <>
 

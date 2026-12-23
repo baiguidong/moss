@@ -391,7 +391,7 @@ export function PendingWorkButton({ count, active = false, mobile = false, onCli
       size="icon-sm"
       className={mobile ? "moss-mobile-round relative" : "relative h-8 w-8 rounded-xl"}
       onClick={onClick}
-      title="待处理"
+      title="待处理与消息中心"
       aria-label={`待处理${count > 0 ? `，${count} 项` : ''}`}
     >
       <Inbox className="h-4 w-4" />

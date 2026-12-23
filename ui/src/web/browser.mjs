@@ -5,7 +5,7 @@ export function createWebBrowser(manager, getSessionRecord) {
     if (payload?.sessionId !== BROWSER_FALLBACK_SESSION_ID) getSessionRecord(payload?.sessionId);
   }
   const commands = {
-    'get-state': p => manager.getState(p.sessionId),
+    'get-state': p => manager.getState(p.sessionId, p.existingOnly === true),
     'open-tab': p => manager.openTab(p),
     'close-tab': p => manager.closeTab(p),
     'activate-tab': p => manager.activateTab(p),

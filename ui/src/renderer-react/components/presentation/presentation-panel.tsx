@@ -1,5 +1,7 @@
 import { CreationStatus, type CreationInfo } from './creation-status';
 import * as React from 'react';
+import { PanelRightClose } from 'lucide-react';
+import { countResults } from '@/lib/session-tools';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { ArrowLeft, Pin, FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
@@ -13,6 +15,7 @@ import type { PresentationResource, PresentationSnapshot, SessionTask, Workspace
 
 type Action = (action: { type: string; id?: string; value?: boolean }) => void;
 type PresentationToolbarProps = {
+  onCollapse?: () => void;
   snapshot: PresentationSnapshot | null;
   action: Action;
   sessionTasks?: SessionTask[];
@@ -28,6 +31,7 @@ type PresentationToolbarProps = {
 const followHelp = '开启后，Moss 生成新的文件或结果时会自动切换到最新内容；关闭后保持当前查看位置。';
 
 export function PresentationToolbar({
+  onCollapse,
   snapshot,
   action,
   sessionTasks = [],
@@ -44,7 +48,7 @@ export function PresentationToolbar({
   const activeResource = snapshot?.resources.find(item => item.id === state?.activeId);
   const activeView = tasksActive ? 'tasks' : pluginsActive ? 'plugins' : !state || state.activeId === 'workspace' ? 'workspace'
     : state?.activeId === 'browser' || activeResource?.source.type === 'browser-tab' ? 'browser' : 'results';
-  const resultCount = snapshot?.resources.filter(item => item.kind !== 'collection' && item.source.type !== 'browser-tab' && item.isResult !== false).length || 0;
+  const resultCount = countResults(snapshot);
   const browserHasContent = Boolean(snapshot?.resources.some(item => item.source.type === 'browser-tab'
     && item.availability !== 'expired' && item.availability !== 'unavailable'));
   const browserView = { id: 'browser', title: '浏览器', icon: Globe2, count: 0 };
@@ -74,6 +78,7 @@ export function PresentationToolbar({
   const toolbar = <div className={cn('presentation-navigation min-w-0 shrink-0', toolbarTarget ? 'presentation-navigation-chrome h-9' : 'border-b border-border/70')} aria-label="内容导航">
     <div className={cn('presentation-navigation-row flex min-w-0 items-center gap-1 px-2 text-xs', toolbarTarget ? 'h-full' : 'py-1.5', sessionTasks.length > 0 && 'has-tasks')}>
       <button type="button" className={iconButton} aria-label="返回上一个内容" disabled={!state?.back.length} onClick={() => { onSelectPresentation?.(); action({ type: 'back' }); }}><ArrowLeft size={14}/></button>
+      {onCollapse ? <span className="min-w-0 flex-1 truncate">{selected.title}</span> : <>
       <div className="presentation-navigation-tabs min-w-0 flex-1 items-center gap-0.5">
         {visibleViews.map(({ id, title, icon: Icon, count }) => <button key={id} type="button"
           className={cn('flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded px-1.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', activeView === id && 'bg-muted text-primary')}
@@ -99,6 +104,7 @@ export function PresentationToolbar({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      </>}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button type="button" aria-label="右栏更多操作" title="更多操作" className={iconButton}>
@@ -106,7 +112,7 @@ export function PresentationToolbar({
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44" aria-label="右栏更多操作">
-          {hiddenViews.length > 0 && <>
+          {!onCollapse && hiddenViews.length > 0 && <>
             <DropdownMenuRadioGroup value={activeView} onValueChange={selectView}>
               {hiddenViews.map(({ id, title, icon: Icon }) => <DropdownMenuRadioItem key={id} value={id} className="text-xs">
                 <Icon size={13}/><span>{title}</span>
@@ -125,6 +131,7 @@ export function PresentationToolbar({
             </DropdownMenuCheckboxItem>}
         </DropdownMenuContent>
       </DropdownMenu>
+      {onCollapse && <button type="button" className={iconButton} aria-label="收起右侧栏" title="收起右侧栏" onClick={onCollapse}><PanelRightClose size={15}/></button>}
     </div>
   </div>;
   return toolbarTarget ? createPortal(toolbar, toolbarTarget) : toolbar;

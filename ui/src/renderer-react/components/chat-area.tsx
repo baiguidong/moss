@@ -12,6 +12,9 @@ import type { AgentEvent, StoredApp } from '@/types';
 
 import * as React from "react";
 import { createPortal } from 'react-dom';
+import { SessionToolsContext, ToolShortcut, toolIcons, toolLabels, useBrowserTabCount } from '@/components/session-tools';
+import { AppAuthoringOperations, useAppAuthoringOperations } from '@/components/app-authoring-operations';
+import { latestAutomaticRecap, toolCapacity, visibleSessionTools, type SessionTool } from '@/lib/session-tools';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import {
   Activity,
@@ -220,6 +223,9 @@ function buildTranscriptPlainText(messages: TranscriptRenderMessage[]): string {
 type SessionNavigation = { previous?: () => void; next?: () => void };
 
 export function SessionTabBar({
+  operationSessionId,
+  notifications = [],
+  toolHost,
   title,
   projectName,
   mobileBack,
@@ -254,6 +260,9 @@ export function SessionTabBar({
   appWorkbenchAction,
   agentTeamsStatus,
 }: {
+  toolHost?: HTMLElement | null;
+  notifications?: SessionTool[];
+  operationSessionId?: string;
   title: string;
   mobileBack?: () => void;
   projectName?: string;
@@ -289,6 +298,33 @@ export function SessionTabBar({
   agentTeamsStatus?: React.ReactNode;
 }) {
   const { session: toolbarTarget, webActions } = React.useContext(WindowToolbarContext);
+  const tools = React.useContext(SessionToolsContext);
+  const [capacity, setCapacity] = React.useState(0);
+  React.useLayoutEffect(() => {
+    if (!toolHost) return;
+    const measure = () => setCapacity(toolCapacity(toolHost.clientHeight, window.matchMedia('(pointer: coarse)').matches));
+    const observer = new ResizeObserver(measure);
+    observer.observe(toolHost);
+    measure();
+    return () => observer.disconnect();
+  }, [toolHost]);
+  const inGutter = Boolean(tools && toolHost && capacity && !mobileBack);
+  const operations = useAppAuthoringOperations(operationSessionId);
+  const browserTabs = useBrowserTabCount(operationSessionId);
+  const counts = { browser: browserTabs, tasks: tools?.tasks, results: tools?.results };
+  const hasOperations = Boolean(operations.items.length || operations.error);
+  const buildShortcut = inGutter && capacity > 1 && hasOperations;
+  const { visible, more } = tools ? visibleSessionTools(tools.prefs, inGutter ? capacity - Number(buildShortcut) : 0, {
+    workspace: true, browser: true, tasks: tools.tasks > 0, plugins: tools.plugins, results: tools.results > 0 || tools.view === 'results',
+    ask: Boolean(onSideQuestion), status: Boolean(sessionInfo), recap: Boolean(onRecap), outline: Boolean(onOutline),
+  }, tools.bound, notifications) : { visible: [], more: [] };
+  const moreNews = (hasOperations && !buildShortcut) || more.some(id => notifications.includes(id) && tools?.view !== id);
+  const activate = (id: SessionTool) => {
+    if (id === 'ask') onSideQuestion?.();
+    else if (id === 'recap') onRecap?.();
+    else if (id === 'outline') onOutline?.();
+    else tools?.select(id);
+  };
   const [transcriptCopied, setTranscriptCopied] = React.useState(false);
   const handleCopyTranscript = React.useCallback(async () => {
     const text = buildTranscriptPlainText(messages);
@@ -365,20 +401,39 @@ export function SessionTabBar({
         <div className="flex shrink-0 items-center gap-1" role="group" aria-label="会话功能按钮">
           {sessionActions}
           {appWorkbenchAction}
+          <SessionToolPlacement host={inGutter ? toolHost : null}>
+          {visible.map(id => <ToolShortcut key={id} id={id} active={tools?.view === id} unread={notifications.includes(id) && tools?.view !== id}
+            count={id === 'browser' || id === 'tasks' || id === 'results' ? counts[id] : undefined} onClick={() => activate(id)} />)}
+          {buildShortcut && <AppAuthoringOperations operations={operations} />}
           <DropdownMenu modal={Boolean(mobileBack)} open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
-                {transcriptCopied ? <Check className="size-3.5 text-primary" /> : <Ellipsis className="size-3.5" />}
+              <Button variant="ghost" size="icon" className={mobileBack ? 'moss-mobile-round' : inGutter ? 'session-tool-button' : 'h-8 w-8 rounded-full'} aria-label="打开会话操作" title="会话操作">
+                <span className="relative">
+                  {transcriptCopied ? <Check className="size-3.5 text-primary" /> : <Ellipsis className="size-3.5" />}
+                  {moreNews && <span className="absolute -right-1 -top-1 size-1.5 rounded-full bg-primary"><span className="sr-only">有新消息</span></span>}
+                </span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48" onCloseAutoFocus={event => {
+            <DropdownMenuContent side={inGutter ? 'left' : 'bottom'} align="end" className="w-48 max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto" onCloseAutoFocus={event => {
               if (openingPanel.current) event.preventDefault();
               openingPanel.current = false;
             }}>
-              {mobileBack && <DropdownMenuItem onSelect={() => openPanel(onToggleRight)}><PanelRightOpen />工作区与结果</DropdownMenuItem>}
+              {tools && <>
+                {more.map(id => {
+                  const Icon = toolIcons[id];
+                  return <DropdownMenuItem key={id} onSelect={() => openPanel(() => activate(id))}>
+                    <Icon />{mobileBack && id === 'workspace' ? '工作区与结果' : toolLabels[id]}
+                    {id === 'browser' && browserTabs > 0 && <span className="text-xs tabular-nums text-muted-foreground">{browserTabs}</span>}
+                    {tools.view === id ? <Check className="ml-auto" /> : notifications.includes(id) && <span className="ml-auto size-1.5 rounded-full bg-primary" />}
+                  </DropdownMenuItem>;
+                })}
+                {hasOperations && !buildShortcut && <AppAuthoringOperations operations={operations} inMenu />}
+                {(more.length > 0 || hasOperations) && <DropdownMenuSeparator />}
+              </>}
+              {mobileBack && !tools && <DropdownMenuItem onSelect={() => openPanel(onToggleRight)}><PanelRightOpen />工作区与结果</DropdownMenuItem>}
               {mobileBack && childSessions.length > 0 && <DropdownMenuItem onSelect={() => openPanel(onOpenWorkers)}><Activity />协作状态</DropdownMenuItem>}
-              <DropdownMenuItem disabled={!onSideQuestion} onSelect={() => onSideQuestion && openPanel(onSideQuestion)}><MessageSquareText />侧问</DropdownMenuItem>
-              <DropdownMenuItem disabled={!onOutline} onSelect={() => onOutline && openPanel(onOutline)}><ListTree />会话大纲</DropdownMenuItem>
+              {!tools && <DropdownMenuItem disabled={!onSideQuestion} onSelect={() => onSideQuestion && openPanel(onSideQuestion)}><MessageSquareText />侧问</DropdownMenuItem>}
+              {!tools && <DropdownMenuItem disabled={!onOutline} onSelect={() => onOutline && openPanel(onOutline)}><ListTree />会话大纲</DropdownMenuItem>}
               {sessionNavigation && <DropdownMenuSub>
                 <DropdownMenuSubTrigger><ListTree />会话导航</DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
@@ -394,8 +449,8 @@ export function SessionTabBar({
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>}
-              {onRecap && <DropdownMenuItem onSelect={() => openPanel(onRecap)}><MessageSquareText />回顾会话</DropdownMenuItem>}
-              <DropdownMenuItem disabled={!sessionInfo} onSelect={() => openPanel(() => setStatusOpen(true))}><Activity />会话状态</DropdownMenuItem>
+              {!tools && onRecap && <DropdownMenuItem onSelect={() => openPanel(onRecap)}><MessageSquareText />回顾会话</DropdownMenuItem>}
+              {!tools && <DropdownMenuItem disabled={!sessionInfo} onSelect={() => openPanel(() => setStatusOpen(true))}><Activity />会话状态</DropdownMenuItem>}
               <DropdownMenuSeparator />
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger disabled={!onToolDisplayModeChange || toolDisplaySettingBusy}>
@@ -416,12 +471,17 @@ export function SessionTabBar({
               <DropdownMenuItem disabled={!messages.length} onSelect={() => void handleCopyTranscript()}><Copy />复制全部对话</DropdownMenuItem>
               <DropdownMenuItem disabled={!onExport} onSelect={() => void onExport?.()}><Download />导出会话</DropdownMenuItem>
               <SessionTerminalActions session={terminalSession} onOpened={() => setMenuOpen(false)} />
+              {tools && <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => openPanel(() => tools.select('settings'))}><toolIcons.settings />会话设置</DropdownMenuItem>
+              </>}
             </DropdownMenuContent>
           </DropdownMenu>
+          </SessionToolPlacement>
           {statusOpen && <SessionDialog draggable wide title="会话状态" onClose={() => setStatusOpen(false)}>
             {sessionInfo}
           </SessionDialog>}
-          {!mobileBack && <Tooltip>
+          {!tools && !mobileBack && <Tooltip>
             <TooltipTrigger asChild>
               <span className="inline-flex">
                 <Button
@@ -442,6 +502,10 @@ export function SessionTabBar({
     </div>
   );
   return toolbarTarget ? createPortal(toolbar, toolbarTarget) : toolbar;
+}
+
+function SessionToolPlacement({ host, children }: { host?: HTMLElement | null; children: React.ReactNode }) {
+  return host ? createPortal(<nav aria-label="会话工具" className="pointer-events-auto flex flex-col items-center gap-[3px]">{children}</nav>, host) : children;
 }
 
 export function ComposerPanel({
@@ -2884,12 +2948,35 @@ export function ChatArea({
   plainConversation?: boolean;
 }) {
   const [outlineOpen, setOutlineOpen] = React.useState(false);
+  const tools = React.useContext(SessionToolsContext);
+  const [toolHost, setToolHost] = React.useState<HTMLDivElement | null>(null);
   const [transcriptToolbar, setTranscriptToolbar] = React.useState<HTMLDivElement | null>(null);
   const toolCallDrafts = useSessionToolCallDrafts(sessionId);
   const pendingDraftTools = React.useMemo(() => new Set(toolCallDrafts.filter(d => d.status === 'draft').map(d => d.toolCall!.toolUseId)), [toolCallDrafts]);
   const recapRef = React.useRef<{ open: () => void }>(null);
+  const automaticRecap = React.useMemo(() => latestAutomaticRecap(history), [history]);
+  const sideReply = interactions.findLast(item => item.kind === 'side_question' &&
+    ['completed', 'failed', 'truncated', 'timeout', 'tool_unavailable', 'empty'].includes(item.status));
+  const versions: Partial<Record<SessionTool, string>> = {
+    tasks: tools?.tasks ? tools.taskVersion : undefined,
+    results: tools?.results ? tools.resultVersion : undefined,
+    ask: sideReply && sideReply.id + ':' + sideReply.status,
+    recap: automaticRecap?.id,
+  };
+  const seen = sessionId ? tools?.seen.get(sessionId) : undefined;
+  const notifications = (Object.keys(versions) as SessionTool[]).filter(id =>
+    versions[id] && (tools?.view === id || seen?.[id] !== versions[id]));
+  const viewing = tools?.view;
+  const version = viewing && viewing !== 'settings' ? versions[viewing] : undefined;
+  React.useEffect(() => {
+    if (!sessionId || !tools || !viewing || !version) return;
+    tools.seen.set(sessionId, { ...tools.seen.get(sessionId), [viewing]: version });
+  }, [sessionId, tools?.seen, viewing, version]);
   const openRecap = sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason
-    ? () => recapRef.current?.open() : undefined;
+    ? () => {
+      tools?.select('recap');
+      if (tools?.view !== 'recap' && !(tools && automaticRecap)) recapRef.current?.open();
+    } : undefined;
   const recapHead = messages.findLast(message => message.type === 'user_text')?.id;
   const composerRegion = React.useRef<HTMLDivElement>(null);
   const sideDraft = React.useRef<{ appendQuote: (quote: string) => void }>(null);
@@ -3144,6 +3231,9 @@ export function ChatArea({
     <AnswerBookmarksProvider sessionId={bookmarkSessionId} messages={messages}>
     <div className="@container/chat-pane relative flex h-full w-full min-h-0 min-w-0 flex-col overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(58,191,129,0.08),transparent_22%),var(--background)]">
       <SessionTabBar
+        operationSessionId={sessionId}
+        notifications={notifications}
+        toolHost={navigationActionsInHeader ? null : toolHost}
         key={`toolbar:${sessionId}`}
         mobileBack={mobileBack}
         title={sessionTitle}
@@ -3163,17 +3253,19 @@ export function ChatArea({
         messages={messages}
         terminalSession={terminalSession}
         sessionInfo={sessionInfo}
-        onSideQuestion={onInteraction && !readOnlyReason ? () => setSideOpen(true) : undefined}
-        onRecap={openRecap}
+        onSideQuestion={onInteraction && (!readOnlyReason || interactions.some(item => item.kind === 'side_question'))
+          ? () => tools ? tools.select('ask') : setSideOpen(true) : undefined}
+        onRecap={messages.length || automaticRecap ? openRecap : undefined}
         sessionNavigation={sessionNavigation}
         onStepPrompt={canStepPrompt
           ? direction => virtualListRef.current?.stepPrompt(direction) : undefined}
-        onOutline={() => {
+        onOutline={outline.length ? () => {
           appWorkbench.close();
           setAgentTeamsOpen(false);
           setCoordinatorWorkersOpen(false);
-          setOutlineOpen(true);
-        }}
+          if (tools) tools.select('outline');
+          else setOutlineOpen(true);
+        } : undefined}
         onExport={onExport || handleExportTranscript}
         isPinned={isPinned}
         onTogglePin={onTogglePin}
@@ -3226,6 +3318,7 @@ export function ChatArea({
         <PendingToolDraftContext.Provider value={pendingDraftTools}>
         <ToolDisplaySettingsProvider onOpenSession={onOpenChildSession} key={sessionId} sessionId={sessionId} stoppedShellTools={stoppedShellTools} toolDisplayMode={toolDisplayMode}>
           <MessageListPane
+            toolsRef={setToolHost}
             key={sessionId || "default"}
             ref={virtualListRef}
             searchable={Boolean(sessionId && sessionAgentMode === 'local' && !appWorkbench.open)}
@@ -3239,7 +3332,11 @@ export function ChatArea({
                 onChange(appendReplyQuote(value, quote));
                 composerRegion.current?.querySelector<HTMLTextAreaElement>('[data-session-composer-input]')?.focus();
               },
-              ask: onInteraction && !plainConversation ? quote => { sideDraft.current?.appendQuote(quote); setSideOpen(true); } : undefined,
+              ask: onInteraction && !plainConversation ? quote => {
+                sideDraft.current?.appendQuote(quote);
+                if (!tools) setSideOpen(true);
+                else if (tools.view !== 'ask') tools.select('ask');
+              } : undefined,
             } : undefined}
             className="flex-1"
             messages={messages}
@@ -3278,7 +3375,7 @@ export function ChatArea({
           <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage}
             onSendNow={onSendQueuedNow} sendNowDisabled={queueBusy || Boolean(toolPermissionRequest || questionRequest || pendingPlanApproval)} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}
-          {openRecap && sessionId && <SessionRecap ref={recapRef} key={JSON.stringify([sessionId, currentModel, recapHead])} sessionId={sessionId} />}
+          {!tools && openRecap && sessionId && <SessionRecap ref={recapRef} key={JSON.stringify([sessionId, currentModel, recapHead])} sessionId={sessionId} />}
           {commandNotice && <div className="mb-2 rounded-xl border border-border/70 bg-card/90 px-4 py-3 text-xs shadow-sm" role="status">
             <div className="font-medium">{commandNotice.title}</div>
             <div className="mt-1 break-words text-muted-foreground">{commandNotice.message}</div>
@@ -3327,7 +3424,18 @@ export function ChatArea({
       ) : null}
       </AppConversationFlow>
       <OutlineDialog open={outlineOpen} outline={outline} onJump={handleJumpToOutlineItem} onClose={() => setOutlineOpen(false)} />
-      {sessionId && onInteraction && <SideQuestionPanel draftHandle={sideDraft} key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
+      {tools && openRecap && sessionId && <SessionRecap ref={recapRef} key={sessionId} sessionId={sessionId} automaticRecap={automaticRecap} />}
+      {tools?.target && tools.view === 'status' && createPortal(<div className="p-3">{sessionInfo}</div>, tools.target)}
+      {tools?.target && tools.view === 'outline' && createPortal(<div className="space-y-1 p-2">
+        {outline.map(item => <button type="button" key={item.messageId} className="block w-full rounded px-2 py-2 text-left text-sm hover:bg-muted" onClick={() => {
+          tools.showConversation();
+          requestAnimationFrame(() => handleJumpToOutlineItem(item.messageId));
+        }}>
+          <span className="block truncate">{item.question || '附件'}</span>
+          {item.answerPreview && <span className="mt-1 line-clamp-2 break-words text-xs text-muted-foreground">{item.answerPreview}</span>}
+        </button>)}
+      </div>, tools.target)}
+      {sessionId && onInteraction && <SideQuestionPanel draftHandle={sideDraft} key={`side-question:${sessionId}`} sessionId={sessionId} items={interactions} open={tools ? tools.view === 'ask' : sideOpen} onClose={() => setSideOpen(false)} onSend={prompt => onInteraction('side_question', prompt)} readOnlyReason={readOnlyReason} />}
     </div>
     </AnswerBookmarksProvider>
   );

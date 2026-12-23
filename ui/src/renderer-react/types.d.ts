@@ -1834,7 +1834,7 @@ declare global {
         onChanged: (callback: (snapshot: PresentationSnapshot) => void) => () => void;
       };
       browser: {
-        getState: (payload: { sessionId?: string | null }) => Promise<BrowserState>;
+        getState: (payload: { sessionId?: string | null; existingOnly?: boolean }) => Promise<BrowserState>;
         openTab: (payload: BrowserOpenTabPayload) => Promise<BrowserState>;
         activateTab: (payload: BrowserTabTarget & { tabId: string }) => Promise<BrowserState>;
         closeTab: (payload: BrowserTabTarget & { tabId: string }) => Promise<BrowserState>;

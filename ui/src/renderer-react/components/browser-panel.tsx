@@ -95,12 +95,15 @@ export function openBrowserPanelUrl(
   });
 }
 
-export function BrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string | null; tabId?: string; onReady?: () => void }) {
-  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) return <WebBrowserPanel onReady={onReady} />;
-  return <DesktopBrowserPanel sessionId={sessionId} tabId={tabId} onReady={onReady} />;
+type BrowserPanelProps = { sessionId?: string | null; tabId?: string; visible?: boolean; onReady?: () => void };
+
+export function BrowserPanel({ visible = true, onReady, ...props }: BrowserPanelProps) {
+  const ready = visible ? onReady : undefined;
+  if (isWebUI() && !window.mossWeb?.capabilities?.features.nativeBrowser) return <WebBrowserPanel onReady={ready} />;
+  return <DesktopBrowserPanel {...props} visible={visible} onReady={ready} />;
 }
 
-function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string | null; tabId?: string; onReady?: () => void }) {
+function DesktopBrowserPanel({ sessionId, tabId, visible, onReady }: BrowserPanelProps) {
   const cloud = isWebUI();
   const sessionKey = sessionId || FALLBACK_SESSION_KEY;
   const hostRef = React.useRef<HTMLDivElement | null>(null);
@@ -163,7 +166,8 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
 
   React.useLayoutEffect(() => {
     const host = hostRef.current;
-    if (cloud || !host) return;
+    // Electron draws its WebContentsView above the DOM. Release the host while another view covers it.
+    if (cloud || !host || !visible) return;
     let frame = 0;
     const publishBounds = () => {
       frame = 0;
@@ -195,11 +199,11 @@ function DesktopBrowserPanel({ sessionId, tabId, onReady }: { sessionId?: string
       window.removeEventListener("scroll", scheduleBounds, true);
       window.agentDesktop.browser.setHost({ sessionId: sessionKey, visible: false });
     };
-  }, [cloud, isFullscreen, nativeOverlayOpen, sessionKey]);
+  }, [cloud, isFullscreen, nativeOverlayOpen, sessionKey, visible]);
 
   React.useEffect(() => {
     setIsFullscreen(false);
-  }, [sessionKey]);
+  }, [sessionKey, visible]);
 
   React.useEffect(() => {
     if (!isFullscreen) return undefined;

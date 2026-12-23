@@ -9,7 +9,6 @@ import type { FindHit } from '@/lib/session-find';
 import { readReplySelection, ReplyActionButtons, ReplySelectionToolbar, type ReplyDraftActions } from './reply-selection';
 import { CompactionDetails, CompactionMarker } from "./compaction-details";
 import { CompactionNavigator } from "./compaction-navigator";
-import { AppAuthoringOperations } from "@/components/app-authoring-operations";
 import { Button } from '@/components/ui/button';
 import type { CompactionRecord } from "@/lib/compaction";
 import { ArrowDownToLine, ArrowUpToLine } from "lucide-react";
@@ -1003,6 +1002,7 @@ export const MessageListPane = React.forwardRef<
     changesAction?: React.ReactNode;
     toolbarTarget?: HTMLElement | null;
     toolbarHidden?: boolean;
+    toolsRef?: React.Ref<HTMLDivElement>;
     canStepPrompt?: boolean;
     workspace?: string;
     loading?: boolean;
@@ -1020,7 +1020,7 @@ export const MessageListPane = React.forwardRef<
     latestMessageActions?: React.ReactNode;
     sessionShareAction?: React.ReactNode;
   }
->(function MessageListPane({ className, searchable, bookmarkAction, changesAction, toolbarTarget, toolbarHidden, canStepPrompt, ...listProps }, ref) {
+>(function MessageListPane({ className, searchable, bookmarkAction, changesAction, toolbarTarget, toolbarHidden, toolsRef, canStepPrompt, ...listProps }, ref) {
   const pane = React.useRef<HTMLDivElement>(null);
   const [localToolbar, setLocalToolbar] = React.useState<HTMLDivElement | null>(null);
   const actionsTarget = toolbarTarget ?? localToolbar;
@@ -1093,9 +1093,9 @@ export const MessageListPane = React.forwardRef<
       {mobile && searchControl}
       {!toolbarHidden && actionsTarget && createPortal(<>
         {mobile && compactionControl}
-        <AppAuthoringOperations sessionId={listProps.sessionId} />
       </>, actionsTarget)}
       <div data-chat-transcript className="@container/chat-transcript relative min-h-0 flex-1">
+        {toolsRef && !mobile && <div ref={toolsRef} className="session-tool-host pointer-events-none absolute inset-y-0 z-20 flex flex-col justify-center" />}
         {listProps.replyActions && <ReplySelectionToolbar pane={pane} actions={listProps.replyActions} />}
         <SessionFindContext.Provider value={searchable && hasOverflow ? findHit : undefined}>
           <VirtualMessageList

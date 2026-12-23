@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { createPortal } from 'react-dom';
+import { SessionToolsContext } from '../session-tools';
 import { appendReplyQuote } from './reply-selection';
 import { Send } from 'lucide-react';
 import { SessionDialog } from '../session-dialog';
@@ -30,7 +32,14 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
   sessionId: string; items: SessionInteraction[]; open: boolean; onClose: () => void;
   onSend: (prompt: string) => Promise<void>; readOnlyReason?: string | null;
 }) {
-  const [draft, setDraft] = React.useState('');
+  const tools = React.useContext(SessionToolsContext);
+  const drafts = tools?.drafts;
+  const [draft, setDraft] = React.useState(() => drafts?.get(sessionId) ?? '');
+  React.useLayoutEffect(() => { setDraft(drafts?.get(sessionId) ?? ''); }, [drafts, sessionId]);
+  React.useLayoutEffect(() => {
+    if (draft) drafts?.set(sessionId, draft);
+    else drafts?.delete(sessionId);
+  }, [drafts, sessionId, draft]);
   React.useImperativeHandle(draftHandle, () => ({ appendQuote: quote => setDraft(previous => appendReplyQuote(previous, quote)) }), []);
   const [pending, setPending] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -42,18 +51,25 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
   const running = answers.some(item => item.status === 'running');
   React.useEffect(() => {
     if (open && answerList.current) answerList.current.scrollTop = answerList.current.scrollHeight;
-  }, [open, answers.length, answers.at(-1)?.status]);
+  }, [open, tools?.target, answers.length, answers.at(-1)?.status]);
+  React.useEffect(() => {
+    if (open && tools?.target && !readOnlyReason) input.current?.focus({ preventScroll: true });
+  }, [open, tools?.target, readOnlyReason]);
   const submit = async () => {
     const prompt = draft.trim();
     if (!prompt || lock.current || running || readOnlyReason) return;
     lock.current = true; setPending(true); setError('');
     const original = draft;
-    try { await onSend(prompt); if (draftRef.current === original) setDraft(''); }
+    try {
+      await onSend(prompt);
+      if (draftRef.current === original) setDraft('');
+      if (drafts?.get(sessionId) === original) drafts.delete(sessionId);
+    }
     catch (error) { setError(String((error as Error).message || error)); }
     finally { lock.current = false; setPending(false); }
   };
   if (!open) return null;
-  return <SessionDialog draggable placement="right" title="侧问" closeLabel="收起侧问" onClose={onClose} className="flex h-[min(480px,60dvh)] flex-col">
+  const content = <>
     <div ref={answerList} className="min-h-0 flex-1 overflow-y-auto p-4">
       {!answers.length && <p className="text-sm text-muted-foreground">随时问问当前进展，主任务会继续进行。</p>}
       {answers.map((item, index) => <details key={item.id} open={item.status === 'running' || index === answers.length - 1} className="mb-3 rounded-lg border border-border/60 p-3 text-sm">
@@ -75,5 +91,7 @@ export function SideQuestionPanel({ draftHandle, sessionId, items, open, onClose
       </div>
       {(error || readOnlyReason) && <p role="alert" className="mt-2 text-xs text-destructive">{error || readOnlyReason}</p>}
     </form>
-  </SessionDialog>;
+  </>;
+  if (tools) return tools.target ? createPortal(content, tools.target) : null;
+  return <SessionDialog draggable placement="right" title="侧问" closeLabel="收起侧问" onClose={onClose} className="flex h-[min(480px,60dvh)] flex-col">{content}</SessionDialog>;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildPendingWorkItems, countPendingWorkItems } from '../src/renderer-react/lib/pending-work-items';
+import { buildPendingWorkItems, countPendingWorkItems, inboxCounts } from '../src/renderer-react/lib/pending-work-items';
 
 const session = (patch: Record<string, unknown> = {}) => ({
   id: 'session-1',
@@ -16,6 +16,17 @@ const session = (patch: Record<string, unknown> = {}) => ({
 } as any);
 
 describe('pending work aggregation', () => {
+  test('the inbox counts unread messages without double counting actionable approvals', () => {
+    const message = { id: 'notice', severity: 'info' as const, source: 'Moss', title: '通知', message: '提醒',
+      createdAt: 12000, read: false, occurrences: 1 };
+    const notifications = [message, { ...message, id: 'permission', decisionRequestId: 'confirm' }];
+    const items = buildPendingWorkItems({ notifications });
+    expect(countPendingWorkItems(items)).toBe(1);
+    expect(inboxCounts(items, notifications)).toEqual({ unread: 2, total: 2 });
+    expect(inboxCounts(items, notifications.map(item => ({ ...item, read: true })))).toEqual({ unread: 0, total: 1 });
+    expect(inboxCounts([], [])).toEqual({ unread: 0, total: 0 });
+  });
+
   test('counts an available desktop update once alongside other work', () => {
     const sessions = [session({ projectSessionStatus: 'failed' })];
     const desktopUpdate = { version: '1.2.0', detectedAt: 15_000 };

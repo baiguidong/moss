@@ -28,7 +28,7 @@ const filters = {
   done: { label: '已结束', empty: '没有已结束的事项', matches: (item: PendingWorkItem) => item.state === 'done' },
 } as const;
 type WorkFilter = keyof typeof filters;
-const filterKeys: WorkFilter[] = ['actionable', 'progress', 'done'];
+const filterKeys = ['actionable', 'messages', 'progress', 'done'] as const;
 
 function formatRelativeTime(timestamp: number): string {
   const diff = Math.max(0, Date.now() - timestamp);
@@ -69,15 +69,21 @@ function WorkItemRow({ item, onOpen, hideContext }: { item: PendingWorkItem; onO
   );
 }
 
-export function PendingWorkPanel({ items, onOpen }: { items: PendingWorkItem[]; onOpen: (item: PendingWorkItem) => void }) {
-  const [filter, setFilter] = React.useState<WorkFilter>('actionable');
+export function PendingWorkPanel({ items, onOpen, unread = 0, messages }: {
+  items: PendingWorkItem[];
+  onOpen: (item: PendingWorkItem) => void;
+  unread?: number;
+  messages?: React.ReactNode;
+}) {
+  const [filter, setFilter] = React.useState<WorkFilter | 'messages'>(() =>
+    messages && unread > 0 && !items.some(pendingWorkNeedsAttention) ? 'messages' : 'actionable');
   const [groupByProject, setGroupByProject] = React.useState(false);
   const filteredItems = React.useMemo(() => ({
     actionable: items.filter(filters.actionable.matches),
     progress: items.filter(filters.progress.matches),
     done: items.filter(filters.done.matches),
   }), [items]);
-  const visibleItems = filteredItems[filter];
+  const visibleItems = filter === 'messages' ? [] : filteredItems[filter];
   const projects = new Map<string, PendingWorkItem[]>();
   if (groupByProject) {
     for (const item of visibleItems) {
@@ -92,22 +98,22 @@ export function PendingWorkPanel({ items, onOpen }: { items: PendingWorkItem[]; 
     <section aria-label="待处理" className="flex h-full min-h-0 min-w-0 flex-col bg-background" data-pending-work-panel>
       <header className="flex shrink-0 flex-wrap items-center gap-1 border-b border-border/70 px-2 py-1 sm:px-4">
         <div className="flex flex-wrap items-center gap-0.5" role="group" aria-label="事项状态">
-          {filterKeys.map((key) => (
+          {filterKeys.map((key) => (key !== 'messages' || messages) && (
             <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}
               className={cn('min-h-10 whitespace-nowrap rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 filter === key ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
-              {filters[key].label}
-              <span className="ml-1 tabular-nums text-muted-foreground" aria-hidden="true">{filteredItems[key].length}</span>
+              {key === 'messages' ? '消息中心' : filters[key].label}
+              <span className="ml-1 tabular-nums text-muted-foreground" aria-hidden="true">{key === 'messages' ? unread : filteredItems[key].length}</span>
             </button>
           ))}
         </div>
-        <button type="button" aria-pressed={groupByProject} onClick={() => setGroupByProject(value => !value)}
+        {filter !== 'messages' && <button type="button" aria-pressed={groupByProject} onClick={() => setGroupByProject(value => !value)}
           className={cn('ml-auto min-h-10 whitespace-nowrap rounded-md px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             groupByProject ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}>
           按项目
-        </button>
+        </button>}
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
+      {filter === 'messages' ? messages : <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
         {visibleItems.length === 0 ? (
           <p className="py-14 text-center text-xs text-muted-foreground" role="status">{filters[filter].empty}</p>
         ) : groupByProject ? Array.from(projects, ([project, group]) => (
@@ -116,7 +122,7 @@ export function PendingWorkPanel({ items, onOpen }: { items: PendingWorkItem[]; 
             {group.map((item) => <WorkItemRow key={item.id} item={item} onOpen={onOpen} hideContext />)}
           </section>
         )) : visibleItems.map(item => <WorkItemRow key={item.id} item={item} onOpen={onOpen} />)}
-      </div>
+      </div>}
     </section>
   );
 }

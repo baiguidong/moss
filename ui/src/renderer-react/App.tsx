@@ -5,7 +5,9 @@ import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.m
 import { AppToolSelectionContext, canSelectToolApp, toolAppId, getAppToolServices, parseAppServiceKey } from '@/lib/app-tool-selection';
 import { useWorkModes, WorkModePicker } from './components/work-modes';
 import * as React from 'react';
-import { ArrowLeft, Search, X } from 'lucide-react';
+import { ArrowLeft, PanelRightClose, Search, X } from 'lucide-react';
+import { SessionToolsContext, SessionToolSettings, toolLabels, useAuxiliaryViews, useToolPreferences } from '@/components/session-tools';
+import { countResults, hasBoundPlugins, type SessionTool } from '@/lib/session-tools';
 import { Button } from '@/components/ui/button';
 import { MobileSessions } from '@/components/mobile-sessions';
 import { subscribeNotificationState } from '../client/notification-sync.mjs';
@@ -58,7 +60,7 @@ import { ResourceHubView } from '@/components/resource-hub-view';
 import { previewIpc } from '@/ipc/preview.ipc';
 import { AboutView } from '@/components/about-view';
 import { UpdateModal } from '@/components/update-modal';
-import { TaskPanel } from '@/components/task-panel';
+import { TaskPanel, SessionTasks } from '@/components/task-panel';
 import { usePresentation } from '@/lib/use-presentation';
 import { PresentationToolbar, PresentationContent } from '@/components/presentation/presentation-panel';
 import { SessionPluginsPanel, hasSessionPlugins } from '@/components/session-plugins-panel';
@@ -76,7 +78,7 @@ import { ProjectCreationDraftCard } from '@/components/projects/project-creation
 import { BrowserPanel, openBrowserPanelUrl } from '@/components/browser-panel';
 import { NotificationCenter, NotificationToast } from '@/components/notification-center';
 import { PendingWorkPanel } from '@/components/pending-work-panel';
-import { buildPendingWorkItems, countPendingWorkItems, type PendingWorkItem } from '@/lib/pending-work-items';
+import { buildPendingWorkItems, inboxCounts, type PendingWorkItem } from '@/lib/pending-work-items';
 import {
   buildMainChatRenderMessagesFromHistory,
 } from '@/lib/agent-transcript';
@@ -540,7 +542,6 @@ export default function App() {
   React.useLayoutEffect(() => {
     if (activeView !== 'browser') browserReturnView.current = activeView;
   }, [activeView]);
-  const [sessionBrowserShown, setSessionBrowserShown] = React.useState(false);
   const [globalBrowserOpen, setGlobalBrowserOpen] = React.useState(false);
   const [workspaceOpenSignal, setWorkspaceOpenSignal] = React.useState(0);
   const [browserOpenSignal, setBrowserOpenSignal] = React.useState(0);
@@ -733,18 +734,25 @@ export default function App() {
   const [planDecisionBusy, setPlanDecisionBusy] = React.useState(false);
   const workspaceRefreshRequestIdRef = React.useRef(0);
   const layoutRef = React.useRef(layout);
-  const presentation = usePresentation(activeSessionId, activeDetail?.workspace, activeView === 'chat', () => {
+  const toolScope = JSON.stringify([accountMode, window.mossWeb?.identity?.hostId || desktopSettings?.enterpriseAccountServerUrl,
+    window.mossWeb?.identity?.userId || (hostSignedIn && (desktopSettings?.enterpriseAccountUserEmail || desktopSettings?.enterpriseAccountUserName)) || 'local']);
+  const toolPreferences = useToolPreferences(toolScope);
+  const auxiliary = useAuxiliaryViews(toolScope, activeSessionId);
+  const [toolTarget, setToolTarget] = React.useState<HTMLDivElement | null>(null);
+  const presentation = usePresentation(activeSessionId, activeDetail?.workspace, activeView === 'chat', origin => {
+    if (auxiliary.current && origin === 'auto') return;
+    if (auxiliary.current) auxiliary.setStack([]);
     setLayout(previous => ({ ...previous, rightCollapsed: false, rightWidth: previous.rightCollapsed ? Math.max(previous.rightWidth, 440) : previous.rightWidth }));
     sessionPanel.selectTab('presentation');
   });
   // The Host keeps presentation visibility per session. A new session starts closed,
   // including when the previous session left the shared panel layout expanded.
-  const rightCollapsed = !presentation.snapshot?.state.visible;
+  const rightCollapsed = !auxiliary.current && !presentation.snapshot?.state.visible;
   const updateSessionPanelLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => {
-    if (patch.rightCollapsed) presentation.action({ type: 'close' });
+    if (patch.rightCollapsed) { auxiliary.setStack([]); presentation.action({ type: 'close' }); }
     else if (patch.rightCollapsed === false && rightCollapsed) presentation.action({ type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' });
     setLayout(previous => ({ ...previous, ...patch }));
-  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed, auxiliary.setStack]);
   const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout: { ...layout, rightCollapsed }, onChange: updateSessionPanelLayout });
   const selectSessionTab = sessionPanel.selectTab;
   React.useLayoutEffect(() => {
@@ -1936,7 +1944,8 @@ export default function App() {
     }),
     [agentMailEnabled, appNotifications, desktopUpdate, operationDrafts, questionRequests, summaries],
   );
-  const pendingWorkCount = React.useMemo(() => countPendingWorkItems(pendingWorkItems), [pendingWorkItems]);
+  const { total: pendingWorkCount, unread: unreadMessages } = React.useMemo(
+    () => inboxCounts(pendingWorkItems, appNotifications), [pendingWorkItems, appNotifications]);
 
   const handleOpenPendingWork = React.useCallback(async (item: PendingWorkItem) => {
     if (item.source === 'update') {
@@ -2068,6 +2077,7 @@ export default function App() {
   }, [openRightBrowser, showPermissionNotice]);
 
   const toggleSidebar = React.useCallback((side: 'left' | 'right') => {
+    if (side === 'right') auxiliary.setStack([]);
     if (side === 'right') presentation.action(rightCollapsed
       ? { type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' }
       : { type: 'close' });
@@ -2076,7 +2086,7 @@ export default function App() {
         ? { ...prev, leftCollapsed: !prev.leftCollapsed }
         : { ...prev, rightCollapsed: !rightCollapsed }
     ));
-  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed, auxiliary.setStack]);
 
   const startResize = React.useCallback((clientX: number) => {
     if (compactViewport) return;
@@ -3363,12 +3373,46 @@ export default function App() {
   const activePresentationResource = presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot?.state.activeId);
   const pluginsAvailable = hasSessionPlugins(activeDetail, apps);
   const pluginsActive = presentation.snapshot?.state.activeId === 'plugins';
+  const toolSession = activeDetail?.id === activeSessionId ? activeDetail : null;
+  const taskCount = toolSession?.tasks?.length ?? 0;
+  const activeResourceId = presentation.snapshot?.state.activeId;
+  const browserSelected = activeResourceId === 'browser' || (activePresentationResource?.source.type === 'browser-tab'
+    && activePresentationResource.availability !== 'expired' && activePresentationResource.availability !== 'unavailable');
+  const currentTool = auxiliary.current ?? (rightCollapsed ? null : browserSelected ? 'browser'
+    : pluginsActive ? 'plugins' : activeResourceId === 'workspace' ? 'workspace' : 'results');
+  const chooseTool = (id: SessionTool | 'settings') => {
+    if (currentTool === id && !sessionPanel.presentationHidden && (id !== 'results' || activeResourceId === 'results')) {
+      toggleSidebar('right');
+      return;
+    }
+    if (id === 'workspace' || id === 'plugins' || id === 'results' || id === 'browser') {
+      if (presentation.snapshot?.state.dirty && activeResourceId !== id) {
+        showPermissionNotice('请先保存或关闭正在编辑的文件。', 'error', 4000);
+        return;
+      }
+      auxiliary.setStack([]);
+      if (id === 'browser' && rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
+        updateSessionPanelLayout({ rightWidth: 440 });
+      }
+      presentation.action({ type: 'select', id: id === 'browser' && browserSelected && activeResourceId ? activeResourceId : id });
+    } else if (auxiliary.current !== id) {
+      auxiliary.setStack([...auxiliary.stack.filter(view => view !== id), id]);
+    }
+    sessionPanel.selectTab('presentation');
+  };
+  React.useEffect(() => {
+    if (!toolSession) return;
+    if ((auxiliary.current === 'tasks' && !taskCount)
+      || (auxiliary.current === 'ask' && (plainConversation || toolSession.isSubAgent || toolSession.agentMode === 'remote-direct'))) {
+      auxiliary.setStack(auxiliary.stack.slice(0, -1));
+    }
+  }, [toolSession, taskCount, auxiliary.current, auxiliary.stack, auxiliary.setStack, plainConversation]);
   React.useEffect(() => {
     if (pluginsActive && !pluginsAvailable) void presentation.action({ type: 'select', id: 'workspace' });
   }, [pluginsActive, pluginsAvailable, presentation.action]);
   const sessionPanelTabs = !mobile && sessionPanel.tabbed ? <SessionPanelTabs
     conversationTitle={activeDetail ? displaySessionTitle(activeDetail) : '会话'}
-    presentationTitle={activePresentationResource?.title || (pluginsActive ? '插件' : presentation.snapshot?.state.activeId === 'browser' ? '浏览器' : presentation.snapshot?.state.activeId === 'workspace' ? '工作区' : '结果')}
+    presentationTitle={auxiliary.current ? toolLabels[auxiliary.current] : activePresentationResource?.title || (pluginsActive ? '插件' : presentation.snapshot?.state.activeId === 'browser' ? '浏览器' : presentation.snapshot?.state.activeId === 'workspace' ? '工作区' : '结果')}
     activeTab={sessionPanel.activeTab}
     onSelect={sessionPanel.selectTab}
     onRestoreSplit={sessionPanel.restoreSplit}
@@ -3411,6 +3455,7 @@ export default function App() {
     else selectSessionTab('conversation');
   };
   const openMobileWorkspace = () => {
+    auxiliary.setStack([]);
     presentation.action({ type: 'select', id: 'workspace' });
     setWorkspaceOpenSignal(value => value + 1);
     selectSessionTab('presentation');
@@ -3453,12 +3498,11 @@ export default function App() {
   const messageHeader = !messageApp ? undefined
     : satisfies(messageApp.currentVersion || messageApp.currentVersionId, '>=0.2.21-rc.1', { includePrerelease: true }) ? 'app-title' : 'title-only';
   const inSession = activeView === 'chat' && Boolean(activeSessionId);
-  const sessionBrowserVisible = inSession && !sessionPanel.presentationHidden && sessionBrowserShown;
   React.useEffect(() => { if (inSession) setGlobalBrowserOpen(false); }, [inSession]);
 
-  const notificationCenter = (
+  const renderNotificationCenter = (inline: boolean) => (
     <NotificationCenter
-      placement={mobile ? 'mobile' : webToolbar ? 'sidebar' : 'window'}
+      placement={inline ? 'inline' : mobile ? 'mobile' : webToolbar ? 'sidebar' : 'window'}
       notifications={appNotifications}
       onMarkRead={(id) => {
         void window.agentDesktop.notifications.markRead(id);
@@ -3567,6 +3611,17 @@ export default function App() {
             return [...items, ...recoverQueuedMessages(draft.queued).filter(item => !ids.has(item.id))];
           });
         }} />}
+      <SessionToolsContext.Provider value={{
+        ...toolPreferences, tasks: taskCount, results: countResults(presentation.snapshot),
+        seen: auxiliary.seen,
+        taskVersion: JSON.stringify(toolSession?.tasks?.map(task => [task.id, task.status, task.subject]) ?? []),
+        resultVersion: JSON.stringify(presentation.snapshot?.resources.filter(item => item.kind !== 'collection'
+          && item.source.type !== 'browser-tab' && item.isResult !== false).map(item => [item.id, item.revision]) ?? []),
+        plugins: Boolean(toolSession && pluginsAvailable), bound: hasBoundPlugins(toolSession),
+        view: sessionPanel.presentationHidden ? null : currentTool, select: chooseTool,
+        drafts: auxiliary.drafts, target: toolTarget,
+        showConversation: () => { if (mobile) returnToMobileChat(); else sessionPanel.selectTab('conversation'); },
+      }}>
       <WindowChrome
         desktop={!window.mossWeb || Boolean(window.mossDesktopShell?.getPresentation)}
         web={Boolean(window.mossWeb) && !mobile}
@@ -3582,39 +3637,21 @@ export default function App() {
         canGoForward={navigationHistory.canGoForward}
         onBack={() => { void navigationHistory.back(); }}
         onForward={() => { void navigationHistory.forward(); }}
-        onToggleWorkspace={() => {
-          presentation.action({ type: 'select', id: 'workspace' });
-          setWorkspaceOpenSignal(value => value + 1);
-          sessionPanel.selectTab('presentation');
-        }}
-        onToggleBrowser={() => {
+        onToggleBrowser={inSession ? undefined : () => {
           if (activeView === 'browser') {
             setActiveView(browserReturnView.current);
             return;
           }
-          if (sessionBrowserVisible) {
-            toggleSidebar('right');
-            return;
-          }
           if (window.mossWeb) {
-            if (inSession) {
-              if (rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
-                updateSessionPanelLayout({ rightWidth: 440 });
-              }
-              presentation.action({ type: 'select', id: 'browser' });
-              setBrowserOpenSignal(value => value + 1);
-              sessionPanel.selectTab('presentation');
-            } else {
-              setGlobalBrowserOpen(value => !value);
-            }
+            setGlobalBrowserOpen(value => !value);
             return;
           }
-          setBrowserSessionId(activeView === 'chat' ? activeSessionId : null);
+          setBrowserSessionId(null);
           setActiveView('browser');
         }}
-        browserActive={activeView === 'browser' || globalBrowserOpen || sessionBrowserVisible}
-        notifications={mobile ? undefined : notificationCenter}
+        browserActive={activeView === 'browser' || globalBrowserOpen}
       >
+      {renderNotificationCenter(false)}
 
       {mobile && <header className="moss-mobile-topbar" hidden={showMobileChat}>
         {!showMobileSessions && <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话列表"
@@ -3627,7 +3664,6 @@ export default function App() {
           onClick={() => setMobileSearch(current => current === null ? '' : null)}>
           {mobileSearch === null ? <Search aria-hidden="true" /> : <X aria-hidden="true" />}
         </Button>}
-        <div hidden={!showMobileSessions}>{notificationCenter}</div>
         <div id="moss-web-account-slot" className="shrink-0" data-mobile-account="">{webAccountMenu}</div>
       </header>}
       {mobile && showMobileSessions && <MobileSessions search={mobileSearch} onSearch={setMobileSearch} onCloseSearch={() => { setMobileSearch(null); searchToggle.current?.focus(); }} sessions={sidebarSessions} loading={sessionListState === 'loading'}
@@ -3714,7 +3750,7 @@ export default function App() {
           {webToolbar && sessionPanelTabs && <div className="border-b border-border/70">{sessionPanelTabs}</div>}
           {showMobileChat && sessionPanel.conversationHidden && <header className="moss-mobile-topbar border-b border-border">
             <Button type="button" variant="ghost" size="icon" className="moss-mobile-round" aria-label="返回会话" onClick={returnToMobileChat}><ArrowLeft aria-hidden="true" /></Button>
-            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{activePresentationResource?.title || '工作区与结果'}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{auxiliary.current ? toolLabels[auxiliary.current] : activePresentationResource?.title || '工作区与结果'}</span>
           </header>}
           <div ref={sessionPanel.containerRef} className="flex min-h-0 min-w-0 flex-1"
             onTouchStart={showMobileChat ? startMobileSwipe : undefined}
@@ -3789,7 +3825,8 @@ export default function App() {
                 if (prompt) setInput(previous => previous.trim() ? `${previous}\n\n${prompt}` : prompt);
               }} /> : null;
           })() : activeView === 'embedded-app' ? null : activeView === 'pending' ? (
-            <PendingWorkPanel items={pendingWorkItems} onOpen={(item) => { void handleOpenPendingWork(item); }} />
+            <PendingWorkPanel items={pendingWorkItems} unread={unreadMessages} messages={renderNotificationCenter(true)}
+              onOpen={(item) => { void handleOpenPendingWork(item); }} />
           ) : activeView === 'chat' ? (
             activeSessionId ? (
               <ChatArea
@@ -3813,9 +3850,9 @@ export default function App() {
                     onConfigureApp={id => { void handleProjectCreationApp(id); }}
                   />
                 ) : undefined}
-                interactions={latestSessionInteractions(activeDetail?.history ?? [])}
+                interactions={latestSessionInteractions(toolSession?.history ?? [])}
                 onRestoreInteraction={handleRestoreInteraction}
-                onInteraction={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent ? handleSessionInteraction : undefined}
+                onInteraction={toolSession && !plainConversation && toolSession.agentMode !== 'remote-direct' && !toolSession.isSubAgent ? handleSessionInteraction : undefined}
                 onRunCommand={!plainConversation && activeDetail?.agentMode !== 'remote-direct' && !activeDetail?.isSubAgent && !activeDetail?.projectCreationMode ? handleSessionCommand : undefined}
                 permissionMode={activeDetail?.permissionMode ?? desktopSettings?.permissionMode ?? 'default'}
                 onPermissionModeChange={handleSessionPermissionModeChange}
@@ -4058,14 +4095,27 @@ export default function App() {
               style={{ width: sessionPanel.rightWidth }}
             >
               {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
-              <div className="h-full min-h-0 overflow-hidden">
+              {auxiliary.current && <aside className="absolute inset-0 flex min-h-0 flex-col bg-background" aria-label={toolLabels[auxiliary.current]}>
+                <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border/70 px-2 text-xs">
+                  {(auxiliary.stack.length > 1 || presentation.snapshot?.state.visible) &&
+                    <button type="button" aria-label="返回上一个内容" title="返回上一个内容" className="session-tool-button" onClick={() => auxiliary.setStack(auxiliary.stack.slice(0, -1))}><ArrowLeft size={15}/></button>}
+                  <span className="flex-1">{!mobile && toolLabels[auxiliary.current]}</span>
+                  <button type="button" aria-label="收起右侧栏" title="收起右侧栏" className="session-tool-button" onClick={() => toggleSidebar('right')}><PanelRightClose size={15}/></button>
+                </div>
+                {auxiliary.current === 'tasks' ? <SessionTasks tasks={toolSession?.tasks || []} projectName={toolSession?.projectName} />
+                  : auxiliary.current === 'settings' ? <div className="min-h-0 flex-1 overflow-auto p-3"><SessionToolSettings /></div>
+                  : <div ref={setToolTarget} className="flex min-h-0 flex-1 flex-col overflow-auto"/>}
+              </aside>}
+              <div className={`h-full min-h-0 overflow-hidden ${auxiliary.current ? 'invisible pointer-events-none' : ''}`} inert={Boolean(auxiliary.current)}>
               <TaskPanel
-                onBrowserVisibilityChange={setSessionBrowserShown}
+                externalTools
+                presentationHidden={Boolean(auxiliary.current) || sessionPanel.presentationHidden}
                 presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
                 browserTabId={presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
-                navigation={({ tasksActive, onSelectTasks, onSelectPresentation }) => (
+                navigation={auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar
+                    onCollapse={mobile ? undefined : () => toggleSidebar('right')}
                     browserInTitleBar={!mobile}
                     snapshot={presentation.snapshot}
                     action={presentation.action}
@@ -4078,10 +4128,10 @@ export default function App() {
                     onSelectPresentation={onSelectPresentation}
                   />
                 )}
-                showBrowser={presentation.snapshot?.state.activeId === 'browser' || presentation.snapshot?.resources.some(resource => resource.id === presentation.snapshot.state.activeId && resource.source.type === 'browser-tab' && resource.availability !== 'expired' && resource.availability !== 'unavailable')}
+                showBrowser={browserSelected}
                 content={pluginsActive && activeDetail ? <SessionPluginsPanel session={activeDetail} apps={selectableApps} installedAssistants={installedAssistants} />
                   : presentation.snapshot && !['workspace', 'browser', 'plugins'].includes(presentation.snapshot.state.activeId) ? <PresentationContent snapshot={presentation.snapshot} action={presentation.action}/> : undefined}
-                collapsed={rightCollapsed}
+                collapsed={!presentation.snapshot?.state.visible}
                 searchQuery={workspaceQuery}
                 onSearchChange={setWorkspaceQuery}
                 onRefresh={handleRefreshWorkspace}
@@ -4125,6 +4175,7 @@ export default function App() {
         <UpdateModal onPendingVersionChange={onPendingVersionChange} />
       </div>
       </WindowChrome>
+      </SessionToolsContext.Provider>
     </div>
     </ToolDisplaySettingsProvider>
     </UserAvatarContext.Provider>

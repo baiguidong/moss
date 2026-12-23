@@ -220,3 +220,13 @@ export function pendingWorkNeedsAttention(item: PendingWorkItem): boolean {
 export function countPendingWorkItems(items: PendingWorkItem[]): number {
   return items.filter(pendingWorkNeedsAttention).length;
 }
+
+export function inboxCounts(items: PendingWorkItem[], notifications: AppNotification[]) {
+  const pending = items.filter(pendingWorkNeedsAttention);
+  const decisions = new Set(pending.map(item => item.notificationId).filter(Boolean));
+  const unread = notifications.filter(item => !item.read);
+  return {
+    unread: unread.length,
+    total: pending.length + unread.filter(item => !decisions.has(item.id)).length,
+  };
+}

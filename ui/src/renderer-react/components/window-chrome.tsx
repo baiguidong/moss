@@ -30,7 +30,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   onToggleWorkspace?: () => void;
   onToggleBrowser?: () => void;
   browserActive?: boolean;
-  notifications: React.ReactNode;
+  notifications?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const [sessionTarget, setSessionTarget] = React.useState<HTMLDivElement | null>(null);
@@ -45,7 +45,7 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
   }), [web, desktop, sessionActive, sessionTabs, rightCollapsed, sessionTarget, presentationTarget]);
   const showPresentation = sessionActive && !sessionTabs && !rightCollapsed;
   const controlsRight = desktop && !isMacOS ? 144 : 8;
-  const controlsWidth = controlsRight + 36 + (onToggleBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
+  const controlsWidth = controlsRight + (notifications ? 36 : 0) + (onToggleBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);
 
   const actions = <>
     {showWorkspace && <button type="button" aria-label="工作区" title="工作区"

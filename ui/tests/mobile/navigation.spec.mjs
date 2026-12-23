@@ -23,6 +23,7 @@ test('首页、搜索空态、待处理与消息中心可用触摸进出', async
   const names = await shortcuts.evaluateAll(controls => controls.map(control => control.getAttribute('aria-label') || control.textContent.trim()));
   expect(names.sort(), '新增首页入口需要对应的手机操作用例').toEqual(['更多功能', '插件', '项目'].sort());
   await checkLayout(page, '首页');
+  await expect(button(page, '消息中心')).toHaveCount(0);
   await button(page, '搜索会话').tap();
   await page.getByRole('searchbox').fill('没有这个会话');
   await expect(page.getByText('没有匹配的会话')).toBeVisible();
@@ -36,12 +37,13 @@ test('首页、搜索空态、待处理与消息中心可用触摸进出', async
   await button(page, '按项目').tap();
   await expect(button(page, '按项目')).toHaveAttribute('aria-pressed', 'true');
   await checkLayout(page, '待处理');
-  await button(page, '返回会话列表').tap();
   await button(page, '消息中心').tap();
-  const dialog = page.getByRole('dialog', { name: '消息中心' });
-  await checkTarget(dialog.getByRole('button', { name: '关闭消息中心' }));
-  await dialog.getByRole('button', { name: '关闭消息中心' }).tap();
-  await expect(dialog).toBeHidden();
+  await expect(button(page, '消息中心')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('region', { name: '消息中心' })).toBeVisible();
+  await expect(button(page, '按项目')).toHaveCount(0);
+  await checkLayout(page, '消息中心');
+  await button(page, '返回会话列表').tap();
+  await expect(button(page, '待处理')).toBeVisible();
 });
 
 test('项目表单、资源选择和列表操作适合当前视口', async ({ mobile: page }) => {

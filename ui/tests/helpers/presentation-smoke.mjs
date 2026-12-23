@@ -1,5 +1,6 @@
 // Disposable desktop test. No model calls, user data or external pages.
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import electron from 'electron';
@@ -40,23 +41,50 @@ app.on('browser-window-created', (_event, window) => {
       await writeFile(path.join(tasksDir, '1.json'), JSON.stringify({ id: '1', subject: 'Preview regression', description: '', status: 'in_progress', blockedBy: [] }));
       await invoke('agent:list-session-tasks', { sessionId });
       await waitFor(() => run(window, () => { const title = [...document.querySelectorAll('span')].find(el => el.textContent === 'Presentation smoke'); if (title) { title.click(); return true; } return false; }), 'Session is missing from sidebar');
-      await waitFor(() => run(window, () => Boolean(document.querySelector('[aria-label="内容导航"]'))), 'Right panel did not mount');
-      await waitFor(() => run(window, () => document.querySelectorAll('[aria-label="会话任务"]').length === 1), 'Session task list did not mount');
+      const showTasks = async () => {
+        await waitFor(() => run(window, () => {
+          const button = document.querySelector('nav[aria-label="会话工具"] button[aria-label^="会话任务"]');
+          button?.click();
+          return Boolean(button);
+        }), 'Missing task shortcut');
+        await waitFor(() => run(window, () => document.querySelector('[data-session-tasks]')?.innerText.includes('Preview regression')), 'Task list did not mount');
+      };
+      await waitFor(() => run(window, () => Boolean(document.querySelector('nav[aria-label="会话工具"]'))), 'Session tools did not mount');
       await invoke('presentation:snapshot', { sessionId, activate: true });
+      const server = createServer((_, response) => response.end('Native browser fixture'));
+      await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+      try {
+        const url = 'http://127.0.0.1:' + server.address().port + '/';
+        const checkBadge = count => waitFor(() => run(window, expected => {
+          const button = document.querySelector('nav[aria-label="会话工具"] button[aria-label^="浏览器"]');
+          return button && button.textContent.trim() === expected;
+        }, count ? String(count) : ''), 'Unexpected browser tab count, expected ' + count);
+        await checkBadge(0);
+        await run(window, () => document.querySelector('nav[aria-label="会话工具"] button[aria-label="浏览器"]').click());
+        await waitFor(() => run(window, () => Boolean(document.querySelector('button[aria-label="浏览器"][aria-pressed="true"]'))), 'Browser button did not activate');
+        const { activeTabId } = await invoke('browser:get-state', { sessionId });
+        await invoke('browser:navigate', { sessionId, tabId: activeTabId, url });
+        await checkBadge(1);
+        const second = await invoke('browser:open-tab', { sessionId, url });
+        await checkBadge(2);
+        await invoke('browser:close-tab', { sessionId, tabId: second.activeTabId });
+        await checkBadge(1);
+        const browser = await waitFor(() => window.contentView.children.find(view => view.webContents?.getURL() === url), 'Native browser was not attached');
+        await showTasks();
+        await waitFor(() => !window.contentView.children.includes(browser), 'Native browser still covers tasks');
+        assert.equal(await run(window, () => document.querySelector('button[aria-label^="浏览器 "]')?.getAttribute('aria-pressed')), 'false');
+        await run(window, () => document.querySelector('aside[aria-label="会话任务"] button[aria-label="返回上一个内容"]').click());
+        await waitFor(() => window.contentView.children.includes(browser), 'Back did not restore the same native tab');
+        await showTasks();
+        await waitFor(() => !window.contentView.children.includes(browser), 'Native browser reappeared over tasks');
+        await invoke('browser:close-tab', { sessionId, tabId: activeTabId });
+        await checkBadge(0);
+      } finally { server.close(); }
       const result = await invoke('presentation:open', { sessionId, input: { items: [{ path: filePath }] } });
       assert.equal(result.ok, true);
       await waitFor(() => run(window, () => document.body.innerText.includes('Preview smoke')), 'Markdown did not render');
       assert.equal(await run(window, () => Boolean(document.querySelector('[data-session-tasks]'))), false, 'Opening a file should exit tasks');
-      await run(window, () => {
-        const button = [...document.querySelectorAll('.presentation-navigation-tabs button')].find(item => item.textContent?.includes('会话任务') && item.getBoundingClientRect().width > 0);
-        if (button) button.click();
-        else document.querySelector('[aria-label="切换右侧视图"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-      });
-      await waitFor(() => run(window, () => {
-        if (document.querySelector('[data-session-tasks]')) return true;
-        const item = [...document.querySelectorAll('[role="menuitemradio"]')].find(el => el.textContent?.includes('会话任务'));
-        item?.click(); return false;
-      }), 'Could not return to tasks');
+      await showTasks();
       await invoke('presentation:action', { sessionId, action: { type: 'follow', value: false } });
       assert.equal(await run(window, () => Boolean(document.querySelector('[data-session-tasks]'))), true, 'Follow toggle should preserve tasks');
       await invoke('presentation:open', { sessionId, input: { items: [{ path: filePath }] } });

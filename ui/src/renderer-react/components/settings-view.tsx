@@ -4,6 +4,7 @@ import { CloudSnapshots } from './cloud-snapshots';
 import { StorageSettings } from './storage-settings';
 import './settings-view.css';
 import * as React from 'react';
+import { SessionToolSettings } from './session-tools';
 import { AppMcpToolRows } from '@/components/app-mcp-tool-rows';
 import { AppIcon } from '@/components/app-icon';
 import { EmbeddedAppView } from '@/components/embedded-app-view';
@@ -223,7 +224,7 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
     keywords: ['模型', '搜索', 'model', 'web search', 'ai', 'provider', 'api', 'key'],
     sections: [
       { id: 'model', title: '模型', keywords: ['文本模型', '快速模型', '图片模型', '模型列表', '自动跟随', '手动筛选', 'model', 'fast', 'image', 'provider', 'api', 'key', 'anthropic', 'claude', 'url', '测试'] },
-      { id: 'conversation', title: '会话', keywords: ['会话', '上下文上限', '上下文窗口', 'context window', 'thinking', '思考模式', '思考预算'] },
+      { id: 'conversation', title: '会话', keywords: ['会话', '右侧工具', '侧问', '工作区', '上下文上限', '上下文窗口', 'context window', 'thinking', '思考模式', '思考预算'] },
       { id: 'web-search', title: '网页搜索', keywords: ['websearch', 'web search', '网页搜索', '搜索', 'tavily', 'brave', '原生搜索', 'endpoint'] },
     ],
   },
@@ -2434,6 +2435,9 @@ export function SettingsView({
                     }}
                   >
                     <SettingsGroup>
+                      <SettingsRow title="右侧工具" controlClassName="sm:w-[320px]">
+                        <SessionToolSettings />
+                      </SettingsRow>
                       <SettingsRow
                         title="思考模式"
                         description="关闭思考需模型接口支持。"

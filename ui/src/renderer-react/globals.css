@@ -490,6 +490,24 @@
   padding-inline: var(--chat-gutter);
 }
 
+.session-tool-host { inset-inline-end: 6px; width: 32px; }
+.session-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+.session-tool-button:is(:hover,:focus-visible,[aria-expanded=true]) { background: var(--muted); color: var(--foreground); }
+.session-tool-button[aria-pressed=true] { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+@media (pointer: coarse) {
+  .session-tool-host { inset-inline-end: 0; width: 44px; }
+  .session-tool-host .session-tool-button { width: 44px; height: 44px; }
+}
+
 .moss-mobile .chat-content-gutters {
   --chat-gutter: clamp(12px, calc(10% - 60px), 100px);
 }

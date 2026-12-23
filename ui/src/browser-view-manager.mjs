@@ -1110,8 +1110,10 @@ export function createBrowserViewManager({
       return getTab(session, tabId).view;
     },
 
-    getState(sessionId) {
-      return serializeSession(getSession(sessionId));
+    getState(sessionId, existingOnly = false) {
+      // Reading the shortcut count must not allocate a WebContentsView.
+      const session = existingOnly ? sessions.get(toSessionId(sessionId)) : getSession(sessionId);
+      return session ? serializeSession(session) : { tabs: [], activeTabId: '' };
     },
 
     openTab({ sessionId, url, connectorAuth, mcpAuth } = {}) {
@@ -1335,7 +1337,7 @@ export function registerBrowserViewIpcHandlers({ ipcMain, manager, getWindow }) 
     });
   };
 
-  handle('browser:get-state', (payload) => manager.getState(payload?.sessionId));
+  handle('browser:get-state', (payload) => manager.getState(payload?.sessionId, payload?.existingOnly === true));
   handle('browser:open-tab', (payload) => manager.openTab(payload));
   handle('browser:activate-tab', (payload) => manager.activateTab(payload));
   handle('browser:close-tab', (payload) => manager.closeTab(payload));

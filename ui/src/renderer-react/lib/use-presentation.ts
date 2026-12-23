@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { PresentationSnapshot } from '@/types';
 
-export function usePresentation(sessionId: string | null, workspace: string | undefined, enabled: boolean, onReveal: () => void) {
+export function usePresentation(sessionId: string | null, workspace: string | undefined, enabled: boolean, onReveal: (origin: string) => void) {
   const [snapshot, setSnapshot] = React.useState<PresentationSnapshot | null>(null);
   const [error, setError] = React.useState('');
   const [openSignal, setOpenSignal] = React.useState(0);
@@ -24,7 +24,7 @@ export function usePresentation(sessionId: string | null, workspace: string | un
       if (live && enabled && value.state.visible && (newRequest || selectionChanged)) {
         setOpenSignal(signal => signal + 1);
       }
-      if (live && enabled && value.state.visible && (newRequest || selectionChanged)) reveal.current();
+      if (live && enabled && value.state.visible && (newRequest || selectionChanged)) reveal.current(value.state.activeOrigin);
     };
     const off = window.agentDesktop.presentation.onChanged(value => accept(value, true));
     void window.agentDesktop.presentation.snapshot({ sessionId: enabled ? sessionId : null, activate: true })
