@@ -49,6 +49,8 @@ try {
   await sidebar.getByRole('button', { name: '浏览器', exact: true }).waitFor();
   assert.equal(await sidebar.getByRole('button', { name: '工作区', exact: true }).count(), 0);
   await sidebar.getByRole('button', { name: /^待处理/ }).click();
+  await page.getByRole('region', { name: '待处理', exact: true }).waitFor();
+  await page.getByRole('button', { name: /^消息中心/ }).click();
   await page.getByRole('region', { name: '消息中心', exact: true }).waitFor();
   await page.keyboard.press('Escape');
   const openLogout = async () => {
