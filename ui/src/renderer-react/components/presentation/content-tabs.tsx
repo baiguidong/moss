@@ -31,6 +31,7 @@ export function ContentTabs({ snapshot, select, close }: Props) {
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
           </button>
+          {state?.unreadIds?.includes(id) && <span aria-label="有更新" className="size-1.5 shrink-0 rounded-full bg-primary" />}
           <button type="button" className="rounded p-1 hover:bg-muted" aria-label={'关闭 ' + label} onClick={() => close(id)}><X size={13}/></button>
         </div>;
       })}

@@ -5,7 +5,7 @@ import { countResults } from '@/lib/session-tools';
 import { createPortal } from 'react-dom';
 import { WindowToolbarContext } from '@/components/window-chrome';
 import { FolderOpen, Globe2, PanelsTopLeft, ListChecks, ChevronDown, MoreHorizontal, Blocks } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuCheckboxItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import './presentation-panel.css';
 import { PreviewDrawer } from '@/components/preview-drawer';
@@ -28,7 +28,6 @@ type PresentationToolbarProps = {
   onSelectPresentation?: () => void;
 };
 
-const followHelp = '开启后，Moss 生成新的文件或结果时会自动切换到最新内容；关闭后保持当前查看位置。';
 
 export function PresentationToolbar({
   onCollapse,
@@ -104,7 +103,7 @@ export function PresentationToolbar({
         </DropdownMenu>
       </div>
       </>}
-      <DropdownMenu>
+      {hiddenViews.length > 0 && <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button type="button" aria-label="右栏更多操作" title="更多操作" className={iconButton}>
             <MoreHorizontal size={15}/>
@@ -119,12 +118,8 @@ export function PresentationToolbar({
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator/>
           </>}
-          <DropdownMenuCheckboxItem className="text-xs" checked={state?.autoFollow ?? true} disabled={!state}
-            title={followHelp} onCheckedChange={value => action({ type: 'follow', value })}>
-            跟随新结果
-          </DropdownMenuCheckboxItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>}
       {onCollapse && <button type="button" className={iconButton} aria-label="收起右侧栏" title="收起右侧栏" onClick={onCollapse}><PanelRightClose size={15}/></button>}
     </div>
   </div>;

@@ -41,7 +41,7 @@ export function validatePresentationInput(input) {
 
 export function initialPresentationState() {
   return { visible: false, activeId: 'workspace', activeOrigin: 'restore', autoFollow: true, pinnedId: null,
-    userIntentVersion: 0, manualHold: false, turnId: null, seq: 0, back: [], openedIds: [], dirty: false };
+    userIntentVersion: 0, manualHold: false, turnId: null, seq: 0, unreadIds: [], back: [], openedIds: [], dirty: false };
 }
 
 // Pure transition: data registration is independent from reveal, activation and keyboard focus.
@@ -51,19 +51,22 @@ export function transitionPresentation(state, event) {
   if (event.type === 'auto') {
     if (event.seq <= state.seq) return state;
     const next = { ...state, seq: event.seq };
-    if (event.mode === 'background' || !event.foreground || !state.autoFollow || state.pinnedId || state.dirty
-      || state.manualHold || event.userIntentVersion !== state.userIntentVersion || event.turnId !== state.turnId) return next;
-    if (state.visible && state.activeId !== event.id) return next;
-    if (event.fallback && state.visible && !['workspace', 'results', 'plugins'].includes(state.activeId)) return next;
-    if (state.activeId === event.id && state.visible) return next;
+    if (event.mode === 'background' || !event.foreground || state.pinnedId
+      || event.userIntentVersion !== state.userIntentVersion || event.turnId !== state.turnId) return next;
+    if (state.visible) {
+      if (state.activeId === event.id || event.fallback) return next;
+      return { ...next, openedIds: [...new Set([...state.openedIds, event.id])],
+        unreadIds: [...new Set([...(state.unreadIds || []), event.id])] };
+    }
+    if (state.userIntentVersion > 0 || state.dirty || state.manualHold) return next;
     return { ...next, visible: true, activeId: event.id, activeOrigin: 'auto',
       openedIds: [...new Set([...state.openedIds, event.id])].slice(-32),
       back: [...state.back, state.activeId].slice(-32) };
   }
-  if (event.type === 'restore') return { ...initialPresentationState(), ...event.state, activeOrigin: 'restore', pinnedId: null, dirty: false, manualHold: true };
+  if (event.type === 'restore') return { ...initialPresentationState(), ...event.state, activeOrigin: 'restore', pinnedId: null, autoFollow: true, dirty: false, manualHold: Boolean(event.state.userIntentVersion) };
   const next = { ...state, userIntentVersion: state.userIntentVersion + 1, manualHold: true };
   switch (event.type) {
-    case 'select': return { ...next, visible: true, activeId: event.id, activeOrigin: 'manual', pinnedId: state.activeId === event.id ? state.pinnedId : null,
+    case 'select': return { ...next, unreadIds: state.unreadIds?.filter(id => id !== event.id), visible: true, activeId: event.id, activeOrigin: 'manual', pinnedId: state.activeId === event.id ? state.pinnedId : null,
       openedIds: [...new Set([...state.openedIds, event.id])].slice(-32), back: state.activeId === event.id ? state.back : [...state.back, state.activeId].slice(-32) };
     case 'close': return { ...next, visible: false };
     case 'back': return { ...next, visible: true, pinnedId: null, activeId: state.back.at(-1) || 'workspace', activeOrigin: 'manual', back: state.back.slice(0, -1) };
@@ -73,7 +76,7 @@ export function transitionPresentation(state, event) {
       const openedIds = state.openedIds.filter(id => id !== event.id);
       const back = state.back.filter(id => openedIds.includes(id));
       const activeId = state.activeId === event.id ? back.at(-1) || openedIds.at(-1) || 'workspace' : state.activeId;
-      return { ...next, openedIds, activeId, visible: state.visible && openedIds.length > 0,
+      return { ...next, openedIds, activeId, unreadIds: state.unreadIds?.filter(id => id !== event.id && id !== activeId), visible: state.visible && openedIds.length > 0,
         pinnedId: state.pinnedId === event.id ? null : state.pinnedId, back: back.filter(id => id !== activeId) };
     }
     default: throw new Error('Unknown presentation action');

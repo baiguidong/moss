@@ -2,6 +2,7 @@ import { test, expect, checkLayout } from '../mobile/fixtures.mjs';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { initialPresentationState, transitionPresentation } from '../../src/shared/presentation-contracts.mjs';
 
 async function session(page, host, info) {
   const mobile = info.project.name === 'mobile';
@@ -89,4 +90,23 @@ test('03 reuse the same file without pinning', async ({ page, host }, info) => {
   expect(value.state.openedIds.filter(key => key === value.state.activeId)).toHaveLength(1);
   await expect(page.getByLabel('固定当前内容')).toHaveCount(0);
   await capture('reuse');
+});
+
+test('04 first result, unread update and manual hold', async ({ page, host }, info) => {
+  const { cdp, action, capture } = await session(page, host, info);
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      const transition = ${transitionPresentation};
+      const auto = (state, id, seq) => transition(state, { type: 'auto', foreground: true, id, seq,
+        userIntentVersion: state.userIntentVersion, turnId: state.turnId });
+      const first = auto(${JSON.stringify(initialPresentationState())}, 'a', 1);
+      const second = auto(first, 'b', 2);
+      const closed = transition(transition(second, { type: 'close' }), { type: 'turn', turnId: 'next' });
+      return [first.activeId, second.activeId, second.unreadIds, auto(closed, 'c', 3).visible];
+    })()`, returnByValue: true,
+  });
+  expect(result.result.value).toEqual(['a', 'a', ['b'], false]);
+  await action('select', 'workspace');
+  await expect(page.getByText('跟随新结果')).toHaveCount(0);
+  await capture('follow');
 });
