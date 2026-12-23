@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { AppWindow, Bot, Hammer, Wrench } from 'lucide-react';
+import { AppWindow, Bot, ChevronRight, Hammer, Wrench } from 'lucide-react';
 import { AppIcon } from '@/components/app-icon';
 import { ResourceIcon } from '@/components/resource-icon';
 import { AssistantAvatar } from '@/components/assistant-selection-area';
@@ -35,7 +35,7 @@ function toolIcon() {
 function PluginCardView({ item }: { item: PluginCard }) {
   return <Tooltip>
     <TooltipTrigger asChild>
-      <div tabIndex={0} role="group" aria-label={`${item.title}，悬停或聚焦查看详情`} className="group flex h-12 min-w-0 items-center gap-2 rounded-xl border border-border/65 bg-card/70 px-2.5 text-left transition-colors hover:border-primary/35 hover:bg-card focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25">
+      <div tabIndex={0} role="group" aria-label={`${item.title}，悬停或聚焦查看详情`} className="group flex h-10 min-w-0 items-center gap-2 rounded px-2 text-left hover:bg-muted focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25">
         <span className="shrink-0">{item.icon}</span><span className="min-w-0 truncate text-xs font-medium text-foreground" title={item.title}>{item.title}</span>
       </div>
     </TooltipTrigger>
@@ -48,10 +48,17 @@ function PluginCardView({ item }: { item: PluginCard }) {
 function PluginSectionView({ section }: { section: PluginSection }) {
   if (!section.items.length) return null;
   const Icon = section.icon;
-  return <section aria-labelledby={`session-plugin-${section.id}`}>
-    <div className="mb-2 flex items-center gap-2 px-1"><span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"><Icon className="h-4 w-4" /></span><h2 id={`session-plugin-${section.id}`} className="text-sm font-semibold text-foreground">{section.title}</h2><span className="text-xs text-muted-foreground">{section.items.length}</span></div>
-    <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 132px), 1fr))' }}>{section.items.map(item => <PluginCardView key={item.id} item={item} />)}</div>
-  </section>;
+  return <details className="group/section border-b border-border/60 py-1" open={section.id !== 'tools'} data-plugin-group={section.id}>
+    <summary className="flex cursor-pointer list-none items-center gap-2 px-1 py-2 text-sm">
+      <Icon className="size-4 text-muted-foreground" />
+      <span className="flex-1">{section.title}</span>
+      <span className="text-xs tabular-nums text-muted-foreground">{section.items.length}</span>
+      <ChevronRight className="size-3.5 text-muted-foreground group-open/section:rotate-90" />
+    </summary>
+    <div className="grid gap-1 pb-1" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))' }}>
+      {section.items.map(item => <PluginCardView key={item.id} item={item} />)}
+    </div>
+  </details>;
 }
 
 export function SessionPluginsPanel({ session, apps, installedAssistants: _installedAssistants, initialCatalog }: {
@@ -74,8 +81,8 @@ export function SessionPluginsPanel({ session, apps, installedAssistants: _insta
     const skillCards: PluginCard[] = catalog.skills.map(skill => ({ id: `skill:${skill.id}`, title: firstText(skill.displayName, skill.name, skill.id), description: skill.description, meta: skill.source || '当前 Agent 技能', icon: <ResourceIcon source={skill.icon} label={skill.displayName || skill.name} fallback={Hammer} /> }));
     const expertCards: PluginCard[] = (catalog.experts || []).map(expert => ({ id: `expert:${expert.id}`, title: firstText(expert.displayName, expert.name, expert.id), description: expert.description, meta: '当前会话专家', icon: <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 text-primary"><AssistantAvatar assistant={expert as unknown as InstalledAssistant} className="h-5 w-5" /></span> }));
     const appCards: PluginCard[] = (catalog.apps || []).map(app => ({ id: `app:${app.id}`, title: firstText(app.displayName, app.name, app.id), description: app.description, meta: '当前会话 App', icon: <AppIcon icon={app.icon} className="h-7 w-7 rounded-lg" /> }));
-    return (['tools', 'skills', 'experts', 'apps'] as const).map(id => ({ id, ...sectionMeta[id], items: id === 'tools' ? toolCards : id === 'skills' ? skillCards : id === 'experts' ? expertCards : appCards }));
+    return (['apps', 'skills', 'experts', 'tools'] as const).map(id => ({ id, ...sectionMeta[id], items: id === 'tools' ? toolCards : id === 'skills' ? skillCards : id === 'experts' ? expertCards : appCards }));
   }, [catalog]);
 
-  return <div data-session-plugins className="min-h-0 flex-1 overflow-y-auto bg-background px-3 py-3"><div className="space-y-5">{sections.map(section => <PluginSectionView key={section.id} section={section} />)}</div></div>;
+  return <div data-session-plugins className="h-full min-h-0 flex-1 overflow-y-auto bg-background px-3 py-1"><div>{sections.map(section => <PluginSectionView key={section.id} section={section} />)}</div></div>;
 }

@@ -500,3 +500,20 @@ test('15 preserve an independent side question draft across close and reopen', a
   await expect(draft).toHaveValue('退款怎样计入？');
   await capture('side-ask');
 });
+
+test('16 show populated plugin groups with tools initially closed', async ({ page, host }, info) => {
+  const { mobile, action, capture } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name:'工作区与结果' }).tap();
+  }
+  await action('select','plugins');
+  const tools = page.locator('[data-plugin-group=tools]');
+  await expect(tools).toBeVisible();
+  await expect(tools).not.toHaveAttribute('open','');
+  await tools.locator('summary').click();
+  await expect(tools.getByRole('group').first()).toBeVisible();
+  const groups = await page.locator('[data-plugin-group]').evaluateAll(els => els.map(el=>el.dataset.pluginGroup));
+  expect(groups).toEqual(['apps','skills','experts','tools'].filter(key=>groups.includes(key)));
+  await capture('catalog');
+});
