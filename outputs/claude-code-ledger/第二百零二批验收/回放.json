@@ -1,0 +1,1002 @@
+{
+  "batch": 202,
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "rea": {
+    "entry": {
+      "evidence_id": "ev_50c2a3d0b5e2a22a5c23753dd189e047c8c3c4c1986357d357c7e0e6a4c948d2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "app": "official",
+          "args": [
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: claude [options] [command] [prompt]\n  --bg, --background                    Start the session in the background and\n                                        cloud and background sessions): the\n  agents [options]                      Manage background agents\n  attach <id|name>                      Open a background session in this\n                                        `claude --bg` prints and `claude agents`\n  logs <id|name>                        Print a background session's recent\n  respawn [options] [id]                Restart a background session, or all of\n  stop|kill <id>         "
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-claim",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: claude [options] [command] [prompt]\n  --bg, --background                    Start the session in the background and\n                                        cloud and background sessions): the\n  agents [options]                      Manage background agents\n  attach <id|name>                      Open a background session in this\n                                        `claude --bg` prints and `claude agents`\n  logs <id|name>                        Print a background session's recent\n  respawn [options] [id]                Restart a background session, or all of\n  stop|kill <id>         "
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-claim",
+            "--session-id",
+            "invalid",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: Invalid session ID. Must be a valid UUID."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--bg",
+            "--help"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Workspace not trusted. Run `claude` in <tmp>/work once and accept the trust prompt, then retry."
+        },
+        {
+          "app": "official",
+          "args": [
+            "agents",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: claude agents [options]\nUsage: claude agents [options]\n                                        background sessions\n  --cwd <path>                          Show only background sessions started"
+        },
+        {
+          "app": "official",
+          "args": [
+            "ps",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: claude [options] [command] [prompt]\n  --bg, --background                    Start the session in the background and\n                                        cloud and background sessions): the\n  agents [options]                      Manage background agents\n  attach <id|name>                      Open a background session in this\n                                        `claude --bg` prints and `claude agents`\n  logs <id|name>                        Print a background session's recent\n  respawn [options] [id]                Restart a background session, or all of\n  stop|kill <id>         "
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--bg",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: moss [options] [command] [prompt]\n  agents [options]                                  List configured agents"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-claim",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: moss [options] [command] [prompt]\n  agents [options]                                  List configured agents"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-claim",
+            "--session-id",
+            "invalid",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-claim'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--bg",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: moss [options] [command] [prompt]\n  agents [options]                                  List configured agents"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "agents",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: moss agents [options]\n\nList configured agents\n\nOptions:\n  -h, --help                   Display help for command\n  --setting-sources <sources>  Comma-separated list of setting sources to load\n                               (user, project, local)."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "ps",
+            "--help"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Usage: moss [options] [command] [prompt]\n  agents [options]                                  List configured agents"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--bg",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        }
+      ]
+    },
+    "other": {
+      "evidence_id": "ev_0259a6cb3be634cef5cf2de542dc5a5ffc5c611a842e4a6f0f06eefb9d0d4315",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "app": "official",
+          "args": [
+            "--bg",
+            "--session-id",
+            "invalid"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Workspace not trusted. Run `claude` in <tmp>/work once and accept the trust prompt, then retry."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "--tmux",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--background",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": ""
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--bg",
+            "--session-id",
+            "invalid"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--bg'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "--tmux",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --worktree requires a git repository"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--background",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        }
+      ]
+    },
+    "tmBefore": {
+      "evidence_id": "ev_b41b1170f5f762b7237694ef9875a6d39ac889bbcc2d66b52a5d0c8f1af6fa32",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "-w",
+            "sample",
+            "--tmux=classic",
+            "--await-initialize"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--worktree=sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Created worktree: <tmp>/work/.claude/worktrees/sample (based on 13edfaea23ca7b0b39ee29e72871d04d41abc5ce)"
+        },
+        {
+          "app": "official",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux",
+            "--",
+            "--await-initialize"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": 0,
+          "signal": null,
+          "summary": "Created worktree: <tmp>/work/.claude/worktrees/sample (based on f94e0107519f12ac94765708e146a163cfad2a70)"
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize requires --input-format=stream-json."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: Invalid session ID. Must be a valid UUID."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--tmux",
+            "--await-initialize",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --tmux requires --worktree"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "-w",
+            "sample",
+            "--tmux=classic",
+            "--await-initialize"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree=sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux",
+            "--",
+            "--await-initialize"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--tmux",
+            "--await-initialize",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        }
+      ]
+    },
+    "tmAfter": {
+      "evidence_id": "ev_f7d0d9a90286b2fbf57a41b729fdd90ccd3b1ad12efd33d00b68333488667f43",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "-w",
+            "sample",
+            "--tmux=classic",
+            "--await-initialize"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree=sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--worktree",
+            "sample",
+            "--tmux",
+            "--",
+            "--await-initialize"
+          ],
+          "worktrees": 2,
+          "tmux": [
+            "-V",
+            "show-options",
+            "has-session",
+            "new-session"
+          ],
+          "status": null,
+          "signal": "SIGTERM",
+          "summary": "Created worktree: <tmp>/work/.moss/worktrees/sample (based on HEAD)"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--",
+            "--worktree",
+            "sample",
+            "--tmux"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "sample",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--tmux",
+            "--await-initialize",
+            "--session-id",
+            "invalid"
+          ],
+          "worktrees": 1,
+          "tmux": [],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        }
+      ]
+    },
+    "bgNew": {
+      "evidence_id": "ev_2ad5988c3ba583479da4fccf54d9cf6d14045f33cb4a0aaa5c742d5bf0276678",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "runs": [
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--bg",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--background",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "--tmux",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize can't be combined with `--bg`, `--background`, `--routine`, `--worktree --tmux` or a background session command such as `claude logs`: none of those reads the initialize request, so managed settings, settings, denied tools, added directories, plugins or MCP servers sent in it would be lost. Nothing was started. Remove those options, or remove --await-initialize and pass the values with --managed-settings, --settings, --disallowedTools, --add-dir, --plugin-dir or --mcp-config."
+        },
+        {
+          "app": "official",
+          "args": [
+            "--await-initialize",
+            "--",
+            "--bg"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize requires --input-format=stream-json."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--bg",
+            "-p",
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--verbose"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--background",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--worktree",
+            "--tmux",
+            "-p"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "Error: --await-initialize cannot be combined with --bg, --background or --worktree --tmux. These launchers cannot read the initialize request. Nothing was started. Remove --await-initialize and pass settings and permissions as CLI options."
+        },
+        {
+          "app": "moss",
+          "args": [
+            "--await-initialize",
+            "--",
+            "--bg"
+          ],
+          "status": 1,
+          "signal": null,
+          "summary": "error: unknown option '--await-initialize'"
+        }
+      ]
+    }
+  },
+  "cdp": {
+    "projects2": [
+      {
+        "kind": "disk",
+        "turns": [
+          {
+            "turn": 1,
+            "project": 0,
+            "tools": [
+              "mcp__same202__marker0"
+            ],
+            "model": "third-party-local",
+            "done": true,
+            "events": [
+              {
+                "project": 0,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/cancelled"
+              }
+            ]
+          },
+          {
+            "turn": 2,
+            "project": 1,
+            "tools": [],
+            "model": "third-party-local",
+            "done": true,
+            "events": [
+              {
+                "project": 0,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/cancelled"
+              }
+            ]
+          },
+          {
+            "turn": 3,
+            "project": 2,
+            "tools": [
+              "mcp__same202__marker2"
+            ],
+            "model": "third-party-local",
+            "done": true,
+            "events": [
+              {
+                "project": 0,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/cancelled"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "notifications/cancelled"
+              }
+            ]
+          },
+          {
+            "turn": 4,
+            "project": 0,
+            "tools": [
+              "mcp__same202__marker0"
+            ],
+            "model": "third-party-local",
+            "done": true,
+            "events": [
+              {
+                "project": 0,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 0,
+                "env": null,
+                "method": "notifications/cancelled"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "start"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "initialize"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "notifications/initialized"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "tools/list"
+              },
+              {
+                "project": 2,
+                "env": null,
+                "method": "notifications/cancelled"
+              }
+            ]
+          }
+        ],
+        "control": [],
+        "errors": [],
+        "closed": true
+      }
+    ]
+  }
+}
