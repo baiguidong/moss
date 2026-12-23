@@ -508,6 +508,28 @@ test('30 ordinary content resize keeps the workspace visible', async ({ page, ho
   await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
 });
 
+test('31 session tools stay centered in the right gutter', async ({ page, host }, info) => {
+  const { action, mobile, capture } = await session(page, host, info);
+  if (mobile) return;
+  await action('select', 'workspace');
+  await capture('right-gutter');
+  const transcript = page.locator('[data-chat-transcript]');
+  const toolHost = page.locator('.session-tool-host');
+  await expect(toolHost).toBeVisible();
+  const layout = await Promise.all([
+    transcript.boundingBox(),
+    toolHost.boundingBox(),
+    page.locator('.chat-content-gutters').first().evaluate(element => ({
+      paddingLeft: getComputedStyle(element).paddingLeft,
+      paddingRight: getComputedStyle(element).paddingRight,
+    })),
+  ]);
+  const [transcriptBox, hostBox, padding] = layout;
+  if (!transcriptBox || !hostBox) throw new Error('chat tool gutter is not visible');
+  expect(hostBox.x + hostBox.width).toBeLessThan(transcriptBox.x + transcriptBox.width - 20);
+  expect(Number.parseFloat(padding.paddingRight)).toBeGreaterThan(Number.parseFloat(padding.paddingLeft));
+});
+
 test('13 open tasks after a browser and inspect dependencies', async ({ page, host }, info) => {
   const { mobile, capture, action } = await session(page, host, info);
   if (mobile) {

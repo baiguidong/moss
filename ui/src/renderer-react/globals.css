@@ -487,10 +487,22 @@
 /* Size the conversation to its own pane as the workspace opens or resizes. */
 .chat-content-gutters {
   --chat-gutter: clamp(44px, calc(10% - 60px), 100px);
-  padding-inline: var(--chat-gutter);
+  padding-inline-start: var(--chat-gutter);
+  padding-inline-end: var(--chat-gutter-end, var(--chat-gutter));
 }
 
-.session-tool-host { inset-inline-end: 6px; width: 32px; }
+/* Keep session tools centered in the right gutter, between the content and the scrollbar. */
+[data-chat-transcript] {
+  --chat-gutter: clamp(44px, calc(10% - 60px), 100px);
+  --chat-gutter-end: var(--chat-gutter);
+}
+:root:not(.moss-mobile) [data-chat-transcript] {
+  --chat-gutter-end: clamp(68px, calc(var(--chat-gutter) + 32px), 132px);
+}
+.session-tool-host {
+  inset-inline-end: max(20px, calc(var(--chat-gutter-end, var(--chat-gutter, 44px)) / 2 - 8px));
+  width: 32px;
+}
 .session-tool-button {
   display: inline-flex;
   align-items: center;
