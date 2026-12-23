@@ -3797,6 +3797,7 @@ export default function App() {
               onBeginResize={sessionPanel.beginResize} onToggle={() => toggleSidebar('right')}
               onRestoreSplit={sessionPanel.restoreSplit}
               width={0}
+              toggleDirection="right"
             />
           )}
           {(bootError || permissionNotice) && (
@@ -4128,7 +4129,14 @@ export default function App() {
               className={`relative flex min-h-0 min-w-0 shrink-0 flex-col border-l border-border/70 ${sessionPanel.presentationHidden ? 'hidden' : ''}`}
               style={{ width: sessionPanel.rightWidth }}
             >
-              {!mobile && !sessionPanel.tabbed && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onToggle={() => toggleSidebar('right')} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
+              {!mobile && !rightCollapsed && (!sessionPanel.tabbed || layout.rightExpanded) && <PanelResizeHandle
+                onBeginResize={sessionPanel.beginResize}
+                onToggle={layout.rightExpanded ? sessionPanel.restoreSplit : () => toggleSidebar('right')}
+                onRestoreSplit={sessionPanel.restoreSplit}
+                width={sessionPanel.rightWidth}
+                alwaysShowToggle={layout.rightExpanded}
+                toggleLabel={layout.rightExpanded ? '恢复分栏' : undefined}
+              />}
               {!combined && contentTabs}
               <div className="relative min-h-0 flex-1">
               {auxiliary.current && <aside className="absolute inset-0 flex min-h-0 flex-col bg-background" aria-label={toolLabels[auxiliary.current]}>

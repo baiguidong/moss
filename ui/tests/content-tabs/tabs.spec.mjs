@@ -54,6 +54,24 @@ async function session(page, host, info) {
       };
     });
   }
+  if (info.title.startsWith('29 ')) {
+    await page.waitForFunction(() => window.agentDesktop?.agentTeams?.list != null);
+    await page.evaluate(() => {
+      window.agentDesktop.agentTeams.list = async ({ sessionId }) => ({
+        sessionId,
+        teams: [{
+          status: 'completed',
+          snapshots: [{
+            phase: 'completed',
+            taskCounts: { total: 1, completed: 1, inProgress: 0, pending: 0, blocked: 0 },
+            team: { leadAgentId: 'lead', members: [{ agentId: 'lead', name: 'lead', agentType: 'lead', status: 'idle' }] },
+            tasks: [],
+            messages: [],
+          }],
+        }],
+      });
+    });
+  }
   await page.getByRole('button', { name: new RegExp(title) }).first().click({ timeout: 6000 });
   const action = (type, key) => page.evaluate(({ sessionId, type, key }) =>
     window.agentDesktop.presentation.action({ sessionId, action: { type, id: key } }), { sessionId: id, type, key });
@@ -412,9 +430,79 @@ test('26 resize without collapsing and restore by edge', async ({ page, host }, 
   await page.getByLabel('收起内容区').click({timeout:3000});
   await expect(page.getByRole('tab', {name:'工作区'})).toHaveCount(0);
   await handle.hover({position:{x:4,y:80}});
-  await page.getByLabel('恢复内容区').click({timeout:3000});
+  const restore = page.getByLabel('恢复内容区');
+  await expect(restore.locator('svg')).toHaveAttribute('class', /lucide-chevron-right/);
+  await restore.click({timeout:3000});
   await expect(handle).toHaveAttribute('aria-valuenow',width);
   await expect(page.getByRole('tab', { name:'工作区' })).toBeVisible();
+});
+
+test('28 drag past the split limit expands content and keeps restore visible', async ({ page, host }, info) => {
+  const { action, mobile } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('separator', { name: '调整会话与内容宽度' })).toHaveCount(0);
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  const handle = page.getByRole('separator', { name: '调整会话与内容宽度' });
+  const box = await handle.boundingBox();
+  if (!box) throw new Error('resize handle is not visible');
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.down();
+  await expect(page.locator('body')).toHaveClass(/layout-resizing/);
+  await page.mouse.move(0, y, { steps: 8 });
+  await expect(handle).not.toHaveAttribute('aria-valuenow', '440');
+  await page.mouse.up();
+  const restore = handle.getByLabel('恢复分栏', { exact: true });
+  await expect(restore).toBeVisible();
+  await expect(page.getByRole('tab', { name: '主会话' })).toHaveCount(0);
+  await restore.click();
+  await expect(page.getByText('暂无消息')).toBeVisible();
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+});
+
+test('29 team status follows the conversation when content is full width', async ({ page, host }, info) => {
+  const { action, mobile } = await session(page, host, info);
+  if (mobile) return;
+  await action('select', 'workspace');
+  await expect(page.getByRole('group', { name: 'Agent 协作状态' })).toBeVisible();
+  const handle = page.getByRole('separator', { name: '调整会话与内容宽度' });
+  const box = await handle.boundingBox();
+  if (!box) throw new Error('resize handle is not visible');
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + 2, y);
+  await page.mouse.down();
+  await page.mouse.move(0, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(handle.getByLabel('恢复分栏', { exact: true })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Agent 协作状态' })).toBeHidden();
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+});
+
+test('30 ordinary content resize keeps the workspace visible', async ({ page, host }, info) => {
+  const { action, mobile } = await session(page, host, info);
+  if (mobile) return;
+  await action('select', 'workspace');
+  await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
+  const handle = page.getByRole('separator', { name: '调整会话与内容宽度' });
+  const box = await handle.boundingBox();
+  if (!box) throw new Error('resize handle is not visible');
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + 2, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 120, y, { steps: 6 });
+  await page.mouse.up();
+  await page.mouse.move((await handle.boundingBox()).x + 2, y);
+  await page.mouse.down();
+  await page.mouse.move((await handle.boundingBox()).x - 120, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await expect(page.getByText('revenue.ts', { exact: true }).first()).toBeVisible();
 });
 
 test('13 open tasks after a browser and inspect dependencies', async ({ page, host }, info) => {

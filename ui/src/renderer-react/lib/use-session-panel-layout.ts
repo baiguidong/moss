@@ -70,12 +70,24 @@ export function useSessionPanelLayout({ enabled, singlePane = false, layout, onC
     return (delta: number) => {
       if (startsCollapsed) {
         if (delta >= 0) return;
-        const nextWidth = Math.min(maxWidth, Math.max(minimums.presentation, -delta));
+        const requestedWidth = -delta;
+        if (requestedWidth > maxWidth) {
+          onChange({ rightCollapsed: false, rightExpanded: true });
+          selectTab('presentation');
+          return;
+        }
+        const nextWidth = Math.min(maxWidth, Math.max(minimums.presentation, requestedWidth));
         onChange({ rightCollapsed: false, rightExpanded: false, rightWidth: nextWidth });
         selectTab('presentation');
         return;
       }
-      const nextWidth = Math.max(minimums.presentation, Math.min(maxWidth, startWidth - delta));
+      const requestedWidth = startWidth - delta;
+      if (delta < 0 && requestedWidth > maxWidth) {
+        onChange({ rightCollapsed: false, rightExpanded: true });
+        selectTab('presentation');
+        return;
+      }
+      const nextWidth = Math.max(minimums.presentation, Math.min(maxWidth, requestedWidth));
       const expanded = availableWidth - nextWidth < minimums.conversation;
       // Preserve the last split width so restoring the split is predictable.
       onChange(expanded ? { rightExpanded: true } : { rightExpanded: false, rightWidth: nextWidth });
