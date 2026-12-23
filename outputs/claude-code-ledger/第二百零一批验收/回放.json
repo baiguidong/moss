@@ -1,0 +1,1110 @@
+{
+  "batch": 201,
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "protocol": "acceptEdits, stream-json, Write A/1 B/2 A/3 B/4 B/5 A/6 [A/inner/7], content Vn",
+  "paths": {
+    "A": "<tmp>/alpha201",
+    "B": "<tmp>/beta201"
+  },
+  "rea": {
+    "cc": {
+      "evidence_id": "ev_7d50442b4249016c6b58a0975f8a45bf9184bec634cb7507eae3ad9f4906ceb4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "flag": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      },
+      "flagCli": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      },
+      "disk": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "diskCli": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      },
+      "flagBad": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      }
+    },
+    "cc2": {
+      "evidence_id": "ev_5ba466b2ede19dd9e014ad3ceb328b7966979f3a5a8f39cd17d3e6b309f26113",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskCliChild": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "1001001",
+        "done": "1111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/alpha201/inner/7.txt (file state is current in your context"
+        ]
+      },
+      "diskEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "000100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\\",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "flagEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "000100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\\",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "diskBad": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      }
+    },
+    "cc3": {
+      "evidence_id": "ev_ac4e4e75e80f72947307da2ad587be8b872d292534eed3affdc28da58d10c8cf",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskRelative": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "diskLate": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "flagLate": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      }
+    },
+    "editcc": {
+      "evidence_id": "ev_e5539e241784404e8537fcb1d1f64e457b1a81b6b4330e093e19d6136f008383",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskDeny": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "diskAlways": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      },
+      "flagDeny": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/3.txt (file state is current in your context — no ",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\\n\\n<system-reminder>\\n<total_tokens>15000000 tokens left</total_",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"File created successfully at: <tmp>/alpha201/6.txt (file state is current in your context — no "
+        ]
+      }
+    },
+    "duringcc": {
+      "evidence_id": "ev_c27560627b9d0b87d8a9eb7d1a0d3c41c89cc32660172364e0e7a38edfe19dd0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskDuring": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [
+          3,
+          5
+        ],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt (file state is current in your context — no ",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\\",
+          "\"File created successfully at: <tmp>/beta201/4.txt (file state is current in your context — no n",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\\n",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\\"
+        ]
+      }
+    },
+    "old": {
+      "evidence_id": "ev_df97b7e4d0f1266c5685c99ab9068d4857cd659a9104db2a29240f10c022c65e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "flag": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "flagCli": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "disk": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "diskCli": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "flagBad": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "old2": {
+      "evidence_id": "ev_3a9c750d420e1c592605b075eca09db2572e9adc0f50fc96bdf48f51a522ab0d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskCliChild": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "1010011",
+        "done": "1111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\"",
+          "\"File created successfully at: <tmp>/alpha201/inner/7.txt\""
+        ]
+      },
+      "diskEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "000000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "flagEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "000000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskBad": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "old3": {
+      "evidence_id": "ev_7912f832b59caa2a405309c014a8a0c3532248c145db5e217b5b6ac87567bf10",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskRelative": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "diskLate": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "flagLate": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/4.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "new201": {
+      "evidence_id": "ev_1a1cbb2c12adbf92e5c346f6a71885b109833d9dbd50cc8d6bf31191e6783a30",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "flag": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "flagCli": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "disk": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskCli": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "flagBad": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "diskCliChild": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "1001001",
+        "done": "1111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/inner/7.txt\""
+        ]
+      },
+      "diskEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "000100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "flagEmpty": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "000100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"Claude requested permissions to write to <tmp>/alpha201/1.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskBad": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskRelative": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskLate": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "flagLate": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101101",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      },
+      "diskDeny": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "diskAlways": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100000",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      },
+      "flagDeny": {
+        "code": 0,
+        "signal": null,
+        "control": [
+          [
+            "R2",
+            "success",
+            null
+          ],
+          [
+            "R4",
+            "success",
+            null
+          ]
+        ],
+        "written": "101001",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "duringm": {
+      "evidence_id": "ev_0965ff8fd5985849c1a37da53cc90573afc93e9fb0017b14f02a02233e6d47f3",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "diskDuring": {
+        "code": 0,
+        "signal": null,
+        "control": [],
+        "written": "100100",
+        "done": "111111",
+        "updatedBeforeTool": [
+          3,
+          5
+        ],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/2.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/3.txt, but you haven't granted it yet.\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"Claude requested permissions to write to <tmp>/beta201/5.txt, but you haven't granted it yet.\"",
+          "\"Claude requested permissions to write to <tmp>/alpha201/6.txt, but you haven't granted it yet.\""
+        ]
+      }
+    }
+  },
+  "cdp": {
+    "uiOld": {
+      "disk": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "101001",
+        "prompt": "010110",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "editUiOld": {
+      "diskDeny": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "101001",
+        "prompt": "010110",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/alpha201/6.txt\""
+        ]
+      }
+    },
+    "duringUiBefore": {
+      "diskDuring": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "101110",
+        "prompt": "010001",
+        "done": "111111",
+        "updatedBeforeTool": [
+          3,
+          5
+        ],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/alpha201/3.txt\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"File created successfully at: <tmp>/beta201/5.txt\"",
+          "\"User denied tool permission\""
+        ]
+      }
+    },
+    "uiFinal": {
+      "diskDuring": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "100100",
+        "prompt": "011011",
+        "done": "111111",
+        "updatedBeforeTool": [
+          3,
+          5
+        ],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\""
+        ]
+      },
+      "disk": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "100100",
+        "prompt": "011011",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\"",
+          "\"File created successfully at: <tmp>/beta201/4.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\""
+        ]
+      },
+      "diskDeny": {
+        "mode": "acceptEdits",
+        "closed": true,
+        "control": [],
+        "written": "100000",
+        "prompt": "011011",
+        "done": "111111",
+        "updatedBeforeTool": [],
+        "replies": [
+          "\"File created successfully at: <tmp>/alpha201/1.txt\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\"",
+          "\"<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\"",
+          "\"User denied tool permission\"",
+          "\"User denied tool permission\""
+        ]
+      }
+    }
+  }
+}
