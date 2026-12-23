@@ -1,9 +1,8 @@
 import * as React from 'react';
+import { Shrink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import type { CompactionRecord } from '@/lib/compaction';
-
-const compactIcon = new URL('../../assets/compact.svg', import.meta.url).href;
 
 export function CompactionNavigator({ items, onNavigate, inNavigation = false }: {
   items: { messageId: string; record: CompactionRecord }[];
@@ -46,7 +45,7 @@ export function CompactionNavigator({ items, onNavigate, inNavigation = false }:
           openedByHover.current = false;
         }}
         onKeyDown={() => { openedByHover.current = false; cancelClose(); }}
-      ><img src={compactIcon} alt="" aria-hidden="true" draggable={false} className="pointer-events-none h-5 w-5" /></Button>
+      ><Shrink aria-hidden="true" className="pointer-events-none h-4 w-4" /></Button>
     </PopoverTrigger>
     <PopoverContent align={inNavigation ? 'center' : 'end'} side={inNavigation ? 'right' : 'bottom'} sideOffset={6} aria-label="压缩记录"
       className="max-h-[min(20rem,var(--radix-popover-content-available-height))] w-56 overflow-y-auto p-1"

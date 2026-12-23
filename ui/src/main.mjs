@@ -1237,6 +1237,15 @@ const presentationResolver = createPresentationResolver({
 const presentationService = createPresentationService({
   storageRoot: path.join(MOSS_HOME, 'presentations'), getSessionRecord, emit: emitToRenderer,
   getSessionStorageRoot: record => getLocalSessionDir(record.storageRootSessionId || record.id),
+  async shouldRestoreResource(resource, sessionRecord) {
+    if (resource.source?.type !== 'turn-diff') return true;
+    const observationId = resource.source.observationId;
+    if (typeof observationId !== 'string' || !observationId) return false;
+    const observation = (await turnObservationService.list(sessionRecord.id)).find(item => item.id === observationId);
+    return observation?.phase === 'finalized'
+      && (observation.coverage === 'complete' || observation.coverage === 'partial')
+      && Array.isArray(observation.changes) && observation.changes.length > 0;
+  },
   ...presentationResolver,
 });
 

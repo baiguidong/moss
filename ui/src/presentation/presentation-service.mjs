@@ -10,7 +10,7 @@ const retryableResolveError = error => error?.code === 'ENOENT' || error?.code =
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 /** Host-owned resources. A transcript is never used as an imperative UI command log. */
-export function createPresentationService({ storageRoot, getSessionRecord, getSessionStorageRoot = record => record?.sessionDir || storageRoot, resolveItem, loadResource, emit, waitMs = 300 }) {
+export function createPresentationService({ storageRoot, getSessionRecord, getSessionStorageRoot = record => record?.sessionDir || storageRoot, resolveItem, loadResource, emit, waitMs = 300, shouldRestoreResource = async () => true }) {
   const sessions = new Map(), loading = new Map(), requests = new Map(), waiters = new Map();
   let foreground = null;
   const fileFor = id => path.join(getSessionStorageRoot(getSessionRecord(id)), 'runtime', 'presentation.json');
@@ -26,7 +26,14 @@ export function createPresentationService({ storageRoot, getSessionRecord, getSe
         try { saved = JSON.parse(await fs.readFile(fileFor(id), 'utf8')); } catch {}
         const value = { id, signature: signature(record), epoch: randomUUID(), seq: 0, version: 0, resources: new Map(), results: new Map(), state: initialPresentationState(), writes: Promise.resolve() };
         if (saved?.schema === 'moss.presentation-session/v1' && saved.signature === value.signature) {
-          value.resources = new Map((saved.resources || []).map(resource => [resource.id, resource.persistence === 'ephemeral' ? { ...resource, availability: 'expired' } : resource]));
+          const resources = [];
+          for (const rawResource of saved.resources || []) {
+            const resource = rawResource.persistence === 'ephemeral' ? { ...rawResource, availability: 'expired' } : rawResource;
+            let keep = true;
+            try { keep = await shouldRestoreResource(resource, record); } catch { /* Keep the resource when validation is unavailable. */ }
+            if (keep) resources.push(resource);
+          }
+          value.resources = new Map(resources.map(resource => [resource.id, resource]));
           value.state = transitionPresentation(value.state, { type: 'restore', state: saved.state });
           const valid = [];
           for (const key of value.state.openedIds) {

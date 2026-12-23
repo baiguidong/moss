@@ -269,7 +269,12 @@ function TurnDiffResource({ resource, snapshot, onReady, onError }: RendererProp
     return () => { active = false; };
   }, [snapshot.sessionId, resource.id, resource.revision, onReady, onError]);
   const change = payload?.turns.find(turn => turn.observationId === resource.source.observationId);
-  return <div className="h-full overflow-auto p-2">{change ? <TurnChangeCard sessionId={snapshot.sessionId} change={change} rewindSupported={payload.rewind.supported} rewindDisabledReason={payload.rewind.reason} initiallyExpanded inset={false}/> : <p className="p-3 text-xs text-muted-foreground">{payload ? '这份历史变更已不可用。' : '正在读取变更…'}</p>}</div>;
+  const renderable = change && (change.coverage === 'complete' || change.coverage === 'partial')
+    && change.files.length > 0 && change.stats.filesChanged > 0;
+  const unavailableReason = change?.observationNote?.split('；').filter(Boolean).join('；') || '本轮没有可核实的文件变化。';
+  return <div className="h-full overflow-auto p-2">{renderable ? <TurnChangeCard sessionId={snapshot.sessionId} change={change} rewindSupported={payload!.rewind.supported} rewindDisabledReason={payload!.rewind.reason} initiallyExpanded inset={false}/>
+    : change ? <div role="status" className="m-2 rounded-lg border border-border/70 bg-muted/20 p-4 text-sm text-muted-foreground"><p>本轮文件观察不可用</p><p className="mt-1 text-xs">{unavailableReason}</p></div>
+      : <p className="p-3 text-xs text-muted-foreground">{payload ? '这份历史变更已不可用。' : '正在读取变更…'}</p>}</div>;
 }
 registerPresentationRenderer({ id: 'files', priority: 10, supports: r => r.kind === 'file', component: FileResource });
 registerPresentationRenderer({ id: 'directories', priority: 10, supports: r => r.kind === 'directory', component: DirectoryResource });

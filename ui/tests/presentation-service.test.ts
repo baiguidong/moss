@@ -55,6 +55,23 @@ describe('presentation lifecycle', () => {
     expect(restored.resources).toHaveLength(1); expect(restored.state.visible).toBe(false);
     expect((await service.present('a', { items: [{ artifact_id: restored.resources[0].id }] })).ok).toBe(false);
   });
+  test('invalid historical turn-diff resources are removed while restoring a session', async () => {
+    const { service, options } = await setup();
+    await service.register('a', {
+      id: 'turn-diff-resource',
+      kind: 'turn-diff',
+      title: '本轮文件观察',
+      source: { type: 'turn-diff', observationId: 'missing-observation' },
+      availability: 'ready',
+      persistence: 'durable',
+    }, { turnId: 'turn-a' });
+
+    const restored = createPresentationService({
+      ...options,
+      shouldRestoreResource: async resource => resource.source?.type !== 'turn-diff',
+    });
+    expect((await restored.snapshot('a')).resources).toEqual([]);
+  });
   test('pins survive new turns; internal replays cannot reset user intent', () => {
     let state = initialPresentationState();
     state = transitionPresentation(state, { type: 'select', id: 'report' });
