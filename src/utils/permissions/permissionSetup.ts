@@ -6,6 +6,7 @@ import {
 } from '../../bootstrap/state.js'
 import type { ToolPermissionContext } from '../../Tool.js'
 import { getCwd } from '../cwd.js'
+import { expandPath } from '../path.js'
 import type { SettingSource } from '../settings/constants.js'
 import { SETTING_SOURCES } from '../settings/constants.js'
 import {
@@ -510,6 +511,7 @@ export async function initializeToolPermissionContext({
     {
       mode: effectivePermissionMode,
       additionalWorkingDirectories,
+      settingsDirectoryBase: getCwd(),
       alwaysAllowRules: { cliArg: parsedAllowedToolsCli },
       alwaysDenyRules: { cliArg: parsedDisallowedToolsCli },
       alwaysAskRules: {},
@@ -519,10 +521,9 @@ export async function initializeToolPermissionContext({
   )
 
   // Add directories from settings and --add-dir
-  const allAdditionalDirectories = [
-    ...(settings.permissions?.additionalDirectories || []),
-    ...addDirs,
-  ]
+  const configured = settings.permissions?.additionalDirectories ?? []
+  // Process CLI grants last so they survive removal of a duplicate setting.
+  const allAdditionalDirectories = [...configured, ...addDirs]
   // Parallelize fs validation; apply updates serially (cumulative context).
   // validateDirectoryForWorkspace only reads permissionContext to check if the
   // dir is already covered — behavioral difference from parallelizing is benign
@@ -533,12 +534,12 @@ export async function initializeToolPermissionContext({
       validateDirectoryForWorkspace(dir, toolPermissionContext),
     ),
   )
-  for (const result of validationResults) {
+  for (const [index, result] of validationResults.entries()) {
     if (result.resultType === 'success') {
       toolPermissionContext = applyPermissionUpdate(toolPermissionContext, {
         type: 'addDirectories',
         directories: [result.absolutePath],
-        destination: 'cliArg',
+        destination: index < configured.length ? 'localSettings' : 'cliArg',
       })
     } else if (
       result.resultType !== 'alreadyInWorkingDirectory' &&
@@ -556,6 +557,52 @@ export async function initializeToolPermissionContext({
     toolPermissionContext,
     warnings,
     overlyBroadBashPermissions,
+  }
+}
+
+function configuredPaths(directories: readonly string[], base: string): Set<string> {
+  const paths = new Set<string>()
+  for (const directory of directories) {
+    if (!directory.trim() || directory.includes('\0')) continue
+    paths.add(resolve(expandPath(directory, base)))
+  }
+  return paths
+}
+
+export function syncWorkingDirectoriesFromSettings(
+  context: ToolPermissionContext,
+  previous: readonly string[] = [],
+  current: readonly string[] = [],
+): ToolPermissionContext {
+  if (!previous.length && !current.length) return context
+  const base = getOriginalCwd()
+  const before = configuredPaths(previous, context.settingsDirectoryBase ?? base)
+  const after = configuredPaths(current, base)
+  const directories = new Map<string, AdditionalWorkingDirectory>(
+    context.additionalWorkingDirectories,
+  )
+  let changed = false
+  for (const path of before) {
+    const grant = directories.get(path)
+    if (!grant || after.has(path)) continue
+    if (grant.source === 'cliArg' || grant.source === 'session' || grant.source === 'command') {
+      continue
+    }
+    directories.delete(path)
+    changed = true
+  }
+  // Only grant newly configured paths. An unrelated settings edit must not
+  // re-add a directory the user explicitly removed during this session.
+  for (const path of after) {
+    if (before.has(path) || directories.has(path)) continue
+    directories.set(path, { path, source: 'localSettings' })
+    changed = true
+  }
+  if (!changed && context.settingsDirectoryBase === base) return context
+  return {
+    ...context,
+    settingsDirectoryBase: base,
+    additionalWorkingDirectories: changed ? directories : context.additionalWorkingDirectories,
   }
 }
 

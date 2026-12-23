@@ -1,13 +1,20 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { mkdtemp, rm } from 'fs/promises'
+import { mkdtemp, rm, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { updateSettingsForSource } from '../settings/settings.js'
-import { resetSettingsCache } from '../settings/settingsCache.js'
+import { getOriginalCwd } from '../../bootstrap/state.js'
+import { getDefaultAppState } from '../../state/AppStateStore.js'
+import { asSessionId } from '../../types/ids.js'
+import { runWithCwdOverride } from '../cwd.js'
+import { runWithSessionIdContext } from '../sessionIdContext.js'
+import { refreshSessionPermissions } from '../settings/applySettingsChange.js'
+import { getInitialSettings, updateSettingsForSource } from '../settings/settings.js'
+import { discardSessionSettingsCache, resetSettingsCache } from '../settings/settingsCache.js'
 import {
   initializeToolPermissionContext,
   initialPermissionModeFromCLI,
   isBypassPermissionsModeDisabled,
+  syncWorkingDirectoriesFromSettings,
 } from './permissionSetup.js'
 
 const originalConfigDir = process.env.MOSS_CONFIG_DIR
@@ -27,6 +34,73 @@ afterEach(async () => {
 })
 
 describe('workspace permission initialization', () => {
+  test('embedded refresh updates directory and deny together in just one session', async () => {
+    const file = join(tempRoot, 'settings.json')
+    await writeFile(file, '{}')
+    const first = asSessionId('first')
+    const second = asSessionId('second')
+    try {
+      const state = runWithSessionIdContext(first, null, getDefaultAppState)
+      const other = runWithSessionIdContext(second, null, getInitialSettings)
+      await writeFile(file, JSON.stringify({
+        permissions: { additionalDirectories: [tempRoot], deny: ['Edit'] },
+      }))
+      runWithSessionIdContext(first, null, () => {
+        const next = refreshSessionPermissions(state)
+        expect(next.toolPermissionContext.additionalWorkingDirectories.has(tempRoot)).toBe(true)
+        expect(next.toolPermissionContext.alwaysDenyRules.userSettings).toContain('Edit')
+        expect(refreshSessionPermissions(next)).toBe(next)
+      })
+      expect(runWithSessionIdContext(second, null, getInitialSettings)).toBe(other)
+    } finally {
+      discardSessionSettingsCache(first)
+      discardSessionSettingsCache(second)
+    }
+  })
+
+  test('relative settings paths are revoked against their original base', () => {
+    const context = getDefaultAppState().toolPermissionContext
+    const paths = ['../outside']
+    const initial = runWithCwdOverride(join(tempRoot, 'old', 'work'), () =>
+      syncWorkingDirectoriesFromSettings(context, [], paths),
+    )
+    const moved = runWithCwdOverride(join(tempRoot, 'new', 'work'), () =>
+      syncWorkingDirectoriesFromSettings(initial, paths, paths),
+    )
+    expect([...moved.additionalWorkingDirectories.keys()]).toEqual([join(tempRoot, 'new', 'outside')])
+  })
+
+  test('only settings-backed directories follow the settings list', async () => {
+    const previous = [tempRoot]
+    expect(updateSettingsForSource('userSettings', {
+      permissions: { additionalDirectories: previous },
+    }).error).toBeNull()
+    const options = {
+      allowedToolsCli: [],
+      disallowedToolsCli: [],
+      permissionMode: 'default' as const,
+      allowDangerouslySkipPermissions: false,
+      addDirs: [],
+    }
+    const { toolPermissionContext: context } = await initializeToolPermissionContext(options)
+    expect(context.additionalWorkingDirectories.get(tempRoot)?.source).toBe('localSettings')
+    const { toolPermissionContext: explicit } = await initializeToolPermissionContext({
+      ...options,
+      addDirs: [tempRoot + '/'],
+    })
+    expect(explicit.additionalWorkingDirectories.get(tempRoot)?.source).toBe('cliArg')
+    const next = ['../new-directory/', tempRoot + '\0bad']
+    const updated = syncWorkingDirectoriesFromSettings(context, previous, next)
+    const added = join(getOriginalCwd(), '..', 'new-directory')
+    expect(updated.additionalWorkingDirectories.has(tempRoot)).toBe(false)
+    expect(updated.additionalWorkingDirectories.has(added)).toBe(true)
+    expect(updated.additionalWorkingDirectories.has(next[1]!)).toBe(false)
+    expect(context.additionalWorkingDirectories.has(tempRoot)).toBe(true)
+    expect(syncWorkingDirectoriesFromSettings(explicit, previous, [])).toBe(explicit)
+    expect(syncWorkingDirectoriesFromSettings(updated, next, []).additionalWorkingDirectories.has(added)).toBe(false)
+    expect(syncWorkingDirectoriesFromSettings(context, next, next)).toBe(context)
+  })
+
   test('initializes CLI permissions without desktop workspace directories', async () => {
     const { toolPermissionContext } = await initializeToolPermissionContext({
       allowedToolsCli: [],
@@ -54,6 +128,7 @@ describe('workspace permission initialization', () => {
       path: tempRoot,
       source: 'session',
     })
+    expect(syncWorkingDirectoriesFromSettings(toolPermissionContext, [tempRoot], [])).toBe(toolPermissionContext)
   })
 })
 

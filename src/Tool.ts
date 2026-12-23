@@ -125,6 +125,8 @@ export type { ToolPermissionRulesBySource }
 export type ToolPermissionContext = DeepImmutable<{
   mode: PermissionMode
   additionalWorkingDirectories: Map<string, AdditionalWorkingDirectory>
+  /** Base used for the last settings snapshot, which can precede a worktree change. */
+  settingsDirectoryBase?: string
   /** Optional hard scope used by isolated workers. */
   workingDirectoriesOverride?: readonly string[]
   alwaysAllowRules: ToolPermissionRulesBySource

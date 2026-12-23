@@ -60,6 +60,7 @@ import { createFileStateCacheWithSizeLimit } from './utils/fileStateCache.js'
 import { getGlobalConfig } from './utils/config.js'
 import { getAccountInformation, getAnthropicApiKeyWithSource, getAuthTokenSource } from './utils/auth.js'
 import { getSettings_DEPRECATED } from './utils/settings/settings.js'
+import { refreshSessionPermissions } from './utils/settings/applySettingsChange.js'
 import type { SDKMessage } from './entrypoints/agentSdkTypes.js'
 import {
   checkRuleBasedPermissions,
@@ -1034,7 +1035,10 @@ export class ClaudeSession {
   /** 懒初始化：第一次 send() 时构建 QueryEngine */
   async #getEngine(): Promise<QueryEngine> {
     this.#mcpLifetime.controller.signal.throwIfAborted()
-    if (this.#engine) return this.#engine
+    if (this.#engine) {
+      if (!this.#opts.plainConversation) this.#store?.setState(refreshSessionPermissions)
+      return this.#engine
+    }
     initLocalAgentRuntimeOnce()
     const engineStart = Date.now()
     logForDiagnosticsNoPII('info', 'local_agent_engine_init_started')
@@ -1141,6 +1145,9 @@ export class ClaudeSession {
       ) {
         return validationDecision
       }
+
+      // Settings may have changed while the model was generating this tool call.
+      ctx.setAppState(refreshSessionPermissions)
 
       // Honor the current permission context so managed settings can disable
       // desktop bypass mode. Tools that collect user input remain interactive.

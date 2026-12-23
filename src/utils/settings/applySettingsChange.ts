@@ -1,14 +1,47 @@
+import { isDeepStrictEqual } from 'node:util'
+import { getOriginalCwd } from '../../bootstrap/state.js'
 import type { AppState } from '../../state/AppState.js'
 import { logForDebugging } from '../debug.js'
 import { updateHooksConfigSnapshot } from '../hooks/hooksConfigSnapshot.js'
 import {
   createDisabledBypassPermissionsContext,
   isBypassPermissionsModeDisabled,
+  syncWorkingDirectoriesFromSettings,
 } from '../permissions/permissionSetup.js'
 import { syncPermissionRulesFromDisk } from '../permissions/permissions.js'
 import { loadAllPermissionRulesFromDisk } from '../permissions/permissionsLoader.js'
 import type { SettingSource } from './constants.js'
 import { getInitialSettings } from './settings.js'
+import { resetCurrentSessionSettingsCache } from './settingsCache.js'
+
+function updatedPermissions(prev: AppState, settings: AppState['settings']) {
+  const context = syncWorkingDirectoriesFromSettings(
+    syncPermissionRulesFromDisk(prev.toolPermissionContext, loadAllPermissionRulesFromDisk()),
+    prev.settings.permissions?.additionalDirectories,
+    settings.permissions?.additionalDirectories,
+  )
+  return context.isBypassPermissionsModeAvailable && isBypassPermissionsModeDisabled()
+    ? createDisabledBypassPermissionsContext(context)
+    : context
+}
+
+// Embedded sessions have no CLI file watcher. Refresh inside the session's
+// cwd context without reloading process-wide hooks or overriding turn options.
+export function refreshSessionPermissions(prev: AppState): AppState {
+  resetCurrentSessionSettingsCache()
+  const settings = getInitialSettings()
+  if (
+    (!prev.settings.permissions?.additionalDirectories?.length ||
+      prev.toolPermissionContext.settingsDirectoryBase === getOriginalCwd()) &&
+    isDeepStrictEqual(prev.settings.permissions, settings.permissions) &&
+    prev.settings.allowManagedPermissionRulesOnly === settings.allowManagedPermissionRulesOnly
+  ) return prev
+  return {
+    ...prev,
+    settings,
+    toolPermissionContext: updatedPermissions(prev, settings),
+  }
+}
 
 /**
  * Apply a settings change to app state. Re-reads settings from disk,
@@ -35,22 +68,9 @@ export function applySettingsChange(
 
   logForDebugging(`Settings changed from ${source}, updating app state`)
 
-  const updatedRules = loadAllPermissionRulesFromDisk()
   updateHooksConfigSnapshot()
 
   setAppState(prev => {
-    let newContext = syncPermissionRulesFromDisk(
-      prev.toolPermissionContext,
-      updatedRules,
-    )
-
-    if (
-      newContext.isBypassPermissionsModeAvailable &&
-      isBypassPermissionsModeDisabled()
-    ) {
-      newContext = createDisabledBypassPermissionsContext(newContext)
-    }
-
     // Sync effortLevel from settings to top-level AppState when it changes
     // (e.g. via applyFlagSettings from IDE). Only propagate if the setting
     // itself changed — otherwise unrelated settings churn (e.g. tips dismissal
@@ -62,7 +82,7 @@ export function applySettingsChange(
     return {
       ...prev,
       settings: newSettings,
-      toolPermissionContext: newContext,
+      toolPermissionContext: updatedPermissions(prev, newSettings),
       // Only propagate a defined new value — when the disk key is absent
       // (e.g. /effort max for non-ants writes undefined; --effort CLI flag),
       // prev.settings.effortLevel can be stale (internal writes suppress the

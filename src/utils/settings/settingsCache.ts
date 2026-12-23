@@ -6,6 +6,7 @@ import { getSessionIdContext } from '../sessionIdContext.js'
 type SettingsCacheSlot = {
   sessionSettingsCache: SettingsWithErrors | null
   perSourceCache: Map<SettingSource, SettingsJson | null>
+  parseFileCache: Map<string, ParsedSettings>
   pluginSettingsBase: Record<string, unknown> | undefined
 }
 
@@ -13,6 +14,7 @@ function createSettingsCacheSlot(): SettingsCacheSlot {
   return {
     sessionSettingsCache: null,
     perSourceCache: new Map(),
+    parseFileCache: new Map(),
     pluginSettingsBase: undefined,
   }
 }
@@ -72,24 +74,28 @@ type ParsedSettings = {
   settings: SettingsJson | null
   errors: ValidationError[]
 }
-const parseFileCache = new Map<string, ParsedSettings>()
 
 export function getCachedParsedFile(path: string): ParsedSettings | undefined {
-  return parseFileCache.get(path)
+  return settingsCacheSlot().parseFileCache.get(path)
 }
 
 export function setCachedParsedFile(path: string, value: ParsedSettings): void {
-  parseFileCache.set(path, value)
+  settingsCacheSlot().parseFileCache.set(path, value)
+}
+
+function resetSlot(slot: SettingsCacheSlot): void {
+  slot.sessionSettingsCache = null
+  slot.perSourceCache.clear()
+  slot.parseFileCache.clear()
+}
+
+export function resetCurrentSessionSettingsCache(): void {
+  resetSlot(settingsCacheSlot())
 }
 
 export function resetSettingsCache(): void {
-  globalSettingsCacheSlot.sessionSettingsCache = null
-  globalSettingsCacheSlot.perSourceCache.clear()
-  for (const slot of sessionSettingsCacheSlots.values()) {
-    slot.sessionSettingsCache = null
-    slot.perSourceCache.clear()
-  }
-  parseFileCache.clear()
+  resetSlot(globalSettingsCacheSlot)
+  for (const slot of sessionSettingsCacheSlots.values()) resetSlot(slot)
 }
 
 /**
