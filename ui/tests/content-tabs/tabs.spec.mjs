@@ -50,3 +50,25 @@ test('01 close selects last used content and hides the empty panel', async ({ pa
   await expect.poll(async () => (await snapshot()).state.visible).toBe(false);
   await capture('closed');
 });
+
+test('02 rail collapses and restores content without duplicate controls', async ({ page, host }, info) => {
+  const { action, snapshot, capture, mobile } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await page.getByLabel('返回会话', { exact: true }).tap();
+    await expect(page.getByLabel('消息内容')).toBeVisible();
+  } else {
+    await action('select', 'status');
+    const workspace = page.getByRole('button', { name: '工作区', exact: true }).first();
+    await workspace.click({ timeout: 3500 });
+    await expect(page.getByRole('tab', { name: '会话状态' })).toBeVisible();
+    await workspace.click();
+    await expect.poll(async () => (await snapshot()).state.visible).toBe(false);
+    await workspace.click();
+    await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+    expect((await snapshot()).state.openedIds).toEqual(['status', 'workspace']);
+    await expect(page.getByLabel('收起右侧栏')).toHaveCount(0);
+  }
+  await capture('restore');
+});

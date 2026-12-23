@@ -9,16 +9,15 @@ import { cn } from '@/lib/utils';
 type Tool = keyof typeof toolLabels;
 type Props = {
   snapshot: PresentationSnapshot | null;
-  auxiliary: Tool[];
   select: (id: string) => void;
   close: (id: string) => void;
 };
 
-export function ContentTabs({ snapshot, auxiliary, select, close }: Props) {
+export function ContentTabs({ snapshot, select, close }: Props) {
   const { presentation } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
-  const active = auxiliary.at(-1) || state?.activeId;
-  const ids = [...new Set([...(state?.openedIds || []), ...auxiliary, ...(active ? [active] : [])])];
+  const active = state?.activeId;
+  const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
   const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
     <div role="tablist" aria-label="已打开的内容" className="flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
       {ids.map(id => {

@@ -5,7 +5,7 @@ import { appendSessionRuntimeEvent } from '../shared/assistant-usage-reconcile.m
 import { AppToolSelectionContext, canSelectToolApp, toolAppId, getAppToolServices, parseAppServiceKey } from '@/lib/app-tool-selection';
 import { useWorkModes, WorkModePicker } from './components/work-modes';
 import * as React from 'react';
-import { ArrowLeft, PanelRightClose, Search, X } from 'lucide-react';
+import { ArrowLeft, Search, X } from 'lucide-react';
 import { SessionToolsContext, SessionToolSettings, toolLabels, useAuxiliaryViews, useToolPreferences } from '@/components/session-tools';
 import { countResults, hasBoundPlugins, type SessionTool } from '@/lib/session-tools';
 import { Button } from '@/components/ui/button';
@@ -738,22 +738,24 @@ export default function App() {
   const toolScope = JSON.stringify([accountMode, window.mossWeb?.identity?.hostId || desktopSettings?.enterpriseAccountServerUrl,
     window.mossWeb?.identity?.userId || (hostSignedIn && (desktopSettings?.enterpriseAccountUserEmail || desktopSettings?.enterpriseAccountUserName)) || 'local']);
   const toolPreferences = useToolPreferences(toolScope);
-  const auxiliary = useAuxiliaryViews(toolScope, activeSessionId);
+  const toolsState = useAuxiliaryViews(toolScope, activeSessionId);
   const [toolTarget, setToolTarget] = React.useState<HTMLDivElement | null>(null);
   const presentation = usePresentation(activeSessionId, activeDetail?.workspace, activeView === 'chat', origin => {
-    if (auxiliary.current && origin === 'auto') return;
-    if (auxiliary.current) auxiliary.setStack([]);
+    if (origin === 'auto' && mobile) return;
     setLayout(previous => ({ ...previous, rightCollapsed: false, rightWidth: previous.rightCollapsed ? Math.max(previous.rightWidth, 440) : previous.rightWidth }));
     sessionPanel.selectTab('presentation');
   });
   // The Host keeps presentation visibility per session. A new session starts closed,
   // including when the previous session left the shared panel layout expanded.
-  const rightCollapsed = !auxiliary.current && !presentation.snapshot?.state.visible;
+  const activeAuxiliary = (['tasks', 'ask', 'outline', 'recap', 'status', 'settings'] as const)
+    .find(id => presentation.snapshot?.state.visible && presentation.snapshot.state.activeId === id);
+  const auxiliary = { ...toolsState, current: activeAuxiliary };
+  const rightCollapsed = !presentation.snapshot?.state.visible;
   const updateSessionPanelLayout = React.useCallback((patch: Partial<SessionPanelLayout>) => {
-    if (patch.rightCollapsed) { auxiliary.setStack([]); presentation.action({ type: 'close' }); }
+    if (patch.rightCollapsed) { presentation.action({ type: 'close' }); }
     else if (patch.rightCollapsed === false && rightCollapsed) presentation.action({ type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' });
     setLayout(previous => ({ ...previous, ...patch }));
-  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed, auxiliary.setStack]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
   const sessionPanel = useSessionPanelLayout({ enabled: activeView === 'chat' && Boolean(activeSessionId), singlePane: mobile, layout: { ...layout, rightCollapsed }, onChange: updateSessionPanelLayout });
   const selectSessionTab = sessionPanel.selectTab;
   React.useLayoutEffect(() => {
@@ -2078,7 +2080,6 @@ export default function App() {
   }, [openRightBrowser, showPermissionNotice]);
 
   const toggleSidebar = React.useCallback((side: 'left' | 'right') => {
-    if (side === 'right') auxiliary.setStack([]);
     if (side === 'right') presentation.action(rightCollapsed
       ? { type: 'select', id: presentation.snapshot?.state.activeId || 'workspace' }
       : { type: 'close' });
@@ -2087,7 +2088,7 @@ export default function App() {
         ? { ...prev, leftCollapsed: !prev.leftCollapsed }
         : { ...prev, rightCollapsed: !rightCollapsed }
     ));
-  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed, auxiliary.setStack]);
+  }, [presentation.action, presentation.snapshot?.state.activeId, rightCollapsed]);
 
   const startResize = React.useCallback((clientX: number) => {
     if (compactViewport) return;
@@ -3391,13 +3392,12 @@ export default function App() {
         showPermissionNotice('请先保存或关闭正在编辑的文件。', 'error', 4000);
         return;
       }
-      auxiliary.setStack([]);
       if (id === 'browser' && rightCollapsed && layout.rightWidth === DEFAULT_LAYOUT.rightWidth) {
         updateSessionPanelLayout({ rightWidth: 440 });
       }
       presentation.action({ type: 'select', id: id === 'browser' && browserSelected && activeResourceId ? activeResourceId : id });
     } else if (auxiliary.current !== id) {
-      auxiliary.setStack([...auxiliary.stack.filter(view => view !== id), id]);
+      presentation.action({ type: 'select', id });
     }
     sessionPanel.selectTab('presentation');
   };
@@ -3405,9 +3405,9 @@ export default function App() {
     if (!toolSession) return;
     if ((auxiliary.current === 'tasks' && !taskCount)
       || (auxiliary.current === 'ask' && (plainConversation || toolSession.isSubAgent || toolSession.agentMode === 'remote-direct'))) {
-      auxiliary.setStack(auxiliary.stack.slice(0, -1));
+      presentation.action({ type: 'dismiss', id: auxiliary.current });
     }
-  }, [toolSession, taskCount, auxiliary.current, auxiliary.stack, auxiliary.setStack, plainConversation]);
+  }, [toolSession, taskCount, auxiliary.current, presentation.action, plainConversation]);
   React.useEffect(() => {
     if (pluginsActive && !pluginsAvailable) void presentation.action({ type: 'select', id: 'workspace' });
   }, [pluginsActive, pluginsAvailable, presentation.action]);
@@ -3456,7 +3456,6 @@ export default function App() {
     else selectSessionTab('conversation');
   };
   const openMobileWorkspace = () => {
-    auxiliary.setStack([]);
     presentation.action({ type: 'select', id: 'workspace' });
     setWorkspaceOpenSignal(value => value + 1);
     selectSessionTab('presentation');
@@ -4096,23 +4095,12 @@ export default function App() {
               style={{ width: sessionPanel.rightWidth }}
             >
               {!mobile && !rightCollapsed && <PanelResizeHandle onBeginResize={sessionPanel.beginResize} onRestoreSplit={sessionPanel.restoreSplit} width={sessionPanel.rightWidth} />}
-              {!mobile && !rightCollapsed && <ContentTabs snapshot={presentation.snapshot} auxiliary={auxiliary.stack}
-                select={id => {
-                  const tool = auxiliary.stack.find(item => item === id);
-                  if (tool) chooseTool(tool);
-                  else { auxiliary.setStack([]); presentation.action({ type: 'select', id }); }
-                }}
-                close={id => {
-                  if (auxiliary.stack.some(item => item === id)) auxiliary.setStack(auxiliary.stack.filter(item => item !== id));
-                  else presentation.action({ type: 'dismiss', id });
-                }}
+              {!mobile && !rightCollapsed && <ContentTabs snapshot={presentation.snapshot}
+                select={id => presentation.action({ type: 'select', id })}
+                close={id => presentation.action({ type: 'dismiss', id })}
               />}
               <div className="relative min-h-0 flex-1">
               {auxiliary.current && <aside className="absolute inset-0 flex min-h-0 flex-col bg-background" aria-label={toolLabels[auxiliary.current]}>
-                <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border/70 px-2 text-xs">
-                  <span className="flex-1">{!mobile && toolLabels[auxiliary.current]}</span>
-                  <button type="button" aria-label="收起右侧栏" title="收起右侧栏" className="session-tool-button" onClick={() => toggleSidebar('right')}><PanelRightClose size={15}/></button>
-                </div>
                 {auxiliary.current === 'tasks' ? <SessionTasks tasks={toolSession?.tasks || []} projectName={toolSession?.projectName} />
                   : auxiliary.current === 'settings' ? <div className="min-h-0 flex-1 overflow-auto p-3"><SessionToolSettings /></div>
                   : <div ref={setToolTarget} className="flex min-h-0 flex-1 flex-col overflow-auto"/>}
@@ -4126,7 +4114,6 @@ export default function App() {
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
                 navigation={!mobile || auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (
                   <PresentationToolbar
-                    onCollapse={mobile ? undefined : () => toggleSidebar('right')}
                     browserInTitleBar={!mobile}
                     snapshot={presentation.snapshot}
                     action={presentation.action}
