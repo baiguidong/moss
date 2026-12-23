@@ -177,3 +177,36 @@ test('25 keep conversation available on a single narrow strip', async ({ page, h
   await page.setViewportSize({ width: 1500, height: 860 });
   await expect(chat).toHaveCount(0);
 });
+
+test('27 switch project code between tree, compact and temporary directory', async ({ page, host }, info) => {
+  const { id, action, snapshot, workspace, capture, mobile, cdp } = await session(page, host, info);
+  if (mobile) {
+    await page.getByLabel('打开会话操作').tap();
+    await page.getByRole('menuitem', { name: '工作区与结果' }).tap();
+    await expect(page.getByLabel('返回会话', { exact: true })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '已打开的内容' })).toHaveCount(0);
+    await capture('mobile-workspace');
+    return;
+  }
+  await action('select', 'workspace');
+  await expect(page.getByRole('tab', { name: '工作区' })).toBeVisible();
+  await page.getByText('revenue.ts', { exact: true }).first().click();
+  const split = page.locator('[data-workspace-split]');
+  const tree = page.getByRole('region', { name: '工作区目录' });
+  await expect(page.getByLabel('显示文件树')).toBeVisible();
+  await page.getByLabel('最大化内容').click();
+  await expect(tree).toBeVisible();
+  await capture('wide');
+  for (const [width, visible] of [[760,true],[700,true],[699,false],[759,false],[760,true]]) {
+    await split.evaluate((node, width) => { node.style.width = width + 'px'; }, width);
+    await expect.poll(() => tree.isVisible()).toBe(visible);
+  }
+  await split.evaluate(node => { node.style.width = ''; });
+  await page.keyboard.press('Escape');
+  await expect(tree).toBeHidden();
+  await page.getByLabel('显示文件树').click();
+  await expect(tree).toBeVisible();
+  await capture('temporary');
+  await page.keyboard.press('Escape');
+  await expect(tree).toBeHidden();
+});

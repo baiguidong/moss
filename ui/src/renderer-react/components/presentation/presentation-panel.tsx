@@ -1,3 +1,4 @@
+import { DirectoryControl } from './workspace-split';
 import { CreationStatus, type CreationInfo } from './creation-status';
 import * as React from 'react';
 import { PanelRightClose } from 'lucide-react';
@@ -127,6 +128,7 @@ export function PresentationToolbar({
 }
 
 function ResourceNavigation({ resource, snapshot, action }: { resource: PresentationResource; snapshot: PresentationSnapshot; action: Action }) {
+  const directory = React.useContext(DirectoryControl);
   const { presentationTabbed } = React.useContext(WindowToolbarContext);
   const openedIds = new Set([...snapshot.state.openedIds, resource.id]);
   const items = snapshot.resources.filter(item => openedIds.has(item.id));
@@ -147,7 +149,7 @@ function ResourceNavigation({ resource, snapshot, action }: { resource: Presenta
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>;
-  return selector;
+  return directory || selector;
 }
 
 type RendererProps = { resource: PresentationResource; snapshot: PresentationSnapshot; action: Action; onReady: () => void; onError: (message: string) => void };

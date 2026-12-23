@@ -95,7 +95,7 @@ export function createPresentationResolver({ readWorkspaceFile, resolveResourceF
     if (!stat.isFile() && !stat.isDirectory()) throw new Error('Only regular files and directories can be displayed');
     const within = root && inside(root, resolved);
     if (!within && context.origin !== 'manual') throw new Error('This file is outside the session workspace; use an authorized App resource or open it manually');
-    return { kind: stat.isDirectory() ? 'directory' : 'file', title: path.basename(resolved), source: { type: 'file', path: resolved, ...(stat.isDirectory() && root && inside(root, resolved) ? { workspacePath: path.resolve(session.workspace, path.relative(root, resolved)) } : {}) },
+    return { kind: stat.isDirectory() ? 'directory' : 'file', title: path.basename(resolved), source: { type: 'file', path: resolved, ...(root && inside(root, resolved) ? { workspacePath: path.resolve(session.workspace, path.relative(root, resolved)) } : {}) },
       owner: { hostId: 'local', workspaceId: root || undefined }, revision: revision(stat),
       location: !literalExists ? located.location || (reference.line ? { line: reference.line, column: reference.column } : undefined) : undefined,
       availability: 'ready', persistence: 'durable', capabilities: { preview: true, edit: Boolean(within && stat.isFile()), popout: stat.isFile() } };

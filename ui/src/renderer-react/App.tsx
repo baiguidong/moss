@@ -4115,6 +4115,8 @@ export default function App() {
                 externalTools
                 presentationHidden={Boolean(auxiliary.current) || sessionPanel.presentationHidden}
                 presentationOpenSignal={presentation.openSignal + workspaceOpenSignal}
+                codePath={!mobile && activePresentationResource?.kind === 'file' ? activePresentationResource.source.workspacePath || activePresentationResource.source.path : undefined}
+                maximized={layout.rightExpanded}
                 browserTabId={pageId || presentation.snapshot?.resources.find(resource => resource.id === presentation.snapshot.state.activeId)?.source.tabId}
                 onBrowserReady={() => { const request = presentation.snapshot?.request; if (request) void window.agentDesktop.presentation.acknowledge({ sessionId: activeSessionId, ...request, state: 'shown' }).catch(() => {}); }}
                 navigation={!mobile || auxiliary.current ? <></> : ({ tasksActive, onSelectTasks, onSelectPresentation }) => (

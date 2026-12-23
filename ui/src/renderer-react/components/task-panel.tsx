@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
+import { WorkspaceSplit } from '@/components/presentation/workspace-split';
 import { BrowserPanel } from "@/components/browser-panel";
 import { FileTree } from "@/components/file-tree";
 import { WorkspaceVersions } from "@/components/workspace-versions";
@@ -177,6 +178,8 @@ export function TaskPanel({
   showBrowser,
   onBrowserVisibilityChange,
   browserTabId,
+  codePath,
+  maximized,
   onBrowserReady,
 }: {
   externalTools?: boolean;
@@ -208,6 +211,8 @@ export function TaskPanel({
   showBrowser?: boolean;
   onBrowserVisibilityChange?: (visible: boolean) => void;
   browserTabId?: string;
+  codePath?: string;
+  maximized?: boolean;
   onBrowserReady?: () => void;
 }) {
   const [activeView, setActiveView] = React.useState<TaskPanelView>("files");
@@ -309,7 +314,7 @@ export function TaskPanel({
 
       {tasksActive ? <SessionTasks key={sessionId} tasks={sessionTasks} projectName={projectName} /> : browserSelected ? (
         <BrowserPanel sessionId={sessionId} tabId={browserTabId} visible={browserVisible} onReady={onBrowserReady} />
-      ) : content || (
+      ) : <WorkspaceSplit key={sessionId} path={codePath} workspace={workspace} expanded={maximized} directory={(
         <>
 
           {sessionId && workspace ? <WorkspaceVersions
@@ -361,7 +366,7 @@ export function TaskPanel({
             </div>
           </ScrollArea>
         </>
-      )}
+      )}>{content}</WorkspaceSplit>}
     </div>
   );
 }
