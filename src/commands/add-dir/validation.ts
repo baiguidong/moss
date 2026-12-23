@@ -18,6 +18,10 @@ export type AddDirectoryResult =
       resultType: 'emptyPath'
     }
   | {
+      resultType: 'nullCharacter'
+      directoryPath: string
+    }
+  | {
       resultType: 'pathNotFound' | 'notADirectory'
       directoryPath: string
       absolutePath: string
@@ -36,6 +40,10 @@ export async function validateDirectoryForWorkspace(
     return {
       resultType: 'emptyPath',
     }
+  }
+
+  if (directoryPath.includes('\0')) {
+    return { resultType: 'nullCharacter', directoryPath }
   }
 
   // resolve() strips the trailing slash expandPath can leave on absolute
@@ -96,6 +104,8 @@ export function addDirHelpMessage(result: AddDirectoryResult): string {
   switch (result.resultType) {
     case 'emptyPath':
       return 'Please provide a directory path.'
+    case 'nullCharacter':
+      return `Path ${JSON.stringify(result.directoryPath)} contains a null character. Remove it from the path or the settings entry before adding this directory.`
     case 'pathNotFound':
       return `Path ${chalk.bold(result.absolutePath)} was not found.`
     case 'notADirectory': {

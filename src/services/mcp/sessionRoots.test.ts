@@ -22,7 +22,7 @@ test('ordinary MCP roots are validated within each session and encoded once', as
       expect(roots).toEqual([work, other].map(path => ({ uri: pathToFileURL(path).href })))
       const embedded = await runWithSessionIdContext(
         name as never, work,
-        () => runWithCwdOverride(work, () => getSessionRoots([other]), {
+        () => runWithCwdOverride(work, () => getSessionRoots([base + '\0bad', other]), {
           additionalDirectories: [base],
         }),
         undefined, undefined, { executionEnvironment: 'desktop' },
