@@ -190,7 +190,7 @@ export function parseCommandOutputAsSettings(
     return { settings: {}, errors: [] }
   }
 
-  const warnings = filterSettingsForLoad(data, sourcePath)
+  const warnings = filterSettingsForLoad(data, sourcePath, 'policySettings')
   const parseResult = SettingsSchema().safeParse(data)
   if (!parseResult.success) {
     const errors = formatZodError(parseResult.error, sourcePath)
@@ -276,7 +276,7 @@ function consumeRawReadResult(raw: RawReadResult): {
 function hasSettingsContent(path: string): boolean {
   const data = clone(safeParseJSON(readFileSync(path), false))
   if (!data || typeof data !== 'object') return false
-  filterSettingsForLoad(data, path)
+  filterSettingsForLoad(data, path, 'policySettings')
   return Object.keys(data).length > 0
 }
 

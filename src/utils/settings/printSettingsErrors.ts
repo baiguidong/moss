@@ -10,7 +10,7 @@ export function formatPrintSettingsErrors(errors: readonly ValidationError[]): s
   const sources = new Map<string, ValidationError[]>()
   for (const error of errors) {
     if (!error.file || error.mcpErrorMetadata) continue
-    if (error.severity === 'warning' && !error.ruleWarning && !error.depthWarning) continue
+    if (error.severity === 'warning' && !error.ruleWarning && !error.depthWarning && !error.managedLockWarning) continue
     const group = sources.get(error.file)
     if (group) group.push(error)
     else sources.set(error.file, [error])
@@ -21,12 +21,12 @@ export function formatPrintSettingsErrors(errors: readonly ValidationError[]): s
     const rejected = entries.filter(entry => entry.fileRejected)
     if (!rejected.length) {
       for (const entry of entries) {
-        if (entry.ruleWarning) {
+        if (entry.ruleWarning || entry.managedLockWarning) {
           lines.push(singleLine('Warning in ' + file + ' (' + entry.path + '): ' + entry.message))
         }
       }
     }
-    const selected = rejected.length ? rejected : entries.filter(entry => !entry.ruleWarning)
+    const selected = rejected.length ? rejected : entries.filter(entry => !entry.ruleWarning && !entry.managedLockWarning)
     if (!selected.length) continue
     lines.push(rejected.length
       ? 'Settings file did not load. Its hooks, permissions and sandbox settings are inactive.'

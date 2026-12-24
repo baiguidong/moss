@@ -80,6 +80,7 @@ export function loadManagedFileSettings(): {
 
   const { settings, errors: baseErrors } = parseSettingsFile(
     getManagedSettingsFilePath(),
+    'policySettings',
   )
   errors.push(...baseErrors)
   if (settings && Object.keys(settings).length > 0) {
@@ -102,6 +103,7 @@ export function loadManagedFileSettings(): {
     for (const name of entries) {
       const { settings, errors: fileErrors } = parseSettingsFile(
         join(dropInDir, name),
+        'policySettings',
       )
       errors.push(...fileErrors)
       if (settings && Object.keys(settings).length > 0) {
@@ -127,7 +129,7 @@ export function getManagedFileSettingsPresence(): {
   hasBase: boolean
   hasDropIns: boolean
 } {
-  const { settings: base } = parseSettingsFile(getManagedSettingsFilePath())
+  const { settings: base } = parseSettingsFile(getManagedSettingsFilePath(), 'policySettings')
   const hasBase = !!base && Object.keys(base).length > 0
 
   let hasDropIns = false
@@ -171,14 +173,16 @@ function handleFileSystemError(error: unknown, path: string): void {
 /**
  * Parses a settings file into a structured format
  * @param path The path to the permissions file
- * @param source The source of the settings (optional, for error reporting)
+ * @param source Only managed reads apply restrictive fallbacks to malformed locks.
  * @returns Parsed settings data and validation errors
  */
-export function parseSettingsFile(path: string): {
+export function parseSettingsFile(path: string, source?: 'policySettings'): {
   settings: SettingsJson | null
   errors: ValidationError[]
 } {
-  const cached = getCachedParsedFile(path)
+  // A managed file can also be read as ordinary settings via --settings.
+  const cacheKey = source ? `${source}\0${path}` : path
+  const cached = getCachedParsedFile(cacheKey)
   if (cached) {
     // Clone so callers (e.g. mergeWith in getSettingsForSourceUncached,
     // updateSettingsForSource) can't mutate the cached entry.
@@ -187,8 +191,8 @@ export function parseSettingsFile(path: string): {
       errors: cached.errors,
     }
   }
-  const result = parseSettingsFileUncached(path)
-  setCachedParsedFile(path, result)
+  const result = parseSettingsFileUncached(path, source)
+  setCachedParsedFile(cacheKey, result)
   // Clone the first return too — the caller may mutate before
   // another caller reads the same cache entry.
   return {
@@ -199,7 +203,7 @@ export function parseSettingsFile(path: string): {
 
 export const MAX_SETTINGS_FILE_BYTES = 2 * 1024 * 1024
 
-function parseSettingsFileUncached(path: string): {
+function parseSettingsFileUncached(path: string, source?: 'policySettings'): {
   settings: SettingsJson | null
   errors: ValidationError[]
 } {
@@ -215,7 +219,7 @@ function parseSettingsFileUncached(path: string): {
       safeParseJSON(content, false),
       path,
     )
-    const warnings = depthWarnings.concat(filterSettingsForLoad(data, path))
+    const warnings = depthWarnings.concat(filterSettingsForLoad(data, path, source))
 
     const result = SettingsSchema().safeParse(data)
 

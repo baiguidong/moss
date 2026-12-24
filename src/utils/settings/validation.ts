@@ -55,6 +55,8 @@ export type ValidationError = {
   fileRejected?: boolean
   /** A valid permission rule with a surprising match pattern. */
   ruleWarning?: boolean
+  /** A malformed managed boolean was replaced with its restrictive value. */
+  managedLockWarning?: boolean
   /** One or more nested settings were omitted before schema validation. */
   depthWarning?: boolean
   /** Relative file path */
@@ -289,13 +291,49 @@ export function filterInvalidPermissionRules(
   return warnings
 }
 
-export function filterSettingsForLoad(data: unknown, file: string): ValidationError[] {
+const managedBooleanFallbacks = {
+  allowManagedPermissionRulesOnly: true,
+  allowManagedHooksOnly: true,
+  allowManagedMcpServersOnly: true,
+  disableSkillShellExecution: true,
+  fastModePerSessionOptIn: true,
+  skipDangerousModePermissionPrompt: false,
+  enableAllProjectMcpServers: false,
+  skipWebFetchPreflight: false,
+}
+
+export function filterSettingsForLoad(
+  data: unknown,
+  file: string,
+  source?: 'policySettings',
+): ValidationError[] {
   const warnings = [
     ...filterInvalidPermissionRules(data, file),
     ...filterHookSettingsForLoad(data, file),
   ]
   if (!data || typeof data !== 'object') return warnings
   const settings = data as Record<string, unknown>
+  if (source === 'policySettings') {
+    for (const [key, restrictive] of Object.entries(managedBooleanFallbacks)) {
+      const value = settings[key]
+      if (value === undefined || typeof value === 'boolean') continue
+      if (value === null) {
+        delete settings[key]
+        continue
+      }
+      const quoted = value === 'true' || value === 'false'
+      settings[key] = quoted ? value === 'true' : restrictive
+      warnings.push({
+        file,
+        path: key,
+        severity: 'warning',
+        managedLockWarning: !quoted,
+        message: quoted
+          ? `Reading the quoted boolean as ${value}. Remove the quotes.`
+          : `Expected a boolean. Using the restrictive value ${restrictive} until corrected.`,
+      })
+    }
+  }
   if (
     'thinkingMode' in settings &&
     !SettingsSchema().shape.thinkingMode.safeParse(settings.thinkingMode).success
