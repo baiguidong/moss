@@ -193,6 +193,7 @@ export function createMossClient(transport, platform = {}) {
   createSessionShare: (payload) => transport.invoke('agent:create-session-share', payload),
   openTerminal: (payload) => transport.invoke('terminal:open', payload),
   getSession: (payload) => transport.invoke('agent:get-session', payload),
+  getSessionState: (payload) => transport.invoke('agent:get-session-state', payload),
   getCompactionRequest: (payload) => transport.invoke('agent:get-compaction-request', payload),
   getModelContext: (payload) => transport.invoke('agent:get-model-context', payload),
   getSessionEffort: (payload) => transport.invoke('agent:get-session-effort', payload),

@@ -2426,7 +2426,7 @@ export default function App() {
     try {
       const paths = files?.filter(file => !file.resource).map(file => file.path) ?? [];
       if (paths.length) {
-        const detail = await window.agentDesktop.getSession({ sessionId });
+        const detail = await window.agentDesktop.getSessionState({ sessionId });
         if (detail.agentMode === 'local') {
           const resolved = await window.agentDesktop.preview.resolveFiles({ sessionId, paths });
           const missing = resolved.filter(item => !('file' in item));
@@ -2602,7 +2602,7 @@ export default function App() {
           // turn-end can arrive before send() resolves. Reconcile once after
           // releasing the lock so that event ordering cannot strand the queue.
           if (!stoppingSessions.current.has(sessionId) && !removedSessionIdsRef.current.has(sessionId)) {
-            void window.agentDesktop.getSession({ sessionId }).then(detail => {
+            void window.agentDesktop.getSessionState({ sessionId }).then(detail => {
               if (!detail.busy) flushQueuedMessagesRef.current(sessionId);
             }).catch(() => {});
           }
@@ -2806,7 +2806,7 @@ export default function App() {
       updateQueue(sessionId, items => items.some(item => item.id === request.id) ? items : [...items, queued]);
       // Only an explicit non-acceptance can use the ordinary send path. Lost
       // transport receipts remain retryable with the same ID, never auto-replayed.
-      void window.agentDesktop.getSession({ sessionId }).then(detail => {
+      void window.agentDesktop.getSessionState({ sessionId }).then(detail => {
         if (!detail.busy && epoch === (queueEpochs.current.get(sessionId) ?? 0)) flushQueuedMessagesRef.current(sessionId);
       }).catch(() => {});
     } else if (!['accepted', 'consumed', 'running', 'completed', 'truncated', 'empty', 'tool_unavailable', 'failed', 'cancelled', 'timeout'].includes(result.status)) {
@@ -2937,7 +2937,7 @@ export default function App() {
       if (remaining) immediateQueues.current.set(sessionId, remaining);
       else immediateQueues.current.delete(sessionId);
       if (!removedSessionIdsRef.current.has(sessionId)) {
-        void window.agentDesktop.getSession({ sessionId }).then(current => {
+        void window.agentDesktop.getSessionState({ sessionId }).then(current => {
           // Stop has already converted older entries to drafts. A user may
           // have queued fresh input while the interrupted IPC was settling.
           if (!current.busy) flushQueuedMessagesRef.current(sessionId);

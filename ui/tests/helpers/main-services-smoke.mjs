@@ -53,6 +53,10 @@ app.on('browser-window-created', (_event, window) => {
         await writeFile(filePath, 'isolated smoke');
         const created = await invoke('agent:create-session', { workspace, title: 'Isolated smoke', agentMode: 'local' });
         const sessionId = created.summary.id;
+        const state = await invoke('agent:get-session-state', { sessionId });
+        assert.equal(state.id, sessionId);
+        assert.equal(state.busy, false);
+        assert.equal(Object.hasOwn(state, 'history'), false, 'Session state IPC must not include transcript history');
         assert.equal((await invoke('workspace:read-file', { sessionId, filePath })).content, 'isolated smoke');
         const sent = await invoke('agent:send', { sessionId, prompt: '!printf moss-smoke', mode: 'chat' });
         assert.equal(sent.ok, true);

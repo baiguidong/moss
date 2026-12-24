@@ -185,6 +185,8 @@ export type SessionDetail = SessionSummary & {
   tasks?: SessionTask[];
 };
 
+export type SessionStateProbe = Pick<SessionSummary, 'id' | 'workspace' | 'agentMode' | 'busy'>;
+
 export type ModelContextInfo = {
   model: string;
   contextWindow: number;
@@ -1585,6 +1587,7 @@ declare global {
       createSessionShare: (payload: { sessionId: string; name?: string }) => Promise<{ id: string; name: string; url: string; createdAt: number; expiresAt: number | null }>;
       openTerminal: (payload: { sessionId: string; action: 'terminal' | 'new' | 'resume' | 'claude' | 'codex' | 'opencode' }) => Promise<{ ok: boolean }>;
       getSession: (payload: { sessionId: string }) => Promise<SessionDetail>;
+      getSessionState: (payload: { sessionId: string }) => Promise<SessionStateProbe>;
       getCompactionRequest: (payload: { sessionId: string; boundaryId: string }) => Promise<{
         request: { id: string; model?: string; startedAt?: string; status?: string; content: unknown; truncated?: boolean } | null;
         reason?: string;

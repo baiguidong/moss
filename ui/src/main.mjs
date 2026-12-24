@@ -10776,6 +10776,21 @@ ipcMain.handle('agent:get-session', async (_event, { sessionId }) => {
   };
 });
 
+// Queue and attachment checks frequently need only the current session state.
+// Avoid deriving project and App metadata as well as loading the transcript.
+ipcMain.handle('agent:get-session-state', async (_event, { sessionId }) => {
+  await interruptedSessionRecoveryPromise;
+  const sessionRecord = getSessionRecord(sessionId);
+  return {
+    id: sessionRecord.id,
+    workspace: sessionRecord.agentMode === 'remote-direct'
+      ? sessionRecord.remoteWorkspace || sessionRecord.workspace
+      : sessionRecord.workspace,
+    agentMode: sessionRecord.agentMode === 'remote-direct' ? 'remote-direct' : 'local',
+    busy: isSessionBusyForRenderer(sessionRecord),
+  };
+});
+
 ipcMain.handle('agent:create-session-share', async (_event, { sessionId, name } = {}) => {
   await interruptedSessionRecoveryPromise;
   const sessionRecord = getSessionRecord(sessionId);
