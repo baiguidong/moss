@@ -4,6 +4,7 @@ import { usePreviewDocument } from '@/lib/use-preview-document';
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { WindowToolbarContext } from "./window-chrome";
+import { RecordViewer } from "./preview/viewers/RecordViewer";
 import type { DocumentLocation } from "../../shared/document-location.mjs";
 import {
   ExternalLink,
@@ -138,17 +139,22 @@ export function PreviewViewer({ file, toolbarContainer, toolbarMenuItems, downlo
   const fileVersion = typeof metadata.modifiedAt === "number" ? metadata.modifiedAt : undefined;
   const annotation = { artifactId: typeof metadata.artifactId === 'string' ? metadata.artifactId : undefined, revision: typeof metadata.presentationRevision === 'string' ? metadata.presentationRevision : undefined, resourceUri: typeof metadata.resourceUri === 'string' ? metadata.resourceUri : undefined, sessionId: metadata.sessionId, documentLocation: metadata.documentLocation as DocumentLocation | undefined, locationRequest: typeof metadata.locationRequest === 'number' ? metadata.locationRequest : undefined };
   if (metadata.documentComparison) return <DocumentComparisonViewer content={file.content} sessionId={metadata.sessionId} onReady={onReady} onError={onError} />;
+  if (!file.content && !file.truncated && (["text", "code", "markdown"].includes(file.contentType)
+    || (file.contentType === "ofv" && metadata.ofvText && !metadata.remote))) {
+    return <div role="status" className="grid h-full place-items-center text-sm text-muted-foreground">空文件 · 0 B</div>;
+  }
   switch (file.contentType) {
     case "image":
       return <ImageViewer onReady={onReady} onError={onError} filePath={previewPath} alt={file.relativePath} />;
     case "pdf":
       return <PDFViewer {...annotation} toolbarContainer={toolbarContainer} fileVersion={fileVersion} onReady={onReady} onError={onError} filePath={previewPath} title={file.relativePath} />;
     case "markdown":
-      return <MarkdownViewer content={file.content} />;
+      return <MarkdownViewer filePath={file.path} sessionId={metadata.sessionId} content={file.content} />;
     case "html":
       if (file.truncated) return <UnsupportedViewer title="HTML 内容不完整" description="预览已截断，请从文件菜单打开或下载原文件。" />;
       if (metadata.interactiveVisualization && typeof metadata.resourceUri === 'string') return <VisualizationSurface content={file.content} resourceUri={metadata.resourceUri} sessionId={typeof metadata.sessionId === 'string' ? metadata.sessionId : undefined} title={file.relativePath} panel toolbarContainer={toolbarContainer} onReady={onReady} onError={onError} />;
-      return <HTMLViewer key={file.path} toolbarContainer={toolbarContainer} onReady={onReady} content={file.content} filePath={file.path} baseUrl={metadata.previewBaseUrl} />;
+      return <HTMLViewer key={file.path} viewKey={JSON.stringify([metadata.sessionId, metadata.artifactId, file.path, fileVersion, metadata.presentationRevision])}
+        toolbarContainer={toolbarContainer} onReady={onReady} content={file.content} filePath={file.path} baseUrl={metadata.previewBaseUrl} />;
     case "word":
       return <WordViewer previewPdfPath={typeof metadata.officePreviewPdfPath === 'string' ? metadata.officePreviewPdfPath : undefined} {...annotation} onReady={onReady} onError={onError} filePath={previewPath} fileVersion={fileVersion} toolbarContainer={toolbarContainer} toolbarMenuItems={toolbarMenuItems} downloadMenuItems={downloadMenuItems} onDownload={onDownload} downloadDisabled={downloadDisabled} />;
     case "excel":
@@ -162,6 +168,9 @@ export function PreviewViewer({ file, toolbarContainer, toolbarMenuItems, downlo
     case "code":
       return <CodeViewer content={file.content} language={file.language} line={Number(metadata.line) || undefined} column={Number(metadata.column) || undefined} />;
     case "text":
+      if (!file.truncated && /\.(ics|jsonl|ndjson)$/i.test(file.path)) {
+        return <RecordViewer key={file.path} content={file.content} calendar={/\.ics$/i.test(file.path)} toolbar={toolbarContainer} />;
+      }
       return <TextViewer content={file.content} />;
     case "ofv":
       return (

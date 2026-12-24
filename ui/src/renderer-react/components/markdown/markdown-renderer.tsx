@@ -4,7 +4,7 @@ import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "katex/dist/katex.min.css";
-import { DisplayMath } from "./display-math";
+import { DisplayMath, inlineMathText } from "./display-math";
 import "./message-content.css";
 import { SessionFindContext } from '../chat/session-find';
 import { markSessionHit } from '@/lib/session-find';
@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 import { LocalImage } from "@/components/local-image";
 import { CodeViewer } from "@/components/chat/code-viewer";
 import { normalizeCodeLanguage, renderStructuredCodeBlock } from "@/components/structured/structured-renderer-registry";
-import { fileLinkLabel, handleMarkdownLinkClick, markdownUrlTransform, normalizeMarkdownHref } from "@/lib/markdown-links";
+import { fileLinkLabel, handleMarkdownLinkClick, markdownUrlTransform, normalizeMarkdownHref, resolveDocumentHref } from "@/lib/markdown-links";
 import { remarkFileReferences } from '@/lib/remark-file-references';
 import { cleanIpcErrorMessage } from "@/lib/app-notifications";
-import { isInlineFileReference } from '../../../shared/file-reference.mjs';
+import { isInlineFileReference, parseFileReference } from '../../../shared/file-reference.mjs';
 import { resolveVisibleFileReference } from '@/lib/file-reference-cache';
 
 function FileCode({ code, sessionId, onError, children, ...props }: any) {
@@ -51,14 +51,62 @@ function MarkdownLink({ href, children, sessionId, validate, onError }: { href?:
     onClick={event => void handleMarkdownLinkClick(event, target, window.agentDesktop, sessionId).catch(onError)}>{label || children}</a>;
 }
 
+function DocumentLink({ href, path, sessionId, children }: {
+  href?: string; path: string; sessionId?: string; children: React.ReactNode;
+}) {
+  const [error, setError] = React.useState("");
+  const target = resolveDocumentHref(path, normalizeMarkdownHref(href) || "");
+  const open = async (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setError("");
+    try {
+      if (!target) throw new Error("链接不可用");
+      if (target.startsWith("#") && !target.startsWith("#/")) {
+        const root = event.currentTarget.closest("[data-chat-content]");
+        const slug = (s: string) => s.trim().toLowerCase().replace(/\s+/g, "-");
+        const name = slug(decodeURIComponent(target.slice(1)));
+        const heading = [...root?.querySelectorAll("h1,h2,h3,h4,h5,h6") || []]
+          .find(n => slug(n.textContent || "") === name);
+        if (!heading) throw new Error("未找到对应标题");
+        heading.scrollIntoView({ block: "start" });
+        return;
+      }
+      if (parseFileReference(target) && sessionId && !await resolveVisibleFileReference(sessionId, target)) {
+        throw new Error("文件不存在或无权访问");
+      }
+      await handleMarkdownLinkClick(event, target, window.agentDesktop, sessionId);
+    } catch (reason) {
+      setError(cleanIpcErrorMessage(reason));
+    }
+  };
+  return <>
+    <a href={target || undefined} onClick={open} onAuxClick={event => event.preventDefault()}
+      className="text-primary underline decoration-primary/40 underline-offset-4">{children}</a>
+    {error && <span role="alert" className="ml-2 text-xs text-destructive">{error}</span>}
+  </>;
+}
+
+function LongCell({ children }: { children: string }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const shortId = !expanded && /^[\w./:-]+$/.test(children);
+  return <button type="button" aria-expanded={expanded} className="long-cell text-left" title={children}
+    onClick={() => { if (!window.getSelection()?.toString()) setExpanded(value => !value); }}>
+    {shortId ? <span className="flex whitespace-nowrap" aria-label={children}>
+      <span className="truncate">{children.slice(0, -5)}</span><span className="shrink-0">{children.slice(-5)}</span>
+    </span> : <span className={expanded ? "" : "line-clamp-2"}>{children}</span>}
+  </button>;
+}
+
 export const MarkdownRenderer = React.memo(function MarkdownRenderer({
   content,
+  documentPath,
   variant = "default",
   sourceId = "markdown",
   chatDensity = false,
   sessionId,
 }: {
   content: string;
+  documentPath?: string;
   variant?: "default" | "document" | "compact";
   sourceId?: string;
   chatDensity?: boolean;
@@ -96,7 +144,7 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
         );
       }
 
-      if (language === 'moss-visualization') return <InlineVisualization code={code} sessionId={sessionId} />;
+      if (!documentPath && language === 'moss-visualization') return <InlineVisualization code={code} sessionId={sessionId} />;
 
       const structured = renderStructuredCodeBlock({ code, language, blockId });
       if (structured) return structured;
@@ -104,7 +152,9 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
       return <CodeViewer code={code} language={language} maxLines={24} showLineNumbers />;
     },
     pre: ({ children }) => <>{children}</>,
-    a: ({ href, children, ...props }: any) => <MarkdownLink href={href} sessionId={sessionId} validate={Boolean(props['data-file-reference'])} onError={error => setLinkError(`无法打开链接：${cleanIpcErrorMessage(error)}`)}>{children}</MarkdownLink>,
+    a: ({ href, children, ...props }: any) => documentPath
+      ? <DocumentLink path={documentPath} href={href} sessionId={sessionId}>{children}</DocumentLink>
+      : <MarkdownLink href={href} sessionId={sessionId} validate={Boolean(props['data-file-reference'])} onError={error => setLinkError(cleanIpcErrorMessage(error))}>{children}</MarkdownLink>,
     table: ({ children }) => (
       <div className="markdown-table my-2.5 max-h-[min(65vh,620px)] overflow-auto rounded-md border border-border/70">
         <table className="min-w-full">{children}</table>
@@ -115,10 +165,9 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
         {children}
       </th>
     ),
-    td: ({ children, style, node }) => (
+    td: ({ children, style }) => (
       <td style={style} className="border-t border-border/60 align-top">
-        {(node?.position?.end.offset ?? 0) - (node?.position?.start.offset ?? 0) > 36
-          ? <span className="long-cell">{children}</span> : children}
+        {typeof children === "string" && children.length > 22 ? <LongCell>{children}</LongCell> : children}
       </td>
     ),
     blockquote: ({ children }) => (
@@ -140,12 +189,12 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
         return <div className="message-images">{children}</div>;
       }
       return (
-      <p
-        className={compact ? "my-1 whitespace-pre-wrap break-words leading-6" : chatDensity ? "my-2 whitespace-pre-wrap break-words" : "my-2 whitespace-pre-wrap break-words leading-7"}
-        style={chatDensity ? { lineHeight: "var(--chat-line-height, 1.55)" } : undefined}
-      >
-        {children}
-      </p>
+        <p
+          className={compact ? "my-1 whitespace-pre-wrap break-words leading-6" : chatDensity ? "my-2 whitespace-pre-wrap break-words" : "my-2 whitespace-pre-wrap break-words leading-7"}
+          style={chatDensity ? { lineHeight: "var(--chat-line-height, 1.55)" } : undefined}
+        >
+          {hit ? children : React.Children.map(children, child => typeof child === "string" ? inlineMathText(child) : child)}
+        </p>
       );
     },
     ul: ({ children }) => <ul className={compact ? "my-1 list-disc pl-4" : "my-3 list-disc pl-5"}>{children}</ul>,
@@ -160,12 +209,12 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
     ),
     img: ({ src, alt }) => (
       <LocalImage
-        src={typeof src === "string" ? src : ""}
+        src={typeof src === "string" ? (documentPath ? resolveDocumentHref(documentPath, src) : src) : ""}
         alt={alt}
         className="my-3 max-h-[420px] max-w-full rounded-2xl border border-border/60 object-contain"
       />
     ),
-  }), [compact, chatDensity, sourceId, sessionId, Boolean(hit)]);
+  }), [compact, chatDensity, sourceId, sessionId, documentPath, Boolean(hit)]);
   return (
     <div data-chat-content
       className={cn(

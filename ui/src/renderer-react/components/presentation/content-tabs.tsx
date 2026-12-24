@@ -9,6 +9,27 @@ import { finishDraft } from '@/lib/use-preview-document';
 import { cn } from '@/lib/utils';
 
 type Tool = keyof typeof toolLabels;
+
+export function distinctTabLabels(items: { id: string; title: string; path?: string }[]) {
+  const labels = new Map<string, string>();
+  const groups = new Map<string, typeof items>();
+  for (const item of items) {
+    if (!groups.has(item.title)) groups.set(item.title, []);
+    groups.get(item.title)!.push(item);
+  }
+  for (const [title, group] of groups) {
+    if (group.length < 2) continue;
+    const parents = group.map(item => (item.path || '').split(/[\\/]/).slice(0, -1).filter(Boolean));
+    parents.forEach((parts, i) => {
+      let depth = 1;
+      while (depth < parts.length && parents.some((other, j) =>
+        i !== j && other.slice(-depth).join('/') === parts.slice(-depth).join('/'))) depth++;
+      const parent = parts.slice(-depth).join('/');
+      labels.set(group[i].id, title + ' · ' + (parent || (i + 1)));
+    });
+  }
+  return labels;
+}
 type Props = {
   snapshot: PresentationSnapshot | null;
   conversation?: { active: boolean; show: () => void };
@@ -28,7 +49,12 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   const list = React.useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = React.useState(false);
   const order = ids.join('|');
+  const labels = React.useMemo(() => distinctTabLabels(
+    (snapshot?.resources || []).filter(item => item.kind === 'file' && ids.includes(item.id))
+      .map(item => ({ id: item.id, title: item.title, path: item.source.path })),
+  ), [snapshot?.resources, order]);
   const labelFor = (id: string) => {
+    if (labels.has(id)) return labels.get(id)!;
     if (id.startsWith('page:')) return browserPages.find(page => page.id === id)?.title || '新标签页';
     const resource = snapshot?.resources.find(item => item.id === id);
     return resource?.kind === 'collection' ? '结果' : resource?.title || toolLabels[id as Tool];
@@ -176,7 +202,8 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
       <DropdownMenuTrigger asChild><button type="button" className="shrink-0 rounded p-2 hover:bg-muted" aria-label="所有标签页" title="所有标签页"><ChevronDown size={15}/></button></DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-[70vh] overflow-auto">
         {fileActive && <DropdownMenuItem onSelect={() => void newPage()}><Plus size={14}/>新建网页</DropdownMenuItem>}
-        {ids.map(id => <DropdownMenuItem key={id} onSelect={() => select(id)} className={cn(active === id && 'text-primary')}>{labelFor(id)}</DropdownMenuItem>)}
+        {ids.map(id => <DropdownMenuItem key={id} title={snapshot?.resources.find(item => item.id === id)?.source.path}
+          onSelect={() => select(id)} className={cn('max-w-[min(80vw,32rem)] break-all', active === id && 'bg-muted text-primary')}>{labelFor(id)}</DropdownMenuItem>)}
       </DropdownMenuContent>
     </DropdownMenu>}
     <div ref={setFileActions} className="ml-auto flex min-w-0 items-center empty:hidden" />

@@ -14,6 +14,12 @@ import { SpreadsheetGrid } from "./SpreadsheetGrid";
 import { parseCellRange } from "../../../../shared/document-location.mjs";
 import { browserOfficeCapability, officeParserFileName } from "./office-file-utils";
 import type { OfficeViewerProps } from "./OfficeDocumentViewer";
+import { readingPositions } from "./reading-position";
+
+const sheetPositions = readingPositions<{
+  mode: "sheets" | "original"; sheet: string; cell: string; zoom: number | "fit";
+  left: number; top: number;
+}>();
 
 const MAX_FALLBACK_ROWS = 500;
 const MAX_FALLBACK_COLUMNS = 100;
@@ -100,10 +106,15 @@ export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMe
   const tableRoot = React.useRef<HTMLDivElement>(null);
   const locationKey = JSON.stringify([documentLocation, locationRequest]);
   const range = documentLocation?.range ? parseCellRange(documentLocation.range) : null;
-  React.useEffect(() => {
-    setPreviewMode(documentLocation?.sheet ? 'sheets' : defaultMode);
-    setActiveSheet(documentLocation?.sheet || '');
-  }, [filePath, locationKey]);
+  const viewKey = JSON.stringify([annotation.sessionId, annotation.artifactId, filePath, fileVersion, annotation.revision]);
+  const saved = React.useMemo(() => documentLocation?.sheet ? undefined : sheetPositions.get(viewKey), [viewKey, locationKey]);
+  React.useLayoutEffect(() => {
+    setPreviewMode(documentLocation?.sheet ? 'sheets' : saved?.mode ?? defaultMode);
+    setActiveSheet(documentLocation?.sheet || saved?.sheet || '');
+    setSelectedCell(saved?.cell || '');
+    setZoom(saved?.zoom ?? 100);
+    setReturnCell(undefined);
+  }, [viewKey, locationKey, saved, defaultMode]);
   const [attempt, setAttempt] = React.useState(0);
   const key = `${filePath}:${fileVersion ?? ''}:${attempt}`;
   React.useEffect(() => {
@@ -116,13 +127,26 @@ export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMe
     });
     return () => { active = false; };
   }, [key, filePath]);
-  React.useEffect(() => {
-    setSelectedCell('');
-    setReturnCell(undefined);
-  }, [filePath]);
   const workbook = state?.key === key ? state : undefined;
   const excelData = workbook?.data;
   const showingSheets = !showingOriginal && Boolean(excelData?.sheets?.length);
+  const restored = React.useRef('');
+  React.useLayoutEffect(() => {
+    const node = tableRoot.current;
+    if (!showingSheets || !node || editing || restored.current === viewKey) return;
+    restored.current = viewKey;
+    if (saved && activeSheet === saved.sheet) node.scrollTo(saved.left, saved.top);
+  }, [showingSheets, editing, activeSheet, saved, viewKey]);
+  React.useLayoutEffect(() => {
+    if (!workbook || editing) return;
+    const node = tableRoot.current;
+    return () => {
+      sheetPositions.put(viewKey, {
+        mode: previewMode, sheet: activeSheet, cell: selectedCell, zoom,
+        left: node?.scrollLeft ?? 0, top: node?.scrollTop ?? 0,
+      });
+    };
+  }, [workbook, editing, viewKey, activeSheet, selectedCell, zoom, previewMode]);
   React.useEffect(() => { if (showingSheets) onReady?.(); }, [showingSheets, excelData, onReady]);
   React.useEffect(() => { if (showingSheets) tableRoot.current?.querySelector('[data-citation-cell="true"]')?.scrollIntoView({ block: 'center', inline: 'nearest' }); }, [showingSheets, activeSheet, excelData, locationKey]);
   React.useEffect(() => {

@@ -465,6 +465,8 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
               className="mx-auto [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-h-[58vh] [&_svg]:max-w-full"
               style={{
                 width: "100%",
+                minWidth: svgMetrics && svgMetrics.width > svgMetrics.height * 2
+                  ? Math.min(svgMetrics.width * 0.8, 12000) : undefined,
                 zoom: inlineZoom,
               } as React.CSSProperties}
               dangerouslySetInnerHTML={{

@@ -18,7 +18,6 @@ type StructuredRenderer = (props: StructuredCodeRendererProps) => React.ReactNod
 
 const LANGUAGE_ALIASES: Record<string, string> = {
   mmd: "mermaid",
-  jsonc: "json",
   js: "javascript",
   jsx: "javascript",
   ts: "typescript",

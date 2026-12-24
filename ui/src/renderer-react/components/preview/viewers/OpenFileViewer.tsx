@@ -69,6 +69,29 @@ function capabilityMessage(capability: OpenFileViewerProps["capability"]): strin
   return null;
 }
 
+function EmailHeader({ source }: { source: string | Blob }) {
+  const [header, setHeader] = React.useState<{ subject: string; from: string }>();
+  React.useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      const { default: PostalMime } = await import("postal-mime");
+      const blob = typeof source === "string"
+        ? await fetch(source, { signal: controller.signal, headers: { Range: "bytes=0-65535" } }).then(r => r.blob())
+        : source;
+      const raw = await blob.slice(0, 65536).text();
+      const mail = await PostalMime.parse(raw.split(/\r?\n\r?\n/, 1)[0] + "\r\n\r\n");
+      if (!controller.signal.aborted) setHeader({ subject: mail.subject || "", from: [mail.from?.name, mail.from?.address].filter(Boolean).join(" ") });
+    }
+    void load().catch(() => { /* The existing message body remains available. */ });
+    return () => controller.abort();
+  }, [source]);
+  if (!header?.from && !header?.subject) return null;
+  return <div className="border-b px-3 py-2 text-sm">
+    <div className="break-words font-medium">{header.subject}</div>
+    <div className="break-all text-xs text-muted-foreground">{header.from}</div>
+  </div>;
+}
+
 export function OpenFileViewer({
   filePath,
   fileName,
@@ -122,7 +145,7 @@ export function OpenFileViewer({
       fit,
       plugins: OFV_PLUGINS,
       fallback: "inline",
-      toolbar: /^(audio|video)\//.test(mimeType || "") || /\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg)$/i.test(fileName) ? false : {
+      toolbar: /^(audio|video)\//.test(mimeType || "") || /\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg|zip|rar|7z|tar|gz|eml|geojson)$/i.test(fileName) ? false : {
         zoom: true,
         rotate: false,
         download: false,
@@ -138,6 +161,7 @@ export function OpenFileViewer({
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col bg-background">
+      {/\.eml$/i.test(fileName) && <EmailHeader key={filePath} source={source} />}
       {notice ? (
         <div className="border-b border-border/70 bg-muted/45 px-3 py-2 text-xs text-muted-foreground">
           {notice}

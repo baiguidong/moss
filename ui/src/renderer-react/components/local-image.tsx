@@ -284,7 +284,11 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
       {loadedSrc !== resolvedSrc && <span role="status" className="inline-flex min-h-24 w-full items-center justify-center text-xs text-muted-foreground">正在加载图片…</span>}
       <img
         src={resolvedSrc}
-        onLoad={() => setLoadedSrc(resolvedSrc)}
+        onLoad={({ currentTarget: img }) => {
+          img.dataset.aspect = img.naturalHeight > img.naturalWidth * 3 ? "tall"
+            : img.naturalWidth > img.naturalHeight * 3 ? "wide" : "normal";
+          setLoadedSrc(resolvedSrc);
+        }}
         decoding="async"
         alt={alt || ""}
         className={cn("cursor-zoom-in", className, loadedSrc !== resolvedSrc && "hidden")}

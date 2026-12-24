@@ -14,6 +14,27 @@ export function normalizeMarkdownHref(href: string | undefined) {
   return href.trim().replace(/^(?:(?:%20|%09))+|(?:(?:%20|%09))+$/gi, '');
 }
 
+// Keep the document directory literal. Only the destination came through Markdown URL encoding.
+export function resolveDocumentHref(path: string, href: string) {
+  if (!href || /^(?:#|\/|\\|[a-z][\w+.-]*:)/i.test(href)) return href;
+  const base = path.replaceAll('\\', '/');
+  if (!/^(?:\/|[a-z]:\/)/i.test(base)) return href;
+  const parent = base.slice(0, base.lastIndexOf('/') + 1);
+  if (/[\0\r\n]|%(?:2f|5c|00)/i.test(href)) return '';
+  const parts = parent.split('/');
+  parts.pop();
+  for (const segment of href.replaceAll('\\', '/').split('/')) {
+    if (!segment || segment === '.') continue;
+    if (segment === '..') {
+      if (parts.length < 2) return '';
+      parts.pop();
+    } else {
+      parts.push(segment);
+    }
+  }
+  return parts.join('/');
+}
+
 export function markdownUrlTransform(url: string, key: string) {
   const target = key === 'href' ? normalizeMarkdownHref(url) || '' : url;
   if (key === 'href' && isAppResourceUri(target)) return target;
