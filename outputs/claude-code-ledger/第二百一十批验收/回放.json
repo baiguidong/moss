@@ -1,0 +1,3009 @@
+{
+  "id": "CC-341-ea61936969",
+  "reference": "@anthropic-ai/claude-code-darwin-arm64 2.1.346",
+  "sha256": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136",
+  "desktop": [
+    {
+      "key": "edit",
+      "reqs": [
+        {
+          "phase": 1,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 1,
+          "call": false,
+          "write": true,
+          "glob": true
+        }
+      ],
+      "after": {
+        "permissions": {
+          "allow": [
+            "Bash(echo new)",
+            "Bash(echo hello210)"
+          ],
+          "deny": [
+            "Read(./private/**)"
+          ]
+        },
+        "language": "German",
+        "custom210": "external"
+      },
+      "hook": "hit\n",
+      "written": "TEXT205"
+    },
+    {
+      "key": "absent",
+      "reqs": [
+        {
+          "phase": 1,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 1,
+          "call": false,
+          "write": true,
+          "glob": true
+        }
+      ],
+      "after": {
+        "permissions": {
+          "allow": [
+            "Bash(echo hello210)"
+          ]
+        }
+      },
+      "hook": "hit\n",
+      "written": "TEXT205"
+    }
+  ],
+  "runs": {
+    "official210": {
+      "evidence_id": "ev_6a147be0b5bb482c8729fe1173c10752d2c61324477ba6211ac55d72c654feac",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-remove",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-addDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed",
+                "<tmp>/extra"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-removeDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd",
+                "<tmp>/extra"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed",
+                "<tmp>/extra"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-duplicate",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-absent",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": null,
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-initial",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-empty",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": "",
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "broken-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "suffix-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "old210": {
+      "evidence_id": "ev_033e1eac9978ee747085ab44c9224906357862e7cb13413388f7b0934b6434dc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-remove",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-addDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd",
+                "<tmp>/extra"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-removeDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd",
+                "<tmp>/extra"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed",
+                "<tmp>/extra"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-duplicate",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-absent",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": null,
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-initial",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-empty",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": "",
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "broken-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "suffix-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "moss210": {
+      "evidence_id": "ev_1121cecfc15e43aa5873485b1945598f35f250732e53d1417bbb98f7578cfdf9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-remove",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-addDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed",
+                "<tmp>/extra"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-removeDir",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd",
+                "<tmp>/extra"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed",
+                "<tmp>/extra"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "removeDirectories",
+            "destination": "userSettings",
+            "directories": [
+              "<tmp>/extra"
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-duplicate",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-absent",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": null,
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-initial",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-empty",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": "",
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "broken-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "suffix-add",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "language": "German",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo new)",
+                "Bash(echo hello210)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/managed"
+              ]
+            },
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "officialedge210": {
+      "evidence_id": "ev_ecd55b87d9a6d486e8ad8c946216662abe944e3dae20aab1679d4c11f45609c9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid-white",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": "  \n",
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-object",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {},
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-bad",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": 7
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": 7
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-array",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": [],
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-raw",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": [
+                "Read"
+              ]
+            },
+            "language": 7
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": 7
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-typo",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(ls)x"
+              ]
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "mossedge210": {
+      "evidence_id": "ev_3ff7350865691d8af2cc5864a550a3e00563a654e336e020a01f9b38a1009890",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid-white",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": "  \n",
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-object",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {},
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-bad",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": 7
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": 7
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-array",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": [],
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": [],
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-raw",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": [
+                "Read"
+              ]
+            },
+            "language": 7
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": 7
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "valid-typo",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "allow": [
+                "Bash(echo old)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            }
+          },
+          "latest": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(ls)x"
+              ]
+            }
+          },
+          "update": {
+            "type": "addRules",
+            "destination": "userSettings",
+            "behavior": "allow",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "echo hello210"
+              }
+            ]
+          },
+          "after": {
+            "permissions": {
+              "allow": [
+                "Read",
+                "Bash(ls)x",
+                "Bash(echo hello210)"
+              ]
+            }
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "ref210": {
+      "evidence_id": "ev_4ad275688defce85afd7c4f2cb292fc97e79a0cbd990eb748e70c31f14d41996",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "valid",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "broken",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(echo"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "lower",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "bash"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "empty",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Write()"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "number",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                7
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "blank",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                ""
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "suffix",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Bash(ls)x"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "domain",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "WebFetch(bad)"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "escape",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Read(x))"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "Read(x))"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "unknown",
+          "prompt": "Write",
+          "initial": {
+            "language": "English",
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "FutureTool"
+              ]
+            }
+          },
+          "after": {
+            "permissions": {
+              "deny": [
+                "Read(./private/**)",
+                "FutureTool"
+              ],
+              "ask": [
+                "Bash(git status)"
+              ],
+              "allow": [
+                "Bash(echo hello210)"
+              ]
+            },
+            "language": "German",
+            "custom210": "external"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    }
+  }
+}
