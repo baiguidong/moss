@@ -701,7 +701,7 @@ export const VirtualMessageList = React.forwardRef<
     return () => {
       cancelled = true;
     };
-  }, [loading, messages, sessionId, observationVersion]);
+  }, [loading, messages.length, messages.at(-1)?.id, sessionId, observationVersion]);
 
   const turnLayout = React.useMemo(() => {
     const turns = new Map<string, { lastId: string; reply?: AssistantTextRenderMessage }>();
