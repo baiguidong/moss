@@ -145,7 +145,7 @@ test('actual composer automatically schedules a declined supplement with all res
     activeSessionId: 'a', composerIntent: 'boss', activeDetail: { workspace: '/work' }, queueEpochs: { current: new Map() },
     activeSessionIdRef: { current: 'a' }, activeDetailRef: { current: { workspace: '/work' } }, inputDraftRef: { current: 'keep' }, setInput: () => {},
     updateQueue: (_id: string, fn: any) => { queue = fn(queue); }, flushQueuedMessagesRef: { current: () => { flushed++; } },
-    window: { agentDesktop: { sessionInteraction: async () => ({ status }), getSession: async () => ({ busy: false }) } } };
+    window: { agentDesktop: { sessionInteraction: async () => ({ status }), getSessionState: async () => ({ busy: false }) } } };
   vm.runInNewContext(new Bun.Transpiler({ loader: 'tsx' }).transformSync(segment) + '\nglobalThis.submitInteraction = handleSessionInteraction;', context);
   const details = { intent: 'boss', files: [{ name: 'a.txt', path: '/work/a.txt' }], skills: [{ name: 'review' }], appSelection: { providerId: 'app/flow' } };
   await context.submitInteraction('steer', 'continue', details); await tick();

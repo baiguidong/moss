@@ -104,7 +104,12 @@ function dispatchHarness(items: QueuedMessage[], host: any, dispatch?: any) {
     getErrorMessage: (error: Error) => error.message,
     pushAppNotification: () => {},
     showPermissionNotice: () => {},
-    dispatchToSession: dispatch, window: { agentDesktop: { ...host, onEvent: (fn: any) => { state.receive = fn; } } }, flush: (_id: string) => {},
+    dispatchToSession: dispatch, flush: (_id: string) => {},
+    window: { agentDesktop: {
+      getSessionState: async () => ({ workspace: '/work', busy: false }),
+      ...host,
+      onEvent: (fn: any) => { state.receive = fn; },
+    } },
     updateQueue: (id: string, update: any) => { (state.queuedMessagesRef.current as any)[id] = update((state.queuedMessagesRef.current as any)[id] ?? []); },
   };
   runInNewContext(code, state);
@@ -130,6 +135,7 @@ test('a received queued message disappears while the Agent is still running, eve
   let sent: any;
   const state = dispatchHarness([queued, { ...queued, id: 'two' }], {
     getSession: async () => ({ workspace: '/work', busy }),
+    getSessionState: async () => ({ workspace: '/work', busy }),
     send: (payload: any) => { sent = payload; busy = true; return new Promise<void>(resolve => { finish = resolve; }); },
   });
   state.flush('session'); await settle();
@@ -394,7 +400,10 @@ test('annotation queue waits while busy and dispatches its structured context on
   let busy = true;
   const calls: any[][] = [];
   const state = dispatchHarness([{ id: annotation.id, prompt: '1 处标注', intent: 'chat', visualizationAnnotation: annotation }],
-    { getSession: async () => ({ workspace: '/work', busy }) }, async (...args: any[]) => { calls.push(args); });
+    {
+      getSession: async () => ({ workspace: '/work', busy }),
+      getSessionState: async () => ({ workspace: '/work', busy }),
+    }, async (...args: any[]) => { calls.push(args); });
   state.flush('session'); await settle();
   expect(calls).toHaveLength(0);
   expect(state.queuedMessagesRef.current.session[0]).toMatchObject({ status: 'queued', visualizationAnnotation: annotation });

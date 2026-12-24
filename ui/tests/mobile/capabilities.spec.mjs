@@ -76,6 +76,7 @@ test('回复朗读把正文交给语音引擎，支持停止及引擎失败反�
   await page.addInitScript(() => {
     if (sessionStorage.getItem('mobile-test-no-speech')) {
       Object.defineProperty(window, 'speechSynthesis', { value: undefined });
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: undefined });
       return;
     }
     let calls = 0;
