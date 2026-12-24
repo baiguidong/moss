@@ -1,0 +1,600 @@
+{
+  "issue": "CC-319-5073641b59",
+  "platform": "darwin arm64",
+  "functions": "2.1.333",
+  "cli": "2.1.346",
+  "runs": {
+    "old211": {
+      "evidence_id": "ev_9804cbd2475f4f782eede3eece58d5ff46f97e38f99e41d05a8aa32cec679d26",
+      "exit": 0,
+      "rows": [
+        {
+          "cuts": [
+            [
+              316438382,
+              316438804
+            ],
+            [
+              319683144,
+              319684281
+            ]
+          ],
+          "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12"
+        },
+        {
+          "name": "echo",
+          "age": 4999,
+          "outcome": "ignore",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "external",
+          "age": 300,
+          "outcome": "notify",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "format",
+          "age": 200,
+          "outcome": "notify",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "late",
+          "age": 5000,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "missing",
+          "age": 90,
+          "outcome": "delete",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "error",
+          "age": 100,
+          "outcome": "notify",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "large",
+          "age": 120,
+          "outcome": "notify",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "failed",
+          "age": 110,
+          "outcome": "notify",
+          "moss": "ignore",
+          "exit": 0
+        }
+      ]
+    },
+    "new211": {
+      "evidence_id": "ev_5e2d41dff547a1ddc7e33cd09eee1ecdde5fab6c8e5c6b172c7fe04bcce18393",
+      "exit": 0,
+      "rows": [
+        {
+          "cuts": [
+            [
+              316438382,
+              316438804
+            ],
+            [
+              319683144,
+              319684281
+            ]
+          ],
+          "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12"
+        },
+        {
+          "name": "echo",
+          "age": 4999,
+          "outcome": "ignore",
+          "moss": "ignore",
+          "exit": 0
+        },
+        {
+          "name": "external",
+          "age": 300,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "format",
+          "age": 200,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "late",
+          "age": 5000,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "missing",
+          "age": 90,
+          "outcome": "delete",
+          "moss": "delete",
+          "exit": 0
+        },
+        {
+          "name": "error",
+          "age": 100,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "large",
+          "age": 120,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        },
+        {
+          "name": "failed",
+          "age": 110,
+          "outcome": "notify",
+          "moss": "notify",
+          "exit": 0
+        }
+      ]
+    },
+    "officialcli211": {
+      "evidence_id": "ev_a185251b59bfec9e2bced9cc7ec9ea6212e1cf121e58288a4ff1a4d0dbb83245",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "edit",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": null,
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)",
+                "Write"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "echo",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": "TEXT210",
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "oldcli211": {
+      "evidence_id": "ev_2b87d1127e1fcd0cb8e32850d3d950f55e72911255e6a4c4a7f063f6e8f6f4b1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "edit",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": "TEXT210",
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)",
+                "Write"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "echo",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": "TEXT210",
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    },
+    "mosscli211": {
+      "evidence_id": "ev_2321fe7ac415f58ed107e8cda69383591979d6af9f3e52a2bcd96475bfd0b940",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "edit",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": null,
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)",
+                "Write"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        },
+        {
+          "key": "echo",
+          "rounds": [
+            {
+              "second": false,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": false,
+              "call": false,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": true,
+              "write": true
+            },
+            {
+              "second": true,
+              "call": false,
+              "write": true
+            }
+          ],
+          "prompt": "Write",
+          "saved": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "turn": 2,
+          "second": "TEXT210",
+          "after": {
+            "permissions": {
+              "allow": [
+                "Bash(echo old)",
+                "Bash(echo hello210)"
+              ],
+              "deny": [
+                "Read(./private/**)"
+              ],
+              "additionalDirectories": [
+                "<tmp>/cwd"
+              ]
+            },
+            "language": "English"
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT210",
+          "err": ""
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "key": "echo",
+      "reqs": [
+        {
+          "phase": 1,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 1,
+          "call": false,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 2,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 2,
+          "call": false,
+          "write": true,
+          "glob": true
+        }
+      ],
+      "saved": {
+        "permissions": {
+          "allow": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ]
+        },
+        "language": "English"
+      },
+      "hook": "hit\nhit\n",
+      "after": {
+        "permissions": {
+          "allow": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ]
+        },
+        "language": "English"
+      },
+      "written": "TEXT205"
+    },
+    {
+      "key": "edit",
+      "reqs": [
+        {
+          "phase": 1,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 1,
+          "call": false,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 2,
+          "call": true,
+          "write": true,
+          "glob": true
+        },
+        {
+          "phase": 2,
+          "call": false,
+          "write": false,
+          "glob": true
+        }
+      ],
+      "saved": {
+        "permissions": {
+          "allow": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ]
+        },
+        "language": "English"
+      },
+      "hook": "hit\n",
+      "after": {
+        "permissions": {
+          "allow": [
+            "Bash(echo old)",
+            "Bash(echo hello210)"
+          ],
+          "deny": [
+            "Write"
+          ]
+        },
+        "language": "English"
+      },
+      "written": null
+    }
+  ]
+}
