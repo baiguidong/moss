@@ -304,6 +304,7 @@
     "framer-motion": "^12.38.0",
     "js-yaml": "^5.2.3",
     "jszip": "^3.10.1",
+    "katex": "0.16.47",
     "leaflet": "1.9.4",
     "lucide-react": "^0.564.0",
     "mammoth": "^1.11.0",

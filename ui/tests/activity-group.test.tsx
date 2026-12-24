@@ -37,7 +37,7 @@ function tool(id: string, toolName: string, input: unknown = {}): ToolUseRenderM
 }
 
 describe('merged activity group', () => {
-  it('counts interleaved streamed calls once without highlighting failed results', () => {
+  it('counts interleaved streamed calls once and exposes failed results without highlighting', () => {
     const completed = (id: string) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'Read', input: { file_path: `/repo/${id}.md` } }] } });
     const receipt = (id: string, isError: boolean) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content: isError ? 'Invalid pages' : 'contents', is_error: isError }] } });
     const messages = buildMainChatRenderMessagesFromHistory([
@@ -62,8 +62,9 @@ describe('merged activity group', () => {
     const markup = renderGroup('merged');
     expect(markup).toContain('读取了 4 个文件');
     expect(markup).not.toContain('项失败');
-    expect(markup).toContain('data-expanded="false"');
-    expect(markup).not.toContain('data-tool-call-chrome="row"');
+    expect(markup).toContain('data-expanded="true"');
+    expect(markup).toContain('data-tool-call-chrome="row"');
+    expect(markup).toContain('Invalid pages');
     expect(markup).not.toContain('读取了 5 个文件');
 
     for (const mode of ['merged', 'expanded'] as const) {
@@ -129,7 +130,7 @@ describe('merged activity group', () => {
     );
   });
 
-  it('collapses a completed run and opens a live run as borderless rows', () => {
+  it('keeps normal live and completed runs compact until opened', () => {
     const steps: ActivityStep[] = [
       { kind: 'thinking', message: thinking('thinking-1', 'Inspecting files') },
       { kind: 'tool', toolCall: tool('read-1', 'Read', { file_path: '/repo/a.ts' }) },
@@ -159,8 +160,9 @@ describe('merged activity group', () => {
         <ActivityGroup {...props} isLive />
       </ToolDisplaySettingsProvider>,
     );
-    expect(live).toContain('data-expanded="true"');
-    expect(live).toContain('data-tool-call-chrome="row"');
+    expect(live).toContain('data-live="true"');
+    expect(live).toContain('data-expanded="false"');
+    expect(live).not.toContain('data-tool-call-chrome="row"');
     expect(live).not.toContain('group/tool-call min-w-0 overflow-hidden');
   });
 

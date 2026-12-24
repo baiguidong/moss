@@ -1,10 +1,30 @@
 .office-preview-header { container-type: inline-size; }
+.ofv-docx article p div:has(> img:only-child),
+.ofv-docx article p img:only-child {
+  max-width: 100% !important;
+  height: auto !important;
+}
+[data-content-tabs]:has([data-preview-header-row]) [role="tablist"] { min-width: min(82px, 28%); }
+[data-content-tabs] > div:has(> [data-preview-header-row]) { flex-shrink: 0; max-width: calc(100% - 144px); }
+[data-content-tabs] [data-preview-header-row] { max-width: 100%; }
+[data-content-tabs] [data-preview-header-row] { font-size: 12px; }
+@container (max-width: 450px) {
+  [data-content-tabs] [role="tab"] svg { display: none; }
+  [data-content-tabs] [data-preview-header-row] select { max-width: 74px; padding-inline: 2px; }
+}
 @container (max-width: 560px) {
   .office-request-edit, .office-excel-preview-switch { padding-inline: 6px; }
   .office-request-edit > span, .office-excel-preview-switch > span { display: none; }
 }
+@container (max-width: 560px) {
+  [data-content-tabs] .office-formula-toggle,
+  [data-content-tabs] select[aria-label="工作表缩放"] { display: none; }
+}
 @container (max-width: 380px) {
   .office-formula-toggle { display: none; }
+  [data-content-tabs] [role="tab"] { padding-inline: 2px; }
+  [data-content-tabs] [data-office-toolbar] { gap: 0; }
+  [data-content-tabs] [data-preview-header-row] select { max-width: 68px; }
 }
 
 /* The spreadsheet viewer supplies the visible sheet names in its bottom tab bar. */

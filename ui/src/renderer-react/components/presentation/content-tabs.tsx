@@ -20,9 +20,10 @@ type Props = {
 };
 
 export function ContentTabs({ snapshot, select, close, expanded, toggleSize, conversation, browserPages }: Props) {
-  const { presentation } = React.useContext(WindowToolbarContext);
+  const { presentation, setFileActions } = React.useContext(WindowToolbarContext);
   const state = snapshot?.state;
   const active = conversation?.active ? undefined : state?.activeId;
+  const fileActive = snapshot?.resources.some(item => item.id === active && item.kind === 'file');
   const ids = [...new Set([...(state?.openedIds || []), ...(active ? [active] : [])])];
   const list = React.useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = React.useState(false);
@@ -97,7 +98,7 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
   }, [expanded, toggleSize]);
   const Size = expanded ? Minimize2 : Maximize2;
   const sizeLabel = expanded ? '恢复分栏' : '最大化内容';
-  const bar = <div className="moss-no-drag flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-muted/30 text-xs">
+  const bar = <div data-content-tabs className="moss-no-drag office-preview-header flex h-9 min-w-0 shrink-0 items-center border-b border-border/70 bg-background text-xs">
     {pending.length > 0 && createPortal(<dialog aria-label="关闭前保存修改" ref={element => {
       if (element && !element.open) element.showModal();
     }} onCancel={event => { event.preventDefault(); if (!busy) setPending([]); }}
@@ -158,8 +159,9 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
           event.preventDefault();
           const box = event.currentTarget.getBoundingClientRect();
           setMenu({ id, x: event.clientX || box.left, y: event.clientY || box.bottom });
-        }} className={cn('group flex h-full min-w-24 max-w-48 items-center border-r border-border/70 px-1 text-muted-foreground',
-          active === id && 'shrink-0 bg-emerald-500/10 text-emerald-700 shadow-[inset_0_2px_var(--color-success)] dark:bg-emerald-500/15 dark:text-emerald-300')}>
+        }} className={cn('group flex h-full items-center border-r border-border/70 px-1 text-muted-foreground',
+          fileActive ? active === id ? 'min-w-0 max-w-64 flex-1' : 'hidden' : 'min-w-24 max-w-48',
+          active === id && 'bg-muted/50 text-foreground shadow-[inset_0_2px_var(--primary)]')}>
           <button role="tab" aria-selected={id === active} className="flex h-full min-w-0 flex-1 items-center gap-1.5 px-1.5"
             title={resource?.source.path || label} onClick={() => select(id)}>
             <Icon size={14} className="shrink-0" /><span className="truncate">{label}</span>
@@ -169,14 +171,16 @@ export function ContentTabs({ snapshot, select, close, expanded, toggleSize, con
         </div>;
       })}
     </div>
-    <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>
-    {overflow && <DropdownMenu>
+    {!fileActive && <button type="button" className="shrink-0 rounded p-2 hover:bg-muted" title="新建网页" aria-label="新建网页" onClick={() => void newPage()}><Plus size={15}/></button>}
+    {(fileActive || overflow) && <DropdownMenu>
       <DropdownMenuTrigger asChild><button type="button" className="shrink-0 rounded p-2 hover:bg-muted" aria-label="所有标签页" title="所有标签页"><ChevronDown size={15}/></button></DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-[70vh] overflow-auto">
+        {fileActive && <DropdownMenuItem onSelect={() => void newPage()}><Plus size={14}/>新建网页</DropdownMenuItem>}
         {ids.map(id => <DropdownMenuItem key={id} onSelect={() => select(id)} className={cn(active === id && 'text-primary')}>{labelFor(id)}</DropdownMenuItem>)}
       </DropdownMenuContent>
     </DropdownMenu>}
-    {!conversation && <button type="button" className="ml-auto shrink-0 rounded p-2 hover:bg-muted" title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>}
+    <div ref={setFileActions} className="ml-auto flex min-w-0 items-center empty:hidden" />
+    {!conversation && <button type="button" className={cn('shrink-0 rounded p-2 hover:bg-muted', !fileActive && 'ml-auto')} title={sizeLabel} aria-label={sizeLabel} onClick={toggleSize}><Size size={15}/></button>}
   </div>;
   return presentation ? createPortal(bar, presentation) : bar;
 }

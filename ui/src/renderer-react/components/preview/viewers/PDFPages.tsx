@@ -219,9 +219,10 @@ export default function PDFPages({ filePath, fileVersion, title, presentation = 
       else await root.current?.requestFullscreen();
     } catch { setLinkError('无法进入全屏，请重试。'); }
   };
+  const floating = office || Boolean(toolbarContainer);
   const controls = <>
     {office && <OfficeEditRequest target={annotationTarget} selection={sizes[page - 1] ? { kind: 'region', pageNumber: page, selector: `page:${page}`, text: '', nearbyText: `第 ${page} 页`, rect: { x: 0, y: 0, ...sizes[page - 1] } } : undefined} selectionLabel={`第 ${page} 页`} onSelectRegion={pdf ? () => { setSelecting(true); setSelection(null); } : undefined} />}
-    {office && canAnnotate && <button disabled={!pdf} className="inline-flex h-7 shrink-0 items-center justify-center rounded px-1.5 hover:bg-muted disabled:opacity-30" aria-pressed={selecting} aria-label="标注修改" onClick={() => { setSelecting(!selecting); setSelection(null); }}>{selecting ? '退出标注' : '标注修改'}</button>}
+    {floating && canAnnotate && <button disabled={!pdf} className="inline-flex h-7 shrink-0 items-center justify-center rounded px-1.5 hover:bg-muted disabled:opacity-30" aria-pressed={selecting} aria-label="标注修改" onClick={() => { setSelecting(!selecting); setSelection(null); }}>{selecting ? '退出标注' : '标注修改'}</button>}
     <select aria-label="页面缩放" className="h-7 max-w-28 shrink-0 rounded bg-transparent text-xs" value={zoom} onChange={event => { setZoom(event.target.value); setSelection(null); }}>
       <option value="auto">自动{sizes[page - 1] && zoom === 'auto' ? ` ${Math.round(factor(sizes[page - 1]) * 100)}%` : ''}</option><option value="width">适合宽度</option><option value="page">适合页面</option>
       {Array.from(new Set(['0.25', '0.5', '0.75', '1', '1.25', '1.5', '2', '3', ...(!['auto', 'width', 'page'].includes(zoom) ? [zoom] : [])])).sort((a,b) => Number(a)-Number(b)).map(value => <option key={value} value={value}>{Math.round(Number(value) * 100)}%</option>)}
@@ -235,13 +236,13 @@ export default function PDFPages({ filePath, fileVersion, title, presentation = 
     const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key) ? page + 1 : ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key) ? page - 1 : event.key === 'Home' ? 1 : event.key === 'End' ? sizes.length : null;
     if (next !== null) { event.preventDefault(); go(next); }
   }}>
-    {office && toolbarContainer && !isFullscreen ? createPortal(controls, toolbarContainer) : null}
-    <div className={office || isFullscreen ? 'moss-pdf-navigation absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-border/70 bg-popover/95 px-2 py-1 text-xs shadow-sm' : 'moss-pdf-toolbar flex shrink-0 flex-wrap items-center gap-1 border-b border-border/70 px-3 py-1.5 text-xs'}>
+    {toolbarContainer && !isFullscreen ? createPortal(controls, toolbarContainer) : null}
+    <div className={floating || isFullscreen ? 'moss-pdf-navigation absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-border/70 bg-popover/95 px-2 py-1 text-xs shadow-sm' : 'moss-pdf-toolbar flex shrink-0 flex-wrap items-center gap-1 border-b border-border/70 px-3 py-1.5 text-xs'}>
       {!isFullscreen && <button className={control} aria-label="页面缩略图" aria-pressed={rail} onClick={() => setRail(!rail)}><PanelLeft size={15} /></button>}
       <button className={control} aria-label="上一页" disabled={!pdf || page <= 1} onClick={() => go(page - 1)}><ChevronLeft size={16} /></button>
       <form onSubmit={event => { event.preventDefault(); go(Number(pageInput)); }} className="flex items-center gap-1"><input aria-label="页码" inputMode="numeric" value={pageInput} disabled={!pdf} onChange={event => setPageInput(event.target.value)} onBlur={() => go(Number(pageInput))} className="h-6 w-9 rounded border border-border bg-background text-center" /><span data-pdf-page-count>/ {sizes.length || '…'}</span></form>
       <button className={control} aria-label="下一页" disabled={!pdf || page >= sizes.length} onClick={() => go(page + 1)}><ChevronRight size={16} /></button>
-      {isFullscreen ? <button className={control} aria-label="退出全屏播放" title="退出全屏播放（Esc）" onClick={() => void toggleFullscreen()}><Minimize2 size={15} /></button> : !office && <>
+      {isFullscreen ? <button className={control} aria-label="退出全屏播放" title="退出全屏播放（Esc）" onClick={() => void toggleFullscreen()}><Minimize2 size={15} /></button> : !floating && <>
         <span className="mx-1 h-4 border-l border-border" />
         <button className={control} aria-label="缩小" onClick={() => zoomStep(-0.25)}><ZoomOut size={15} /></button>
         {controls}

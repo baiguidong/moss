@@ -25,11 +25,11 @@ export function ImageViewer({ filePath, alt, onReady, onError }: { filePath: str
   }, [filePath]);
 
   return (
-    <div className="flex h-full items-center justify-center overflow-auto bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.16),_transparent_52%),linear-gradient(180deg,rgba(15,23,42,0.04),transparent)] p-5">
+    <div className="flex h-full items-center justify-center overflow-auto bg-muted/50 p-2">
       {loading ? (
         <div className="text-sm text-muted-foreground">正在加载图片...</div>
       ) : imageSrc ? (
-        <img onLoad={onReady} onError={() => onError?.("图片加载失败")} src={imageSrc} alt={alt} className="max-h-full max-w-full rounded-2xl border border-border/70 bg-background shadow-2xl object-contain" />
+        <img onLoad={onReady} onError={() => onError?.("图片加载失败")} src={imageSrc} alt={alt} className="max-h-full max-w-full object-contain" />
       ) : (
         <div className="flex h-full min-h-[240px] w-full items-center justify-center rounded-2xl border border-dashed border-border/70 bg-background/80 text-muted-foreground">
           <div className="flex items-center gap-2 text-sm">

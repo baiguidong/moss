@@ -83,14 +83,20 @@ function markerWidth(itemIndex: number, interactionIndex: number | null) {
   return RESTING_WIDTH + (EXPANDED_WIDTH - RESTING_WIDTH) * eased;
 }
 
+export function showTurnMarkers(count: number, longTranscript: boolean) {
+  return count >= 4 || (count >= 2 && longTranscript);
+}
+
 export function ConversationNavigator({
   items,
+  showMarkers = showTurnMarkers(items.length, false),
   activeItemId,
   onNavigate,
   scrollControls,
   navigationActions,
 }: {
   items: ConversationNavigationItem[];
+  showMarkers?: boolean;
   activeItemId: string | null;
   onNavigate: (item: ConversationNavigationItem) => void;
   scrollControls?: ConversationScrollControls;
@@ -109,7 +115,7 @@ export function ConversationNavigator({
     markerRefs.current.get(activeItemId)?.scrollIntoView({ block: "nearest" });
   }, [activeItemId]);
 
-  if (items.length < 4 && !scrollControls && !navigationActions) return null;
+  if (!showMarkers && !scrollControls && !navigationActions) return null;
 
   const openPreview = (itemId: string, marker: HTMLButtonElement) => {
     const rect = marker.getBoundingClientRect();
@@ -126,9 +132,9 @@ export function ConversationNavigator({
       className={cn("absolute start-1.5 top-1/2 z-20 hidden max-h-[min(64%,calc(100%_-_6rem))] -translate-y-1/2 flex-col items-center overflow-visible @3xl/chat-transcript:flex",
         (scrollControls || navigationActions) && "chat-navigation-with-scroll-controls")}
     >
-      {navigationActions && <div className={cn("flex shrink-0 flex-col items-center empty:hidden", (scrollControls || items.length >= 4) && "mb-4")}>{navigationActions}</div>}
+      {navigationActions && <div className={cn("flex shrink-0 flex-col items-center empty:hidden", (scrollControls || showMarkers) && "mb-4")}>{navigationActions}</div>}
       {scrollControls && <div className="shrink-0 mobile:hidden">{scrollControls.top}</div>}
-      {items.length >= 4 && <div
+      {showMarkers && <div
         className="flex w-8 min-h-0 flex-col items-center gap-px overflow-y-auto overflow-x-hidden py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect();

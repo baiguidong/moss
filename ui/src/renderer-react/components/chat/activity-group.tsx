@@ -316,7 +316,8 @@ export function ActivityGroup({
     );
   }
 
-  const expanded = containsFocusedTool || (pinnedExpanded ?? isLive);
+  const failure = toolCalls.find(call => resultMap.get(call.toolUseId)?.isError);
+  const expanded = containsFocusedTool || (pinnedExpanded ?? Boolean(failure));
   const summary = buildActivitySummary(steps, resultMap);
   const duration = isLive ? "" : getActivityDuration(steps, resultMap);
 
@@ -371,7 +372,7 @@ export function ActivityGroup({
                 toolCall={step.toolCall}
                 resultMap={resultMap}
                 childToolCallsByParent={childToolCallsByParent}
-                focusedToolUseId={focusedToolUseId}
+                focusedToolUseId={focusedToolUseId || failure?.toolUseId}
               />
             ))}
           </ToolActivityViewport>

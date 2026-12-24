@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { DropdownMenuCheckboxItem } from "@/components/ui/dropdown-menu";
+import { DropdownMenuCheckboxItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from "@/components/ui/dropdown-menu";
 import { documentIpc } from "@/ipc/document.ipc";
 import { appRouteLink, spreadsheetEditorHref } from "@/lib/markdown-links";
 import { EmbeddedAppView } from "@/components/embedded-app-view";
@@ -77,7 +77,8 @@ function buildSheetLayout(sheet: { data?: any[][]; merges?: SheetMerge[]; images
 
 export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMenuItems, downloadMenuItems, onDownload, downloadDisabled, onReady, onError, documentLocation, locationRequest, ...annotation }: OfficeViewerProps) {
   const [state, setState] = React.useState<{ key: string; data?: any }>();
-  const [previewMode, setPreviewMode] = React.useState<'sheets' | 'original'>('original');
+  const defaultMode = /\.[ct]sv$/i.test(filePath) ? 'sheets' : 'original';
+  const [previewMode, setPreviewMode] = React.useState<'sheets' | 'original'>(defaultMode);
   const originalRoot = React.useRef<HTMLDivElement>(null);
   const [originalSheets, setOriginalSheets] = React.useState<string[]>([]);
   const showingOriginal = previewMode === 'original';
@@ -100,7 +101,7 @@ export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMe
   const locationKey = JSON.stringify([documentLocation, locationRequest]);
   const range = documentLocation?.range ? parseCellRange(documentLocation.range) : null;
   React.useEffect(() => {
-    setPreviewMode(documentLocation?.sheet ? 'sheets' : 'original');
+    setPreviewMode(documentLocation?.sheet ? 'sheets' : defaultMode);
     setActiveSheet(documentLocation?.sheet || '');
   }, [filePath, locationKey]);
   const [attempt, setAttempt] = React.useState(0);
@@ -135,7 +136,7 @@ export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMe
     <EmbeddedAppView appName="moss.spreadsheets" route={editing} sessionId={annotation.sessionId} compact onViewState={view => {
       setAppViewGuard(view.returnToPreview ? null : view);
       if (!view.returnToPreview) return;
-      setPreviewMode(view.previewMode || 'original');
+      setPreviewMode(view.previewMode || defaultMode);
       if (view.sheet) setActiveSheet(view.sheet);
       if (view.cell) setSelectedCell(view.cell);
       setReturnCell({ sheet: view.sheet, cell: view.cell });
@@ -155,6 +156,15 @@ export function ExcelViewer({ filePath, fileVersion, toolbarContainer, toolbarMe
   </div>;
   const toolbar = <OfficePreviewToolbar filePath={filePath} onRefresh={() => setAttempt(value => value + 1)} container={toolbarContainer} menuItems={<>
     {showingSheets && <DropdownMenuCheckboxItem checked={showFormulaBar} onCheckedChange={setShowFormulaBar}>公式栏</DropdownMenuCheckboxItem>}
+    {showingSheets && <DropdownMenuSub>
+      <DropdownMenuSubTrigger>工作表缩放</DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        {(['fit', 50, 75, 100, 125, 150, 200] as const).map(value =>
+          <DropdownMenuCheckboxItem key={value} checked={zoom === value} onSelect={() => setZoom(value)}>
+            {value === 'fit' ? '适合宽度' : value + '%'}
+          </DropdownMenuCheckboxItem>)}
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>}
     {toolbarMenuItems}
   </>} downloadMenuItems={downloadMenuItems} onDownload={onDownload} downloadDisabled={downloadDisabled}>
     <select aria-label="工作簿模式" className="h-7 shrink-0 rounded-md border border-border bg-background px-2 text-xs" value={previewMode}

@@ -217,7 +217,7 @@ export function SqlRenderer({ code, blockId }: { code: string; blockId?: string 
           </div>
         ) : null}
         <div className="border-t border-border/60">
-          <CodeViewer code={activeInlineCode} language="sql" title="SQL" maxLines={24} showLineNumbers />
+          <CodeViewer embedded code={activeInlineCode} language="sql" maxLines={24} showLineNumbers />
         </div>
       </div>
 

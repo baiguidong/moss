@@ -29,6 +29,7 @@ import { TurnChangeCard } from "@/components/chat/turn-change-card";
 import {
   buildConversationNavigationItems,
   ConversationNavigator,
+  showTurnMarkers,
   getActiveConversationNavigationItemId,
   type ConversationNavigationItem,
   type ConversationNavigationSource,
@@ -652,10 +653,14 @@ export const VirtualMessageList = React.forwardRef<
   const { scroller, scrollerRef, isSelecting, selectionActive, increaseViewportBy, totalHeight, totalListHeightChanged } = useChatTextSelection(
     renderItems.length, contentCharacters,
   );
+  const [longTranscript, setLongTranscript] = React.useState(false);
   React.useLayoutEffect(() => {
-    if (!onOverflowChange) return;
-    if (!scroller) { onOverflowChange(false); return; }
-    const measure = () => onOverflowChange(scroller.clientHeight > 0 && scroller.scrollHeight > scroller.clientHeight + 1);
+    if (!scroller) { onOverflowChange?.(false); setLongTranscript(false); return; }
+    const measure = () => {
+      const { clientHeight, scrollHeight } = scroller;
+      onOverflowChange?.(clientHeight > 0 && scrollHeight > clientHeight + 1);
+      setLongTranscript(clientHeight > 0 && scrollHeight > clientHeight * 2);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
@@ -733,9 +738,10 @@ export const VirtualMessageList = React.forwardRef<
     conversationNavigationItems,
     visibleStartIndex,
   );
+  const showMarkers = showTurnMarkers(conversationNavigationItems.length, longTranscript);
   const resolvedContentClassName = cn(
     contentClassName ?? "max-w-[1180px] px-3 sm:px-4",
-    conversationNavigationItems.length >= 4 && "chat-with-turn-navigation",
+    showMarkers && "chat-with-turn-navigation",
   );
 
   React.useEffect(() => () => {
@@ -863,6 +869,7 @@ export const VirtualMessageList = React.forwardRef<
 
   const conversationNavigator = <ConversationNavigator
     items={conversationNavigationItems}
+    showMarkers={showMarkers}
     activeItemId={activeConversationItemId}
     onNavigate={navigateToConversationItem}
     scrollControls={scrollControls}

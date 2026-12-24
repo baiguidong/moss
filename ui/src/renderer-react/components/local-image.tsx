@@ -111,6 +111,23 @@ function resolveImagePath(src: string, workspace: string, homeDir: string): stri
 
 type ImageProps = { src?: string | null; alt?: string; className?: string };
 
+async function readLocalImage(path: string, src: string, workspace: string, home: string) {
+  const read = (file: string) => window.agentDesktop.fs.getImageBase64(file);
+  const original = await read(path).catch(() => null);
+  // Schemes already decode their pathname in resolveImagePath.
+  if (original || /^(?:file|moss-image):/i.test(src) || !src.includes("%")) return original;
+  try {
+    const decoded = src.replace(/[^\\/]+/g, part => {
+      const value = decodeURIComponent(part);
+      return /[\\/\0]/.test(value) || value === ".." || value === "." ? part : value;
+    });
+    const fallback = resolveImagePath(decoded, workspace, home);
+    return fallback && fallback !== path ? await read(fallback) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function LocalImage(props: ImageProps) {
   return typeof window !== 'undefined' && window.mossWeb
     ? <VisibleImage key={props.src} {...props} /> : <ResolvedImage {...props} />;
@@ -196,7 +213,7 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
     }
 
     const pending = imageDataUrlPending.get(localPath)
-      || window.agentDesktop.fs.getImageBase64(localPath).then((dataUrl) => {
+      || readLocalImage(localPath, originalSrc, workspace, homeDir).then((dataUrl) => {
         if (dataUrl) {
           cacheImageDataUrl(localPath, dataUrl);
         }
@@ -225,7 +242,7 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
     return () => {
       cancelled = true;
     };
-  }, [homeDir, originalSrc, localPath, usesHomePath, retry]);
+  }, [homeDir, originalSrc, localPath, usesHomePath, retry, workspace]);
 
   React.useEffect(() => {
     if (!previewOpen) {
@@ -248,11 +265,11 @@ function ResolvedImage({ src, alt, className }: ImageProps) {
     return (
       <div
         className={cn(
-          "my-2 flex min-h-24 items-center justify-center rounded-lg border border-dashed border-border/70 bg-muted/30 px-3 py-4 text-xs text-muted-foreground",
+          "my-2 flex items-center rounded-md border border-dashed border-border/70 bg-muted/30 px-3 py-2 text-xs text-muted-foreground",
           className,
         )}
       >
-        {failed ? <span role="status">图片加载失败 <button type="button" className="ml-1 underline" onClick={() => {
+        {failed ? <span role="status">{alt || localPath?.split(/[\\/]/).pop() || "图片"} · 图片加载失败 <button type="button" className="ml-1 underline" onClick={() => {
           if (localPath) imageDataUrlCache.delete(localPath);
           setLoadedSrc(null);
           setFailed(false);

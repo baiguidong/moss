@@ -2,6 +2,8 @@ import { usePreviewDocument } from '@/lib/use-preview-document';
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
+import { WindowToolbarContext } from "./window-chrome";
 import type { DocumentLocation } from "../../shared/document-location.mjs";
 import {
   ExternalLink,
@@ -140,12 +142,13 @@ export function PreviewViewer({ file, toolbarContainer, toolbarMenuItems, downlo
     case "image":
       return <ImageViewer onReady={onReady} onError={onError} filePath={previewPath} alt={file.relativePath} />;
     case "pdf":
-      return <PDFViewer {...annotation} fileVersion={fileVersion} onReady={onReady} onError={onError} filePath={previewPath} title={file.relativePath} />;
+      return <PDFViewer {...annotation} toolbarContainer={toolbarContainer} fileVersion={fileVersion} onReady={onReady} onError={onError} filePath={previewPath} title={file.relativePath} />;
     case "markdown":
       return <MarkdownViewer content={file.content} />;
     case "html":
+      if (file.truncated) return <UnsupportedViewer title="HTML 内容不完整" description="预览已截断，请从文件菜单打开或下载原文件。" />;
       if (metadata.interactiveVisualization && typeof metadata.resourceUri === 'string') return <VisualizationSurface content={file.content} resourceUri={metadata.resourceUri} sessionId={typeof metadata.sessionId === 'string' ? metadata.sessionId : undefined} title={file.relativePath} panel toolbarContainer={toolbarContainer} onReady={onReady} onError={onError} />;
-      return <HTMLViewer onReady={onReady} content={file.content} filePath={file.path} baseUrl={metadata.previewBaseUrl} />;
+      return <HTMLViewer key={file.path} toolbarContainer={toolbarContainer} onReady={onReady} content={file.content} filePath={file.path} baseUrl={metadata.previewBaseUrl} />;
     case "word":
       return <WordViewer previewPdfPath={typeof metadata.officePreviewPdfPath === 'string' ? metadata.officePreviewPdfPath : undefined} {...annotation} onReady={onReady} onError={onError} filePath={previewPath} fileVersion={fileVersion} toolbarContainer={toolbarContainer} toolbarMenuItems={toolbarMenuItems} downloadMenuItems={downloadMenuItems} onDownload={onDownload} downloadDisabled={downloadDisabled} />;
     case "excel":
@@ -225,6 +228,7 @@ export function PreviewDrawer({
   );
   const document = usePreviewDocument(rawActiveFile, onUpdateTab);
   const activeFile = document.file;
+  const { fileActions } = React.useContext(WindowToolbarContext);
   const editorReport = JSON.stringify(visible ? [
     ...tabs.flatMap(tab => {
       const item = tab.path === activeFile?.path ? activeFile : tab;
@@ -548,25 +552,23 @@ export function PreviewDrawer({
   };
 
   const embedded = Boolean(navigation) && !window.document.documentElement.classList.contains('moss-mobile');
-  return (
-    <div className={cn(
-      "relative flex h-full min-h-0 flex-col bg-[linear-gradient(180deg,color-mix(in_oklab,var(--card)_94%,transparent),color-mix(in_oklab,var(--background)_92%,transparent))]",
-      standalone ? "" : "border-r border-border/70",
-    )}>
-      {embedded ? <div data-preview-header-row="actions" className="flex h-9 min-w-0 shrink-0 items-center gap-1 border-b px-2">
-        <div className="min-w-0 flex-1">{navigation}</div>
+  const actions = (
+      <div data-preview-header-row="actions" className={cn("flex h-9 min-w-0 items-center gap-0.5", !fileActions && "shrink-0 border-b px-2")}>
+        <div className="min-w-0 flex-1 empty:hidden">{navigation}</div>
         {headerStatus}{headerActions}
         <div data-office-toolbar={compactOffice || undefined} ref={setViewerToolbarContainer} className="flex min-w-0 items-center gap-1 overflow-x-auto empty:hidden"/>
-        {editable && <Button variant="ghost" size="icon-sm" className="size-7 shrink-0"
-          title={editMode ? '查看' : '编辑'} aria-label={editMode ? '查看' : '编辑'} onClick={() => setEditMode(value => !value)}>
-          {editMode ? <Eye size={15}/> : <Pencil size={15}/>}
+        {editable && editMode && <Button variant="ghost" size="icon-sm" className="size-7 shrink-0"
+          title="查看" aria-label="查看" onClick={() => setEditMode(false)}>
+          <Eye size={15}/>
         </Button>}
-        {(editable || persistable) && <Button variant={activeDirty ? 'default' : 'ghost'} size="icon-sm" className="size-7 shrink-0"
+        {activeDirty && (editable || persistable) && <Button variant="default" size="icon-sm" className="size-7 shrink-0"
           title="保存" aria-label="保存" disabled={!saveable || !activeDirty || saveBusy}
           onClick={() => void handleSaveToWorkspace()}><Save size={15}/></Button>}
         {!compactOffice && <DropdownMenu>
           <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" title="文件操作" aria-label="文件操作" className="size-7 shrink-0"><MoreHorizontal size={15}/></Button></DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="max-h-[70vh] overflow-auto">
+            {document.readOnly ? <><DropdownMenuLabel>只读 · 其他视图正在编辑</DropdownMenuLabel><DropdownMenuItem onSelect={() => void document.takeOwnership()}>在此编辑</DropdownMenuItem></>
+              : editable && !editMode && <DropdownMenuItem onSelect={() => setEditMode(true)}><Pencil size={15}/>编辑</DropdownMenuItem>}
             <DropdownMenuItem disabled={activeFile.contentType !== 'url' && (isVirtualPreview || !externalOpenPath)}
               onSelect={() => void handleOpenInSystem()}>用系统应用打开</DropdownMenuItem>
             {externalOpenPath && <DropdownMenuItem onSelect={() => void navigator.clipboard.writeText(externalOpenPath).catch(() => setActionNotice('复制失败。'))}>复制路径</DropdownMenuItem>}
@@ -580,7 +582,11 @@ export function PreviewDrawer({
               </DropdownMenuItem>)}</>}
           </DropdownMenuContent>
         </DropdownMenu>}
-      </div> : <div data-preview-header-row="tabs" className="office-preview-header flex h-10 min-w-0 shrink-0 items-center border-b border-border/70 bg-background/72">
+      </div>
+  );
+  return (
+    <div className={cn("relative flex h-full min-h-0 flex-col bg-background", standalone ? "" : "border-r border-border/70")}>
+      {embedded ? (fileActions ? createPortal(actions, fileActions) : actions) : <div data-preview-header-row="tabs" className="office-preview-header flex h-10 min-w-0 shrink-0 items-center border-b border-border/70 bg-background/72">
         {navigation ? <div className="flex min-w-0 flex-1 items-center pl-2 pr-1">
           {activeDirty && <span className="shrink-0 text-xs text-primary" aria-label="未保存修改" title="未保存修改">*</span>}
           <div className="min-w-0 flex-1">{navigation}</div>
@@ -755,7 +761,7 @@ export function PreviewDrawer({
         </div>
       </section>}
       {document.recovery && <details className="border-b p-3 text-xs" open><summary>恢复未同步草稿</summary><div className="grid grid-cols-2 gap-2 py-2"><label>当前 Host 草稿<textarea readOnly className="h-32 w-full border bg-background" value={document.recovery.host} /></label><label>本页未同步草稿<textarea readOnly className="h-32 w-full border bg-background" value={document.recovery.local} /></label></div><button disabled={!!document.readOnly} className="mr-3 underline" onClick={document.restoreRecovery}>使用本页草稿继续编辑</button><button className="underline" onClick={document.dismissRecovery}>保留副本并关闭比较</button></details>}
-      {document.notice || document.readOnly ? <div role="status" className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><span>{document.notice || "此文件正在其他视图中编辑。"}</span>{document.readOnly ? <button className="ml-auto shrink-0 underline" onClick={() => void document.takeOwnership()}>在此编辑</button> : null}</div> : null}
+      {document.notice || (!embedded && document.readOnly) ? <div role="status" className="flex items-center gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><span>{document.notice || "此文件正在其他视图中编辑。"}</span>{document.readOnly ? <button className="ml-auto shrink-0 underline" onClick={() => void document.takeOwnership()}>在此编辑</button> : null}</div> : null}
       {actionNotice ? (
         <div className="pointer-events-none absolute right-3 top-[84px] z-30 rounded-md border border-border/70 bg-popover/95 px-3 py-1.5 text-xs text-popover-foreground shadow-lg backdrop-blur">
           {actionNotice}

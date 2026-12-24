@@ -122,10 +122,10 @@ export function OpenFileViewer({
       fit,
       plugins: OFV_PLUGINS,
       fallback: "inline",
-      toolbar: {
+      toolbar: /^(audio|video)\//.test(mimeType || "") || /\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg)$/i.test(fileName) ? false : {
         zoom: true,
-        rotate: true,
-        download: true,
+        rotate: false,
+        download: false,
         fullscreen: true,
         print: true,
         search: true,

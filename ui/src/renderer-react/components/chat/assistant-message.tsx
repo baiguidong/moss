@@ -7,6 +7,7 @@ import { MessageActionBar, ReadAloudButton } from "@/components/chat/message-act
 import { MarkdownRenderer } from "@/components/markdown/markdown-renderer";
 import type { AssistantTextRenderMessage } from "@/lib/agent-transcript";
 import { AssistantOutputFiles, type TurnChangeProps } from "@/components/chat/assistant-output-files";
+import { unlinkedOutputs } from "@/lib/unlinked-outputs";
 import type { AssistantOutputFile } from "@/lib/assistant-output-files";
 import { SaveAnswer } from './answer-bookmarks';
 import { useSpeechSynthesis } from "@/lib/speech-synthesis";
@@ -39,12 +40,14 @@ type ReplyFooterProps = {
 
 export function AssistantReplyFooter({ message, actions, showCopyButton = true, outputFiles = [], sessionId, workspace, remote, turnChange }: ReplyFooterProps) {
   const copy = showCopyButton && Boolean(message.content.trim());
+  const extraFiles = React.useMemo(() => message.streaming || remote ? outputFiles
+    : unlinkedOutputs(message.content, outputFiles), [message.streaming, message.content, outputFiles, remote]);
   const speech = useSpeechSynthesis();
   const mobile = typeof document !== 'undefined' && document.documentElement.classList.contains('moss-mobile');
   const canRead = (speech.supported || mobile) && !message.streaming && Boolean(message.content.trim());
   return <>
-    {(!message.streaming && outputFiles.length > 0 || turnChange) && (
-      <AssistantOutputFiles files={outputFiles} messageId={message.id} sessionId={sessionId} workspace={workspace} remote={remote} turnChange={turnChange} />
+    {(!message.streaming && extraFiles.length > 0 || turnChange) && (
+      <AssistantOutputFiles files={extraFiles} messageId={message.id} sessionId={sessionId} workspace={workspace} remote={remote} turnChange={turnChange} />
     )}
     {(actions || copy || canRead || (!message.streaming && message.sourceMessageIds?.length)) ? (
       <div className="assistant-message-actions flex min-h-7 items-center gap-1">

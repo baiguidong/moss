@@ -536,6 +536,12 @@
 
 :root:not(.moss-mobile) .chat-navigation-with-scroll-controls:not(:has(button)) { display: none; }
 
+:root:not(.moss-mobile) .chat-content-gutters .composer-surface:not(:focus-within) textarea:placeholder-shown {
+  height: 36px !important;
+  min-height: 0;
+  padding-block: 7px;
+}
+
 @container chat-transcript (min-width: 48rem) {
   .chat-with-turn-navigation { padding-inline-start: max(44px, var(--chat-gutter, 0px)); }
   .moss-mobile .chat-with-turn-navigation { padding-inline-start: max(3rem, var(--chat-gutter, 0px)); }

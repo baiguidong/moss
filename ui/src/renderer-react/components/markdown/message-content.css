@@ -1,0 +1,30 @@
+.markdown-table :is(th, td) {
+  padding: 5px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.markdown-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 var(--border);
+}
+.markdown-table th:first-child { z-index: 11; }
+.markdown-table th { font-size: 13px; }
+.markdown-table td:first-child { background: var(--background); }
+.markdown-table .long-cell { display: block; min-width: 13em; max-width: 32em; overflow-wrap: anywhere; white-space: normal; }
+[data-chat-content] li:has(> input[type=checkbox]) { list-style-type: none; }
+[data-chat-content] li > input[type=checkbox] { margin-inline-start: -1.2em; }
+.message-images { display: flex; align-items: center; gap: 8px; }
+.message-images img { min-width: 0; border-radius: 6px; }
+.message-images:has(+ .message-images), .message-images + .message-images {
+  display: inline-flex;
+  width: calc(50% - 5px);
+  margin-inline-end: 5px;
+  vertical-align: middle;
+  justify-content: center;
+}
+.message-images:has(+ .message-images) img, .message-images + .message-images img { max-height: min(32vh, 260px); }

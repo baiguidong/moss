@@ -11,12 +11,14 @@ export function CodeViewer({
   title,
   maxLines = 12,
   showLineNumbers = true,
+  embedded = false,
 }: {
   code: string;
   language?: string;
   title?: string;
   maxLines?: number;
   showLineNumbers?: boolean;
+  embedded?: boolean;
 }) {
   const [expanded, setExpanded] = React.useState(false);
 
@@ -30,9 +32,9 @@ export function CodeViewer({
   );
 
   return (
-    <div className="overflow-hidden rounded-[18px] border border-border/60 bg-[var(--color-surface-container-low)]">
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-[var(--color-surface-container)] px-3 py-2">
-        <div className="min-w-0">
+    <div className={embedded ? "overflow-hidden" : "overflow-hidden rounded-lg border border-border/60"}>
+      {!embedded && <div className="flex items-center justify-between gap-3 border-b border-border/60 px-3 py-1">
+        <div className="flex min-w-0 items-center gap-2">
           <div className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
             {title || language || "code"}
           </div>
@@ -41,7 +43,7 @@ export function CodeViewer({
           </div>
         </div>
         <CopyButton text={code} label="复制代码" />
-      </div>
+      </div>}
 
       <div data-code-language={language} className="max-h-[420px] overflow-auto bg-[var(--color-code-bg)] select-text">
         <SyntaxHighlighter

@@ -2,6 +2,8 @@
 
 import { downloadBlob } from '@/lib/download-blob';
 import * as React from "react";
+import { MoreHorizontal } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { AnimatePresence, motion } from "framer-motion";
 import mermaid from "mermaid";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -427,60 +429,22 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
 
   return (
     <>
-      <div className="my-4 overflow-hidden rounded-[18px] border border-border/60 bg-[var(--color-surface-container-low)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-[var(--color-surface-container)] px-3 py-2">
-          <div className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
-            Mermaid
-          </div>
-          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
-            <button
-              type="button"
-              onClick={() => setInlineState(stateKey, { mode: inlineMode === "diagram" ? "code" : "diagram" })}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label={inlineMode === "diagram" ? "查看代码" : "查看图表"}
-              title={inlineMode === "diagram" ? "查看代码" : "查看图表"}
-            >
-              {inlineMode === "diagram" ? <Code2 className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
-            </button>
-            <button
-              type="button"
-              onClick={inlineZoomOut}
-              disabled={inlineMode !== "diagram"}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
-              aria-label="缩小"
-              title="缩小"
-            >
-              <ZoomOut className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={resetInlineZoom}
-              disabled={inlineMode !== "diagram"}
-              className="min-w-[46px] rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
-              aria-label="重置缩放"
-              title="重置缩放"
-            >
-              {Math.round(inlineZoom * 100)}%
-            </button>
-            <button
-              type="button"
-              onClick={inlineZoomIn}
-              disabled={inlineMode !== "diagram"}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
-              aria-label="放大"
-              title="放大"
-            >
-              <ZoomIn className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={downloadPng}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label="下载图片"
-              title="下载图片"
-            >
-              <Download className="h-3.5 w-3.5" />
-            </button>
+      <div className="my-3 overflow-hidden rounded-lg border border-border/60">
+        <div className="flex items-center justify-between gap-2 border-b border-border/60 px-2 py-1">
+          <span className="text-xs text-muted-foreground">Mermaid</span>
+          <div className="flex min-w-0 items-center justify-end gap-1">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button type="button" className="rounded p-1.5 hover:bg-muted" aria-label="图表操作" title="图表操作"><MoreHorizontal size={15} /></button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => setInlineState(stateKey, { mode: inlineMode === "diagram" ? "code" : "diagram" })}>{inlineMode === "diagram" ? "查看代码" : "查看图表"}</DropdownMenuItem>
+                <DropdownMenuItem onSelect={downloadPng}>下载图片</DropdownMenuItem>
+                <DropdownMenuItem onSelect={inlineZoomOut} disabled={inlineMode !== "diagram"}>缩小</DropdownMenuItem>
+                <DropdownMenuItem onSelect={resetInlineZoom} disabled={inlineMode !== "diagram"}>重置缩放 · {Math.round(inlineZoom * 100)}%</DropdownMenuItem>
+                <DropdownMenuItem onSelect={inlineZoomIn} disabled={inlineMode !== "diagram"}>放大</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <button
               type="button"
               onClick={openPreview}
@@ -493,12 +457,12 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
           </div>
         </div>
         <div
-          className="flex items-center justify-center overflow-auto bg-white p-4 dark:bg-white cursor-pointer"
+          className="max-h-[62vh] cursor-zoom-in overflow-auto bg-white p-2"
           onClick={openPreview}
         >
           {inlineMode === "diagram" ? (
             <div
-              className="min-w-full [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-none"
+              className="mx-auto [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-h-[58vh] [&_svg]:max-w-full"
               style={{
                 width: "100%",
                 zoom: inlineZoom,

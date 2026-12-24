@@ -2,7 +2,14 @@ import * as React from 'react';
 import { ArrowLeft, ArrowRight, Folder, Globe2, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type ToolbarTargets = { session: HTMLDivElement | null; presentation: HTMLDivElement | null; presentationTabbed?: boolean; webActions?: boolean };
+type ToolbarTargets = {
+  session: HTMLDivElement | null;
+  presentation: HTMLDivElement | null;
+  fileActions?: HTMLDivElement | null;
+  setFileActions?: (target: HTMLDivElement | null) => void;
+  presentationTabbed?: boolean;
+  webActions?: boolean;
+};
 
 export const WindowToolbarContext = React.createContext<ToolbarTargets>({ session: null, presentation: null });
 
@@ -36,14 +43,16 @@ export function WindowChrome({ desktop, web = false, isMacOS, sidebarWidth, righ
 }) {
   const [sessionTarget, setSessionTarget] = React.useState<HTMLDivElement | null>(null);
   const [presentationTarget, setPresentationTarget] = React.useState<HTMLDivElement | null>(null);
+  const [fileActions, setFileActions] = React.useState<HTMLDivElement | null>(null);
   const nativeMac = desktop && isMacOS;
   const showWorkspace = sessionActive && Boolean(onToggleWorkspace);
   const targets = React.useMemo(() => ({
+    fileActions, setFileActions,
     session: desktop && sessionActive && sessionToolbarVisible && !sessionTabs ? sessionTarget : null,
     presentation: desktop && sessionActive && !sessionTabs && !rightCollapsed ? presentationTarget : null,
     webActions: web && !desktop,
     presentationTabbed: sessionActive && Boolean(sessionTabs),
-  }), [web, desktop, sessionActive, sessionTabs, sessionToolbarVisible, rightCollapsed, sessionTarget, presentationTarget]);
+  }), [web, desktop, sessionActive, sessionTabs, sessionToolbarVisible, rightCollapsed, sessionTarget, presentationTarget, fileActions]);
   const showPresentation = sessionActive && !sessionTabs && !rightCollapsed;
   const controlsRight = desktop && !isMacOS ? 144 : 8;
   const controlsWidth = controlsRight + (notifications ? 36 : 0) + (onToggleBrowser ? 32 : 0) + (showWorkspace ? 32 : 0);

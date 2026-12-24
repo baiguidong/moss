@@ -223,7 +223,7 @@ let activeXmlPreviewMode: XmlMode = "source";
 const xmlPreviewListeners = new Set<() => void>();
 
 function getXmlState(key: string): XmlState {
-  return xmlState.get(key) || { mode: "tree", sourceMode: "formatted" };
+  return xmlState.get(key) || { mode: key.startsWith("svg:") ? "preview" : "tree", sourceMode: "formatted" };
 }
 
 function setXmlState(key: string, patch: Partial<XmlState>) {
@@ -297,7 +297,7 @@ const treeStyle: JsonViewStyle = {
 };
 
 export function XmlRenderer({ code, blockId, kind = "xml" }: { code: string; blockId?: string; kind?: XmlKind }) {
-  const stateKey = blockId || `${kind}:${code}`;
+  const stateKey = `${kind}:${blockId || code}`;
   const parsed = React.useMemo(() => parseXml(code, kind), [code, kind]);
   const initialState = getXmlState(stateKey);
   const [mode, setMode] = React.useState<XmlMode>(initialState.mode);
@@ -449,7 +449,7 @@ export function XmlRenderer({ code, blockId, kind = "xml" }: { code: string; blo
           </div>
         ) : (
           <div className="border-t border-border/60">
-            <CodeViewer code={activeInlineCode} language={kind === "xml" ? "xml" : "html"} title={`${label} Source`} maxLines={24} showLineNumbers />
+            <CodeViewer embedded code={activeInlineCode} language={kind === "xml" ? "xml" : "html"} maxLines={24} showLineNumbers />
           </div>
         )}
       </div>

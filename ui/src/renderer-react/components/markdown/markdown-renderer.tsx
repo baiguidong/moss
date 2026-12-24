@@ -3,6 +3,9 @@
 import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import "katex/dist/katex.min.css";
+import { DisplayMath } from "./display-math";
+import "./message-content.css";
 import { SessionFindContext } from '../chat/session-find';
 import { markSessionHit } from '@/lib/session-find';
 import { InlineVisualization } from "./inline-visualization";
@@ -103,32 +106,48 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
     pre: ({ children }) => <>{children}</>,
     a: ({ href, children, ...props }: any) => <MarkdownLink href={href} sessionId={sessionId} validate={Boolean(props['data-file-reference'])} onError={error => setLinkError(`无法打开链接：${cleanIpcErrorMessage(error)}`)}>{children}</MarkdownLink>,
     table: ({ children }) => (
-      <div className="my-3 overflow-x-auto rounded-2xl border border-border/70">
+      <div className="markdown-table my-2.5 max-h-[min(65vh,620px)] overflow-auto rounded-md border border-border/70">
         <table className="min-w-full">{children}</table>
       </div>
     ),
-    th: ({ children }) => (
-      <th className="bg-muted/60 px-3 py-2 text-left text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+    th: ({ children, style }) => (
+      <th style={style} className="sticky top-0 z-10 bg-muted text-left font-medium text-muted-foreground">
         {children}
       </th>
     ),
-    td: ({ children }) => <td className="border-t border-border/60 px-3 py-2 align-top">{children}</td>,
+    td: ({ children, style, node }) => (
+      <td style={style} className="border-t border-border/60 align-top">
+        {(node?.position?.end.offset ?? 0) - (node?.position?.start.offset ?? 0) > 36
+          ? <span className="long-cell">{children}</span> : children}
+      </td>
+    ),
     blockquote: ({ children }) => (
-      <blockquote className="my-4 rounded-r-2xl border-l-4 border-[var(--color-outline-variant)] bg-[var(--color-surface-container-low)] px-4 py-2 text-[var(--color-text-secondary)]">
+      <blockquote className="my-3 border-l-2 border-border pl-3 text-[0.93em] text-muted-foreground">
         {children}
       </blockquote>
     ),
     h1: ({ children }) => <h1 className={compact ? "mb-2 mt-1 text-base font-semibold" : "mb-4 mt-2 text-2xl font-semibold leading-tight"}>{children}</h1>,
     h2: ({ children }) => <h2 className={compact ? "mb-1.5 mt-4 text-sm font-semibold text-foreground" : "mb-3 mt-8 border-b border-border/70 pb-2 text-xl font-semibold"}>{children}</h2>,
     h3: ({ children }) => <h3 className={compact ? "mb-1 mt-3 text-xs font-semibold text-foreground" : "mb-2 mt-6 text-base font-semibold"}>{children}</h3>,
-    p: ({ children }) => (
+    p: ({ children, node }) => {
+      const start = node?.position?.start.offset;
+      const end = node?.position?.end.offset;
+      if (!hit && start != null && end != null && contentRef.current.startsWith("$$", start)) {
+        const raw = contentRef.current.slice(start, end);
+        if (raw.length > 4 && raw.endsWith("$$")) return <DisplayMath raw={raw} />;
+      }
+      if (node?.children.every(n => n.type === "element" && n.tagName === "img" || n.type === "text" && !n.value.trim())) {
+        return <div className="message-images">{children}</div>;
+      }
+      return (
       <p
         className={compact ? "my-1 whitespace-pre-wrap break-words leading-6" : chatDensity ? "my-2 whitespace-pre-wrap break-words" : "my-2 whitespace-pre-wrap break-words leading-7"}
         style={chatDensity ? { lineHeight: "var(--chat-line-height, 1.55)" } : undefined}
       >
         {children}
       </p>
-    ),
+      );
+    },
     ul: ({ children }) => <ul className={compact ? "my-1 list-disc pl-4" : "my-3 list-disc pl-5"}>{children}</ul>,
     ol: ({ children }) => <ol className={compact ? "my-1 list-decimal pl-4" : "my-3 list-decimal pl-5"}>{children}</ol>,
     li: ({ children }) => (
@@ -146,7 +165,7 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
         className="my-3 max-h-[420px] max-w-full rounded-2xl border border-border/60 object-contain"
       />
     ),
-  }), [compact, chatDensity, sourceId, sessionId]);
+  }), [compact, chatDensity, sourceId, sessionId, Boolean(hit)]);
   return (
     <div data-chat-content
       className={cn(
