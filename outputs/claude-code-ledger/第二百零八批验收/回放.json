@@ -1,0 +1,436 @@
+{
+  "item": "CC-260-a413f46c87",
+  "commit": "b8892551",
+  "ref_sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "old208": {
+    "id": "ev_869eab2f2443be9c55a2a0e05597c8fcaa05ef767f99ad2b7037bd935bab6ad8",
+    "exit": 0,
+    "result": {
+      "deny": [
+        "Edit(./a(b)/file)",
+        "Edit(./a(b(c))/file)",
+        "Edit(./a\\(b\\)/other)",
+        "Edit(./simple/file)",
+        "Write(./test(w)/file)",
+        "Read(./r(x)/file)",
+        "Read(./read\\(1\\)/file)",
+        "Read(*)"
+      ],
+      "allow": [
+        "Edit(./a(b)/ok)"
+      ],
+      "oracle": {
+        "allowWrite": [
+          "./a(b)/ok"
+        ],
+        "denyWrite": [
+          "./a(b)/file",
+          "./a(b(c))/file",
+          "./a(b)/other",
+          "./simple/file"
+        ],
+        "denyRead": [
+          "./r(x)/file",
+          "./read(1)/file",
+          "*"
+        ]
+      },
+      "code": 0,
+      "errors": [],
+      "moss": {
+        "allowWrite": [],
+        "denyWrite": [
+          "./simple/file"
+        ],
+        "denyRead": [
+          "*"
+        ]
+      }
+    },
+    "offsets": [
+      "314044272 314044523\r",
+      "314045909 314045969\r",
+      "314046998 314047436\r",
+      "314049348 314049647\r",
+      "322628861 322629086\r",
+      "322632138 322632287\r"
+    ]
+  },
+  "new208": {
+    "id": "ev_294186de8615af53c3dd463b215312c2491c3cf1325a867470932ec1337adeab",
+    "exit": 0,
+    "result": {
+      "deny": [
+        "Edit(./a(b)/file)",
+        "Edit(./a(b(c))/file)",
+        "Edit(./a\\(b\\)/other)",
+        "Edit(./simple/file)",
+        "Write(./test(w)/file)",
+        "Read(./r(x)/file)",
+        "Read(./read\\(1\\)/file)",
+        "Read(*)"
+      ],
+      "allow": [
+        "Edit(./a(b)/ok)"
+      ],
+      "oracle": {
+        "allowWrite": [
+          "./a(b)/ok"
+        ],
+        "denyWrite": [
+          "./a(b)/file",
+          "./a(b(c))/file",
+          "./a(b)/other",
+          "./simple/file"
+        ],
+        "denyRead": [
+          "./r(x)/file",
+          "./read(1)/file",
+          "*"
+        ]
+      },
+      "code": 0,
+      "errors": [],
+      "moss": {
+        "allowWrite": [
+          "./a(b)/ok"
+        ],
+        "denyWrite": [
+          "./a(b)/file",
+          "./a(b(c))/file",
+          "./a(b)/other",
+          "./simple/file"
+        ],
+        "denyRead": [
+          "./r(x)/file",
+          "./read(1)/file",
+          "*"
+        ]
+      }
+    },
+    "offsets": [
+      "314044272 314044523\r",
+      "314045909 314045969\r",
+      "314046998 314047436\r",
+      "314049348 314049647\r",
+      "322628861 322629086\r",
+      "322632138 322632287\r"
+    ]
+  },
+  "oldwin208": {
+    "id": "ev_594be9e7bca61aea31187e77a3c463fa86192081de42a3096ad1e7a99af00873",
+    "exit": 0,
+    "result": {
+      "rules": [
+        "Edit(\\\\host\\share\\x(y))",
+        "Read(C:\\test\\data\\file)",
+        "Edit(./a\\(1\\)/f)",
+        "Read(C:\\test\\\\name\\(1\\))",
+        "Read(*)"
+      ],
+      "official": [
+        {
+          "toolName": "Edit",
+          "ruleContent": "\\\\host\\share\\x(y)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\data\\file"
+        },
+        {
+          "toolName": "Edit",
+          "ruleContent": "./a(1)/f"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\\\name(1)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "*"
+        }
+      ],
+      "moss": [
+        {
+          "toolName": "Edit",
+          "ruleContent": "\\host\\share\\x(y)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\data\\file"
+        },
+        {
+          "toolName": "Edit",
+          "ruleContent": "./a(1)/f"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\name(1)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "*"
+        }
+      ],
+      "code": 0
+    },
+    "offsets": [
+      "314044272 314044523\r",
+      "314045909 314045969\r",
+      "314046923 314047436\r",
+      "314049348 314049647\r",
+      "322628861 322629086\r",
+      "322632138 322632287\r"
+    ]
+  },
+  "win208": {
+    "id": "ev_f5f9a1f6ecdfbcc31ad588fe9e849e042578a958a182d42a8b553ff941bf7a4c",
+    "exit": 0,
+    "result": {
+      "rules": [
+        "Edit(\\\\host\\share\\x(y))",
+        "Read(C:\\test\\data\\file)",
+        "Edit(./a\\(1\\)/f)",
+        "Read(C:\\test\\\\name\\(1\\))",
+        "Read(*)"
+      ],
+      "official": [
+        {
+          "toolName": "Edit",
+          "ruleContent": "\\\\host\\share\\x(y)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\data\\file"
+        },
+        {
+          "toolName": "Edit",
+          "ruleContent": "./a(1)/f"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\\\name(1)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "*"
+        }
+      ],
+      "moss": [
+        {
+          "toolName": "Edit",
+          "ruleContent": "\\\\host\\share\\x(y)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\data\\file"
+        },
+        {
+          "toolName": "Edit",
+          "ruleContent": "./a(1)/f"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "C:\\test\\\\name(1)"
+        },
+        {
+          "toolName": "Read",
+          "ruleContent": "*"
+        }
+      ],
+      "code": 0
+    },
+    "offsets": [
+      "314044272 314044523\r",
+      "314045909 314045969\r",
+      "314046923 314047436\r",
+      "314049348 314049647\r",
+      "322628861 322629086\r",
+      "322632138 322632287\r"
+    ]
+  },
+  "official208": {
+    "id": "ev_5ca9ea8c39d53546a3382b20735ced538a4e04ba06a02962b28985c6d4d36af4",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "write-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Write"
+        ],
+        "read": false,
+        "written": null
+      },
+      {
+        "key": "write-control",
+        "code": 0,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      },
+      {
+        "key": "read-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Read"
+        ],
+        "read": false,
+        "written": "READ_208"
+      },
+      {
+        "key": "read-control",
+        "code": 0,
+        "denials": [],
+        "read": true,
+        "written": "READ_208"
+      },
+      {
+        "key": "bash-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Bash"
+        ],
+        "read": false,
+        "written": null
+      },
+      {
+        "key": "bash-control",
+        "code": 0,
+        "errResult": false,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      }
+    ]
+  },
+  "before208": {
+    "id": "ev_b026563ce350d18cd615658c971ca4a458bb1f01ce5208982b330d4bb8d23756",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "write-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Write"
+        ],
+        "read": false,
+        "written": null
+      },
+      {
+        "key": "write-control",
+        "code": 0,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      },
+      {
+        "key": "read-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Read"
+        ],
+        "read": false,
+        "written": "READ_208"
+      },
+      {
+        "key": "read-control",
+        "code": 0,
+        "denials": [],
+        "read": true,
+        "written": "READ_208"
+      },
+      {
+        "key": "bash-denied",
+        "code": 0,
+        "errResult": false,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      },
+      {
+        "key": "bash-control",
+        "code": 0,
+        "errResult": false,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      }
+    ]
+  },
+  "moss208": {
+    "id": "ev_d9bf83e5b0a833dde54f75d9513af1c23ea509574b1b3bc6fc0e57374a951da1",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "write-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Write"
+        ],
+        "read": false,
+        "written": null
+      },
+      {
+        "key": "write-control",
+        "code": 0,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      },
+      {
+        "key": "read-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [
+          "Read"
+        ],
+        "read": false,
+        "written": "READ_208"
+      },
+      {
+        "key": "read-control",
+        "code": 0,
+        "denials": [],
+        "read": true,
+        "written": "READ_208"
+      },
+      {
+        "key": "bash-denied",
+        "code": 0,
+        "errResult": true,
+        "denials": [],
+        "read": false,
+        "written": null
+      },
+      {
+        "key": "bash-control",
+        "code": 0,
+        "errResult": false,
+        "denials": [],
+        "read": false,
+        "written": "TEXT208"
+      }
+    ]
+  },
+  "cdp": {
+    "mode": "bypassPermissions",
+    "tool": "Write",
+    "visible": "DONE_205",
+    "control": "TEXT208",
+    "denied": null,
+    "denied_result": "File is in a directory that is denied by your permission settings.",
+    "bash": {
+      "control": null,
+      "denied": null,
+      "control_error": "Sandbox failed to initialize.",
+      "status": "blocked"
+    }
+  }
+}
