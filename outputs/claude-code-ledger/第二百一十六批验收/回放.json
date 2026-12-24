@@ -1,0 +1,82 @@
+{
+  "issue": "CC-290-f827c18f9e",
+  "version": "2.1.290",
+  "platform": "darwin arm64",
+  "official": {
+    "version": "2.1.346",
+    "evidence_id": "ev_bb3c7acac62018a639260c55e59374d8b2777d82f7dbff33f77bef76306510be",
+    "scenarios": {
+      "none": "CLAUDE, INNER, LOCAL, PARENT, USER",
+      "block": "INNER, INSIDE, PARENT, USER",
+      "all": "USER",
+      "target": "INNER, INSIDE, PARENT, USER",
+      "exact": "CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER",
+      "link": "CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER",
+      "rules": "CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER",
+      "add": "CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER"
+    },
+    "summary": "block and generic Read deny remove external project content. An unmatching path rule leaves the sample loaded. The official run uses Claude's instruction names and rule directory."
+  },
+  "moss": {
+    "evidence_id": "ev_530986c81ffb911b79583d88b4d2129fec545a213abf0f8302d6dbbe80745439",
+    "scenarios": {
+      "none": "AGENTS, CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER",
+      "block": "INNER, INSIDE, PARENT, USER",
+      "all": "USER",
+      "target": "INNER, INSIDE, PARENT, USER",
+      "exact": "AGENTS, INNER, INSIDE, LOCAL, PARENT, USER",
+      "link": "AGENTS, INNER, INSIDE, LOCAL, PARENT, USER",
+      "rules": "AGENTS, CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER",
+      "add": "AGENTS, CLAUDE, INNER, INSIDE, LOCAL, PARENT, USER"
+    },
+    "summary": "Moss keeps its existing CLAUDE.md and AGENTS.md compatibility behavior. The restricted block and generic Read deny branches match the official result for the applicable sample."
+  },
+  "old_moss": {
+    "build": "6a38a277",
+    "summary": "The old build loaded external project instructions and rules under block and Read deny scenarios."
+  },
+  "regression": {
+    "test": "src/utils/mossmd.symlinkPermissions.test.ts",
+    "assertions": 24,
+    "result": "pass",
+    "cases": [
+      "file and directory rule links",
+      "cycle prevention",
+      "external @ includes",
+      "Read deny on link and target",
+      "blockReadsOutsideWorkingDirectories",
+      "trusted user directories and explicit --add-dir",
+      "project settings cannot widen or relax the boundary",
+      "cache invalidation after settings changes",
+      "normal parent and user or managed memory remains available"
+    ]
+  },
+  "core": {
+    "command": "bun run test",
+    "passed": 1146,
+    "skipped": 2,
+    "failed": 0,
+    "assertions": 5609
+  },
+  "build": {
+    "commands": ["bun run build:node", "node --check bin/cli.js"],
+    "result": "pass"
+  },
+  "electron_cdp": {
+    "command": "tmp/b216/ui.mjs",
+    "platform": "macOS Electron",
+    "scenarios": [
+      "none: visible reply, external AGENTS and rule markers present",
+      "block: visible reply, external markers absent",
+      "target Read deny: visible reply, external markers absent",
+      "Read deny: visible reply, project instructions absent"
+    ],
+    "result": "pass"
+  },
+  "coverage": {
+    "windows_native": false,
+    "linux_native": false,
+    "notes": "Native Windows and Linux runs remain open. The initial path-rule samples were intentionally retained as unmatching samples because the official run also kept them loaded."
+  },
+  "product_commit": "bbb0211ae352871ba21ba2ea4b440bc2eb43629a"
+}
