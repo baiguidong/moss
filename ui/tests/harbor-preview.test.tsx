@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { resolveDocumentHref } from '../src/renderer-react/lib/markdown-links';
 import { distinctTabLabels } from '../src/renderer-react/components/presentation/content-tabs';

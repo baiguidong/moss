@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { MarkdownRenderer } from "@/components/markdown/markdown-renderer";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
