@@ -5,6 +5,7 @@ import { getIsRemoteMode } from '../../bootstrap/state.js'
 import { registerCleanup } from '../cleanupRegistry.js'
 import { logForDebugging } from '../debug.js'
 import { errorMessage } from '../errors.js'
+import { getFsImplementation } from '../fsOperations.js'
 import {
   type ConfigChangeSource,
   executeConfigChangeHooks,
@@ -13,7 +14,7 @@ import {
 import { createSignal } from '../signal.js'
 import { jsonStringify } from '../slowOperations.js'
 import { SETTING_SOURCES, type SettingSource } from './constants.js'
-import { clearInternalWrites, consumeInternalWrite } from './internalWrites.js'
+import { clearInternalWrites, consumeInternalWrite, matchesInternalWrite } from './internalWrites.js'
 import { getManagedSettingsDropInDir } from './managedPath.js'
 import {
   getHkcuSettings,
@@ -21,7 +22,7 @@ import {
   refreshMdmSettings,
   setMdmSettingsCache,
 } from './mdm/settings.js'
-import { getSettingsFilePathForSource } from './settings.js'
+import { getSettingsFilePathForSource, MAX_SETTINGS_FILE_BYTES } from './settings.js'
 import { resetSettingsCache } from './settingsCache.js'
 
 /**
@@ -38,9 +39,7 @@ const FILE_STABILITY_THRESHOLD_MS = 1000
 const FILE_STABILITY_POLL_INTERVAL_MS = 500
 
 /**
- * Time window in milliseconds to consider a file change as internal.
- * If a file change occurs within this window after markInternalWrite() is called,
- * it's assumed to be from Claude Code itself and won't trigger a notification.
+ * Only events within this window need a content check for our own writes.
  */
 const INTERNAL_WRITE_WINDOW_MS = 5000
 
@@ -280,11 +279,33 @@ function handleChange(path: string): void {
     )
   }
 
-  // Check if this was an internal write
-  if (consumeInternalWrite(path, INTERNAL_WRITE_WINDOW_MS)) {
+  const hash = consumeInternalWrite(platformPath.normalize(path), INTERNAL_WRITE_WINDOW_MS)
+  if (!hash) {
+    applyExternalChange(path, source)
     return
   }
+  const activeWatcher = watcher
+  void readInternalWriteStatus(path, hash).then(status => {
+    if (disposed || activeWatcher !== watcher || status === 'echo') return
+    if (status === 'absent') handleDelete(path)
+    else applyExternalChange(path, source)
+  })
+}
 
+export async function readInternalWriteStatus(
+  path: string,
+  hash: string,
+): Promise<'absent' | 'echo' | 'changed'> {
+  try {
+    const bytes = await getFsImplementation().readFileBytes(path, MAX_SETTINGS_FILE_BYTES)
+    return matchesInternalWrite(hash, bytes) ? 'echo' : 'changed'
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    return code === 'ENOENT' || code === 'ENOTDIR' ? 'absent' : 'changed'
+  }
+}
+
+function applyExternalChange(path: string, source: SettingSource): void {
   logForDebugging(`Detected change to ${path}`)
 
   // Fire ConfigChange hook first — if blocked (exit code 2 or decision: 'block'),

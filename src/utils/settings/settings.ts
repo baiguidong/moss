@@ -26,7 +26,7 @@ import {
   getEnabledSettingSources,
   type SettingSource,
 } from './constants.js'
-import { markInternalWrite } from './internalWrites.js'
+import { forgetInternalWrite, markInternalWrite } from './internalWrites.js'
 import {
   getManagedFilePath,
   getManagedSettingsDropInDir,
@@ -542,13 +542,14 @@ export function updateSettingsForSource(
       },
     )
 
-    // Mark this as an internal write before writing the file
-    markInternalWrite(filePath)
-
-    writeFileSyncAndFlush_DEPRECATED(
-      filePath,
-      jsonStringify(updatedSettings, null, 2) + '\n',
-    )
+    const content = jsonStringify(updatedSettings, null, 2) + '\n'
+    markInternalWrite(filePath, content)
+    try {
+      writeFileSyncAndFlush_DEPRECATED(filePath, content)
+    } catch (error) {
+      forgetInternalWrite(filePath)
+      throw error
+    }
 
     // Invalidate the session cache since settings have been updated
     resetSettingsCache()
