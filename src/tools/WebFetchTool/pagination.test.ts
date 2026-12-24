@@ -4,12 +4,16 @@ import { readFile, unlink } from 'node:fs/promises'
 import { WebFetchTool } from './WebFetchTool.js'
 import { clearWebFetchCache, getMarkdownPage, getURLMarkdownContent } from './utils.js'
 
-const originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+let originalMacro: PropertyDescriptor | undefined
 beforeAll(() => {
-  if (!originalMacro) Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+  originalMacro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+  if (Reflect.get(globalThis, 'MACRO') === undefined) {
+    Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+  }
 })
 afterAll(() => {
-  if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
+  if (originalMacro) Object.defineProperty(globalThis, 'MACRO', originalMacro)
+  else Reflect.deleteProperty(globalThis, 'MACRO')
 })
 
 const adapter = axios.defaults.adapter
