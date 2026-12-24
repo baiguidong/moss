@@ -3,6 +3,9 @@ import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach } from 'bun:test'
+import { getEmptyToolPermissionContext } from '../../Tool.js'
+import { FileWriteTool } from '../../tools/FileWriteTool/FileWriteTool.js'
+import { hasPermissionsToUseTool } from './permissions.js'
 import {
   getPathsForPermissionCheck,
 } from '../fsOperations.js'
@@ -48,6 +51,43 @@ test('a settings symlink protects its target path', async () => {
   expect(isMossSettingsPath(join(config, 'settings.json'))).toBe(true)
   expect(isMossSettingsPath(target)).toBe(true)
   expect(isMossSettingsPath(join(root, 'other.json'))).toBe(false)
+})
+
+test('symlinked writes outside the workspace remain prompts under auto-edit and tool-wide allow', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-symlink-write-'))
+  const outside = await mkdtemp(join(tmpdir(), 'moss-symlink-write-target-'))
+  const alias = join(root, 'alias')
+  const file = join(alias, 'new.txt')
+  await symlink(outside, alias, 'dir')
+
+  const permission = {
+    ...getEmptyToolPermissionContext(),
+    mode: 'acceptEdits' as const,
+    workingDirectoriesOverride: [root],
+    alwaysAllowRules: { session: ['Write'] },
+  }
+  const direct = FileWriteTool.checkPermissions
+    ? await FileWriteTool.checkPermissions({ file_path: file, content: 'x' }, {
+      getAppState: () => ({ toolPermissionContext: permission }),
+    } as any)
+    : null
+  expect(direct).toMatchObject({
+    behavior: 'ask',
+    decisionReason: { type: 'safetyCheck' },
+  })
+  expect(direct?.message).toContain(outside)
+
+  const context = {
+    abortController: new AbortController(),
+    getAppState: () => ({ toolPermissionContext: permission }),
+  } as any
+  expect(await hasPermissionsToUseTool(
+    FileWriteTool,
+    { file_path: file, content: 'x' },
+    context,
+    undefined as never,
+    'cc280-test',
+  )).toMatchObject({ behavior: 'ask', decisionReason: { type: 'safetyCheck' } })
 })
 
 test('isolated workers can replace inherited working directories with a hard scope', () => {

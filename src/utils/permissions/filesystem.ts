@@ -842,6 +842,25 @@ export function pathInWorkingPath(path: string, workingPath: string): boolean {
   return !posix.isAbsolute(relative)
 }
 
+/**
+ * Returns true when a path looks inside the workspace lexically but its
+ * symlink-resolved landing is outside the workspace. The distinction matters
+ * for modes and tool-wide allow rules that would otherwise trust the in-tree
+ * spelling without checking where the OS will write.
+ */
+function hasSymlinkLandingOutsideWorkingPath(
+  path: string,
+  pathsToCheck: readonly string[],
+  toolPermissionContext: ToolPermissionContext,
+): boolean {
+  if (pathsToCheck.length < 2) return false
+  if (!pathInAllowedWorkingPath(path, toolPermissionContext, [path])) return false
+  return pathsToCheck.slice(1).some(
+    resolvedPath =>
+      !pathInAllowedWorkingPath(resolvedPath, toolPermissionContext, [resolvedPath]),
+  )
+}
+
 function rootPathForSource(source: PermissionRuleSource): string {
   switch (source) {
     case 'cliArg':
@@ -1410,6 +1429,24 @@ export function checkWritePermissionForTool<Input extends AnyObject>(
           rule: denyRule,
         },
       }
+    }
+  }
+
+  // A tool-wide allow rule or acceptEdits mode must not trust a workspace
+  // spelling when a symlink sends the write outside the workspace. Keep the
+  // explicit bypass mode unchanged because it intentionally skips this gate.
+  if (
+    toolPermissionContext.mode !== 'bypassPermissions' &&
+    hasSymlinkLandingOutsideWorkingPath(path, pathsToCheck, toolPermissionContext)
+  ) {
+    return {
+      behavior: 'ask',
+      message: `Claude requested permissions to write to ${pathForPermissionMessage(path, pathsToCheck)}, but the symlink target is outside the allowed working directories.`,
+      pathDetails: permissionPathDetails(path, pathsToCheck),
+      decisionReason: {
+        type: 'safetyCheck',
+        reason: 'Symlink target is outside the allowed working directories',
+      },
     }
   }
 
