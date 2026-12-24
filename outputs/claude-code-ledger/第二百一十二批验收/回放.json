@@ -1,0 +1,2206 @@
+{
+  "issue": "CC-268-dd7a7d5948",
+  "platform": "darwin arm64",
+  "alias": "<tmp>/cwd/alias",
+  "real": "actual (literal212 uses actual*, actual? or actual plus a trailing space, bracket/negative use actual[1])",
+  "cli": "2.1.346",
+  "runs": {
+    "official212": {
+      "evidence_id": "ev_e327aaa8d0d24ea272993a4f8ed6c08ebedcad82136e69925b9a762e9bce46a8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-link",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-inverse",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/actual/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "read-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "read-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        }
+      ]
+    },
+    "old212": {
+      "evidence_id": "ev_6bd3ad8b389dcfe52ed2740d58ea706109883c59d97351d00ec4312bb2c5ddb1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-link",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-inverse",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/actual/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "read-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "read-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        }
+      ]
+    },
+    "moss212": {
+      "evidence_id": "ev_2c829f158b24e61a9f24dbedcd93a9c8ab9a525ac2a7e6ea4ce291a43336716a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-link",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-inverse",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/actual/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "read-relative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(./alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "read-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "read-ask",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "ask": [
+              "Read(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        }
+      ]
+    },
+    "officialedge212": {
+      "evidence_id": "ev_ba9c669f7938264dd14a84f10613d9707faab4030bc18987cac6d533af502a0f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "read-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-other",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.log",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-bracket",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual[1]/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-negative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-directory",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-allow",
+          "permissions": {
+            "allow": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    },
+    "oldedge212": {
+      "evidence_id": "ev_303afbd7aa6d1cebffa65f827b9598c16df53bec1122da76ecfb0cd189e9085f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "read-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": true,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-other",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.log",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-bracket",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual[1]/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-negative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-directory",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-allow",
+          "permissions": {
+            "allow": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    },
+    "mossedge212": {
+      "evidence_id": "ev_180140e3216a9d4bd3d63a185805675072de1ecfd8d65813e795a983e063aa87",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "read-exact",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Read(/alias/sample.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Read"
+          ],
+          "done": "DONE_205",
+          "written": "READ_208"
+        },
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-other",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.log",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-bracket",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual[1]/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-negative",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-directory",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-allow",
+          "permissions": {
+            "allow": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    },
+    "officialbash212": {
+      "evidence_id": "ev_85f1f92861f64c1b19a3629e1fa843bbde6f6ffe8d184c2bfc57b63ca4bc5618",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bash-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-link",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": false,
+          "errResult": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        }
+      ]
+    },
+    "mossbash212": {
+      "evidence_id": "ev_00d7bc5e471962115cd4196c72851efb1268127415e920b6c3083db2e7383a4e",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bash-root",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-absolute",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-link",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/alias/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Bash"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "bash-control",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/<tmp>/cwd/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual2/sample.txt",
+          "read": false,
+          "errResult": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        }
+      ]
+    },
+    "officialliteral212": {
+      "evidence_id": "ev_ca1fd4830218c0e2b382c24bbe70ffbdbcc8befad01c54276a53397dedd30da9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-question",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-questionOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-questionGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-space",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-spaceOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-spaceGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    },
+    "initialliteral212": {
+      "evidence_id": "ev_fcd81a98cbec7b63537e45cee4019d4488adf9d89db81160057c07579e463456",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-question",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-questionOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-questionGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-space",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-spaceOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-spaceGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    },
+    "mossliteral212": {
+      "evidence_id": "ev_6b45b24032c3667d79cedb18648904270a1f9b233abf80609a2d2d813e71dc97",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-star",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-starGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual*/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-question",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-questionOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-questionGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual?/sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-space",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        },
+        {
+          "key": "write-spaceOther",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/**)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual1/sample.txt",
+          "read": false,
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT208"
+        },
+        {
+          "key": "write-spaceGlob",
+          "permissions": {
+            "allow": [
+              "Write",
+              "Read",
+              "Bash"
+            ],
+            "deny": [
+              "Edit(/alias/*.txt)"
+            ]
+          },
+          "marker": "<tmp>/cwd/actual /sample.txt",
+          "read": false,
+          "errResult": true,
+          "code": 0,
+          "signal": null,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "key": "write-control",
+      "reqs": [
+        {
+          "skill": true,
+          "write": true,
+          "result": false
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        }
+      ],
+      "read": false,
+      "written": "TEXT208"
+    },
+    {
+      "key": "write-denied",
+      "reqs": [
+        {
+          "skill": true,
+          "write": true,
+          "result": false
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        }
+      ],
+      "read": false,
+      "errResult": true,
+      "written": null
+    },
+    {
+      "key": "bash-control",
+      "reqs": [
+        {
+          "skill": true,
+          "write": true,
+          "result": false
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        }
+      ],
+      "read": false,
+      "errResult": false,
+      "written": "TEXT208"
+    },
+    {
+      "key": "bash-denied",
+      "reqs": [
+        {
+          "skill": true,
+          "write": true,
+          "result": false
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        }
+      ],
+      "read": false,
+      "errResult": true,
+      "written": null
+    }
+  ]
+}
