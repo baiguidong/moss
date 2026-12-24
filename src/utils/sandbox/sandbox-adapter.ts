@@ -60,25 +60,8 @@ import {
   getClaudeTempDir,
   getCurrentSessionWorkspaceDirectories,
 } from '../permissions/filesystem.js'
-import type { PermissionRuleValue } from '../permissions/PermissionRule.js'
+import { parsePermissionRuleWithWildcard } from '../permissions/permissionRuleParser.js'
 import { ripgrepCommand } from '../ripgrep.js'
-
-// Local copies to avoid circular dependency
-// (permissions.ts imports SandboxManager, bashPermissions.ts imports permissions.ts)
-function permissionRuleValueFromString(
-  ruleString: string,
-): PermissionRuleValue {
-  const matches = ruleString.match(/^([^(]+)\(([^)]+)\)$/)
-  if (!matches) {
-    return { toolName: ruleString }
-  }
-  const toolName = matches[1]
-  const ruleContent = matches[2]
-  if (!toolName || !ruleContent) {
-    return { toolName: ruleString }
-  }
-  return { toolName, ruleContent }
-}
 
 function permissionRuleExtractPrefix(permissionRule: string): string | null {
   const match = permissionRule.match(/^(.+):\*$/)
@@ -191,7 +174,7 @@ export function convertToSandboxRuntimeConfig(
       allowedDomains.push(domain)
     }
     for (const ruleString of policySettings?.permissions?.allow || []) {
-      const rule = permissionRuleValueFromString(ruleString)
+      const rule = parsePermissionRuleWithWildcard(ruleString)
       if (
         rule.toolName === WEB_FETCH_TOOL_NAME &&
         rule.ruleContent?.startsWith('domain:')
@@ -204,7 +187,7 @@ export function convertToSandboxRuntimeConfig(
       allowedDomains.push(domain)
     }
     for (const ruleString of permissions.allow || []) {
-      const rule = permissionRuleValueFromString(ruleString)
+      const rule = parsePermissionRuleWithWildcard(ruleString)
       if (
         rule.toolName === WEB_FETCH_TOOL_NAME &&
         rule.ruleContent?.startsWith('domain:')
@@ -215,7 +198,7 @@ export function convertToSandboxRuntimeConfig(
   }
 
   for (const ruleString of permissions.deny || []) {
-    const rule = permissionRuleValueFromString(ruleString)
+    const rule = parsePermissionRuleWithWildcard(ruleString)
     if (
       rule.toolName === WEB_FETCH_TOOL_NAME &&
       rule.ruleContent?.startsWith('domain:')
@@ -313,7 +296,7 @@ export function convertToSandboxRuntimeConfig(
     // Extract filesystem paths from permission rules
     if (sourceSettings?.permissions) {
       for (const ruleString of sourceSettings.permissions.allow || []) {
-        const rule = permissionRuleValueFromString(ruleString)
+        const rule = parsePermissionRuleWithWildcard(ruleString)
         if (rule.toolName === FILE_EDIT_TOOL_NAME && rule.ruleContent) {
           allowWrite.push(
             resolvePathPatternForSandbox(rule.ruleContent, source),
@@ -322,7 +305,7 @@ export function convertToSandboxRuntimeConfig(
       }
 
       for (const ruleString of sourceSettings.permissions.deny || []) {
-        const rule = permissionRuleValueFromString(ruleString)
+        const rule = parsePermissionRuleWithWildcard(ruleString)
         if (rule.toolName === FILE_EDIT_TOOL_NAME && rule.ruleContent) {
           denyWrite.push(resolvePathPatternForSandbox(rule.ruleContent, source))
         }
@@ -658,7 +641,7 @@ function getLinuxGlobPatternWarnings(): string[] {
       ...(permissions.allow || []),
       ...(permissions.deny || []),
     ]) {
-      const rule = permissionRuleValueFromString(ruleString)
+      const rule = parsePermissionRuleWithWildcard(ruleString)
       if (
         (rule.toolName === FILE_EDIT_TOOL_NAME ||
           rule.toolName === FILE_READ_TOOL_NAME) &&

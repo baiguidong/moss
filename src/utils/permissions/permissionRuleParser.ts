@@ -59,10 +59,13 @@ export function escapeRuleContent(content: string): string {
  * unescapeRuleContent('echo "test\\\\nvalue"') // => 'echo "test\\nvalue"'
  */
 export function unescapeRuleContent(content: string): string {
+  return unescapeParentheses(content).replace(/\\\\/g, '\\')
+}
+
+function unescapeParentheses(content: string): string {
   return content
     .replace(/\\\(/g, '(') // Unescape opening parentheses
     .replace(/\\\)/g, ')') // Unescape closing parentheses
-    .replace(/\\\\/g, '\\') // Unescape backslashes last
 }
 
 /**
@@ -79,6 +82,15 @@ export function unescapeRuleContent(content: string): string {
  */
 export function permissionRuleValueFromString(
   ruleString: string,
+): PermissionRuleValue {
+  const rule = parsePermissionRuleWithWildcard(ruleString, false)
+  return rule.ruleContent === '*' ? { toolName: rule.toolName } : rule
+}
+
+// Sandbox paths need the literal '*' even when the permission is tool-wide.
+export function parsePermissionRuleWithWildcard(
+  ruleString: string,
+  windowsPaths = process.platform === 'win32',
 ): PermissionRuleValue {
   // Find the first unescaped opening parenthesis
   const openParenIndex = findFirstUnescapedChar(ruleString, '(')
@@ -108,14 +120,14 @@ export function permissionRuleValueFromString(
     return { toolName: normalizeLegacyToolName(ruleString) }
   }
 
-  // Empty content (e.g., "Bash()") or standalone wildcard (e.g., "Bash(*)")
-  // should be treated as just the tool name (tool-wide rule)
-  if (rawContent === '' || rawContent === '*') {
+  if (rawContent === '') {
     return { toolName: normalizeLegacyToolName(toolName) }
   }
 
-  // Unescape the content
-  const ruleContent = unescapeRuleContent(rawContent)
+  // Preserve literal double separators in Windows paths, especially UNC roots.
+  const ruleContent = windowsPaths && /^(?:[A-Za-z]:\\|~\\|\\(?![()!#]))/.test(rawContent)
+    ? unescapeParentheses(rawContent)
+    : unescapeRuleContent(rawContent)
   return { toolName: normalizeLegacyToolName(toolName), ruleContent }
 }
 
