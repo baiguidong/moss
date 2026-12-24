@@ -105,6 +105,7 @@ registerProcessOutputErrorHandlers();
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
+import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
@@ -1185,7 +1186,7 @@ async function readRemoteSessionMemoryForDesktop() { throw new Error('请在对�
 
 const sessionSaveNotices = createSessionSaveNotices(emitSessionMeta);
 const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hydratePersistedSessions,
-  selectHistory, trimHistories } = createSessionPersistence({
+  selectHistory, isSelectedHistory, trimHistories } = createSessionPersistence({
   statements: sessionStatements,
   onSaveState: sessionSaveNotices.onSaveState,
   sessions, subAgentSessions, DESKTOP_DATA_PATHS, sessionPaths,
@@ -1194,10 +1195,23 @@ const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hy
   keepHistory: record => hasSessionWork(record),
 });
 let lowMemorySamples = 0;
+function releaseIdleRuntime() {
+  if (appQuitting || lowMemorySamples < 2) return;
+  void sessionRuntimePool.sweep({
+    canRetireEarly: record => !appQuitting && lowMemorySamples >= 2 && !isSelectedHistory(record)
+      && !record.desktopSaveNotice && !record.transcriptSaveNotice && !hasLiveShell(record) && !hasSessionWork(record),
+  }).catch(error => mossLog('warn', 'runtime', 'Memory pressure sweep failed', { error: error.message }));
+}
 const historySweep = setInterval(() => {
   const lowMemory = os.freemem() < Math.min(os.totalmem() * 0.05, 512 * 1024 * 1024);
   lowMemorySamples = lowMemory ? lowMemorySamples + 1 : 0;
   trimHistories(lowMemorySamples >= 2);
+  if (isWebHost || lowMemorySamples < 2 || sessionRuntimePool.stats().runtimes <= 2) return;
+  if (process.platform !== 'darwin') return releaseIdleRuntime();
+  // macOS may retain a large file cache while pressure is still normal.
+  execFile('/usr/sbin/sysctl', ['-n', 'kern.memorystatus_vm_pressure_level'], { timeout: 1000 }, (error, value) => {
+    if (!error && Number(value) >= 2) releaseIdleRuntime();
+  });
 }, 30000);
 historySweep.unref();
 app.once('will-quit', () => clearInterval(historySweep));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { buildMainChatRenderMessagesFromHistory as render } from '@/lib/agent-transcript';
+import { buildMainChatRenderMessagesFromHistory as render, createStreamingTranscript } from '@/lib/agent-transcript';
 
 const user = (uuid: string) => ({ type: 'user', uuid, prompt: '继续' });
 const stream = (event: Record<string, unknown>) => ({ type: 'stream_event', event });
@@ -25,6 +25,44 @@ const startTool = (index: number, id: string) => stream({
 const completeTool = (id: string, input: Record<string, unknown>) => ({
   type: 'assistant',
   message: { content: [{ type: 'tool_use', id, name: 'Read', input }] },
+});
+
+it('reuses completed turns across interleaved tools and preserves each previous render', () => {
+  const incremental = createStreamingTranscript();
+  let events: any[] = [user('first'), completeTool('old', {}), toolResult('old'), result(), user('next')];
+  const initial = incremental(events);
+  const chunk = (index: number, partial_json: string) => stream({
+    type: 'content_block_delta', index, delta: { type: 'input_json_delta', partial_json },
+  });
+  for (const event of [
+    startMessage(), startTool(0, 'a'), startTool(1, 'b'),
+    chunk(1, '{"path":'), chunk(0, '{}'), chunk(1, '"b"}'),
+    completeTool('b', { path: 'b' }), stopBlock(1), completeTool('a', {}), stopBlock(0),
+    { type: 'tool_progress', tool_use_id: 'a', elapsed_time_seconds: 3 },
+    toolResult('b', true), toolResult('a'), startMessage(), startBlock(0, 'text'), delta(0, 'text', 'done'),
+  ]) {
+    const prior = incremental(events);
+    const snapshot = structuredClone(prior);
+    events = [...events, event];
+    const updated = incremental(events);
+    expect(updated).toEqual(render(events));
+    expect(updated[0]).toBe(prior[0]);
+    expect(prior).toEqual(snapshot);
+  }
+  expect(initial).toEqual(render(events.slice(0, 5)));
+});
+
+it('rebuilds previous tools for late results and discards their changes on rewind', () => {
+  const incremental = createStreamingTranscript();
+  const events = [user('first'), completeTool('old', {}), user('next')];
+  const previous = incremental(events);
+  const late = [...events, toolResult('old', true)];
+  expect(incremental(late)).toEqual(render(late));
+  expect(previous).toEqual(render(events));
+  const branch = [...events, startMessage(), startTool(0, 'fresh')];
+  expect(incremental(branch)).toEqual(render(branch));
+  const compacted = [...branch, { type: 'system', subtype: 'compact_boundary', uuid: 'c' }];
+  expect(incremental(compacted)).toEqual(render(compacted));
 });
 const toolResult = (id: string, isError = false) => ({
   type: 'user',

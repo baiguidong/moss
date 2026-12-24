@@ -648,6 +648,7 @@ export function createSessionPersistence({
 
   return {
     selectHistory,
+    isSelectedHistory: record => record.id === selectedId,
     trimHistories,
     persistSessionRecord,
     schedulePersistSession,

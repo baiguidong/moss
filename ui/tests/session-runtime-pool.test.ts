@@ -31,6 +31,43 @@ test('60 minute idle retirement preserves history, restores on demand, and track
   expect(f.pool.stats().runtimes).toBe(1);
 });
 
+test('pressure retires at most one eligible runtime and keeps two recent candidates warm', async () => {
+  const f = fixture();
+  const records = ['pinned', 'busy', 'failed', 'old', 'older', 'recent', 'latest'].map(f.record);
+  for (const r of records) { await f.open(r); f.advance(10); }
+  records[1].blocked = 'session-busy';
+  records[2].diskFailed = true;
+  const pressure = { canRetireEarly: (r: any) => r !== records[0] };
+  await f.pool.sweep(pressure);
+  expect(f.disposed).toEqual([]);
+  f.advance(5 * 60_000);
+  await f.pool.sweep();
+  expect(f.disposed).toEqual([]);
+  await f.pool.sweep(pressure);
+  expect(f.disposed).toEqual(['old']);
+  expect(f.saved.get('old')).toEqual(records[3].history);
+  await f.pool.sweep(pressure);
+  await f.pool.sweep(pressure);
+  expect(f.disposed).toEqual(['old', 'older']);
+  expect(records[2].runtime).not.toBeNull();
+  f.pool.stop();
+});
+
+test('opening a session during a pressure save prevents early disposal', async () => {
+  const entered = deferred(), finish = deferred();
+  let selected = '';
+  const f = fixture({ persist: async () => { entered.resolve(); await finish.promise; } });
+  for (const id of ['old', 'recent', 'latest']) { await f.open(f.record(id)); f.advance(100); }
+  f.advance(6 * 60_000);
+  const pending = f.pool.sweep({ canRetireEarly: (r: any) => r.id !== selected });
+  await entered.promise;
+  selected = 'old';
+  finish.resolve();
+  await pending;
+  expect(f.disposed).toEqual([]);
+  f.pool.stop();
+});
+
 test('50 conversations never retain more than 15 runtimes; capacity evicts the least recently used idle runtime', async () => {
   const f = fixture(), records = Array.from({ length: 50 }, (_, i) => f.record(String(i)));
   for (const record of records) { f.advance(100); await f.open(record); expect(f.pool.stats().runtimes).toBeLessThanOrEqual(15); }

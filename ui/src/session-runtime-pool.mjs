@@ -50,13 +50,14 @@ export class SessionRuntimePool {
     void pending.catch(() => {});
     return pending;
   }
-  async retire(record) {
+  async retire(record, stillEligible) {
     if (!record.runtime || this.reason(record)) return false;
     const runtime = record.runtime;
     const revision = this.state(record).revision;
     // A new request may arrive while persistence awaits disk; recheck before disposal.
     await this.persist(record);
-    if (runtime !== record.runtime || revision !== this.state(record).revision || this.reason(record)) return false;
+    if (this.stopped || runtime !== record.runtime || revision !== this.state(record).revision ||
+        this.reason(record) || (stillEligible && !stillEligible(record))) return false;
     await this.dispose(record);
     this.prune();
     this.log('retired', record);
@@ -134,14 +135,23 @@ export class SessionRuntimePool {
     this.serial = execution.catch(() => {});
     return operation;
   }
-  sweep() {
+  sweep({ canRetireEarly } = {}) {
     if (this.stopped || this.sweeping) return this.sweeping || Promise.resolve();
     this.sweeping = this.serial.then(async () => {
       if (this.stopped) return;
-      for (const record of this.candidates()) {
+      const candidates = this.candidates();
+      // Under sustained pressure retire at most one extra idle session per
+      // sweep. Leave the two most recently used candidates warm.
+      let early = canRetireEarly;
+      for (const [index, record] of candidates.entries()) {
+        if (this.stopped) break;
         const { sessionIdleMinutes, maxSessionRuntimes } = this.getPolicy();
-        if (this.now() - this.state(record).lastUsed < sessionIdleMinutes * 60_000 && this.stats().runtimes <= maxSessionRuntimes) continue;
-        try { await this.retire(record); } catch (error) { this.log('persist-failed', record, error); }
+        const idleMs = this.now() - this.state(record).lastUsed;
+        const normal = idleMs >= sessionIdleMinutes * 60_000 || this.stats().runtimes > maxSessionRuntimes;
+        if (!normal && (!early || index >= candidates.length - 2 || idleMs < 300_000 || !early(record))) continue;
+        try {
+          if (await this.retire(record, normal ? undefined : early)) early = undefined;
+        } catch (error) { this.log('persist-failed', record, error); }
       }
     }).finally(() => { this.sweeping = null; });
     this.serial = this.sweeping.catch(() => {});

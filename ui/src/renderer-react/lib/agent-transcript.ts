@@ -1220,6 +1220,10 @@ export function buildMainChatRenderMessagesFromHistory(
   history: AgentEvent[],
   onStreamingTail?: (index: number) => void,
 ): TranscriptRenderMessage[] {
+  return buildTranscriptRenderMessages(mainDisplayHistory(history), onStreamingTail);
+}
+
+function mainDisplayHistory(history: AgentEvent[]) {
   // The model receives prepared file/skill instructions. Display the original
   // user input and attachments from its Host receipt, without mutating JSONL.
   const supplements = new Map(history.filter(event => event.type === 'session_interaction' && event.kind === 'steer').map(event => [event.id, event]));
@@ -1229,8 +1233,7 @@ export function buildMainChatRenderMessagesFromHistory(
     return { ...event, prompt: receipt.prompt, files: receipt.details.files?.filter((file: any) => !file.resource).map((file: any) => file.path),
       resources: receipt.details.files?.flatMap((file: any) => file.resource ? [file.resource] : []) };
   });
-  const sanitized = sanitizeMainHistory(displayHistory);
-  return buildTranscriptRenderMessages(sanitized, onStreamingTail);
+  return sanitizeMainHistory(displayHistory);
 }
 
 export function isStreamingDelta(event: AgentEvent) {
@@ -1241,17 +1244,54 @@ export function isStreamingDelta(event: AgentEvent) {
       || (block.delta?.type === 'thinking_delta' && typeof block.delta.thinking === 'string'));
 }
 
-// Keep a single immutable render for this chat. Structural events and replaced
-// prefixes must go through the full parser (tool ownership, receipts, rewinds).
+type TurnPrefix = {
+  events: AgentEvent[];
+  items: TranscriptRenderMessage[];
+  nextId: number;
+  activeTurnId?: string;
+  timestamp: Date;
+  toolIds: Set<string>;
+  hasStreamIndexes: boolean;
+};
+
+// A late result or progress report can update an earlier tool in place. Only
+// replay the tail when all its writes belong to the current turn.
+function canReplayTurn(prefix: TurnPrefix, events: AgentEvent[]) {
+  if (!prefix.events.every((event, i) => event === events[i])) return false;
+  let staleIndexes = prefix.hasStreamIndexes;
+  for (let i = prefix.events.length; i < events.length; i++) {
+    const event = events[i];
+    if (event.type === 'stream_event') {
+      const block = event.event;
+      if (block?.type === 'message_start') staleIndexes = false;
+      const tool = block?.content_block;
+      if (staleIndexes || (tool?.type === 'tool_use' &&
+          prefix.toolIds.has(String(tool.id || tool.tool_use_id || tool.toolCallId || '').trim()))) return false;
+    } else if (event.type === 'tool_progress') {
+      if (prefix.toolIds.has(String(event.parent_tool_use_id || event.tool_use_id || '').trim())) return false;
+    } else if (event.type === 'user' || event.type === 'assistant') {
+      const blocks = event.message?.content;
+      if (event.isCompactSummary || (event.type === 'user' &&
+          (!Array.isArray(blocks) || !blocks.every((b: any) => b?.type === 'tool_result')))) return false;
+      if (Array.isArray(blocks) && blocks.some((b: any) => {
+        const id = b?.type === 'tool_result' ? b.tool_use_id : b?.id || b?.tool_use_id || b?.toolCallId;
+        return prefix.toolIds.has(String(id || '').trim());
+      })) return false;
+    } else return false;
+  }
+  return true;
+}
+
 export function createStreamingTranscript() {
   let previous: AgentEvent[] = [];
   let messages: TranscriptRenderMessage[] = [];
   let blockIndex: number | undefined;
+  let prefix: TurnPrefix | undefined;
   return (history: AgentEvent[]) => {
     const tail = messages.at(-1);
+    const appended = history.length > previous.length && previous.every((event, i) => history[i] === event);
     if (blockIndex !== undefined && (tail?.type === 'assistant_text' || tail?.type === 'thinking')
-        && tail.streaming && history.length > previous.length
-        && previous.every((event, i) => history[i] === event)) {
+        && tail.streaming && appended) {
       let content = tail.content;
       let i = previous.length;
       for (; i < history.length; i++) {
@@ -1270,7 +1310,16 @@ export function createStreamingTranscript() {
       }
     }
     blockIndex = undefined;
-    messages = buildMainChatRenderMessagesFromHistory(history, index => { blockIndex = index; });
+    const events = mainDisplayHistory(history);
+    const onTail = (index: number) => { blockIndex = index; };
+    if (appended && prefix && canReplayTurn(prefix, events)) {
+      messages = renderTranscript(events, onTail, prefix);
+    } else {
+      prefix = undefined;
+      messages = renderTranscript(events, onTail, undefined, snapshot => {
+        if (canReplayTurn(snapshot, events)) prefix = snapshot;
+      });
+    }
     previous = history;
     return messages;
   };
@@ -1280,21 +1329,32 @@ export function buildTranscriptRenderMessages(
   history: AgentEvent[],
   onStreamingTail?: (index: number) => void,
 ): TranscriptRenderMessage[] {
+  return renderTranscript(history, onStreamingTail);
+}
+
+function renderTranscript(
+  history: AgentEvent[],
+  onStreamingTail?: (index: number) => void,
+  prefix?: TurnPrefix,
+  capture?: (snapshot: TurnPrefix) => void,
+): TranscriptRenderMessage[] {
   const inputOwners = interactionTurnOwners(history);
   const compactions = buildCompactionRecords(history);
   const emittedCompactions = new Set<string>();
   const state: RenderBuilderState = {
-    items: [],
+    items: prefix ? prefix.items.slice() : [],
     currentAssistantTurn: null,
-    nextId: 0,
+    nextId: prefix?.nextId ?? 0,
     toolUsesById: new Map<string, ToolUseRenderMessage>(),
     toolUsesByIndex: new Map<number, ToolUseRenderMessage>(),
     textBlocksByIndex: new Map(),
-    activeTurnId: undefined,
+    activeTurnId: prefix?.activeTurnId,
   };
-  let previousTimestamp = new Date(0);
+  let previousTimestamp = prefix?.timestamp ?? new Date(0);
+  const boundary = capture ? history.findLastIndex(event => event.type === 'user' &&
+    !(Array.isArray(event.message?.content) && event.message.content.some((b: any) => b?.type === 'tool_result'))) : -1;
 
-  for (let index = 0; index < history.length; index += 1) {
+  for (let index = prefix?.events.length ?? 0; index < history.length; index += 1) {
     const event = history[index];
     if (isHiddenUserMetaEvent(event)) continue;
     const timestamp = safeDate(event?.timestamp, previousTimestamp);
@@ -1337,6 +1397,13 @@ export function buildTranscriptRenderMessages(
         : undefined);
       state.activeTurnId = turnId;
       addUserRenderMessage(state, timestamp, userText, userAttachments, turnId, sourceMessageId, event.visualizationAnnotation);
+      if (index === boundary && capture) {
+        capture({
+          events: history.slice(0, index + 1), items: state.items.slice(), timestamp,
+          activeTurnId: turnId, nextId: state.nextId, toolIds: new Set(state.toolUsesById.keys()),
+          hasStreamIndexes: state.textBlocksByIndex.size > 0 || state.toolUsesByIndex.size > 0,
+        });
+      }
       continue;
     }
 
