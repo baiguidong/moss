@@ -8,6 +8,7 @@ import { asSessionId } from '../../types/ids.js'
 import { runWithCwdOverride } from '../cwd.js'
 import { runWithSessionIdContext } from '../sessionIdContext.js'
 import { refreshSessionPermissions } from '../settings/applySettingsChange.js'
+import { getManagedFilePath, getManagedSettingsDropInDir } from '../settings/managedPath.js'
 import { getInitialSettings, updateSettingsForSource } from '../settings/settings.js'
 import { discardSessionSettingsCache, resetSettingsCache } from '../settings/settingsCache.js'
 import {
@@ -34,6 +35,44 @@ afterEach(async () => {
 })
 
 describe('workspace permission initialization', () => {
+  test('managed-only reload revokes temporary grants but preserves CLI and session restrictions', async () => {
+    const previous = getManagedFilePath.cache.get(undefined)
+    try {
+      getManagedFilePath.cache.set(undefined, tempRoot)
+      getManagedSettingsDropInDir.cache.clear?.()
+      const state = getDefaultAppState()
+      const deny = { cliArg: ['Edit'], session: ['WebFetch'] }
+      const ask = { cliArg: ['Read'], session: ['Grep'] }
+      let current: typeof state = {
+        ...state,
+        toolPermissionContext: {
+          ...state.toolPermissionContext,
+          alwaysAllowRules: { cliArg: ['Write'], session: ['Bash'] },
+          alwaysDenyRules: { ...deny, userSettings: ['Write'] },
+          alwaysAskRules: ask,
+        },
+      }
+      for (const tool of ['Glob', 'Bash']) {
+        await writeFile(join(tempRoot, 'managed-settings.json'), JSON.stringify({
+          allowManagedPermissionRulesOnly: true,
+          permissions: { deny: [tool] },
+        }))
+        resetSettingsCache()
+        const next = refreshSessionPermissions(current)
+        expect(next.toolPermissionContext.alwaysDenyRules).toMatchObject({
+          ...deny, userSettings: [], policySettings: [tool],
+        })
+        expect(next.toolPermissionContext.alwaysAskRules).toMatchObject(ask)
+        expect(next.toolPermissionContext.alwaysAllowRules).toMatchObject({ cliArg: [], session: [] })
+        current = next
+      }
+    } finally {
+      if (previous === undefined) getManagedFilePath.cache.delete(undefined)
+      else getManagedFilePath.cache.set(undefined, previous)
+      getManagedSettingsDropInDir.cache.clear?.()
+    }
+  })
+
   test('embedded refresh updates directory and deny together in just one session', async () => {
     const file = join(tempRoot, 'settings.json')
     await writeFile(file, '{}')
