@@ -1,0 +1,40 @@
+{
+  "issue": "CC-280-7ff5796f67",
+  "platform": "darwin arm64",
+  "cli": "2.1.346",
+  "runs": {
+    "official": {
+      "evidence_id": "ev_07de5618ea353280f71839565b2eda4ea5d066370278b8efc273e134ffe9e6ea",
+      "normalized_result": {"exit": {"code": 0}},
+      "scenarios": [
+        {"key": "acceptEdits-in", "mode": "acceptEdits", "real_landing": "inside", "expected": "write"},
+        {"key": "acceptEdits-out", "mode": "acceptEdits", "real_landing": "outside", "expected": "ask"},
+        {"key": "auto-out", "mode": "auto", "real_landing": "outside", "expected": "ask"},
+        {"key": "tool-wide-out", "mode": "default", "allow": ["Write"], "real_landing": "outside", "expected": "ask"},
+        {"key": "path-allow-out", "mode": "default", "allow": ["Write(<workspace>/alias/**)"], "real_landing": "outside", "expected": "ask"},
+        {"key": "deny-out", "mode": "default", "deny": ["Write(<workspace>/alias/**)"], "real_landing": "outside", "expected": "deny"},
+        {"key": "bypass-out", "mode": "bypassPermissions", "real_landing": "outside", "expected": "write"}
+      ]
+    },
+    "moss": {
+      "evidence_id": "ev_8c953ab0fa5c77020c444ecfd4a24c6db26432db0a9cec25e392bd8581d07c30",
+      "normalized_result": {"exit": {"code": 0}},
+      "scenarios": [
+        {"key": "acceptEdits-in", "mode": "acceptEdits", "real_landing": "inside", "expected": "write"},
+        {"key": "acceptEdits-out", "mode": "acceptEdits", "real_landing": "outside", "expected": "ask", "reason": "safetyCheck"},
+        {"key": "tool-wide-out", "mode": "default", "allow": ["Write"], "real_landing": "outside", "expected": "ask", "reason": "safetyCheck"},
+        {"key": "bypass-out", "mode": "bypassPermissions", "real_landing": "outside", "expected": "write"}
+      ],
+      "regression": {
+        "test": "src/utils/permissions/filesystemPathExplanation.test.ts",
+        "assertions": ["outside landing is named", "safetyCheck is returned", "write is not executed"]
+      }
+    }
+  },
+  "coverage": {
+    "desktop_cdp": false,
+    "windows_native": false,
+    "linux_native": false,
+    "notes": "Moss has no auto permission mode. Concurrent link replacement and native platform runs remain open."
+  }
+}
