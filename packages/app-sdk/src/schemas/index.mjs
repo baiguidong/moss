@@ -9,7 +9,7 @@ import manifestSchema from './app-manifest.schema.json' with { type: 'json' }
 import { getAppCategoryMinimumHostVersion } from '../categories.mjs'
 
 export const APP_MANIFEST_SCHEMA = manifestSchema
-export const APP_HOST_API_VERSION = '3.30.0'
+export const APP_HOST_API_VERSION = '3.31.0'
 
 const ajv = new Ajv2020({ allErrors: true, strict: false, removeAdditional: 'all' })
 const validateManifestSchema = ajv.compile(APP_MANIFEST_SCHEMA)
@@ -430,6 +430,9 @@ export function validateAppManifest(rawManifest, options = {}) {
   if (candidate.platforms && !semver.subset(candidate.hostApi, '>=3.3.0')) {
     throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'platforms requires hostApi >=3.3.0')
   }
+  if (candidate.pathDirectories && !semver.subset(candidate.hostApi, '>=3.31.0')) {
+    throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'pathDirectories requires hostApi >=3.31.0')
+  }
   if ((candidate.toolSelection !== undefined || candidate.contributes?.services?.length || candidate.contributes?.tools?.some(tool => tool.serviceId)) && !semver.subset(candidate.hostApi, '>=3.8.0')) {
     throw new AppServiceError(APP_ERROR_CODES.invalidManifest, 'App subservices require hostApi >=3.8.0')
   }
@@ -493,6 +496,7 @@ export function validateAppManifest(rawManifest, options = {}) {
     keywords: [...new Set((candidate.keywords || []).map(keyword => keyword.trim()))],
     icon: candidate.icon ? ensureSafeRelativePath(candidate.icon, 'icon') : '',
     hostApi: candidate.hostApi,
+    ...(candidate.pathDirectories ? { pathDirectories: candidate.pathDirectories.map(relative => ensureSafeRelativePath(relative, 'pathDirectories')) } : {}),
     ...(candidate.mcpApp ? { mcpApp: { config: ensureSafeRelativePath(candidate.mcpApp.config, 'mcpApp.config'), ...(candidate.mcpApp.runtime ? { runtime: candidate.mcpApp.runtime } : {}), ...(candidate.mcpApp.presentation ? { presentation: candidate.mcpApp.presentation } : {}) } } : {}),
     ...(candidate.platforms ? { platforms: [...candidate.platforms] } : {}),
     ...(candidate.toolSelection ? { toolSelection: candidate.toolSelection } : {}),

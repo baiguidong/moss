@@ -53,6 +53,38 @@ afterEach(async () => {
 })
 
 describe('App Runtime lifecycle', () => {
+  it('exposes an enabled App package directory to another App at process launch', async () => {
+    const runtime = await createRuntime('on-demand-single', {}, async (source) => {
+      const entry = path.join(source, 'dist/backend/main.mjs')
+      const script = await fs.readFile(entry, 'utf8')
+      await fs.writeFile(entry, script.replace('input: message.payload.input', 'input: process.env.PATH || process.env.Path'))
+    })
+    try {
+      const appId = 'fixture.dependencies'
+      const source = path.join(runtime.rootDir, 'dependency-source')
+      await fs.mkdir(path.join(source, 'bin'), { recursive: true })
+      await fs.writeFile(path.join(source, 'bin/published-tool'), '#!/bin/sh\n', { mode: 0o755 })
+      await fs.writeFile(path.join(source, 'SKILL.md'), 'Use the packaged tool.')
+      await fs.writeFile(path.join(source, 'app.moss.json'), JSON.stringify({
+        schemaVersion: 2, id: appId, version: '1.0.0', displayName: 'Fixture dependencies',
+        hostApi: '^3.31.0', pathDirectories: ['bin'], permissions: [],
+        contributes: { skills: [{ id: 'published-tool', title: 'Tool', description: 'A test tool', path: 'SKILL.md' }] },
+      }))
+      await writePackageChecksums(source)
+      await runtime.installFromDirectory(source)
+      const pkg = await runtime.getActivePackage(appId)
+      const directory = path.join(await fs.realpath(pkg.root), 'bin')
+      const consumer = 'fixture.on-demand-single'
+      const instance = defaultInstanceId(consumer)
+      const key = runtime.runtimeForInstance(consumer, instance).key
+      const readPath = async () => String((await runtime.invoke(consumer, instance, 'echo', null)).input).split(path.delimiter)
+      expect(await readPath()).toContain(directory)
+      await runtime.supervisor.stop(key)
+      await runtime.setAppEnabled(appId, false)
+      expect(await readPath()).not.toContain(directory)
+    } finally { await runtime.shutdown() }
+  })
+
   it('can defer a UI-only App and restore it from its installation record', async () => {
     const installed = await createRuntime('ui-only')
     const root = installed.rootDir

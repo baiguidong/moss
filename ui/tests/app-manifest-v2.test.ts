@@ -47,10 +47,22 @@ describe('App manifest V2', () => {
   })
 
   it('advertises Host API 3 and rejects unpublished older contracts', () => {
-    expect(APP_HOST_API_VERSION).toBe('3.30.0')
+    expect(APP_HOST_API_VERSION).toBe('3.31.0')
     expect(validateAppManifest(valid).hostApi).toBe('^3.0.0')
     expect(() => validateAppManifest({ ...valid, hostApi: '^2.9.0' })).toThrow(/Host API/)
-    expect(() => validateAppManifest({ ...valid, hostApi: '^3.31.0' })).toThrow(/Host API/)
+    expect(() => validateAppManifest({ ...valid, hostApi: '^3.32.0' })).toThrow(/Host API/)
+  })
+
+  it('validates package-local executable directories on Host API 3.31', () => {
+    const source = { ...valid, hostApi: '^3.31.0', pathDirectories: ['dist/bin'] }
+    expect(validateAppManifest(source).pathDirectories).toEqual(['dist/bin'])
+    expect(() => validateAppManifest({ ...source, hostApi: '^3.30.0' })).toThrow(/3.31.0/)
+    for (const directory of ['..', '../bin', '/bin']) {
+      expect(() => validateAppManifest({ ...source, pathDirectories: [directory] })).toThrow(/inside the App package/)
+    }
+    for (const directory of ['C:\\bin', 'bin;other', 'bin:other']) {
+      expect(() => validateAppManifest({ ...source, pathDirectories: [directory] })).toThrow()
+    }
   })
 
   it('loads standalone instruction skills and rejects empty or incompatible declarations', () => {

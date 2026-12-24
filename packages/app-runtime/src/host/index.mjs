@@ -13,6 +13,7 @@ import {
   resolveAppProtocols,
 } from '../../../app-sdk/src/index.mjs'
 import { AppActionBroker } from '../actions/index.mjs'
+import { resolveAppDependencies } from '../dependency-app.mjs'
 import { AppCapabilityBroker, APP_CAPABILITIES_PROTOCOL } from '../app-capabilities/index.mjs'
 import { AppToolScopeStore } from '../tool-scope/index.mjs'
 import { AppToolCallPolicyStore } from '../tool-call-policy/index.mjs'
@@ -262,6 +263,7 @@ export class AppRuntimeHost {
       onEvent: (event) => this.publishRuntimeEvent({ type: 'backend-event', ...event }, event.owner),
       onLog: (entry) => this.logs.append(entry).catch(() => {}),
       ...(options.processOptions || {}),
+      resolveDependencies: owner => this.withOwner(owner || this.defaultOwner, () => resolveAppDependencies(this)),
       onHostRequest: (request) => this.dispatchHostRequest(request),
       shouldRestartOnDemand: (definition) => this.canRecoverPendingRuntime(definition),
     })

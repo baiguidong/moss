@@ -365,6 +365,7 @@ import { createPresentationResolver } from './presentation/resource-resolver.mjs
 import { registerPresentationIpcHandlers } from './presentation/presentation-ipc.mjs';
 import { createTurnObservationService } from './workspace-versions/turn-observation-service.mjs';
 import { buildTerminalLaunch, registerTerminalIpc } from './terminal-service.mjs';
+import { dependencyPathEnv, resolveAppDependencies } from '../../packages/app-runtime/src/dependency-app.mjs';
 import {
   createRemoteSessionTaskSync,
 } from './session-tasks.mjs';
@@ -3401,6 +3402,7 @@ async function buildClaudeSessionConfig(cwd, sessionRecord, runtimeSystemPrompt,
       ? getSessionWorkspaceDirectories(sessionRecord)
       : [],
     environment: {
+      ...dependencyPathEnv(await resolveAppDependencies(appRuntime)),
       MOSS_TRACE_SCOPE: APP_TRACE_SCOPE,
       ...getConnectorCredentialEnv(getRuntimeSessionConnectorIds(sessionRecord)),
       ...connectorRuntimeCredentials,
@@ -8954,6 +8956,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         nodePath: managedRuntimes.node.installed ? managedRuntimes.node.path : null,
         pythonPath: managedRuntimes.python.installed ? managedRuntimes.python.path : null,
         mossHome: MOSS_HOME,
+        env: { ...process.env, ...dependencyPathEnv(await resolveAppDependencies(appRuntime)) },
       });
     };
   if (isWebHost) {

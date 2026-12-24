@@ -265,6 +265,11 @@ export async function validateAppPackage(packageRoot, options = {}) {
     }
   }
   await ensureDeclaredFile(root, manifest.backend?.entry, 'backend.entry')
+  for (const directory of manifest.pathDirectories || []) {
+    if (!files.some(file => path.posix.dirname(file.relativePath) === directory)) {
+      throw new AppServiceError(APP_ERROR_CODES.invalidPackage, `Missing files in declared PATH directory: ${directory}`)
+    }
+  }
   if (manifest.connectorApp) await readConnectorAppPackage(root, manifest)
   await ensureDeclaredFile(root, manifest.nativeAdapter?.entry, 'nativeAdapter.entry')
   for (const action of manifest.backend?.actions || []) {

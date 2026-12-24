@@ -22,17 +22,18 @@ import (
 )
 
 type appLaunch struct {
-	Restart    *appRestartSettings `json:"restart,omitempty"`
-	AppID      string              `json:"appId"`
-	ID         string              `json:"id"`
-	Version    string              `json:"version"`
-	Instance   string              `json:"instanceId"`
-	OwnerPID   uint32              `json:"ownerPid"`
-	Generation int                 `json:"generation"`
-	Token      string              `json:"launchToken"`
-	Package    string              `json:"packageRoot"`
-	Node       string              `json:"node"`
-	Data       string              `json:"dataDir"`
+	Restart         *appRestartSettings `json:"restart,omitempty"`
+	AppID           string              `json:"appId"`
+	ID              string              `json:"id"`
+	Version         string              `json:"version"`
+	Instance        string              `json:"instanceId"`
+	OwnerPID        uint32              `json:"ownerPid"`
+	Generation      int                 `json:"generation"`
+	Token           string              `json:"launchToken"`
+	Package         string              `json:"packageRoot"`
+	Node            string              `json:"node"`
+	Data            string              `json:"dataDir"`
+	PathDirectories []string            `json:"pathDirectories,omitempty"`
 }
 
 var errAppLayout = errors.New("unsupported App runtime layout")
@@ -124,6 +125,29 @@ func (s *service) appCommand(q appLaunch, endpoint string) (*exec.Cmd, error) {
 		if value, ok := os.LookupEnv(key); ok {
 			cmd.Env = append(cmd.Env, key+"="+value)
 		}
+	}
+	if len(q.PathDirectories) != 0 {
+		appsRoot, err := filepath.EvalSymlinks(filepath.Join(s.home, "apps"))
+		if err != nil {
+			return nil, errAppLayout
+		}
+		entries := filepath.SplitList(os.Getenv("PATH"))
+		for _, directory := range q.PathDirectories {
+			if !filepath.IsAbs(directory) || strings.ContainsRune(directory, filepath.ListSeparator) {
+				return nil, errors.New("invalid App PATH directory")
+			}
+			relative, err := filepath.Rel(appsRoot, directory)
+			parts := strings.Split(relative, string(filepath.Separator))
+			if err != nil || !filepath.IsLocal(relative) || len(parts) < 4 || !appIDPattern.MatchString(parts[0]) ||
+				parts[1] != "versions" || fullVersion(parts[2]) == "" {
+				return nil, errors.New("invalid App PATH directory")
+			}
+			resolved, err := filepath.EvalSymlinks(directory)
+			if err == nil && resolved == directory {
+				entries = append(entries, directory)
+			}
+		}
+		cmd.Env = append(cmd.Env, "PATH="+strings.Join(entries, string(filepath.ListSeparator)))
 	}
 	cmd.Env = append(cmd.Env, "NODE_ENV=production", "MOSS_APP_ID="+q.AppID, "MOSS_APP_VERSION="+q.Version, "MOSS_APP_INSTANCE_ID="+q.Instance, "MOSS_APP_DATA_DIR="+q.Data, fmt.Sprint("MOSS_APP_GENERATION=", q.Generation), "MOSS_APP_LAUNCH_TOKEN="+q.Token, "MOSS_HOSTD_APP_CHANNEL="+endpoint)
 	prepareAppTree(cmd)

@@ -18,6 +18,7 @@ import {
 import { redactAppValue } from '../logging/index.mjs'
 import { APP_CAPABILITIES_PROTOCOL, isCrossAppInvocation } from '../app-capabilities/index.mjs'
 import { AppProcessLeases } from './lease.mjs'
+import { dependencyPathEnv } from '../dependency-app.mjs'
 import { processTreeExists, readProcessInfo, signalProcessTree, waitForProcessTreeGone } from './process-info.mjs'
 import { createAppWatchdog } from './watchdog.mjs'
 
@@ -81,6 +82,7 @@ function canCompleteActivityAfterAction(hosted, protocol, method, input) {
 export class AppProcessSupervisor {
   constructor(options = {}) {
     this.launchApp = options.launchApp
+    this.resolveDependencies = options.resolveDependencies
     this.nodeArgs = options.nodeArgs || []
     this.nodeExecutable = options.nodeExecutable || process.env.MOSS_NODE_PATH || process.execPath
     this.handshakeTimeoutMs = options.handshakeTimeoutMs || 15_000
@@ -280,6 +282,7 @@ export class AppProcessSupervisor {
       if (this.shuttingDown || (options.expectedDefinition && this.definitions.get(key) !== options.expectedDefinition)) {
         throw new AppServiceError(APP_ERROR_CODES.staleGeneration, 'App runtime changed before recovery')
       }
+      const dependencies = await this.resolveDependencies?.(definition.owner)
       if (this.launchApp && this.nodeArgs.length === 0 && hosted.lease.native) {
         child = await this.launchApp({
           id: hosted.lease.marker.slice('--moss-app-process='.length), ownerPid: process.pid, appId: definition.appId,
@@ -287,11 +290,13 @@ export class AppProcessSupervisor {
           restart: { failures: hosted.failures, threshold: this.crashLoopThreshold, windowMs: this.crashLoopWindowMs,
             baseMs: this.restartBaseDelayMs, maxMs: this.maxRestartDelayMs },
           launchToken, packageRoot: definition.packageRoot, node: this.nodeExecutable, dataDir: definition.dataDir,
+          pathDirectories: dependencies,
         })
       }
       child ??= spawn(this.nodeExecutable, [...this.nodeArgs, '--import', bootstrapUrl, entryPath, hosted.lease.marker], {
         cwd: definition.packageRoot,
         env: minimalEnvironment({
+          ...dependencyPathEnv(dependencies),
           ...(this.nodeExecutable === process.execPath && process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
           MOSS_APP_ID: definition.appId,
           MOSS_APP_VERSION: definition.version,

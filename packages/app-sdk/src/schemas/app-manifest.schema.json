@@ -33,6 +33,13 @@
     }
   ],
   "properties": {
+    "pathDirectories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[^:;]+$" }
+    },
     "mcpApp": {
       "type": "object",
       "additionalProperties": false,

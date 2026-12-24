@@ -503,6 +503,8 @@ export function getAppCategoryMinimumHostVersion(value?: unknown): string
 export interface AppDiscovery { group: 'local' | 'online'; kind?: 'app' | 'tool'; capabilities?: Array<'mcp' | 'cli' | 'skills'>; authMethods?: Array<'none' | 'browser' | 'api-key' | 'credentials' | 'moss-session'> }
 
 export interface AppManifestV2 {
+  /** Package-relative directories appended to PATH at process launch. Requires Host API 3.31. */
+  pathDirectories?: string[]
   /** Display-only content for the Core information page; ignored by older hosts. */
   overview?: { description?: string; examples?: string[] }
   discovery?: AppDiscovery

@@ -101,6 +101,8 @@ Core 必须将运行产物、源码与安装回执一致提交和恢复。删除
 
 ## 进程与数据
 
+Host API 3.31 支持在 App Manifest 中声明 `"pathDirectories": ["dist/bin"]`。路径相对于 App 安装版本目录。Core 在启动同一用户的新会话、内置终端或 App Backend 时，将已启用 App 声明的目录追加到 PATH。切换版本、停用或卸载会影响之后启动的进程。
+
 同一个 App 最多运行一个 Backend 进程。重复启动会复用现有进程；重启和升级必须先结束旧进程，再启动新进程。
 
 `on-demand` Backend 在第一个 Action 时启动，无待处理 Action 后按空闲超时退出。`persistent` Backend
