@@ -1037,12 +1037,23 @@ export default function App() {
   React.useEffect(() => {
     if (!contextSessionId || !desktopSettings || contextAgentMode === 'remote-direct') return;
     let cancelled = false;
-    void window.agentDesktop.getModelContext({ sessionId: contextSessionId })
-      .catch(() => null)
-      .then((value) => {
-        if (!cancelled) setContextCapacity({ sessionId: contextSessionId, settings: desktopSettings, value });
-      });
-    return () => { cancelled = true; };
+    const run = () => {
+      if (cancelled) return;
+      void window.agentDesktop.getModelContext({ sessionId: contextSessionId })
+        .catch(() => null)
+        .then((value) => {
+          if (!cancelled) setContextCapacity({ sessionId: contextSessionId, settings: desktopSettings, value });
+        });
+    };
+    // Context capacity is secondary information. Let the session render and
+    // make the composer usable before importing the local runtime on a cold start.
+    const idle = window.requestIdleCallback?.(run, { timeout: 800 });
+    const timer = idle === undefined ? window.setTimeout(run, 400) : undefined;
+    return () => {
+      cancelled = true;
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, [contextSessionId, contextAgentMode, desktopSettings, activeDetail?.busy]);
 
   const contextUsage = React.useMemo(() => {
