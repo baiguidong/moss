@@ -91,7 +91,7 @@ export interface SidebarSession {
 export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
 
 export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron" | "drafts">;
-type SessionShelf = Extract<SessionGroupId, "apps" | "agent-mail" | "chat" | "cron" | "project">;
+type SessionShelf = Extract<SessionGroupId, "apps" | "chat" | "cron" | "project">;
 
 export function getSidebarMoreViews({
   agentMailEnabled,
@@ -471,9 +471,7 @@ export function AppSidebar({
   const filteredSessions = filterSidebarSessionsByQuery(historySessions, searchQuery).filter((session) => (
     session.sessionKind !== 'agent-mail' || agentMailEnabled
   ));
-  const sessionGroups = groupSidebarSessions(filteredSessions).filter((group) => (
-    group.id !== 'agent-mail' || agentMailEnabled
-  ));
+  const sessionGroups = groupSidebarSessions(filteredSessions);
   const activeGroup = sessionGroups.find((group) => group.id === sessionShelf);
   const shelfSessions = searchQuery.trim() ? filteredSessions : activeGroup?.sessions || [];
   const shelfNodes = groupSessionNodes(shelfSessions);
@@ -485,12 +483,13 @@ export function AppSidebar({
     agentMailEnabled,
   });
   const isMoreViewActive = activeView === 'embedded-app' || moreViews.some((view) => view === activeView);
-  const shelfItems: { id: SessionShelf; label: string; icon: LucideIcon; count: number }[] = [
+  const allShelfItems: { id: SessionShelf; label: string; icon: LucideIcon; count: number }[] = [
     { id: 'chat', label: '普通会话', icon: MessageSquareText, count: sessionGroups.find(group => group.id === 'chat')?.sessions.length || 0 },
-    { id: 'apps', label: 'App 会话', icon: Bot, count: sessionGroups.find(group => group.id === 'apps')?.sessions.length || 0 },
+    { id: 'apps', label: '功能会话', icon: Bot, count: sessionGroups.find(group => group.id === 'apps')?.sessions.length || 0 },
     { id: 'cron', label: '定时任务', icon: AlarmClock, count: sessionGroups.find(group => group.id === 'cron')?.sessions.length || 0 },
     { id: 'project', label: '项目会话', icon: FolderKanban, count: sessionGroups.find(group => group.id === 'project')?.sessions.length || 0 },
   ];
+  const shelfItems = allShelfItems.filter((item) => item.count > 0);
   const activeShelfLabel = shelfItems.find(item => item.id === sessionShelf)?.label || '会话';
   const activeShelfIcon = shelfItems.find(item => item.id === sessionShelf)?.icon || MessageSquareText;
   const orderedSessions = [
@@ -738,65 +737,69 @@ export function AppSidebar({
       </ScrollArea>
 
       <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2" : "px-3")}>
-        <div className={cn("mb-2 grid gap-0.5", collapsed ? "grid-cols-1 justify-items-center" : "grid-cols-4")}>
-          {shelfItems.map((item) => {
-            const ShelfIcon = item.icon;
-            const selected = sessionShelf === item.id && activeView === 'chat';
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={item.label}
-                title={`${item.label}${item.count > 0 ? ` · ${item.count}` : ''}`}
-                onClick={() => {
-                  setSessionShelf(item.id);
-                  if (activeView !== 'chat') onChangeView('chat');
-                }}
-                className={cn(
-                  "relative flex h-7 items-center justify-center rounded-lg text-sidebar-foreground/65 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground",
-                  collapsed ? "w-8" : "w-full",
-                  selected && "bg-sidebar-accent text-sidebar-foreground",
-                )}
-              >
-                <ShelfIcon className="h-4 w-4" />
-                {item.count > 0 && (
-                  <span className="pointer-events-none absolute right-1 top-0.5 min-w-3.5 rounded-full bg-sidebar-border/80 px-0.5 text-center text-[9px] font-medium leading-3 text-sidebar-foreground/75">
-                    {item.count > 99 ? '99+' : item.count}
+        {shelfItems.length > 0 && <div className="border-b border-sidebar-border/80 pb-2">
+          <div className={cn("grid gap-0.5", collapsed ? "grid-cols-1 justify-items-center" : "grid-cols-4")}>
+            {shelfItems.map((item) => {
+              const ShelfIcon = item.icon;
+              const selected = sessionShelf === item.id && activeView === 'chat';
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-label={item.label}
+                  title={`${item.label}${item.count > 0 ? ` · ${item.count}` : ''}`}
+                  onClick={() => {
+                    setSessionShelf(item.id);
+                    if (activeView !== 'chat') onChangeView('chat');
+                  }}
+                  className={cn(
+                    "relative flex h-7 items-center justify-center rounded-lg border border-sidebar-border/60 bg-sidebar-accent/25 text-sidebar-foreground/70 shadow-sm transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                    collapsed ? "w-8" : "w-full",
+                    selected && "border-primary/35 bg-primary/10 text-primary",
+                  )}
+                >
+                  <ShelfIcon className="h-4 w-4" />
+                  {item.count > 0 && (
+                    <span className="pointer-events-none absolute right-1 top-0.5 min-w-3.5 rounded-full bg-sidebar-border/80 px-0.5 text-center text-[9px] font-medium leading-3 text-sidebar-foreground/75">
+                      {item.count > 99 ? '99+' : item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>}
+        <div className={cn(shelfItems.length > 0 && "mt-2")}>
+          {typeof window !== 'undefined' && window.mossWeb ? (
+            <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
+          ) : (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button ref={accountTrigger} type="button" className={cn("flex h-10 w-full items-center gap-2 rounded-xl px-1.5 text-left text-xs hover:bg-sidebar-accent", collapsed && "h-8 w-8 justify-center p-0 mx-auto")} aria-label="个人中心" title="个人中心">
+                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent"><UserRound className="h-4 w-4" /><span className={cn('absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 border-sidebar', serverAccount ? 'bg-emerald-500' : 'bg-muted-foreground/45')} aria-hidden="true" /></span>
+                  {!collapsed && <><span className="min-w-0 flex-1 truncate" title={serverAccount?.userName || serverAccount?.userEmail || '个人中心'}>{serverAccount?.userName || serverAccount?.userEmail || '个人中心'}</span><ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" /></>}
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent side="top" align="start" sideOffset={8} className="w-(--radix-dropdown-menu-trigger-width) min-w-44">
+                <DropdownMenuLabel className="space-y-1 text-xs">
+                  <span role="status" className="block truncate text-sm font-medium" title={serverAccount?.userName || serverAccount?.userEmail || '个人中心'}>
+                    {serverAccount?.userName || serverAccount?.userEmail || '个人中心'}<span className="font-normal text-muted-foreground"> {serverAccount ? '已连接' : serverAuthState === 'loading' ? '正在登录 Moss Server…' : serverConfigured ? 'Moss Server 已配置，尚未登录' : '登录以连接你的云电脑'}</span>
                   </span>
-                )}
-              </button>
-            );
-          })}
+                  {serverAuthError ? <span className="block pt-1 font-normal text-destructive">{serverAuthError}</span> : null}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => onChangeView('settings')}><Settings className="h-4 w-4" />设置</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => onChangeView('about')}><Info className="h-4 w-4" />关于</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setDownloadsOpen(true)}><Smartphone className="h-4 w-4" />下载 Android 客户端</DropdownMenuItem>
+                {serverAccount ? <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLogoutServer?.()}>
+                  <LogOut className="h-4 w-4" />{serverAuthState === 'loading' ? '正在退出 Moss Server…' : '退出登录'}
+                </DropdownMenuItem> : <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLoginServer?.()}>
+                  <LogIn className="h-4 w-4" />{serverAuthState === 'loading' ? '正在登录 Moss Server…' : '登录 Moss Server'}
+                </DropdownMenuItem>}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
-        {typeof window !== 'undefined' && window.mossWeb ? (
-          <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
-        ) : (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button ref={accountTrigger} type="button" className={cn("flex h-10 w-full items-center gap-2 rounded-xl px-1.5 text-left text-xs hover:bg-sidebar-accent", collapsed && "h-8 w-8 justify-center p-0 mx-auto")} aria-label="个人中心" title="个人中心">
-                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent"><UserRound className="h-4 w-4" /><span className={cn('absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 border-sidebar', serverAccount ? 'bg-emerald-500' : 'bg-muted-foreground/45')} aria-hidden="true" /></span>
-                {!collapsed && <><span className="min-w-0 flex-1 truncate" title={serverAccount?.userName || serverAccount?.userEmail || '个人中心'}>{serverAccount?.userName || serverAccount?.userEmail || '个人中心'}</span><ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" /></>}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="start" sideOffset={8} className="w-(--radix-dropdown-menu-trigger-width) min-w-44">
-              <DropdownMenuLabel className="space-y-1 text-xs">
-                <span role="status" className="block truncate text-sm font-medium" title={serverAccount?.userName || serverAccount?.userEmail || '个人中心'}>
-                  {serverAccount?.userName || serverAccount?.userEmail || '个人中心'}<span className="font-normal text-muted-foreground"> {serverAccount ? '已连接' : serverAuthState === 'loading' ? '正在登录 Moss Server…' : serverConfigured ? 'Moss Server 已配置，尚未登录' : '登录以连接你的云电脑'}</span>
-                </span>
-                {serverAuthError ? <span className="block pt-1 font-normal text-destructive">{serverAuthError}</span> : null}
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => onChangeView('settings')}><Settings className="h-4 w-4" />设置</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => onChangeView('about')}><Info className="h-4 w-4" />关于</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => setDownloadsOpen(true)}><Smartphone className="h-4 w-4" />下载 Android 客户端</DropdownMenuItem>
-              {serverAccount ? <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLogoutServer?.()}>
-                <LogOut className="h-4 w-4" />{serverAuthState === 'loading' ? '正在退出 Moss Server…' : '退出登录'}
-              </DropdownMenuItem> : <DropdownMenuItem disabled={serverAuthState === 'loading'} onSelect={() => void onLoginServer?.()}>
-                <LogIn className="h-4 w-4" />{serverAuthState === 'loading' ? '正在登录 Moss Server…' : '登录 Moss Server'}
-              </DropdownMenuItem>}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
         {downloadsOpen && <ClientDownloads androidOnly openDownload={window.agentDesktop.shell.openExternal} onClose={() => {
           setDownloadsOpen(false);
           accountTrigger.current?.focus();

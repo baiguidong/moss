@@ -1,4 +1,4 @@
-export type SessionGroupId = 'apps' | 'agent-mail' | 'chat' | 'cron' | 'project';
+export type SessionGroupId = 'apps' | 'chat' | 'cron' | 'project';
 
 export type GroupableSession = {
   id: string;
@@ -88,19 +88,12 @@ export function groupSidebarSessions<T extends GroupableSession>(sessions: T[]):
   return [
     {
       id: 'apps' as const,
-      label: 'App 会话',
+      label: '功能会话',
       sessions: prioritizePinned(sessions.filter(
         (session) => {
           const root = groupSession(session);
-          return root.sessionKind !== 'cron' && isAppSession(root);
+          return root.sessionKind !== 'cron' && (root.sessionKind === 'agent-mail' || isAppSession(root));
         },
-      )),
-    },
-    {
-      id: 'agent-mail' as const,
-      label: '协作邮箱',
-      sessions: prioritizePinned(sessions.filter(
-        (session) => groupSession(session).sessionKind === 'agent-mail',
       )),
     },
     {

@@ -33,13 +33,12 @@ describe('sidebar session groups', () => {
     ]);
 
     expect(groups.map((group) => [group.id, group.sessions.map((session) => session.id)])).toEqual([
-      ['apps', ['app']],
-      ['agent-mail', ['mail']],
+      ['apps', ['app', 'mail']],
       ['chat', ['normal']],
       ['cron', ['cron', 'project-cron']],
       ['project', ['project']],
     ]);
-    expect(groups.find((group) => group.id === 'agent-mail')?.label).toBe('协作邮箱');
+    expect(groups.find((group) => group.id === 'apps')?.label).toBe('功能会话');
   });
 
   it('keeps pinned sessions first within their own group', () => {

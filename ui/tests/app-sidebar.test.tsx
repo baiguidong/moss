@@ -90,10 +90,23 @@ describe('app sidebar more menu', () => {
   });
 
   test('keeps fixed top navigation and a compact category shelf', () => {
-    const html = renderSidebar({ agentMailEnabled: true });
+    const html = renderSidebar({
+      agentMailEnabled: true,
+      sessions: [
+        { id: 'normal', title: '普通', preview: '', time: '', workspaceLabel: '', busy: false },
+        { id: 'app', title: '功能', preview: '', time: '', workspaceLabel: '', busy: false, originChannel: 'app:test' },
+        { id: 'cron', title: '任务', preview: '', time: '', workspaceLabel: '', busy: false, sessionKind: 'cron' },
+        { id: 'project', title: '项目', preview: '', time: '', workspaceLabel: '', busy: false, projectId: 'project-1' },
+      ],
+    });
     expect(html).toContain('title="更多"');
     expect(html).toContain('aria-label="定时任务"');
     expect(html).toContain('aria-label="项目会话"');
+    const empty = renderSidebar();
+    expect(empty).not.toContain('aria-label="普通会话"');
+    expect(empty).not.toContain('aria-label="功能会话"');
+    expect(empty).not.toContain('aria-label="定时任务"');
+    expect(empty).not.toContain('aria-label="项目会话"');
     expect(html).not.toContain('title="资料库"');
     expect(html).not.toContain('title="协作邮箱"');
     expect(html).not.toContain('title="即时消息"');
@@ -119,6 +132,10 @@ describe('app sidebar more menu', () => {
       sessionKind: 'agent-mail',
     };
     expect(renderSidebar({ sessions: [mailSession] })).not.toContain('邮件处理会话');
+    expect(renderSidebar({
+      agentMailEnabled: true,
+      sessions: [mailSession],
+    })).toContain('aria-label="功能会话"');
     expect(renderSidebar({
       agentMailEnabled: true,
       sessions: [mailSession],
@@ -318,7 +335,7 @@ describe('app sidebar session controls', () => {
     expect(html).not.toContain('定时标题');
     expect(html).not.toContain('项目标题');
     expect(html).not.toContain('普通会话</div>');
-    expect(html).toContain('aria-label="App 会话"');
+    expect(html).toContain('aria-label="功能会话"');
     expect(html).toContain('aria-label="定时任务"');
     expect(html).toContain('aria-label="项目会话"');
   });
