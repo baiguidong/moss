@@ -1056,18 +1056,30 @@ export default function App() {
     };
   }, [contextSessionId, contextAgentMode, desktopSettings, activeDetail?.busy]);
 
+  // Usage details are secondary to streaming text. Defer the history snapshot
+  // used by these full-history folds so a large transcript cannot block the
+  // urgent render on every streamed event.
+  const metricsSnapshot = React.useMemo(
+    () => ({ sessionId: activeDetail?.id, history: activeDetail?.history }),
+    [activeDetail?.id, activeDetail?.history],
+  );
+  const deferredMetricsSnapshot = React.useDeferredValue(metricsSnapshot);
+  const metricsHistory = deferredMetricsSnapshot.sessionId === activeDetail?.id
+    ? deferredMetricsSnapshot.history
+    : activeDetail?.history;
+
   const contextUsage = React.useMemo(() => {
     const remote = contextAgentMode === 'remote-direct';
     const resolved = contextCapacity?.sessionId === contextSessionId && contextCapacity?.settings === desktopSettings;
     return deriveContextUsage(
-      activeDetail?.history,
-      remote ? getRemoteModelContext(activeDetail?.history) : resolved ? contextCapacity!.value : null,
+      metricsHistory,
+      remote ? getRemoteModelContext(metricsHistory) : resolved ? contextCapacity!.value : null,
       !remote && !resolved,
     );
-  }, [activeDetail?.history, contextSessionId, contextAgentMode, contextCapacity, desktopSettings]);
+  }, [metricsHistory, contextSessionId, contextAgentMode, contextCapacity, desktopSettings]);
 
   const sessionUsage = React.useMemo(() => {
-    const history = activeDetail?.history;
+    const history = metricsHistory;
     if (!Array.isArray(history)) return null;
     const info = buildSessionInfo(history);
     const totals = info.historyUsage?.totals;
@@ -1082,7 +1094,7 @@ export default function App() {
       toolErrors: info.tools.error,
       toolUnknown: info.tools.unknown,
     };
-  }, [activeDetail?.history]);
+  }, [metricsHistory]);
 
   // Cumulative output tokens produced since the last human prompt — mirrors the
   // REPL's live "↓ N tokens" counter shown while a turn is in flight.
