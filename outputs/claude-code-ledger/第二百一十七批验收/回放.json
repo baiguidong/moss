@@ -1,0 +1,49 @@
+{
+  "issue": "CC-290-11174a906c",
+  "version": "2.1.290",
+  "platform": "darwin arm64",
+  "product_commit": "c6e5af28",
+  "official": {
+    "version": "2.1.346",
+    "evidence_id": "ev_c41dfde9b6da391c3eabd8dccde707071130322b076695a0c20cfa4f4562e1b4",
+    "requests": 2,
+    "result": "RACE_DONE",
+    "image_first_pixel": [0, 220, 0],
+    "link_after": "outside/outside.png",
+    "conclusion": "approved image bytes remained green after the link was replaced"
+  },
+  "old_moss": {
+    "build": "tmp/b216/old/bin/cli.js",
+    "evidence_id": "ev_0c9af47b5336abe6ada74663f8fb9af4187255d34bef8de4353f8ef41604d2f4",
+    "requests": 2,
+    "result": "RACE_DONE",
+    "image_first_pixel": [0, 220, 0],
+    "link_after": "outside/outside.png",
+    "conclusion": "single replay did not win the race; repeated pre-fix replay had an external-image sample"
+  },
+  "moss_current": {
+    "evidence_id": "ev_9826973a6aaaa23fe03cd4ffd6a0165f8625e10a2e0d15da8ef28408cf79bc61",
+    "requests": 2,
+    "result": "RACE_DONE",
+    "image_first_pixel": [0, 220, 0],
+    "link_after": "outside/outside.png",
+    "conclusion": "approved image bytes remained green after the link was replaced"
+  },
+  "electron_cdp": {
+    "subject": "moss-electron-cdp",
+    "requests": 2,
+    "result": "ELECTRON_IMAGE_DONE",
+    "image_blocks": 1,
+    "image_first_pixel": [0, 220, 0],
+    "environment": "isolated real Electron, macOS arm64, local model gateway"
+  },
+  "unit_tests": {
+    "targeted": { "pass": 17, "fail": 0, "assertions": 66 },
+    "core": { "pass": 1149, "skip": 2, "fail": 0, "assertions": 5615 }
+  },
+  "platform_gaps": {
+    "windows": "需单验",
+    "linux": "共享回归，未做原生验收",
+    "official_2_1_289": "binary missing at /tmp/claude346/native289/claude"
+  }
+}
