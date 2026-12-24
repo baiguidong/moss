@@ -7,10 +7,7 @@ import type {
 } from '../../types/permissions.js'
 import { logForDebugging } from '../debug.js'
 import type { EditableSettingSource } from '../settings/constants.js'
-import {
-  getSettingsForSource,
-  updateSettingsForSource,
-} from '../settings/settings.js'
+import { updateSettingsForSource } from '../settings/settings.js'
 import { jsonStringify } from '../slowOperations.js'
 import { toPosixPath } from './filesystem.js'
 import type { PermissionRuleValue } from './PermissionRule.js'
@@ -22,7 +19,7 @@ import {
   permissionRuleValueFromString,
   permissionRuleValueToString,
 } from './permissionRuleParser.js'
-import { addPermissionRulesToSettings } from './permissionsLoader.js'
+import { addPermissionRulesToSettings, updatePermissionList } from './permissionsLoader.js'
 
 // Re-export for backwards compatibility
 export type { AdditionalWorkingDirectory, WorkingDirectorySource }
@@ -245,51 +242,24 @@ export function persistPermissionUpdate(update: PermissionUpdate): void {
       logForDebugging(
         `Persisting ${update.directories.length} director${update.directories.length === 1 ? 'y' : 'ies'} to ${update.destination}`,
       )
-      const existingSettings = getSettingsForSource(update.destination)
-      const existingDirs =
-        existingSettings?.permissions?.additionalDirectories || []
-
-      // Add new directories, avoiding duplicates
-      const dirsToAdd = update.directories.filter(
-        dir => !existingDirs.includes(dir),
-      )
-
-      if (dirsToAdd.length > 0) {
-        const updatedDirs = [...existingDirs, ...dirsToAdd]
-        updateSettingsForSource(update.destination, {
-          permissions: {
-            additionalDirectories: updatedDirs,
-          },
-        })
-      }
+      updatePermissionList(update.destination, 'additionalDirectories', existing => {
+        const additions = update.directories.filter(dir => !existing.includes(dir))
+        return additions.length ? [...existing, ...additions] : null
+      })
       break
     }
 
     case 'removeRules': {
-      // Handle rule removal
       logForDebugging(
         `Removing ${update.rules.length} ${update.behavior} rule(s) from ${update.destination}`,
       )
-      const existingSettings = getSettingsForSource(update.destination)
-      const existingPermissions = existingSettings?.permissions || {}
-      const existingRules = existingPermissions[update.behavior] || []
-
-      // Convert rules to normalized strings for comparison
-      // Normalize via parse→serialize roundtrip so "Bash(*)" and "Bash" match
-      const rulesToRemove = new Set(
-        update.rules.map(permissionRuleValueToString),
-      )
-      const filteredRules = existingRules.filter(rule => {
-        const normalized = permissionRuleValueToString(
-          permissionRuleValueFromString(rule),
-        )
-        return !rulesToRemove.has(normalized)
-      })
-
-      updateSettingsForSource(update.destination, {
-        permissions: {
-          [update.behavior]: filteredRules,
-        },
+      const rulesToRemove = new Set(update.rules.map(permissionRuleValueToString))
+      updatePermissionList(update.destination, update.behavior, existing => {
+        const filtered = existing.filter(rule => {
+          const normalized = permissionRuleValueToString(permissionRuleValueFromString(rule))
+          return !rulesToRemove.has(normalized)
+        })
+        return filtered.length === existing.length ? null : filtered
       })
       break
     }
@@ -298,18 +268,10 @@ export function persistPermissionUpdate(update: PermissionUpdate): void {
       logForDebugging(
         `Removing ${update.directories.length} director${update.directories.length === 1 ? 'y' : 'ies'} from ${update.destination}`,
       )
-      const existingSettings = getSettingsForSource(update.destination)
-      const existingDirs =
-        existingSettings?.permissions?.additionalDirectories || []
-
-      // Remove specified directories
       const dirsToRemove = new Set(update.directories)
-      const filteredDirs = existingDirs.filter(dir => !dirsToRemove.has(dir))
-
-      updateSettingsForSource(update.destination, {
-        permissions: {
-          additionalDirectories: filteredDirs,
-        },
+      updatePermissionList(update.destination, 'additionalDirectories', existing => {
+        const filtered = existing.filter(dir => !dirsToRemove.has(dir))
+        return filtered.length === existing.length ? null : filtered
       })
       break
     }

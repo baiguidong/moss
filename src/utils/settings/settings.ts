@@ -37,6 +37,7 @@ import {
   getCachedSettingsForSource,
   getPluginSettingsBase,
   getSessionSettingsCache,
+  resetCurrentSessionSettingsCache,
   resetSettingsCache,
   setCachedParsedFile,
   setCachedSettingsForSource,
@@ -203,7 +204,11 @@ export function parseSettingsFile(path: string, source?: 'policySettings'): {
 
 export const MAX_SETTINGS_FILE_BYTES = 2 * 1024 * 1024
 
-function parseSettingsFileUncached(path: string, source?: 'policySettings'): {
+function parseSettingsFileUncached(
+  path: string,
+  source?: 'policySettings',
+  emptyFallback?: SettingsJson | null,
+): {
   settings: SettingsJson | null
   errors: ValidationError[]
 } {
@@ -212,7 +217,7 @@ function parseSettingsFileUncached(path: string, source?: 'policySettings'): {
     const content = readFileSync(resolvedPath, MAX_SETTINGS_FILE_BYTES)
 
     if (content.trim() === '') {
-      return { settings: {}, errors: [] }
+      return { settings: emptyFallback ? clone(emptyFallback) : {}, errors: [] }
     }
 
     const { data, warnings: depthWarnings } = copySettingsForLoad(
@@ -433,6 +438,8 @@ export function getPolicySettingsOrigin():
 
 /**
  * Merges `settings` into the existing settings for `source` using lodash mergeWith.
+ * Incremental edits can derive a patch from the latest disk contents. The
+ * callback may see raw fields on validation failure. Return null to skip writing.
  *
  * To delete a key from a record field (e.g. enabledPlugins, extraKnownMarketplaces),
  * set it to `undefined` — do NOT use `delete`. mergeWith only detects deletion when
@@ -440,7 +447,7 @@ export function getPolicySettingsOrigin():
  */
 export function updateSettingsForSource(
   source: EditableSettingSource,
-  settings: SettingsJson,
+  settings: SettingsJson | ((current: SettingsJson) => SettingsJson | null),
   options: { replace?: boolean } = {},
 ): { error: Error | null } {
   if (
@@ -463,7 +470,11 @@ export function updateSettingsForSource(
     // cache — mergeWith below mutates its target (including nested refs),
     // and mutating the cached object would leak unpersisted state if the
     // write fails before resetSettingsCache().
-    const parsed = parseSettingsFileUncached(filePath)
+    // A temporarily empty file can be mid-save. A deleted file starts fresh.
+    const emptyFallback = typeof settings === 'function'
+      ? getCachedParsedFile(filePath)?.settings
+      : undefined
+    const parsed = parseSettingsFileUncached(filePath, undefined, emptyFallback)
     let existingSettings = parsed.errors.some(issue => issue.preserveOnWrite)
       ? null
       : parsed.settings
@@ -499,9 +510,17 @@ export function updateSettingsForSource(
       }
     }
 
-    const updatedSettings = options.replace ? settings : mergeWith(
+    const patch = typeof settings === 'function'
+      ? settings(existingSettings ?? {})
+      : settings
+    if (patch === null) {
+      // We observed the latest file but didn't publish a change to other sessions.
+      resetCurrentSessionSettingsCache()
+      return { error: null }
+    }
+    const updatedSettings = options.replace ? patch : mergeWith(
       existingSettings || {},
-      settings,
+      patch,
       (
         _objValue: unknown,
         srcValue: unknown,

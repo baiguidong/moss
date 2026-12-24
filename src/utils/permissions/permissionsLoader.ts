@@ -1,14 +1,9 @@
-import { readFileSync } from '../fileRead.js'
-import { getFsImplementation, safeResolvePath } from '../fsOperations.js'
-import { safeParseJSON } from '../json.js'
-import { logError } from '../log.js'
 import {
   type EditableSettingSource,
   getEnabledSettingSources,
   type SettingSource,
 } from '../settings/constants.js'
 import {
-  getSettingsFilePathForSource,
   getSettingsForSource,
   updateSettingsForSource,
 } from '../settings/settings.js'
@@ -48,39 +43,6 @@ const SUPPORTED_RULE_BEHAVIORS = [
   'deny',
   'ask',
 ] as const satisfies PermissionBehavior[]
-
-/**
- * Lenient version of getSettingsForSource that doesn't fail on ANY validation errors.
- * Simply parses the JSON and returns it as-is without schema validation.
- *
- * Used when loading settings to append new rules (avoids losing existing rules
- * due to validation failures in unrelated fields like hooks).
- *
- * FOR EDITING ONLY - do not use this for reading settings for execution.
- */
-function getSettingsForSourceLenient_FOR_EDITING_ONLY_NOT_FOR_READING(
-  source: SettingSource,
-): SettingsJson | null {
-  const filePath = getSettingsFilePathForSource(source)
-  if (!filePath) {
-    return null
-  }
-
-  try {
-    const { resolvedPath } = safeResolvePath(getFsImplementation(), filePath)
-    const content = readFileSync(resolvedPath)
-    if (content.trim() === '') {
-      return {}
-    }
-
-    const data = safeParseJSON(content, false)
-    // Return raw parsed JSON without validation to preserve all existing settings
-    // This is safe because we're only using this for reading/appending, not for execution
-    return data && typeof data === 'object' ? (data as SettingsJson) : null
-  } catch {
-    return null
-  }
-}
 
 /**
  * Converts permissions JSON to an array of PermissionRule objects
@@ -158,7 +120,7 @@ const EDITABLE_SOURCES: EditableSettingSource[] = [
 /**
  * Deletes a rule from the project permissions file
  * @param rule The rule to delete
- * @returns Promise resolving to a boolean indicating success
+ * @returns Whether a matching rule was removed.
  */
 export function deletePermissionRuleFromSettings(
   rule: PermissionRuleFromEditableSettings,
@@ -169,62 +131,54 @@ export function deletePermissionRuleFromSettings(
   }
 
   const ruleString = permissionRuleValueToString(rule.ruleValue)
-  const settingsData = getSettingsForSource(rule.source)
-
-  // If there's no settings data or permissions, nothing to do
-  if (!settingsData || !settingsData.permissions) {
-    return false
-  }
-
-  const behaviorArray = settingsData.permissions[rule.ruleBehavior]
-  if (!behaviorArray) {
-    return false
-  }
-
-  // Normalize raw settings entries via roundtrip parse→serialize so legacy
-  // names (e.g. "KillShell") match their canonical form ("TaskStop").
-  const normalizeEntry = (raw: string): string =>
-    permissionRuleValueToString(permissionRuleValueFromString(raw))
-
-  if (!behaviorArray.some(raw => normalizeEntry(raw) === ruleString)) {
-    return false
-  }
-
-  try {
-    // Keep a copy of the original permissions data to preserve unrecognized keys
-    const updatedSettingsData = {
-      ...settingsData,
-      permissions: {
-        ...settingsData.permissions,
-        [rule.ruleBehavior]: behaviorArray.filter(
-          raw => normalizeEntry(raw) !== ruleString,
-        ),
-      },
-    }
-
-    const { error } = updateSettingsForSource(rule.source, updatedSettingsData)
-    if (error) {
-      // Error already logged inside updateSettingsForSource
-      return false
-    }
-
-    return true
-  } catch (error) {
-    logError(error)
-    return false
-  }
+  const result = updatePermissionList(rule.source, rule.ruleBehavior, entries => {
+    const remaining = entries.filter(raw => normalizeRule(raw) !== ruleString)
+    return remaining.length === entries.length ? null : remaining
+  })
+  return result === 'changed'
 }
 
-function getEmptyPermissionSettingsJson(): SettingsJson {
-  return {
-    permissions: {},
-  }
+// Compare canonical tool names, keeping the original spelling in the file.
+function normalizeRule(raw: string): string {
+  return permissionRuleValueToString(permissionRuleValueFromString(raw))
+}
+
+export function updatePermissionList(
+  source: EditableSettingSource,
+  key: PermissionBehavior | 'additionalDirectories',
+  edit: (entries: string[]) => string[] | null,
+): 'changed' | 'unchanged' | 'failed' {
+  let changed = false
+  const { error } = updateSettingsForSource(source, current => {
+    const permissions = current.permissions
+    // Raw fallback data can contain malformed values. Never overwrite those.
+    if (
+      Array.isArray(current) ||
+      (permissions !== undefined &&
+        (!permissions || typeof permissions !== 'object' || Array.isArray(permissions)))
+    ) {
+      throw new Error('Invalid permissions object')
+    }
+    const entries = permissions?.[key]
+    if (
+      entries !== undefined &&
+      (!Array.isArray(entries) || entries.some(entry => typeof entry !== 'string'))
+    ) {
+      throw new Error(`Invalid permissions.${key} list`)
+    }
+    const next = edit(entries ?? [])
+    if (!next) return null
+    changed = true
+    return { permissions: { [key]: next } }
+  })
+  if (error) return 'failed'
+  return changed ? 'changed' : 'unchanged'
 }
 
 /**
  * Adds rules to the project permissions file
  * @param ruleValues The rule values to add
- * @returns Promise resolving to a boolean indicating success
+ * @returns Whether the requested rules are already present or were added.
  */
 export function addPermissionRulesToSettings(
   {
@@ -247,50 +201,9 @@ export function addPermissionRulesToSettings(
   }
 
   const ruleStrings = ruleValues.map(permissionRuleValueToString)
-  // First try the normal settings loader which validates the schema
-  // If validation fails, fall back to lenient loading to preserve existing rules
-  // even if some fields (like hooks) have validation errors
-  const settingsData =
-    getSettingsForSource(source) ||
-    getSettingsForSourceLenient_FOR_EDITING_ONLY_NOT_FOR_READING(source) ||
-    getEmptyPermissionSettingsJson()
-
-  try {
-    // Ensure permissions object exists
-    const existingPermissions = settingsData.permissions || {}
-    const existingRules = existingPermissions[ruleBehavior] || []
-
-    // Filter out duplicates - normalize existing entries via roundtrip
-    // parse→serialize so legacy names match their canonical form.
-    const existingRulesSet = new Set(
-      existingRules.map(raw =>
-        permissionRuleValueToString(permissionRuleValueFromString(raw)),
-      ),
-    )
-    const newRules = ruleStrings.filter(rule => !existingRulesSet.has(rule))
-
-    // If no new rules to add, return success
-    if (newRules.length === 0) {
-      return true
-    }
-
-    // Keep a copy of the original settings data to preserve unrecognized keys
-    const updatedSettingsData = {
-      ...settingsData,
-      permissions: {
-        ...existingPermissions,
-        [ruleBehavior]: [...existingRules, ...newRules],
-      },
-    }
-    const result = updateSettingsForSource(source, updatedSettingsData)
-
-    if (result.error) {
-      throw result.error
-    }
-
-    return true
-  } catch (error) {
-    logError(error)
-    return false
-  }
+  return updatePermissionList(source, ruleBehavior, existing => {
+    const known = new Set(existing.map(normalizeRule))
+    const additions = ruleStrings.filter(rule => !known.has(rule))
+    return additions.length ? [...existing, ...additions] : null
+  }) !== 'failed'
 }
