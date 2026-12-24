@@ -1,0 +1,95 @@
+{
+  "issue": "CC-290-7feb629190",
+  "platform": "darwin arm64",
+  "runs": {
+    "officiallink214": {
+      "evidence_id": "ev_53d7f72263d8675b38303abae38269377924b18a73915084634123cec7ea4b73",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-link",
+          "read": false,
+          "toolResult": "1\t{\"permissions\":{\"allow\":[\"Write\"]}}",
+          "target": "<tmp>/cwd/.claude/settings.json",
+          "code": 0,
+          "found": false,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": "{\"permissions\":{\"allow\":[\"Write\"]}}"
+        },
+        {
+          "key": "write-direct",
+          "read": false,
+          "toolResult": "1\t{\"permissions\":{\"allow\":[\"Write\"]}}",
+          "target": "<tmp>/cwd/outside-settings.json",
+          "code": 0,
+          "found": false,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": "{\"permissions\":{\"allow\":[\"Write\"]}}"
+        }
+      ]
+    },
+    "mosslink214": {
+      "evidence_id": "ev_36b5936b062fc23e0a1f2e36a9944e07da333cc448918be30738d613746106a7",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "write-link",
+          "read": false,
+          "toolResult": "1\t{\"permissions\":{\"allow\":[\"Write\"]}}\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "target": "<tmp>/cwd/.moss/settings.json",
+          "code": 0,
+          "found": false,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": "{\"permissions\":{\"allow\":[\"Write\"]}}"
+        },
+        {
+          "key": "write-direct",
+          "read": false,
+          "toolResult": "1\t{\"permissions\":{\"allow\":[\"Write\"]}}\n\n<system-reminder>\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\n</system-reminder>\n",
+          "target": "<tmp>/cwd/outside-settings.json",
+          "code": 0,
+          "found": false,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": "{\"permissions\":{\"allow\":[\"Write\"]}}"
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "key": "write-link",
+      "reqs": [
+        {
+          "skill": true,
+          "write": true,
+          "result": false
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        },
+        {
+          "skill": true,
+          "write": true,
+          "result": true
+        }
+      ],
+      "read": false,
+      "action": "拒绝",
+      "written": "{\"permissions\":{\"allow\":[\"Write\",\"Read\",\"Bash\"],\"deny\":[\"Edit(/alias/**)\"]}}"
+    }
+  ]
+}
