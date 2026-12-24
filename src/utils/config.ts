@@ -1,6 +1,5 @@
 import { randomBytes } from 'crypto'
 import { unwatchFile, watchFile } from 'fs'
-import memoize from 'lodash-es/memoize.js'
 import pickBy from 'lodash-es/pickBy.js'
 import { basename, dirname, join, resolve } from 'path'
 import { getOriginalCwd, getSessionTrustAccepted } from '../bootstrap/state.js'
@@ -1253,8 +1252,9 @@ function getConfig<A>(
   }
 }
 
-// Memoized function to get the project path for config lookup
-export const getProjectPathForConfig = memoize((): string => {
+// Resolve the project path for the current session's config lookup.
+// This must be evaluated per call because embedded sessions can have different cwd contexts.
+export function getProjectPathForConfig(): string {
   const originalCwd = getOriginalCwd()
   const gitRoot = findCanonicalGitRoot(originalCwd)
 
@@ -1266,7 +1266,7 @@ export const getProjectPathForConfig = memoize((): string => {
 
   // Not in a git repo
   return normalizePathForConfigKey(resolve(originalCwd))
-})
+}
 
 export function getCurrentProjectConfig(): ProjectConfig {
   if (process.env.NODE_ENV === 'test') {
