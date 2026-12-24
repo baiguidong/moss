@@ -1,0 +1,936 @@
+{
+  "item": "CC-282-edc3d540d9",
+  "commit": "0ad04198",
+  "ref": {
+    "version": "2.1.333",
+    "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+    "evidence_id": "ev_b40c48f37fe3e42e6722915c629b9b92a7741915ea0f0d3e8cf2b51f18c433c3",
+    "exit": 0,
+    "rows": [
+      {
+        "managed": false,
+        "results": {
+          "userSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "projectSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "localSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "flagSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "policySettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "builtin": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "bundled": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "mcp": [
+            "ok",
+            [
+              "Write"
+            ]
+          ]
+        }
+      },
+      {
+        "managed": true,
+        "results": {
+          "userSettings": [
+            "managed_rules_only",
+            []
+          ],
+          "projectSettings": [
+            "managed_rules_only",
+            []
+          ],
+          "localSettings": [
+            "managed_rules_only",
+            []
+          ],
+          "flagSettings": [
+            "managed_rules_only",
+            []
+          ],
+          "policySettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "builtin": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "bundled": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "mcp": [
+            "managed_rules_only",
+            []
+          ]
+        }
+      },
+      {
+        "managed": false,
+        "results": {
+          "userSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "projectSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "localSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "flagSettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "policySettings": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "builtin": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "bundled": [
+            "ok",
+            [
+              "Write"
+            ]
+          ],
+          "mcp": [
+            "ok",
+            [
+              "Write"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "official346": {
+    "policy_verified": false,
+    "normal": {
+      "evidence_id": "ev_7387e413b43bce54e4c87a8762b728f8f9227912cea5d7847cb91ff6768a1c44",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "repo-none",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [
+            "Write"
+          ],
+          "done": "DONE_205",
+          "written": null,
+          "err": ""
+        },
+        {
+          "key": "admin-off",
+          "reqs": [
+            {
+              "skill": false,
+              "write": true,
+              "result": false
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": false,
+          "denials": [],
+          "done": "DONE_205",
+          "written": null,
+          "err": ""
+        },
+        {
+          "key": "user-on",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        },
+        {
+          "key": "add-on",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        }
+      ]
+    },
+    "attempted": {
+      "evidence_id": "ev_c3fe9c56aa4756212012893aa54dd85553fc2e1fdae0240c6352f298945a8072",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "repo-off",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        },
+        {
+          "key": "repo-on",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        },
+        {
+          "key": "repo-deny",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        },
+        {
+          "key": "repo-file",
+          "reqs": [
+            {
+              "skill": true,
+              "write": true,
+              "result": false
+            },
+            {
+              "skill": true,
+              "write": true,
+              "result": true
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "found": true,
+          "denials": [],
+          "done": "DONE_205",
+          "written": "TEXT205",
+          "err": ""
+        }
+      ]
+    }
+  },
+  "before": {
+    "evidence_id": "ev_f75dfdc51cc7f8579c66d94c2a92bf0c285b119353e62868f1cad6a84e1935ee",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "repo-none",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "user-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "add-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repocmd-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "usercmd-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "admin-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-allow",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-deny",
+        "reqs": [
+          {
+            "skill": true,
+            "write": false,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": false,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      }
+    ]
+  },
+  "after": {
+    "evidence_id": "ev_3e649b2839110c51141297785313b0b8e825c31c1a8a7f0c5240be805b968873",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "repo-none",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "user-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "add-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repocmd-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "usercmd-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "admin-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-allow",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-deny",
+        "reqs": [
+          {
+            "skill": true,
+            "write": false,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": false,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      }
+    ]
+  },
+  "inline": {
+    "evidence_id": "ev_ee89700f1cae1376b6361f7b5ddde59536d4d6ce45a4cad7d45a7e589542ab3c",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "repo-none",
+        "reqs": [],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "expanded": true,
+            "write": true,
+            "result": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-on",
+        "reqs": [],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-allow",
+        "reqs": [
+          {
+            "skill": true,
+            "expanded": true,
+            "write": true,
+            "result": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "admin-on",
+        "reqs": [
+          {
+            "skill": true,
+            "expanded": true,
+            "write": true,
+            "result": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      }
+    ]
+  },
+  "cdp": {
+    "mode": "default",
+    "skill": "/probe205",
+    "visible": "DONE_205",
+    "outside": [
+      [
+        "on",
+        "拒绝",
+        null
+      ],
+      [
+        "on",
+        "允许",
+        "TEXT205"
+      ],
+      [
+        "off",
+        null,
+        "TEXT205"
+      ],
+      [
+        "no frontmatter grant",
+        "拒绝",
+        null
+      ]
+    ],
+    "inside": [
+      [
+        "no frontmatter grant",
+        null,
+        "TEXT205"
+      ],
+      [
+        "on",
+        null,
+        "TEXT205"
+      ]
+    ]
+  }
+}
