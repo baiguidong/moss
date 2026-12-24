@@ -28,6 +28,26 @@ test('a broken file pattern does not affect other rules', () => {
   }
 })
 
+test('exceptions to restrictions only apply to their own source', () => {
+  const block = 'Edit(actual/*.txt)'
+  const except = 'Edit(!actual/sample.txt)'
+  for (const behavior of ['deny', 'ask'] as const) {
+    const matchRules = (rules: Record<string, string[]>) =>
+      matchingRuleForInput('actual/sample.txt', {
+        alwaysDenyRules: rules,
+        alwaysAskRules: rules,
+        alwaysAllowRules: {},
+      } as Parameters<typeof matchingRuleForInput>[1], 'edit', behavior)
+    expect(matchRules({ userSettings: [block], projectSettings: [except] })?.source).toBe('userSettings')
+    expect(matchRules({ userSettings: [block], projectSettings: [block, except] })?.source).toBe('userSettings')
+    expect(matchRules({ policySettings: [block], localSettings: [except] })?.source).toBe('policySettings')
+    expect(matchRules({ projectSettings: [block, except] })).toBeNull()
+    expect(matchRules({ projectSettings: [block, 'Edit(!)'] })?.source).toBe('projectSettings')
+    expect(matchRules({ projectSettings: ['Edit(!)'] })).toBeNull()
+    expect(matchRules({ projectSettings: [block, except, block] })?.source).toBe('projectSettings')
+  }
+})
+
 test.skipIf(process.platform === 'win32')('rooted restrictions follow directory links without granting access', () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'moss-rules-')))
   const alias = join(root, 'alias')

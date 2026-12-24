@@ -56,7 +56,7 @@ import type {
 import type { PermissionRule, PermissionRuleSource } from './PermissionRule.js'
 import { createReadRuleSuggestion } from './PermissionUpdate.js'
 import type { PermissionUpdate } from './PermissionUpdateSchema.js'
-import { getRuleByContentsForToolName } from './permissions.js'
+import { getAskRules, getDenyRules, getRuleByContentsForToolName } from './permissions.js'
 
 declare const MACRO: { VERSION: string }
 
@@ -924,14 +924,16 @@ export function normalizePatternsToPath(
 export function getFileReadIgnorePatterns(
   toolPermissionContext: ToolPermissionContext,
 ): Map<string | null, string[]> {
-  const patternsByRoot = getPatternsByRoot(
+  const groups = getFilePatternGroups(
     toolPermissionContext,
     'read',
     'deny',
   )
   const result = new Map<string | null, string[]>()
-  for (const [patternRoot, patternMap] of patternsByRoot.entries()) {
-    result.set(patternRoot, Array.from(patternMap.keys()))
+  for (const [patternRoot, patternMap] of groups) {
+    const patterns = result.get(patternRoot) ?? []
+    patterns.push(...patternMap.keys())
+    result.set(patternRoot, patterns)
   }
 
   return result
@@ -1028,11 +1030,11 @@ function physicalRestrictionPattern(root: string, pattern: string): string | nul
   return [escaped, ...parts.slice(prefix.length)].join('/')
 }
 
-function getPatternsByRoot(
+function getFilePatternGroups(
   toolPermissionContext: ToolPermissionContext,
   toolType: 'edit' | 'read',
   behavior: 'allow' | 'deny' | 'ask',
-): Map<string | null, Map<string, PermissionRule>> {
+): Array<[string | null, Map<string, PermissionRule>]> {
   const toolName = (() => {
     switch (toolType) {
       case 'edit':
@@ -1044,21 +1046,34 @@ function getPatternsByRoot(
     }
   })()
 
-  const rules = getRuleByContentsForToolName(
-    toolPermissionContext,
-    toolName,
-    behavior,
-  )
-  // Resolve rules relative to path based on source
-  const patternsByRoot = new Map<string | null, Map<string, PermissionRule>>()
-  for (const [pattern, rule] of rules.entries()) {
+  // Keep exceptions in the same matcher as restrictions from their own
+  // source. Deduplicating globally first would lose other sources' rules.
+  const rules = behavior === 'deny'
+    ? getDenyRules(toolPermissionContext)
+    : behavior === 'ask'
+      ? getAskRules(toolPermissionContext)
+      : getRuleByContentsForToolName(toolPermissionContext, toolName, behavior).values()
+  const sources = new Map<
+    PermissionRuleSource | null,
+    Map<string | null, Map<string, PermissionRule>>
+  >()
+  for (const rule of rules) {
+    const pattern = rule.ruleValue.ruleContent
+    if (rule.ruleValue.toolName !== toolName || pattern === undefined) continue
     const { relativePattern, root } = patternWithRoot(pattern, rule.source)
+    if (behavior !== 'allow' && /^!\s*$/.test(relativePattern)) continue
+    const source = behavior === 'allow' ? null : rule.source
+    let patternsByRoot = sources.get(source)
+    if (!patternsByRoot) {
+      patternsByRoot = new Map()
+      sources.set(source, patternsByRoot)
+    }
     let patternsForRoot = patternsByRoot.get(root)
     if (patternsForRoot === undefined) {
       patternsForRoot = new Map<string, PermissionRule>()
       patternsByRoot.set(root, patternsForRoot)
     }
-    // Store the rule keyed by the root
+    if (behavior !== 'allow') patternsForRoot.delete(relativePattern)
     patternsForRoot.set(relativePattern, rule)
     if (behavior === 'allow' || root === null) continue
     const physical = physicalRestrictionPattern(root, relativePattern)
@@ -1070,7 +1085,7 @@ function getPatternsByRoot(
     }
     if (!absoluteRules.has(physical)) absoluteRules.set(physical, rule)
   }
-  return patternsByRoot
+  return Array.from(sources.values()).flatMap(byRoot => Array.from(byRoot.entries()))
 }
 
 export function matchingRuleForInput(
@@ -1086,14 +1101,14 @@ export function matchingRuleForInput(
     fileAbsolutePath = windowsPathToPosixPath(fileAbsolutePath)
   }
 
-  const patternsByRoot = getPatternsByRoot(
+  const groups = getFilePatternGroups(
     toolPermissionContext,
     toolType,
     behavior,
   )
 
   // Check each root for a matching pattern
-  for (const [root, patternMap] of patternsByRoot.entries()) {
+  for (const [root, patternMap] of groups) {
     // Transform patterns for the ignore library
     const patterns = Array.from(patternMap.keys()).map(pattern => {
       let adjustedPattern = pattern
