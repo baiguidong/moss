@@ -1,4 +1,7 @@
 import { expect, test } from 'bun:test'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, unlinkSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { matchingRuleForInput } from './filesystem.js'
 
 function match(path: string, behavior: 'allow' | 'deny' | 'ask') {
@@ -22,5 +25,44 @@ test('a broken file pattern does not affect other rules', () => {
   for (const behavior of ['deny', 'allow', 'ask'] as const) {
     expect(match('other.txt', behavior)).not.toBeNull()
     expect(match('unrelated.txt', behavior)).toBeNull()
+  }
+})
+
+test.skipIf(process.platform === 'win32')('rooted restrictions follow directory links without granting access', () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'moss-rules-')))
+  const alias = join(root, 'alias')
+  const target = join(root, 'actual[1]')
+  try {
+    mkdirSync(target)
+    symlinkSync(target, alias, 'dir')
+    const check = (name: string, suffix: string, behavior: 'deny' | 'ask' | 'allow') => {
+      const rules = { userSettings: ['Edit(/' + alias + suffix + ')'] }
+      return matchingRuleForInput(name, {
+        alwaysDenyRules: rules,
+        alwaysAskRules: rules,
+        alwaysAllowRules: rules,
+      } as Parameters<typeof matchingRuleForInput>[1], 'edit', behavior)
+    }
+    for (const behavior of ['deny', 'ask'] as const) {
+      for (const suffix of ['', '/**', '/new.txt', '/*.txt']) {
+        expect(check(join(target, 'new.txt'), suffix, behavior)?.source).toBe('userSettings')
+        expect(check(join(root, 'actual1/new.txt'), suffix, behavior)).toBeNull()
+        expect(check(join(alias, 'new.txt'), suffix, behavior)).not.toBeNull()
+      }
+      expect(check(join(target, 'new.log'), '/*.txt', behavior)).toBeNull()
+    }
+    expect(check(join(target, 'new.txt'), '/**', 'allow')).toBeNull()
+    expect(check(join(alias, 'new.txt'), '/**', 'allow')).not.toBeNull()
+    for (const ending of ['?', '*', ' ']) {
+      const next = join(root, 'actual' + ending)
+      mkdirSync(next)
+      unlinkSync(alias)
+      symlinkSync(next, alias, 'dir')
+      expect(check(join(next, 'new.txt'), '/**', 'deny')).not.toBeNull()
+      expect(check(join(root, 'actual1/new.txt'), '/**', 'deny') !== null).toBe(ending !== ' ')
+      expect(check(join(next, 'new.txt'), '/**', 'allow')).toBeNull()
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
   }
 })

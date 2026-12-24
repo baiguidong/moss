@@ -27,6 +27,7 @@ import { getMossConfigHomeDir } from '../envUtils.js'
 import {
   getFsImplementation,
   getPathsForPermissionCheck,
+  resolveDeepestExistingAncestorSync,
 } from '../fsOperations.js'
 import {
   containsPathTraversal,
@@ -1002,6 +1003,31 @@ function patternWithRoot(
   }
 }
 
+// Resolve only the fixed prefix of a rooted restriction. Keep the glob suffix
+// and the original rule so prompts still identify the configured path.
+function physicalRestrictionPattern(root: string, pattern: string): string | null {
+  if (getPlatform() === 'windows' || !pattern.startsWith('/')) return null
+  const parts = pattern.slice(1).split('/')
+  const prefix: string[] = []
+  for (const part of parts) {
+    if (!part || /(?:^|[^\\])(?:\\\\)*[*?[]/.test(part)) break
+    prefix.push(part.replace(/\\([\\[\]!#()|+^$*?\s])/g, '$1'))
+  }
+  if (!prefix.length) return null
+  const path = join(root, ...prefix)
+  let resolved: string | undefined
+  try {
+    resolved = resolveDeepestExistingAncestorSync(getFsImplementation(), path)
+  } catch {
+    return null
+  }
+  if (!resolved || resolved === path || resolved === '/') return null
+  const escaped = resolved
+    .replace(/[\\[\]*]/g, '\\$&')
+    .replace(/\s+$/, spaces => Array.from(spaces, c => '\\' + c).join(''))
+  return [escaped, ...parts.slice(prefix.length)].join('/')
+}
+
 function getPatternsByRoot(
   toolPermissionContext: ToolPermissionContext,
   toolType: 'edit' | 'read',
@@ -1034,6 +1060,15 @@ function getPatternsByRoot(
     }
     // Store the rule keyed by the root
     patternsForRoot.set(relativePattern, rule)
+    if (behavior === 'allow' || root === null) continue
+    const physical = physicalRestrictionPattern(root, relativePattern)
+    if (!physical) continue
+    let absoluteRules = patternsByRoot.get(DIR_SEP)
+    if (!absoluteRules) {
+      absoluteRules = new Map()
+      patternsByRoot.set(DIR_SEP, absoluteRules)
+    }
+    if (!absoluteRules.has(physical)) absoluteRules.set(physical, rule)
   }
   return patternsByRoot
 }
