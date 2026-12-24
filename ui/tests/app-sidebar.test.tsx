@@ -107,6 +107,15 @@ describe('app sidebar more menu', () => {
     expect(empty).not.toContain('aria-label="功能会话"');
     expect(empty).not.toContain('aria-label="定时任务"');
     expect(empty).not.toContain('aria-label="项目会话"');
+    const collapsed = renderSidebar({
+      collapsed: true,
+      sessions: [
+        { id: 'normal', title: '普通', preview: '', time: '', workspaceLabel: '', busy: false },
+        { id: 'app', title: '功能', preview: '', time: '', workspaceLabel: '', busy: false, originChannel: 'app:test' },
+      ],
+    });
+    expect(collapsed).not.toContain('aria-label="普通会话"');
+    expect(collapsed).not.toContain('aria-label="功能会话"');
     expect(html).not.toContain('title="资料库"');
     expect(html).not.toContain('title="协作邮箱"');
     expect(html).not.toContain('title="即时消息"');

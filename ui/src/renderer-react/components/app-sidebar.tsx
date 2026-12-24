@@ -490,6 +490,7 @@ export function AppSidebar({
     { id: 'project', label: '项目会话', icon: FolderKanban, count: sessionGroups.find(group => group.id === 'project')?.sessions.length || 0 },
   ];
   const shelfItems = allShelfItems.filter((item) => item.count > 0);
+  const showShelfNavigation = !collapsed && shelfItems.length > 0;
   const activeShelfLabel = shelfItems.find(item => item.id === sessionShelf)?.label || '会话';
   const activeShelfIcon = shelfItems.find(item => item.id === sessionShelf)?.icon || MessageSquareText;
   const orderedSessions = [
@@ -737,7 +738,7 @@ export function AppSidebar({
       </ScrollArea>
 
       <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2" : "px-3")}>
-        {shelfItems.length > 0 && <div className="border-b border-sidebar-border/80 pb-2">
+        {showShelfNavigation && <div className="border-b border-sidebar-border/80 pb-2">
           <div className={cn("grid gap-0.5", collapsed ? "grid-cols-1 justify-items-center" : "grid-cols-4")}>
             {shelfItems.map((item) => {
               const ShelfIcon = item.icon;
@@ -769,7 +770,7 @@ export function AppSidebar({
             })}
           </div>
         </div>}
-        <div className={cn(shelfItems.length > 0 && "mt-2")}>
+        <div className={cn(showShelfNavigation && "mt-2")}>
           {typeof window !== 'undefined' && window.mossWeb ? (
             <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
           ) : (
