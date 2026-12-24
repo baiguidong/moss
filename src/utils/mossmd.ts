@@ -46,6 +46,8 @@ import {
   getAdditionalDirectoriesForMossMd,
   getOriginalCwd,
 } from '../bootstrap/state.js'
+import { getEmptyToolPermissionContext, type ToolPermissionContext } from '../Tool.js'
+import { FILE_READ_TOOL_NAME } from '../tools/FileReadTool/prompt.js'
 import { truncateEntrypointContent } from '../memdir/memdir.js'
 import { getAutoMemEntrypoint, isAutoMemoryEnabled } from '../memdir/paths.js'
 import {
@@ -64,7 +66,11 @@ import {
   parseFrontmatter,
   splitPathInFrontmatter,
 } from './frontmatterParser.js'
-import { getFsImplementation, safeResolvePath } from './fsOperations.js'
+import {
+  getFsImplementation,
+  getPathsForPermissionCheck,
+  safeResolvePath,
+} from './fsOperations.js'
 import { findCanonicalGitRoot, findGitRoot } from './git.js'
 import {
   executeInstructionsLoadedHooks,
@@ -74,9 +80,16 @@ import {
 } from './hooks.js'
 import type { MemoryType } from './memory/types.js'
 import { expandPath } from './path.js'
-import { pathInWorkingPath } from './permissions/filesystem.js'
-import { isSettingSourceEnabled } from './settings/constants.js'
-import { getInitialSettings } from './settings/settings.js'
+import {
+  getCurrentSessionWorkspaceDirectories,
+  matchingRuleForInput,
+  pathInAllowedWorkingPath,
+  pathInWorkingPath,
+} from './permissions/filesystem.js'
+import { applyPermissionRulesToPermissionContext } from './permissions/permissions.js'
+import { loadAllPermissionRulesFromDisk } from './permissions/permissionsLoader.js'
+import { getEnabledSettingSources, isSettingSourceEnabled } from './settings/constants.js'
+import { getInitialSettings, getSettingsForSource } from './settings/settings.js'
 import {
   getProjectInstructionFilePaths,
   LOCAL_INSTRUCTION_FILENAMES,
@@ -256,11 +269,94 @@ export function getAutoMemEntrypointCacheKey(): string {
 
 export function getInstructionFilesCacheKey(): string {
   const workspaceFile = join(getOriginalCwd(), 'AGENTS.md')
-  return JSON.stringify([getAutoMemEntrypointCacheKey(), instructionFileCacheKey(workspaceFile)])
+  return JSON.stringify([
+    getAutoMemEntrypointCacheKey(),
+    instructionFileCacheKey(workspaceFile),
+    instructionReadPolicy().key,
+  ])
 }
 
 function pathInOriginalCwd(path: string): boolean {
   return pathInWorkingPath(path, getOriginalCwd())
+}
+
+// Eager loading precedes ToolUseContext. Keep per-source deny rules and never
+// let a project's own directory list widen the boundary for its instructions.
+function instructionReadPolicy() {
+  const settings = getInitialSettings()
+  // Embedded hosts also pass private skill directories through this list.
+  const cliDirs = getSessionRuntimeContext()
+    ? []
+    : getAdditionalDirectoriesForMossMd()
+  const workspaceDirs = getCurrentSessionWorkspaceDirectories()
+  const roots = JSON.stringify([getOriginalCwd(), cliDirs, workspaceDirs])
+  if (lastPolicy?.settings === settings && lastPolicy.roots === roots) {
+    return lastPolicy
+  }
+
+  let block = false
+  const dirs = new Set([getOriginalCwd(), ...workspaceDirs])
+  for (const source of getEnabledSettingSources()) {
+    const permissions = getSettingsForSource(source)?.permissions
+    if (permissions?.blockReadsOutsideWorkingDirectories === true) block = true
+    if (source === 'projectSettings' || source === 'localSettings') continue
+    for (const dir of permissions?.additionalDirectories ?? []) {
+      if (dir.trim()) dirs.add(expandPath(dir, getOriginalCwd()))
+    }
+  }
+  for (const dir of cliDirs) {
+    if (dir.trim()) dirs.add(expandPath(dir, getOriginalCwd()))
+  }
+  const rules = loadAllPermissionRulesFromDisk().filter(
+    rule => rule.ruleBehavior === 'deny' && rule.ruleValue.toolName === FILE_READ_TOOL_NAME,
+  )
+  const context = applyPermissionRulesToPermissionContext(
+    { ...getEmptyToolPermissionContext(), workingDirectoriesOverride: [...dirs] },
+    rules,
+  )
+  lastPolicy = {
+    settings,
+    roots,
+    block,
+    context,
+    denyAll: rules.some(rule => rule.ruleValue.ruleContent === undefined),
+    key: JSON.stringify([block, rules, ...dirs]),
+  }
+  return lastPolicy
+}
+
+let lastPolicy: {
+  settings: ReturnType<typeof getInitialSettings>
+  roots: string
+  block: boolean
+  context: ToolPermissionContext
+  denyAll: boolean
+  key: string
+} | undefined
+
+function instructionReadDenied(
+  path: string,
+  resolved: string,
+  imported: boolean,
+  includeExternal: boolean,
+): boolean {
+  const { block, context, denyAll } = instructionReadPolicy()
+  if (denyAll) return true
+  if (imported && !includeExternal && !pathInOriginalCwd(resolved)) return true
+
+  // Direct, unlinked instructions from the ancestor walk remain eligible.
+  const paths = path === resolved ? [path] : getPathsForPermissionCheck(path)
+  if (!paths.includes(resolved)) paths.push(resolved)
+  if (
+    block &&
+    (imported || path !== resolved) &&
+    !pathInAllowedWorkingPath(path, context, paths)
+  ) {
+    return true
+  }
+  return paths.some(candidate =>
+    matchingRuleForInput(candidate, context, 'read', 'deny') !== null,
+  )
 }
 
 /**
@@ -445,7 +541,7 @@ async function safelyReadMemoryFileAsync(
 ): Promise<{ info: MemoryFileInfo | null; includePaths: string[] }> {
   try {
     const fs = getFsImplementation()
-    const rawContent = await fs.readFile(filePath, { encoding: 'utf-8' })
+    const rawContent = await fs.readFile(includeBasePath ?? filePath, { encoding: 'utf-8' })
     return parseMemoryFileContent(rawContent, filePath, type, includeBasePath)
   } catch (error) {
     handleMemoryFileReadError(error, filePath)
@@ -654,10 +750,17 @@ export async function processMemoryFile(
   }
 
   // Resolve symlink path early for @import resolution
-  const { resolvedPath, isSymlink } = safeResolvePath(
+  const { resolvedPath, isSymlink, isCanonical } = safeResolvePath(
     getFsImplementation(),
     filePath,
   )
+  if (
+    (type === 'Project' || type === 'Local') &&
+    (!isCanonical ||
+      instructionReadDenied(filePath, resolvedPath, !!parent, includeExternal))
+  ) {
+    return []
+  }
 
   processedPaths.add(normalizedPath)
   if (isSymlink) {
@@ -733,10 +836,18 @@ export async function processMdRules({
   try {
     const fs = getFsImplementation()
 
-    const { resolvedPath: resolvedRulesDir, isSymlink } = safeResolvePath(
+    const { resolvedPath: resolvedRulesDir, isSymlink, isCanonical } = safeResolvePath(
       fs,
       rulesDir,
     )
+    if (visitedDirs.has(resolvedRulesDir)) return []
+    if (
+      type === 'Project' &&
+      (!isCanonical ||
+        instructionReadDenied(rulesDir, resolvedRulesDir, isSymlink, includeExternal))
+    ) {
+      return []
+    }
 
     visitedDirs.add(rulesDir)
     if (isSymlink) {
@@ -771,7 +882,7 @@ export async function processMdRules({
       if (isDirectory) {
         result.push(
           ...(await processMdRules({
-            rulesDir: resolvedEntryPath,
+            rulesDir: entryPath,
             type,
             processedPaths,
             includeExternal,
@@ -780,6 +891,12 @@ export async function processMdRules({
           })),
         )
       } else if (isFile && entry.name.endsWith('.md')) {
+        // Check the alias before passing the canonical path to the existing
+        // exclusion, deduplication and relative import logic.
+        if (
+          type === 'Project' && isSymlink &&
+          instructionReadDenied(entryPath, resolvedEntryPath, true, includeExternal)
+        ) continue
         const files = await processMemoryFile(
           resolvedEntryPath,
           type,
@@ -1100,6 +1217,7 @@ function consumeNextEagerLoadReason(): InstructionsLoadReason | undefined {
  * compaction), use resetGetMemoryFilesCache() instead.
  */
 export function clearMemoryFileCaches(): void {
+  lastPolicy = undefined
   // ?.cache because tests spyOn this, which replaces the memoize wrapper.
   getMemoryFiles.cache?.clear?.()
 }
@@ -1354,8 +1472,11 @@ export function getExternalMossMdIncludes(
 ): ExternalMossMdInclude[] {
   const externals: ExternalMossMdInclude[] = []
   for (const file of files) {
-    if (file.type !== 'User' && file.parent && !pathInOriginalCwd(file.path)) {
-      externals.push({ path: file.path, parent: file.parent })
+    if (file.type !== 'User' && file.parent) {
+      const { resolvedPath } = safeResolvePath(getFsImplementation(), file.path)
+      if (!pathInOriginalCwd(file.path) || !pathInOriginalCwd(resolvedPath)) {
+        externals.push({ path: resolvedPath, parent: file.parent })
+      }
     }
   }
   return externals

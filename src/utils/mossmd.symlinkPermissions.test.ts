@@ -1,0 +1,153 @@
+import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'fs/promises'
+import { tmpdir } from 'os'
+import { join } from 'path'
+import {
+  getAdditionalDirectoriesForMossMd,
+  getOriginalCwd,
+  setAdditionalDirectoriesForMossMd,
+  setOriginalCwd,
+} from '../bootstrap/state.js'
+import { getFsImplementation } from './fsOperations.js'
+import {
+  clearMemoryFileCaches,
+  getExternalMossMdIncludes,
+  getInstructionFilesCacheKey,
+  getMemoryFilesForNestedDirectory,
+  processMdRules,
+  processMemoryFile,
+} from './mossmd.js'
+import { resetCurrentSessionSettingsCache } from './settings/settingsCache.js'
+
+const originalCwd = getOriginalCwd()
+const originalDirs = getAdditionalDirectoriesForMossMd()
+const originalConfig = process.env.MOSS_CONFIG_DIR
+let root: string
+let workspace: string
+let outside: string
+let rules: string
+
+beforeEach(async () => {
+  root = await realpath(await mkdtemp(join(tmpdir(), 'moss-instructions-')))
+  workspace = join(root, 'workspace')
+  outside = join(root, 'outside')
+  rules = join(workspace, '.moss', 'rules')
+  process.env.MOSS_CONFIG_DIR = join(root, 'config')
+  await mkdir(process.env.MOSS_CONFIG_DIR)
+  await mkdir(rules, { recursive: true })
+  await mkdir(outside)
+  setOriginalCwd(workspace)
+  setAdditionalDirectoriesForMossMd([])
+  resetCurrentSessionSettingsCache()
+})
+
+afterEach(async () => {
+  setOriginalCwd(originalCwd)
+  setAdditionalDirectoriesForMossMd(originalDirs)
+  if (originalConfig === undefined) delete process.env.MOSS_CONFIG_DIR
+  else process.env.MOSS_CONFIG_DIR = originalConfig
+  resetCurrentSessionSettingsCache()
+  clearMemoryFileCaches()
+  await rm(root, { recursive: true, force: true })
+})
+
+async function configure(permissions: object, user = false) {
+  const dir = user ? join(root, 'config') : join(workspace, '.moss')
+  await writeFile(join(dir, 'settings.json'), JSON.stringify({ permissions }))
+  resetCurrentSessionSettingsCache()
+}
+
+async function link(name: string, dir = workspace) {
+  const target = join(outside, name)
+  await writeFile(target, name)
+  const file = join(dir, name)
+  await symlink(target, file, 'file')
+  return file
+}
+
+const block = { blockReadsOutsideWorkingDirectories: true }
+const project = (file: string) => processMemoryFile(file, 'Project', new Set(), false)
+const loadRules = (includeExternal: boolean) => processMdRules({
+  rulesDir: rules,
+  type: 'Project',
+  processedPaths: new Set(),
+  conditionalRule: false,
+  includeExternal,
+})
+
+test('checks approved rule links, directory links and includes before opening a file', async () => {
+  const linked = await link('rule.md', rules)
+  await mkdir(join(outside, 'sub'))
+  await writeFile(join(outside, 'sub', 'nested.md'), 'nested')
+  await symlink(join(outside, 'sub'), join(rules, 'sub'), 'dir')
+  await symlink(rules, join(rules, 'cycle'), 'dir')
+  await writeFile(join(rules, 'local.md'), 'local')
+  expect((await loadRules(false)).map(f => f.content)).toEqual(['local'])
+  expect((await loadRules(true)).map(f => f.content).sort()).toEqual(['local', 'nested', 'rule.md'])
+  const main = join(workspace, 'CLAUDE.md')
+  await writeFile(main, '@./piece.md')
+  await link('piece.md')
+  expect(await project(main)).toHaveLength(1)
+  const approved = await processMemoryFile(main, 'Project', new Set(), true)
+  expect(getExternalMossMdIncludes(approved)).toEqual([
+    { path: join(outside, 'piece.md'), parent: main },
+  ])
+  await configure(block)
+  const read = spyOn(getFsImplementation(), 'readFile')
+  try {
+    expect((await loadRules(true)).map(f => f.content)).toEqual(['local'])
+    expect(await processMemoryFile(main, 'Project', new Set(), true)).toHaveLength(1)
+    expect(read.mock.calls.map(([path]) => path)).toEqual([join(rules, 'local.md'), main])
+  } finally {
+    read.mockRestore()
+  }
+  await configure({ deny: ['Read(/.moss/rules/rule.md)'] })
+  expect((await loadRules(true)).map(f => f.content).sort()).toEqual(['local', 'nested'])
+  expect(await realpath(linked)).toBe(join(outside, 'rule.md'))
+})
+
+test('a project cannot grant itself additional directories or relax the user boundary', async () => {
+  const file = await link('AGENTS.md')
+  expect(await project(file)).toHaveLength(1)
+  const key = getInstructionFilesCacheKey()
+  await configure({ ...block, additionalDirectories: [outside] })
+  expect(await project(file)).toEqual([])
+  expect(getInstructionFilesCacheKey()).not.toBe(key)
+  await configure(block, true)
+  await configure({ blockReadsOutsideWorkingDirectories: false })
+  expect(await project(file)).toEqual([])
+  const parent = join(root, 'CLAUDE.md')
+  await writeFile(parent, 'parent')
+  expect(await project(parent)).toHaveLength(1)
+  setAdditionalDirectoriesForMossMd([outside])
+  expect(await project(file)).toHaveLength(1)
+  setAdditionalDirectoriesForMossMd([])
+  await configure({ ...block, additionalDirectories: [outside] }, true)
+  expect(await project(file)).toHaveLength(1)
+  await configure({ deny: ['Read'] })
+  expect(await project(file)).toEqual([])
+  expect(await processMemoryFile(file, 'User', new Set(), true)).toHaveLength(1)
+  expect(await processMemoryFile(file, 'Managed', new Set(), true)).toHaveLength(1)
+  await configure({ blockReadsOutsideWorkingDirectories: 'invalid', deny: ['Read'] })
+  expect(await project(file)).toEqual([])
+})
+
+test('nested project and local files check both link and target and retain siblings', async () => {
+  const dir = join(workspace, 'sub')
+  await mkdir(dir)
+  await link('CLAUDE.md', dir)
+  await link('AGENTS.local.md', dir)
+  await writeFile(join(dir, 'AGENTS.md'), 'inside')
+  const contents = async () => (await getMemoryFilesForNestedDirectory(
+    dir, join(dir, 'code.ts'), new Set(),
+  )).map(f => f.content)
+  expect(await contents()).toEqual(['CLAUDE.md', 'inside', 'AGENTS.local.md'])
+  await configure({ deny: ['Read(/sub/CLAUDE.md)'] })
+  expect(await contents()).toEqual(['inside', 'AGENTS.local.md'])
+  await configure({ deny: ['Read(//**/outside/AGENTS.local.md)'] })
+  expect(await contents()).toEqual(['CLAUDE.md', 'inside'])
+  await configure(block)
+  expect(await contents()).toEqual(['inside'])
+  await configure({ deny: ['Read(*)'] })
+  expect(await contents()).toEqual([])
+})
