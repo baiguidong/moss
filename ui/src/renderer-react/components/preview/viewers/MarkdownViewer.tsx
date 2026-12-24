@@ -7,9 +7,9 @@ export function MarkdownViewer({ content, filePath, sessionId }: {
   content: string; filePath: string; sessionId?: string;
 }) {
   return (
-    <ScrollArea className="h-full">
+    <ScrollArea className="h-full" constrainContentWidth data-markdown-viewer>
       <div className="mx-auto max-w-4xl px-4 py-3">
-        <MarkdownRenderer content={content} documentPath={filePath} sourceId={filePath}
+        <MarkdownRenderer content={content} documentPath={filePath} sourceId={JSON.stringify([sessionId, filePath])}
           sessionId={sessionId} variant="document" />
       </div>
     </ScrollArea>

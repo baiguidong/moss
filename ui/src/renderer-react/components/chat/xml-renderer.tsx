@@ -8,7 +8,8 @@ import { EditorState } from "@codemirror/state";
 import { html } from "@codemirror/lang-html";
 import { JsonView, type NodeExpandingEvent } from "react-json-view-lite";
 import formatXml from "xml-formatter";
-import { Code2, Download, Eye, FileCode2, ImageIcon, Maximize2, X } from "lucide-react";
+import { Code2, Download, Eye, FileCode2, ImageIcon, X } from "lucide-react";
+import { BlockToolbar } from "./block-toolbar";
 import { CodeViewer } from "@/components/chat/code-viewer";
 import { CopyButton } from "@/components/shared/copy-button";
 
@@ -357,75 +358,27 @@ export function XmlRenderer({ code, blockId, kind = "xml" }: { code: string; blo
 
   return (
     <>
-      <div className="my-4 overflow-hidden rounded-[18px] border border-border/60 bg-[var(--color-surface-container-low)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-[var(--color-surface-container)] px-3 py-2">
-          <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
-            <FileCode2 className="h-3.5 w-3.5" />
-            {label}
-            {parsed.ok ? (
-              <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[10px] tracking-normal text-emerald-600 dark:text-emerald-300">
-                结构正常
-              </span>
-            ) : (
-              <span className="rounded-full bg-destructive/10 px-1.5 py-0.5 text-[10px] tracking-normal text-destructive">
-                解析异常
-              </span>
-            )}
-          </div>
-          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
-            {parsed.ok ? (
-              <button
-                type="button"
-                onClick={() => setXmlState(stateKey, { mode: mode === "tree" ? "source" : "tree" })}
-                className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              >
-                {mode === "tree" ? "源码" : "树形"}
-              </button>
-            ) : null}
-            {previewable ? (
-              <button
-                type="button"
-                onClick={() => setXmlState(stateKey, { mode: "preview" })}
-                className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                aria-label={`${label} 预览`}
-                title={`${label} 预览`}
-              >
-                {kind === "svg" ? <ImageIcon className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                预览
-              </button>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => {
-                setXmlState(stateKey, {
-                  mode: "source",
-                  sourceMode: sourceMode === "formatted" ? "raw" : "formatted",
-                });
-              }}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              {sourceMode === "formatted" ? "原文" : "格式化"}
-            </button>
-            <button
-              type="button"
-              onClick={() => downloadText(`data.${kind}`, activeInlineCode, getMime(kind))}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label={`下载 ${label}`}
-              title={`下载 ${label}`}
-            >
-              <Download className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveXmlPreview(stateKey, activeInlineCode, mode)}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              <Maximize2 className="h-3 w-3" />
-              放大
-            </button>
-            <CopyButton text={activeInlineCode} label="复制" />
-          </div>
-        </div>
+      <div className="my-3 overflow-hidden rounded-lg border border-border/60">
+        <BlockToolbar label={label} code={activeInlineCode}
+          toggle={previewable ? {
+            label: mode === "preview" ? "源码" : "预览",
+            run: () => setXmlState(stateKey, { mode: mode === "preview" ? "source" : "preview" }),
+          } : parsed.ok ? {
+            label: mode === "tree" ? "源码" : "树形",
+            run: () => setXmlState(stateKey, { mode: mode === "tree" ? "source" : "tree" }),
+          } : undefined}
+          expand={() => setActiveXmlPreview(stateKey, activeInlineCode, mode)}
+          actions={[
+            ...previewable && parsed.ok ? [{
+              label: mode === "tree" ? "源码" : "树形",
+              run: () => setXmlState(stateKey, { mode: mode === "tree" ? "source" : "tree" }),
+            }] : [],
+            ...parsed.ok ? [{
+              label: sourceMode === "formatted" ? "原文" : "格式化",
+              run: () => setXmlState(stateKey, { mode: "source", sourceMode: sourceMode === "formatted" ? "raw" : "formatted" }),
+            }] : [],
+            { label: `下载 ${label}`, run: () => downloadText(`data.${kind}`, activeInlineCode, getMime(kind)) },
+          ]} />
         {parseError ? (
           <div className="border-b border-destructive/20 bg-destructive/5 px-3 py-2 font-mono text-[11px] text-destructive">
             {parseError}
@@ -448,9 +401,7 @@ export function XmlRenderer({ code, blockId, kind = "xml" }: { code: string; blo
             />
           </div>
         ) : (
-          <div className="border-t border-border/60">
-            <CodeViewer embedded code={activeInlineCode} language={kind === "xml" ? "xml" : "html"} maxLines={24} showLineNumbers />
-          </div>
+          <CodeViewer embedded code={activeInlineCode} language={kind === "xml" ? "xml" : "html"} maxLines={24} showLineNumbers />
         )}
       </div>
 

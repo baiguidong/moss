@@ -15,25 +15,41 @@ import {
   model3dPlugin,
   ofdPlugin,
   officePlugin,
+  pdfPlugin,
   textPlugin,
   videoPlugin,
   xmindPlugin,
   xpsPlugin,
 } from "@open-file-viewer/core";
 import "@open-file-viewer/core/style.css";
+import "./archive-preview.css";
 import "leaflet/dist/leaflet.css";
 import { createOfflinePreviewUrl } from "./offline-preview-url";
+import { documentFormats, readTar } from "./file-format-adapters";
+import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import * as pdfjs from "pdfjs-dist";
+
+// The viewer highlights its own blocks explicitly. Prism's automatic page scan
+// would also replace React-owned code nodes in the conversation.
+if (typeof window !== "undefined") {
+  const host = window as Window & { Prism?: { manual?: boolean } };
+  (host.Prism ??= {}).manual = true;
+}
+
+const office = officePlugin();
 
 const OFV_PLUGINS = [
   imagePlugin(),
   videoPlugin(),
   audioPlugin(),
+  pdfPlugin({ pdfjs, workerSrc, webFallbackScripts: "never" }),
+  documentFormats(office),
   textPlugin(),
   epubPlugin(),
   xpsPlugin(),
-  officePlugin(),
+  office,
   ofdPlugin(),
-  archivePlugin(),
+  archivePlugin(readTar),
   emailPlugin(),
   drawingPlugin(),
   xmindPlugin(),
@@ -145,7 +161,7 @@ export function OpenFileViewer({
       fit,
       plugins: OFV_PLUGINS,
       fallback: "inline",
-      toolbar: /^(audio|video)\//.test(mimeType || "") || /\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg|zip|rar|7z|tar|gz|eml|geojson)$/i.test(fileName) ? false : {
+      toolbar: /^(audio|video)\//.test(mimeType || "") || /\.(mp4|webm|mov|m4v|mp3|wav|m4a|ogg|zip|rar|7z|tar|tgz|gz|eml|geojson|rtf|ods)$/i.test(fileName) ? false : {
         zoom: true,
         rotate: false,
         download: false,

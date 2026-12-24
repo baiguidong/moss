@@ -329,7 +329,8 @@ export function PreviewDrawer({
     const container = viewer.current;
     if (!container || !readingKey || !position || (editMode && !editable)) return;
     const editor = container.querySelector('textarea');
-    const scroller = editor || [...container.querySelectorAll<HTMLElement>('*')].find(el => el.scrollHeight > el.clientHeight && /scroll|auto/.test(getComputedStyle(el).overflowY));
+    const scroller = editor || container.querySelector<HTMLElement>('[data-markdown-viewer] [data-scroll-area-viewport]')
+      || [...container.querySelectorAll<HTMLElement>('*')].find(el => el.scrollHeight > el.clientHeight && /scroll|auto/.test(getComputedStyle(el).overflowY));
     if (editor && position.start !== undefined) editor.setSelectionRange(position.start, position.end ?? position.start);
     if (scroller) scroller.scrollTo(position.left || 0, position.top || 0);
     const remember = () => {

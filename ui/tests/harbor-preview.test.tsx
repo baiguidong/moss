@@ -6,6 +6,10 @@ import { logLines, calendarEvents } from '../src/renderer-react/components/previ
 import { readingPositions } from '../src/renderer-react/components/preview/viewers/reading-position';
 import { normalizeCodeLanguage } from '../src/renderer-react/components/structured/structured-renderer-registry';
 import { MarkdownViewer } from '../src/renderer-react/components/preview/viewers/MarkdownViewer';
+import { readTar, withOdsStyles } from '../src/renderer-react/components/preview/viewers/file-format-adapters';
+import { packTar } from 'modern-tar';
+import JSZip from 'jszip';
+import { stripRtf } from 'rtf-to-text';
 
 test('document references use their own directory and leave anchors and web URLs alone', () => {
   const resolve = (href: string) => resolveDocumentHref('/港区/班次/说明.md', href);
@@ -57,4 +61,38 @@ test('reading positions are bounded and isolated by key', () => {
   expect(cache.get('0')).toBeUndefined();
   expect(cache.get('48')).toBe(48);
   expect(cache.get('other')).toBeUndefined();
+});
+
+test('archive entries preserve UTF-8 paths and omit PAX headers', async () => {
+  const name = '交接清单'.repeat(12) + '/东区/到港 100% #1.png';
+  const bytes = await packTar([
+    { header: { name, size: 3 }, body: 'abc' },
+    { header: { name: '西区/到港 100% #1.png', size: 0 }, body: '' },
+  ]);
+  const entries = await readTar(new Uint8Array(bytes).buffer);
+  expect(entries.map(e => e.name)).toEqual([name, '西区/到港 100% #1.png']);
+  expect(new TextDecoder().decode(await entries[0].read())).toBe('abc');
+  expect((await entries[1].read()).byteLength).toBe(0);
+});
+
+test('ODS compatibility adds only a missing stylesheet to the preview copy', async () => {
+  const source = await new JSZip().file('content.xml', '中班 -2').generateAsync({ type: 'arraybuffer' });
+  const adapted = await withOdsStyles(source);
+  expect((await JSZip.loadAsync(source)).file('styles.xml')).toBeNull();
+  const result = await JSZip.loadAsync(adapted);
+  expect(await result.file('content.xml')!.async('string')).toBe('中班 -2');
+  expect(await result.file('styles.xml')!.async('string')).toContain('office:document-styles');
+  expect(await withOdsStyles(adapted)).toBe(adapted);
+});
+
+test('RTF keeps signed Unicode and strips font tables and fallback glyphs', () => {
+  expect(stripRtf(String.raw`{\rtf1\ansi\uc1{\fonttbl{\f0 Arial;}}\u-31142?\u26500?\par B01}`)).toBe('虚构\nB01');
+});
+
+test('an inline delimited table has a single row of actions and excludes the header from its count', () => {
+  const html = renderToStaticMarkup(<MarkdownViewer filePath="/demo/csv.md" content={'~~~csv\nid,port\n1,"A,B"\n~~~'} />);
+  expect(html).toContain('data-block-toolbar="CSV"');
+  expect(html).toContain('1 行');
+  expect(html.match(/aria-label="复制"/g)).toHaveLength(1);
+  expect(html).toContain('A,B');
 });

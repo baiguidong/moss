@@ -1,0 +1,75 @@
+.ofv-panel.ofv-archive {
+  container: archive / inline-size;
+  padding: 0;
+}
+.ofv-archive .ofv-archive-layout {
+  --ofv-archive-sidebar-expanded: clamp(160px, 28cqw, 268px);
+  --ofv-archive-sidebar-collapsed: 40px;
+  min-height: 0;
+  position: relative;
+}
+.ofv-archive .ofv-archive-header {
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ofv-archive .ofv-archive-item {
+  padding: 6px 8px;
+  gap: 6px;
+  font-size: 13px;
+}
+.ofv-archive .ofv-archive-item.is-active { padding-left: 5px; }
+.ofv-archive .ofv-archive-layout.is-sidebar-collapsed .ofv-archive-tree { overflow-y: auto; }
+.ofv-archive .ofv-archive-layout.is-sidebar-collapsed .ofv-archive-item {
+  padding-inline: 0;
+  gap: 0;
+}
+@container archive (max-width: 520px) {
+  .ofv-archive .ofv-archive-layout {
+    --ofv-archive-sidebar-expanded: min(280px, 84cqw);
+    padding-inline-start: var(--ofv-archive-sidebar-collapsed);
+  }
+  .ofv-archive .ofv-archive-sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+  .ofv-archive-layout:not(.is-sidebar-collapsed) .ofv-archive-sidebar {
+    box-shadow: 4px 0 12px rgb(0 0 0 / 10%);
+  }
+}
+.ofv-archive .ofv-code-header {
+  min-height: 36px;
+  flex-wrap: nowrap;
+  padding: 4px 8px;
+  gap: 6px;
+}
+.ofv-archive .ofv-code-title strong { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.ofv-archive .ofv-code-title span { display: none; }
+.ofv-archive .ofv-code-actions { gap: 2px; }
+.ofv-archive .ofv-code-action {
+  padding: 0 5px;
+  border: none;
+  height: 28px;
+  background: transparent;
+}
+.ofv-archive .ofv-image-stage { container-type: size; }
+.ofv-archive .ofv-image-stage .ofv-image-content {
+  max-width: calc(100cqw - 16px);
+  max-height: calc(100cqh - 16px);
+}
+.ofv-archive .ofv-image-controls {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px;
+  overflow-x: auto;
+}
+.ofv-archive .ofv-image-controls button {
+  min-width: 24px;
+  padding: 0 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@container archive (max-width: 360px) {
+  .ofv-archive .ofv-image-zoom { display: none; }
+}

@@ -16,6 +16,16 @@
 .markdown-table th { font-size: 13px; }
 .markdown-table td:first-child { background: var(--background); }
 .markdown-table { container-type: inline-size; }
+[data-scrollable-block][data-more-right] {
+  mask-image: linear-gradient(to left, transparent, black 18px);
+}
+.markdown-table[data-more-left] :is(th,td):first-child {
+  box-shadow: 1px 0 var(--border), 5px 0 8px -6px var(--foreground);
+}
+[data-scrollable-block]:not(.markdown-table)[data-more-left] {
+  mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - var(--end-fade, 0px)), transparent);
+}
+[data-scrollable-block][data-more-right] { --end-fade: 18px; }
 .markdown-table .long-cell {
   display: block;
   width: clamp(14em, 44cqw, 30em);

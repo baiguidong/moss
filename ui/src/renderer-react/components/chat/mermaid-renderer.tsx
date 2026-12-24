@@ -2,8 +2,8 @@
 
 import { downloadBlob } from '@/lib/download-blob';
 import * as React from "react";
-import { MoreHorizontal } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { BlockToolbar } from "./block-toolbar";
+import { ScrollableBlock } from "@/components/markdown/scrollable-block";
 import { AnimatePresence, motion } from "framer-motion";
 import mermaid from "mermaid";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -430,33 +430,18 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
   return (
     <>
       <div className="my-3 overflow-hidden rounded-lg border border-border/60">
-        <div className="flex items-center justify-between gap-2 border-b border-border/60 px-2 py-1">
-          <span className="text-xs text-muted-foreground">Mermaid</span>
-          <div className="flex min-w-0 items-center justify-end gap-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button type="button" className="rounded p-1.5 hover:bg-muted" aria-label="图表操作" title="图表操作"><MoreHorizontal size={15} /></button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setInlineState(stateKey, { mode: inlineMode === "diagram" ? "code" : "diagram" })}>{inlineMode === "diagram" ? "查看代码" : "查看图表"}</DropdownMenuItem>
-                <DropdownMenuItem onSelect={downloadPng}>下载图片</DropdownMenuItem>
-                <DropdownMenuItem onSelect={inlineZoomOut} disabled={inlineMode !== "diagram"}>缩小</DropdownMenuItem>
-                <DropdownMenuItem onSelect={resetInlineZoom} disabled={inlineMode !== "diagram"}>重置缩放 · {Math.round(inlineZoom * 100)}%</DropdownMenuItem>
-                <DropdownMenuItem onSelect={inlineZoomIn} disabled={inlineMode !== "diagram"}>放大</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <button
-              type="button"
-              onClick={openPreview}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              <Maximize2 className="h-3 w-3" />
-              放大
-            </button>
-            <CopyButton text={code} label="复制" />
-          </div>
-        </div>
-        <div
+        <BlockToolbar label="Mermaid" code={code}
+          toggle={{ label: inlineMode === "diagram" ? "源码" : "图表", run: () => setInlineState(stateKey, { mode: inlineMode === "diagram" ? "code" : "diagram" }) }}
+          expand={openPreview}
+          actions={[
+            { label: "下载图片", run: downloadPng },
+            ...inlineMode === "diagram" ? [
+              { label: "缩小", run: inlineZoomOut },
+              { label: `重置缩放 · ${Math.round(inlineZoom * 100)}%`, run: resetInlineZoom },
+              { label: "放大", run: inlineZoomIn },
+            ] : [],
+          ]} />
+        <ScrollableBlock positionKey={inlineMode === "diagram" ? blockId : undefined} aria-label="流程图"
           className="max-h-[62vh] cursor-zoom-in overflow-auto bg-white p-2"
           onClick={openPreview}
         >
@@ -475,10 +460,10 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
             />
           ) : (
             <div className="w-full bg-background text-left" onClick={(event) => event.stopPropagation()}>
-              <CodeViewer code={code} language="mermaid" title="Mermaid Source" maxLines={200} showLineNumbers />
+              <CodeViewer embedded code={code} language="mermaid" maxLines={200} showLineNumbers />
             </div>
           )}
-        </div>
+        </ScrollableBlock>
       </div>
 
       <AnimatePresence initial={false}>
@@ -614,7 +599,7 @@ export function MermaidRenderer({ code, blockId }: MermaidRendererProps) {
                     />
                   ) : (
                     <div className="bg-background">
-                      <CodeViewer code={code} language="mermaid" title="Mermaid Source" maxLines={200} showLineNumbers />
+                      <CodeViewer embedded code={code} language="mermaid" maxLines={200} showLineNumbers />
                     </div>
                   )}
                 </div>

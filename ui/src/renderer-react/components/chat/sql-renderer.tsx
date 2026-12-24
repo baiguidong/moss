@@ -7,7 +7,8 @@ import { basicSetup, EditorView } from "codemirror";
 import { EditorState } from "@codemirror/state";
 import { sql } from "@codemirror/lang-sql";
 import { format } from "sql-formatter";
-import { Code2, Database, Download, Maximize2, X } from "lucide-react";
+import { Code2, Download, X } from "lucide-react";
+import { BlockToolbar } from "./block-toolbar";
 import { CodeViewer } from "@/components/chat/code-viewer";
 import { CopyButton } from "@/components/shared/copy-button";
 
@@ -168,57 +169,17 @@ export function SqlRenderer({ code, blockId }: { code: string; blockId?: string 
 
   return (
     <>
-      <div className="my-4 overflow-hidden rounded-[18px] border border-border/60 bg-[var(--color-surface-container-low)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-[var(--color-surface-container)] px-3 py-2">
-          <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
-            <Database className="h-3.5 w-3.5" />
-            SQL
-            {formatted.ok ? (
-              <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[10px] tracking-normal text-emerald-600 dark:text-emerald-300">
-                已格式化
-              </span>
-            ) : (
-              <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] tracking-normal text-warning">
-                保留原文
-              </span>
-            )}
-          </div>
-          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSqlState(stateKey, { mode: mode === "formatted" ? "raw" : "formatted" })}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              {mode === "formatted" ? "原文" : "格式化"}
-            </button>
-            <button
-              type="button"
-              onClick={() => downloadText("query.sql", activeInlineCode)}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label="下载 SQL"
-              title="下载 SQL"
-            >
-              <Download className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveSqlPreview(stateKey, activeInlineCode)}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              <Maximize2 className="h-3 w-3" />
-              放大
-            </button>
-            <CopyButton text={activeInlineCode} label="复制" />
-          </div>
-        </div>
+      <div className="my-3 overflow-hidden rounded-lg border border-border/60">
+        <BlockToolbar label="SQL" code={activeInlineCode}
+          toggle={formatted.ok ? { label: mode === "formatted" ? "原文" : "格式化", run: () => setSqlState(stateKey, { mode: mode === "formatted" ? "raw" : "formatted" }) } : undefined}
+          expand={() => setActiveSqlPreview(stateKey, activeInlineCode)}
+          actions={[{ label: "下载 SQL", run: () => downloadText("query.sql", activeInlineCode) }]} />
         {!formatted.ok ? (
           <div className="border-b border-warning/20 bg-warning/10 px-3 py-2 font-mono text-[11px] text-muted-foreground">
             {formatted.error}
           </div>
         ) : null}
-        <div className="border-t border-border/60">
-          <CodeViewer embedded code={activeInlineCode} language="sql" maxLines={24} showLineNumbers />
-        </div>
+        <CodeViewer embedded code={activeInlineCode} language="sql" maxLines={24} showLineNumbers />
       </div>
 
       <AnimatePresence initial={false}>

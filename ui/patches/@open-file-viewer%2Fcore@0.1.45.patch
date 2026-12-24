@@ -10,6 +10,42 @@ diff --git a/dist/index.js b/dist/index.js
        const richText = sourceAddress ? richTextByCell.get(sourceAddress) : void 0;
        if (richText?.length) {
          appendWorkbookCellRichText(cell, richText);
+@@ -18565,5 +18565,5 @@
+   "application/x-xz": "xz"
+ };
+-function archivePlugin() {
++function archivePlugin(readTar = untar) {
+   return {
+     name: "archive",
+@@ -18602,5 +18602,5 @@
+           }
+         } else if (ext === "tar") {
+-          archiveEntries = untar(await readArrayBuffer(ctx.file));
++          archiveEntries = await readTar(await readArrayBuffer(ctx.file));
+         } else if (ext === "gz" || ext === "tgz" || ext === "tar.gz") {
+           const u8 = new Uint8Array(await readArrayBuffer(ctx.file));
+@@ -18608,5 +18608,5 @@
+           const originalName = ctx.file.name.endsWith(".gz") ? ctx.file.name.slice(0, -3) : ctx.file.name.endsWith(".tgz") ? ctx.file.name.slice(0, -4) + ".tar" : ctx.file.name;
+           if (ext === "tgz" || ext === "tar.gz" || originalName.endsWith(".tar")) {
+-            archiveEntries = untar(toArrayBuffer(decompressed));
++            archiveEntries = await readTar(toArrayBuffer(decompressed));
+           } else {
+             archiveEntries = [
+@@ -18636,5 +18636,5 @@
+           const originalName = deriveSingleFileArchiveName(ctx.file.name, ".xz", "decompressed");
+           if (originalName.toLowerCase().endsWith(".tar") || ctx.file.name.toLowerCase().endsWith(".txz")) {
+-            archiveEntries = untar(toArrayBuffer(decompressed));
++            archiveEntries = await readTar(toArrayBuffer(decompressed));
+           } else {
+             archiveEntries = [
+@@ -18826,5 +18826,6 @@
+           subViewport.style.cssText = "flex: 1; width: 100%; height: 100%; position: relative; overflow: auto;";
+           subContainer.append(subViewport);
+-          const subFile = await normalizeFile(buffer, subName);
++          const subFile = await normalizeFile(buffer, subName.replace(/[?#]/g, "_"));
++          subFile.name = subName;
+           const plugins = [...ctx.options.plugins || [], fallbackPlugin()];
+           let matchedPlugin = await findSubPreviewPlugin(plugins, subFile);
 diff --git a/dist/index.cjs b/dist/index.cjs
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
@@ -22,3 +58,59 @@ diff --git a/dist/index.cjs b/dist/index.cjs
        const richText = sourceAddress ? richTextByCell.get(sourceAddress) : void 0;
        if (richText?.length) {
          appendWorkbookCellRichText(cell, richText);
+@@ -18679,5 +18679,5 @@
+   "application/x-xz": "xz"
+ };
+-function archivePlugin() {
++function archivePlugin(readTar = untar) {
+   return {
+     name: "archive",
+@@ -18716,5 +18716,5 @@
+           }
+         } else if (ext === "tar") {
+-          archiveEntries = untar(await readArrayBuffer(ctx.file));
++          archiveEntries = await readTar(await readArrayBuffer(ctx.file));
+         } else if (ext === "gz" || ext === "tgz" || ext === "tar.gz") {
+           const u8 = new Uint8Array(await readArrayBuffer(ctx.file));
+@@ -18722,5 +18722,5 @@
+           const originalName = ctx.file.name.endsWith(".gz") ? ctx.file.name.slice(0, -3) : ctx.file.name.endsWith(".tgz") ? ctx.file.name.slice(0, -4) + ".tar" : ctx.file.name;
+           if (ext === "tgz" || ext === "tar.gz" || originalName.endsWith(".tar")) {
+-            archiveEntries = untar(toArrayBuffer(decompressed));
++            archiveEntries = await readTar(toArrayBuffer(decompressed));
+           } else {
+             archiveEntries = [
+@@ -18750,5 +18750,5 @@
+           const originalName = deriveSingleFileArchiveName(ctx.file.name, ".xz", "decompressed");
+           if (originalName.toLowerCase().endsWith(".tar") || ctx.file.name.toLowerCase().endsWith(".txz")) {
+-            archiveEntries = untar(toArrayBuffer(decompressed));
++            archiveEntries = await readTar(toArrayBuffer(decompressed));
+           } else {
+             archiveEntries = [
+@@ -18940,5 +18940,6 @@
+           subViewport.style.cssText = "flex: 1; width: 100%; height: 100%; position: relative; overflow: auto;";
+           subContainer.append(subViewport);
+-          const subFile = await normalizeFile(buffer, subName);
++          const subFile = await normalizeFile(buffer, subName.replace(/[?#]/g, "_"));
++          subFile.name = subName;
+           const plugins = [...ctx.options.plugins || [], fallbackPlugin()];
+           let matchedPlugin = await findSubPreviewPlugin(plugins, subFile);
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -308,5 +308,5 @@
+ declare function ofdPlugin(): PreviewPlugin;
+
+-declare function archivePlugin(): PreviewPlugin;
++declare function archivePlugin(readTar?: (data: ArrayBuffer) => Promise<{ name: string; size: number; dir: boolean; read: () => Promise<ArrayBuffer> }[]>): PreviewPlugin;
+
+ declare function emailPlugin(): PreviewPlugin;
+diff --git a/dist/index.d.cts b/dist/index.d.cts
+--- a/dist/index.d.cts
++++ b/dist/index.d.cts
+@@ -308,5 +308,5 @@
+ declare function ofdPlugin(): PreviewPlugin;
+
+-declare function archivePlugin(): PreviewPlugin;
++declare function archivePlugin(readTar?: (data: ArrayBuffer) => Promise<{ name: string; size: number; dir: boolean; read: () => Promise<ArrayBuffer> }[]>): PreviewPlugin;
+
+ declare function emailPlugin(): PreviewPlugin;

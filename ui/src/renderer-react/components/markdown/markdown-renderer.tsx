@@ -9,6 +9,7 @@ import "./message-content.css";
 import { SessionFindContext } from '../chat/session-find';
 import { markSessionHit } from '@/lib/session-find';
 import { InlineVisualization } from "./inline-visualization";
+import { ScrollableBlock } from "./scrollable-block";
 import { cn } from "@/lib/utils";
 import { LocalImage } from "@/components/local-image";
 import { CodeViewer } from "@/components/chat/code-viewer";
@@ -155,10 +156,11 @@ export const MarkdownRenderer = React.memo(function MarkdownRenderer({
     a: ({ href, children, ...props }: any) => documentPath
       ? <DocumentLink path={documentPath} href={href} sessionId={sessionId}>{children}</DocumentLink>
       : <MarkdownLink href={href} sessionId={sessionId} validate={Boolean(props['data-file-reference'])} onError={error => setLinkError(cleanIpcErrorMessage(error))}>{children}</MarkdownLink>,
-    table: ({ children }) => (
-      <div className="markdown-table my-2.5 max-h-[min(65vh,620px)] overflow-auto rounded-md border border-border/70">
+    table: ({ children, node }) => (
+      <ScrollableBlock positionKey={documentPath ? `${sourceId}:table:${node?.position?.start.offset}` : undefined}
+        aria-label="表格" className="markdown-table my-2.5 max-h-[min(65vh,620px)] overflow-auto rounded-md border border-border/70">
         <table className="min-w-full">{children}</table>
-      </div>
+      </ScrollableBlock>
     ),
     th: ({ children, style }) => (
       <th style={style} className="sticky top-0 z-10 bg-muted text-left font-medium text-muted-foreground">

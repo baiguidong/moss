@@ -9,7 +9,8 @@ import { json, jsonParseLinter } from "@codemirror/lang-json";
 import { linter } from "@codemirror/lint";
 import { JsonView, type NodeExpandingEvent } from "react-json-view-lite";
 import "react-json-view-lite/dist/index.css";
-import { Code2, Download, FileJson, Maximize2, X } from "lucide-react";
+import { Code2, Download, FileJson, X } from "lucide-react";
+import { BlockToolbar } from "./block-toolbar";
 import { CodeViewer } from "@/components/chat/code-viewer";
 import { CopyButton } from "@/components/shared/copy-button";
 
@@ -299,44 +300,11 @@ export function JsonRenderer({ code, blockId }: { code: string; blockId?: string
 
   return (
     <>
-      <div className="my-4 overflow-hidden rounded-[18px] border border-border/60 bg-[var(--color-surface-container-low)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-[var(--color-surface-container)] px-3 py-2">
-          <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
-            <FileJson className="h-3.5 w-3.5" />
-            JSON
-          </div>
-          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
-            <button
-              type="button"
-              onClick={() => setJsonInlineState(stateKey, { mode: inlineMode === "tree" ? "raw" : "tree" })}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label={inlineMode === "tree" ? "原文展示" : "树形展示"}
-              title={inlineMode === "tree" ? "原文展示" : "树形展示"}
-            >
-              {inlineMode === "tree" ? "原文" : "树形"}
-            </button>
-            <button
-              type="button"
-              onClick={() => downloadText("data.json", activeInlineCode)}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-border/60 bg-background/70 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label="下载 JSON"
-              title="下载 JSON"
-            >
-              <Download className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveJsonPreview(stateKey, activeInlineCode, inlineMode === "tree" ? "tree" : "source");
-              }}
-              className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/70 px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              <Maximize2 className="h-3 w-3" />
-              放大
-            </button>
-            <CopyButton text={activeInlineCode} label="复制" />
-          </div>
-        </div>
+      <div className="my-3 overflow-hidden rounded-lg border border-border/60">
+        <BlockToolbar label="JSON" code={activeInlineCode}
+          toggle={{ label: inlineMode === "tree" ? "原文" : "树形", run: () => setJsonInlineState(stateKey, { mode: inlineMode === "tree" ? "raw" : "tree" }) }}
+          expand={() => setActiveJsonPreview(stateKey, activeInlineCode, inlineMode === "tree" ? "tree" : "source")}
+          actions={[{ label: "下载 JSON", run: () => downloadText("data.json", activeInlineCode) }]} />
         {inlineMode === "tree" ? (
           <div className="max-h-[420px] overflow-auto bg-white p-3 text-left dark:bg-[#020617]">
             <JsonView
@@ -350,9 +318,7 @@ export function JsonRenderer({ code, blockId }: { code: string; blockId?: string
             />
           </div>
         ) : (
-          <div className="border-t border-border/60">
-            <CodeViewer code={code} language="json" title="JSON Source" maxLines={24} showLineNumbers />
-          </div>
+          <CodeViewer embedded code={code} language="json" maxLines={24} showLineNumbers />
         )}
       </div>
 
