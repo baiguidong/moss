@@ -57,6 +57,7 @@ import {
   parseSlashCommandToolsFromFrontmatter,
 } from '../utils/markdownConfigLoader.js'
 import { parseUserSpecifiedModel } from '../utils/model/model.js'
+import { shouldAllowManagedPermissionRulesOnly } from '../utils/permissions/permissionsLoader.js'
 import { executeShellCommandsInPrompt } from '../utils/promptShellExecution.js'
 import { SandboxManager } from '../utils/sandbox/sandbox-adapter.js'
 import type { SettingSource } from '../utils/settings/constants.js'
@@ -330,12 +331,28 @@ export function createSkillCommand({
   effort: EffortValue | undefined
   shell: FrontmatterShell | undefined
 }): Command {
+  // Cached commands can outlive the managed policy that was active at discovery.
+  function currentAllowedTools(): string[] {
+    if (
+      allowedTools.length > 0 &&
+      source !== 'policySettings' &&
+      source !== 'builtin' &&
+      source !== 'bundled' &&
+      shouldAllowManagedPermissionRulesOnly()
+    ) {
+      return []
+    }
+    return allowedTools
+  }
+
   return {
     type: 'prompt',
     name: skillName,
     description,
     hasUserSpecifiedDescription,
-    allowedTools,
+    get allowedTools() {
+      return currentAllowedTools()
+    },
     argumentHint,
     argNames: argumentNames.length > 0 ? argumentNames : undefined,
     whenToUse,
@@ -404,7 +421,7 @@ export function createSkillCommand({
                   ...appState.toolPermissionContext,
                   alwaysAllowRules: {
                     ...appState.toolPermissionContext.alwaysAllowRules,
-                    command: allowedTools,
+                    command: currentAllowedTools(),
                   },
                 },
               }
