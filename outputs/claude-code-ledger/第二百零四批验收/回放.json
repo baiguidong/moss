@@ -1,0 +1,340 @@
+{
+  "item": "CC-325-c8e44ae5c4",
+  "version": "2.1.346",
+  "official_sha256": "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136",
+  "commit": "4fcbe811",
+  "list": {
+    "evidence_id": "ev_713ae7dcfb00728c77f0b63b6652767b6e64dd2a528bbd1ff72d04c76c914f16",
+    "exit": 0,
+    "official_and_old_cli_by_cwd": [
+      "alpha pending approval",
+      "beta pending approval"
+    ],
+    "cli_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "old_embedded": [
+      {
+        "path": "<tmp>/alpha",
+        "servers": []
+      },
+      {
+        "path": "<tmp>/alpha",
+        "servers": []
+      }
+    ]
+  },
+  "new_path_probe": {
+    "evidence_id": "ev_83dfeedcbfd7099664f6cffc3909825151023a6d777b54f41464cb4225e0c1f8",
+    "exit": 0,
+    "cli": [
+      {
+        "code": 0,
+        "output": "Checking MCP server health...\n\nalpha: echo alpha - ⏸ Pending approval\n"
+      },
+      {
+        "code": 0,
+        "output": "Checking MCP server health...\n\nbeta: echo beta - ⏸ Pending approval\n"
+      }
+    ],
+    "embedded": [
+      {
+        "path": "<tmp>/alpha",
+        "servers": [
+          "alpha"
+        ]
+      },
+      {
+        "path": "<tmp>/beta",
+        "servers": [
+          "beta"
+        ]
+      }
+    ]
+  },
+  "order": [
+    "alpha",
+    "beta",
+    "alpha"
+  ],
+  "starts_order": [
+    "alpha unique",
+    "alpha shared",
+    "beta unique",
+    "beta shared"
+  ],
+  "official_cli_exits": [
+    0,
+    0
+  ],
+  "official_sources": {
+    "project": [
+      "fromfile<name>"
+    ],
+    "local": [
+      "<name>",
+      "shared",
+      "wsfixture"
+    ]
+  },
+  "official": {
+    "evidence_id": "ev_7c78651dce54265f6a7e14b52a4a3f6a198cadc9d00ee1feffd7c8f81200bf5a",
+    "exit": 0,
+    "modelRequests": [
+      {
+        "tag": "CASE204_1",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilealpha__alpha",
+          "mcp__fromfilealpha__get_value",
+          "mcp__fromfilealpha__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      },
+      {
+        "tag": "CASE204_2",
+        "tools": [
+          "mcp__beta__beta",
+          "mcp__beta__get_value",
+          "mcp__beta__set_value",
+          "mcp__fromfilebeta__beta",
+          "mcp__fromfilebeta__get_value",
+          "mcp__fromfilebeta__set_value",
+          "mcp__shared__beta",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__beta"
+        ]
+      }
+    ],
+    "sockets": [
+      [
+        "alpha",
+        "initialize"
+      ],
+      [
+        "alpha",
+        "tools/list"
+      ],
+      [
+        "beta",
+        "initialize"
+      ],
+      [
+        "beta",
+        "tools/list"
+      ]
+    ],
+    "starts": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "before": {
+    "evidence_id": "ev_19992c5a942a70dc3844cbe10e2cc903030c072969ad1beb4d44b091344a54ea",
+    "exit": null,
+    "ending": "assertion failed on beta, REA idle timeout during cleanup",
+    "modelRequests": [
+      {
+        "tag": "CASE204_1",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilealpha__alpha",
+          "mcp__fromfilealpha__get_value",
+          "mcp__fromfilealpha__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      },
+      {
+        "tag": "CASE204_2",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilebeta__beta",
+          "mcp__fromfilebeta__get_value",
+          "mcp__fromfilebeta__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      },
+      {
+        "tag": "CASE204_3",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilealpha__alpha",
+          "mcp__fromfilealpha__get_value",
+          "mcp__fromfilealpha__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      }
+    ],
+    "sockets": [
+      [
+        "alpha",
+        "initialize"
+      ],
+      [
+        "alpha",
+        "initialize"
+      ],
+      [
+        "alpha",
+        "tools/list"
+      ],
+      [
+        "alpha",
+        "tools/list"
+      ]
+    ],
+    "starts": [
+      2,
+      2,
+      0,
+      0
+    ]
+  },
+  "sdk": {
+    "evidence_id": "ev_562611c0b6376fc2b3dfcadb4991879c8c6f28d20e7616b1d4bf0e9a19007c9f",
+    "exit": 0,
+    "modelRequests": [
+      {
+        "tag": "CASE204_1",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilealpha__alpha",
+          "mcp__fromfilealpha__get_value",
+          "mcp__fromfilealpha__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      },
+      {
+        "tag": "CASE204_2",
+        "tools": [
+          "mcp__beta__beta",
+          "mcp__beta__get_value",
+          "mcp__beta__set_value",
+          "mcp__fromfilebeta__beta",
+          "mcp__fromfilebeta__get_value",
+          "mcp__fromfilebeta__set_value",
+          "mcp__shared__beta",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__beta"
+        ]
+      },
+      {
+        "tag": "CASE204_3",
+        "tools": [
+          "mcp__alpha__alpha",
+          "mcp__alpha__get_value",
+          "mcp__alpha__set_value",
+          "mcp__fromfilealpha__alpha",
+          "mcp__fromfilealpha__get_value",
+          "mcp__fromfilealpha__set_value",
+          "mcp__shared__alpha",
+          "mcp__shared__get_value",
+          "mcp__shared__set_value",
+          "mcp__wsfixture__alpha"
+        ]
+      }
+    ],
+    "sockets": [
+      [
+        "alpha",
+        "initialize"
+      ],
+      [
+        "beta",
+        "initialize"
+      ],
+      [
+        "alpha",
+        "tools/list"
+      ],
+      [
+        "beta",
+        "tools/list"
+      ]
+    ],
+    "starts": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "explicit_empty_allowlist": {
+    "evidence_id": "ev_add4dc40b05295bfbc533fca6d93efeb9480058e27a9444380490a0125a5af15",
+    "exit": 1,
+    "with_tools": 0,
+    "results": 3
+  },
+  "desktop_cdp": {
+    "exit": 0,
+    "visible": [
+      "DONE_CASE204_1",
+      "DONE_CASE204_2",
+      "DONE_CASE204_3"
+    ],
+    "tools": [
+      [
+        "mcp__alpha__alpha",
+        "mcp__alpha__get_value",
+        "mcp__alpha__set_value",
+        "mcp__shared__alpha",
+        "mcp__shared__get_value",
+        "mcp__shared__set_value"
+      ],
+      [
+        "mcp__beta__beta",
+        "mcp__beta__get_value",
+        "mcp__beta__set_value",
+        "mcp__shared__beta",
+        "mcp__shared__get_value",
+        "mcp__shared__set_value"
+      ],
+      [
+        "mcp__alpha__alpha",
+        "mcp__alpha__get_value",
+        "mcp__alpha__set_value",
+        "mcp__shared__alpha",
+        "mcp__shared__get_value",
+        "mcp__shared__set_value"
+      ]
+    ],
+    "starts": [
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}
