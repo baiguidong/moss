@@ -89,14 +89,15 @@ describe('app sidebar more menu', () => {
     expect(collapsed).not.toContain('Apps<span');
   });
 
-  test('keeps secondary destinations behind one compact trigger', () => {
+  test('keeps fixed top navigation and a compact category shelf', () => {
     const html = renderSidebar({ agentMailEnabled: true });
     expect(html).toContain('title="更多"');
+    expect(html).toContain('aria-label="定时任务"');
+    expect(html).toContain('aria-label="项目会话"');
     expect(html).not.toContain('title="资料库"');
     expect(html).not.toContain('title="协作邮箱"');
     expect(html).not.toContain('title="即时消息"');
     expect(html).not.toContain('title="审计中心"');
-    expect(html).not.toContain('title="定时任务"');
     expect(html).not.toContain('title="工作流"');
   });
 
@@ -121,7 +122,7 @@ describe('app sidebar more menu', () => {
     expect(renderSidebar({
       agentMailEnabled: true,
       sessions: [mailSession],
-    })).toContain('邮件处理会话');
+    })).not.toContain('邮件处理会话');
   });
 });
 
@@ -192,8 +193,8 @@ describe('app sidebar resource navigation', () => {
 
   test('shows one plugin entry for skills, experts and Apps', () => {
     const html = renderSidebar();
+    expect(html).toContain('aria-label="插件"');
     expect(html).toContain('title="插件"');
-    expect(html).toContain('>插件</button>');
     expect(html).not.toContain('title="Apps"');
     expect(html).not.toContain('data-resource-nav-separator');
     expect(html).not.toContain('title="技能"');
@@ -234,7 +235,11 @@ describe('app sidebar child sessions', () => {
     for (const projectId of [null, 'project-1']) {
       for (const searchQuery of ['', '会话']) {
         const html = renderSidebar({ sessions: sessions.map(session => ({ ...session, projectId })), searchQuery, activeSessionId: 'child-session' });
-        expect(html).toContain('主会话');
+        if (projectId === 'project-1' && !searchQuery) {
+          expect(html).not.toContain('主会话');
+        } else {
+          expect(html).toContain('主会话');
+        }
         expect(html).not.toContain('展开“主会话”的 1 个子会话');
         expect(html).not.toContain('子会话标题');
       }
@@ -294,7 +299,27 @@ describe('app sidebar session controls', () => {
       ],
     });
 
-    expect(html).toContain('aria-label="置顶会话"');
     expect(html.indexOf('置顶会话标题')).toBeLessThan(html.indexOf('普通会话标题'));
+  });
+
+  test('shows ordinary sessions by default and keeps other shelves out of the list', () => {
+    const html = renderSidebar({
+      sessions: [
+        { ...localSession, id: 'normal', title: '普通标题', updatedAt: 30 },
+        { ...localSession, id: 'app', title: 'App 标题', originChannel: 'app:example' },
+        { ...localSession, id: 'cron', title: '定时标题', sessionKind: 'cron' },
+        { ...localSession, id: 'project', title: '项目标题', projectId: 'project-1' },
+      ],
+    });
+
+    expect(html).toContain('会话列表');
+    expect(html).toContain('普通标题');
+    expect(html).not.toContain('App 标题');
+    expect(html).not.toContain('定时标题');
+    expect(html).not.toContain('项目标题');
+    expect(html).not.toContain('普通会话</div>');
+    expect(html).toContain('aria-label="App 会话"');
+    expect(html).toContain('aria-label="定时任务"');
+    expect(html).toContain('aria-label="项目会话"');
   });
 });

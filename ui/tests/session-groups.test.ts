@@ -54,6 +54,22 @@ describe('sidebar session groups', () => {
     expect(groups[1].sessions.map((session) => session.id)).toEqual(['cron-pinned', 'cron-recent']);
   });
 
+  it('orders each shelf by most recently updated while preserving pin priority', () => {
+    const groups = groupSidebarSessions([
+      { id: 'old', updatedAt: 10 },
+      { id: 'new', updatedAt: 30 },
+      { id: 'middle', updatedAt: 20 },
+      { id: 'pinned-old', updatedAt: 1, isPinned: true },
+    ]);
+
+    expect(groups.find((group) => group.id === 'chat')?.sessions.map((session) => session.id)).toEqual([
+      'pinned-old',
+      'new',
+      'middle',
+      'old',
+    ]);
+  });
+
   it('limits each group preview to four sessions', () => {
     const sessions = Array.from({ length: 6 }, (_, index) => ({ id: `session-${index + 1}` }));
     const nodes = groupSessionNodes(sessions);

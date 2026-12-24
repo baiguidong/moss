@@ -38,16 +38,15 @@ import {
   Inbox,
   FilePenLine,
   Info,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   filterSidebarSessionsByQuery,
-  getSessionNodePreview,
   groupProjectSessionTrees,
   groupSessionNodes,
   getSidebarActiveSessionId,
   groupSidebarSessions,
-  SIDEBAR_SESSION_GROUP_PREVIEW_LIMIT,
   type SessionGroupId,
 } from "@/lib/session-groups";
 import { Button } from "@/components/ui/button";
@@ -69,6 +68,7 @@ import type { Project, StoredApp } from "../types";
 
 export interface SidebarSession {
   id: string;
+  updatedAt?: number;
   title: string;
   preview: string;
   time: string;
@@ -91,6 +91,7 @@ export interface SidebarSession {
 export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
 
 export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron" | "drafts">;
+type SessionShelf = Extract<SessionGroupId, "apps" | "agent-mail" | "chat" | "cron" | "project">;
 
 export function getSidebarMoreViews({
   agentMailEnabled,
@@ -440,9 +441,8 @@ export function AppSidebar({
   const [downloadsOpen, setDownloadsOpen] = React.useState(false);
   const accountTrigger = React.useRef<HTMLButtonElement>(null);
   const [isSearchOpen, setIsSearchOpen] = React.useState(Boolean(searchQuery));
-  const [expandedSessionGroups, setExpandedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
-  const [collapsedSessionGroups, setCollapsedSessionGroups] = React.useState<Partial<Record<SessionGroupId, boolean>>>({});
   const [collapsedProjects, setCollapsedProjects] = React.useState<Record<string, boolean>>({});
+  const [sessionShelf, setSessionShelf] = React.useState<SessionShelf>("chat");
   const searchInputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
@@ -471,54 +471,32 @@ export function AppSidebar({
   const filteredSessions = filterSidebarSessionsByQuery(historySessions, searchQuery).filter((session) => (
     session.sessionKind !== 'agent-mail' || agentMailEnabled
   ));
-  const pinnedSessions = filteredSessions.filter((session) => session.isPinned);
-  const unpinnedSessions = filteredSessions.filter((session) => !session.isPinned);
-  const sessionGroups = groupSidebarSessions(unpinnedSessions).filter((group) => (
-    group.id !== 'project' && (
-      group.id !== 'agent-mail' || agentMailEnabled
-    )
+  const sessionGroups = groupSidebarSessions(filteredSessions).filter((group) => (
+    group.id !== 'agent-mail' || agentMailEnabled
   ));
-  const projectTrees = groupProjectSessionTrees(unpinnedSessions);
+  const activeGroup = sessionGroups.find((group) => group.id === sessionShelf);
+  const shelfSessions = searchQuery.trim() ? filteredSessions : activeGroup?.sessions || [];
+  const shelfNodes = groupSessionNodes(shelfSessions);
+  const projectTrees = !searchQuery.trim() && sessionShelf === 'project'
+    ? groupProjectSessionTrees(filteredSessions)
+    : [];
   const projectsById = React.useMemo(() => new Map(projects.map(project => [project.id, project])), [projects]);
   const moreViews = getSidebarMoreViews({
     agentMailEnabled,
   });
   const isMoreViewActive = activeView === 'embedded-app' || moreViews.some((view) => view === activeView);
-  const sessionGroupIcons = {
-    apps: Bot,
-    'agent-mail': Mail,
-    chat: MessageSquareText,
-    cron: AlarmClock,
-    project: FolderKanban,
-  };
-  const visibleSessionGroups = sessionGroups.map((group) => ({
-    ...group,
-    nodes: groupSessionNodes(group.sessions),
-    visibleNodes: collapsedSessionGroups[group.id]
-      ? []
-      : expandedSessionGroups[group.id]
-        ? groupSessionNodes(group.sessions)
-        : getSessionNodePreview(groupSessionNodes(group.sessions), activeHistorySessionId),
-  }));
+  const shelfItems: { id: SessionShelf; label: string; icon: LucideIcon; count: number }[] = [
+    { id: 'chat', label: '普通会话', icon: MessageSquareText, count: sessionGroups.find(group => group.id === 'chat')?.sessions.length || 0 },
+    { id: 'apps', label: 'App 会话', icon: Bot, count: sessionGroups.find(group => group.id === 'apps')?.sessions.length || 0 },
+    { id: 'cron', label: '定时任务', icon: AlarmClock, count: sessionGroups.find(group => group.id === 'cron')?.sessions.length || 0 },
+    { id: 'project', label: '项目会话', icon: FolderKanban, count: sessionGroups.find(group => group.id === 'project')?.sessions.length || 0 },
+  ];
+  const activeShelfLabel = shelfItems.find(item => item.id === sessionShelf)?.label || '会话';
+  const activeShelfIcon = shelfItems.find(item => item.id === sessionShelf)?.icon || MessageSquareText;
   const orderedSessions = [
-    ...pinnedSessions,
-    ...visibleSessionGroups.flatMap((group) => group.visibleNodes.map((node) => node.session)),
+    ...shelfNodes.map((node) => node.session),
     ...projectTrees.flatMap((project) => project.sessions.map((node) => node.session)),
   ];
-
-  const toggleSessionGroupCollapsed = (groupId: SessionGroupId) => {
-    setCollapsedSessionGroups((current) => ({
-      ...current,
-      [groupId]: !current[groupId],
-    }));
-  };
-
-  const toggleSessionGroupExpanded = (groupId: SessionGroupId) => {
-    setExpandedSessionGroups((current) => ({
-      ...current,
-      [groupId]: !current[groupId],
-    }));
-  };
 
   const handleSearchClick = () => {
     if (onOpenGlobalSearch) {
@@ -532,6 +510,19 @@ export function AppSidebar({
     }
     setIsSearchOpen(true);
   };
+
+  const renderSession = (session: SidebarSession) => (
+    <SessionItem
+      key={session.id}
+      session={session}
+      isActive={activeHistorySessionId === session.id}
+      onClick={() => onSelectSession(session.id)}
+      onDelete={() => onDeleteSession(session.id)}
+      onArchive={onArchiveSession ? () => onArchiveSession(session.id) : undefined}
+      onRename={(newTitle) => onRenameSession(session.id, newTitle)}
+      onTogglePin={() => onTogglePin(session.id)}
+    />
+  );
 
   return (
     <div data-sidebar-shell className="flex h-full min-h-0 min-w-0 w-full max-w-full flex-col bg-sidebar/96 text-sidebar-foreground backdrop-blur overflow-hidden">
@@ -609,20 +600,21 @@ export function AppSidebar({
             className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
             onClick={() => onChangeView("common")}
             title="插件"
+            aria-label="插件"
           >
             <Plug className="h-4 w-4" />
             {!collapsed && "插件"}
           </Button>
           <MoreNavigationMenu {...{ apps, activeView, agentMailEnabled, onChangeView, onLaunchApp }}>
-              <Button
-                variant={isMoreViewActive ? "secondary" : "ghost"}
-                className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
-                title="更多"
-                aria-label="更多功能"
-              >
-                <MoreHorizontal className="h-4 w-4" />
-                {!collapsed && "更多"}
-              </Button>
+            <Button
+              variant={isMoreViewActive ? "secondary" : "ghost"}
+              className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
+              title="更多"
+              aria-label="更多功能"
+            >
+              <MoreHorizontal className="h-4 w-4" />
+              {!collapsed && "更多"}
+            </Button>
           </MoreNavigationMenu>
           {currentApp && <div className={cn("mt-1 flex min-w-0 items-center gap-1 border-t border-sidebar-border pt-1", collapsed && "flex-col")}>
             <Button variant="ghost" size="sm" className={cn("h-8 min-w-0 flex-1 justify-start px-2", collapsed && "w-8 flex-none justify-center px-0")}
@@ -642,20 +634,27 @@ export function AppSidebar({
           <span className={collapsed ? "sr-only" : "truncate"}>{status}</span>
         </div>
       )}
-      {collapsed ? (
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="flex flex-col items-center gap-1.5 p-2">
-            {orderedSessions.map((session) => (
+      <ScrollArea className="min-h-0 min-w-0 flex-1" constrainContentWidth>
+        <div className={cn("max-w-full overflow-hidden p-2", collapsed ? "flex flex-col items-center gap-1.5" : "space-y-2")}>
+          {!collapsed && !searchQuery.trim() && sessionShelf === 'chat' && (
+            <div className="flex h-6 items-center px-2 text-[11px] font-medium text-sidebar-foreground/50">
+              会话列表
+            </div>
+          )}
+          {collapsed ? (
+            orderedSessions.length > 0 ? orderedSessions.map((session) => (
               <button
                 key={session.id}
+                type="button"
                 onClick={() => onSelectSession(session.id)}
                 className={cn(
                   "flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium transition-colors",
                   activeHistorySessionId === session.id
                     ? "bg-primary/20 text-primary"
-                    : "bg-sidebar-accent/60 text-sidebar-foreground hover:bg-sidebar-accent"
+                    : "bg-sidebar-accent/60 text-sidebar-foreground hover:bg-sidebar-accent",
                 )}
                 title={session.title}
+                aria-label={session.title}
               >
                 <span className="relative flex h-4 w-4 items-center justify-center">
                   {session.agentMode === 'remote-direct'
@@ -664,150 +663,111 @@ export function AppSidebar({
                   {session.isPinned && <Pin className="absolute -right-1.5 -top-1.5 h-2.5 w-2.5 text-primary" fill="currentColor" />}
                 </span>
               </button>
-            ))}
-          </div>
-        </ScrollArea>
-      ) : (
-        <>
-          <ScrollArea className="min-h-0 flex-1">
-            <div className="space-y-3 p-2 max-w-full overflow-hidden">
-              {pinnedSessions.length > 0 || sessionGroups.length > 0 || projectTrees.length > 0 ? (
-                <>
-                {pinnedSessions.length > 0 && (
-                  <section aria-label="置顶会话">
-                    <div className="mb-1 flex h-7 w-full items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-sidebar-foreground/55">
-                      <Pin className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">置顶会话</span>
-                      <span className="shrink-0 tabular-nums">({pinnedSessions.length})</span>
-                    </div>
-                    <div className="space-y-0.5">
-                      {pinnedSessions.map((session) => (
-                        <SessionItem
-                          key={session.id}
-                          session={session}
-                          isActive={activeHistorySessionId === session.id}
-                          onClick={() => onSelectSession(session.id)}
-                          onDelete={() => onDeleteSession(session.id)}
-                          onArchive={onArchiveSession ? () => onArchiveSession(session.id) : undefined}
-                          onRename={(newTitle) => onRenameSession(session.id, newTitle)}
-                          onTogglePin={() => onTogglePin(session.id)}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
-                {visibleSessionGroups.map((group) => {
-                  const GroupIcon = sessionGroupIcons[group.id];
-                  const isCollapsed = Boolean(collapsedSessionGroups[group.id]);
-                  const isExpanded = Boolean(expandedSessionGroups[group.id]);
-                  const hasOverflow = group.nodes.length > SIDEBAR_SESSION_GROUP_PREVIEW_LIMIT;
-                  return (
-                    <section key={group.id}>
-                      <div className="mb-1 flex h-7 w-full items-center rounded-md px-1 text-[11px] font-medium text-sidebar-foreground/55">
-                        <button
-                          type="button"
-                          className="flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
-                          onClick={() => toggleSessionGroupCollapsed(group.id)}
-                          aria-expanded={!isCollapsed}
-                        >
-                          <GroupIcon className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">{group.label}</span>
-                          <span className="shrink-0 tabular-nums">({group.sessions.length})</span>
-                        </button>
-                        {!isCollapsed && hasOverflow && (
-                          <button
-                            type="button"
-                            className="h-6 shrink-0 rounded-md px-1.5 text-[10px] text-sidebar-foreground/50 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
-                            onClick={() => toggleSessionGroupExpanded(group.id)}
-                          >
-                            {isExpanded ? '收起' : '全部'}
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
-                          onClick={() => toggleSessionGroupCollapsed(group.id)}
-                          aria-label={isCollapsed ? `展开${group.label}` : `折叠${group.label}`}
-                        >
-                          {isCollapsed ? (
-                            <ChevronRight className="h-3.5 w-3.5" />
-                          ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
-                          )}
-                        </button>
-                      </div>
-                      {!isCollapsed && (
-                        <div className="space-y-0.5">
-                          {group.visibleNodes.map((node) => (
-                            <SessionItem
-                              key={node.session.id}
-                              session={node.session}
-                              isActive={activeHistorySessionId === node.session.id}
-                              onClick={() => onSelectSession(node.session.id)}
-                              onDelete={() => onDeleteSession(node.session.id)}
-                              onArchive={onArchiveSession ? () => onArchiveSession(node.session.id) : undefined}
-                              onRename={(newTitle) => onRenameSession(node.session.id, newTitle)}
-                              onTogglePin={() => onTogglePin(node.session.id)}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </section>
-                  );
-                })}
-                {projectTrees.map((project) => {
+            )) : sessionListState === 'ready' && (
+              <p className="px-1 text-center text-xs text-sidebar-foreground/50">{searchQuery.trim() ? '没有符合条件的会话' : '暂无会话'}</p>
+            )
+          ) : (
+            <>
+              {searchQuery.trim() ? (
+                <div className="flex h-7 items-center gap-1.5 px-2 text-[11px] font-medium text-sidebar-foreground/55">
+                  <Search className="h-3.5 w-3.5 shrink-0" />
+                  <span>搜索结果</span>
+                  <span className="tabular-nums">({shelfNodes.length})</span>
+                </div>
+              ) : sessionShelf !== 'chat' ? (
+                <div className="flex h-8 items-center gap-1.5 px-2 text-[11px] font-medium text-sidebar-foreground/60">
+                  {React.createElement(activeShelfIcon, { className: 'h-3.5 w-3.5 shrink-0' })}
+                  <span className="truncate">{activeShelfLabel}</span>
+                  <span className="tabular-nums">({activeGroup?.sessions.length || 0})</span>
+                  {sessionShelf === 'project' && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="ml-auto h-7 w-7 rounded-md"
+                      aria-label="项目管理"
+                      title="项目管理"
+                      onClick={() => onChangeView('projects')}
+                    >
+                      <Settings className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
+                </div>
+              ) : null}
+
+              {sessionShelf === 'project' && !searchQuery.trim() ? (
+                projectTrees.map((project) => {
                   const isCollapsed = Boolean(collapsedProjects[project.id]);
-                  const sessionCount = project.sessions.length;
                   return (
                     <section key={`project-${project.id}`}>
                       <button
                         type="button"
                         className="mb-1 flex h-7 w-full min-w-0 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-sidebar-foreground/55 transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
-                        onClick={() => setCollapsedProjects((current) => ({
-                          ...current,
-                          [project.id]: !current[project.id],
-                        }))}
+                        onClick={() => setCollapsedProjects((current) => ({ ...current, [project.id]: !current[project.id] }))}
                         aria-expanded={!isCollapsed}
+                        aria-label={`${isCollapsed ? '展开' : '折叠'}${project.label}`}
                       >
                         <ProjectIcon icon={projectsById.get(project.id)?.icon} badge={false} className="h-3.5 w-3.5" />
                         <span className="min-w-0 flex-1 truncate text-left">{project.label}</span>
-                        <span className="shrink-0 tabular-nums">({sessionCount})</span>
+                        <span className="shrink-0 tabular-nums">({project.sessions.length})</span>
                         {isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                       </button>
-                      {!isCollapsed ? (
-                        <div className="space-y-0.5">
-                          {project.sessions.map((node) => (
-                            <SessionItem
-                              key={node.session.id}
-                              session={node.session}
-                              isActive={activeHistorySessionId === node.session.id}
-                              onClick={() => onSelectSession(node.session.id)}
-                              onDelete={() => onDeleteSession(node.session.id)}
-                              onArchive={onArchiveSession ? () => onArchiveSession(node.session.id) : undefined}
-                              onRename={(newTitle) => onRenameSession(node.session.id, newTitle)}
-                              onTogglePin={() => onTogglePin(node.session.id)}
-                            />
-                          ))}
-                        </div>
-                      ) : null}
+                      {!isCollapsed && <div className="space-y-0.5">{project.sessions.map((node) => renderSession(node.session))}</div>}
                     </section>
                   );
-                })}
-                </>
-              ) : sessionListState === 'ready' ? (
-                <div className="rounded-xl border border-dashed border-sidebar-border px-4 py-4 text-sm text-sidebar-foreground/55">
-                  {searchQuery ? <div className="space-y-2">
-                    <p>没有符合条件的会话</p>
-                    <button type="button" className="text-primary" onClick={() => onSearchChange("")}>清除搜索</button>
-                  </div> : "还没有历史会话"}
+                })
+              ) : (
+                <div className="space-y-0.5">{shelfNodes.map((node) => renderSession(node.session))}</div>
+              )}
+
+              {orderedSessions.length === 0 && sessionListState === 'ready' && (
+                <div className="rounded-lg border border-dashed border-sidebar-border px-3 py-4 text-center text-xs text-sidebar-foreground/55">
+                  {searchQuery.trim() ? (
+                    <div className="space-y-2">
+                      <p>没有符合条件的会话</p>
+                      <button type="button" className="text-primary hover:underline" onClick={() => onSearchChange("")}>清除搜索</button>
+                    </div>
+                  ) : (
+                    sessionShelf === 'chat' ? '还没有历史会话' : `暂无${activeShelfLabel}`
+                  )}
                 </div>
-              ) : null}
-            </div>
-          </ScrollArea>
-        </>
-      )}
+              )}
+            </>
+          )}
+        </div>
+      </ScrollArea>
 
       <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2" : "px-3")}>
+        <div className={cn("mb-2 grid gap-0.5", collapsed ? "grid-cols-1 justify-items-center" : "grid-cols-4")}>
+          {shelfItems.map((item) => {
+            const ShelfIcon = item.icon;
+            const selected = sessionShelf === item.id && activeView === 'chat';
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={item.label}
+                title={`${item.label}${item.count > 0 ? ` · ${item.count}` : ''}`}
+                onClick={() => {
+                  setSessionShelf(item.id);
+                  if (activeView !== 'chat') onChangeView('chat');
+                }}
+                className={cn(
+                  "relative flex h-7 items-center justify-center rounded-lg text-sidebar-foreground/65 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                  collapsed ? "w-8" : "w-full",
+                  selected && "bg-sidebar-accent text-sidebar-foreground",
+                )}
+              >
+                <ShelfIcon className="h-4 w-4" />
+                {item.count > 0 && (
+                  <span className="pointer-events-none absolute right-1 top-0.5 min-w-3.5 rounded-full bg-sidebar-border/80 px-0.5 text-center text-[9px] font-medium leading-3 text-sidebar-foreground/75">
+                    {item.count > 99 ? '99+' : item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
         {typeof window !== 'undefined' && window.mossWeb ? (
           <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
         ) : (

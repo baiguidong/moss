@@ -2,6 +2,7 @@ export type SessionGroupId = 'apps' | 'agent-mail' | 'chat' | 'cron' | 'project'
 
 export type GroupableSession = {
   id: string;
+  updatedAt?: number;
   isPinned?: boolean;
   projectId?: string | null;
   projectName?: string | null;
@@ -39,9 +40,13 @@ function isAppSession(session: GroupableSession) {
 }
 
 function prioritizePinned<T extends GroupableSession>(sessions: T[]) {
+  const ordered = sessions
+    .map((session, index) => ({ session, index }))
+    .sort((left, right) => (right.session.updatedAt ?? 0) - (left.session.updatedAt ?? 0) || left.index - right.index)
+    .map(({ session }) => session);
   return [
-    ...sessions.filter((session) => session.isPinned),
-    ...sessions.filter((session) => !session.isPinned),
+    ...ordered.filter((session) => session.isPinned),
+    ...ordered.filter((session) => !session.isPinned),
   ];
 }
 
