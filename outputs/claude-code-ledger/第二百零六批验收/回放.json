@@ -1,0 +1,714 @@
+{
+  "item": "CC-257-acaf1cbe13",
+  "commit": "53177adf",
+  "official333": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "order": [
+    "reload 1/2",
+    "deny/ask/allow",
+    "cliArg/session/userSettings/policySettings"
+  ],
+  "before": {
+    "evidence_id": "ev_e572bc37f899e4d72c6d9c3085de9b33f6b4671104408c2293ab304bcb9488f9",
+    "exit": 0,
+    "rows": [
+      {
+        "locked": false,
+        "official": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ]
+        ],
+        "moss": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ]
+        ],
+        "code": 0,
+        "match": true
+      },
+      {
+        "locked": true,
+        "official": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        ],
+        "moss": [
+          [
+            [
+              [],
+              [],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [],
+              [],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        ],
+        "code": 0,
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "evidence_id": "ev_dd38fd22c7620b2cce015e142b1b3670a0f8d781cde256e7b295566946fa13a8",
+    "exit": 0,
+    "rows": [
+      {
+        "locked": false,
+        "official": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ]
+        ],
+        "moss": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "Write"
+              ],
+              [
+                "Bash"
+              ],
+              [],
+              []
+            ]
+          ]
+        ],
+        "code": 0,
+        "match": true
+      },
+      {
+        "locked": true,
+        "official": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        ],
+        "moss": [
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ],
+          [
+            [
+              [
+                "Edit"
+              ],
+              [
+                "WebFetch"
+              ],
+              [],
+              [
+                "Glob"
+              ]
+            ],
+            [
+              [
+                "Read"
+              ],
+              [
+                "Grep"
+              ],
+              [],
+              []
+            ],
+            [
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        ],
+        "code": 0,
+        "match": true
+      }
+    ]
+  },
+  "cli": {
+    "evidence_id": "ev_974925c84d1a531b69a83373c98ec48b9ce6c2d035e8ccbd1433f2c1507425a3",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "old",
+        "reqs": [
+          {
+            "phase": 1,
+            "call": true,
+            "write": false,
+            "glob": true
+          },
+          {
+            "phase": 1,
+            "call": false,
+            "write": false,
+            "glob": true
+          },
+          {
+            "phase": 2,
+            "call": true,
+            "write": true,
+            "glob": true
+          },
+          {
+            "phase": 2,
+            "call": false,
+            "write": true,
+            "glob": true
+          }
+        ],
+        "ack": "success",
+        "code": 0,
+        "signal": null,
+        "turns": 2,
+        "writes": [
+          null,
+          "TEXT205"
+        ],
+        "err": ""
+      },
+      {
+        "key": "new",
+        "reqs": [
+          {
+            "phase": 1,
+            "call": true,
+            "write": false,
+            "glob": true
+          },
+          {
+            "phase": 1,
+            "call": false,
+            "write": false,
+            "glob": true
+          },
+          {
+            "phase": 2,
+            "call": true,
+            "write": false,
+            "glob": true
+          },
+          {
+            "phase": 2,
+            "call": false,
+            "write": false,
+            "glob": true
+          }
+        ],
+        "ack": "success",
+        "code": 0,
+        "signal": null,
+        "turns": 2,
+        "writes": [
+          null,
+          null
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "reference346_unmanaged": {
+    "evidence_id": "ev_d578e7f292f308ccc3c9ef8aa7d897d6e3f7a9fd41271a1628f38ef894d45041",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "baseline",
+        "reqs": [
+          {
+            "phase": 1,
+            "call": true,
+            "write": false,
+            "glob": false
+          },
+          {
+            "phase": 1,
+            "call": false,
+            "write": false,
+            "glob": false
+          },
+          {
+            "phase": 2,
+            "call": true,
+            "write": false,
+            "glob": false
+          },
+          {
+            "phase": 2,
+            "call": false,
+            "write": false,
+            "glob": false
+          }
+        ],
+        "ack": "success",
+        "code": 0,
+        "signal": null,
+        "turns": 2,
+        "writes": [
+          null,
+          null
+        ],
+        "err": ""
+      }
+    ]
+  },
+  "desktop": {
+    "permissionMode": "default",
+    "tool_order": [
+      "Write",
+      "Glob"
+    ],
+    "request_visibility": [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "visible": [
+      "DONE206_1",
+      "DONE206_2"
+    ],
+    "hook_count": 1,
+    "content": [
+      "TEXT205",
+      null
+    ]
+  }
+}
