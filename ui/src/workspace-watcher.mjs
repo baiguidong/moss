@@ -32,6 +32,16 @@ export function createWorkspaceWatcherService({
     }
   }
 
+  function closeOtherWorkspaceWatchers(records, activeRecord) {
+    let closed = 0;
+    for (const record of records || []) {
+      if (!record || record === activeRecord || !record.workspaceWatcher) continue;
+      closeWorkspaceWatcher(record);
+      closed++;
+    }
+    return closed;
+  }
+
   async function collectDirectories(rootPath, limit = WORKSPACE_WATCH_DIRECTORY_LIMIT) {
     const directories = [];
     const pending = [rootPath];
@@ -165,6 +175,7 @@ export function createWorkspaceWatcherService({
 
   return {
     closeWorkspaceWatcher,
+    closeOtherWorkspaceWatchers,
     startWorkspaceWatcher,
     syncWorkspaceWatcher,
     emitWorkspaceChanged,

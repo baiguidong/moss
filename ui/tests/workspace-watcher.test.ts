@@ -74,4 +74,16 @@ describe('workspace file notifications', () => {
     expect(state.watches.some((entry) => !entry.recursive)).toBe(true);
     state.api.closeWorkspaceWatcher(state.record);
   });
+
+  test('closes watchers belonging to inactive sessions', async () => {
+    const state = setup();
+    const other = { id: 'other', workspace: '/other', workspaceWatcher: null, workspaceWatcherSyncTimer: null };
+    await state.api.startWorkspaceWatcher(state.record);
+    await state.api.startWorkspaceWatcher(other);
+
+    expect(state.api.closeOtherWorkspaceWatchers([state.record, other], other)).toBe(1);
+    expect(state.record.workspaceWatcher).toBeNull();
+    expect(other.workspaceWatcher).not.toBeNull();
+    state.api.closeWorkspaceWatcher(other);
+  });
 });

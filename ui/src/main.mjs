@@ -1224,9 +1224,28 @@ const { localTranscriptSync, loadDisplayHistoryFromLocalTranscript, recoverInter
 
 // Compose Desktop services once. Session/runtime state stays with Main; each
 // service owns only its private caches and declares the callbacks it needs.
-const { closeWorkspaceWatcher, startWorkspaceWatcher, syncWorkspaceWatcher, emitWorkspaceChanged } = createWorkspaceWatcherService({
+const { closeWorkspaceWatcher, closeOtherWorkspaceWatchers, startWorkspaceWatcher, syncWorkspaceWatcher, emitWorkspaceChanged } = createWorkspaceWatcherService({
   emitToRenderer, mossLog,
 });
+let workspaceWatcherRequestId = 0;
+let activeWorkspaceSessionId = null;
+
+function activateWorkspaceWatcher(sessionRecord, requestId) {
+  if (!sessionRecord || sessionRecord.deleted) return;
+  if (isWebHost || getHostRequestContext()?.transport === 'web') {
+    if (!sessionRecord.workspaceWatcher) void startWorkspaceWatcher(sessionRecord);
+    return;
+  }
+  if (requestId !== workspaceWatcherRequestId) return;
+  closeOtherWorkspaceWatchers([...sessions.values(), ...subAgentSessions.values()], sessionRecord);
+  activeWorkspaceSessionId = sessionRecord.id;
+  void (async () => {
+    if (!sessionRecord.workspaceWatcher) await startWorkspaceWatcher(sessionRecord);
+    if (requestId !== workspaceWatcherRequestId || activeWorkspaceSessionId !== sessionRecord.id) {
+      closeWorkspaceWatcher(sessionRecord);
+    }
+  })();
+}
 const sessionTaskService = createSessionTaskService({
   MOSS_HOME, db: sessionDb, emitToRenderer, getSessionRecord,
   scheduleSubAgentSessionSync, sessions, subAgentSessions,
@@ -7392,10 +7411,14 @@ async function restoreSessionRuntime(sessionRecord, runtimeSystemPrompt = '') {
       sessionRecord.title = resumed.metadata.customTitle;
     }
     sessionRecord.isCoordinatorMode = desiredCoordinatorMode;
-    if (sessionRecord.workspaceWatcher) {
-      await syncWorkspaceWatcher(sessionRecord);
+    if (isWebHost || getHostRequestContext()?.transport === 'web') {
+      if (sessionRecord.workspaceWatcher) await syncWorkspaceWatcher(sessionRecord);
+      else await startWorkspaceWatcher(sessionRecord);
+    } else if (activeWorkspaceSessionId === sessionRecord.id) {
+      if (sessionRecord.workspaceWatcher) await syncWorkspaceWatcher(sessionRecord);
+      else activateWorkspaceWatcher(sessionRecord, workspaceWatcherRequestId);
     } else {
-      await startWorkspaceWatcher(sessionRecord);
+      closeWorkspaceWatcher(sessionRecord);
     }
     schedulePersistSession(sessionRecord, true);
     emitSessionMeta(sessionRecord);
@@ -10728,6 +10751,7 @@ ipcMain.handle('agent:get-compaction-request', async (_event, { sessionId, bound
 });
 
 ipcMain.handle('agent:get-session', async (_event, { sessionId }) => {
+  const workspaceRequestId = ++workspaceWatcherRequestId;
   await interruptedSessionRecoveryPromise;
   const sessionRecord = getSessionRecord(sessionId);
   selectHistory(sessionId);
@@ -10743,9 +10767,7 @@ ipcMain.handle('agent:get-session', async (_event, { sessionId }) => {
     sessionRecord.messageCount = openedMessageCount;
     schedulePersistSession(sessionRecord);
   }
-  if (!sessionRecord.workspaceWatcher) {
-    void startWorkspaceWatcher(sessionRecord);
-  }
+  activateWorkspaceWatcher(sessionRecord, workspaceRequestId);
   return {
     ...getSessionSummary(sessionRecord),
     history,
@@ -11423,7 +11445,8 @@ ipcMain.handle('agent:set-session-workspace', async (_event, { sessionId, worksp
   }
   sessionRecord.workspace = normalizeWorkspace(workspace, sessionRecord.id);
   await fsp.mkdir(sessionRecord.workspace, { recursive: true });
-  await startWorkspaceWatcher(sessionRecord);
+  const workspaceRequestId = ++workspaceWatcherRequestId;
+  activateWorkspaceWatcher(sessionRecord, workspaceRequestId);
   sessionRecord.updatedAt = Date.now();
   schedulePersistSession(sessionRecord, true);
   if (sessionRecord.projectId) {
