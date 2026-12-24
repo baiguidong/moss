@@ -15,6 +15,7 @@ import {
   type Input as FileReadInput,
   type Output as FileReadToolOutput,
   readImageWithTokenBudget,
+  resolveStableImageReadPath,
 } from '../tools/FileReadTool/FileReadTool.js'
 import { FileTooLargeError, readFileInRange } from './readFileInRange.js'
 import { expandPath } from './path.js'
@@ -1874,7 +1875,8 @@ export async function getChangedFiles(
         // For non-text files (images), apply the same token limit logic as FileReadTool
         if (result.data.type === 'image') {
           try {
-            const data = await readImageWithTokenBudget(normalizedPath)
+            const stableImagePath = resolveStableImageReadPath(normalizedPath, toolUseContext)
+            const data = await readImageWithTokenBudget(stableImagePath)
             return {
               type: 'edited_image_file' as const,
               filename: normalizedPath,

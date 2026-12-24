@@ -37,7 +37,7 @@ import {
 } from '../../utils/file.js'
 import { logFileOperation } from '../../utils/fileOperationAnalytics.js'
 import { formatFileSize } from '../../utils/format.js'
-import { getFsImplementation } from '../../utils/fsOperations.js'
+import { getFsImplementation, safeResolvePath } from '../../utils/fsOperations.js'
 import {
   compressImageBufferWithTokenLimit,
   createImageMetadataText,
@@ -843,7 +843,8 @@ async function callInner(
   if (IMAGE_EXTENSIONS.has(ext)) {
     // Images have their own size limits (token budget + compression) —
     // don't apply the text maxSizeBytes cap.
-    const data = await readImageWithTokenBudget(resolvedFilePath, maxTokens, undefined, context.abortController.signal)
+    const stableImagePath = resolveStableImageReadPath(fullFilePath, context)
+    const data = await readImageWithTokenBudget(stableImagePath, maxTokens, undefined, context.abortController.signal)
     context.nestedMemoryAttachmentTriggers?.add(fullFilePath)
 
     logFileOperation({
@@ -1087,6 +1088,35 @@ async function callInner(
   })
 
   return { data }
+}
+
+/**
+ * Resolve an image link before opening it and re-check the canonical target.
+ * Reading the original link after a permission decision leaves a TOCTOU gap:
+ * a concurrent rename can make the same link point outside the approved tree.
+ * Once the canonical target is approved, the byte read no longer follows the
+ * mutable link.
+ */
+export function resolveStableImageReadPath(
+  fullFilePath: string,
+  context: ToolUseContext,
+): string {
+  const fs = getFsImplementation()
+  const resolved = safeResolvePath(fs, fullFilePath)
+  if (!resolved.isCanonical) return fullFilePath
+
+  const decision = checkReadPermissionForTool(
+    FileReadTool,
+    { file_path: resolved.resolvedPath },
+    context.getAppState().toolPermissionContext,
+  )
+  if (decision.behavior !== 'allow') {
+    throw new Error(
+      `Refusing to read ${fullFilePath}: its symlink resolution changed after permission was checked. ` +
+      'If a link in the working directory is being rewritten concurrently, stop that and retry the read.',
+    )
+  }
+  return resolved.resolvedPath
 }
 
 /**

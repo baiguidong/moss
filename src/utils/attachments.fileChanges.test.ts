@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises'
+import { symlinkSync, unlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import sharp from 'sharp'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../Tool.js'
 import { FileReadTool, registerFileReadListener } from '../tools/FileReadTool/FileReadTool.js'
 import { FileWriteTool } from '../tools/FileWriteTool/FileWriteTool.js'
@@ -10,7 +12,7 @@ import * as tokenEstimation from '../services/tokenEstimation.js'
 import { generateFileAttachment, getChangedFiles } from './attachments.js'
 import { getFileModificationTime } from './file.js'
 import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
-import { getFsImplementation } from './fsOperations.js'
+import { getFsImplementation, setFsImplementation } from './fsOperations.js'
 import { FileTooLargeError } from './readFileInRange.js'
 
 const initial = 'one\ntwo\nthree\nfour\nold owner\nsix'
@@ -167,6 +169,55 @@ test('finishing an attachment read cannot restore a discarded session baseline',
     expect(context.readFileState.has(file)).toBe(false)
   } finally {
     unsubscribe()
+  }
+})
+
+test('changed image attachments reject a link replaced after the first stable read', async () => {
+  const outside = await mkdtemp(join(tmpdir(), 'moss-file-mentions-outside-'))
+  const safe = join(directory, 'safe.png')
+  const link = join(directory, 'watched.png')
+  const unsafe = join(outside, 'outside.png')
+  const original = getFsImplementation()
+  try {
+    const green = await sharp({ create: { width: 3, height: 3, channels: 3, background: { r: 0, g: 220, b: 0 } } }).png().toBuffer()
+    const red = await sharp({ create: { width: 3, height: 3, channels: 3, background: { r: 220, g: 0, b: 0 } } }).png().toBuffer()
+    await writeFile(safe, green)
+    await writeFile(unsafe, red)
+    symlinkSync(safe, link)
+    permissions = { ...permissions, workingDirectoriesOverride: [directory] }
+    context.readFileState.set(link, {
+      content: 'previous image',
+      timestamp: 0,
+      offset: undefined,
+      limit: undefined,
+    })
+
+    let replaced = false
+    const realpath = original.realpathSync
+    const reads = [] as string[]
+    setFsImplementation({
+      ...original,
+      realpathSync(filePath) {
+        const resolved = realpath.call(original, filePath)
+        if (filePath === link && !replaced) {
+          replaced = true
+          unlinkSync(link)
+          symlinkSync(unsafe, link)
+        }
+        return resolved
+      },
+      async readFileBytes(filePath, ...args) {
+        reads.push(filePath)
+        return original.readFileBytes(filePath, ...args)
+      },
+    })
+
+    expect(await getChangedFiles(context)).toEqual([])
+    expect(reads).toContain(original.realpathSync(safe))
+    expect(reads).not.toContain(original.realpathSync(unsafe))
+  } finally {
+    setFsImplementation(original)
+    await rm(outside, { recursive: true, force: true })
   }
 })
 

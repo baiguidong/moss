@@ -42,7 +42,12 @@ beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'moss-read-'))
   path = join(dir, 'large.txt')
   ctx = { readFileState: createFileStateCacheWithSizeLimit(10), options: { mainLoopModel: 'fixture' },
-    abortController: new AbortController(), messages: [] } as unknown as ToolUseContext
+    abortController: new AbortController(), messages: [],
+    getAppState: () => ({ toolPermissionContext: {
+      ...getEmptyToolPermissionContext(),
+      workingDirectoriesOverride: [dir],
+    } }),
+  } as unknown as ToolUseContext
 })
 afterEach(async () => {
   if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
