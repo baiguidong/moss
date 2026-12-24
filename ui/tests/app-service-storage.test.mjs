@@ -54,6 +54,18 @@ test('activation references package assets; upgrades and restart preserve mutabl
   assert.equal(f.storage.read('one', 'cli.json').status, 'node status.mjs');
 });
 
+test('a corrupt connector activation leaves other records available', t => {
+  const f = fixture(t);
+  f.storage.activate(f.pkg('example.broken', 'broken'));
+  f.storage.activate(f.pkg('example.healthy', 'healthy'));
+  fs.writeFileSync(path.join(f.storage.serviceRoot('example.broken'), 'activation.json'), '{');
+  const errors = [];
+  const restarted = createAppServiceStorage({ ...f.options, onInvalidActivation: appId => errors.push(appId) });
+  assert.deepEqual(restarted.list().map(record => record.id), ['healthy']);
+  assert.equal(restarted.read('healthy', 'connector.json').name, 'healthy');
+  assert.deepEqual(errors, ['example.broken']);
+});
+
 test('upgrade imports user overrides and state but not identical package files', t => {
   const f = fixture(t), pkg = f.pkg(), old = f.legacy(pkg);
   f.json(path.join(old, 'cli.json'), { status: 'custom status' });

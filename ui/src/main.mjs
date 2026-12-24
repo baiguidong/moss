@@ -7985,6 +7985,9 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     },
   });
   appMcpHost = new AppMcpHost({
+    onProviderError: ({ appId, instanceId }) => {
+      mossLog('error', 'mcp', 'Unable to prepare App MCP provider', { appId, instanceId });
+    },
     getConnectorServices: (appId, connectorId = getStoredConnectorId(appId)) => {
       if (!connectorId || !appRuntime?.getInstallation(appId)) return []
       const servers = getConnectorMcpServers([connectorId], {}, { includeUnavailable: true })
@@ -8608,6 +8611,33 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       });
     }
   };
+  const restoreAppConnectors = async (storedApps, signal) => {
+    for (const stored of storedApps) {
+      if (signal?.aborted) return;
+      if (!stored.connectorApp && !stored.manifest?.connectorApp) continue;
+      try {
+        await connectorAppHost.refresh(stored.id, { connectorApp: stored.connectorApp || stored.manifest?.connectorApp });
+      } catch (error) {
+        // A removed or damaged package must not prevent other Apps, or the
+        // Moss core, from completing startup. The App remains visible with its
+        // package error and can be repaired or uninstalled independently.
+        mossLog('error', 'app-service', 'Unable to restore App connector', {
+          appId: stored.id,
+          error: error.message || String(error),
+        });
+      }
+    }
+    if (!signal?.aborted) {
+      try {
+        const upgrade = connectorAppHost.finishUpgrade(storedApps);
+        if (upgrade.retired) mossLog('info', 'app-service', 'Retired legacy connector storage', { archive: upgrade.archive });
+      } catch (error) {
+        mossLog('error', 'app-service', 'Unable to finish connector storage upgrade', {
+          error: error.message || String(error),
+        });
+      }
+    }
+  };
   const refreshRestoredAppServices = async (storedApps = listAllStoredApps(), signal) => {
     if (signal?.aborted) return;
     await appMcpHost.refresh().catch(error => mossLog('error', 'mcp', 'Unable to load App MCP registry', { error: error.message }));
@@ -8617,18 +8647,18 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
       && (!storedById.has(entry.appId) || !storedById.get(entry.appId)?.manifest
         || storedById.get(entry.appId).manifest.host?.protocols?.includes(MOSS_AGENT_PROTOCOL)))) {
       for (const instance of appRuntime.instances.list(installation.appId).filter((entry) => entry.enabled)) {
-        agentChannelController.onReady({ appId: installation.appId, instanceId: instance.id });
+        try {
+          agentChannelController.onReady({ appId: installation.appId, instanceId: instance.id });
+        } catch (error) {
+          mossLog('error', 'app-runtime', 'Unable to restore App agent channel', {
+            appId: installation.appId,
+            instanceId: instance.id,
+            error: error.message || String(error),
+          });
+        }
       }
     }
-    for (const stored of storedApps) {
-      if (signal?.aborted) return;
-      if (!stored.connectorApp && !stored.manifest?.connectorApp) continue;
-      await connectorAppHost.refresh(stored.id, { connectorApp: stored.connectorApp || stored.manifest?.connectorApp });
-    }
-    if (!signal?.aborted) {
-      const upgrade = connectorAppHost.finishUpgrade(storedApps);
-      if (upgrade.retired) mossLog('info', 'app-service', 'Retired legacy connector storage', { archive: upgrade.archive });
-    }
+    await restoreAppConnectors(storedApps, signal);
   };
   const installAppPackage = (packageRoot, options = {}) => publishAppFromBuild(packageRoot, {
     packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
@@ -8723,10 +8753,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     } catch (error) { return { ok: false, error: error.message }; }
   });
   // Only installed App packages can activate services; legacy folders never install Apps.
-  if (isWebHost) {
-    await connectorAppHost.refresh();
-    connectorAppHost.finishUpgrade(await listAllStoredAppsAsync());
-  }
+  if (isWebHost) await restoreAppConnectors(await listAllStoredAppsAsync());
 
   appMarketplaceService = createAppMarketplaceService({
     packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,

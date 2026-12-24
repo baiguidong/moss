@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import JSZip from 'jszip';
 import semver from 'semver';
+import { mossLog } from './log-ipc.mjs';
 import { readServiceJson } from './apps/app-service-storage.mjs';
 import { appServiceStorage, legacyUpgrade } from './apps/app-service-context.mjs';
 import { resolveAppServiceCommand, resolveAppServiceInvocation } from './apps/app-service-command.mjs';
@@ -968,8 +969,12 @@ async function listInstalledConnectorMap(appId) {
   for (const record of appServiceStorage.list()) {
     if (appId && record.appId !== appId) continue;
     if (!record.enabled || (connectorAppLifecycle && !connectorAppLifecycle.getInstallation?.(record.appId))) continue;
-    const connector = await readInstalledConnector(record.id);
-    if (connector) map.set(record.id, connector);
+    try {
+      const connector = await readInstalledConnector(record.id);
+      if (connector) map.set(record.id, connector);
+    } catch (error) {
+      mossLog('error', 'app-service', 'Unable to read installed connector', { appId: record.appId, code: error.code });
+    }
   }
   return map;
 }
@@ -1362,20 +1367,24 @@ export function getConnectorCredentialEnv(connectorIds) {
   const env = {};
   for (const connectorId of normalizeStringList(connectorIds)) {
     if (!isValidConnectorId(connectorId)) continue;
-    const meta = appServiceStorage.read(connectorId, CONNECTOR_META_FILE);
-    if (!connectorAvailable(meta)) continue;
-    const schema = normalizeConnectorCredentialSchema(
-      meta?.credentialSchema || appServiceStorage.read(connectorId, 'token-schema.json'),
-    );
-    if (!schema) continue;
-    const allowedFields = new Set(schema.fields.map((field) => field.key));
-    const values = withCredentialDefaults(schema, readConnectorCredentialValues(connectorId));
-    const activeFields = new Set(schema.fields
-      .filter((field) => credentialFieldVisible(field, values))
-      .map((field) => field.key));
-    Object.assign(env, Object.fromEntries(
-      Object.entries(values).filter(([key]) => allowedFields.has(key) && activeFields.has(key)),
-    ));
+    try {
+      const meta = appServiceStorage.read(connectorId, CONNECTOR_META_FILE);
+      if (!connectorAvailable(meta)) continue;
+      const schema = normalizeConnectorCredentialSchema(
+        meta?.credentialSchema || appServiceStorage.read(connectorId, 'token-schema.json'),
+      );
+      if (!schema) continue;
+      const allowedFields = new Set(schema.fields.map((field) => field.key));
+      const values = withCredentialDefaults(schema, readConnectorCredentialValues(connectorId));
+      const activeFields = new Set(schema.fields
+        .filter((field) => credentialFieldVisible(field, values))
+        .map((field) => field.key));
+      Object.assign(env, Object.fromEntries(
+        Object.entries(values).filter(([key]) => allowedFields.has(key) && activeFields.has(key)),
+      ));
+    } catch (error) {
+      mossLog('error', 'app-service', 'Unable to load connector credentials', { connectorId, code: error.code });
+    }
   }
   return env;
 }
@@ -2348,14 +2357,12 @@ export function getConnectorMcpServers(connectorIds, runtimeCredentialValues = {
     : {};
   for (const item of normalizeStringList(connectorIds)) {
     if (!isValidConnectorId(item)) continue;
-    const meta = appServiceStorage.read(item, CONNECTOR_META_FILE);
-    if (!isPlainObject(meta) || (!includeUnavailable && !connectorAvailable(meta))) continue;
-    const rawMcp = appServiceStorage.read(item, 'mcp.json');
-    if (!isPlainObject(rawMcp)) continue;
-    const credentialSchema = normalizeConnectorCredentialSchema(
-      appServiceStorage.read(item, 'token-schema.json'),
-    );
     try {
+      const meta = appServiceStorage.read(item, CONNECTOR_META_FILE);
+      if (!isPlainObject(meta) || (!includeUnavailable && !connectorAvailable(meta))) continue;
+      const rawMcp = appServiceStorage.read(item, 'mcp.json');
+      if (!isPlainObject(rawMcp)) continue;
+      const credentialSchema = normalizeConnectorCredentialSchema(appServiceStorage.read(item, 'token-schema.json'));
       const credentialValues = credentialSchema
         ? withCredentialDefaults(credentialSchema, readConnectorCredentialValues(item))
         : {};
@@ -2380,50 +2387,32 @@ export function findConnectorMcpServer(nameOrConnectorId, { includeUnavailable =
   for (const record of appServiceStorage.list()) {
     const connectorId = record.id;
     if (!isValidConnectorId(connectorId)) continue;
-    const meta = appServiceStorage.read(connectorId, CONNECTOR_META_FILE);
-    if (!isPlainObject(meta) || (!includeUnavailable && !connectorAvailable(meta))) continue;
-    const rawMcp = appServiceStorage.read(connectorId, 'mcp.json');
-    if (!isPlainObject(rawMcp)) continue;
-    const credentialSchema = normalizeConnectorCredentialSchema(
-      appServiceStorage.read(connectorId, 'token-schema.json'),
-    );
-    let credentialValues = {};
     try {
-      credentialValues = credentialSchema
+      const meta = appServiceStorage.read(connectorId, CONNECTOR_META_FILE);
+      if (!isPlainObject(meta) || (!includeUnavailable && !connectorAvailable(meta))) continue;
+      const rawMcp = appServiceStorage.read(connectorId, 'mcp.json');
+      if (!isPlainObject(rawMcp)) continue;
+      const credentialSchema = normalizeConnectorCredentialSchema(appServiceStorage.read(connectorId, 'token-schema.json'));
+      const credentialValues = credentialSchema
         ? withCredentialDefaults(credentialSchema, readConnectorCredentialValues(connectorId))
         : {};
-    } catch {
-      continue;
-    }
-    if (!connectorCredentialsConfigured(credentialSchema, credentialValues)) continue;
-
-    let normalized;
-    try {
-      normalized = resolveConnectorMcpPackage(connectorId, rawMcp, credentialValues);
-    } catch {
-      continue;
-    }
-
-    const serverEntries = Object.entries(normalized.mcpServers);
-    for (const [serverName, config] of serverEntries) {
-      if (
-        serverName === target ||
-        connectorId === target ||
-        meta.id === target ||
-        meta.source === target
-      ) {
-        return {
-          connectorId,
-          connectorName: normalizeString(meta.name) || connectorId,
-          providerId: normalizeString(meta.providerId),
-          authMode: normalizeString(normalized.authMode) || normalizeString(meta.authMode),
-          authValidation: normalizeString(normalized.authValidation),
-          authConfig: normalizeConnectorAuthConfig(meta.authConfig, meta),
-          serverName,
-          config: appServiceMcpConfig(connectorId, config, credentialValues),
-        };
-      }
-    }
+      if (!connectorCredentialsConfigured(credentialSchema, credentialValues)) continue;
+      const normalized = resolveConnectorMcpPackage(connectorId, rawMcp, credentialValues);
+      const match = Object.entries(normalized.mcpServers).find(([serverName]) =>
+        [serverName, connectorId, meta.id, meta.source].includes(target));
+      if (!match) continue;
+      const [serverName, config] = match;
+      return {
+        connectorId,
+        connectorName: normalizeString(meta.name) || connectorId,
+        providerId: normalizeString(meta.providerId),
+        authMode: normalizeString(normalized.authMode) || normalizeString(meta.authMode),
+        authValidation: normalizeString(normalized.authValidation),
+        authConfig: normalizeConnectorAuthConfig(meta.authConfig, meta),
+        serverName,
+        config: appServiceMcpConfig(connectorId, config, credentialValues),
+      };
+    } catch {}
   }
   return null;
 }
@@ -2443,26 +2432,16 @@ export function getConnectorAddDirs(connectorIds) {
   const seen = new Set();
   for (const item of normalizeStringList(connectorIds)) {
     if (!isValidConnectorId(item)) continue;
-    const meta = appServiceStorage.read(item, CONNECTOR_META_FILE);
-    if (!connectorAvailable(meta)) continue;
-    const baseDir = meta.packageRoot;
-    const credentialSchema = normalizeConnectorCredentialSchema(
-      appServiceStorage.read(item, 'token-schema.json'),
-    );
-    if (credentialSchema) {
-      try {
-        if (!connectorCredentialsConfigured(credentialSchema, readConnectorCredentialValues(item))) {
-          continue;
-        }
-      } catch {
-        continue;
-      }
-    }
-    const skillRoot = path.join(baseDir, '.moss', 'skills');
-    if (!fs.existsSync(skillRoot)) continue;
-    if (seen.has(baseDir)) continue;
-    seen.add(baseDir);
-    dirs.push(baseDir);
+    try {
+      const meta = appServiceStorage.read(item, CONNECTOR_META_FILE);
+      if (!connectorAvailable(meta)) continue;
+      const baseDir = meta.packageRoot;
+      const credentialSchema = normalizeConnectorCredentialSchema(appServiceStorage.read(item, 'token-schema.json'));
+      if (credentialSchema && !connectorCredentialsConfigured(credentialSchema, readConnectorCredentialValues(item))) continue;
+      if (seen.has(baseDir) || !fs.existsSync(path.join(baseDir, '.moss', 'skills'))) continue;
+      seen.add(baseDir);
+      dirs.push(baseDir);
+    } catch {}
   }
   return dirs;
 }

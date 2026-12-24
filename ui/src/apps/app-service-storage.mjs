@@ -29,7 +29,7 @@ export function assertServicePath(root, target) {
 }
 
 /** Package resources stay in the installed version. Only mutable data lives here. */
-export function createAppServiceStorage({ mossHome, keyPaths = getMossCredentialMasterKeyPaths(mossHome) }) {
+export function createAppServiceStorage({ mossHome, keyPaths = getMossCredentialMasterKeyPaths(mossHome), onInvalidActivation }) {
   const dataRoot = path.join(mossHome, 'apps-data');
   const records = new Map();
   const keys = keyPaths;
@@ -43,12 +43,16 @@ export function createAppServiceStorage({ mossHome, keyPaths = getMossCredential
     if (loaded) return;
     for (const entry of fs.existsSync(dataRoot) ? fs.readdirSync(dataRoot, { withFileTypes: true }) : []) {
       if (!entry.isDirectory()) continue;
-      const record = readServiceJson(assertServicePath(mossHome, path.join(dataRoot, entry.name, 'service', 'activation.json')));
-      if (!record) continue;
-      if (record.appId !== entry.name || !record.id || !path.isAbsolute(record.packageRoot || '')) throw new Error('Invalid App service activation');
-      identifier(record.id);
-      if (records.has(record.id) && records.get(record.id).appId !== record.appId) throw new Error(`Duplicate App service: ${record.id}`);
-      records.set(record.id, record);
+      try {
+        const record = readServiceJson(assertServicePath(mossHome, path.join(dataRoot, entry.name, 'service', 'activation.json')));
+        if (!record) continue;
+        if (record.appId !== entry.name || !record.id || !path.isAbsolute(record.packageRoot || '')) throw new Error('Invalid App service activation');
+        identifier(record.id);
+        if (records.has(record.id) && records.get(record.id).appId !== record.appId) throw new Error(`Duplicate App service: ${record.id}`);
+        records.set(record.id, record);
+      } catch (error) {
+        onInvalidActivation?.(entry.name, error.code);
+      }
     }
     loaded = true;
   }

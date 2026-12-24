@@ -331,6 +331,9 @@ function readRegistryEntry(app) {
   let published
   try {
     const versionDir = getAppVersionDir(app.id, currentVersion)
+    if (!fs.lstatSync(path.join(versionDir, 'app.moss.json'), { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`App package manifest is unavailable: ${app.id}@${currentVersion}`)
+    }
     const manifest = app.currentVersion === currentVersion && app.manifest
       ? validateAppManifest(app.manifest) : readAppManifestFromDir(versionDir)
     if (manifest.id !== app.id || manifest.version !== currentVersion) throw new Error(`Stored App package identity mismatch: expected ${app.id}@${currentVersion}`)

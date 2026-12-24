@@ -163,8 +163,8 @@ async function resolveBundledMcpServers(servers, packageRoot) {
 
 /** Host-owned registry. MCP transport and tool execution remain in the agent runtime. */
 export class AppMcpHost {
-  constructor({ getRuntime, readLegacy, clearLegacy, onChanged, onCatalogChanged, inspect, discoverTool, invokeTool, authenticate, clearAuth, getIdleTimeoutMs, prepareProvider, reservedName = () => false, getConnectorServices = () => [] }) {
-    Object.assign(this, { getRuntime, readLegacy, clearLegacy, onChanged, onCatalogChanged, inspect, discoverTool, invokeTool, authenticate, clearAuth, getIdleTimeoutMs, prepareProvider, reservedName, getConnectorServices })
+  constructor({ getRuntime, readLegacy, clearLegacy, onChanged, onCatalogChanged, onProviderError, inspect, discoverTool, invokeTool, authenticate, clearAuth, getIdleTimeoutMs, prepareProvider, reservedName = () => false, getConnectorServices = () => [] }) {
+    Object.assign(this, { getRuntime, readLegacy, clearLegacy, onChanged, onCatalogChanged, onProviderError, inspect, discoverTool, invokeTool, authenticate, clearAuth, getIdleTimeoutMs, prepareProvider, reservedName, getConnectorServices })
     this.providers = new Map()
     this.checks = new Map()
     this.catalogs = new Map()
@@ -326,9 +326,16 @@ export class AppMcpHost {
           if (!instance.enabled) continue
           const context = { appId: installation.appId, instanceId: instance.id, owner, version: installation.activeVersion, toolScope: getAppToolScope(pkg.manifest.toolScope), toolLoading: pkg.manifest.toolLoading || 'on-demand',
             dataDir: runtime.appDataPath(runtime.dataDir, installation.appId, 'instances', instance.id) }
-          current.add(key(context))
-          const provider = await this.load(context)
-          if (this.active(context)) await this.migrate(context, provider)
+          const providerKey = key(context)
+          try {
+            const provider = await this.load(context)
+            if (this.active(context)) await this.migrate(context, provider)
+            current.add(providerKey)
+          } catch (error) {
+            this.providers.delete(providerKey)
+            if (targetAppId) throw error
+            this.onProviderError?.(context, error)
+          }
         }
       }
       for (const [id, provider] of this.providers) {
@@ -344,7 +351,12 @@ export class AppMcpHost {
       if (!this.sameOwner(provider) || !this.active(provider)) continue
       const available = this.effectiveScope(provider) === 'global' || appIds.includes(provider.appId)
         || Object.values(provider.document.servers).some(entry => isToolSourceAvailable(this.owner(provider, entry), appIds, appServiceIds))
-      if (available) await this.withOwner(provider, () => this.prepareProvider(provider))
+      if (!available) continue
+      try {
+        await this.withOwner(provider, () => this.prepareProvider(provider))
+      } catch (error) {
+        this.onProviderError?.(provider, error)
+      }
     }
     await this.refresh(null, { notify: false })
   }

@@ -324,7 +324,7 @@ test('inspection projects extended upstream server metadata into the App protoco
 test('failed migration leaves legacy data intact and rejects cross-App identifiers and missing grants', async () => {
   const f = await fixture({ version: 1, servers: { docs: { enabled: true, config } } })
   f.runtime.credentials.set = async () => { throw new Error('disk full') }
-  await expect(f.host.refresh()).rejects.toThrow('disk full')
+  await expect(f.host.refresh('moss.mcp')).rejects.toThrow('disk full')
   expect(f.legacy().servers.docs.config).toEqual(config)
   const definition = createMcpProtocolDefinition()
   expect(() => definition.methods['servers.list'].validateInput({ appId: 'another.app' })).toThrow()
@@ -332,6 +332,23 @@ test('failed migration leaves legacy data intact and rejects cross-App identifie
   const registry = new AppHostCapabilityRegistry({ protocols: [definition] })
   registry.registerHandler(MCP_PROTOCOL, 'servers.list', () => ({ servers: [] }))
   await expect(registry.dispatch({ ...f.context, protocol: MCP_PROTOCOL, method: 'servers.list', input: {}, protocols: [MCP_PROTOCOL], permissions: ['mcp:read'], grants: [] })).rejects.toThrow()
+})
+
+test('a corrupt MCP provider leaves other providers available to the session', async () => {
+  const f = await fixture()
+  const broken = f.context
+  const healthy = f.addApp('fixture.healthy')
+  await f.host.handle('servers.save', { name: 'healthy', enabled: true, config }, healthy)
+  await fs.mkdir(broken.dataDir, { recursive: true })
+  await fs.writeFile(path.join(broken.dataDir, 'mcp-servers.json'), '{')
+  const errors: string[] = []
+  const host = new AppMcpHost({ ...f.options, onProviderError: (context: { appId: string }) => errors.push(context.appId) })
+
+  await host.prepareForSession([broken.appId, healthy.appId])
+
+  expect(errors).toContain(broken.appId)
+  expect(host.toolCatalog(broken.appId)).toEqual([])
+  expect(host.toolCatalog(healthy.appId).map((item: { name: string }) => item.name)).toEqual(['healthy'])
 })
 
 test('bounds large tool catalogs without losing service metadata or the requested service tools', async () => {

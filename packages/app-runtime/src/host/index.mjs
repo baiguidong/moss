@@ -343,7 +343,11 @@ export class AppRuntimeHost {
           if (manifest.backend.lifecycle === 'persistent') eligible.add(installation.appId)
           else if (manifest.host?.protocols?.includes('moss.runtime/v1')) {
             for (const instance of enabledInstances) {
-              if (await this.hasPendingTasks(installation.appId, instance.id, manifest)) { eligible.add(installation.appId); break }
+              try {
+                if (await this.hasPendingTasks(installation.appId, instance.id, manifest)) { eligible.add(installation.appId); break }
+              } catch (error) {
+                this.publishRuntimeEvent({ type: 'restore-error', appId: installation.appId, instanceId: instance.id, error: error.message })
+              }
             }
           }
         }

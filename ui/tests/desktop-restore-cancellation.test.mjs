@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
-const refreshSource = source.slice(source.indexOf('  const refreshRestoredAppServices ='), source.indexOf('  const installAppPackage ='));
+const refreshSource = source.slice(source.indexOf('  const restoreAppConnectors ='), source.indexOf('  const installAppPackage ='));
 const desktopStart = source.indexOf("    ipcMain.handle('host:renderer-ready'");
 const desktopSource = source.slice(desktopStart, source.indexOf('\n  }\n  if (isWebHost', desktopStart));
 const webStart = source.indexOf('    setTimeout(() => {', source.indexOf('const webRestoreSignal ='));
@@ -83,4 +83,35 @@ test('catalog changes refresh running sessions and skip idle histories', async (
     refreshSessionModelResources: async record => { refreshed.push(record.id); },
   });
   assert.deepEqual(refreshed, ['running', 'busy', 'preparing']);
+});
+
+test('a failed connector restore does not block other Apps', async () => {
+  const calls = [];
+  const logs = [];
+  const apps = [
+    { id: 'broken.connector', connectorApp: { id: 'broken' }, manifest: null },
+    { id: 'healthy.connector', connectorApp: { id: 'healthy' }, manifest: null },
+  ];
+  const pending = runInNewContext(refreshSource + '\nrefreshRestoredAppServices();', {
+    appRuntime: {
+      installations: { list: () => [] },
+      instances: { list: () => [] },
+    },
+    appMcpHost: { refresh: async () => {} },
+    connectorAppHost: {
+      refresh: async appId => {
+        calls.push(appId);
+        if (appId === 'broken.connector') throw new Error('ENOENT');
+      },
+      finishUpgrade: () => ({ retired: false }),
+    },
+    agentChannelController: { onReady: () => {} },
+    listAllStoredApps: () => apps,
+    webAutomationsPaused: false,
+    MOSS_AGENT_PROTOCOL: 'moss.agent/v1',
+    mossLog: (...args) => logs.push(args),
+  });
+  await pending;
+  assert.deepEqual(calls, ['broken.connector', 'healthy.connector']);
+  assert.equal(logs.length, 1);
 });
