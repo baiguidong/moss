@@ -1,0 +1,416 @@
+{
+  "issue": "CC-166-85a12631b6",
+  "platform": "darwin-arm64",
+  "reference": {
+    "version": "2.1.333",
+    "package": "@anthropic-ai/claude-code-darwin-arm64",
+    "offsets": [
+      315065814,
+      315066062
+    ],
+    "function": "X2a",
+    "schema": "local Zod optional string (language, outputStyle) and boolean (other six preferences)",
+    "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12"
+  },
+  "old209": {
+    "evidence_id": "ev_036ffcd7124a386c1cfee0e248d4da7449ef23ca2d65c7bcc810b1ac3b626e6a",
+    "exit": 0,
+    "results": [
+      {
+        "inputs": {
+          "language": 7,
+          "outputStyle": "concise",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "outputStyle": "concise",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "language"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {},
+          "errors": [
+            "language"
+          ]
+        }
+      },
+      {
+        "inputs": {
+          "language": "English",
+          "spinnerTipsEnabled": false,
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "language": "English",
+          "spinnerTipsEnabled": false,
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [],
+        "code": 0,
+        "moss": {
+          "settings": {
+            "permissions": {
+              "deny": [
+                "Write"
+              ]
+            },
+            "language": "English",
+            "spinnerTipsEnabled": false
+          },
+          "errors": []
+        }
+      },
+      {
+        "inputs": {
+          "language": {},
+          "outputStyle": {},
+          "spinnerTipsEnabled": {},
+          "syntaxHighlightingDisabled": {},
+          "terminalTitleFromRename": {},
+          "promptSuggestionEnabled": {},
+          "prefersReducedMotion": {},
+          "showThinkingSummaries": {},
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "language",
+          "outputStyle",
+          "spinnerTipsEnabled",
+          "syntaxHighlightingDisabled",
+          "terminalTitleFromRename",
+          "promptSuggestionEnabled",
+          "prefersReducedMotion",
+          "showThinkingSummaries"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {},
+          "errors": [
+            "outputStyle",
+            "language",
+            "spinnerTipsEnabled",
+            "syntaxHighlightingDisabled",
+            "terminalTitleFromRename",
+            "promptSuggestionEnabled",
+            "prefersReducedMotion",
+            "showThinkingSummaries"
+          ]
+        }
+      },
+      {
+        "inputs": {
+          "language": "English",
+          "outputStyle": true,
+          "prefersReducedMotion": "wrong",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "language": "English",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "outputStyle",
+          "prefersReducedMotion"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {},
+          "errors": [
+            "outputStyle",
+            "prefersReducedMotion"
+          ]
+        }
+      }
+    ]
+  },
+  "new209": {
+    "evidence_id": "ev_585d76e2b58bfff85151d641078e2dfbfccc6247578956ebb30d13de546b5e59",
+    "exit": 0,
+    "results": [
+      {
+        "inputs": {
+          "language": 7,
+          "outputStyle": "concise",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "outputStyle": "concise",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "language"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {
+            "permissions": {
+              "deny": [
+                "Write"
+              ]
+            },
+            "outputStyle": "concise"
+          },
+          "errors": [
+            "language"
+          ]
+        }
+      },
+      {
+        "inputs": {
+          "language": "English",
+          "spinnerTipsEnabled": false,
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "language": "English",
+          "spinnerTipsEnabled": false,
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [],
+        "code": 0,
+        "moss": {
+          "settings": {
+            "permissions": {
+              "deny": [
+                "Write"
+              ]
+            },
+            "language": "English",
+            "spinnerTipsEnabled": false
+          },
+          "errors": []
+        }
+      },
+      {
+        "inputs": {
+          "language": {},
+          "outputStyle": {},
+          "spinnerTipsEnabled": {},
+          "syntaxHighlightingDisabled": {},
+          "terminalTitleFromRename": {},
+          "promptSuggestionEnabled": {},
+          "prefersReducedMotion": {},
+          "showThinkingSummaries": {},
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "language",
+          "outputStyle",
+          "spinnerTipsEnabled",
+          "syntaxHighlightingDisabled",
+          "terminalTitleFromRename",
+          "promptSuggestionEnabled",
+          "prefersReducedMotion",
+          "showThinkingSummaries"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {
+            "permissions": {
+              "deny": [
+                "Write"
+              ]
+            }
+          },
+          "errors": [
+            "language",
+            "outputStyle",
+            "spinnerTipsEnabled",
+            "syntaxHighlightingDisabled",
+            "terminalTitleFromRename",
+            "promptSuggestionEnabled",
+            "prefersReducedMotion",
+            "showThinkingSummaries"
+          ]
+        }
+      },
+      {
+        "inputs": {
+          "language": "English",
+          "outputStyle": true,
+          "prefersReducedMotion": "wrong",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "expected": {
+          "language": "English",
+          "permissions": {
+            "deny": [
+              "Write"
+            ]
+          }
+        },
+        "warnings": [
+          "outputStyle",
+          "prefersReducedMotion"
+        ],
+        "code": 0,
+        "moss": {
+          "settings": {
+            "permissions": {
+              "deny": [
+                "Write"
+              ]
+            },
+            "language": "English"
+          },
+          "errors": [
+            "outputStyle",
+            "prefersReducedMotion"
+          ]
+        }
+      }
+    ]
+  },
+  "text209": {
+    "evidence_id": "ev_5d6198b10127a4889a574fdcf768c5043e5b09108ce65217e98ff092814e1c91",
+    "exit": 0,
+    "results": [
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": false,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": false,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "out": "DONE_205\n",
+        "written": null,
+        "err": "Warning in /Library/Application Support/Moss/managed-settings.json (language): Invalid input: expected string, received number. This field was ignored.\n"
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "out": "DONE_205\n",
+        "written": "TEXT205",
+        "err": "Warning in /Library/Application Support/Moss/managed-settings.json (language): Invalid input: expected string, received number. This field was ignored.\n"
+      }
+    ]
+  },
+  "desktop": {
+    "visible": "DONE_205",
+    "cases": [
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": false,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": false,
+            "result": true
+          }
+        ],
+        "written": null
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "written": "TEXT205"
+      }
+    ]
+  }
+}
