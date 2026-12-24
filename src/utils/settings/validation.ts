@@ -55,8 +55,8 @@ export type ValidationError = {
   fileRejected?: boolean
   /** A valid permission rule with a surprising match pattern. */
   ruleWarning?: boolean
-  /** A malformed managed boolean was replaced with its restrictive value. */
-  managedLockWarning?: boolean
+  /** A managed field was ignored or replaced without rejecting its siblings. */
+  managedSettingWarning?: boolean
   /** One or more nested settings were omitted before schema validation. */
   depthWarning?: boolean
   /** Relative file path */
@@ -291,6 +291,18 @@ export function filterInvalidPermissionRules(
   return warnings
 }
 
+// Only ordinary preferences may be dropped. Policy controls need their own fallback.
+const managedPreferences = [
+  'language',
+  'outputStyle',
+  'spinnerTipsEnabled',
+  'syntaxHighlightingDisabled',
+  'terminalTitleFromRename',
+  'promptSuggestionEnabled',
+  'prefersReducedMotion',
+  'showThinkingSummaries',
+] as const
+
 const managedBooleanFallbacks = {
   allowManagedPermissionRulesOnly: true,
   allowManagedHooksOnly: true,
@@ -314,6 +326,19 @@ export function filterSettingsForLoad(
   if (!data || typeof data !== 'object') return warnings
   const settings = data as Record<string, unknown>
   if (source === 'policySettings') {
+    for (const key of managedPreferences) {
+      if (!Object.hasOwn(settings, key)) continue
+      const result = SettingsSchema().shape[key].safeParse(settings[key])
+      if (result.success) continue
+      warnings.push({
+        file,
+        path: key,
+        severity: 'warning',
+        managedSettingWarning: true,
+        message: `${result.error.issues[0]?.message ?? 'Invalid preference'}. This field was ignored.`,
+      })
+      delete settings[key]
+    }
     for (const [key, restrictive] of Object.entries(managedBooleanFallbacks)) {
       const value = settings[key]
       if (value === undefined || typeof value === 'boolean') continue
@@ -327,7 +352,7 @@ export function filterSettingsForLoad(
         file,
         path: key,
         severity: 'warning',
-        managedLockWarning: !quoted,
+        managedSettingWarning: !quoted,
         message: quoted
           ? `Reading the quoted boolean as ${value}. Remove the quotes.`
           : `Expected a boolean. Using the restrictive value ${restrictive} until corrected.`,
