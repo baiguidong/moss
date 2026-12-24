@@ -1,15 +1,23 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, symlink } from 'node:fs/promises'
+import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { afterEach } from 'bun:test'
 import {
   getPathsForPermissionCheck,
 } from '../fsOperations.js'
 import {
   allWorkingDirectories,
+  isMossSettingsPath,
   pathForPermissionMessage,
   permissionPathDetails,
 } from './filesystem.js'
+
+const originalConfigDir = process.env.MOSS_CONFIG_DIR
+afterEach(() => {
+  if (originalConfigDir === undefined) delete process.env.MOSS_CONFIG_DIR
+  else process.env.MOSS_CONFIG_DIR = originalConfigDir
+})
 
 test('symlink permission explanations expose the canonical target', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-permission-path-'))
@@ -26,6 +34,20 @@ test('symlink permission explanations expose the canonical target', async () => 
     resolvedPath: paths.at(-1),
     decisionPath: paths.at(-1),
   })
+})
+
+test('a settings symlink protects its target path', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-settings-link-'))
+  const target = join(root, 'settings-target.json')
+  const config = join(root, 'config')
+  await mkdir(config, { recursive: true })
+  await writeFile(target, '{}')
+  process.env.MOSS_CONFIG_DIR = config
+  await symlink(target, join(config, 'settings.json'))
+
+  expect(isMossSettingsPath(join(config, 'settings.json'))).toBe(true)
+  expect(isMossSettingsPath(target)).toBe(true)
+  expect(isMossSettingsPath(join(root, 'other.json'))).toBe(false)
 })
 
 test('isolated workers can replace inherited working directories with a hard scope', () => {

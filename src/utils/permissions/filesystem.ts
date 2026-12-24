@@ -249,9 +249,21 @@ export function isMossSettingsPath(filePath: string): boolean {
   }
   // Check for current project's settings files (including managed settings and CLI args)
   // Both paths are now absolute and normalized for consistent comparison
-  return getSettingsPaths().some(
-    settingsPath => normalizeCaseForComparison(settingsPath) === normalizedPath,
-  )
+  return getSettingsPaths().some(settingsPath => {
+    if (normalizeCaseForComparison(settingsPath) === normalizedPath) return true
+    // A settings file may be a symlink. Protect its real target when a tool
+    // receives that target path directly.
+    try {
+      const resolvedSettings = getFsImplementation().realpathSync(settingsPath)
+      const resolvedCandidate = getFsImplementation().realpathSync(expandedPath)
+      return (
+        normalizeCaseForComparison(resolvedSettings) ===
+        normalizeCaseForComparison(resolvedCandidate)
+      )
+    } catch {
+      return false
+    }
+  })
 }
 
 export function getCurrentSessionWorkspaceDirectories(): readonly string[] {
