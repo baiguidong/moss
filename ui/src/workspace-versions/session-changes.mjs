@@ -1,6 +1,21 @@
 import path from 'node:path';
 import { structuredPatch } from 'diff';
 
+// Only share the immutable tree comparison. History ownership, partial
+// coverage and path filtering remain specific to each request.
+const inFlight = new WeakMap();
+function compareTrees(versions, workspace, before, after, ownerRoot) {
+  let requests = inFlight.get(versions);
+  if (!requests) inFlight.set(versions, requests = new Map());
+  const key = JSON.stringify([ownerRoot, workspace, before, after]);
+  if (!requests.has(key)) {
+    requests.set(key, Promise.resolve()
+      .then(() => versions.observationStats(workspace, before, after, ownerRoot))
+      .finally(() => requests.delete(key)));
+  }
+  return requests.get(key);
+}
+
 // Bind successful writes to the tool call and its owning turn. Never treat
 // the proposed input, a shell log or a failed tool result as evidence.
 export function sessionWritePaths(history, toolOwners) {
@@ -69,7 +84,7 @@ export async function summarizeSessionChanges({ index, matched, receipts, versio
       const key = JSON.stringify([workspace, before, after]);
       if (!comparisons.has(key)) {
         try {
-          const rows = await versions.observationStats(workspace, before, after, ownerRoot);
+          const rows = await compareTrees(versions, workspace, before, after, ownerRoot);
           comparisons.set(key, new Map(rows.map(row => [row.path, row])));
         } catch {
           partial = true;

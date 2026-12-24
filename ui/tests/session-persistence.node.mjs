@@ -37,7 +37,7 @@ function fixture(t) {
     db?.close();
     rmSync(root, { recursive: true, force: true });
   });
-  function open() {
+  function open(options = {}) {
     db?.close();
     db = new DatabaseSync(path.join(root, 'sessions.db'));
     const statements = prepareSessionStatements(db);
@@ -49,6 +49,7 @@ function fixture(t) {
     const warnings = [];
     const saveEvents = [];
     const service = createSessionPersistence({
+      ...options,
       statements, sessions, subAgentSessions, DESKTOP_DATA_PATHS: paths, sessionPaths,
       remoteSessionDeletions,
       sessionSearchIndex: {
@@ -78,6 +79,57 @@ function record(id, extra = {}) {
     ...extra,
   };
 }
+
+test('evicts idle histories by recency and bytes, including chunked histories', t => {
+  const limits = { count: 1, bytes: 100000 };
+  const service = fixture(t).open({ historyLimits: limits });
+  const events = Array.from({ length: 130 }, (_, index) => ({ type: 'user', prompt: 'item ' + index }));
+  const [first, second, third] = ['first', 'second', 'third'].map(id => {
+    const entry = record(id, { history: structuredClone(events) });
+    service.sessions.set(id, entry);
+    service.persistSessionRecord(entry);
+    return entry;
+  });
+  service.selectHistory(first.id);
+  service.trimHistories();
+  assert.equal(second.historyLoaded, false);
+  assert.deepEqual(second.history, events);
+  service.trimHistories();
+  assert.equal(third.historyLoaded, false);
+  limits.bytes = 10;
+  service.trimHistories();
+  assert.equal(second.historyLoaded, false);
+  assert.deepEqual(second.history, events);
+  second.history.push({ type: 'user', prompt: 'next' });
+  service.persistSessionRecord(second, false, 130);
+  service.trimHistories(true);
+  assert.notEqual(first.historyLoaded, false);
+  assert.equal(second.historyLoaded, false);
+  assert.equal(second.history.at(-1).prompt, 'next');
+  assert.deepEqual(second.history.slice(0, 130), events);
+});
+
+test('pressure preserves unsaved, pinned, busy and failed writes until safe', t => {
+  const f = fixture(t);
+  const service = f.open({ keepHistory: r => r.id === 'pinned' });
+  for (const id of ['busy', 'dirty', 'pending', 'pinned', 'failed', 'runtime', 'idle']) {
+    const item = record(id);
+    service.sessions.set(id, item);
+    service.persistSessionRecord(item);
+  }
+  const items = Object.fromEntries(service.sessions);
+  items.busy.busy = true;
+  items.dirty.history[0].prompt = 'not saved';
+  items.runtime.runtime = {};
+  service.schedulePersistSession(items.pending);
+  f.timers.add(items.pending);
+  service.db.exec("CREATE TRIGGER reject_write BEFORE INSERT ON sessions BEGIN SELECT RAISE(ABORT,'save failed'); END");
+  items.failed.title = 'changed';
+  assert.throws(() => service.persistSessionRecord(items.failed), /save failed/);
+  service.trimHistories(true);
+  for (const [id, item] of service.sessions) assert.equal(item.historyLoaded === false, id === 'idle', id);
+  assert.equal(items.dirty.history[0].prompt, 'not saved');
+});
 
 test('reopens real SQLite records, manifests and read-only child sessions with metadata intact', async t => {
   const f = fixture(t);

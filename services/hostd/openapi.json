@@ -1534,6 +1534,55 @@
         }
       }
     },
+    "/v1/apps/catalog/snapshot": {
+      "post": {
+        "operationId": "appCatalogSnapshot",
+        "summary": "Probe installed App versions and manifest presence for display",
+        "description": "Requires appCatalogSnapshot. Omitted entries require local lookup. Presence does not authorize execution.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "maxItems": 4096,
+                "items": {
+                  "type": "object",
+                  "required": ["id", "version"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "version": { "type": "string", "description": "Fallback when no current version is set." }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resolved versions and regular manifest files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "version", "present"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "version": { "type": "string" },
+                      "present": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid catalog or request exceeds 1 MiB" },
+          "503": { "description": "Catalog unavailable" }
+        }
+      }
+    },
     "/v1/apps/installation": {
       "post": {
         "operationId": "commitAppInstallation",

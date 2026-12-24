@@ -1218,6 +1218,7 @@ export function buildWorkerRenderMessagesFromSubagentEvents(
 
 export function buildMainChatRenderMessagesFromHistory(
   history: AgentEvent[],
+  onStreamingTail?: (index: number) => void,
 ): TranscriptRenderMessage[] {
   // The model receives prepared file/skill instructions. Display the original
   // user input and attachments from its Host receipt, without mutating JSONL.
@@ -1229,11 +1230,55 @@ export function buildMainChatRenderMessagesFromHistory(
       resources: receipt.details.files?.flatMap((file: any) => file.resource ? [file.resource] : []) };
   });
   const sanitized = sanitizeMainHistory(displayHistory);
-  return buildTranscriptRenderMessages(sanitized);
+  return buildTranscriptRenderMessages(sanitized, onStreamingTail);
+}
+
+export function isStreamingDelta(event: AgentEvent) {
+  const block = event?.event;
+  return event?.type === 'stream_event' && !event.parent_tool_use_id && !isSidechainEvent(event)
+    && block?.type === 'content_block_delta' && typeof block.index === 'number'
+    && ((block.delta?.type === 'text_delta' && typeof block.delta.text === 'string')
+      || (block.delta?.type === 'thinking_delta' && typeof block.delta.thinking === 'string'));
+}
+
+// Keep a single immutable render for this chat. Structural events and replaced
+// prefixes must go through the full parser (tool ownership, receipts, rewinds).
+export function createStreamingTranscript() {
+  let previous: AgentEvent[] = [];
+  let messages: TranscriptRenderMessage[] = [];
+  let blockIndex: number | undefined;
+  return (history: AgentEvent[]) => {
+    const tail = messages.at(-1);
+    if (blockIndex !== undefined && (tail?.type === 'assistant_text' || tail?.type === 'thinking')
+        && tail.streaming && history.length > previous.length
+        && previous.every((event, i) => history[i] === event)) {
+      let content = tail.content;
+      let i = previous.length;
+      for (; i < history.length; i++) {
+        const event = history[i];
+        if (!isStreamingDelta(event) || event.event.index !== blockIndex) break;
+        const delta = event.event.delta;
+        if (tail.type === 'assistant_text' && delta.type === 'text_delta') content += delta.text;
+        else if (tail.type === 'thinking' && delta.type === 'thinking_delta') content += delta.thinking;
+        else break;
+      }
+      if (i === history.length) {
+        previous = history;
+        messages = messages.slice();
+        messages[messages.length - 1] = { ...tail, content };
+        return messages;
+      }
+    }
+    blockIndex = undefined;
+    messages = buildMainChatRenderMessagesFromHistory(history, index => { blockIndex = index; });
+    previous = history;
+    return messages;
+  };
 }
 
 export function buildTranscriptRenderMessages(
   history: AgentEvent[],
+  onStreamingTail?: (index: number) => void,
 ): TranscriptRenderMessage[] {
   const inputOwners = interactionTurnOwners(history);
   const compactions = buildCompactionRecords(history);
@@ -1653,7 +1698,13 @@ export function buildTranscriptRenderMessages(
     }
   }
 
+  const last = state.currentAssistantTurn?.items.at(-1);
   finalizeAssistantTurn(state);
+  if (onStreamingTail && last && state.items.at(-1) === last) {
+    for (const [index, item] of state.textBlocksByIndex) {
+      if (item === last && item.streaming) onStreamingTail(index);
+    }
+  }
   return state.items;
 }
 

@@ -18,6 +18,7 @@ describe('desktop session loading', () => {
     runInNewContext(source, {
       ipcMain: { handle: (_name: string, callback: () => unknown) => { handler = callback; } },
       process: { env: {} },
+      markStartup() {},
       listVisibleSessionSummaries: () => summaries,
     });
     expect(handler()).toBe(summaries);

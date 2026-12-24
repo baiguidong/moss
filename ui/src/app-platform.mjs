@@ -325,13 +325,13 @@ export function getPublishedApp(appId, version = null) {
   }
 }
 
-function readRegistryEntry(app) {
-  const currentVersion = readJsonFile(getAppCurrentPath(app.id), {})?.version || app.currentVersion || null
+function readRegistryEntry(app, probe) {
+  const currentVersion = probe?.version || readJsonFile(getAppCurrentPath(app.id), {})?.version || app.currentVersion || null
   if (!currentVersion) return null
   let published
   try {
     const versionDir = getAppVersionDir(app.id, currentVersion)
-    if (!fs.lstatSync(path.join(versionDir, 'app.moss.json'), { throwIfNoEntry: false })?.isFile()) {
+    if (!(probe?.present ?? fs.lstatSync(path.join(versionDir, 'app.moss.json'), { throwIfNoEntry: false })?.isFile())) {
       throw new Error(`App package manifest is unavailable: ${app.id}@${currentVersion}`)
     }
     const manifest = app.currentVersion === currentVersion && app.manifest
@@ -405,9 +405,9 @@ function registryCatalog() {
   return listedRegistryCache
 }
 
-function listedApp(catalog, id) {
+function listedApp(catalog, id, probe) {
   if (!catalog.entries.has(id)) return null
-  if (!catalog.rows.has(id)) catalog.rows.set(id, readRegistryEntry(catalog.entries.get(id)))
+  if (!catalog.rows.has(id)) catalog.rows.set(id, readRegistryEntry(catalog.entries.get(id), probe))
   const row = catalog.rows.get(id)
   return row && { ...row }
 }
@@ -427,9 +427,20 @@ export async function listAppsFromRegistryAsync() {
   do {
     catalog = registryCatalog()
     apps = []
+    let probes
+    if (installationHost?.appCatalogSnapshot && catalog.entries.size > catalog.rows.size) {
+      // Share one read per registry revision. Omitted or unsupported entries
+      // fall through to the sliced local reader.
+      catalog.pending ??= installationHost.appCatalogSnapshot(
+        [...catalog.entries.keys()].filter(id => !catalog.rows.has(id))
+          .map(id => ({ id, version: catalog.entries.get(id).currentVersion || '' }))
+      ).then(rows => new Map(rows?.map(row => [row.id, row]))).catch(() => null)
+      probes = await catalog.pending
+      if (registryCatalog() !== catalog) continue
+    }
     let sliceStarted = performance.now()
     for (const id of catalog.entries.keys()) {
-      const row = listedApp(catalog, id)
+      const row = listedApp(catalog, id, probes?.get(id))
       if (row) apps.push(row)
       if (performance.now() - sliceStarted >= 8) {
         await yieldToEventLoop()

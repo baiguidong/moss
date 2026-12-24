@@ -17,6 +17,7 @@ describe('new session navigation', () => {
     const navigations: string[] = [], progress: boolean[] = [], failures: string[] = [];
     const requestId = { current: 0 };
     runInNewContext(ts.transpileModule(effect.getText(ast), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText, {
+      performance: { getEntriesByName: () => [], now: () => 1 },
       React: { useEffect: (fn: () => void) => fn() }, requestAnimationFrame: (fn: () => void) => fn(),
       window: { agentDesktop: { getSettings: async () => ({ appearancePersisted: true }), getStatus: async () => ({ sdkReady: true }), ipcInvoke: () => restore.promise } },
       refreshApps: () => apps.promise, refreshSummaries: async () => [], refreshProjects: async () => { throw new Error('project catalog'); },

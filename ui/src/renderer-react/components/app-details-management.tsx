@@ -46,6 +46,8 @@ export function AppManagementPanel({ app, page, onLoadVersions, onRollback, onDe
   const [versions, setVersions] = React.useState<AppVersion[] | null>(null);
   const [busy, setBusy] = React.useState(false), [error, setError] = React.useState('');
   const [deleteData, setDeleteData] = React.useState(false), [deleteCredentials, setDeleteCredentials] = React.useState(false);
+  const confirmation = React.useRef<HTMLDialogElement>(null);
+  const removal = [deleteData && '应用数据', deleteCredentials && '凭据与密钥'].filter(Boolean).join('、');
   const working = React.useRef(false);
   React.useEffect(() => {
     if (page !== 'versions') return;
@@ -86,9 +88,21 @@ export function AppManagementPanel({ app, page, onLoadVersions, onRollback, onDe
             <label className="flex items-center gap-3"><input type="checkbox" checked={deleteCredentials} onChange={event => setDeleteCredentials(event.target.checked)} className="h-4 w-4 accent-primary" />保存的凭据与密钥</label>
           </fieldset><p className="text-xs leading-6 text-muted-foreground">未勾选的内容会保留，重新安装后可继续使用。{app.builtin ? '此内置应用可从应用列表的“内置应用”恢复。' : ''}</p></>}
     </div>
-    {page === 'uninstall' && <footer className="flex shrink-0 justify-end border-t px-5 py-4"><Button variant="destructive" className="rounded-full" disabled={busy || !onDelete} onClick={() => {
-      const removal = [deleteData && '应用数据', deleteCredentials && '凭据与密钥'].filter(Boolean).join('、');
-      if (window.confirm(`确定卸载“${app.displayName || app.name}”${removal ? `并删除${removal}` : ''}？`)) void run(() => onDelete!(app.name, { deleteData, deleteCredentials }));
-    }}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}卸载应用</Button></footer>}
+    {page === 'uninstall' && <footer className="flex shrink-0 justify-end border-t px-5 py-4">
+      <Button variant="destructive" className="rounded-full" disabled={busy || !onDelete}
+        onClick={() => confirmation.current?.showModal()}>
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}卸载应用
+      </Button>
+      <dialog key={app.name} ref={confirmation} aria-label="确认卸载" className="m-auto max-w-sm rounded-lg border bg-background p-5 text-foreground shadow-lg backdrop:bg-black/40">
+        <p className="break-words text-sm leading-6">确定卸载“{app.displayName || app.name}”{removal && `并删除${removal}`}？</p>
+        <div className="mt-5 flex justify-end gap-2">
+          <Button variant="outline" onClick={() => confirmation.current?.close()}>取消</Button>
+          <Button variant="destructive" disabled={busy || !onDelete} onClick={() => {
+            confirmation.current?.close();
+            void run(() => onDelete!(app.name, { deleteData, deleteCredentials }));
+          }}><Trash2 className="h-4 w-4" />确认卸载</Button>
+        </div>
+      </dialog>
+    </footer>}
   </div>;
 }

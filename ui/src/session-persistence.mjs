@@ -30,30 +30,92 @@ export function createSessionPersistence({
   getDesktopAgentMode,
   mossLog,
   onSaveState = () => {},
+  historyLimits = { count: 8, bytes: 24 * 1024 * 1024 },
+  keepHistory = () => false,
 }) {
   const savedRows = new WeakMap();
   const savedChunks = new WeakMap();
   const pendingHistoryStarts = new WeakMap();
+  const histories = new Map();
+  let selectedId;
+  let trimTimer;
+
+  function selectHistory(id) {
+    selectedId = id;
+    const record = sessions.get(id) || subAgentSessions.get(id);
+    const entry = histories.get(record);
+    if (entry) rememberHistory(record, entry);
+  }
+
+  function rememberHistory(record, entry) {
+    if (!loadSessionHistoryStmt) return;
+    histories.delete(record);
+    histories.set(record, entry);
+    if (!trimTimer) {
+      trimTimer = setTimeout(() => {
+        trimTimer = null;
+        trimHistories();
+      }, 250);
+      trimTimer.unref();
+    }
+  }
+
+  // Only committed snapshots can be unloaded. Check the actual events too:
+  // some callers edit an array in place before scheduling persistence.
+  function trimHistories(pressure = false) {
+    let bytes = 0, count = 0;
+    const started = performance.now();
+    for (const [record, entry] of [...histories].reverse()) {
+      if (record.deleted || (record.isSubAgent ? subAgentSessions : sessions).get(record.id) !== record) {
+        histories.delete(record);
+        continue;
+      }
+      if (record.id === selectedId || record.busy || record.runtime || record.preparingPrompt ||
+          record.persistTimer || record.syncingLocalTranscript || record.retryTranscriptSave ||
+          record.deleting || record.desktopSaveNotice || record.transcriptSaveNotice ||
+          !savedRows.has(record)) continue;
+      if (!pressure && count < historyLimits.count && bytes + entry.bytes <= historyLimits.bytes) {
+        count++;
+        bytes += entry.bytes;
+        continue;
+      }
+      try {
+        if (keepHistory(record)) continue;
+        const revision = entry.raw ? hash(JSON.stringify(record.history)) : prepareHistory(record, 0).revision;
+        if (revision !== entry.revision) continue;
+      } catch { continue; }
+      histories.delete(record);
+      savedChunks.delete(record);
+      record.historyLength = record.history.length;
+      installLazyHistory(record);
+      if (performance.now() - started >= 8) {
+        setImmediate(() => trimHistories(pressure)).unref();
+        break;
+      }
+    }
+  }
 
   function prepareHistory(record, unchangedPrefixLength, saved = []) {
     if (record.historyLoaded === false) return null;
     const events = record.history;
     if (events.length <= HISTORY_CHUNK_SIZE) {
       const inline = JSON.stringify(events);
-      return { inline, revision: hash(inline), hashes: [], writes: [] };
+      return { inline, bytes: Buffer.byteLength(inline), revision: hash(inline), hashes: [], writes: [] };
     }
     // Only complete, previously committed chunks can belong to the unchanged prefix.
     const reusable = Math.min(unchangedPrefixLength, record.historyLength || 0, events.length);
     const hashes = saved.slice(0, Math.floor(reusable / HISTORY_CHUNK_SIZE));
+    const sizes = histories.get(record)?.sizes?.slice(0, hashes.length) || [];
     const writes = [];
     for (let start = hashes.length * HISTORY_CHUNK_SIZE; start < events.length; start += HISTORY_CHUNK_SIZE) {
       const index = hashes.length;
       const json = JSON.stringify(events.slice(start, start + HISTORY_CHUNK_SIZE));
       const digest = hash(json);
+      sizes.push(Buffer.byteLength(json));
       hashes.push(digest);
       if (digest !== saved[index]) writes.push({ index, events: json.slice(1, -1) });
     }
-    return { inline: '[]', revision: hash(hashes.join('')), hashes, writes };
+    return { inline: '[]', bytes: sizes.reduce((a, b) => a + b, 0), sizes, revision: hash(hashes.join('')), hashes, writes };
   }
 
   function projectionFor(record, history) {
@@ -81,6 +143,7 @@ export function createSessionPersistence({
         const history = JSON.parse(row.history_json);
         if (!Array.isArray(history)) throw new Error(`Invalid session history: ${record.id}`);
         record.history = history;
+        rememberHistory(record, { raw: true, bytes: Buffer.byteLength(row.history_json), revision: hash(row.history_json) });
         record.pendingPlanApproval = derivePendingPlanApproval(history);
         if (!record.preview) record.preview = deriveSessionPreview(history) || '';
         if (record.agentMode === 'remote-direct') applyRemoteSessionHistoryTitle(record);
@@ -299,7 +362,7 @@ export function createSessionPersistence({
     const projection = projectionFor(sessionRecord, history);
     const signature = savedSignature(row, projection, sessionRecord.busy);
     if (savedRows.get(sessionRecord) === signature) {
-      if (history) savedChunks.set(sessionRecord, history.hashes);
+      if (history) rememberCommittedHistory(sessionRecord, history);
       return;
     }
     if (history) row[12] = history.inline;
@@ -308,7 +371,7 @@ export function createSessionPersistence({
       savedRows.delete(sessionRecord);
       return writeSessionRecord(sessionRecord, isSubAgent, 0);
     }
-    if (history) savedChunks.set(sessionRecord, history.hashes);
+    if (history) rememberCommittedHistory(sessionRecord, history);
     sessionRecord.historyLength = projection.historyLength;
     sessionRecord.historyRevision = projection.historyRevision;
     if (!sessionRecord.busy && sessionRecord.historyLoaded !== false) syncSessionSearchIndexBestEffort(sessionRecord);
@@ -322,6 +385,11 @@ export function createSessionPersistence({
     onSaveState(sessionRecord, null, null);
     if (history) void getTraceHost()?.recordSession(sessionRecord, unchangedPrefixLength).catch(error => mossLog('warn', 'trace', error.message));
     savedRows.set(sessionRecord, signature);
+  }
+
+  function rememberCommittedHistory(record, { revision, bytes, sizes, hashes }) {
+    savedChunks.set(record, hashes);
+    rememberHistory(record, { revision, bytes, sizes });
   }
 
   function flushPendingSessionPersist(sessionRecord) {
@@ -355,6 +423,9 @@ export function createSessionPersistence({
   }
 
   function deletePersistedSession(sessionId) {
+    for (const record of histories.keys()) {
+      if (record.id === sessionId) histories.delete(record);
+    }
     deleteSessionStmt.run(sessionId);
     deleteSessionProjectionStmt?.run(sessionId);
     try {
@@ -576,6 +647,8 @@ export function createSessionPersistence({
 
 
   return {
+    selectHistory,
+    trimHistories,
     persistSessionRecord,
     schedulePersistSession,
     flushPendingSessionPersist,

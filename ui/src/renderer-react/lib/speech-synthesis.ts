@@ -20,8 +20,9 @@ declare global {
 }
 
 function hasSpeech() {
+  // Reading the getter during boot makes Chromium enumerate macOS voices synchronously.
   return typeof window !== 'undefined' && (Boolean(window.mossAndroidSpeech) ||
-    (typeof window.speechSynthesis?.speak === 'function' && typeof window.SpeechSynthesisUtterance === 'function'));
+    ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function'));
 }
 
 const serverSnapshot: SpeechSnapshot = { messageId: null, supported: false, failedMessageId: null };
@@ -108,6 +109,7 @@ function speakNext(generation: number) {
 }
 
 function cancelSpeech() {
+  if (!activeMessageId) return;
   if (window.mossAndroidSpeech) window.mossAndroidSpeech.cancel();
   else window.speechSynthesis?.cancel();
 }

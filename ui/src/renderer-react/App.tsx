@@ -82,6 +82,8 @@ import { PendingWorkPanel } from '@/components/pending-work-panel';
 import { buildPendingWorkItems, inboxCounts, type PendingWorkItem } from '@/lib/pending-work-items';
 import {
   buildMainChatRenderMessagesFromHistory,
+  createStreamingTranscript,
+  isStreamingDelta,
 } from '@/lib/agent-transcript';
 import { DEFAULT_APPEARANCE, normalizeAppearance } from '../appearance-settings.mjs';
 import { DEFAULT_NEW_SESSION_PERMISSION_MODE } from '../permission-modes.mjs';
@@ -831,7 +833,10 @@ export default function App() {
   const [serverAppsLoading, setServerAppsLoading] = React.useState(false);
   const [serverAppsError, setServerAppsError] = React.useState('');
   const directoryRead = React.useRef(0);
+  const directoryPending = React.useRef(false);
+  const directoryUpdated = React.useRef(0);
   const refreshServerApps = React.useCallback(async () => {
+    if (directoryPending.current) return;
     const generation = ++directoryRead.current;
     if (!enterpriseSignedIn) {
       setServerApps([]);
@@ -839,10 +844,12 @@ export default function App() {
       setServerAppsLoading(false);
       return;
     }
+    directoryPending.current = true;
     setServerAppsLoading(true);
     try {
       const rows = await window.agentDesktop.listServerApps();
       if (generation === directoryRead.current) {
+        directoryUpdated.current = performance.now();
         setServerApps(rows);
         setServerAppsError('');
       }
@@ -854,15 +861,23 @@ export default function App() {
           /403/.test(message) ? '当前账号没有访问企业应用的权限，请联系企业管理员。' : '无法读取企业应用，请检查企业连接后重试。');
       }
     } finally {
-      if (generation === directoryRead.current) setServerAppsLoading(false);
+      if (generation === directoryRead.current) {
+        directoryPending.current = false;
+        setServerAppsLoading(false);
+      }
     }
   }, [enterpriseSignedIn]);
   React.useEffect(() => {
+    directoryPending.current = false;
+    directoryUpdated.current = 0;
     setServerApps([]);
     setServerAppsError('');
     void refreshServerApps();
-    window.addEventListener('focus', refreshServerApps);
-    return () => window.removeEventListener('focus', refreshServerApps);
+    const onFocus = () => {
+      if (!directoryUpdated.current || performance.now() - directoryUpdated.current > 15000) void refreshServerApps();
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [refreshServerApps, desktopSettings?.enterpriseAccountServerUrl, desktopSettings?.enterpriseAccountAccessToken]);
   React.useEffect(() => {
     if (activeView === 'enterprise-apps') void refreshServerApps();
@@ -1549,7 +1564,9 @@ export default function App() {
     const reportError = (error: unknown) => {
       if (!cancelled) setBootError(cleanIpcErrorMessage(error));
     };
+    let sessionsLoaded = true;
     void refreshSummaries().catch(error => {
+      sessionsLoaded = false;
       if (!cancelled) setSessionListState('error');
       reportError(error);
     }).then(() => {
@@ -1557,7 +1574,11 @@ export default function App() {
       requestAnimationFrame(() => {
         if (cancelled) return;
         setRestoringApps(true);
-        void window.agentDesktop.ipcInvoke('host:renderer-ready').catch(reportError).finally(() => {
+        void window.agentDesktop.ipcInvoke('host:renderer-ready', {
+          sessionsLoaded,
+          firstPaintMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+          rendererMs: performance.now(),
+        }).catch(reportError).finally(() => {
           if (!cancelled) setRestoringApps(false);
         });
       });
@@ -1611,14 +1632,44 @@ export default function App() {
 
   React.useEffect(() => {
 
+    let frame: number | undefined, timeout: number | undefined;
+    let pending: AgentEvent[] = [];
+    let pendingSession: string | undefined;
+    const flushDeltas = () => {
+      if (!pending.length) return;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+      const events = pending;
+      const sessionId = pendingSession;
+      pending = [];
+      if (activeSessionIdRef.current !== sessionId) return;
+      setActiveDetail(prev => {
+        if (!prev || prev.id !== sessionId) return prev;
+        const next = { ...prev, history: prev.history.concat(events) };
+        activeDetailRef.current = next;
+        return next;
+      });
+    };
     const offEvent = window.agentDesktop.onEvent((payload) => {
       if (removedSessionIdsRef.current.has(payload.sessionId)) return;
+      if (isStreamingDelta(payload.payload)) {
+        if (payload.sessionId !== activeSessionIdRef.current) return;
+        if (pendingSession !== payload.sessionId) flushDeltas();
+        pendingSession = payload.sessionId;
+        pending.push(payload.payload);
+        if (pending.length === 1) {
+          frame = requestAnimationFrame(flushDeltas);
+          timeout = window.setTimeout(flushDeltas, 80);
+        }
+        return;
+      }
+      flushDeltas();
       // A queued send is delivered before send() resolves at turn completion.
       // Handle receipts even when the user is viewing a different session.
       acknowledgeQueuedMessages(payload.sessionId, [payload.payload]);
       if (payload.sessionId !== activeSessionIdRef.current) return;
       setActiveDetail((prev) => {
-        if (!prev) return prev;
+        if (!prev || prev.id !== payload.sessionId) return prev;
         const next = { ...prev, history: appendSessionRuntimeEvent(prev.history, payload.payload) };
         activeDetailRef.current = next;
         return next;
@@ -1626,6 +1677,7 @@ export default function App() {
     });
 
     const offState = window.agentDesktop.onState((payload) => {
+      flushDeltas();
       const eventSessionId = payload?.sessionId || payload?.summary?.id;
       if (eventSessionId && removedSessionIdsRef.current.has(eventSessionId)) return;
       if (eventSessionId && Array.isArray(payload.history)) acknowledgeQueuedMessages(eventSessionId, payload.history);
@@ -1826,6 +1878,7 @@ export default function App() {
 
 
     return () => {
+      flushDeltas();
       offEvent();
       offState();
       offBackgroundTasks();
@@ -1884,8 +1937,10 @@ export default function App() {
   // The coordinator agent produces its own formatted summary in the history;
   // the UI must not generate its own summary on top of it.
   // Subagent status is rendered from persisted child session summaries.
+  const renderHistory = React.useMemo(() => activeDetail?.busy
+    ? createStreamingTranscript() : buildMainChatRenderMessagesFromHistory, [activeSessionId, activeDetail?.busy]);
   const chatMessages = React.useMemo(() => {
-    const messages = buildMainChatRenderMessagesFromHistory(
+    const messages = renderHistory(
       historyWithPendingFirstMessage(activeDetail?.history || [], pendingFirstMessage, activeSessionId),
     );
     // Orphaned tool calls: an aborted turn may end without a result event, so
@@ -1903,7 +1958,7 @@ export default function App() {
       }
     }
     return messages;
-  }, [activeDetail?.history, activeDetail?.busy, activeSessionId, pendingFirstMessage]);
+  }, [activeDetail?.history, activeDetail?.busy, activeSessionId, pendingFirstMessage, renderHistory]);
 
   const globalToolDisplayMode = desktopSettings?.appearance.toolDisplayMode ?? DEFAULT_APPEARANCE.toolDisplayMode;
   const activeToolDisplayMode = resolveToolDisplayMode(

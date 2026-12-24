@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { composerIsEmpty, mergeRecoveredDraft, preserveQueuedMessages, reconcileQueuedMessages, recoverQueuedMessages, requeueMessagesAfterStop, stopQueuedMessages, withdrawMessage,
   type ComposerDraft, type QueuedMessage } from '../src/renderer-react/lib/composer-queue';
 import { firstMessageTitle } from '../src/renderer-react/lib/pending-first-message';
+import { isStreamingDelta } from '../src/renderer-react/lib/agent-transcript';
 
 const empty: ComposerDraft = { text: '', files: [] };
 const queued: QueuedMessage = { id: 'one', prompt: 'review', intent: 'boss', workspace: '/work',
@@ -83,7 +84,7 @@ function dispatchHarness(items: QueuedMessage[], host: any, dispatch?: any) {
   const source = readFileSync(new URL('../src/renderer-react/App.tsx', import.meta.url), 'utf8');
   const start = source.indexOf('  const flushQueuedMessagesRef =');
   const receiptStart = source.indexOf('  const acknowledgeQueuedMessages =');
-  const eventStart = source.indexOf('    const offEvent =');
+  const eventStart = source.lastIndexOf('    let frame:', source.indexOf('    const offEvent ='));
   const dispatchStart = source.indexOf('  const dispatchToSession =');
   const code = new Bun.Transpiler({ loader: 'tsx' }).transformSync(
     source.slice(receiptStart, source.indexOf('  // Draft restoration', receiptStart)) +
@@ -93,6 +94,7 @@ function dispatchHarness(items: QueuedMessage[], host: any, dispatch?: any) {
   const state = {
     React: { useRef: (current: any) => ({ current }), useEffect: (fn: any) => fn(), useCallback: (fn: any) => fn },
     reconcileQueuedMessages, stopQueuedMessages, activeSessionIdRef: { current: 'another-session' },
+    isStreamingDelta,
     activeSessionId: 'another-session', newSessionModel: null,
     selectedAssistant: null, resourceContext: (resource: any) => resource,
     resourceUses: [] as any[], recordHomeResourceUse: (...args: any[]) => { state.resourceUses.push(args); },

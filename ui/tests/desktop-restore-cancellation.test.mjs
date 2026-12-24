@@ -26,6 +26,7 @@ for (const mode of ['desktop', 'web']) {
       const context = {
         restoreSignal: controller.signal, webRestoreSignal: controller.signal,
         mainWindow: { webContents: {} }, backgroundStarted: false,
+        markStartup() {}, startup: {}, process,
         appRuntimeRestorePromise: null, appRuntimeRestorePending: true,
         listAllStoredApps: () => apps,
         listAllStoredAppsAsync: async () => { await step('catalog-read'); return apps; },

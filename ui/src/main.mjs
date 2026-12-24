@@ -1003,6 +1003,10 @@ function syncDiagnosticObserver() {
   setStageObserver(observer);
 }
 syncDiagnosticObserver();
+const startup = { pid: process.pid, storesReadyMs: Math.round(process.uptime() * 1000) };
+function markStartup(name) {
+  startup[name] ??= Math.round(process.uptime() * 1000);
+}
 app.whenReady().then(() => {
   powerMonitor.on('suspend', stallDiagnostics.suspend);
   powerMonitor.on('resume', stallDiagnostics.resume);
@@ -1180,13 +1184,23 @@ async function readRemoteGlobalMemoryForDesktop() { throw new Error('请在对�
 async function readRemoteSessionMemoryForDesktop() { throw new Error('请在对应云电脑查看会话记忆。'); }
 
 const sessionSaveNotices = createSessionSaveNotices(emitSessionMeta);
-const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hydratePersistedSessions } = createSessionPersistence({
+const { persistSessionRecord, schedulePersistSession, deletePersistedSession, hydratePersistedSessions,
+  selectHistory, trimHistories } = createSessionPersistence({
   statements: sessionStatements,
   onSaveState: sessionSaveNotices.onSaveState,
   sessions, subAgentSessions, DESKTOP_DATA_PATHS, sessionPaths,
   sessionSearchIndex, remoteSessionDeletions, getDesktopAgentMode, mossLog,
   getSettings: () => desktopSettings, getTraceHost: () => appTraceHost,
+  keepHistory: record => hasSessionWork(record),
 });
+let lowMemorySamples = 0;
+const historySweep = setInterval(() => {
+  const lowMemory = os.freemem() < Math.min(os.totalmem() * 0.05, 512 * 1024 * 1024);
+  lowMemorySamples = lowMemory ? lowMemorySamples + 1 : 0;
+  trimHistories(lowMemorySamples >= 2);
+}, 30000);
+historySweep.unref();
+app.once('will-quit', () => clearInterval(historySweep));
 const { localTranscriptSync, loadDisplayHistoryFromLocalTranscript, recoverInterruptedLocalSession, syncSessionRecordHistory, loadSessionHistoryFromSource, refreshSessionHistoryFromTranscriptAfterTurn } = createSessionHistoryService({
   DESKTOP_DATA_PATHS, sessionPaths, disposeRuntime, emitSessionHistory, emitSessionMeta,
   agentChannelStore,
@@ -3571,18 +3585,25 @@ function refreshDesktopSettings(payload = {}, { policyUpdate = false } = {}) {
   });
 }
 
-await measureStage('session.restore', async () => {
-  hydratePersistedSessions(await loadSessionStartupRows(SESSION_DB_PATH, sessionStatements));
-});
-for (const record of sessions.values()) {
-  if (record.agentMode === 'local' && !record.modelOverride) {
-    // Older sessions only saved explicit overrides. Recover the model from their main conversation.
-    record.modelOverride = usageLedger.getLastSessionModel(record.id);
+// Overlap the read-only snapshot with Electron setup. No session consumer may
+// observe a partially populated map or write over a pending snapshot.
+const interruptedSessionRecoveryPromise = measureStage('session.restore', async () => {
+  markStartup('sessionsStartMs');
+  const snapshot = await loadSessionStartupRows(SESSION_DB_PATH, sessionStatements);
+  markStartup('sessionsReadMs');
+  startup.queryMs = snapshot.queryMs;
+  hydratePersistedSessions(snapshot);
+  markStartup('sessionsHydratedMs');
+  for (const record of sessions.values()) {
+    if (record.agentMode === 'local' && !record.modelOverride) {
+      record.modelOverride = usageLedger.getLastSessionModel(record.id);
+    }
+    snapshotLegacyProjectDefaults(record);
   }
-  snapshotLegacyProjectDefaults(record);
-}
-
-const interruptedSessionRecoveryPromise = Promise.resolve();
+  markStartup('sessionsReadyMs');
+});
+// The ready callback below owns startup failure, even if the reader fails first.
+void interruptedSessionRecoveryPromise.catch(() => {});
 
 function getPackageMetadata() {
   try {
@@ -7736,6 +7757,7 @@ function createWindow() {
     mainWindow = null;
   });
   setMainWindowRef(mainWindow);
+  markStartup('windowMs');
   mossLog('info', 'app', 'Main window created');
 }
 
@@ -7840,6 +7862,7 @@ const {
 
 if (hasSingleInstanceLock) app.whenReady().then(async () => {
   const startedAt = Date.now();
+  markStartup('electronReadyMs');
   mossLog('info', 'app', prepareInstall ? 'Preparing desktop installation' : 'Application starting', { version: app.getVersion() });
   if (prepareInstall) {
     const runtimes = await startManagedRuntimeInstall();
@@ -7900,6 +7923,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   const appMarketConfiguration = loadAppMarketConfiguration(appMarketResourceDir);
 
   const managedNode = getManagedRuntimeStatus().node;
+  if (!isWebHost && !prepareInstall) void hostdClient.health().catch(() => {});
   agentChannelController = createAgentChannelController({
     store: agentChannelStore,
     catalog: getAgentChannelCatalog,
@@ -8593,8 +8617,8 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     }),
   });
   setAppInstallationActivation(app => emitAppsChanged({ action: 'install', app }));
-  const registerStoredApps = async (signal) => {
-    for (const installed of await listAllStoredAppsAsync()) {
+  const registerStoredApps = async (signal, snapshot) => {
+    for (const installed of snapshot ?? await listAllStoredAppsAsync()) {
       if (signal?.aborted) break;
       if (!installed.currentVersion) continue;
       // Restore has already verified current installations. Registering them
@@ -8733,7 +8757,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     mossLog('error', 'builtin-apps', '无法加载内置应用清单', { error: String(error) });
     return null;
   });
+  await interruptedSessionRecoveryPromise;
+  markStartup('builtinStartMs');
   const results = await builtinApps?.sync() || [];
+  markStartup('builtinReadyMs');
   const failures = results.filter(item => item.error);
   for (const item of failures) mossLog('error', 'builtin-apps', item.error, { appId: item.id });
   if (prepareInstall) {
@@ -9121,19 +9148,27 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     // Let the renderer paint and load its sessions before restoring and
     // starting background Apps. App state is already available to IPC.
     let backgroundStarted = false;
-    ipcMain.handle('host:renderer-ready', event => {
+    ipcMain.handle('host:renderer-ready', (event, metrics) => {
       if (event.sender !== mainWindow?.webContents) return;
       if (backgroundStarted) return appRuntimeRestorePromise;
       backgroundStarted = true;
       if (restoreSignal.aborted) return;
+      markStartup('rendererReadyMs');
+      mossLog('info', 'app', 'Renderer ready', {
+        ...startup, sessionsLoaded: metrics?.sessionsLoaded === true,
+        firstPaintMs: Number.isFinite(metrics?.firstPaintMs) ? Math.round(metrics.firstPaintMs) : null,
+        rendererMs: Number.isFinite(metrics?.rendererMs) ? Math.round(metrics.rendererMs) : null,
+      });
       appRuntimeRestorePromise = (async () => {
         const startedAt = Date.now();
         const startupApps = await listAllStoredAppsAsync();
+        const catalogAt = Date.now();
         if (restoreSignal.aborted) return;
         deferredUiVersions = new Map(startupApps
           .filter(stored => stored.manifest && !stored.manifest.backend && stored.currentVersion)
           .map(stored => [stored.id, stored.currentVersion]));
-        await registerStoredApps(restoreSignal);
+        await registerStoredApps(restoreSignal, startupApps);
+        const registeredAppsAt = Date.now();
         if (restoreSignal.aborted) return;
         await appRuntime.restoreBackground({
           signal: restoreSignal,
@@ -9156,6 +9191,11 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
         const installations = appRuntime.installations.list();
         const loadedApps = installations.filter(entry => appRuntime.packageCache.has(`${entry.appId}@${entry.activeVersion}`)).length;
         mossLog('info', 'app-runtime', 'Installed Apps restored after window startup', {
+          pid: process.pid,
+          uptimeMs: Math.round(process.uptime() * 1000),
+          catalogMs: catalogAt - startedAt,
+          registerAppsMs: registeredAppsAt - catalogAt,
+          backgroundMs: reconciledAt - registeredAppsAt,
           count: installations.length,
           loadedApps,
           deferredApps: installations.length - loadedApps,
@@ -10255,13 +10295,16 @@ async function synchronizeRemoteSessionsBestEffort() {
 function listVisibleSessionSummaries() {
   const visible = [...sessions.values(), ...subAgentSessions.values()]
     .filter(record => !record.deleted && !sessionArchives.archivedAt(record) && record.agentMode !== 'remote-direct');
-  const storedApps = visible.some(record => record.appIds?.length) ? listAllStoredApps() : [];
+  const referenced = new Set(visible.flatMap(record => record.appIds || []));
+  const storedApps = Array.from(referenced, id => getListedApp(id)).filter(Boolean);
   return visible.map(record => getSessionSummary(record, storedApps))
     .sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
 ipcMain.handle('agent:list-sessions', (event) => {
+  markStartup('firstListStartMs');
   const summaries = listVisibleSessionSummaries();
+  markStartup('firstListEndMs');
   const token = process.env.MOSS_UPDATE_HEALTH;
   if (token && event.sender === mainWindow?.webContents) {
     delete process.env.MOSS_UPDATE_HEALTH;
@@ -10414,11 +10457,13 @@ async function createDesktopSession(payload = {}, internal = {}) {
       actor: 'user', targetType: 'session', targetId: sessionRecord.id });
   }
   await prepareAssistantContextForSessionStart(sessionRecord);
-  await refreshSessionModelResources(sessionRecord);
+  // Loading the model SDK here blocks the first empty composer. Model setup
+  // and the plugin panel both refresh the catalog before using it.
+  const summary = getSessionSummary(sessionRecord);
   return {
-    summary: getSessionSummary(sessionRecord),
+    summary,
     detail: {
-      ...getSessionSummary(sessionRecord),
+      ...summary,
       history: sessionRecord.history,
       workerSummariesJson: sessionRecord.workerSummariesJson || null,
       tasks: snapshotSessionTasks(sessionRecord),
@@ -10671,6 +10716,7 @@ ipcMain.handle('agent:get-compaction-request', async (_event, { sessionId, bound
 ipcMain.handle('agent:get-session', async (_event, { sessionId }) => {
   await interruptedSessionRecoveryPromise;
   const sessionRecord = getSessionRecord(sessionId);
+  selectHistory(sessionId);
   await recoverInterruptedLocalSession(sessionRecord);
   if (!sessionRecord.isSubAgent && sessionRecord.agentMode !== 'remote-direct') await syncSubAgentSessionsBestEffort(sessionRecord);
   await sessionApps.migrateRecord(sessionRecord);
@@ -11231,7 +11277,7 @@ ipcMain.handle('agent:delete-session', async (_event, { sessionId }) => (
   deleteSessionRecordById(sessionId)
 ));
 
-function isStorageSessionBusy(record) {
+function hasSessionWork(record) {
   return Boolean(record.busy || record.preparingPrompt || record.syncingLocalTranscript
     || record.persistTimer || record.pendingPlanApproval || sessionPromptQueues.has(record.id)
     || sessionSendQueues.has(record.id) || sessionForksInProgress.has(record.id)
@@ -11239,8 +11285,10 @@ function isStorageSessionBusy(record) {
     || snapshotBackgroundTasks(record).some(task => task.status === 'running')
     || appExecutionHost?.listSession(record.id).some(task => task.status === 'running')
     || [...pendingQuestionRequests.values()].some(request => request.sessionId === record.id)
-    || previewOwnership.hasSessionEdits(record.id) || workspaceVersionService.isActive(record.workspace)
-    || workspaceVersionBusyReason(record.workspace));
+    || previewOwnership.hasSessionEdits(record.id) || workspaceVersionService.isActive(record.workspace));
+}
+function isStorageSessionBusy(record) {
+  return hasSessionWork(record) || Boolean(workspaceVersionBusyReason(record.workspace));
 }
 function storageOwnerSegment() {
   const key = appRuntime?.currentOwner().key;

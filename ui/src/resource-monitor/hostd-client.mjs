@@ -313,6 +313,15 @@ export function createHostdClient({ home, executable, idle }) {
       const result = await getJson(endpoint, '/v1/apps/packages/extract', { archive, destination, offline }, 'POST', undefined, new AbortController().signal);
       return result.extracted;
     },
+    async appCatalogSnapshot(apps) {
+      // Directory reads never wait for a daemon launch or reconnect.
+      if (!endpoint || switching) return null;
+      const socket = endpoint;
+      const signal = AbortSignal.timeout(150);
+      const health = await getJson(socket, '/v1/health', undefined, 'GET', undefined, signal);
+      if (!health.capabilities?.includes('appCatalogSnapshot')) return null;
+      return getJson(socket, '/v1/apps/catalog/snapshot', apps, 'POST', undefined, signal);
+    },
     async commitInstallation(spec) {
       if (!(await request('/v1/health')).capabilities?.includes('appInstallation')) return null;
       // Retrying this exact ID can only replay the receipt or return a revision conflict.

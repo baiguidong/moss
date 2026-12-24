@@ -12,6 +12,7 @@ function fixture(persistedIntent = 'chat') {
   const activeDetailRef = { current: detail };
   const callbacks: Record<string, Function> = {};
   const context = {
+    flushDeltas() {},
     React: { useCallback: (fn: Function) => fn },
     window: { agentDesktop: {
       onSessionMeta: (callback: Function) => { callbacks.meta = callback; },

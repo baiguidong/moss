@@ -30,6 +30,7 @@ type snapshot struct {
 var clearProfileCaches func(*service, http.ResponseWriter, *http.Request)
 
 var sessionFiles func(*service, http.ResponseWriter, *http.Request)
+var appCatalog func(*service, http.ResponseWriter, *http.Request)
 var prepareAppPackage func(*service, http.ResponseWriter, *http.Request)
 var unpackAppArchive func(*service, http.ResponseWriter, *http.Request)
 var applyAppInstall func(*service, http.ResponseWriter, *http.Request)
@@ -273,6 +274,12 @@ func (s *service) routes() *http.ServeMux {
 	})
 	if applyAppInstall != nil {
 		caps = append(caps, "appInstallation", "appInstallationFiles")
+	}
+	if appCatalog != nil {
+		caps = append(caps, "appCatalogSnapshot")
+		mux.HandleFunc("POST /v1/apps/catalog/snapshot", func(w http.ResponseWriter, r *http.Request) {
+			appCatalog(s, w, r)
+		})
 	}
 	mux.HandleFunc("POST /v1/apps/installation", func(w http.ResponseWriter, r *http.Request) {
 		if applyAppInstall == nil {
