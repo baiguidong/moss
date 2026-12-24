@@ -1,0 +1,824 @@
+{
+  "item": "CC-282-378100c9bc",
+  "commit": "199f192b",
+  "reference": "2.1.333 darwin-arm64",
+  "sha256": "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12",
+  "offsets": [
+    "314567181 314571503\r",
+    "314907075 314907128\r",
+    "315040186 315040696\r",
+    "315034018 315034330\r",
+    "315045807 315046134\r"
+  ],
+  "fields": [
+    "allowManagedPermissionRulesOnly",
+    "allowManagedHooksOnly",
+    "allowManagedMcpServersOnly",
+    "disableSkillShellExecution",
+    "fastModePerSessionOptIn",
+    "skipDangerousModePermissionPrompt",
+    "enableAllProjectMcpServers",
+    "skipWebFetchPreflight"
+  ],
+  "before": {
+    "evidence_id": "ev_a583097c4f5d5d54fed40ddd786a5b1e85d249ed402eb551f6cd68b560a0061d",
+    "exit": 0,
+    "rows": [
+      {
+        "value": true,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 0,
+        "match": true
+      },
+      {
+        "value": false,
+        "expected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 0,
+        "match": true
+      },
+      {
+        "value": null,
+        "expected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": "true",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "warningCount": 8,
+        "statusOnly": true,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": "false",
+        "expected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": true,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": "TRUE",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": "off",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": 0,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": 1,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": {},
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      },
+      {
+        "value": [],
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "errors": 8,
+        "match": false
+      }
+    ]
+  },
+  "after": {
+    "evidence_id": "ev_4127c4eb042696f242c24933dcb005c4da7d7bed3c65cb4d0215d215a8cea53b",
+    "exit": 0,
+    "rows": [
+      {
+        "value": true,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 0,
+        "match": true
+      },
+      {
+        "value": false,
+        "expected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 0,
+        "match": true
+      },
+      {
+        "value": null,
+        "expected": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warningCount": 0,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 0,
+        "match": true
+      },
+      {
+        "value": "true",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "warningCount": 8,
+        "statusOnly": true,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": "false",
+        "expected": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": true,
+        "code": 0,
+        "actual": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": "TRUE",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": "off",
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": 0,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": 1,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": {},
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      },
+      {
+        "value": [],
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "warningCount": 8,
+        "statusOnly": false,
+        "code": 0,
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "deny": [
+          "Write"
+        ],
+        "errors": 8,
+        "match": true
+      }
+    ]
+  },
+  "cli_key_values": {
+    "repo-on": "typo",
+    "repo-bad": "false",
+    "repo-off": false
+  },
+  "stream": {
+    "evidence_id": "ev_a7780340a47080cf0902d21749399de464545d5705d2d1ec563fd74bd4284fdd",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [
+          "Write"
+        ],
+        "done": "DONE_205",
+        "written": null,
+        "err": ""
+      },
+      {
+        "key": "repo-bad",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      },
+      {
+        "key": "repo-off",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "found": true,
+        "denials": [],
+        "done": "DONE_205",
+        "written": "TEXT205",
+        "err": ""
+      }
+    ]
+  },
+  "text": {
+    "evidence_id": "ev_a33fab8c48cc17db5f133d0888193a9538cdc87eb609ebda2b23a1cfecdb7a9d",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "repo-on",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "out": "DONE_205\n",
+        "written": null,
+        "err": "Warning in /Library/Application Support/Moss/managed-settings.json (allowManagedPermissionRulesOnly): Expected a boolean. Using the restrictive value true until corrected.\n"
+      },
+      {
+        "key": "repo-bad",
+        "reqs": [
+          {
+            "skill": true,
+            "write": true,
+            "result": false
+          },
+          {
+            "skill": true,
+            "write": true,
+            "result": true
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "out": "DONE_205\n",
+        "written": "TEXT205",
+        "err": ""
+      }
+    ]
+  },
+  "cdp": {
+    "mode": "default",
+    "grant": "Write",
+    "lock": "typo",
+    "action": "拒绝",
+    "file": false,
+    "visible": "DONE_205",
+    "exit": 0
+  }
+}
