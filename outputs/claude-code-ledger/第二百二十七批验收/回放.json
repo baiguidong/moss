@@ -1,0 +1,8244 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "e43cf33fd",
+    "828dd3089",
+    "7689513c7"
+  ],
+  "desktopDiagnostics": [
+    {
+      "key": "diagInner",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "mutated": "diagInner"
+        }
+      ]
+    }
+  ],
+  "desktopMcp": [
+    {
+      "key": "mcpMissing",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "mutated": "mcpMissing"
+        }
+      ]
+    }
+  ],
+  "resumeUp": {
+    "evidence_id": "ev_dc3520b8c82a24e0a2a1b33b6262a5df7748af5f3a2233aba384cc7d9c9f8b1d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continue-missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "string",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resumeOld": {
+    "evidence_id": "ev_ce64ac3d04df79ac38c30c65bca52eeb1142393b9aceb5cb1499c7fa61b9b267",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "continue-missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "string",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of undefined (reading 'type')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "resumeNew": {
+    "evidence_id": "ev_4dba4b8c3d2c72e37d09a4aa0afccadd9277b4d56a3115e9e15e18de6718a340",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "continue-missing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "string",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "extraUp": {
+    "evidence_id": "ev_ec13e2d4e7e64910a1a39133b71ec7fc35f89e67f98412d91e758fba3960441b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "diagOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "diagMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "diagMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "diagInner",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "diagBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "extraOld": {
+    "evidence_id": "ev_8053e2f7313044268f48cd457cc33e1e0c7f2a157dd6bf94d09ba295a0d2cb09",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "diagOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "new-diagnostics",
+                  "KEEP227",
+                  "new-diagnostics"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of undefined (reading 'length')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of null (reading 'uri')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagInner",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of null (reading 'severity')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of undefined (reading 'start')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "Unavailable MCP Tools",
+                  "KEEP227"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "attachment.addedEntries.map is not a function",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "Unavailable MCP Tools",
+                  "KEEP227"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "Cannot read properties of undefined (reading 'map')",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "diagNew": {
+    "evidence_id": "ev_4acc283d1134dff5da392c840aebecffcd68ff76dc22064852d5c1972a7cbe76",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "diagOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagInner",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "diagBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "mcp227New": {
+    "evidence_id": "ev_142e45f28958a8685ea5bfb3fe3403ea533b5350982da5e0380f2741888ecb70",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpMix",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "compact227Up": {
+    "evidence_id": "ev_fd78a5806de7282bd100f2759c8c7a3ca312080b87037a022b1607faf627a8fa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "compact227Old": {
+    "evidence_id": "ev_b1b8bf102b62beda92acf4d3577a86b705fd2b64b5d83627921d83c4b48b6a4f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "Unavailable MCP Tools",
+                  "KEEP227"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "compact227New": {
+    "evidence_id": "ev_92bccc616e9129c453ecc4d0eefa262ec383fd163d999271ff0fec961f6b247a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mcpMissing",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpBad",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "mcpOK",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "skills are available",
+                  "aaa223",
+                  "SKILL_OLD_223"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "boundary": false,
+            "hasSummary": false,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "boundary": true,
+            "hasSummary": true,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "missing",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "mutated": "missing"
+        }
+      ]
+    },
+    {
+      "key": "file",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "mutated": "file"
+        }
+      ]
+    }
+  ]
+}
