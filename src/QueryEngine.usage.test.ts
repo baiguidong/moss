@@ -232,6 +232,7 @@ describe('SDK final usage end-to-end', () => {
 
   for (const includePartialMessages of [true, false]) {
     test(`SDK, UI, transcript and ledger agree with partial messages ${includePartialMessages}`, async () => {
+      delete process.env.CLAUDE_CODE_EAGER_FLUSH
       fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
         const url = String(input instanceof Request ? input.url : input)
         const pathname = new URL(url).pathname
@@ -256,6 +257,11 @@ describe('SDK final usage end-to-end', () => {
             const wireMessage = JSON.parse(JSON.stringify(message))
             emitted.push(wireMessage)
             history = appendSessionRuntimeEvent(history, wireMessage)
+            if (message.type === 'result') {
+              const saved = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+              const entries = saved.split('\n').filter(Boolean).map(line => JSON.parse(line))
+              expect(entries.filter(entry => entry.type === 'assistant')).toHaveLength(2)
+            }
           }
           expect(emitted.filter(message => message.type === 'assistant')).toHaveLength(2)
           for (const assistant of history.filter(message => message.type === 'assistant')) {
@@ -270,7 +276,6 @@ describe('SDK final usage end-to-end', () => {
           expect(result?.usage).toMatchObject({ input_tokens: 3, cache_read_input_tokens: 191_863,
             cache_creation_input_tokens: 2565, output_tokens: 1122 })
           expect(result?.modelUsage['gpt-6-sol'].contextWindow).toBe(200_000)
-          await flushSessionStorage()
           const transcript = (await readFile(join(root, `${sessionId}.jsonl`), 'utf8'))
             .split('\n').filter(Boolean).map(line => JSON.parse(line))
           const assistants = transcript.filter(message => message.type === 'assistant')

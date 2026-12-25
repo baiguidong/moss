@@ -1402,17 +1402,8 @@ export class QueryEngine {
     if (persistSession) await recordTranscript(messages)
     if (!includePartialMessages && awaitingFinalUsage) yield* emittedAssistants
 
-    // Flush buffered transcript writes before yielding result.
-    // The desktop app kills the CLI process immediately after receiving the
-    // result message, so any unflushed writes would be lost.
-    if (persistSession) {
-      if (
-        isEnvTruthy(process.env.CLAUDE_CODE_EAGER_FLUSH) ||
-        isEnvTruthy(process.env.CLAUDE_CODE_IS_COWORK)
-      ) {
-        await flushSessionStorage()
-      }
-    }
+    // A client can terminate the process as soon as it receives the result.
+    if (persistSession) await flushSessionStorage()
 
     if (!isResultSuccessful(result, lastStopReason)) {
       logForDiagnosticsNoPII('info', 'query_engine_submit_completed', {
