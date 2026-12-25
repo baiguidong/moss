@@ -2,7 +2,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import { AppsPanel } from '@/components/apps-panel';
 import { ResourceHubView } from '@/components/resource-hub-view';
-import { AppSidebar } from '@/components/app-sidebar';
+import { AppSidebar, MoreNavigationMenu } from '@/components/app-sidebar';
 import { getAppCategory } from '@/lib/app-categories';
 import type { StoredApp } from '@/types';
 import '@/globals.css';
@@ -37,6 +37,7 @@ let storedApps = Array.from({ length: 24 }, (_, index) => ({
     },
     install: async ({ appId, version }: { appId: string; version: string }) => {
       storedApps = storedApps.map(app => app.id === appId ? { ...app, currentVersion: version, localModification: null } : app);
+      window.dispatchEvent(new Event('apps-changed'));
       return { ok: true, appId, version };
     },
     list: async () => ({
@@ -53,6 +54,21 @@ let storedApps = Array.from({ length: 24 }, (_, index) => ({
 function Fixture() {
   const [apps, setApps] = React.useState(storedApps);
   const [launched, setLaunched] = React.useState('');
+  React.useEffect(() => {
+    const refresh = () => setApps(storedApps);
+    window.addEventListener('apps-changed', refresh);
+    return () => window.removeEventListener('apps-changed', refresh);
+  }, []);
+  const mobileCount = new URLSearchParams(window.location.search).get('mobileApps');
+  if (mobileCount !== null) return (
+    <div className="flex justify-end p-4">
+      <MoreNavigationMenu mobile apps={apps.slice(0, Number(mobileCount))} agentMailEnabled activeView="chat"
+        onChangeView={() => {}} onLaunchApp={setLaunched}>
+        <button aria-label="更多功能">更多</button>
+      </MoreNavigationMenu>
+      <output data-launched hidden>{launched}</output>
+    </div>
+  );
   return (
     // Match App.tsx's fixed-height shell and positioned, clipped content ancestor.
     <div className="app-shell flex h-screen w-full flex-col overflow-hidden">

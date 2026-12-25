@@ -33,7 +33,8 @@ async function run() {
     await server.listen();
     win = new BrowserWindow({ show: false, width: 1400, height: 800, useContentSize: true });
     const evaluate = (fn, ...args) => win.webContents.executeJavaScript(`(${fn})(${args.map(arg => JSON.stringify(arg)).join(',')})`);
-    await win.loadURL(`http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/apps-panel-scroll.html`);
+    const fixtureUrl = `http://127.0.0.1:${server.httpServer.address().port}/tests/fixtures/apps-panel-scroll.html`;
+    await win.loadURL(fixtureUrl);
     for (let i = 0; i < 100; i++) {
       if (await evaluate(() => document.querySelectorAll('[data-app-market-open]').length === 24)) break;
       await delay();
@@ -75,7 +76,7 @@ async function run() {
       assert.equal(state.viewport.bottom, state.height, 'App list no longer fills the window');
     };
 
-    for (const width of [1400, 900]) {
+    for (const width of [1400, 980]) {
       win.setContentSize(width, 800);
       await delay();
       assert.equal(await evaluate(() => {
@@ -168,20 +169,57 @@ async function run() {
     assert.equal(await evaluate(() => document.querySelectorAll('main [data-app-category]').length), 24);
     console.log('PASS installed App search updates category counts and resets an absent category');
 
-    const moreTrigger = await evaluate(() => {
-      const rect = document.querySelector('[aria-label="更多功能"]').getBoundingClientRect();
-      return { x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2) };
-    });
-    for (const type of ['mouseDown', 'mouseUp']) win.webContents.sendInputEvent({ type, ...moreTrigger, button: 'left', clickCount: 1 });
-    await delay();
+    const openMore = async () => {
+      const moreTrigger = await evaluate(() => {
+        const rect = document.querySelector('[aria-label="更多功能"]').getBoundingClientRect();
+        return { x: Math.round(rect.x + rect.width / 2), y: Math.round(rect.y + rect.height / 2) };
+      });
+      for (const type of ['mouseDown', 'mouseUp']) win.webContents.sendInputEvent({ type, ...moreTrigger, button: 'left', clickCount: 1 });
+      await delay(220);
+    };
+    await openMore();
     assert.equal(await evaluate(() => document.querySelectorAll('[role="menuitem"][data-app-id]').length), 24);
     assert.equal(await evaluate(() => document.querySelectorAll('[role="menu"] input').length), 0);
-    assert(await evaluate(() => ['沟通协作', '文档与知识', '开发工具', '自动化', 'AI 与智能体', '诊断与安全'].every(label => document.querySelector('[role="menu"]').textContent.includes(label))));
-    await capture('more-categories');
-    await evaluate(() => document.querySelector('[role="menuitem"][data-app-id="scroll.app-2"]').click());
+    assert.equal(await evaluate(() => document.querySelectorAll('[role="menu"] [data-slot="dropdown-menu-label"]').length), 0);
+    assert.deepEqual(await evaluate(() => [...document.querySelectorAll('[role="menuitem"][data-app-id]')].map(item => item.dataset.appId)),
+      Array.from({ length: 24 }, (_, i) => `scroll.app-${i}`));
+    const menuLayout = () => evaluate(() => {
+      const items = [...document.querySelectorAll('[role="menuitem"][data-app-id]')];
+      const menu = document.querySelector('[role="menu"]').getBoundingClientRect();
+      return {
+        columns: items.filter(item => item.offsetTop === items[0].offsetTop).length,
+        fits: menu.left >= 0 && menu.right <= innerWidth && menu.top >= 0 && menu.bottom <= innerHeight,
+        header: document.querySelector('[role="menuitem"]').getBoundingClientRect().top,
+      };
+    });
+    assert.equal((await menuLayout()).columns, 3);
+    assert((await menuLayout()).fits);
+    await capture('more-apps');
+    const press = async keyCode => {
+      for (const type of ['keyDown', 'keyUp']) win.webContents.sendInputEvent({ type, keyCode });
+      await delay();
+    };
+    await evaluate(() => document.querySelector('[role="menuitem"]').focus());
+    await press('Right');
+    await press('Down');
+    assert.equal(await evaluate(() => document.activeElement.dataset.appId), 'scroll.app-1');
+    await press('Down');
+    assert.equal(await evaluate(() => document.activeElement.dataset.appId), 'scroll.app-4');
+    win.setContentSize(600, 420);
+    await delay(200);
+    const narrowMenu = await menuLayout();
+    assert.equal(narrowMenu.columns, 2);
+    assert(narrowMenu.fits);
+    await press('End');
+    assert.equal(await evaluate(() => document.activeElement.dataset.appId), 'scroll.app-23');
+    assert(await evaluate(() => document.activeElement.parentElement.scrollTop > 0));
+    assert.equal((await menuLayout()).header, narrowMenu.header);
+    await capture('more-apps-narrow');
+    await press('Enter');
+    assert.equal(await evaluate(() => document.querySelector('[data-launched]').textContent), 'scroll.app-23');
+    win.setContentSize(980, 800);
     await delay();
-    assert.equal(await evaluate(() => document.querySelector('[data-launched]').textContent), 'scroll.app-2');
-    console.log('PASS More category headings, no search field and launching an App');
+    console.log('PASS More shows a flat responsive App grid with fixed shortcuts and keyboard launch');
 
     await evaluate(() => document.querySelector('[data-app-hub-tab=marketplace]').click());
     await delay();
@@ -214,6 +252,22 @@ async function run() {
     assert.equal(await evaluate(() => document.querySelectorAll('main section').length), 4);
     console.log('PASS market detail install preserves local rollback, updates the installed version and returns to the filtered list');
     console.log('PASS marketplace uses category tabs and a compact header with App search');
+
+    win.setContentSize(375, 660);
+    for (const count of [2, 24]) {
+      await win.loadURL(`${fixtureUrl}?mobileApps=${count}`);
+      await delay();
+      await openMore();
+      const layout = await menuLayout();
+      assert(layout.fits);
+      assert.equal(layout.columns, count === 2 ? 1 : 2);
+      assert.equal(await evaluate(() => document.querySelectorAll('[role="menuitem"][data-app-id]').length), count);
+      await capture(`more-mobile-${count}`);
+      await evaluate(() => document.querySelector('[role="menuitem"][data-app-id]').click());
+      await delay();
+      assert.equal(await evaluate(() => document.querySelector('[data-launched]').textContent), 'scroll.app-0');
+    }
+    console.log('PASS mobile More fits compact and expanded menus and launches Apps');
   } catch (error) {
     console.error(error);
     await capture('failure');

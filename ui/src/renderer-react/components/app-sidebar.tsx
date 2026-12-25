@@ -60,7 +60,6 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppIcon } from "@/components/app-icon";
 import { ProjectIcon } from '@/components/projects/project-icon';
-import { groupApps } from '@/lib/app-categories';
 import { getAppPrimaryEntry } from '@/lib/app-navigation';
 import type { Project, StoredApp } from "../types";
 
@@ -118,7 +117,7 @@ export function getSidebarMoreApps(apps: StoredApp[]) {
         route: entry.route,
       }];
     })
-    .sort((left, right) => left.title.localeCompare(right.title, 'zh-CN'));
+    .sort((left, right) => left.title.localeCompare(right.title, 'zh-CN', { numeric: true }));
 }
 
 const SIDEBAR_MORE_VIEW_CONFIG: Record<SidebarMoreView, { label: string; icon: typeof BookOpen }> = {
@@ -128,45 +127,84 @@ const SIDEBAR_MORE_VIEW_CONFIG: Record<SidebarMoreView, { label: string; icon: t
   drafts: { label: "草稿箱", icon: FilePenLine },
 };
 
+// Radix navigates a linear menu. Follow the rendered rows when the menu expands.
+function navigateMoreGrid(event: React.KeyboardEvent<HTMLDivElement>) {
+  if (!event.key.startsWith('Arrow') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const item = event.target;
+  if (!(item instanceof HTMLElement) || item.getAttribute('role') !== 'menuitem') return;
+  const rows: HTMLElement[][] = [];
+  for (const entry of event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]')) {
+    const row = rows.at(-1);
+    if (row && row[0].parentElement === entry.parentElement && row[0].offsetTop === entry.offsetTop) row.push(entry);
+    else rows.push([entry]);
+  }
+  const index = rows.findIndex(row => row.includes(item));
+  if (index < 0) return;
+  event.preventDefault();
+  const column = rows[index].indexOf(item);
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    rows[index][column + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+  } else {
+    const next = rows[index + (event.key === 'ArrowUp' ? -1 : 1)];
+    next?.[Math.min(column, next.length - 1)].focus();
+  }
+}
+
 export function MoreNavigationMenu({ children, mobile = false, apps, activeView, agentMailEnabled, onChangeView, onLaunchApp }: {
   children: React.ReactElement;
   mobile?: boolean;
 } & Pick<AppSidebarProps, "apps" | "activeView" | "agentMailEnabled" | "onChangeView" | "onLaunchApp">) {
   const moreViews = getSidebarMoreViews({ agentMailEnabled: Boolean(agentMailEnabled) });
-  const moreAppGroups = groupApps(getSidebarMoreApps(apps));
+  const moreApps = React.useMemo(() => getSidebarMoreApps(apps), [apps]);
+  const expanded = moreApps.length > 6;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
-      <DropdownMenuContent side={mobile ? "bottom" : "right"} align="start" sideOffset={6} className="w-56 max-h-[min(70vh,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
-        {moreViews.map((view) => {
-          const item = SIDEBAR_MORE_VIEW_CONFIG[view];
-          const ItemIcon = item.icon;
-          return (
-            <DropdownMenuItem
-              key={view}
-              className={cn(activeView === view && "bg-accent text-accent-foreground")}
-              onSelect={() => onChangeView(view)}
-            >
-              <ItemIcon className="h-4 w-4" />
-              {item.label}
-            </DropdownMenuItem>
-          );
-        })}
-        {moreAppGroups.length > 0 && <DropdownMenuSeparator />}
-        {moreAppGroups.map(group => <React.Fragment key={group.id}>
-          <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{group.label} · {group.apps.length}</DropdownMenuLabel>
-          {group.apps.map((app) => (
-          <DropdownMenuItem
-            key={app.id}
-            data-app-id={app.id}
-            data-app-route={app.route}
-            onSelect={() => onLaunchApp(app.name, app.route)}
-          >
-            <AppIcon icon={app.icon} className="h-4 w-4 rounded-sm" />
-            <span className="truncate">{app.title}</span>
-          </DropdownMenuItem>
-        ))}
-        </React.Fragment>)}
+      <DropdownMenuContent
+        side={mobile ? "bottom" : "right"} align={mobile ? "end" : "start"} sideOffset={6} collisionPadding={8}
+        onKeyDownCapture={expanded ? navigateMoreGrid : undefined}
+        className={cn(
+          "flex max-h-[min(70dvh,var(--radix-dropdown-menu-content-available-height))] max-w-(--radix-dropdown-menu-content-available-width) flex-col",
+          !expanded ? "w-56" : moreApps.length > 16 ? "w-[34rem]" : "w-[23rem]",
+        )}
+      >
+        <div role="group" className={cn("shrink-0", expanded && "grid grid-flow-col auto-cols-fr")}>
+          {moreViews.map((view) => {
+            const item = SIDEBAR_MORE_VIEW_CONFIG[view];
+            const ItemIcon = item.icon;
+            return (
+              <DropdownMenuItem
+                key={view}
+                className={cn(expanded && "flex-col gap-1 px-1 py-2 text-xs", activeView === view && "bg-accent text-accent-foreground")}
+                onSelect={() => onChangeView(view)}
+              >
+                <ItemIcon className="h-4 w-4" />
+                {item.label}
+              </DropdownMenuItem>
+            );
+          })}
+        </div>
+        {moreApps.length > 0 && <>
+          <DropdownMenuSeparator className="shrink-0" />
+          <div role="group" aria-label="应用" className={cn(
+            "min-h-10 overflow-y-auto overscroll-contain",
+            expanded && "grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-x-1",
+          )}>
+            {moreApps.map((app) => (
+              <DropdownMenuItem
+                key={app.id}
+                data-app-id={app.id}
+                data-app-route={app.route}
+                title={app.title}
+                className={cn("min-w-0", expanded && "min-h-10")}
+                onSelect={() => onLaunchApp(app.name, app.route)}
+              >
+                <AppIcon icon={app.icon} className={expanded ? "h-5 w-5 rounded-sm" : "h-4 w-4 rounded-sm"} />
+                <span className="line-clamp-2 break-all">{app.title}</span>
+              </DropdownMenuItem>
+            ))}
+          </div>
+        </>}
       </DropdownMenuContent>
     </DropdownMenu>
   );
