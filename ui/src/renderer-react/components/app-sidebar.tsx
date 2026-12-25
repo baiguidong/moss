@@ -11,7 +11,6 @@ import {
   BookOpen,
   Cloud,
   Monitor,
-  MessageSquareText,
   Mail,
   MoreHorizontal,
   MoonStar,
@@ -27,7 +26,6 @@ import {
   UserRound,
   X,
   AlarmClock,
-  Bot,
   ChevronDown,
   ChevronRight,
   FolderKanban,
@@ -38,13 +36,11 @@ import {
   Inbox,
   FilePenLine,
   Info,
-  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   filterSidebarSessionsByQuery,
   groupProjectSessionTrees,
-  groupSessionNodes,
   getSidebarActiveSessionId,
   groupSidebarSessions,
   type SessionGroupId,
@@ -56,6 +52,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -91,7 +89,7 @@ export interface SidebarSession {
 export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
 
 export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron" | "drafts">;
-type SessionShelf = Extract<SessionGroupId, "apps" | "chat" | "cron" | "project">;
+type SessionFilter = 'recent' | SessionGroupId;
 
 export function getSidebarMoreViews({
   agentMailEnabled,
@@ -264,6 +262,8 @@ export function SessionActions({ session, onDelete, onArchive, onRename, onToggl
 
 function SessionItem({
   session,
+  project,
+  showProject,
   isActive,
   onClick,
   onDelete,
@@ -272,6 +272,8 @@ function SessionItem({
   onTogglePin,
 }: {
   session: SidebarSession;
+  project?: Project;
+  showProject: boolean;
   isActive: boolean;
   onClick: () => void;
   onDelete: () => void;
@@ -283,6 +285,7 @@ function SessionItem({
   const [editValue, setEditValue] = React.useState(session.title);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const SessionModeIcon = session.agentMode === 'remote-direct' ? Cloud : Monitor;
+  const projectName = project?.name || session.projectName;
 
   React.useEffect(() => {
     if (isEditing) {
@@ -331,6 +334,11 @@ function SessionItem({
           className="h-3.5 w-3.5 shrink-0 text-sidebar-foreground/55"
           aria-label={session.agentMode === 'remote-direct' ? '云端会话' : '本地会话'}
         />
+        {showProject && session.projectId && (
+          <span className="inline-flex shrink-0" role="img" aria-label={projectName ? `项目：${projectName}` : '项目会话'} title={projectName || '项目会话'}>
+            <ProjectIcon icon={project?.icon} badge={false} className="h-3.5 w-3.5" />
+          </span>
+        )}
         {session.isPinned && <Pin className="h-3 w-3 shrink-0 text-primary" />}
         {isEditing ? (
           <input
@@ -442,7 +450,7 @@ export function AppSidebar({
   const accountTrigger = React.useRef<HTMLButtonElement>(null);
   const [isSearchOpen, setIsSearchOpen] = React.useState(Boolean(searchQuery));
   const [collapsedProjects, setCollapsedProjects] = React.useState<Record<string, boolean>>({});
-  const [sessionShelf, setSessionShelf] = React.useState<SessionShelf>("chat");
+  const [sessionFilter, setSessionFilter] = React.useState<SessionFilter>('recent');
   const searchInputRef = React.useRef<HTMLInputElement>(null);
 
   React.useEffect(() => {
@@ -462,41 +470,28 @@ export function AppSidebar({
     return () => window.removeEventListener('moss:account-navigate', navigate);
   }, [onChangeView]);
 
-  const historySessions = sessions.filter((session) => !session.isSubAgent);
+  const { ordered, recent, groups } = React.useMemo(() => groupSidebarSessions(
+    sessions.filter((session) => !session.isSubAgent && (session.sessionKind !== 'agent-mail' || agentMailEnabled)),
+  ), [sessions, agentMailEnabled]);
   const activeHistorySessionId = getSidebarActiveSessionId(sessions, activeSessionId);
   const openingTitle = openingSessionId && sessions.find(session => session.id === openingSessionId)?.title;
   const status = openingSessionId ? (openingTitle ? `正在打开「${openingTitle}」…` : '正在打开会话…')
     : sessionListState === 'loading' ? '正在加载会话列表…'
     : restoringApps ? '正在恢复后台应用…' : '';
-  const filteredSessions = filterSidebarSessionsByQuery(historySessions, searchQuery).filter((session) => (
-    session.sessionKind !== 'agent-mail' || agentMailEnabled
-  ));
-  const sessionGroups = groupSidebarSessions(filteredSessions);
-  const activeGroup = sessionGroups.find((group) => group.id === sessionShelf);
-  const shelfSessions = searchQuery.trim() ? filteredSessions : activeGroup?.sessions || [];
-  const shelfNodes = groupSessionNodes(shelfSessions);
-  const projectTrees = !searchQuery.trim() && sessionShelf === 'project'
-    ? groupProjectSessionTrees(filteredSessions)
-    : [];
+  const searching = Boolean(searchQuery.trim());
+  const canFilter = groups.some((group) => group.id !== 'chat');
+  const activeGroup = canFilter ? groups.find((group) => group.id === sessionFilter) : undefined;
+  const visibleSessions = searching ? filterSidebarSessionsByQuery(ordered, searchQuery) : activeGroup?.sessions ?? recent;
+  const showProjectTree = !collapsed && !searching && activeGroup?.id === 'project';
+  const projectTrees = showProjectTree ? groupProjectSessionTrees(visibleSessions) : [];
+  React.useEffect(() => {
+    if (sessionListState === 'ready' && !activeGroup && sessionFilter !== 'recent') setSessionFilter('recent');
+  }, [activeGroup, sessionFilter, sessionListState]);
   const projectsById = React.useMemo(() => new Map(projects.map(project => [project.id, project])), [projects]);
   const moreViews = getSidebarMoreViews({
     agentMailEnabled,
   });
   const isMoreViewActive = activeView === 'embedded-app' || moreViews.some((view) => view === activeView);
-  const allShelfItems: { id: SessionShelf; label: string; icon: LucideIcon; count: number }[] = [
-    { id: 'chat', label: '普通会话', icon: MessageSquareText, count: sessionGroups.find(group => group.id === 'chat')?.sessions.length || 0 },
-    { id: 'apps', label: '功能会话', icon: Bot, count: sessionGroups.find(group => group.id === 'apps')?.sessions.length || 0 },
-    { id: 'cron', label: '定时任务', icon: AlarmClock, count: sessionGroups.find(group => group.id === 'cron')?.sessions.length || 0 },
-    { id: 'project', label: '项目会话', icon: FolderKanban, count: sessionGroups.find(group => group.id === 'project')?.sessions.length || 0 },
-  ];
-  const shelfItems = allShelfItems.filter((item) => item.count > 0);
-  const showShelfNavigation = !collapsed && shelfItems.length > 0;
-  const activeShelfLabel = shelfItems.find(item => item.id === sessionShelf)?.label || '会话';
-  const activeShelfIcon = shelfItems.find(item => item.id === sessionShelf)?.icon || MessageSquareText;
-  const orderedSessions = [
-    ...shelfNodes.map((node) => node.session),
-    ...projectTrees.flatMap((project) => project.sessions.map((node) => node.session)),
-  ];
 
   const handleSearchClick = () => {
     if (onOpenGlobalSearch) {
@@ -515,6 +510,8 @@ export function AppSidebar({
     <SessionItem
       key={session.id}
       session={session}
+      project={session.projectId ? projectsById.get(session.projectId) : undefined}
+      showProject={!showProjectTree}
       isActive={activeHistorySessionId === session.id}
       onClick={() => onSelectSession(session.id)}
       onDelete={() => onDeleteSession(session.id)}
@@ -580,7 +577,12 @@ export function AppSidebar({
           <Button
             variant="ghost"
             className={cn("h-8 rounded-lg", collapsed ? "w-8 justify-center px-0" : "justify-start !pl-2")}
-            onClick={onNewSession}
+            onClick={() => {
+              setSessionFilter('recent');
+              if (searchQuery) onSearchChange('');
+              setIsSearchOpen(false);
+              onNewSession();
+            }}
             title="新会话"
           >
             <PenSquare className="h-4 w-4" />
@@ -634,15 +636,61 @@ export function AppSidebar({
           <span className={collapsed ? "sr-only" : "truncate"}>{status}</span>
         </div>
       )}
-      <ScrollArea className="min-h-0 min-w-0 flex-1" constrainContentWidth>
-        <div className={cn("max-w-full overflow-hidden p-2", collapsed ? "flex flex-col items-center gap-1.5" : "space-y-2")}>
-          {!collapsed && !searchQuery.trim() && sessionShelf === 'chat' && (
-            <div className="flex h-6 items-center px-2 text-[11px] font-medium text-sidebar-foreground/50">
-              会话列表
-            </div>
+      {!collapsed && (
+        <div className="mx-2 flex h-6 shrink-0 items-center gap-1.5 text-xs font-medium text-sidebar-foreground/60">
+          {searching ? (
+            <span className="flex items-center gap-1.5 px-2">
+              <Search className="h-3.5 w-3.5" />
+              搜索结果 ({visibleSessions.length})
+            </span>
+          ) : canFilter ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="flex h-full items-center gap-1 rounded-md px-2 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[state=open]:bg-sidebar-accent"
+                  aria-label={`筛选会话，当前为${activeGroup?.label ?? '最近会话'}`}
+                  title="筛选会话"
+                >
+                  {activeGroup?.label ?? '最近会话'}
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-44">
+                <DropdownMenuRadioGroup value={activeGroup?.id ?? 'recent'} onValueChange={(value) => setSessionFilter(value as SessionFilter)}>
+                  <DropdownMenuRadioItem value="recent">最近会话</DropdownMenuRadioItem>
+                  <DropdownMenuSeparator />
+                  {groups.map((group) => (
+                    <DropdownMenuRadioItem key={group.id} value={group.id}>
+                      {group.label}
+                      <span className="ml-auto text-xs tabular-nums text-muted-foreground">{group.sessions.length}</span>
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <span className="px-2">最近会话</span>
           )}
+          {showProjectTree && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="ml-auto h-6 w-6 rounded-md"
+              aria-label="项目管理"
+              title="项目管理"
+              onClick={() => onChangeView('projects')}
+            >
+              <Settings className="h-3.5 w-3.5" />
+            </Button>
+          )}
+        </div>
+      )}
+      <ScrollArea key={searching ? 'search' : activeGroup?.id ?? 'recent'} className="min-h-0 min-w-0 flex-1" constrainContentWidth>
+        <div className={cn("max-w-full overflow-hidden p-2", collapsed ? "flex flex-col items-center gap-1.5" : "space-y-2")}>
           {collapsed ? (
-            orderedSessions.length > 0 ? orderedSessions.map((session) => (
+            visibleSessions.length > 0 ? visibleSessions.map((session) => (
               <button
                 key={session.id}
                 type="button"
@@ -668,34 +716,7 @@ export function AppSidebar({
             )
           ) : (
             <>
-              {searchQuery.trim() ? (
-                <div className="flex h-7 items-center gap-1.5 px-2 text-[11px] font-medium text-sidebar-foreground/55">
-                  <Search className="h-3.5 w-3.5 shrink-0" />
-                  <span>搜索结果</span>
-                  <span className="tabular-nums">({shelfNodes.length})</span>
-                </div>
-              ) : sessionShelf !== 'chat' ? (
-                <div className="flex h-8 items-center gap-1.5 px-2 text-[11px] font-medium text-sidebar-foreground/60">
-                  {React.createElement(activeShelfIcon, { className: 'h-3.5 w-3.5 shrink-0' })}
-                  <span className="truncate">{activeShelfLabel}</span>
-                  <span className="tabular-nums">({activeGroup?.sessions.length || 0})</span>
-                  {sessionShelf === 'project' && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      className="ml-auto h-7 w-7 rounded-md"
-                      aria-label="项目管理"
-                      title="项目管理"
-                      onClick={() => onChangeView('projects')}
-                    >
-                      <Settings className="h-3.5 w-3.5" />
-                    </Button>
-                  )}
-                </div>
-              ) : null}
-
-              {sessionShelf === 'project' && !searchQuery.trim() ? (
+              {showProjectTree ? (
                 projectTrees.map((project) => {
                   const isCollapsed = Boolean(collapsedProjects[project.id]);
                   return (
@@ -717,10 +738,10 @@ export function AppSidebar({
                   );
                 })
               ) : (
-                <div className="space-y-0.5">{shelfNodes.map((node) => renderSession(node.session))}</div>
+                <div className="space-y-0.5">{visibleSessions.map(renderSession)}</div>
               )}
 
-              {orderedSessions.length === 0 && sessionListState === 'ready' && (
+              {visibleSessions.length === 0 && sessionListState === 'ready' && (
                 <div className="rounded-lg border border-dashed border-sidebar-border px-3 py-4 text-center text-xs text-sidebar-foreground/55">
                   {searchQuery.trim() ? (
                     <div className="space-y-2">
@@ -728,7 +749,7 @@ export function AppSidebar({
                       <button type="button" className="text-primary hover:underline" onClick={() => onSearchChange("")}>清除搜索</button>
                     </div>
                   ) : (
-                    sessionShelf === 'chat' ? '还没有历史会话' : `暂无${activeShelfLabel}`
+                    ordered.length ? '暂无最近会话' : '还没有历史会话'
                   )}
                 </div>
               )}
@@ -738,39 +759,6 @@ export function AppSidebar({
       </ScrollArea>
 
       <div className={cn("border-t border-sidebar-border py-2.5", collapsed ? "px-2" : "px-3")}>
-        {showShelfNavigation && <div className="border-b border-sidebar-border/80 pb-2">
-          <div className={cn("grid gap-0.5", collapsed ? "grid-cols-1 justify-items-center" : "grid-cols-4")}>
-            {shelfItems.map((item) => {
-              const ShelfIcon = item.icon;
-              const selected = sessionShelf === item.id && activeView === 'chat';
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-label={item.label}
-                  title={`${item.label}${item.count > 0 ? ` · ${item.count}` : ''}`}
-                  onClick={() => {
-                    setSessionShelf(item.id);
-                    if (activeView !== 'chat') onChangeView('chat');
-                  }}
-                  className={cn(
-                    "relative flex h-7 items-center justify-center rounded-lg border border-sidebar-border/60 bg-sidebar-accent/25 text-sidebar-foreground/70 shadow-sm transition-colors hover:border-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground",
-                    collapsed ? "w-8" : "w-full",
-                    selected && "border-primary/35 bg-primary/10 text-primary",
-                  )}
-                >
-                  <ShelfIcon className="h-4 w-4" />
-                  {item.count > 0 && (
-                    <span className="pointer-events-none absolute right-1 top-0.5 min-w-3.5 rounded-full bg-sidebar-border/80 px-0.5 text-center text-[9px] font-medium leading-3 text-sidebar-foreground/75">
-                      {item.count > 99 ? '99+' : item.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>}
-        <div className={cn(showShelfNavigation && "mt-2")}>
           {typeof window !== 'undefined' && window.mossWeb ? (
             <div id="moss-web-account-slot" data-collapsed={collapsed}>{webAccountMenu}</div>
           ) : (
@@ -800,7 +788,6 @@ export function AppSidebar({
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-        </div>
         {downloadsOpen && <ClientDownloads androidOnly openDownload={window.agentDesktop.shell.openExternal} onClose={() => {
           setDownloadsOpen(false);
           accountTrigger.current?.focus();

@@ -19,11 +19,11 @@ describe('sidebar session groups', () => {
     ];
     expect(getSidebarActiveSessionId(sessions, 'nested')).toBe('main');
     expect(getSidebarActiveSessionId(sessions, 'cron')).toBe('cron');
-    expect(groupSidebarSessions(sessions).find(group => group.id === 'cron')?.sessions.map(session => session.id)).toEqual(['cron']);
+    expect(groupSidebarSessions(sessions).groups.find(group => group.id === 'cron')?.sessions.map(session => session.id)).toEqual(['cron']);
   });
 
   it('separates App, collaborative mail, normal, cron, and project sessions', () => {
-    const groups = groupSidebarSessions([
+    const { groups } = groupSidebarSessions([
       { id: 'app', originChannel: 'app:example.chat' },
       { id: 'mail', sessionKind: 'agent-mail' as const, originChannel: 'agent-mail' as const },
       { id: 'normal' },
@@ -33,16 +33,16 @@ describe('sidebar session groups', () => {
     ]);
 
     expect(groups.map((group) => [group.id, group.sessions.map((session) => session.id)])).toEqual([
-      ['apps', ['app', 'mail']],
       ['chat', ['normal']],
-      ['cron', ['cron', 'project-cron']],
       ['project', ['project']],
+      ['apps', ['app', 'mail']],
+      ['cron', ['cron', 'project-cron']],
     ]);
     expect(groups.find((group) => group.id === 'apps')?.label).toBe('功能会话');
   });
 
   it('keeps pinned sessions first within their own group', () => {
-    const groups = groupSidebarSessions([
+    const { groups } = groupSidebarSessions([
       { id: 'recent' },
       { id: 'pinned', isPinned: true },
       { id: 'cron-recent', sessionKind: 'cron' as const },
@@ -53,8 +53,23 @@ describe('sidebar session groups', () => {
     expect(groups[1].sessions.map((session) => session.id)).toEqual(['cron-pinned', 'cron-recent']);
   });
 
-  it('orders each shelf by most recently updated while preserving pin priority', () => {
-    const groups = groupSidebarSessions([
+  it('merges chats and projects by update time with pins from all categories first', () => {
+    const { recent, ordered } = groupSidebarSessions([
+      { id: 'older', updatedAt: 1 },
+      { id: 'app', updatedAt: 50, originChannel: 'app:report' },
+      { id: 'project', updatedAt: 2, projectId: 'p' },
+      { id: 'cron', updatedAt: 40, sessionKind: 'cron' as const, projectId: 'p' },
+      { id: 'pin-cron', updatedAt: 1, isPinned: true, sessionKind: 'cron' as const, parentSessionId: 'older' },
+      { id: 'pin-project', updatedAt: 2, isPinned: true, projectId: 'p' },
+      { id: 'pin-app', updatedAt: 3, isPinned: true, originChannel: 'app:report' },
+      { id: 'newer', updatedAt: 30 },
+    ]);
+    expect(recent.map(session => session.id)).toEqual(['pin-app', 'pin-project', 'pin-cron', 'newer', 'project', 'older']);
+    expect(ordered.map(session => session.id)).toEqual(['pin-app', 'pin-project', 'pin-cron', 'app', 'cron', 'newer', 'project', 'older']);
+  });
+
+  it('orders each group by most recently updated while preserving pin priority', () => {
+    const { groups } = groupSidebarSessions([
       { id: 'old', updatedAt: 10 },
       { id: 'new', updatedAt: 30 },
       { id: 'middle', updatedAt: 20 },
@@ -118,7 +133,7 @@ describe('sidebar session groups', () => {
   });
 
   it('classifies a child using its root session group', () => {
-    const groups = groupSidebarSessions([
+    const { groups } = groupSidebarSessions([
       { id: 'cron-root', sessionKind: 'cron' as const },
       { id: 'cron-child', parentSessionId: 'cron-root', isSubAgent: true },
       { id: 'app-root', originChannel: 'app:example.chat' },

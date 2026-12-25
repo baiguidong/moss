@@ -82,52 +82,34 @@ export function groupSessionNodes<T extends GroupableSession>(sessions: T[]): Se
   }));
 }
 
-export function groupSidebarSessions<T extends GroupableSession>(sessions: T[]): SessionGroup<T>[] {
+function getSessionGroupId(session: GroupableSession): SessionGroupId {
+  if (session.sessionKind === 'cron') return 'cron';
+  if (session.sessionKind === 'agent-mail' || isAppSession(session)) return 'apps';
+  return session.projectId ? 'project' : 'chat';
+}
+
+export function groupSidebarSessions<T extends GroupableSession>(sessions: T[]) {
   const sessionsById = new Map(sessions.map((session) => [session.id, session]));
-  const groupSession = (session: T) => getGroupingSession(session, sessionsById);
-  return [
-    {
-      id: 'apps' as const,
-      label: '功能会话',
-      sessions: prioritizePinned(sessions.filter(
-        (session) => {
-          const root = groupSession(session);
-          return root.sessionKind !== 'cron' && (root.sessionKind === 'agent-mail' || isAppSession(root));
-        },
-      )),
-    },
-    {
-      id: 'chat' as const,
-      label: '普通会话',
-      sessions: prioritizePinned(sessions.filter(
-        (session) => {
-          const root = groupSession(session);
-          return root.sessionKind !== 'cron' && root.sessionKind !== 'agent-mail' && !isAppSession(root) && !root.projectId;
-        },
-      )),
-    },
-    {
-      id: 'cron' as const,
-      label: '定时任务',
-      sessions: prioritizePinned(sessions.filter((session) => groupSession(session).sessionKind === 'cron')),
-    },
-    {
-      id: 'project' as const,
-      label: '项目',
-      sessions: prioritizePinned(sessions.filter(
-        (session) => {
-          const root = groupSession(session);
-          return root.sessionKind !== 'cron' && root.sessionKind !== 'agent-mail' && !isAppSession(root) && Boolean(root.projectId);
-        },
-      )),
-    },
-  ].filter((group) => group.sessions.length > 0);
+  const ordered = prioritizePinned(sessions);
+  const recent: T[] = [];
+  const groups: Record<SessionGroupId, SessionGroup<T>> = {
+    chat: { id: 'chat', label: '普通会话', sessions: [] },
+    project: { id: 'project', label: '项目会话', sessions: [] },
+    apps: { id: 'apps', label: '功能会话', sessions: [] },
+    cron: { id: 'cron', label: '定时任务', sessions: [] },
+  };
+  for (const session of ordered) {
+    const id = getSessionGroupId(getGroupingSession(session, sessionsById));
+    groups[id].sessions.push(session);
+    if (session.isPinned || id === 'chat' || id === 'project') recent.push(session);
+  }
+  return { ordered, recent, groups: Object.values(groups).filter((group) => group.sessions.length > 0) };
 }
 
 export function groupProjectSessionTrees<T extends GroupableSession>(sessions: T[]): ProjectSessionTree<T>[] {
   const grouped = new Map<string, T[]>();
   for (const session of sessions) {
-    if (session.sessionKind === 'cron' || session.sessionKind === 'agent-mail' || isAppSession(session) || !session.projectId) continue;
+    if (!session.projectId || getSessionGroupId(session) !== 'project') continue;
     grouped.set(session.projectId, [...(grouped.get(session.projectId) || []), session]);
   }
   return Array.from(grouped.entries()).map(([projectId, entries]) => {

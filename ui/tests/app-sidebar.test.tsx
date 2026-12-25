@@ -89,7 +89,7 @@ describe('app sidebar more menu', () => {
     expect(collapsed).not.toContain('Apps<span');
   });
 
-  test('keeps fixed top navigation and a compact category shelf', () => {
+  test('keeps fixed top navigation and moves filtering into the recent sessions heading', () => {
     const html = renderSidebar({
       agentMailEnabled: true,
       sessions: [
@@ -100,10 +100,11 @@ describe('app sidebar more menu', () => {
       ],
     });
     expect(html).toContain('title="更多"');
-    expect(html).toContain('aria-label="定时任务"');
-    expect(html).toContain('aria-label="项目会话"');
+    expect(html).toContain('aria-label="筛选会话，当前为最近会话"');
+    expect(html).not.toMatch(/<button[^>]+aria-label="(普通会话|项目会话|定时任务|功能会话)"/);
+    expect(renderSidebar({ sessions: [{ id: 'only', title: '普通' }] })).not.toContain('筛选会话');
     const empty = renderSidebar();
-    expect(empty).not.toContain('aria-label="普通会话"');
+    expect(empty).not.toContain('筛选会话');
     expect(empty).not.toContain('aria-label="功能会话"');
     expect(empty).not.toContain('aria-label="定时任务"');
     expect(empty).not.toContain('aria-label="项目会话"');
@@ -114,7 +115,7 @@ describe('app sidebar more menu', () => {
         { id: 'app', title: '功能', preview: '', time: '', workspaceLabel: '', busy: false, originChannel: 'app:test' },
       ],
     });
-    expect(collapsed).not.toContain('aria-label="普通会话"');
+    expect(collapsed).not.toContain('筛选会话');
     expect(collapsed).not.toContain('aria-label="功能会话"');
     expect(html).not.toContain('title="资料库"');
     expect(html).not.toContain('title="协作邮箱"');
@@ -144,7 +145,7 @@ describe('app sidebar more menu', () => {
     expect(renderSidebar({
       agentMailEnabled: true,
       sessions: [mailSession],
-    })).toContain('aria-label="功能会话"');
+    })).toContain('aria-label="筛选会话，当前为最近会话"');
     expect(renderSidebar({
       agentMailEnabled: true,
       sessions: [mailSession],
@@ -261,11 +262,7 @@ describe('app sidebar child sessions', () => {
     for (const projectId of [null, 'project-1']) {
       for (const searchQuery of ['', '会话']) {
         const html = renderSidebar({ sessions: sessions.map(session => ({ ...session, projectId })), searchQuery, activeSessionId: 'child-session' });
-        if (projectId === 'project-1' && !searchQuery) {
-          expect(html).not.toContain('主会话');
-        } else {
-          expect(html).toContain('主会话');
-        }
+        expect(html).toContain('主会话');
         expect(html).not.toContain('展开“主会话”的 1 个子会话');
         expect(html).not.toContain('子会话标题');
       }
@@ -317,7 +314,7 @@ describe('app sidebar session controls', () => {
     expect(collapsedHtml).not.toContain('title="展开侧栏"');
   });
 
-  test('shows pinned sessions in a dedicated area before the regular groups', () => {
+  test('shows pinned sessions before other recent sessions', () => {
     const html = renderSidebar({
       sessions: [
         { ...localSession, id: 'recent-session', title: '普通会话标题' },
@@ -328,24 +325,39 @@ describe('app sidebar session controls', () => {
     expect(html.indexOf('置顶会话标题')).toBeLessThan(html.indexOf('普通会话标题'));
   });
 
-  test('shows ordinary sessions by default and keeps other shelves out of the list', () => {
-    const html = renderSidebar({
-      sessions: [
-        { ...localSession, id: 'normal', title: '普通标题', updatedAt: 30 },
-        { ...localSession, id: 'app', title: 'App 标题', originChannel: 'app:example' },
-        { ...localSession, id: 'cron', title: '定时标题', sessionKind: 'cron' },
-        { ...localSession, id: 'project', title: '项目标题', projectId: 'project-1' },
-      ],
-    });
+  test('interleaves project and ordinary sessions by time in both sidebar widths', () => {
+    const sessions = [
+      { ...localSession, id: 'normal', title: '普通标题', updatedAt: 30 },
+      { ...localSession, id: 'app', title: 'App 标题', originChannel: 'app:example', updatedAt: 50 },
+      { ...localSession, id: 'cron', title: '定时标题', sessionKind: 'cron', updatedAt: 60 },
+      { ...localSession, id: 'project', title: '项目标题', projectId: 'project-1', projectName: '研发', updatedAt: 40 },
+    ];
+    for (const collapsed of [false, true]) {
+      const html = renderSidebar({ sessions, collapsed });
+      expect(html).toContain('普通标题');
+      expect(html).toContain('项目标题');
+      expect(html.indexOf('项目标题')).toBeLessThan(html.indexOf('普通标题'));
+      expect(html).not.toContain('App 标题');
+      expect(html).not.toContain('定时标题');
+      if (!collapsed) {
+        expect(html).toContain('最近会话');
+        expect(html).toContain('aria-label="项目：研发"');
+        expect(html).toContain('data-project-icon=');
+      }
+    }
 
-    expect(html).toContain('会话列表');
-    expect(html).toContain('普通标题');
-    expect(html).not.toContain('App 标题');
-    expect(html).not.toContain('定时标题');
-    expect(html).not.toContain('项目标题');
-    expect(html).not.toContain('普通会话</div>');
-    expect(html).toContain('aria-label="功能会话"');
-    expect(html).toContain('aria-label="定时任务"');
-    expect(html).toContain('aria-label="项目会话"');
+    const search = renderSidebar({ sessions, searchQuery: '标题' });
+    expect(search).toContain('搜索结果');
+    expect(search).not.toContain('筛选会话');
+    for (const session of sessions) expect(search).toContain(session.title);
+  });
+
+  test('shows pinned background runs even when their source session is visible', () => {
+    const html = renderSidebar({ sessions: [
+      localSession,
+      { ...localSession, id: 'run', title: '置顶任务', sessionKind: 'cron', parentSessionId: localSession.id, isPinned: true },
+    ] });
+    expect(html).toContain('置顶任务');
+    expect(html.indexOf('置顶任务')).toBeLessThan(html.indexOf(localSession.title));
   });
 });
