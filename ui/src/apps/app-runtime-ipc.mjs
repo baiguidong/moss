@@ -18,7 +18,6 @@ export function registerAppRuntimeIpc(options) {
     getRuntime,
     emitChanged,
     emitProgress,
-    isToolCallDraftsEnabled = () => true,
     installArchivePackage,
     installArchive = installAppArchive,
     validatePackage = validateAppPackage,
@@ -291,7 +290,6 @@ export function registerAppRuntimeIpc(options) {
     if (host.currentOwner().key !== owner) throw new Error('账号已变化，请重试。')
     const key = host.storageAppId(appId);
     if (mode !== undefined) {
-      if (!isToolCallDraftsEnabled()) throw new Error('草稿箱已关闭，请先在设置中开启。');
       toolCallPolicyKey(identity);
       if (identity.kind === 'app') {
         const { tools } = await host.listContributions({ appId, kinds: ['tools'], includeUnavailable: true });

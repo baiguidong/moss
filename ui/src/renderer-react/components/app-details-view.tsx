@@ -21,13 +21,14 @@ import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 import { describeAppPermission } from '../../shared/app-capability-descriptions.mjs';
 
 /** Core details; App-owned pages open from the header in their own workspace. */
-export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, onRefresh, onAuthorize, onDelete, onIterate, onLoadVersions, onRollback, initialSettingsOpen = false }: AppManagementActions & {
+export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, onRefresh, onAuthorize, onDelete, onIterate, onLoadVersions, onRollback, focusTool, initialSettingsOpen = false }: AppManagementActions & {
   app: StoredApp;
   installedApps?: StoredApp[];
   onBack: () => void;
   onTry: (prompt?: string) => void;
   onOpenApp?: (route: string) => void;
   onRefresh: () => Promise<unknown>;
+  focusTool?: string;
   initialSettingsOpen?: boolean;
   onAuthorize?: (app: StoredApp) => ReturnType<Window['agentDesktop']['connectorApp']>;
 }) {
@@ -163,8 +164,8 @@ export function AppDetailsView({ app, installedApps, onBack, onTry, onOpenApp, o
         </AppDetailsSection>}
         {isMcp || Boolean(app.mcpServices?.length) ? <McpManagementPanel key={`${appId}/${app.currentVersion}`} app={app} unavailableReason={mcpUnavailable} settingsOpen={mcpSettingsOpen} settingsBusy={settingsBusy} settingsPanelId={sidePanelId} settingsContainer={settingsContainer}
           onOpenSettings={() => { request.current++; setSkill(null); setSettingsKind('mcp'); }} onSettingsClosed={() => setSettingsKind(null)} onSettingsBusyChange={setSettingsBusy} onRefresh={onRefresh}>
-          {tools => <AppDetailsTools app={app} mcpTools={tools} />}
-        </McpManagementPanel> : <AppDetailsTools app={app} />}
+          {tools => <AppDetailsTools app={app} focusTool={focusTool} mcpTools={tools} />}
+        </McpManagementPanel> : <AppDetailsTools app={app} focusTool={focusTool} />}
         <AppDetailsResources app={app} />
       </div>
     </div>

@@ -62,9 +62,6 @@ export const DEFAULT_DESKTOP_SETTINGS = Object.freeze({
     ...DEFAULT_MOSS_TOOL_LOADING,
   },
   shareOpenEditors: true,
-  toolCallDrafts: {
-    enabled: true,
-  },
   agentSettings: {
     disabled: ['verification'],
   },
@@ -441,19 +438,8 @@ export function normalizeDesktopSettings(input, existing = {}) {
     source.toolLoading,
     result.toolLoading || DEFAULT_DESKTOP_SETTINGS.toolLoading,
   );
-  const sourceToolCallDrafts = source.toolCallDrafts && typeof source.toolCallDrafts === 'object'
-    ? source.toolCallDrafts
-    : {};
-  const existingToolCallDrafts = result.toolCallDrafts && typeof result.toolCallDrafts === 'object'
-    ? result.toolCallDrafts
-    : {};
-  result.toolCallDrafts = {
-    enabled: typeof sourceToolCallDrafts.enabled === 'boolean'
-      ? sourceToolCallDrafts.enabled
-      : typeof existingToolCallDrafts.enabled === 'boolean'
-        ? existingToolCallDrafts.enabled
-        : DEFAULT_DESKTOP_SETTINGS.toolCallDrafts.enabled,
-  };
+  // Tool confirmation is configured per tool. Drop the legacy global override.
+  delete result.toolCallDrafts;
   result.runtimeLifecycle = normalizeRuntimeLifecycle(source.runtimeLifecycle, result.runtimeLifecycle);
   result.workspaceVersionLimits = normalizeWorkspaceVersionLimits(source.workspaceVersionLimits, result.workspaceVersionLimits);
 

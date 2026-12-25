@@ -959,7 +959,6 @@ const reviewAppToolCall = createAppToolCallReviewer({
   getRuntime: () => appRuntime,
   getMcpHost: () => appMcpHost,
   drafts: toolCallDraftService,
-  isEnabled: () => desktopSettings?.toolCallDrafts?.enabled !== false,
 });
 let agentMailPoller = null;
 let agentMailStatus = {
@@ -8751,7 +8750,6 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     getRuntime: () => appRuntime,
     getMcpHost: () => appMcpHost,
     readConnectorSkill,
-    isToolCallDraftsEnabled: () => desktopSettings?.toolCallDrafts?.enabled !== false,
     emitChanged: emitAppsChanged,
     emitProgress: emitAppInstallProgress,
     installArchivePackage: installAppPackage,

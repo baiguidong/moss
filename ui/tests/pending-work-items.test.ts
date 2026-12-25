@@ -126,6 +126,22 @@ describe('pending work aggregation', () => {
     expect(items.map(item => item.id)).toEqual(['decision:approval', 'session:session-1:waiting']);
   });
 
+  test('keeps operation history searchable without counting it as actionable work', () => {
+    const now = Date.now();
+    const items = buildPendingWorkItems({
+      now,
+      operationDrafts: ['cancelled', 'expired', 'failed', 'returned', 'succeeded', 'unknown', 'executing'].map(status => ({
+        id: status, kind: 'tool-call', status, updatedAt: now - 8 * 86400000,
+      } as any)),
+    });
+    expect(items.filter(item => item.olderOperation).map(item => item.actionRef)).toEqual([
+      'cancelled', 'expired', 'failed', 'returned', 'succeeded',
+    ]);
+    expect(items.find(item => item.actionRef === 'unknown')?.summary).toBe('结果待核实');
+    expect(countPendingWorkItems(items)).toBe(1);
+    expect(items.find(item => item.actionRef === 'executing')?.state).toBe('progress');
+  });
+
   test('exposes unresolved operation drafts as actionable work', () => {
     const now = Date.now();
     const items = buildPendingWorkItems({ operationDrafts: [{

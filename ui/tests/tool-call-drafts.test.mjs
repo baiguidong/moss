@@ -112,18 +112,32 @@ test('reviewer uses raw native identity and preserves explicit draft rule when n
   await assert.rejects(changedAccount, /变化/); assert.equal(f.calls.length, 1);
 });
 
-test('reviewer bypasses configured draft rules while the global draft box is disabled', async t => {
+test('reviewer honors a saved tool rule despite a legacy disabled switch', async t => {
   const f = await fixture(t), policies = new AppToolCallPolicyStore(path.join(f.root, 'disabled-policy.json'));
   policies.set(f.input.appId, f.input.identity, 'draft');
-  let enabled = false;
   const contribution = { id: f.input.identity.contributionId, appId: f.input.appId, title: 'Send', inputSchemaDocument: schema, toolScope: 'session' };
   const runtime = { toolCallPolicies: policies, currentOwner: () => ({ key: 'alice' }), storageAppId: id => id,
     instances: { list: () => [] }, credentials: { get: async () => ({}) },
     getInstallation: () => ({ enabled: true, activeVersion: '1', grants: [] }), requireContribution: async () => contribution };
-  const review = createAppToolCallReviewer({ getRuntime: () => runtime, getMcpHost: () => null, drafts: f.service, isEnabled: () => enabled });
+  const review = createAppToolCallReviewer({ getRuntime: () => runtime, getMcpHost: () => null, drafts: f.service, isEnabled: () => false });
   const session = { id: 'chat-1', appIds: [f.input.appId], runtimeAppToolIds: new Set([contribution.id]) };
   const event = { input: { kind: 'app', appId: f.input.appId, contributionId: contribution.id, toolName: 'send', arguments: f.input.args, schema, toolUseId: 'disabled-1' }, signal: f.controller.signal, execute: f.input.execute };
-  await review(event, session);
+  const pending = review(event, session);
+  const draft = await new Promise((resolve, reject) => {
+    let attempts = 0;
+    const poll = async () => {
+      const [record] = await f.service.list();
+      if (record) resolve(record);
+      else if (++attempts > 100) reject(new Error('missing confirmation'));
+      else setTimeout(poll, 5);
+    };
+    void poll();
+  });
+  assert.equal(f.calls.length, 0);
+  policies.set(f.input.appId, f.input.identity, 'normal');
+  await f.service.confirm({ draftId: draft.id, expectedRevision: draft.revision });
+  await pending;
   assert.equal(f.calls.length, 1);
-  assert.equal((await f.service.list()).length, 0);
+  await review(event, session);
+  assert.equal(f.calls.length, 2);
 });

@@ -193,7 +193,7 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
     id: 'basic', title: '通用', icon: Monitor,
     keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规'],
     sections: [
-      { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '草稿箱', '草稿确认', 'draft', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
+      { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
   },
   {
@@ -1530,17 +1530,6 @@ export function SettingsView({
                         <SettingsToggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"
                           onCheckedChange={enabled => updateSetting('shareOpenEditors', enabled)} />
                       </SettingsRow>}
-                      <SettingsRow
-                        title="草稿箱"
-                        description="开启后，App 或 MCP 工具可以按工具设置先生成参数草稿，等待你确认后再执行。关闭后不会拦截工具调用，工具详情中的草稿确认设置也会暂时失效；重新开启后恢复原有设置。"
-                        inline
-                      >
-                        <SettingsToggle
-                          checked={settingsDraft.toolCallDrafts?.enabled !== false}
-                          onCheckedChange={(enabled) => updateSetting('toolCallDrafts', { enabled })}
-                          label="启用草稿箱"
-                        />
-                      </SettingsRow>
                       <SettingsRow
                         title="上下文压缩策略"
                         description="主动压缩更稳定；响应式压缩会尽量使用完整上下文，仅在接口返回超限后恢复。"

@@ -51,7 +51,7 @@ function normalizeDraft(input = {}, now = Date.now()) {
     channel: text(input.channel, 120) || 'unknown',
     accountId: text(input.accountId, 240) || null,
     accountLabel: text(input.accountLabel, 240) || null,
-    title: text(input.title, 240) || '草稿箱',
+    title: text(input.title, 240) || '操作确认',
     summary: text(input.summary, 1_000) || '等待检查后执行',
     target,
     content,

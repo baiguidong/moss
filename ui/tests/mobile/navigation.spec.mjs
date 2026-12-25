@@ -90,7 +90,8 @@ test('更多功能中的内置页面都能进入并返回', async ({ mobile: pag
   await more.tap();
   const items = page.locator('[role=menuitem]:not([data-app-id])');
   const labels = await items.allTextContents();
-  expect(labels).toEqual(expect.arrayContaining(['概览', '草稿箱', '定时任务']));
+  expect(labels).toEqual(expect.arrayContaining(['概览', '定时任务']));
+  expect(labels).not.toContain('草稿箱');
   for (const [index, name] of labels.entries()) {
     await test.step(name, async () => {
       if (index) await more.tap();

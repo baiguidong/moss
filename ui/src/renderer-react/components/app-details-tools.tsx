@@ -9,34 +9,40 @@ import { toolCallPolicyKey } from '../../../../packages/app-runtime/src/tool-cal
 export type AppDetailsMcpTool = { name: string; description?: string; disabled?: boolean; server: string; serviceId?: string; instanceId?: string; status?: string };
 
 /** One tool list for native App contributions and MCP services. */
-export function AppDetailsTools({ app, mcpTools = [] }: { app: StoredApp; mcpTools?: AppDetailsMcpTool[] }) {
+export function AppDetailsTools({ app, mcpTools = [], focusTool }: { app: StoredApp; focusTool?: string; mcpTools?: AppDetailsMcpTool[] }) {
   const [query, setQuery] = React.useState('');
   const appId = app.id || app.name;
   const [policies, setPolicies] = React.useState<Record<string, 'draft'>>({});
   const [ready, setReady] = React.useState(false);
   const [saving, setSaving] = React.useState<string | null>(null);
   const [error, setError] = React.useState('');
-  const [draftsEnabled, setDraftsEnabled] = React.useState(true);
+  const [onlyConfigured, setOnlyConfigured] = React.useState(false);
+  const [retry, setRetry] = React.useState(0);
+  const generation = React.useRef(0);
+  const target = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
-    const desktop = window.agentDesktop as any;
-    const apply = (settings: any) => setDraftsEnabled(settings?.toolCallDrafts?.enabled !== false);
-    const request = desktop.getSettings?.();
-    if (request?.then) void request.then(apply).catch(() => {});
-    const off = desktop.onSettingsChanged?.(apply);
-    return () => off?.();
-  }, []);
+    const id = ++generation.current;
+    setReady(false); setError(''); setPolicies({}); setSaving(null);
+    void window.agentDesktop.appToolCallPolicies({ appId }).then(value => {
+      if (generation.current === id) { setPolicies(value); setReady(true); }
+    }).catch(cause => { if (generation.current === id) setError(String(cause?.message || cause)); });
+    return () => { generation.current++; };
+  }, [appId, retry]);
   React.useEffect(() => {
-    let active = true; setReady(false); setError(''); setPolicies({});
-    void window.agentDesktop.appToolCallPolicies({ appId }).then(value => { if (active) { setPolicies(value); setReady(true); } })
-      .catch(cause => { if (active) setError(String(cause?.message || cause)); });
-    return () => { active = false; };
-  }, [appId]);
+    if (focusTool && ready && target.current) {
+      target.current.scrollIntoView({ block: 'center' });
+      target.current.querySelector('select')?.focus({ preventScroll: true });
+    }
+  }, [focusTool, ready, mcpTools.length]);
   const change = async (identity: NonNullable<Parameters<typeof window.agentDesktop.appToolCallPolicies>[0]['identity']>, mode: 'normal' | 'draft') => {
-    if (!draftsEnabled) return;
+    const id = generation.current;
     setSaving(toolCallPolicyKey(identity)); setError('');
-    try { setPolicies(await window.agentDesktop.appToolCallPolicies({ appId, identity, mode })); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); }
-    finally { setSaving(null); }
+    try {
+      const value = await window.agentDesktop.appToolCallPolicies({ appId, identity, mode });
+      if (generation.current === id) setPolicies(value);
+    } catch (cause) {
+      if (generation.current === id) setError(cause instanceof Error ? cause.message : String(cause));
+    } finally { if (generation.current === id) setSaving(null); }
   };
   const appTitle = app.displayName || app.title || app.name;
   const effects = { read: '只读', write: '写入', destructive: '破坏性操作' };
@@ -53,20 +59,29 @@ export function AppDetailsTools({ app, mcpTools = [] }: { app: StoredApp; mcpToo
       description: tool.description, kind: 'MCP', effect: '', source: `${appTitle} · ${tool.server}`,
       status: !app.enabled ? 'App 已停用' : tool.disabled ? '已排除' : tool.status || '可用',
     })),
-  ];
-  if (!tools.length) return null;
-  const matches = tools.filter(tool => `${tool.name} ${tool.title} ${tool.description} ${tool.source}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  ].map(tool => {
+    const { identity } = tool;
+    const key = identity.kind === 'mcp' && (!identity.instanceId || !identity.serviceId) ? '' : toolCallPolicyKey(identity);
+    return { ...tool, policyKey: key, configured: !!key && policies[key] === 'draft' };
+  });
+  if (!tools.length && !focusTool) return null;
+  const matches = tools.filter(tool => (!onlyConfigured || tool.configured) && `${tool.name} ${tool.title} ${tool.description} ${tool.source}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   return <AppDetailsSection title="工具" count={tools.length}>
-    <p className="mt-3 text-xs leading-5 text-muted-foreground">设为草稿确认后，会话中的调用会先等待你核对参数，再执行。正常调用沿用现有权限设置。</p>
-    {!draftsEnabled && <p role="status" className="mt-2 text-xs text-amber-600 dark:text-amber-400">草稿箱已关闭，工具调用按正常方式执行；开启后可配置草稿确认。</p>}
-    {error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}
-    <label className="my-4 flex items-center gap-2 rounded-md border bg-background px-3 py-2">
+    {error && <p role="alert" className="mt-2 text-xs text-destructive">{error} <button className="underline" onClick={() => setRetry(value => value + 1)}>重新读取</button></p>}
+    {focusTool && ready && !tools.some(tool => tool.policyKey === focusTool) && <p role="status" className="mt-2 text-xs text-muted-foreground">当前列表中未找到该工具</p>}
+    <div className="my-4 flex flex-wrap items-center gap-3">
+    <label className="min-w-36 flex flex-1 items-center gap-2 rounded-md border bg-background px-3 py-2">
       <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
       <input aria-label="搜索工具" placeholder="查找工具" className="min-w-0 flex-1 bg-transparent text-sm outline-none" value={query} onChange={event => setQuery(event.target.value)} />
     </label>
+    <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <input type="checkbox" checked={onlyConfigured} onChange={event => setOnlyConfigured(event.target.checked)} />
+      仅看已配置{ready && ' (' + tools.filter(tool => tool.configured).length + ')'}
+    </label>
+    </div>
     <div className={APP_DETAILS_LIST_CLASS}>
-      {matches.map(tool => <article key={tool.key} data-app-tool={tool.name} data-mcp-tool={tool.kind === 'MCP' ? '' : undefined} className={APP_DETAILS_ROW_CLASS}>
-        <div className="min-w-0 flex-1">
+      {matches.map(tool => <article key={tool.key} ref={focusTool && focusTool === tool.policyKey ? target : undefined} data-app-tool={tool.name} data-mcp-tool={tool.kind === 'MCP' ? '' : undefined} className={APP_DETAILS_ROW_CLASS + " flex-wrap"}>
+        <div className="min-w-[min(100%,12rem)] flex-1">
           <h3 className="truncate font-medium leading-6" title={tool.title && tool.title !== tool.name ? `${tool.name} ｜ ${tool.title}` : tool.name}>
             <code className="text-[13px]">{tool.name}</code>
             {tool.title && tool.title !== tool.name && <><span aria-hidden="true" className="mx-2 font-normal text-muted-foreground/60">｜</span><span className="font-normal text-muted-foreground">{tool.title}</span></>}
@@ -77,10 +92,11 @@ export function AppDetailsTools({ app, mcpTools = [] }: { app: StoredApp; mcpToo
         <div className="flex shrink-0 flex-col items-end gap-2">
           <span className="text-xs leading-6 text-muted-foreground">{tool.status}</span>
           <select aria-label={`${tool.name} 调用方式`} className="h-8 max-w-32 rounded-md border border-input bg-background px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring"
-            disabled={!draftsEnabled || !ready || saving !== null || (tool.identity.kind === 'mcp' && (!tool.identity.instanceId || !tool.identity.serviceId))}
-            value={!draftsEnabled || (tool.identity.kind === 'mcp' && (!tool.identity.instanceId || !tool.identity.serviceId)) ? 'normal' : policies[toolCallPolicyKey(tool.identity)] || 'normal'}
+            disabled={!ready || saving !== null || !tool.policyKey}
+            value={!ready || !tool.policyKey ? '' : tool.configured ? 'draft' : 'normal'}
             onChange={event => void change(tool.identity, event.target.value as 'normal' | 'draft')}>
-            <option value="normal">正常调用</option><option value="draft">草稿确认</option>
+            {(!ready || !tool.policyKey) && <option value="">{!tool.policyKey ? '服务信息不完整' : error ? '读取失败' : '读取中…'}</option>}
+            <option value="normal">正常调用</option><option value="draft">执行前确认</option>
           </select>
         </div>
       </article>)}

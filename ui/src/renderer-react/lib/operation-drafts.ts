@@ -2,7 +2,7 @@ export type OperationDraftStatus = 'draft' | 'ready' | 'executing' | 'succeeded'
 
 export type OperationDraft = {
   kind?: 'tool-call';
-  toolCall?: { kind: 'app' | 'mcp'; contributionId?: string; server?: string; instanceId?: string; toolName?: string; sourceRevision: string; toolUseId: string; sessionId: string; schema: Record<string, any>; arguments: Record<string, unknown> };
+  toolCall?: { kind: 'app' | 'mcp'; contributionId?: string; server?: string; serviceId?: string; instanceId?: string; toolName?: string; sourceRevision: string; toolUseId: string; sessionId: string; schema: Record<string, any>; arguments: Record<string, unknown> };
   id: string;
   draftId: string;
   appId: string;
@@ -36,9 +36,9 @@ export type OperationDraft = {
 export type OperationDraftPatch = Partial<Pick<OperationDraft, 'title' | 'summary' | 'accountId' | 'accountLabel' | 'target' | 'content' | 'attachments' | 'baseVersion' | 'metadata'>> & { arguments?: Record<string, unknown> };
 
 export function operationDraftNeedsAction(draft: OperationDraft): boolean {
-  return ['draft', 'ready', 'failed', 'unknown'].includes(draft.status);
+  return ['draft', 'ready', 'unknown'].includes(draft.status) || (draft.status === 'failed' && draft.kind !== 'tool-call');
 }
 
 export function operationDraftStateLabel(status: OperationDraftStatus): string {
-  return ({ draft: '待检查', ready: '可执行', executing: '执行中', succeeded: '已完成', returned: '工具已返回', failed: '执行失败', unknown: '结果待核实', cancelled: '已取消', expired: '已过期' } as Record<OperationDraftStatus, string>)[status];
+  return ({ draft: '等待确认', ready: '可执行', executing: '执行中', succeeded: '执行成功', returned: '工具已返回', failed: '执行失败', unknown: '结果待核实', cancelled: '已取消', expired: '已过期' } as Record<OperationDraftStatus, string>)[status];
 }

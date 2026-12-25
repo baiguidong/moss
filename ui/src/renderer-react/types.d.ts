@@ -866,9 +866,6 @@ export type DesktopSettings = {
   };
   toolLoading: Record<string, 'always' | 'deferred'>;
   shareOpenEditors?: boolean;
-  toolCallDrafts?: {
-    enabled: boolean;
-  };
   runtimeLifecycle?: import('../runtime-lifecycle-settings.mjs').RuntimeLifecycleSettings;
   workspaceVersionLimits?: { maxFiles: number; maxTotalMB: number };
   agentSettings?: {

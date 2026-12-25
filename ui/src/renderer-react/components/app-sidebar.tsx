@@ -34,7 +34,6 @@ import {
   GitFork,
   LogOut,
   Inbox,
-  FilePenLine,
   Info,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -87,7 +86,7 @@ export interface SidebarSession {
 
 export type MainView = "chat" | "browser" | "pending" | "drafts" | "projects" | "overview" | "mail" | "common" | "skills" | "experts" | "connectors" | "apps" | "enterprise-apps" | "settings" | "about" | "cron" | "embedded-app" | "app-info";
 
-export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron" | "drafts">;
+export type SidebarMoreView = Extract<MainView, "overview" | "mail" | "cron">;
 type SessionFilter = 'recent' | SessionGroupId;
 
 export function getSidebarMoreViews({
@@ -97,7 +96,6 @@ export function getSidebarMoreViews({
 }): SidebarMoreView[] {
   return [
     "overview",
-    "drafts",
     ...(agentMailEnabled ? ["mail" as const] : []),
     "cron",
   ];
@@ -124,7 +122,6 @@ const SIDEBAR_MORE_VIEW_CONFIG: Record<SidebarMoreView, { label: string; icon: t
   overview: { label: "概览", icon: ChartNoAxesCombined },
   mail: { label: "协作邮箱", icon: Mail },
   cron: { label: "定时任务", icon: AlarmClock },
-  drafts: { label: "草稿箱", icon: FilePenLine },
 };
 
 // Radix navigates a linear menu. Follow the rendered rows when the menu expands.

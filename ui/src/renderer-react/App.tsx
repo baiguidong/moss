@@ -26,7 +26,7 @@ import { AppsPanel, type AppListPosition } from '@/components/apps-panel';
 import { authorizeAppConnector } from '@/lib/connector-auth-flow';
 import { appPageUnavailableReason, getAppPrimaryEntry, getAppSettingsEntries, isAppSharedSettingsRoute } from '@/lib/app-navigation';
 import { CronView } from '@/components/cron-view';
-import { OperationDraftPanel } from '@/components/operation-draft-panel';
+import { toolCallPolicyKey } from '../../../packages/app-runtime/src/tool-call-policy/identity.mjs';
 import { OverviewView } from '@/components/overview-view';
 import { AgentMailView } from '@/components/agent-mail-view';
 import { ChatArea } from '@/components/chat-area';
@@ -387,7 +387,8 @@ export default function App() {
   const permissionNoticeTimerRef = React.useRef<number | null>(null);
   const [appNotifications, setAppNotifications] = React.useState<AppNotification[]>([]);
   const [operationDrafts, setOperationDrafts] = React.useState<OperationDraft[]>([]);
-  const [selectedOperationDraftId, setSelectedOperationDraftId] = React.useState<string | null>(null);
+  const [operationError, setOperationError] = React.useState('');
+  const [focusTool, setFocusTool] = React.useState<string>();
   const mobile = document.documentElement.classList.contains('moss-mobile');
   const webToolbar = Boolean(window.mossWeb) && !window.mossDesktopShell?.getPresentation && !mobile;
   const [viewportWidth, setViewportWidth] = React.useState(() => window.innerWidth);
@@ -533,13 +534,6 @@ export default function App() {
     setLayout(previous => ({ ...previous, leftWidth: clamp(previous.leftWidth, sidebarWidth.min, MAX_SIDEBAR_WIDTH) }));
   }, [effectiveLeftCollapsed, sidebarWidth.min]);
 
-  React.useEffect(() => {
-    let active = true;
-    const refresh = () => { void window.agentDesktop.operationDrafts.list().then(value => { if (active) setOperationDrafts(value); }).catch(() => {}); };
-    refresh();
-    const off = window.agentDesktop.operationDrafts.onChanged(refresh);
-    return () => { active = false; off(); };
-  }, []);
   const [browserSessionId, setBrowserSessionId] = React.useState<string | null>(null);
   const browserReturnView = React.useRef<MainView>('chat');
   React.useLayoutEffect(() => {
@@ -566,6 +560,9 @@ export default function App() {
   const [homeWorkspaceChoice, setHomeWorkspaceChoice] = React.useState<string | null>();
   const appDraftWorkspace = homeWorkspaceChoice ?? undefined;
   const [embeddedAppName, setEmbeddedAppName] = React.useState('');
+  React.useEffect(() => {
+    if (activeView !== 'app-info') setFocusTool(undefined);
+  }, [activeView]);
   const [appInfoName, setAppInfoName] = React.useState('');
   const [appInfoSettings, setAppInfoSettings] = React.useState(false);
   const [embeddedAppRoute, setEmbeddedAppRoute] = React.useState('');
@@ -739,6 +736,25 @@ export default function App() {
   const layoutRef = React.useRef(layout);
   const toolScope = JSON.stringify([accountMode, window.mossWeb?.identity?.hostId || desktopSettings?.enterpriseAccountServerUrl,
     window.mossWeb?.identity?.userId || (hostSignedIn && (desktopSettings?.enterpriseAccountUserEmail || desktopSettings?.enterpriseAccountUserName)) || 'local']);
+  React.useEffect(() => {
+    let request = 0;
+    const api = window.agentDesktop.operationDrafts;
+    setOperationDrafts([]);
+    setOperationError('');
+    const refresh = async () => {
+      const current = ++request;
+      try {
+        const value = await api.list();
+        if (current === request) { setOperationDrafts(value); setOperationError(''); }
+      } catch (cause) {
+        if (current === request) setOperationError(cleanIpcErrorMessage(String(cause)));
+      }
+    };
+    void refresh();
+    const off = api.onChanged(refresh);
+    const timer = window.setInterval(refresh, 30_000);
+    return () => { request++; off(); window.clearInterval(timer); };
+  }, [toolScope]);
   const toolPreferences = useToolPreferences(toolScope);
   const toolsState = useAuxiliaryViews(toolScope, activeSessionId);
   const [toolTarget, setToolTarget] = React.useState<HTMLDivElement | null>(null);
@@ -2041,10 +2057,6 @@ export default function App() {
         });
       }
       await openSession(item.sessionId);
-    }
-    if (item.source === 'operation' && item.actionRef && !item.sessionId) {
-      setSelectedOperationDraftId(item.actionRef);
-      setActiveView('drafts');
     }
     if (item.notificationId) {
       void window.agentDesktop.notifications.markRead(item.notificationId);
@@ -3534,7 +3546,7 @@ export default function App() {
   const mobileViewTitles: Record<MainView, string> = {
     chat: '新会话', projects: '项目', common: '插件', settings: '设置', about: '关于',
     skills: '技能', experts: '专家', connectors: '连接器', apps: 'App', 'enterprise-apps': '企业 App',
-    overview: '概览', drafts: '草稿箱', cron: '定时任务', mail: '协作邮箱', pending: '待处理',
+    overview: '概览', drafts: '待处理', cron: '定时任务', mail: '协作邮箱', pending: '待处理',
     'embedded-app': apps.find(app => app.name === embeddedAppName)?.displayName || 'App',
     'app-info': 'App 详情', browser: '浏览器',
   };
@@ -3924,7 +3936,7 @@ export default function App() {
           ) : null}
           {activeView === 'app-info' ? (() => {
             const app = apps.find(item => item.name === appInfoName);
-            return app ? <AppDetailsView key={`${app.name}:${appInfoSettings}`} app={app} installedApps={apps} onRefresh={refreshApps} onAuthorize={handleAuthorizeApp} initialSettingsOpen={appInfoSettings}
+            return app ? <AppDetailsView key={`${toolScope}:${app.name}:${appInfoSettings}`} focusTool={focusTool} app={app} installedApps={apps} onRefresh={refreshApps} onAuthorize={handleAuthorizeApp} initialSettingsOpen={appInfoSettings}
               onDelete={handleDeleteApp} onIterate={handleIterateExistingApp} onLoadVersions={loadAppVersions} onRollback={handleRollbackApp}
               onOpenApp={route => handleOpenEmbeddedApp(app.name, route)}
               onBack={() => {
@@ -3938,8 +3950,20 @@ export default function App() {
                 setActiveView('chat');
                 if (prompt) setInput(previous => previous.trim() ? `${previous}\n\n${prompt}` : prompt);
               }} /> : null;
-          })() : activeView === 'embedded-app' ? null : activeView === 'pending' ? (
-            <PendingWorkPanel items={pendingWorkItems} unread={unreadMessages} messages={renderNotificationCenter(true)}
+          })() : activeView === 'embedded-app' ? null : activeView === 'pending' || activeView === 'drafts' ? (
+            <PendingWorkPanel key={toolScope + activeView} operationsOnly={activeView === 'drafts'} loadError={operationError}
+              onToolSettings={draft => {
+                const app = apps.find(item => (item.id || item.name) === draft.appId);
+                if (!app || !draft.toolCall) return showPermissionNotice('该工具所属的应用不可用。', 'error', 5000);
+                try {
+                  setFocusTool(toolCallPolicyKey(draft.toolCall));
+                  appDetailsReturnView.current = activeView;
+                  void handleLaunchApp(app.name);
+                } catch {
+                  showPermissionNotice('工具信息不完整。', 'error', 5000);
+                }
+              }}
+              items={pendingWorkItems} unread={unreadMessages} messages={renderNotificationCenter(true)}
               onOpen={(item) => { void handleOpenPendingWork(item); }} />
           ) : activeView === 'chat' ? (
             activeSessionId ? (
@@ -4145,8 +4169,6 @@ export default function App() {
             <OverviewView />
           ) : activeView === 'cron' ? (
             <CronView onOpenSession={handleSelectSession} enterpriseEnabled={false} />
-          ) : activeView === 'drafts' ? (
-            <OperationDraftPanel selectedDraftId={selectedOperationDraftId} />
           ) : activeView === 'mail' && agentMailEnabled ? (
             <AgentMailView
               enabled={agentMailEnabled}

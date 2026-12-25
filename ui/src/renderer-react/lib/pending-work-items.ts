@@ -1,6 +1,6 @@
 import type { AppNotification } from './app-notifications';
 import type { AskUserQuestionRequest, SessionSummary } from '../types';
-import type { OperationDraft } from './operation-drafts';
+import { operationDraftNeedsAction, operationDraftStateLabel, type OperationDraft } from './operation-drafts';
 import { sessionFilterStatus } from './session-status-filter';
 
 export type PendingWorkState = 'attention' | 'review' | 'progress' | 'done';
@@ -17,6 +17,8 @@ export type PendingWorkItem = {
   createdAt: number;
   actionRef?: string;
   notificationId?: string;
+  operation?: OperationDraft;
+  olderOperation?: boolean;
 };
 
 export type PendingWorkInput = {
@@ -131,18 +133,21 @@ export function buildPendingWorkItems({
   }
 
   for (const draft of operationDrafts) {
-    if (!draft?.id || ['cancelled', 'expired'].includes(draft.status)) continue;
-    const state = draft.status === 'executing' ? 'progress' : ['succeeded', 'returned'].includes(draft.status) ? 'done' : draft.status === 'unknown' ? 'review' : 'attention';
-    if (state === 'done' && now - draft.updatedAt > draftDoneWindowMs) continue;
+    if (!draft?.id) continue;
+    const state = draft.status === 'executing' ? 'progress'
+      : draft.status === 'unknown' ? 'review'
+      : operationDraftNeedsAction(draft) ? 'attention' : 'done';
     if (draft.toolCall?.sessionId && draft.status === 'draft') waitingSessionIds.add(draft.toolCall.sessionId);
     addItem({
       id: `operation:${draft.id}`,
       source: 'operation',
       sessionId: draft.toolCall?.sessionId,
       state,
-      title: compactText(draft.title, '草稿箱'),
-      summary: compactText(draft.summary, `${draft.channel} 操作等待处理`),
-      context: compactText(draft.accountLabel || draft.accountId, draft.channel),
+      title: compactText(draft.title, '操作确认'),
+      summary: operationDraftStateLabel(draft.status),
+      context: sessionContext(sessionById.get(draft.toolCall?.sessionId || '')),
+      operation: draft,
+      olderOperation: state === 'done' && now - draft.updatedAt > draftDoneWindowMs,
       createdAt: draft.updatedAt || draft.createdAt || now,
       actionRef: draft.id,
     });

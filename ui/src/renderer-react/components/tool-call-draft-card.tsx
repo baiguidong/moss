@@ -48,9 +48,17 @@ export function ToolCallDraftCard({ draft: incoming }: { draft: OperationDraft }
   const [editing, setEditing] = React.useState(false), [busy, setBusy] = React.useState(false), [error, setError] = React.useState('');
   const [args, setArgs] = React.useState(JSON.stringify(incoming.toolCall!.arguments, null, 2));
   const [valid, setValid] = React.useState(true);
-  React.useEffect(() => { setDraft(incoming); setArgs(JSON.stringify(incoming.toolCall!.arguments, null, 2)); setEditing(false); }, [incoming.id, incoming.revision]);
+  const [conflict, setConflict] = React.useState('');
+  React.useEffect(() => {
+    if (incoming.revision <= draft.revision) return;
+    if (editing && !busy) setConflict(args);
+    setDraft(incoming);
+    setArgs(JSON.stringify(incoming.toolCall!.arguments, null, 2));
+    setEditing(false);
+    setError('');
+  }, [incoming, draft.revision, editing, busy, args]);
   async function action(name: 'update' | 'confirm' | 'cancel') {
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setConflict('');
     try {
       const result = await window.agentDesktop.operationDrafts[name]({ draftId: draft.id, expectedRevision: draft.revision,
         ...(name === 'update' ? { patch: { arguments: JSON.parse(args) } } : {}) } as any);
@@ -59,15 +67,16 @@ export function ToolCallDraftCard({ draft: incoming }: { draft: OperationDraft }
     finally { setBusy(false); }
   }
   return <article data-operation-draft={draft.id} className="rounded-lg border border-border bg-background p-4 text-sm">
-    <header className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-medium">{draft.title}</h3><span className="text-xs text-muted-foreground">{draft.status === 'draft' ? '等待确认' : operationDraftStateLabel(draft.status)}</span></header>
+    <header className="flex flex-wrap items-center justify-between gap-2"><h3 className="min-w-0 break-all font-medium">{draft.title}</h3><span className="text-xs text-muted-foreground">{draft.status === 'draft' ? '等待确认' : operationDraftStateLabel(draft.status)}</span></header>
     <p className="mt-1 break-all text-xs text-muted-foreground">{draft.appId} · {draft.toolCall?.server || 'App 工具'}</p>
     <div className="mt-4">{editing ? <ArgumentsEditor draft={draft} value={args} onChange={setArgs} onValidChange={setValid} /> : <dl className="max-h-80 space-y-3 overflow-auto">{Object.entries(draft.toolCall!.arguments).map(([key, value]) => <div key={key}><dt className="text-xs text-muted-foreground">{draft.toolCall!.schema.properties?.[key]?.title || key}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{format(value)}</dd></div>)}{!Object.keys(draft.toolCall!.arguments).length && <p className="text-xs text-muted-foreground">此工具无需参数。</p>}</dl>}</div>
-    {draft.status === 'draft' && <p className="mt-3 text-xs text-muted-foreground">尚未调用工具。确认后将使用上面的参数执行一次。</p>}
+    {conflict && <details className="mt-3 text-xs"><summary>操作已更新，查看未保存的修改</summary><pre className="whitespace-pre-wrap break-all">{conflict}</pre></details>}
+    {draft.status === 'draft' && <p className="mt-3 text-xs text-muted-foreground">尚未调用 · {new Date(draft.expiresAt).toLocaleString('zh-CN')} 到期</p>}
     {draft.status === 'returned' && <p className="mt-3 text-xs text-muted-foreground">工具已返回结果，具体业务状态请查看下方结果和会话回复。</p>}
     {draft.status === 'unknown' && <p className="mt-3 text-xs text-muted-foreground">调用结果尚未确认，请到来源系统核实。此处不会重复执行。</p>}
     {draft.resultRef != null && <details className="mt-3 text-xs"><summary className="cursor-pointer text-muted-foreground">工具返回结果</summary><pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-md bg-muted/50 p-3">{JSON.stringify(draft.resultRef, null, 2)}</pre></details>}
     {(error || draft.error) && <p role="alert" className="mt-3 whitespace-pre-wrap text-xs text-destructive">{error || draft.error}</p>}
-    {draft.status === 'draft' && <footer className="mt-4 flex justify-end gap-2 border-t border-border/60 pt-3">{editing ? <><Button size="sm" variant="ghost" disabled={busy} onClick={() => { setEditing(false); setArgs(JSON.stringify(draft.toolCall!.arguments, null, 2)); }}>放弃修改</Button><Button size="sm" disabled={busy || !valid} onClick={() => void action('update')}>保存修改</Button></> : <><Button size="sm" variant="ghost" disabled={busy} onClick={() => void action('cancel')}>取消草稿</Button><Button size="sm" variant="ghost" disabled={busy} onClick={() => setEditing(true)}>修改参数</Button><Button size="sm" disabled={busy} onClick={() => void action('confirm')}>{busy && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}确认执行</Button></>}</footer>}
+    {draft.status === 'draft' && <footer className="mt-4 flex flex-wrap justify-end gap-2 border-t border-border/60 pt-3">{editing ? <><Button size="sm" variant="ghost" disabled={busy} onClick={() => { setEditing(false); setArgs(JSON.stringify(draft.toolCall!.arguments, null, 2)); }}>放弃修改</Button><Button size="sm" disabled={busy || !valid} onClick={() => void action('update')}>保存修改</Button></> : <><Button size="sm" variant="ghost" disabled={busy} onClick={() => void action('cancel')}>取消操作</Button><Button size="sm" variant="ghost" disabled={busy} onClick={() => { setEditing(true); setValid(true); }}>修改参数</Button><Button size="sm" disabled={busy} onClick={() => void action('confirm')}>{busy && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}确认执行</Button></>}</footer>}
   </article>;
 }
 
