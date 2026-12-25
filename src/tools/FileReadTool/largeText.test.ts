@@ -193,6 +193,17 @@ test('allow_large uses the configured counter on numbered text and rechecks the 
   }
 })
 
+test('ordinary ranged reads bound long lines before token counting and can skip them', async () => {
+  for (const size of [3_200_001, 11 * 1024 * 1024]) {
+    ctx.readFileState.clear()
+    await writeFile(path, 'x'.repeat(size) + '\nshort')
+    await expect(read({ allow_large: false, limit: 1 })).rejects.toThrow('The requested line range contains over')
+    expect(ctx.readFileState.has(path)).toBe(false)
+    expect((await read({ allow_large: false, offset: 2, limit: 1 })).data)
+      .toMatchObject({ type: 'text', file: { content: 'short', totalLines: 2 } })
+  }
+})
+
 test('small model windows, current assistant usage and simultaneous large reads share the budget', async () => {
   await writeFile(path, 'x'.repeat(1600))
   await runWithSessionApiOverrides({ declaredContextWindows: { fixture: 4096 } }, async () => {

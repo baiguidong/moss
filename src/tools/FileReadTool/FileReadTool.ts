@@ -69,7 +69,7 @@ import {
 } from '../../utils/permissions/filesystem.js'
 import type { PermissionDecision } from '../../utils/permissions/PermissionResult.js'
 import { prepareFileHookMatcher } from '../../utils/hooks/fileCondition.js'
-import { readFileInRange } from '../../utils/readFileInRange.js'
+import { FileTooLargeError, readFileInRange } from '../../utils/readFileInRange.js'
 import { normalizeReadRange, readDecimal } from './readRangeInput.js'
 import { jsonStringify } from '../../utils/slowOperations.js'
 import { BASH_TOOL_NAME } from '../BashTool/toolName.js'
@@ -997,16 +997,23 @@ async function callInner(
 
   // --- Text file (single async read via readFileInRange) ---
   const lineOffset = offset === 0 ? 0 : offset - 1
+  // An explicit line limit bounds the selection, not the source file.
+  // Match the normal range allowance in readLargeText before token counting.
+  const rangeBytes = maxTokens * 128
   const range = allowLarge
     ? await readLargeText(resolvedFilePath, lineOffset + 1, limit, maxTokens, context, parentMessage, pages)
     : await readFileInRange(
       resolvedFilePath,
       lineOffset,
       limit,
-      limit === undefined ? maxSizeBytes : undefined,
+      limit === undefined ? maxSizeBytes : rangeBytes,
       context.abortController.signal,
-      { regularFileOnly: context.regularFileOnly },
+      { regularFileOnly: context.regularFileOnly, truncateOnByteLimit: limit !== undefined },
     )
+
+  if (!allowLarge && range.truncatedByBytes) {
+    throw new FileTooLargeError(range.totalBytes, rangeBytes, 'range')
+  }
 
   const { totalLines, totalBytes, readBytes, mtimeMs } = range
   let { content, lineCount } = range

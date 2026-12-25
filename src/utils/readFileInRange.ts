@@ -66,9 +66,12 @@ export class FileTooLargeError extends Error {
   constructor(
     public sizeInBytes: number,
     public maxSizeBytes: number,
+    scope: 'file' | 'range' = 'file',
   ) {
     super(
-      `File content (${formatFileSize(sizeInBytes)}) exceeds maximum allowed size (${formatFileSize(maxSizeBytes)}). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file.`,
+      scope === 'range'
+        ? `The requested line range contains over ${formatFileSize(maxSizeBytes)} of text, more than a read can return. Use a smaller limit or search for specific content if a single line is this large.`
+        : `File content (${formatFileSize(sizeInBytes)}) exceeds maximum allowed size (${formatFileSize(maxSizeBytes)}). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file.`,
     )
     this.name = 'FileTooLargeError'
   }
