@@ -140,6 +140,8 @@ test('an existing session can answer after its working directory disappears', as
 })
 
 test('a prompt queued during the last tool turn stays available for the next submission', async () => {
+  delete process.env.CLAUDE_CODE_EAGER_FLUSH
+  const sessionId = asSessionId(randomUUID())
   const { enqueue, peek, removeByFilter } = await import('./utils/messageQueueManager.js')
   const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')
   const built = createSyntheticOutputTool({ type: 'object' })
@@ -153,7 +155,7 @@ test('a prompt queued during the last tool turn stays available for the next sub
     return toolResponseStream(1)
   })
   try {
-    await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    await runWithSessionIdContext(sessionId, root, async () => {
       const store = createStore(getDefaultAppState())
       const engine = new QueryEngine({ cwd: root, tools: [built.tool], commands: [], mcpClients: [], agents: [],
         maxTurns: 1, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
@@ -161,7 +163,13 @@ test('a prompt queued during the last tool turn stays available for the next sub
         userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
       let result
       for await (const event of engine.submitMessage('initial')) {
-        if (event.type === 'result') result = event
+        if (event.type === 'result') {
+          result = event
+          const saved = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+          const entries = saved.split('\n').filter(Boolean).map(line => JSON.parse(line))
+          expect(entries.filter(entry => entry.attachment?.type === 'max_turns_reached')).toHaveLength(1)
+          expect(saved).toContain('"tool_result"')
+        }
       }
       expect(result?.subtype).toBe('error_max_turns')
       expect(peek(cmd => cmd.uuid === uuid)?.value).toBe('follow-up')

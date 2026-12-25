@@ -1167,7 +1167,13 @@ export class QueryEngine {
           // Record inline (same reason as progress above).
           if (persistSession) {
             messages.push(message)
-            if (!awaitingFinalUsage) void recordTranscript(messages)
+            if (message.attachment.type === 'max_turns_reached') {
+              // The client may exit immediately after the terminal result.
+              await recordTranscript(messages)
+              await flushSessionStorage()
+            } else if (!awaitingFinalUsage) {
+              void recordTranscript(messages)
+            }
           }
 
           // Extract structured output from StructuredOutput tool calls
@@ -1176,14 +1182,6 @@ export class QueryEngine {
           }
           // Handle max turns reached signal from query.ts
           else if (message.attachment.type === 'max_turns_reached') {
-            if (persistSession) {
-              if (
-                isEnvTruthy(process.env.CLAUDE_CODE_EAGER_FLUSH) ||
-                isEnvTruthy(process.env.CLAUDE_CODE_IS_COWORK)
-              ) {
-                await flushSessionStorage()
-              }
-            }
             yield {
               type: 'result',
               subtype: 'error_max_turns',
