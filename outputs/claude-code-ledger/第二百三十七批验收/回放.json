@@ -1,0 +1,1942 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "954fd4540",
+  "logEdgeUp": {
+    "evidence_id": "ev_41851a62a9bc480a49b3baeb3a42663ca252968db0e3bb1c71ec709989eda1ee",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXENDH"
+              ]
+            ],
+            "marker": [
+              [
+                343,
+                [
+                  86
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                50343,
+                [
+                  50086
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "51000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.9KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "53000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [3097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (51.9KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 53097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 53097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "55000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [5097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (53.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 55097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 55097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "60000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52603,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [10097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (58.7KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_ba"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 60097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 60097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "80000blocked",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                50190,
+                [
+                  24896,
+                  24993
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [30097 characters truncated] ...\\n\\n<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "80000post",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": [
+              [
+                52670,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"text\",\"text\":\"PostToolUse:Bash hook blocking error from command: \\\"cat <tmp>/log-hook >&2; exit 2\\\": [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [30097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (78.2KB). Full output saved to: <tmp>/config/p"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 80097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 80097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "80000non",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "logEdgeOld": {
+    "evidence_id": "ev_5eb0d09bb86e69394df4c08dfa3772a7ac5682b057fd3006c9c1d0a4050945a1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXENDH"
+              ]
+            ],
+            "marker": [
+              [
+                343,
+                [
+                  86
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                50343,
+                [
+                  50086
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "51000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51243,
+                [
+                  50986
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "53000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                53243,
+                [
+                  52986
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "55000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                55243,
+                [
+                  54986
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "60000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                60243,
+                [
+                  59986
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "80000blocked",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                80243,
+                [
+                  79986
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "80000post",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": [
+              [
+                80348,
+                [
+                  79986
+                ],
+                "{\"type\":\"text\",\"text\":\"<system-reminder>\\nPostToolUse:Bash hook blocking error from command: \\\"cat <tmp>/log-hook >&2; exit 2\\\": [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "80000non",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "logEdgeNew": {
+    "evidence_id": "ev_615a05e9ca580c6a2fc1cbbf9ac5afb50a34882dddbe26cc09b80620c2901662",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXENDH"
+              ]
+            ],
+            "marker": [
+              [
+                343,
+                [
+                  86
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50100",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                50343,
+                [
+                  50086
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "51000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.9KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "53000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [3097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (51.9KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 53097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 53097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "55000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [5097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (53.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 55097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 55097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "60000",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52603,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [10097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (58.7KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_ba"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 60097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 60097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "80000blocked",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                50190,
+                [
+                  24896,
+                  24993
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [30097 characters truncated] ...\\n\\n<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "80000post",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": [
+              [
+                52709,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"text\",\"text\":\"<system-reminder>\\nPostToolUse:Bash hook blocking error from command: \\\"cat <tmp>/log-hook >&2; exit 2\\\": [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [30097 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (78.2KB). Full output saved"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 80097,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 80097,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "80000non",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"RAN237\""
+              ]
+            ],
+            "marker": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "exactUp": {
+    "evidence_id": "ev_bc7db9b94ae509736623b01d36f43151281f40d5de0667f4888726758c598eef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "50926",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51169,
+                [
+                  50912
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50927",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51170,
+                [
+                  50913
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50928",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1025 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51025,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51025,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "50929",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1026 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51026,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51026,
+            "head": true,
+            "tail": true
+          }
+        ]
+      }
+    ]
+  },
+  "exactOld": {
+    "evidence_id": "ev_0758d3cbf01268506ea18444b3d4f6bd4d33cb0451cbb1d36956019d6de0f479",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "50926",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51169,
+                [
+                  50912
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50927",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51170,
+                [
+                  50913
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50928",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51171,
+                [
+                  50914
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50929",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51172,
+                [
+                  50915
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "exactNew": {
+    "evidence_id": "ev_41f4e770f58c4179afc35449ea59eb54f54c25ba85aacb627d85e13a41efd29e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "50926",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51169,
+                [
+                  50912
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50927",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                51170,
+                [
+                  50913
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>ENDH237\",\"is_error\":true,\"tool_use_id\":\"toolu221_bash\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "50928",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1025 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51025,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51025,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "50929",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "marker": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+              ]
+            ],
+            "marker": [
+              [
+                52602,
+                [
+                  24896,
+                  24993,
+                  1896
+                ],
+                "{\"type\":\"tool_result\",\"content\":\"PreToolUse:Bash hook error: [cat <tmp>/log-hook >&2; exit 2]: HOOK237<X>\\n\\n... [1026 characters truncated] ...\\n\\n<X>ENDH237\\n\\n<persisted-output>\\nOutput too large (49.8KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/hook-toolu221_bas"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 51026,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 51026,
+            "head": true,
+            "tail": true
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "hook",
+      "events": [
+        {
+          "step": 1,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "receipts": [
+            [
+              "toolu221_1",
+              true,
+              52449,
+              true,
+              true,
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        80097
+      ]
+    }
+  ]
+}
