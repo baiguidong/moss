@@ -2301,7 +2301,7 @@ export function isConnectorAppActivationCurrent(appId, appVersion, connectorId) 
 
 export async function activateConnectorApp(packageInfo, isCurrent = () => true) {
   if (!isCurrent()) return;
-  legacyUpgrade.app(packageInfo, { transformConfig: (name, value, legacyRoot) => {
+  if (!packageInfo.manifest.id.startsWith('moss.connector.')) legacyUpgrade.app(packageInfo, { transformConfig: (name, value, legacyRoot) => {
     const overrideName = name === 'cli.json' ? 'connector-cli-overrides.json' : 'connector-mcp-overrides.json';
     const overrides = readServiceJson(path.join(legacyRoot, 'catalog', overrideName), {});
     if (!overrides.connectors?.[packageInfo.manifest.connectorApp.id]) return value;

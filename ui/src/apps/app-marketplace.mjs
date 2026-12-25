@@ -13,6 +13,7 @@ import { validateAppPackage } from '../../../packages/app-runtime/src/index.mjs'
 import { downloadFileBuffer } from '../download-utils.mjs'
 import { MOSS_HOME } from '../moss-home.mjs'
 import { downloadOfflineKit, verifyOfflineKit } from './offline-kit-download.mjs'
+import { readConnectorCatalog, stageConnector } from './connector-catalog.mjs'
 import { extractAppArchive, installAppArchive } from './app-runtime.mjs'
 import { appCapabilityDeclarationChanged, describeAppTools, describePreviousAppCapabilities } from './app-tool-disclosure.mjs'
 
@@ -147,6 +148,7 @@ export function normalizeMarketplaceIndex(raw, indexUrl) {
   return {
     schemaVersion: 1,
     catalogId: safeString(raw.catalogId, 'catalogId'),
+    ...(raw.connectors === 'connectors.json' ? { connectors: raw.connectors } : {}),
     displayName: safeString(raw.displayName, 'displayName'),
     generatedAt: safeString(raw.generatedAt, 'generatedAt'),
     apps,
@@ -225,7 +227,7 @@ async function writeCache(cachePath, value) {
 
 function platformCompatibility(version, platform) {
   return {
-    platformCompatible: Boolean(selectMarketplaceArtifact(version, platform)),
+    platformCompatible: version.connector ? version.platforms.includes(platform) : Boolean(selectMarketplaceArtifact(version, platform)),
     hostCompatible: semver.satisfies(APP_HOST_API_VERSION, version.hostApi),
   }
 }
@@ -285,7 +287,7 @@ export function createAppMarketplaceService(options = {}) {
     await writeCache(cachePath, memoryCache)
   }
 
-  async function loadIndex({ forceRefresh = false } = {}) {
+  async function loadApps({ forceRefresh = false } = {}) {
     if (!forceRefresh && memoryCache?.index && Date.now() - Number(memoryCache.fetchedAt || 0) < MARKET_CACHE_TTL_MS) {
       return { index: memoryCache.index, cached: true, warning: '' }
     }
@@ -297,6 +299,32 @@ export function createAppMarketplaceService(options = {}) {
       if (!memoryCache?.index) throw error
       return { index: memoryCache.index, cached: true, warning: `市场刷新失败，正在显示缓存：${error.message}` }
     }
+  }
+
+  const connectorCache = cachePath + '.connectors'
+  const connectorDetails = new WeakMap()
+  let lastCatalog
+  async function loadIndex(input) {
+    const result = await loadApps(input)
+    if (!result.index.connectors) return result
+    const url = new URL('connectors.json', indexUrl).href
+    const parse = envelope => readConnectorCatalog(envelope, trustedPublishers, url)
+    let warning = result.warning
+    if (!result.cached || !lastCatalog) {
+      try {
+        const cached = result.cached && readCache(connectorCache, indexUrl)
+        const envelope = cached?.envelope || await downloadJson(url)
+        lastCatalog = parse(envelope)
+        if (!cached) await writeCache(connectorCache, { schemaVersion: MARKET_CACHE_VERSION, indexUrl, envelope })
+      } catch (error) {
+        try { lastCatalog ??= parse(readCache(connectorCache, indexUrl)?.envelope) } catch {}
+        warning = [warning, '连接器目录刷新失败：' + error.message].filter(Boolean).join(' · ')
+      }
+    }
+    const connectors = new Map((lastCatalog || []).map(item => [item.summary.id, item]))
+    const apps = result.index.apps.filter(app => !connectors.has(app.id))
+    for (const item of connectors.values()) apps.push(item.summary)
+    return { ...result, warning, index: { ...result.index, apps }, connectors }
   }
 
   async function list(input = {}) {
@@ -314,7 +342,7 @@ export function createAppMarketplaceService(options = {}) {
       // The Host owns the target platform. A browser's OS is unrelated to the
       // Linux computer where its Apps execute. Keep the shared cache complete.
       apps: result.index.apps
-        .filter((entry) => selectMarketplaceArtifact(entry.latest, platform) || Object.keys(entry.latest.offlineKits || {}).length)
+        .filter((entry) => entry.latest.connector ? entry.latest.platforms.includes(platform) : selectMarketplaceArtifact(entry.latest, platform) || Object.keys(entry.latest.offlineKits || {}).length)
         .map(entry => {
           const summary = enrichSummary(entry, installedApps, platform)
           return { ...summary, latest: withDownload(entry.id, summary.latest, jobs) }
@@ -343,7 +371,13 @@ export function createAppMarketplaceService(options = {}) {
   }
 
   async function loadDetails(appId, input = {}) {
-    const { index } = await loadIndex({ forceRefresh: input.forceRefresh === true })
+    const { index, connectors } = await loadIndex({ forceRefresh: input.forceRefresh === true })
+    const connector = connectors?.get(appId)
+    if (connector) {
+      const detail = enrichDetail(connector.detail)
+      connectorDetails.set(detail, connector)
+      return detail
+    }
     const summary = index.apps.find((entry) => entry.id === appId)
     if (!summary) throw new Error(`App is not present in the marketplace: ${appId}`)
     const cachedDetail = memoryCache?.details?.[appId]
@@ -357,7 +391,7 @@ export function createAppMarketplaceService(options = {}) {
       if (!detailMatchesSummary(normalized, summary)) {
         throw new Error(`Marketplace detail version mismatch: ${appId}@${summary.latestVersion}`)
       }
-      await persist(index, { ...(memoryCache?.details || {}), [appId]: normalized })
+      await persist(memoryCache.index, { ...(memoryCache?.details || {}), [appId]: normalized })
       return enrichDetail(normalized)
     } catch (error) {
       if (detailMatchesSummary(cachedDetail, summary)) {
@@ -394,7 +428,8 @@ export function createAppMarketplaceService(options = {}) {
       const compatibility = platformCompatibility(version, platform)
       if (!compatibility.platformCompatible) throw new Error(`App ${appId}@${version.version} does not support ${platform}`)
       if (!compatibility.hostCompatible) throw new Error(`App ${appId}@${version.version} requires Host API ${version.hostApi}`)
-      if (!version.artifact.signed) throw new Error(`App ${appId}@${version.version} is not signed`)
+      const connector = connectorDetails.get(detail)
+      if (!connector && !version.artifact?.signed) throw new Error(`App ${appId}@${version.version} is not signed`)
 
       const kit = packageType === 'full' ? verifiedOfflineKit(detail, version, platform) : null
       const runtime = options.getRuntime()
@@ -443,7 +478,7 @@ export function createAppMarketplaceService(options = {}) {
       const temporaryRoot = await fsp.mkdtemp(path.join(stagingParent, 'moss-market-app-'))
       const media = path.join(temporaryRoot, 'media')
       const artifact = version.artifact
-      const archivePath = path.join(kit ? media : temporaryRoot, artifact.fileName)
+      const archivePath = path.join(kit ? media : temporaryRoot, connector ? 'snapshot' : artifact.fileName)
       const resources = kit && path.join(stagingParent, version.version + '-' + kit.sha256)
       let abandonDownload = false
       let releaseDownload
@@ -454,11 +489,13 @@ export function createAppMarketplaceService(options = {}) {
       const installedAction = installation ? 'marketplace-updated' : 'marketplace-installed'
       let commitRevision
       try {
-        const delivery = kit || artifact
+        const delivery = connector ? { fileName: 'connectors.json', size: connector.entry.assets?.size || 0 } : kit || artifact
         report({ phase: 'downloading', version: version.version, fileName: delivery.fileName, receivedBytes: 0, totalBytes: delivery.size })
         const onProgress = receivedBytes => report({ phase: 'downloading', receivedBytes })
         let archive
-        if (kit) {
+        if (connector) {
+          await stageConnector(connector, archivePath, download, ({ receivedBytes }) => onProgress(receivedBytes))
+        } else if (kit) {
           const file = path.join(temporaryRoot, kit.fileName)
           await downloadOfflineKit(kit, file, { validateUrl: url => safeHttpsUrl(url, undefined, 'offlineKit.downloadUrl'), onProgress })
           report({ phase: 'extracting' })
@@ -476,16 +513,17 @@ export function createAppMarketplaceService(options = {}) {
           releaseDownload = await options.downloads.acquire({ appId, version: version.version, artifact, destination: archivePath,
             onStatus: job => report({ phase: job.state === 'verifying' ? 'verifying' : 'downloading', receivedBytes: job.receivedBytes, downloadJobId: job.jobId }) })
         }
-        if (!kit && !releaseDownload) {
+        if (!connector && !kit && !releaseDownload) {
           archive = await download(artifact.downloadUrl, {
             userAgent: 'Moss-AppMarket/1.0', maxBytes: MAX_APP_BYTES, onProgress: ({ receivedBytes }) => onProgress(receivedBytes),
           })
           await fsp.writeFile(archivePath, archive, { mode: 0o600 })
         }
-        report({ phase: 'verifying', receivedBytes: kit ? kit.size : artifact.size, downloadJobId: undefined })
+        report({ phase: 'verifying', receivedBytes: delivery.size, downloadJobId: undefined })
         if (archive && archive.length !== artifact.size) throw new Error(`App download size mismatch: ${appId}@${version.version}`)
         if (archive && createHash('sha256').update(archive).digest('hex') !== artifact.sha256) throw new Error(`App download checksum mismatch: ${appId}@${version.version}`)
-        const app = await archiveInstaller(runtime, archivePath, {
+        const signer = connector?.entry.signature || version.artifact
+        const installOptions = {
           onProgress: report,
           installPackage: async (packageRoot) => {
             report({ phase: 'validating' })
@@ -500,8 +538,8 @@ export function createAppMarketplaceService(options = {}) {
               throw new Error(`Downloaded App publisher mismatch: ${appId}@${version.version}`)
             }
             if (
-              packageInfo.trust.publisherId !== version.artifact.publisherId
-              || packageInfo.trust.keyId !== version.artifact.keyId
+              packageInfo.trust.publisherId !== signer.publisherId
+              || packageInfo.trust.keyId !== signer.keyId
             ) {
               throw new Error(`Downloaded App signer mismatch: ${appId}@${version.version}`)
             }
@@ -509,7 +547,7 @@ export function createAppMarketplaceService(options = {}) {
             const pendingPermissions = options.confirmInstallation ? addedPermissions : acceptPermissions ? [] : addedPermissions
             const capabilityChange = previousCapabilitiesUnknown || appCapabilityDeclarationChanged(previousManifest, packageInfo.manifest)
             await assertInstallationUnchanged()
-            if (localVersion || pendingPermissions.length || describeAppTools(packageInfo.manifest).length || packageInfo.manifest.contributes?.skills?.length
+            if ((connector && previousVersion) || localVersion || pendingPermissions.length || describeAppTools(packageInfo.manifest).length || packageInfo.manifest.contributes?.skills?.length
               || packageInfo.manifest.nativeAdapter || packageInfo.manifest.appCapabilities?.requires?.length
               || packageInfo.manifest.appCapabilities?.provides?.length
               || packageInfo.manifest.appCapabilities?.usesTools?.length || capabilityChange) {
@@ -558,7 +596,9 @@ export function createAppMarketplaceService(options = {}) {
               } : {}),
             })
           },
-        })
+        }
+        const app = connector ? await installOptions.installPackage(archivePath)
+          : await archiveInstaller(runtime, archivePath, installOptions)
         if (!activatedAtCommit) {
           if (progress.phase !== 'activating') report({ phase: 'activating' })
           await runtime.registerInstalled(appId, version.version, { grants })

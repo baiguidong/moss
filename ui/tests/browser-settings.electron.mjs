@@ -36,11 +36,14 @@ const capture = async name => { await new Promise(resolve => setTimeout(resolve,
 const watchdog = setTimeout(() => { console.error('Browser settings test timed out'); app.exit(1); }, 180_000);
   await fs.mkdir(output, { recursive: true });
   const { publishAppFromBuild } = await import('../src/app-platform.mjs');
-  for (const [directory, file] of [['browser-use', 'apps/browser-use/app.moss.json'], ['sequential-thinking', 'tool-apps/sequential-thinking/app.json']]) {
-    const manifest = JSON.parse(await fs.readFile(path.join(apps, file), 'utf8'));
-    const pkg = path.join(apps, 'artifacts', manifest.id, manifest.version, directory === 'browser-use' ? `package-${process.platform}-${process.arch}` : 'package');
-    await publishAppFromBuild(pkg);
-  }
+  const manifest = JSON.parse(await fs.readFile(path.join(apps, 'apps/browser-use/app.moss.json'), 'utf8'));
+  await publishAppFromBuild(path.join(apps, 'artifacts', manifest.id, manifest.version, `package-${process.platform}-${process.arch}`));
+  const { listConnectors } = await import(path.join(apps, 'scripts/connector-catalog.mjs'));
+  const { generateToolApp } = await import('../../packages/app-runtime/src/packages/generate-tool-app.mjs');
+  const item = listConnectors().find(entry => entry.directoryName === 'sequential-thinking');
+  const destination = path.join(temporary, 'thinking');
+  await generateToolApp({ definition: item.definition, resourcesDir: item.resourceRoot, destination });
+  await publishAppFromBuild(destination);
   await import('../src/main.mjs');
 async function run() {
 try {
@@ -50,7 +53,7 @@ try {
   await click('button[title="插件"]');
   await waitFor(() => Boolean(document.querySelector('[aria-label="打开 分步思考"]')));
   await click('[aria-label="打开 分步思考"]');
-  await waitFor(() => Boolean(document.querySelector('[data-app-details="moss.sequential-thinking"] [data-mcp-settings]:not(:disabled)')));
+  await waitFor(() => Boolean(document.querySelector('[data-app-details="moss.connector.sequential-thinking"] [data-mcp-settings]:not(:disabled)')));
   assert.equal(await js(() => document.querySelectorAll('webview, iframe').length), 0);
   assert.equal(inspections, 0);
   await click('[data-mcp-settings]');

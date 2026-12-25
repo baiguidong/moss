@@ -114,13 +114,14 @@ try {
   assert.deepEqual(state.calls.filter(([kind]) => kind === 'delete').at(-1)[1], { name: 'moss.baidu-netdisk', deleteData: true, deleteCredentials: false });
   console.log('PASS: version history, rollback failure/cancel/success, uninstall failure/cancel/success and separate data/credential choices.');
 
-  const source = JSON.parse(await fs.readFile(path.join(root, '../../moss-apps/tool-apps/patsnap-search/app.json'), 'utf8'));
+  const { listConnectors } = await import(path.join(root, '../../moss-apps/scripts/connector-catalog.mjs'));
+  const { definition: source } = listConnectors().find(item => item.directoryName === 'patsnap-search');
   await evaluate(source => {
     window.__authorization.selectApp({ id: source.id, name: source.id, title: source.displayName, displayName: source.displayName, description: source.description,
       icon: source.connector.icon, currentVersion: source.version, enabled: true, permissions: ['connector:use'], grants: ['connector:use'],
       publisher: source.publisher, connectorApp: { id: source.connector.id, capabilities: ['mcp', 'skills'], connection: { ...source.connector, hasRemoteMcp: true, connected: false, credentialsConfigured: false } } });
   }, source);
-  await until(() => !!document.querySelector('[data-app-details="moss.patsnap-search"]'));
+  await until(() => !!document.querySelector('[data-app-details="moss.connector.patsnap-search"]'));
   await click('[data-app-connection-open]');
   await until(() => !!document.querySelector('aside input[aria-label="智慧芽 API Key"]'));
   assert.equal(await evaluate(() => document.querySelector('aside input').required), true);

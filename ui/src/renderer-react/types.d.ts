@@ -1152,6 +1152,7 @@ export type AppMarketplaceArtifact = {
 };
 
 export type AppMarketplaceVersion = {
+  connector?: boolean;
   downloadJob?: { id: string; state: string; receivedBytes: number; totalBytes: number };
   version: string;
   hostApi: string;

@@ -30,7 +30,8 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
   const cancelId = live ? (live.phase === 'downloading' ? live.downloadJobId : undefined)
     : recovered && ['queued', 'running'].includes(recovered.state) ? recovered.id : undefined;
   const [cancelError, setCancelError] = useState('');
-  const action = ready ? '继续安装' : installing ? installed ? '更新中…' : '安装中…' : !installed ? '安装' : localModification ? sameVersion ? '本地版本冲突' : '安装市场版'
+  const action = release.connector && !localModification ? installing ? '启用中…' : sameVersion ? '已启用' : installed ? '更新' : '启用'
+    : ready ? '继续安装' : installing ? installed ? '更新中…' : '安装中…' : !installed ? '安装' : localModification ? sameVersion ? '本地版本冲突' : '安装市场版'
     : sameVersion ? '已安装' : version === entry.latestVersion && entry.updateAvailable ? '更新' : '安装此版本';
   const installSupported = supportsHostFeature('appInstallation');
   const canInstall = !sameVersion && compatible && installSupported;
@@ -39,7 +40,7 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
   return <div data-app-market-details={entry.id} className="h-full min-h-0 overflow-y-auto bg-background">
     <div className="@container mx-auto max-w-3xl space-y-8 px-5 pb-12 pt-4 sm:px-9">
       <nav aria-label="市场详情导航" className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Button ref={backButton} variant="ghost" size="sm" className="-ml-2 gap-1.5 px-2" disabled={busy} onClick={onBack}><ArrowLeft className="h-4 w-4" />应用市场</Button>
+        <Button ref={backButton} variant="ghost" size="sm" className="-ml-2 gap-1.5 px-2" disabled={busy} onClick={onBack}><ArrowLeft className="h-4 w-4" />{release.connector ? '连接器市场' : '应用市场'}</Button>
         <ChevronRight className="h-3.5 w-3.5" /><span className="truncate text-foreground">{entry.displayName}</span>
       </nav>
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 @2xl:grid-cols-[auto_minmax(0,1fr)_auto]">
@@ -61,10 +62,10 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
       }}>取消下载</Button>}
       {cancelError && <p role="alert" className="text-sm text-destructive">{cancelError}</p>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {progress && <AppInstallProgressView progress={progress} />}
+      {progress && (!release.connector || progress.phase === 'error') && <AppInstallProgressView progress={progress} />}
       {detailError ? <p role="alert" className="text-sm text-destructive">{detailError}<Button variant="outline" size="sm" className="ml-3 rounded-full" onClick={onRetry}>重试</Button></p>
         : !detail ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="h-4 w-4 animate-spin" />正在读取详情…</p> : null}
-      {detail?.description && <p className="whitespace-pre-wrap text-sm leading-7">{detail.description}</p>}
+      {detail?.description && (!release.connector || detail.description !== entry.summary) && <p className="whitespace-pre-wrap text-sm leading-7">{detail.description}</p>}
       {!compatible && <p role="alert" className="text-sm text-destructive">{!(release.platformCompatible ?? entry.platformCompatible) ? '此版本不支持当前系统' : `此版本需要 Host API ${release.hostApi}，当前为 ${hostApiVersion}`}</p>}
       {localModification && <p className="text-sm leading-7 text-muted-foreground">{sameVersion
         ? '本地修改与市场版本号相同，请保留源码并卸载本地版本后再安装。'
@@ -75,9 +76,9 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
         </select> : version}</dd></div>
         {installed && <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">已安装版本</dt><dd>{installed.currentVersion}{['invalid', 'incompatible'].includes(installed.packageStatus || '') ? ' · 当前版本不可用' : ''}</dd></div>}
         <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">开发者</dt><dd>{entry.publisher?.name || '未提供'}</dd></div>
-        <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">安装包</dt><dd>{release.artifact ? packageSize(release.artifact.size) : '无适用安装包'}</dd></div>
+        {!release.connector && <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">安装包</dt><dd>{release.artifact ? packageSize(release.artifact.size) : '无适用安装包'}</dd></div>}
         {offlineMarker && <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">随包资源</dt><dd><Button size="sm" variant="outline" onClick={() => void window.agentDesktop.shell.showItemInFolder(offlineMarker)}>显示 offline.json</Button></dd></div>}
-        <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">签名</dt><dd>{release.artifact?.signed ? '已签名' : '未签名'}</dd></div>
+        <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">签名</dt><dd>{release.connector || release.artifact?.signed ? '已签名' : '未签名'}</dd></div>
         <div className={APP_DETAILS_ROW_CLASS}><dt className="text-muted-foreground">Host API</dt><dd>{release.hostApi}</dd></div>
       </dl></AppDetailsSection>
       {release.releaseNotes && <AppDetailsSection title="更新说明"><p className="whitespace-pre-wrap py-4 text-sm leading-7">{release.releaseNotes}</p></AppDetailsSection>}
