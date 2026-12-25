@@ -9,6 +9,8 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
   const sessionId = randomUUID()
   const userId = randomUUID()
   const brokenId = randomUUID()
+  const missingId = randomUUID()
+  const invalidId = randomUUID()
   const answerId = randomUUID()
   const engineDir = join(root, 'desktop-session', 'engine')
   const transcript = join(engineDir, `${sessionId}.jsonl`)
@@ -19,8 +21,15 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         cwd: root, timestamp: '2026-09-28T00:00:00Z', message: { role: 'user', content: 'Desktop history' } },
       { type: 'attachment', uuid: brokenId, parentUuid: userId, sessionId, isSidechain: false,
         cwd: root, timestamp: '2026-09-28T00:00:00Z' },
-      { type: 'assistant', uuid: answerId, parentUuid: brokenId, sessionId, isSidechain: false,
-        cwd: root, timestamp: '2026-09-28T00:00:01Z', message: { role: 'assistant', content: [{ type: 'text', text: 'Saved reply' }] } },
+      { type: 'assistant', uuid: missingId, parentUuid: brokenId, sessionId, isSidechain: false,
+        cwd: root, timestamp: '2026-09-28T00:00:00Z' },
+      { type: 'user', uuid: invalidId, parentUuid: missingId, sessionId, isSidechain: false,
+        cwd: root, timestamp: '2026-09-28T00:00:00Z', message: { role: 'user', content: { bad: true } } },
+      { type: 'assistant', uuid: answerId, parentUuid: invalidId, sessionId, isSidechain: false,
+        cwd: root, timestamp: '2026-09-28T00:00:01Z', message: { role: 'assistant', content: [
+          null, 4, {}, { type: 'text', text: 42 }, { type: 'text' },
+          { type: 'future_type', value: 1 }, { type: 'text', text: 'Saved reply' },
+        ] } },
       { type: 'attachment', uuid: randomUUID(), parentUuid: answerId, sessionId, isSidechain: false,
         cwd: root, timestamp: '2026-09-28T00:00:02Z', attachment: { type: 'max_turns_reached', maxTurns: 1, turnCount: 2 } },
       { type: 'custom-title', sessionId, customTitle: 'Desktop session' },
@@ -95,5 +104,6 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
     expect(JSON.stringify(result.messages)).toContain('Desktop history')
     expect(await readFile(transcript, 'utf8')).toBe(source)
     expect(JSON.stringify(result.messages)).toContain('Saved reply')
+    expect(result.messages).toContainEqual([{ type: 'future_type', value: 1 }, { type: 'text', text: 'Saved reply' }])
   } finally { await rm(root, { recursive: true, force: true }) }
 }, 15000)

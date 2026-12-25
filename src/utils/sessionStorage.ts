@@ -223,6 +223,11 @@ function getQueuedCommandMeta(
   }
 }
 
+function isReadableContentBlock(block: { type?: unknown; text?: unknown } | null): boolean {
+  return typeof block?.type === 'string' && block.type.length > 0 &&
+    (block.type !== 'text' || typeof block.text === 'string')
+}
+
 function applyQueuedCommandProvenance(
   message: UserMessage,
   meta: RestoredQueuedCommandMeta,
@@ -3599,7 +3604,7 @@ export async function loadTranscriptFile(
 
     const entries = parseJSONL<Entry>(buf)
 
-    // Bridge map for legacy progress entries: progress_uuid → progress_parent_uuid.
+    // Bridge over legacy progress entries and unreadable conversation records.
     // PR #24099 removed progress from isTranscriptMessage, so old transcripts with
     // progress in the parentUuid chain would truncate at buildConversationChain
     // when messages.get(progressUuid) returns undefined. Since transcripts are
@@ -3614,6 +3619,7 @@ export async function loadTranscriptFile(
     >()
 
     for (const entry of entries) {
+      if (!entry || typeof entry !== 'object') continue
       // Legacy progress check runs before the Entry-typed else-if chain —
       // progress is not in the Entry union, so checking it after TypeScript
       // has narrowed `entry` intersects to `never`.
@@ -3684,6 +3690,23 @@ export async function loadTranscriptFile(
           if (queuedMeta) {
             applyQueuedCommandProvenance(entry, queuedMeta)
             lastDequeuedCommandBySession.delete(entry.sessionId)
+          }
+        }
+        if (entry.type === 'assistant' || entry.type === 'user') {
+          // Validate before sibling recovery and title extraction inspect the
+          // blocks. Keep future block types and the usable parts of a message.
+          const content = entry.message?.content
+          if (Array.isArray(content)) {
+            if (!content.every(isReadableContentBlock)) {
+              entry.message.content = content.filter(isReadableContentBlock)
+            }
+            if (content.length > 0 && !entry.message.content.length) {
+              progressBridge.set(entry.uuid, entry.parentUuid)
+              continue
+            }
+          } else if (typeof content !== 'string') {
+            progressBridge.set(entry.uuid, entry.parentUuid)
+            continue
           }
         }
         messages.set(entry.uuid, entry)
