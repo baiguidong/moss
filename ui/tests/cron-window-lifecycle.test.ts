@@ -20,11 +20,13 @@ test('closing the last macOS window preserves cron runtimes and their workers', 
   const disposed: string[] = [];
   const shutdown: string[] = [];
   const controlStops: string[] = [];
+  let dockRestores = 0;
   let onClose!: () => void;
   let teamsChecked!: () => void;
   const complete = new Promise<void>(resolve => { teamsChecked = resolve; });
   runInNewContext(source.slice(start, end), {
     app: { on: (_name: string, callback: () => void) => { onClose = callback; }, quit: () => { throw new Error('Unexpected quit'); } },
+    quitRecovery: { restoreDock: () => { dockRestores++; } },
     process: { platform: 'darwin' }, sessions, subAgentSessions, selfTestTarget: null, isWebHost: false, tunnelWebHostController: null, appQuitting: false, appQuitPending: false,
     computerUseService: { stop: async (reason: string) => { controlStops.push(reason); } },
     shutdownSessionAgentTeam: async (record: { id: string }) => { shutdown.push(record.id); },
@@ -38,4 +40,5 @@ test('closing the last macOS window preserves cron runtimes and their workers', 
   expect(disposed.sort()).toEqual(['chat', 'chat-child']);
   expect(shutdown).toEqual(['chat']);
   expect(controlStops).toEqual(['window-closed']);
+  expect(dockRestores).toBe(1);
 });

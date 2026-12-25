@@ -8,7 +8,7 @@ function fixture(extra: Record<string, any> = {}) {
   const calls: string[] = [];
   const context = {
     hostControl: { stop: async () => { calls.push('control-stop'); } },
-    Promise, Error, appShutdownComplete: false, desktopShutdownPromise: null,
+    Promise, Error, appShutdownComplete: false, desktopShutdownPromise: null, desktopShutdownStep: '',
     appRuntimeRestoreController: null, appRuntimeRestorePromise: null,
     enterpriseAccountOAuthInFlight: null,
     sessionRuntimePool: { stop: () => calls.push('runtime-pool-stop') },
@@ -47,6 +47,7 @@ test('desktop shutdown waits for asynchronous services and persists every sessio
   const pending = shutdown();
   expect(shutdown()).toBe(pending);
   await cloudEntered;
+  expect(context.desktopShutdownStep).toBe('云存储');
   expect(context.appShutdownComplete).toBe(false);
   expect(calls).toContain('mail-stop'); expect(calls).not.toContain('apps-close');
   finish(); await pending;

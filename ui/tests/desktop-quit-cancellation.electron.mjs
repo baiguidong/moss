@@ -29,7 +29,7 @@ app.whenReady().then(async () => {
   let shutdowns = 0;
   const context = {
     app, appQuitting: false, appQuitPending: false, appShutdownComplete: false, isWebHost: false,
-    previewWindow: preview, closeWindowBeforeQuit,
+    previewWindow: preview, closeWindowBeforeQuit, quitRecovery: null,
     shutdownDesktop: async () => { shutdowns++; },
     mossLog: (...args) => fail(new Error(JSON.stringify(args))),
   };

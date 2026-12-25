@@ -29,7 +29,7 @@ app.whenReady().then(async () => {
   let shutdowns = 0;
   const context = {
     app, appQuitting: false, appQuitPending: false, appShutdownComplete: false, isWebHost: false, previewWindow: null,
-    mainWindow: window, ipcMain: { publish() {} },
+    mainWindow: window, ipcMain: { publish() {} }, quitRecovery: null,
     mossLog: (...args) => failures.push(args),
     shutdownDesktop: async () => {
       shutdowns++;

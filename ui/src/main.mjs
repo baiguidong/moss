@@ -96,7 +96,7 @@ import { createWebTerminals } from './web/terminal.mjs';
 import { createDesktopTunnel } from './web/desktop-tunnel.mjs';
 import { createOfflineAwareFetch } from './remote-network-fetch.mjs';
 import { registerProcessOutputErrorHandlers } from './process-output.mjs';
-import { closeWindowBeforeQuit } from './desktop-quit.mjs';
+import { closeWindowBeforeQuit, createMacQuitRecovery } from './desktop-quit.mjs';
 import { createScreenCaptureController } from './screen-capture.mjs';
 import { createNativeVoiceInputController } from './native-voice-input.mjs';
 import { screenCaptureShortcuts } from './shared/screen-capture-shortcuts.mjs';
@@ -723,6 +723,10 @@ let appQuitPending = false;
 let appShutdownComplete = false;
 let agentTeamsService = null;
 let desktopShutdownPromise = null;
+let desktopShutdownStep = '';
+const quitRecovery = process.platform === 'darwin' && !isWebHost && !prepareInstall && !selfTestTarget
+  ? createMacQuitRecovery({ app, dialog, getWindow: () => mainWindow, mossLog })
+  : null;
 let terminalManager = null;
 let activeAppUpdateOperations = 0;
 const updateGuardedAppIpc = {
@@ -7780,6 +7784,7 @@ function createWindow() {
     if (!appQuitting && !appQuitPending && tunnelWebHostController?.current) {
       event.preventDefault();
       mainWindow.hide();
+      void quitRecovery?.restoreDock();
     }
   });
   mainWindow.on('closed', () => {
@@ -7912,6 +7917,10 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     if (app.isPackaged && !hasFile(path.join(process.resourcesPath, 'builtin-apps', 'manifest.json'))) {
       throw new Error('The bundled App manifest is missing.');
     }
+  }
+  if (quitRecovery) {
+    // Keep Quit accessible from the Dock when all desktop windows are closed.
+    app.setActivationPolicy('regular');
   }
   try { applyDockIcon(desktopSettings.appearance?.dockIcon); } catch (error) { console.warn('[appearance]', error.message); }
   appRuntimeRestorePending = !isWebHost;
@@ -9314,54 +9323,55 @@ function shutdownDesktop() {
   if (desktopShutdownPromise) return desktopShutdownPromise;
   desktopShutdownPromise = (async () => {
     const errors = [];
-    const attempt = async (operation) => {
-      try { await operation(); } catch (error) { errors.push(error); }
+    const attempt = async (step, operation) => {
+      desktopShutdownStep = step;
+      try { await operation(); } catch (error) { errors.push(`${step}（${error?.message || String(error)}）`); }
     };
-    await attempt(() => hostControl.stop());
-    await attempt(() => sessionRuntimePool.stop());
-    await attempt(() => appRuntimeRestoreController?.abort());
-    await attempt(() => stopMossCronScheduler());
-    await attempt(() => localTranscriptSync.dispose());
-    await attempt(() => tunnelWebHostController?.stop());
-    await attempt(() => webTerminals?.close());
-    await attempt(() => webInteractions?.close());
-    await attempt(() => webApps?.close());
+    await attempt('主机控制服务', () => hostControl.stop());
+    await attempt('会话运行池', () => sessionRuntimePool.stop());
+    await attempt('App 启动恢复', () => appRuntimeRestoreController?.abort());
+    await attempt('定时任务', () => stopMossCronScheduler());
+    await attempt('会话记录同步', () => localTranscriptSync.dispose());
+    await attempt('内网穿透', () => tunnelWebHostController?.stop());
+    await attempt('Web 终端', () => webTerminals?.close());
+    await attempt('Web 交互服务', () => webInteractions?.close());
+    await attempt('Web App', () => webApps?.close());
     enterpriseAccountOAuthInFlight?.controller.abort(new Error('认证已取消。'));
-    await attempt(() => webOAuth?.close());
-    await attempt(() => hostConfirmations?.close());
-    await attempt(() => appTestingHost.close());
-    await attempt(async () => { memoryDreamService.stop(); await memoryDreamService.waitForIdle(); });
-    await attempt(() => projectMemoryService.stop());
-    await attempt(() => computerUseService.stop('quit'));
-    await attempt(async () => {
+    await attempt('Web 登录服务', () => webOAuth?.close());
+    await attempt('主机确认请求', () => hostConfirmations?.close());
+    await attempt('App 自测', () => appTestingHost.close());
+    await attempt('长期记忆整理', async () => { memoryDreamService.stop(); await memoryDreamService.waitForIdle(); });
+    await attempt('项目记忆整理', () => projectMemoryService.stop());
+    await attempt('电脑操控', () => computerUseService.stop('quit'));
+    await attempt('Agent Team', async () => {
       const activeTeams = [...sessions.values()].filter(hasActiveAgentTeam);
       const results = await Promise.all(activeTeams.map(shutdownSessionAgentTeam));
       if (results.some(result => !result)) throw new Error('Agent Team 尚未完成退出。');
       await agentTeamsService?.checkNow();
     });
-    await attempt(() => { agentTeamsService?.stop(); agentTeamsService = null; });
-    await attempt(async () => { await appTraceHost?.close(); });
-    await attempt(async () => { await agentMailPoller?.stop(); agentMailPoller = null; });
-    await attempt(async () => { await appSessionSourceHost?.close(); });
-    await attempt(() => appExecutionHost?.close());
+    await attempt('Agent Team 服务', () => { agentTeamsService?.stop(); agentTeamsService = null; });
+    await attempt('App 跟踪服务', () => appTraceHost?.close());
+    await attempt('Agent 邮件', async () => { await agentMailPoller?.stop(); agentMailPoller = null; });
+    await attempt('App 会话来源', () => appSessionSourceHost?.close());
+    await attempt('App 执行服务', () => appExecutionHost?.close());
     await Promise.all([...sessions.values(), ...subAgentSessions.values()].map(record =>
-      attempt(async () => {
+      attempt('会话', async () => {
         if (record.runtime) await sessionTaskService.stopShellsForShutdown(record);
         schedulePersistSession(record, true);
         closeWorkspaceWatcher(record);
         return disposeRuntime(record, 'quit');
       }),
     ));
-    await attempt(() => Promise.all([...pendingRuntimeDisposals]));
-    await attempt(async () => { await cloudStorageHost?.close(); cloudStorageHost = null; });
-    await attempt(() => appRuntimeRestorePromise);
-    await attempt(() => appAuthoring?.shutdown());
-    await attempt(async () => { await appRuntime?.shutdown(); appRuntime = null; });
-    await attempt(() => appArtifacts.close());
+    await attempt('会话运行时', () => Promise.all([...pendingRuntimeDisposals]));
+    await attempt('云存储', async () => { await cloudStorageHost?.close(); cloudStorageHost = null; });
+    await attempt('App 启动恢复', () => appRuntimeRestorePromise);
+    await attempt('App 开发服务', () => appAuthoring?.shutdown());
+    await attempt('App 运行时', async () => { await appRuntime?.shutdown(); appRuntime = null; });
+    await attempt('App 文件服务', () => appArtifacts.close());
     void fsp.rm(REMOTE_PREVIEW_CACHE_DIR, { recursive: true, force: true }).catch(() => {});
-    await attempt(() => tunnelWebHostController?.shutdown());
-    await attempt(() => webServer?.close());
-    if (errors.length) throw new Error(`退出准备未完成：${errors.map(error => error?.message || String(error)).join('；')}`);
+    await attempt('内网穿透服务', () => tunnelWebHostController?.shutdown());
+    await attempt('Web 服务', () => webServer?.close());
+    if (errors.length) throw new Error(`退出准备未完成：${errors.join('；')}`);
     appShutdownComplete = true;
   })().finally(() => { desktopShutdownPromise = null; });
   return desktopShutdownPromise;
@@ -9370,6 +9380,7 @@ function shutdownDesktop() {
 app.on('window-all-closed', () => {
   if (isWebHost || appQuitting || appQuitPending) return;
   if (selfTestTarget) { app.quit(); return; }
+  void quitRecovery?.restoreDock();
   if (tunnelWebHostController?.current) return;
   void computerUseService.stop('window-closed').catch(() => {});
   if (process.platform !== 'darwin') {
@@ -9395,7 +9406,7 @@ app.on('window-all-closed', () => {
 app.on('before-quit', (event) => {
   if (appShutdownComplete) { appQuitting = true; return; }
   event.preventDefault();
-  if (appQuitting || appQuitPending) return;
+  if (appQuitting || appQuitPending) { quitRecovery?.onRepeatedQuit(); return; }
   appQuitPending = true;
   void (async () => {
     // A dirty preview can veto closing. Keep the main window and services alive
@@ -9408,15 +9419,20 @@ app.on('before-quit', (event) => {
       }
     }
     appQuitting = true;
-    try {
-      await shutdownDesktop();
-    } catch (error) {
-      // Keep the process alive when a Backend or another service could not be
-      // stopped. The next quit attempt can retry cleanup while its lease and
-      // process record remain available for recovery.
-      mossLog('error', 'app', 'Desktop shutdown failed', { error: error?.message || String(error) });
-      appQuitting = false;
-      return;
+    // Never start overlapping shutdowns. A slow service may still finish while
+    // the dialog is open, and only a settled failure is safe to retry.
+    while (true) {
+      const stopWatching = quitRecovery?.watch(() => desktopShutdownStep);
+      try {
+        await shutdownDesktop().finally(stopWatching);
+        break;
+      } catch (error) {
+        mossLog('error', 'app', 'Desktop shutdown failed', { error: error?.message || String(error) });
+        if (!await quitRecovery?.retry(error)) {
+          appQuitting = false;
+          return;
+        }
+      }
     }
     appShutdownComplete = true;
     app.quit();

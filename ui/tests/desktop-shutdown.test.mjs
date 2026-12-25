@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { AppEventBroker } from '../../packages/app-runtime/src/events/index.mjs';
+import { createMacQuitRecovery } from '../src/desktop-quit.mjs';
 
 const source = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
 const emitSource = source.slice(source.indexOf('function emitToRenderer('), source.indexOf('function emitSessionMeta('));
@@ -17,6 +18,7 @@ function fixture() {
   const published = [];
   const context = {
     appQuitting: false,
+    quitRecovery: null,
     appQuitPending: false, isWebHost: false, previewWindow: null,
     mainWindow: {
       isDestroyed: () => false,
@@ -128,6 +130,7 @@ test('a failed desktop shutdown stays alive and allows a clean retry', async () 
   let quits = 0;
   const context = {
     appQuitting: false,
+    quitRecovery: null,
     appQuitPending: false,
     appShutdownComplete: false,
     isWebHost: false,
@@ -155,6 +158,104 @@ test('a failed desktop shutdown stays alive and allows a clean retry', async () 
   assert.equal(shutdowns, 2);
   assert.equal(quits, 1);
   assert.equal(context.appShutdownComplete, true);
+});
+
+function macQuitFixture(shutdownDesktop) {
+  const prompts = [];
+  const logs = [];
+  const exits = [];
+  let beforeQuit;
+  let visible = false;
+  const app = {
+    on: (_name, handler) => { beforeQuit = handler; },
+    quit: () => beforeQuit({ preventDefault() {} }),
+    exit: code => exits.push(code),
+    dock: { isVisible: () => visible, show: async () => { visible = true; } },
+  };
+  const mossLog = (...args) => logs.push(args);
+  const dialog = {
+    showMessageBox: options => new Promise(resolve => prompts.push({ options, choose: response => resolve({ response }) })),
+  };
+  const context = {
+    app, mossLog, shutdownDesktop, desktopShutdownStep: '云存储',
+    quitRecovery: createMacQuitRecovery({ app, dialog, mossLog, getWindow: () => null }),
+    appQuitting: false, appQuitPending: false, appShutdownComplete: false, isWebHost: false, previewWindow: null,
+  };
+  runInNewContext(quitSource, context);
+  return { app, context, prompts, logs, exits };
+}
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+test('a windowless failed quit restores the Dock and retries only on request', async () => {
+  let calls = 0;
+  const { app, context, prompts, exits } = macQuitFixture(async () => {
+    if (++calls <= 2) throw new Error('kill EPERM');
+  });
+  app.quit();
+  await flush();
+  assert.equal(app.dock.isVisible(), true);
+  assert.match(prompts[0].options.detail, /kill EPERM/);
+  assert.equal(prompts[0].options.buttons[prompts[0].options.cancelId], '取消');
+  prompts[0].choose(1);
+  await flush();
+  assert.equal(context.appQuitPending, false);
+  assert.equal(context.appQuitting, false);
+  assert.equal(calls, 1);
+  app.quit();
+  await flush();
+  app.quit();
+  assert.equal(prompts.length, 2);
+  prompts[1].choose(0);
+  await flush();
+  assert.equal(calls, 3);
+  assert.equal(context.appShutdownComplete, true);
+  assert.deepEqual(exits, []);
+});
+
+test('a slow quit reports the live step, never overlaps cleanup and ignores a stale force response', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let finish;
+  let calls = 0;
+  const { app, context, prompts, logs, exits } = macQuitFixture(() => {
+    calls++;
+    return new Promise(resolve => { finish = resolve; });
+  });
+  app.quit();
+  t.mock.timers.tick(29_999);
+  app.quit();
+  assert.equal(prompts.length, 0);
+  context.desktopShutdownStep = 'App 运行时';
+  t.mock.timers.tick(1);
+  app.quit();
+  assert.equal(prompts.length, 1);
+  assert.equal(app.dock.isVisible(), true);
+  assert.equal(logs[0][3].step, 'App 运行时');
+  assert.match(prompts[0].options.detail, /App 运行时/);
+  assert.equal(prompts[0].options.buttons[prompts[0].options.defaultId], '继续等待');
+  prompts[0].choose(0);
+  await flush();
+  app.quit();
+  assert.equal(prompts.length, 2);
+  assert.equal(calls, 1);
+  finish();
+  await flush();
+  assert.equal(prompts[1].options.signal.aborted, true);
+  prompts[1].choose(1);
+  await flush();
+  assert.equal(context.appShutdownComplete, true);
+  assert.deepEqual(exits, []);
+});
+
+test('only the explicit force button interrupts a stuck quit', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { app, prompts, exits } = macQuitFixture(() => new Promise(() => {}));
+  app.quit();
+  t.mock.timers.tick(30_000);
+  assert.deepEqual(exits, []);
+  prompts[0].choose(prompts[0].options.buttons.indexOf('强制退出'));
+  await flush();
+  assert.deepEqual(exits, [1]);
 });
 
 for (const phase of ['pending', 'quitting']) test(`closing all windows while ${phase} does not start a second round of session cleanup`, () => {
