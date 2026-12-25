@@ -1534,7 +1534,7 @@ export async function recordSidechainTranscript(
   startingParentUuid?: UUID | null,
 ) {
   await getProject().insertMessageChain(
-    cleanMessagesForLogging(messages),
+    cleanMessagesForLogging(messages, messages, { sidechain: true }),
     true,
     agentId,
     startingParentUuid,
@@ -4491,8 +4491,12 @@ function transformMessagesForExternalTranscript(
 export function cleanMessagesForLogging(
   messages: Message[],
   allMessages: readonly Message[] = messages,
+  options?: { sidechain: boolean },
 ): Transcript {
   const filtered = messages.filter(m => {
+    if (options?.sidechain && m.type === 'attachment' && m.attachment.type === 'skill_listing') {
+      return true
+    }
     if (!isLoggableMessage(m)) return false
     if (isWellFormedTranscriptMessage(m)) return true
     logForDebugging(

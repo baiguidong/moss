@@ -793,8 +793,9 @@ export async function* runAgent({
         continue
       }
 
-      // Yield attachment messages (e.g., structured_output) without recording them
-      if (message.type === 'attachment') {
+      // Skill announcements are part of the model's historical tool result.
+      // Record them in order so resume doesn't rebuild a different prefix.
+      if (message.type === 'attachment' && message.attachment.type !== 'skill_listing') {
         // Handle max turns reached signal from query.ts
         if (message.attachment.type === 'max_turns_reached') {
           logForDebugging(
@@ -818,7 +819,7 @@ export async function* runAgent({
         continue
       }
 
-      if (isRecordableMessage(message)) {
+      if (message.type === 'attachment' || isRecordableMessage(message)) {
         if (message.type === 'assistant') {
           terminalFailure = getAgentExecutionFailure(message)
         }

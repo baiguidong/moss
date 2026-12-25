@@ -17,7 +17,7 @@ mock.module('color-diff-napi', () => ({
 }))
 
 import { runWithSessionIdContext } from '../sessionIdContext.js'
-import { asSessionId } from '../../types/ids.js'
+import { asAgentId, asSessionId } from '../../types/ids.js'
 import type { TranscriptMessage } from '../../types/logs.js'
 import type { Message } from '../../types/message.js'
 
@@ -25,6 +25,9 @@ const {
   adoptResumedSessionFile,
   buildConversationChain,
   flushSessionStorage,
+  getAgentTranscript,
+  cleanMessagesForLogging,
+  recordSidechainTranscript,
   loadTranscriptFile,
   loadTranscriptFromFile,
   recordTranscript,
@@ -68,6 +71,26 @@ beforeAll(() => {
 
 afterAll(() => {
   rmSync(baseDir, { recursive: true, force: true })
+})
+
+it('retains skill listings only in the receiving agent transcript', async () => {
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const listing = createAttachmentMessage({
+    type: 'skill_listing', content: 'sample219', skillCount: 1, isInitial: true,
+  })
+  const other = createAttachmentMessage({
+    type: 'dynamic_skill', skillDir: 'other', skillNames: ['other'], displayPath: 'other',
+  })
+  expect(cleanMessagesForLogging([listing, other])).toEqual([])
+  await runWithSessionIdContext(asSessionId(randomUUID()), projectDirA, async () => {
+    const id = asAgentId('a1234567890abcdef')
+    const before = userMessage('before')
+    const after = userMessage('after')
+    await recordSidechainTranscript([before, listing, other, after], id)
+    await flushSessionStorage()
+    const saved = await getAgentTranscript(id)
+    expect(saved?.messages.map(m => m.uuid)).toEqual([before.uuid, listing.uuid, after.uuid])
+  })
 })
 
 it('continues draining other sessions when one transcript cannot be appended', async () => {
