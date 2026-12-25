@@ -1,0 +1,1651 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "5791e7b31",
+    "14a94efba",
+    "fbadce92c"
+  ],
+  "siblingDesktopBefore": [
+    {
+      "key": "ls",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Exit code 1\\nls: missing226: No such file or directory\""
+            ],
+            [
+              "toolu226_1",
+              true,
+              "\"<tool_use_error>Cancelled: parallel tool call Bash(ls missing226) errored</tool_use_error>\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "write",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Exit code 1\\nmkdir: rules: File exists\""
+            ],
+            [
+              "toolu226_1",
+              true,
+              "\"<tool_use_error>Cancelled: parallel tool call Bash(mkdir rules) errored</tool_use_error>\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "siblingDesktop": [
+    {
+      "key": "ls",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Exit code 1\\nls: missing226: No such file or directory\""
+            ],
+            [
+              "toolu226_1",
+              false,
+              "\"SNAPSHOT_222\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "grep",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Exit code 2\\ngrep: missing226: No such file or directory\""
+            ],
+            [
+              "toolu226_1",
+              false,
+              "\"SNAPSHOT_222\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "write",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Exit code 1\\nmkdir: rules: File exists\""
+            ],
+            [
+              "toolu226_1",
+              true,
+              "\"<tool_use_error>Cancelled: parallel tool call Bash(mkdir rules) errored</tool_use_error>\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "cwdUp": {
+    "evidence_id": "ev_7a3b0017f5ad3f98a0692c819e0387b5dbdc3895c9a00d26e76316b3f16f359e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "move",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.claude-empty-k2JSna/shell\\\": re-issue the command if it still makes sense there.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.claude-empty-k2JSna/shell\\\": re-issue the command if it still makes sense there.\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/home/.claude-empty-k2JSna/shell\\nShell cwd was reset to <tmp>/home/.claude-empty-k2JSna/shell\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": [
+          [
+            ".claude-empty-k2JSna/shell",
+            493,
+            []
+          ]
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.claude-empty-tgOhHh/shell\\\": re-issue the command if it still makes sense there.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.claude-empty-tgOhHh/shell\\\": re-issue the command if it still makes sense there.\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/home/.claude-empty-tgOhHh/shell\\nShell cwd was reset to <tmp>/home/.claude-empty-tgOhHh/shell\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": [
+          [
+            ".claude-empty-tgOhHh/shell",
+            493,
+            []
+          ]
+        ]
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"ENOTDIR: not a directory, posix_spawn '/bin/zsh'\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"ENOTDIR: not a directory, posix_spawn '/bin/zsh'\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"ENOTDIR: not a directory, posix_spawn '/bin/zsh'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      }
+    ]
+  },
+  "cwdOld": {
+    "evidence_id": "ev_0871b560097ed7554264bcbaa0fb30ae3ab9228547beb3dee221afd390e4364d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "move",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists. Please restart Claude from an existing directory.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      }
+    ]
+  },
+  "cwdNew": {
+    "evidence_id": "ev_def9f73950f1966880382dd737b38bb2554cbe75160dedb07f37a998c55cda56",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"RAN_FIRST_226\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "move",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-GKa8Ng\\\". Check the directory before retrying.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-GKa8Ng\\\". Check the directory before retrying.\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/home/.moss-empty-GKa8Ng\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-N17OwH\\\". Check the directory before retrying.\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-N17OwH\\\". Check the directory before retrying.\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"<tmp>/home/.moss-empty-N17OwH\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ]
+            ]
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"Exit code 126\\n[Request interrupted by user for tool use]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false,
+        "recovery": []
+      }
+    ]
+  },
+  "startUp": {
+    "evidence_id": "ev_c7057dd4517fe756449800a928946abccdc3ff0a32dddb47baa87aebf73ba0e7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ok",
+        "code": 0,
+        "signal": null,
+        "removed": false,
+        "out": "Usage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive ",
+        "err": ""
+      },
+      {
+        "key": "removed",
+        "code": 1,
+        "signal": null,
+        "removed": true,
+        "out": "",
+        "err": "The current directory no longer exists (it was deleted or moved). Start Claude Code from an existing directory.\n"
+      },
+      {
+        "key": "version",
+        "code": 0,
+        "signal": null,
+        "removed": true,
+        "out": "2.1.346 (Claude Code)\n",
+        "err": ""
+      }
+    ]
+  },
+  "startOld": {
+    "evidence_id": "ev_b64fc0f18028362d3a07240c3eb237a4240c098ae1413b9a4e0a2dd281037745",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ok",
+        "code": 0,
+        "signal": null,
+        "removed": false,
+        "out": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+        "err": ""
+      },
+      {
+        "key": "removed",
+        "code": 1,
+        "signal": null,
+        "removed": true,
+        "out": "",
+        "err": "Moss failed to start: Error: ENOENT: no such file or directory, uv_cwd\n    at wrappedCwd (node:internal/bootstrap/switches/does_own_process_state:142:28)\n    at getInitialState (file://<repo>/bin/cli.js:2283:20)\n    at file://<repo>/bin/cli.js:3169:11\n    at file://<repo>/bin/cli.js:65:46\n    at file://<repo>/bin/cli.js:10108:3\n    at file://<repo>/bin/cli.js:65:46\n    at file://<repo>/bin/cli"
+      },
+      {
+        "key": "version",
+        "code": 0,
+        "signal": null,
+        "removed": true,
+        "out": "0.1.75 (Moss)\n",
+        "err": ""
+      }
+    ]
+  },
+  "startNew": {
+    "evidence_id": "ev_fb39163834c662cda5ec3a01a3c4a473306096ac1138be8e1a5af57fa0507f83",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ok",
+        "code": 0,
+        "signal": null,
+        "removed": false,
+        "out": "Usage: moss [options] [command] [prompt]\n\nMoss - starts an interactive session b",
+        "err": ""
+      },
+      {
+        "key": "removed",
+        "code": 1,
+        "signal": null,
+        "removed": true,
+        "out": "",
+        "err": "The current directory no longer exists. Start Moss from an existing directory.\n"
+      },
+      {
+        "key": "version",
+        "code": 0,
+        "signal": null,
+        "removed": true,
+        "out": "0.1.75 (Moss)\n",
+        "err": ""
+      }
+    ]
+  },
+  "siblingUp": {
+    "evidence_id": "ev_f3f4a5fc86e17aef8ed1d3fd011f254177d6706ac2c78d4b2bea6e1696320a63",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ls",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nls: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "user",
+              "api-request-blob"
+            ]
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "grep",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 2\\nugrep: warning: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "user",
+              "api-request-blob"
+            ]
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "write",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nmkdir: rules: File exists\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": true
+      },
+      {
+        "key": "pass",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"one.txt\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6243
+              ]
+            ],
+            "snapshot": [
+              "user",
+              "api-request-blob"
+            ]
+          }
+        ],
+        "child": false
+      }
+    ]
+  },
+  "siblingOld": {
+    "evidence_id": "ev_8746a46bfd242fa6e9df2ac1ee25c0e06783718fa8a6e79333c407fb66251d44",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ls",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nls: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"<tool_use_error>Cancelled: parallel tool call Bash(ls missing226) errored</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "grep",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 2\\ngrep: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"<tool_use_error>Cancelled: parallel tool call Bash(grep xyz missing226) errored</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "write",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nmkdir: rules: File exists\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"<tool_use_error>Cancelled: parallel tool call Bash(mkdir rules) errored</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "pass",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"one.txt\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "user"
+            ]
+          }
+        ],
+        "child": false
+      }
+    ]
+  },
+  "siblingNew": {
+    "evidence_id": "ev_b8c4a9ee6acb74a4e4627a02269aa6b92aab7a1972d1dc585e3e1909b066f5b8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "ls",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nls: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "user"
+            ]
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "grep",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 2\\ngrep: missing226: No such file or directory\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "user"
+            ]
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "write",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                true,
+                "\"Exit code 1\\nmkdir: rules: File exists\""
+              ],
+              [
+                "toolu226_1",
+                true,
+                "\"<tool_use_error>Cancelled: parallel tool call Bash(mkdir rules) errored</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": []
+          }
+        ],
+        "child": false
+      },
+      {
+        "key": "pass",
+        "events": [
+          {
+            "results": []
+          },
+          {
+            "results": [
+              [
+                "toolu226_0",
+                false,
+                "\"one.txt\""
+              ],
+              [
+                "toolu226_1",
+                false,
+                "\"SNAPSHOT_222\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "user"
+            ]
+          }
+        ],
+        "child": false
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "move",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-tvolQE\\\". Check the directory before retrying.\""
+            ]
+          ]
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-tvolQE\\\". Check the directory before retrying.\""
+            ],
+            [
+              "toolu226_1",
+              false,
+              "\"<tmp>/home/.moss-empty-tvolQE\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "deleted",
+      "events": [
+        {
+          "results": []
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-PBIDY2\\\". Check the directory before retrying.\""
+            ]
+          ]
+        },
+        {
+          "results": [
+            [
+              "toolu226_0",
+              true,
+              "\"Working directory \\\"<tmp>/cwd\\\" no longer exists, so this command was not run. Shell cwd recovered to \\\"<tmp>/home/.moss-empty-PBIDY2\\\". Check the directory before retrying.\""
+            ],
+            [
+              "toolu226_1",
+              false,
+              "\"<tmp>/home/.moss-empty-PBIDY2\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ]
+}
