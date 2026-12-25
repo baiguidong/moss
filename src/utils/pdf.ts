@@ -170,6 +170,27 @@ export async function isPdftoppmAvailable(): Promise<boolean> {
   return pdftoppmAvailable
 }
 
+export function pdfRenderError(stderr: string, filePath: string): PDFError {
+  // Poppler prints non-ASCII path bytes as <xx>. Only restore the known
+  // filename, leaving arbitrary escape sequences in the diagnostic intact.
+  const escaped = filePath.replace(/[^\x00-\x7f]+/g, part =>
+    Array.from(Buffer.from(part), byte => `<${byte.toString(16)}>`).join(''),
+  )
+  const display = escaped === filePath ? stderr : stderr.replaceAll(escaped, () => filePath)
+  const diagnostic = display.replaceAll(filePath, '')
+  if (/password/i.test(diagnostic)) {
+    return {
+      reason: 'password_protected',
+      message: 'PDF is password-protected. Please provide an unprotected version.',
+    }
+  }
+  if (/damaged|corrupt|invalid/i.test(diagnostic)) {
+    return { reason: 'corrupted', message: 'PDF file is corrupted or invalid.' }
+  }
+  const prefix = display === stderr ? 'pdftoppm failed' : 'Could not render PDF'
+  return { reason: 'unknown', message: `${prefix}: ${display}` }
+}
+
 /**
  * Extract PDF pages as JPEG images using pdftoppm.
  * Produces page-01.jpg, page-02.jpg, etc. in an output directory.
@@ -243,29 +264,7 @@ export async function extractPDFPages(
         return { success: false, error: { reason: 'unknown', message: 'Requested page selection ' + selection +
           ' is outside the document (PDF has ' + outside[1] + ' pages).' } }
       }
-      if (/password/i.test(stderr)) {
-        return {
-          success: false,
-          error: {
-            reason: 'password_protected',
-            message:
-              'PDF is password-protected. Please provide an unprotected version.',
-          },
-        }
-      }
-      if (/damaged|corrupt|invalid/i.test(stderr)) {
-        return {
-          success: false,
-          error: {
-            reason: 'corrupted',
-            message: 'PDF file is corrupted or invalid.',
-          },
-        }
-      }
-      return {
-        success: false,
-        error: { reason: 'unknown', message: `pdftoppm failed: ${stderr}` },
-      }
+      return { success: false, error: pdfRenderError(stderr, filePath) }
     }
 
     // Read generated image files and sort naturally

@@ -4,6 +4,27 @@ import { validateRewrittenInput } from '../../services/tools/validateRewrittenIn
 import { zodToJsonSchema } from '../../utils/zodToJsonSchema.js'
 import { FileReadTool } from './FileReadTool.js'
 import { normalizeToolInput } from '../../utils/api.js'
+import { pdfRenderError } from '../../utils/pdf.js'
+
+test('Poppler errors display the requested path without classifying its folder names', () => {
+  for (const folder of ['password', 'invalid', 'corrupted', 'damaged']) {
+    const file = '/' + folder + '/café-报告.pdf'
+    const escaped = '/' + folder + '/caf<c3><a9>-<e6><8a><a5><e5><91><8a>.pdf'
+    for (const name of [file, escaped]) {
+      const error = pdfRenderError("Couldn't open file '" + name + "': Permission denied.", file)
+      expect(error.reason).toBe('unknown')
+      expect(error.message).toContain(file)
+      expect(error.message).toContain('Permission denied')
+    }
+  }
+})
+
+test('the diagnostic outside the file name still determines the cause', () => {
+  const file = '/password/invalid.pdf'
+  expect(pdfRenderError('Incorrect password: ' + file, file).reason).toBe('password_protected')
+  expect(pdfRenderError(file + ': Invalid XRef entry', file).reason).toBe('corrupted')
+  expect(pdfRenderError('I/O Error: <c3><a9> <ff> <0a>', file).message).toContain('<c3><a9> <ff> <0a>')
+})
 
 test('Read omits blank pages from execution input and preserves the original tool call', () => {
   for (const pages of ['', '  ', '\t\n']) {
