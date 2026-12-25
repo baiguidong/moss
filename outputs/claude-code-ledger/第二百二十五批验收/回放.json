@@ -1,0 +1,6553 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "ad742008c",
+  "desktopBefore": [
+    {
+      "key": "on-gone",
+      "events": [
+        {
+          "phase": 0,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": [
+            "GUIDE225"
+          ],
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            [
+              "text",
+              [
+                "probe225",
+                "echo225"
+              ]
+            ],
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": [
+            "GUIDE225"
+          ],
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            [
+              "text",
+              [
+                "probe225",
+                "echo225"
+              ]
+            ],
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null],
+            ["text",null],
+            ["text",["NEXT221"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "off-gone",
+      "events": [
+        {
+          "phase": 0,
+          "serverTools": [
+            "mcp__probe225__echo225"
+          ],
+          "system": [
+            "GUIDE225"
+          ],
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "serverTools": [
+            "mcp__probe225__echo225"
+          ],
+          "system": [
+            "GUIDE225"
+          ],
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "serverTools": [],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null],
+            ["text",null],
+            ["text",["NEXT221"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "connectUp": {
+    "evidence_id": "ev_15a6a890550a5309a52b46c0eaca46ce45a322673299d6241a8bad93f7692c90",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 206,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 228,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 159,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "disconnected",
+                  "probe225"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                164,
+                "started"
+              ],
+              [
+                167,
+                "server/discover"
+              ],
+              [
+                171,
+                "initialize"
+              ],
+              [
+                174,
+                "notifications/initialized"
+              ],
+              [
+                174,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 188,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 210,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 147,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              [
+                "text",
+                [
+                  "disconnected",
+                  "probe225"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                152,
+                "started"
+              ],
+              [
+                154,
+                "server/discover"
+              ],
+              [
+                157,
+                "initialize"
+              ],
+              [
+                159,
+                "notifications/initialized"
+              ],
+              [
+                159,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 222,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 238,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 14715,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                179,
+                "started"
+              ],
+              [
+                181,
+                "server/discover"
+              ],
+              [
+                184,
+                "initialize"
+              ],
+              [
+                188,
+                "notifications/initialized"
+              ],
+              [
+                188,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                179,
+                "started"
+              ],
+              [
+                181,
+                "server/discover"
+              ],
+              [
+                184,
+                "initialize"
+              ],
+              [
+                14688,
+                "notifications/initialized"
+              ],
+              [
+                14689,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 175,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 191,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 14662,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                143,
+                "started"
+              ],
+              [
+                145,
+                "server/discover"
+              ],
+              [
+                147,
+                "initialize"
+              ],
+              [
+                149,
+                "notifications/initialized"
+              ],
+              [
+                150,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                127,
+                "started"
+              ],
+              [
+                130,
+                "server/discover"
+              ],
+              [
+                133,
+                "initialize"
+              ],
+              [
+                14637,
+                "notifications/initialized"
+              ],
+              [
+                14638,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "connectOld": {
+    "evidence_id": "ev_34189744a866d59e3a17ad04b67ebaac57363e88cf637a1c0fcf77b2ff8569cc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 833,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 883,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 637,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                662,
+                "started"
+              ],
+              [
+                665,
+                "initialize"
+              ],
+              [
+                671,
+                "notifications/initialized"
+              ],
+              [
+                673,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 685,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 713,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 614,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                553,
+                "started"
+              ],
+              [
+                555,
+                "initialize"
+              ],
+              [
+                559,
+                "notifications/initialized"
+              ],
+              [
+                561,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 699,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 728,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 15191,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                562,
+                "started"
+              ],
+              [
+                564,
+                "initialize"
+              ],
+              [
+                568,
+                "notifications/initialized"
+              ],
+              [
+                569,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                545,
+                "started"
+              ],
+              [
+                547,
+                "initialize"
+              ],
+              [
+                15052,
+                "notifications/initialized"
+              ],
+              [
+                15054,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 687,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 717,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 15185,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                556,
+                "started"
+              ],
+              [
+                558,
+                "initialize"
+              ],
+              [
+                563,
+                "notifications/initialized"
+              ],
+              [
+                565,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                551,
+                "started"
+              ],
+              [
+                554,
+                "initialize"
+              ],
+              [
+                15059,
+                "notifications/initialized"
+              ],
+              [
+                15061,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "connectNew": {
+    "evidence_id": "ev_cf1ba6d080619a244cc555578b8fff52253e737b58962254e279b6464766b424",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 882,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 930,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 835,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "disconnected",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "disconnected",
+                  "probe225"
+                ]
+              ],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                702,
+                "started"
+              ],
+              [
+                704,
+                "initialize"
+              ],
+              [
+                708,
+                "notifications/initialized"
+              ],
+              [
+                709,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1671,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1798,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 1414,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "disconnected",
+                  "probe225"
+                ]
+              ],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                1361,
+                "started"
+              ],
+              [
+                1363,
+                "initialize"
+              ],
+              [
+                1368,
+                "notifications/initialized"
+              ],
+              [
+                1369,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1090,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1168,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 15549,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                863,
+                "started"
+              ],
+              [
+                867,
+                "initialize"
+              ],
+              [
+                873,
+                "notifications/initialized"
+              ],
+              [
+                875,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                912,
+                "started"
+              ],
+              [
+                914,
+                "initialize"
+              ],
+              [
+                15420,
+                "notifications/initialized"
+              ],
+              [
+                15422,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-late",
+        "events": [
+          {
+            "phase": 0,
+            "time": 620,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 642,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 15116,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                503,
+                "started"
+              ],
+              [
+                505,
+                "initialize"
+              ],
+              [
+                508,
+                "notifications/initialized"
+              ],
+              [
+                509,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                495,
+                "started"
+              ],
+              [
+                497,
+                "initialize"
+              ],
+              [
+                15001,
+                "notifications/initialized"
+              ],
+              [
+                15002,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "guideUp": {
+    "evidence_id": "ev_7c975ca8dcb77c7c81ee39104295f430fa85578686220b211c04f97e5d356987",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1157,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1198,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 145,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "disconnected",
+                  "probe225"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 280,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225",
+                  "disconnected",
+                  "probe225"
+                ]
+              ],
+              ["text",null],
+              ["text",["NEXT221"]],
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225",
+                  "ToolSearch",
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                1091,
+                "started"
+              ],
+              [
+                1095,
+                "server/discover"
+              ],
+              [
+                1101,
+                "initialize"
+              ],
+              [
+                1104,
+                "notifications/initialized"
+              ],
+              [
+                1105,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                235,
+                "started"
+              ],
+              [
+                240,
+                "server/discover"
+              ],
+              [
+                242,
+                "initialize"
+              ],
+              [
+                245,
+                "notifications/initialized"
+              ],
+              [
+                245,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-change",
+        "events": [
+          {
+            "phase": 0,
+            "time": 238,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 304,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 243,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 198,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225",
+                  "skills are available"
+                ]
+              ],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                201,
+                "started"
+              ],
+              [
+                204,
+                "server/discover"
+              ],
+              [
+                206,
+                "initialize"
+              ],
+              [
+                210,
+                "notifications/initialized"
+              ],
+              [
+                210,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                198,
+                "started"
+              ],
+              [
+                200,
+                "server/discover"
+              ],
+              [
+                203,
+                "initialize"
+              ],
+              [
+                206,
+                "notifications/initialized"
+              ],
+              [
+                206,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                157,
+                "started"
+              ],
+              [
+                160,
+                "server/discover"
+              ],
+              [
+                163,
+                "initialize"
+              ],
+              [
+                167,
+                "notifications/initialized"
+              ],
+              [
+                167,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                14,
+                6243
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-disabled",
+        "events": [
+          {
+            "phase": 0,
+            "time": 226,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 257,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 286,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 343,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                189,
+                "started"
+              ],
+              [
+                191,
+                "server/discover"
+              ],
+              [
+                195,
+                "initialize"
+              ],
+              [
+                197,
+                "notifications/initialized"
+              ],
+              [
+                198,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                242,
+                "started"
+              ],
+              [
+                245,
+                "server/discover"
+              ],
+              [
+                248,
+                "initialize"
+              ],
+              [
+                252,
+                "notifications/initialized"
+              ],
+              [
+                252,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                202,
+                "started"
+              ],
+              [
+                208,
+                "server/discover"
+              ],
+              [
+                216,
+                "initialize"
+              ],
+              [
+                223,
+                "notifications/initialized"
+              ],
+              [
+                224,
+                "tools/list"
+              ]
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "environment",
+                null,
+                null
+              ],
+              [
+                "model",
+                null,
+                null
+              ],
+              [
+                "session_context",
+                null,
+                null
+              ],
+              [
+                "date",
+                null,
+                null
+              ],
+              [
+                "remote_session_change",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ],
+              [
+                "prompt_snapshot",
+                null,
+                null
+              ]
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "guideOld": {
+    "evidence_id": "ev_3821ec002988d2039940e2d0681265fa51d6ba032e0fa5e83517267234d6b5cd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 827,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 871,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 891,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 1160,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                641,
+                "started"
+              ],
+              [
+                643,
+                "initialize"
+              ],
+              [
+                650,
+                "notifications/initialized"
+              ],
+              [
+                652,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                845,
+                "started"
+              ],
+              [
+                852,
+                "initialize"
+              ],
+              [
+                860,
+                "notifications/initialized"
+              ],
+              [
+                861,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-change",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1028,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1072,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 872,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "NEW225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 716,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": [
+              "NEW225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                844,
+                "started"
+              ],
+              [
+                847,
+                "initialize"
+              ],
+              [
+                851,
+                "notifications/initialized"
+              ],
+              [
+                852,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                721,
+                "started"
+              ],
+              [
+                724,
+                "initialize"
+              ],
+              [
+                727,
+                "notifications/initialized"
+              ],
+              [
+                728,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                572,
+                "started"
+              ],
+              [
+                575,
+                "initialize"
+              ],
+              [
+                578,
+                "notifications/initialized"
+              ],
+              [
+                579,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-disabled",
+        "events": [
+          {
+            "phase": 0,
+            "time": 729,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 767,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 1151,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 1117,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": [
+              "GUIDE225"
+            ],
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              [
+                "text",
+                [
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                573,
+                "started"
+              ],
+              [
+                579,
+                "initialize"
+              ],
+              [
+                587,
+                "notifications/initialized"
+              ],
+              [
+                591,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                943,
+                "started"
+              ],
+              [
+                950,
+                "initialize"
+              ],
+              [
+                955,
+                "notifications/initialized"
+              ],
+              [
+                956,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                965,
+                "started"
+              ],
+              [
+                968,
+                "initialize"
+              ],
+              [
+                973,
+                "notifications/initialized"
+              ],
+              [
+                975,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 2,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "guideNew": {
+    "evidence_id": "ev_2cd6945669ea80658be865400dcd41100a8ae46e1d6011660c80db9612d164a2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "on-gone",
+        "events": [
+          {
+            "phase": 0,
+            "time": 930,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 963,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 844,
+            "serverTools": [],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "disconnected",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "disconnected",
+                  "probe225"
+                ]
+              ],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 1659,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "no longer available",
+                  "disconnected",
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "disconnected",
+                  "probe225"
+                ]
+              ],
+              ["text",["NEXT221"]],
+              ["text",null],
+              [
+                "text",
+                [
+                  "ToolSearch",
+                  "probe225",
+                  "echo225"
+                ]
+              ],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                706,
+                "started"
+              ],
+              [
+                708,
+                "initialize"
+              ],
+              [
+                715,
+                "notifications/initialized"
+              ],
+              [
+                718,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                1342,
+                "started"
+              ],
+              [
+                1345,
+                "initialize"
+              ],
+              [
+                1349,
+                "notifications/initialized"
+              ],
+              [
+                1351,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "deferred_tools_delta",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "off-change",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1704,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1744,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 1144,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 1195,
+            "serverTools": [
+              "mcp__probe225__echo225"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              [
+                "text",
+                [
+                  "probe225",
+                  "GUIDE225"
+                ]
+              ],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                1288,
+                "started"
+              ],
+              [
+                1290,
+                "initialize"
+              ],
+              [
+                1296,
+                "notifications/initialized"
+              ],
+              [
+                1297,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                848,
+                "started"
+              ],
+              [
+                855,
+                "initialize"
+              ],
+              [
+                871,
+                "notifications/initialized"
+              ],
+              [
+                875,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                868,
+                "started"
+              ],
+              [
+                871,
+                "initialize"
+              ],
+              [
+                877,
+                "notifications/initialized"
+              ],
+              [
+                878,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 2,
+            "attachments": [
+              [
+                "file",
+                null,
+                null
+              ],
+              [
+                "mcp_instructions_delta",
+                null,
+                null
+              ],
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "on-disabled",
+        "events": [
+          {
+            "phase": 0,
+            "time": 1406,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "time": 1446,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "time": 950,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          },
+          {
+            "phase": 2,
+            "time": 1176,
+            "serverTools": [
+              "ToolSearch"
+            ],
+            "system": null,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",null],
+              ["text",null],
+              ["text",["NEXT221"]],
+              ["text",null],
+              ["text",["NEXT221"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "service": [
+              [
+                998,
+                "started"
+              ],
+              [
+                1002,
+                "initialize"
+              ],
+              [
+                1010,
+                "notifications/initialized"
+              ],
+              [
+                1012,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "service": [
+              [
+                669,
+                "started"
+              ],
+              [
+                675,
+                "initialize"
+              ],
+              [
+                685,
+                "notifications/initialized"
+              ],
+              [
+                685,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "service": [
+              [
+                924,
+                "started"
+              ],
+              [
+                927,
+                "initialize"
+              ],
+              [
+                931,
+                "notifications/initialized"
+              ],
+              [
+                933,
+                "tools/list"
+              ]
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 2,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "on-gone",
+      "events": [
+        {
+          "phase": 0,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "ToolSearch",
+                "probe225",
+                "echo225"
+              ]
+            ],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "ToolSearch",
+                "probe225",
+                "echo225"
+              ]
+            ],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "serverTools": [
+            "ToolSearch"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "ToolSearch",
+                "probe225",
+                "echo225"
+              ]
+            ],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "no longer available",
+                "disconnected",
+                "ToolSearch",
+                "probe225",
+                "echo225"
+              ]
+            ],
+            [
+              "text",
+              [
+                "disconnected",
+                "probe225"
+              ]
+            ],
+            ["text",["NEXT221"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "off-gone",
+      "events": [
+        {
+          "phase": 0,
+          "serverTools": [
+            "mcp__probe225__echo225"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "serverTools": [
+            "mcp__probe225__echo225"
+          ],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "serverTools": [],
+          "system": null,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "probe225",
+                "GUIDE225"
+              ]
+            ],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",null],
+            ["text",null],
+            [
+              "text",
+              [
+                "disconnected",
+                "probe225"
+              ]
+            ],
+            ["text",["NEXT221"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ]
+}
