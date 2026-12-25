@@ -1297,14 +1297,7 @@ export class QueryEngine {
 
       // Check if USD budget has been exceeded
       if (maxBudgetUsd !== undefined && getTotalCost() >= maxBudgetUsd) {
-        if (persistSession) {
-          if (
-            isEnvTruthy(process.env.CLAUDE_CODE_EAGER_FLUSH) ||
-            isEnvTruthy(process.env.CLAUDE_CODE_IS_COWORK)
-          ) {
-            await flushSessionStorage()
-          }
-        }
+        if (persistSession) await flushSessionStorage()
         yield {
           type: 'result',
           subtype: 'error_max_budget_usd',
@@ -1340,14 +1333,7 @@ export class QueryEngine {
           10,
         )
         if (callsThisQuery >= maxRetries) {
-          if (persistSession) {
-            if (
-              isEnvTruthy(process.env.CLAUDE_CODE_EAGER_FLUSH) ||
-              isEnvTruthy(process.env.CLAUDE_CODE_IS_COWORK)
-            ) {
-              await flushSessionStorage()
-            }
-          }
+          if (persistSession) await flushSessionStorage()
           yield {
             type: 'result',
             subtype: 'error_max_structured_output_retries',

@@ -20,7 +20,7 @@ const { deriveContextUsage } = await import('../ui/src/renderer-react/lib/contex
 const envKeys = ['MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'MOSS_MODEL_AUTH_TOKEN', 'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY',
   'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD', 'TEST_ENABLE_SESSION_PERSISTENCE',
-  'CLAUDE_CODE_EAGER_FLUSH']
+  'CLAUDE_CODE_EAGER_FLUSH', 'MAX_STRUCTURED_OUTPUT_RETRIES']
 let previousEnv: Record<string, string | undefined>
 let root: string
 let previousMacro: unknown
@@ -178,6 +178,46 @@ test('a prompt queued during the last tool turn stays available for the next sub
     removeByFilter(cmd => cmd.uuid === uuid)
   }
 })
+
+for (const limit of ['budget', 'schema']) {
+  test(`the ${limit} limit result is sent after the last message is on disk`, async () => {
+    delete process.env.CLAUDE_CODE_EAGER_FLUSH
+    process.env.MAX_STRUCTURED_OUTPUT_RETRIES = '1'
+    const sessionId = asSessionId(randomUUID())
+    const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')
+    const jsonSchema = { type: 'object', properties: { value: { type: 'number' } }, required: ['value'] }
+    const built = createSyntheticOutputTool(jsonSchema)
+    if ('error' in built) throw new Error(built.error)
+    const budget = limit === 'budget'
+    // VCR buffers the entire stream and charges it before the first event.
+    // Deliver the mocked stream as it arrives, like the CLI.
+    const vcr = await import('./services/vcr.js')
+    const directStream: typeof vcr.withStreamingVCR = (_messages, generate) => generate()
+    using stream = spyOn(vcr, 'withStreamingVCR').mockImplementation(directStream)
+    const { getTotalCost } = await import('./cost-tracker.js')
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+      if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+      if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+      return toolResponseStream(1, budget)
+    })
+    await runWithSessionIdContext(sessionId, root, async () => {
+      const store = createStore(getDefaultAppState())
+      const engine = new QueryEngine({ cwd: root, commands: [], mcpClients: [], agents: [],
+        ...(budget ? { tools: [], maxBudgetUsd: getTotalCost() + 0.000001 } : { tools: [built.tool], jsonSchema }),
+        canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+        getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+        userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
+      let saved
+      for await (const event of engine.submitMessage('initial')) {
+        if (event.type !== 'result') continue
+        expect(event.subtype).toBe(budget ? 'error_max_budget_usd' : 'error_max_structured_output_retries')
+        saved = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+      }
+      expect(saved).toContain(budget ? 'ordinary text' : '"tool_result"')
+    })
+  })
+}
 
 test('replay acknowledges a client prompt even when pasted text contains command output tags', async () => {
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
