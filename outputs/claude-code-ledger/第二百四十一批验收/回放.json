@@ -1,0 +1,3983 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "3c460201d",
+  "parUp": {
+    "evidence_id": "ev_b9c23f753803194f4a0373fe245054f33a2666eeedcb57b6288c3b50f5837a27",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "pre",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "post",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "parOld": {
+    "evidence_id": "ev_765ae8307915ad964f9c41c4a65d3066e8d984e3057112e0d20fa1a5866a582b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "pre",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "post",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "parNew": {
+    "evidence_id": "ev_4659d69a47a44daadb638ef12aeb53772fa30ed23f95311587d5e70b1268ca7a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "pre",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postone",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "post",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "optUp": {
+    "evidence_id": "ev_f1777b7855772148878354e96834d0aa26d797e446e27c1b4798d8ee4d4f40ae",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "optOld": {
+    "evidence_id": "ev_7e0c616f7f5f8785ebc7ae30eb3114f329fa7aa36208e8f1452c5f4e0eea8f1d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "optNew": {
+    "evidence_id": "ev_21937db1d9117556ffd37f8054f19c537f1c9bf51f835c1a28637fb010eb1353",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              [
+                "tool_result",
+                [
+                  "SNAPSHOT_222",
+                  "HOOK241"
+                ]
+              ],
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "postoff",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              [
+                "tool_result",
+                [
+                  "SNAPSHOT_222",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "chainUp": {
+    "evidence_id": "ev_ca5ba50d781a214dc4bc46bb3d2e1f8d5d6d0570cb4da16e8414152700704733",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "environment",
+              0,
+              null
+            ],
+            [
+              "model",
+              1,
+              null
+            ],
+            [
+              "session_context",
+              2,
+              null
+            ],
+            [
+              "date",
+              3,
+              null
+            ],
+            [
+              "prompt_snapshot",
+              4,
+              null
+            ],
+            [
+              "assistant",
+              5,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              6,
+              "toolu221_read"
+            ],
+            [
+              "hook_success",
+              7,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              8,
+              "toolu221_bad"
+            ],
+            [
+              "user",
+              6,
+              "toolu221_bad"
+            ],
+            [
+              "hook_success",
+              10,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              11,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              7,
+              "toolu221_read"
+            ],
+            [
+              "prompt_snapshot",
+              13,
+              null
+            ],
+            [
+              "assistant",
+              14,
+              null
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              [
+                "text",
+                [
+                  "HOOK241",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "environment",
+              0,
+              null
+            ],
+            [
+              "model",
+              1,
+              null
+            ],
+            [
+              "session_context",
+              2,
+              null
+            ],
+            [
+              "date",
+              3,
+              null
+            ],
+            [
+              "prompt_snapshot",
+              4,
+              null
+            ],
+            [
+              "assistant",
+              5,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              6,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              6,
+              "toolu221_bad"
+            ],
+            [
+              "hook_success",
+              8,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              9,
+              "toolu221_bad"
+            ],
+            [
+              "user",
+              7,
+              "toolu221_read"
+            ],
+            [
+              "hook_success",
+              11,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              12,
+              "toolu221_read"
+            ],
+            [
+              "prompt_snapshot",
+              13,
+              null
+            ],
+            [
+              "assistant",
+              14,
+              null
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "chainOld": {
+    "evidence_id": "ev_fc2f67ecdc551414f464eaef95fc250ac30d0ef8c7d8521e244c837105db2657",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "assistant",
+              0,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              3,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              4,
+              "toolu221_bad"
+            ],
+            [
+              "user",
+              3,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              6,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              4,
+              "toolu221_read"
+            ],
+            [
+              "assistant",
+              8,
+              null
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "assistant",
+              0,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              3,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              3,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              5,
+              "toolu221_bad"
+            ],
+            [
+              "user",
+              4,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              7,
+              "toolu221_read"
+            ],
+            [
+              "assistant",
+              8,
+              null
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "chainNew": {
+    "evidence_id": "ev_0154b17a1715749aaf23e4287125bfe2ac103c017b74767cdae5dd5fabc8fb9f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "preon",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["SNAPSHOT_222"]],
+              ["tool_result",["HELLO"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              [
+                "tool_result",
+                [
+                  "SNAPSHOT_222",
+                  "HOOK241"
+                ]
+              ],
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                null
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "assistant",
+              0,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              3,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              4,
+              "toolu221_bad"
+            ],
+            [
+              "user",
+              3,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              6,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              4,
+              "toolu221_read"
+            ],
+            [
+              "assistant",
+              8,
+              null
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "poston",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              ["tool_result",["HELLO"]],
+              ["tool_result",["SNAPSHOT_222"]],
+              ["text",["HOOK241"]],
+              ["text",["HOOK241"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 2,
+            "order": [
+              [
+                "tool_result",
+                [
+                  "HELLO",
+                  "HOOK241"
+                ]
+              ],
+              [
+                "tool_result",
+                [
+                  "SNAPSHOT_222",
+                  "HOOK241"
+                ]
+              ],
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ],
+              [
+                "toolu221_bad",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "queue-operation",
+              -1,
+              null
+            ],
+            [
+              "user",
+              -1,
+              null
+            ],
+            [
+              "assistant",
+              0,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              3,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              4,
+              "toolu221_read"
+            ],
+            [
+              "hook_additional_context",
+              5,
+              "toolu221_read"
+            ],
+            [
+              "user",
+              3,
+              "toolu221_bad"
+            ],
+            [
+              "hook_additional_context",
+              7,
+              "toolu221_bad"
+            ],
+            [
+              "assistant",
+              8,
+              null
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "pairUp": {
+    "evidence_id": "ev_680e93fc1bf9b91233f3e99addeeb1f14202e03c9f42aa77a023e1ca718a7a69",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "error",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 orphaned tool_result in conversation history.",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "pairOld": {
+    "evidence_id": "ev_ac57126ebe30a1762d7b377b74a3159cf8afb393d278f2cf04a832e2194f0a9e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "error",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 messages.2.content.0: unexpected `tool_use_id` found in `tool_result` blocks: toolu221_bad. Each `tool_result` block must have a corresponding `tool_use` block in the previous message.",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                6,
+                "AAAAAZ",
+                "AAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAZ</tool_use_error>\""
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "partial",
+      "events": [
+        {
+          "step": 1,
+          "hooks": 0,
+          "lengths": [],
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "hooks": 2,
+          "lengths": [
+            4,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              false,
+              null
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "hooks": 2,
+          "lengths": [
+            4,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              false,
+              null
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "hooks": 2,
+          "lengths": [
+            4,
+            4,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              false,
+              null
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu221_2",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nHELLO\nb\r\nc\n",
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ]
+}
