@@ -1,6 +1,25 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as permissions from '../utils/permissions/permissions.js'
-import { getCanUseToolFn, joinPromptValues } from './print.js'
+import { mkdtemp, realpath, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { runWithCwdOverride } from '../utils/cwd.js'
+import { getCanUseToolFn, getPrintTurnCwd, joinPromptValues } from './print.js'
+
+test('print keeps the current shell directory between turns until it disappears', async () => {
+  const initial = process.cwd()
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-print-cwd-')))
+  try {
+    await runWithCwdOverride(dir, async () => {
+      expect(await getPrintTurnCwd()).toBe(dir)
+      expect(process.cwd()).toBe(initial)
+      await rm(dir, { recursive: true })
+      expect(await getPrintTurnCwd()).toBe(initial)
+    })
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test('plain print offers only unresolved asks to PermissionRequest hooks', async () => {
   const canUse = getCanUseToolFn(undefined, {} as never, () => [])

@@ -400,6 +400,19 @@ function toBlocks(v: PromptValue): ContentBlockParam[] {
   return typeof v === 'string' ? [{ type: 'text', text: v }] : v
 }
 
+// Each headless prompt creates a new engine. Preserve a foreground Bash cd
+// without changing the process directory or the workspace root.
+export async function getPrintTurnCwd(): Promise<string> {
+  const current = getCwd()
+  try {
+    if ((await stat(current)).isDirectory()) return current
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    if (code !== 'ENOENT' && code !== 'ENOTDIR') throw error
+  }
+  return cwd()
+}
+
 /**
  * Join prompt values from multiple queued commands into one. Strings are
  * newline-joined; if any value is a block array, all values are normalized
@@ -1906,7 +1919,7 @@ function runHeadlessStreaming(
               // The queue also generates UUIDs for inputs that arrived without one.
               promptUuidFromClient: !!cmd.uuid && receivedMessageUuids.has(cmd.uuid),
               isMeta: cmd.isMeta,
-              cwd: cwd(),
+              cwd: await getPrintTurnCwd(),
               tools: allTools,
               refreshTools: () => buildAllTools(getAppState()),
               verbose: options.verbose,
