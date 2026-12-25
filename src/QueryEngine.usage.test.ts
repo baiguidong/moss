@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
@@ -108,6 +108,36 @@ function toolResponseStream(id: number, plain = false) {
   return new Response(events.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''),
     { headers: { 'content-type': 'text/event-stream' } })
 }
+
+test('an existing session can answer after its working directory disappears', async () => {
+  const cwd = await realpath(await mkdtemp(join(root, 'workspace-')))
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    return responseStream()
+  })
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const store = createStore(getDefaultAppState())
+    const create = () => new QueryEngine({
+      cwd, tools: [], commands: [], mcpClients: [], agents: [],
+      canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt',
+      thinkingConfig: { type: 'disabled' },
+    })
+    const engine = create()
+    for (const prompt of ['first', 'next']) {
+      let result
+      for await (const event of engine.submitMessage(prompt)) {
+        if (event.type === 'result') result = event
+      }
+      expect(result?.subtype).toBe('success')
+      if (prompt === 'first') await rm(cwd, { recursive: true })
+    }
+    await expect(create().submitMessage('new').next()).rejects.toThrow('does not exist')
+  })
+})
 
 test('a prompt queued during the last tool turn stays available for the next submission', async () => {
   const { enqueue, peek, removeByFilter } = await import('./utils/messageQueueManager.js')

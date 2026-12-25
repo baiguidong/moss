@@ -413,7 +413,9 @@ export class QueryEngine {
     const refreshTools = baseRefreshTools ? () => prepareTools(baseRefreshTools()) : undefined
 
     this.discoveredSkillNames.clear()
-    setCwd(cwd)
+    // An existing workspace can disappear between prompts. Let the shell
+    // handle recovery on actual tool use without blocking a text-only turn.
+    if (this.mutableMessages.length === 0 || cwd !== getCwd()) setCwd(cwd)
     const persistSession = !isSessionPersistenceDisabled()
     const startTime = Date.now()
     logForDiagnosticsNoPII('info', 'query_engine_submit_started', {
