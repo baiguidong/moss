@@ -4,7 +4,13 @@ import { validateRewrittenInput } from '../../services/tools/validateRewrittenIn
 import { zodToJsonSchema } from '../../utils/zodToJsonSchema.js'
 import { FileReadTool } from './FileReadTool.js'
 import { normalizeToolInput } from '../../utils/api.js'
-import { pdfRenderError } from '../../utils/pdf.js'
+import { extractPDFPages, pdfRenderError } from '../../utils/pdf.js'
+
+test('a cancelled page read stops before inspecting the PDF or starting Poppler', async () => {
+  const signal = AbortSignal.abort(new Error('page read cancelled'))
+  const result = await extractPDFPages('/missing.pdf', [{ firstPage: 1, lastPage: 1 }], signal)
+  expect(result).toEqual({ success: false, error: { reason: 'unknown', message: 'page read cancelled' } })
+})
 
 test('Poppler errors display the requested path without classifying its folder names', () => {
   for (const folder of ['password', 'invalid', 'corrupted', 'damaged']) {

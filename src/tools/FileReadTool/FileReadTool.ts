@@ -876,6 +876,7 @@ async function callInner(
       const extractResult = await extractPDFPages(
         resolvedFilePath,
         ranges,
+        context.abortController.signal,
       )
       if (!extractResult.success) {
         throw new Error(extractResult.error.message)

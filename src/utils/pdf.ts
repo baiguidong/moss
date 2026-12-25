@@ -202,9 +202,11 @@ export function pdfRenderError(stderr: string, filePath: string): PDFError {
 export async function extractPDFPages(
   filePath: string,
   ranges?: readonly PDFPageRange[],
+  signal?: AbortSignal,
 ): Promise<PDFResult<PDFExtractPagesResult>> {
   let unfinishedDir: string | undefined
   try {
+    signal?.throwIfAborted()
     if (ranges && (!ranges.length ||
         ranges.reduce((sum, r) => sum + (r.lastPage - r.firstPage + 1), 0) > PDF_MAX_PAGES_PER_READ)) {
       return { success: false, error: { reason: 'too_large', message: 'PDF selection exceeds the per-read page limit.' } }
@@ -250,13 +252,16 @@ export async function extractPDFPages(
     const prefix = join(outputDir, 'page')
     unfinishedDir = outputDir
     for (const range of ranges ?? [undefined]) {
+      signal?.throwIfAborted()
       const args = ['-jpeg', '-r', '100', '-cropbox']
       if (range) args.push('-f', String(range.firstPage), '-l', String(range.lastPage))
       args.push(filePath, prefix)
       const { code, stderr } = await execFileNoThrow('pdftoppm', args, {
+        abortSignal: signal,
         timeout: 120_000,
         useCwd: false,
       })
+      signal?.throwIfAborted()
       if (code === 0) continue
       const outside = /first page \(\d+\).*last page \((\d+)\)/i.exec(stderr)
       if (range && outside) {
