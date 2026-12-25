@@ -27,6 +27,23 @@ test('discard malformed text but preserve valid text, thinking and signatures fr
   expect(output[1]).toBe(thinking)
 })
 
+test('malformed tool names get an unavailable name without changing sibling calls', () => {
+  const read = { type: 'tool_use', id: 'ok', name: 'Read', input: {} }
+  for (const name of [null, undefined, 1, ['Read'], { name: 'Read' }]) {
+    const bad = { ...read, id: 'bad', name, input: '{}' }
+    expect(normalizeContentFromAPI([bad, read] as never, [])).toEqual([
+      { ...bad, name: 'tool_name_missing', input: {} },
+      read,
+    ])
+    expect(bad.name).toBe(name)
+  }
+  const tools = [{ name: 'tool_name_missing', aliases: ['tool_name_missing_1'] }]
+  const bad = { ...read, name: null }
+  expect(normalizeContentFromAPI([bad] as never, tools as never)).toEqual([
+    { ...bad, name: 'tool_name_missing_2' },
+  ])
+})
+
 function assistant(content: unknown[], id: unknown) {
   const message = createAssistantMessage({ content: content as never })
   // Compatible gateways and older transcripts can omit the response ID.

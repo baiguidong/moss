@@ -2179,6 +2179,15 @@ export function normalizeContentFromAPI(
   return contentBlocks.flatMap<BetaMessage['content'][number]>(contentBlock => {
     switch (contentBlock.type) {
       case 'tool_use': {
+        // Keep the call ID so a malformed name gets its own error result.
+        let name = contentBlock.name
+        if (typeof name !== 'string') {
+          name = 'tool_name_missing'
+          let suffix = 0
+          while (findToolByName(tools, name)) {
+            name = `tool_name_missing_${++suffix}`
+          }
+        }
         if (
           typeof contentBlock.input !== 'string' &&
           !isObject(contentBlock.input)
@@ -2201,7 +2210,7 @@ export function normalizeContentFromAPI(
             // sees empty input. The raw prefix goes to debug log only — no
             // PII-tagged proto column exists for it yet.
             logEvent('tengu_tool_input_json_parse_fail', {
-              toolName: sanitizeToolNameForAnalytics(contentBlock.name),
+              toolName: sanitizeToolNameForAnalytics(name),
               inputLen: contentBlock.input.length,
             })
           }
@@ -2212,7 +2221,7 @@ export function normalizeContentFromAPI(
 
         // Then apply tool-specific corrections
         if (typeof normalizedInput === 'object' && normalizedInput !== null) {
-          const tool = findToolByName(tools, contentBlock.name)
+          const tool = findToolByName(tools, name)
           if (tool) {
             try {
               normalizedInput = normalizeToolInput(
@@ -2229,6 +2238,7 @@ export function normalizeContentFromAPI(
 
         return {
           ...contentBlock,
+          name,
           input: normalizedInput,
         }
       }
