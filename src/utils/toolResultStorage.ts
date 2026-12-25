@@ -148,9 +148,11 @@ export async function persistLargeHookOutput(
   hookEvent: string,
   toolUseID: string,
   { source = 'additionalContext', maxBytes = MAX_PERSISTED_TOOL_RESULT_BYTES }:
-    { source?: 'additionalContext' | 'stdout'; maxBytes?: number } = {},
+    { source?: 'additionalContext' | 'stdout' | 'blockingError'; maxBytes?: number } = {},
 ): Promise<string> {
-  if (content.length <= MAX_HOOK_OUTPUT_LENGTH) return content
+  const blocking = source === 'blockingError'
+  const half = 25_000
+  if (content.length <= (blocking ? 2 * half + 1024 : MAX_HOOK_OUTPUT_LENGTH)) return content
 
   const id = `${toolUseID}-${hookEvent}`
   const save = (suffix: string) =>
@@ -162,6 +164,15 @@ export async function persistLargeHookOutput(
     : randomBytes(16).toString('hex'))
   if (complete && isPersistError(result) && result.snapshotMismatch) {
     result = await save(randomBytes(16).toString('hex'))
+  }
+  if (blocking) {
+    // Preserve the opening explanation and the final diagnostic even when
+    // the session directory cannot hold a snapshot.
+    const start = content.slice(0, half).replace(/[\uD800-\uDBFF]$/, '')
+    const end = content.slice(-half).replace(/^[\uDC00-\uDFFF]/, '')
+    const omitted = content.length - start.length - end.length
+    const reason = `${start}\n\n... [${omitted} characters truncated] ...\n\n${end}`
+    return isPersistError(result) ? reason : `${reason}\n\n${buildLargeToolResultMessage(result)}`
   }
   if (isPersistError(result)) {
     const preview = content.slice(0, PREVIEW_SIZE_BYTES)

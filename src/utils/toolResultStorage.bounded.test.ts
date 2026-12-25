@@ -88,6 +88,28 @@ test('complete output stays readable, traversal IDs are contained, and disk fail
   expect(String(output.content)).not.toContain('Full output saved')
 }))
 
+test('blocking hook errors keep both ends and save the full reason above the threshold', () => isolated(async () => {
+  const save = (text: string) => persistLargeHookOutput(text, 'PreToolUse', 'call', { source: 'blockingError' })
+  const text = 'a'.repeat(25_000) + 'm'.repeat(1025) + 'z'.repeat(25_000)
+  expect((await save(text.slice(1))) === text.slice(1)).toBe(true)
+  const result = await save(text)
+  expect(result.startsWith(text.slice(0, 25_000))).toBe(true)
+  expect(result).toContain('[1025 characters truncated]')
+  expect(result.includes(text.slice(-25_000))).toBe(true)
+  expect(result.includes('m'.repeat(1025))).toBe(false)
+  const saved = result.match(/Full output saved to: (.+)/)![1]!
+  expect(await readFile(saved, 'utf8')).toBe(text)
+}))
+
+test('a blocked snapshot directory cannot discard a hook denial or claim a saved log', () => isolated(async root => {
+  await writeFile(join(root, 'fixture-session'), 'blocked')
+  const reason = 'denied ' + 'a'.repeat(80_000) + ' end'
+  const result = await persistLargeHookOutput(reason, 'PostToolUse', 'call', { source: 'blockingError' })
+  expect(result.startsWith('denied ') && result.endsWith(' end')).toBe(true)
+  expect(result.length).toBeLessThan(51_024)
+  expect(result).not.toContain('Full output saved')
+}))
+
 test('oversized hook output is persisted with a bounded model preview', () => isolated(async root => {
   const content = 'hook output '.repeat(2_000)
   const modelContent = await persistLargeHookOutput(content, 'UserPromptSubmit', 'hook-use')

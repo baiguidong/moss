@@ -2765,6 +2765,17 @@ async function* executeHooks({
     // Handle different result types
     if (result.blockingError) {
       if (hookEvent === 'PreToolUse') permissionBehavior = 'deny'
+      const original = result.blockingError.blockingError
+      const reason = await persistLargeHookOutput(original, hookEvent, toolUseID, { source: 'blockingError' })
+      if (reason !== original) {
+        result.blockingError = { ...result.blockingError, blockingError: reason }
+        if (result.message?.type === 'attachment' &&
+            result.message.attachment.type === 'hook_blocking_error') {
+          result.message = { ...result.message, attachment: {
+            ...result.message.attachment, blockingError: result.blockingError,
+          } }
+        }
+      }
       yield {
         blockingError: result.blockingError,
       }
