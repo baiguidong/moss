@@ -27,6 +27,18 @@ test('discard malformed text but preserve valid text, thinking and signatures fr
   expect(output[1]).toBe(thinking)
 })
 
+test('overlong tool names fit the wire limit without dispatching a matching prefix', () => {
+  const prefix = 'a'.repeat(200)
+  const bad = { type: 'tool_use', id: 'bad', name: prefix + 'z', input: {} } as const
+  const normal = { ...bad, name: prefix }
+  expect(normalizeContentFromAPI([bad, normal] as never, [])).toEqual([normal, normal])
+  const tools = [{ name: 'other', aliases: [prefix] }]
+  expect(normalizeContentFromAPI([bad] as never, tools as never)).toEqual([{ ...bad, name: 'tool_name_missing' }])
+  const prior = createAssistantMessage({ content: [bad] })
+  expect(normalizeMessagesForAPI([prior], [])[0]).toMatchObject({ message: { content: [normal] } })
+  expect(bad.name).toHaveLength(201)
+})
+
 test('malformed tool names get an unavailable name without changing sibling calls', () => {
   const read = { type: 'tool_use', id: 'ok', name: 'Read', input: {} }
   for (const name of [null, undefined, 1, ['Read'], { name: 'Read' }]) {

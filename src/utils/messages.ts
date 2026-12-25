@@ -1802,7 +1802,7 @@ export function normalizeMessagesForAPI(
                         block.input as Record<string, unknown>,
                       )
                     : block.input
-                  const canonicalName = tool?.name ?? block.name
+                  const canonicalName = boundedToolName(tool?.name ?? block.name)
 
                   // Generic ToolSearch uses only standard tool_use fields.
                   return {
@@ -2176,6 +2176,12 @@ export function mergeUserContentBlocks(
   return [...a.slice(0, -1), smooshed, ...toolResults]
 }
 
+function boundedToolName(name: string): string {
+  return typeof name === 'string' && name.length > 200
+    ? name.slice(0, 200).replace(/[\uD800-\uDBFF]$/, '')
+    : name
+}
+
 // Sometimes the API returns empty messages (eg. "\n\n"). We need to filter these out,
 // otherwise they will give an API error when we send them to the API next time we call query().
 export function normalizeContentFromAPI(
@@ -2190,8 +2196,9 @@ export function normalizeContentFromAPI(
     switch (contentBlock.type) {
       case 'tool_use': {
         // Keep the call ID so a malformed name gets its own error result.
-        let name = contentBlock.name
-        if (typeof name !== 'string') {
+        let name = boundedToolName(contentBlock.name)
+        // Truncating an unknown name must never dispatch its prefix.
+        if (typeof name !== 'string' || (name !== contentBlock.name && findToolByName(tools, name))) {
           name = 'tool_name_missing'
           let suffix = 0
           while (findToolByName(tools, name)) {
