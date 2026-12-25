@@ -1,0 +1,2857 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "856f2e465",
+    "110b396fb",
+    "c4ab9bd9a"
+  ],
+  "desktop": [
+    {
+      "key": "echo",
+      "events": [
+        {
+          "plan": true,
+          "available": true,
+          "result": []
+        },
+        {
+          "plan": true,
+          "available": true,
+          "result": [
+            [
+              null,
+              false,
+              [
+                "ORIGINAL234"
+              ]
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "ORIGINAL234"
+      ]
+    },
+    {
+      "key": "changed",
+      "events": [
+        {
+          "plan": true,
+          "available": true,
+          "result": []
+        },
+        {
+          "plan": true,
+          "available": true,
+          "result": [
+            [
+              true,
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "EXTERNAL234"
+      ]
+    },
+    {
+      "key": "folder",
+      "events": [
+        {
+          "step": 1,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 2,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 3,
+          "available": true,
+          "received": false
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "active": true
+        },
+        {
+          "failure": true
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "events": [
+        {
+          "step": 1,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "receipts": [
+            [
+              "toolu221_1",
+              false
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "receipts": [
+            [
+              "toolu221_1",
+              false
+            ],
+            [
+              "toolu221_2",
+              false
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ],
+  "planUp": {
+    "evidence_id": "ev_7915578a8566c41cd1f932ed3d18a9b0967832f861e40e4eef2c908f2a102c7b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "ORIGINAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      },
+      {
+        "key": "changed_echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "EXTERNAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EXTERNAL234"
+        ]
+      },
+      {
+        "key": "changed_empty",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "EXTERNAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EXTERNAL234"
+        ]
+      },
+      {
+        "key": "edit",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                true,
+                [
+                  "EDITED234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EDITED234"
+        ]
+      }
+    ]
+  },
+  "planOld": {
+    "evidence_id": "ev_ec3d6cac0aadde9cb4b13d3c081b6cc128f550af013cad082349a947943dbd24",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                true,
+                [
+                  "ORIGINAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      },
+      {
+        "key": "changed_echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                true,
+                [
+                  "ORIGINAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      },
+      {
+        "key": "changed_empty",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                true,
+                [
+                  "ORIGINAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      },
+      {
+        "key": "edit",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                true,
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      }
+    ]
+  },
+  "planNew": {
+    "evidence_id": "ev_be3a67862a0416e68f60107114f0e295cac61a691e282e3775e09931a9406fbb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "ORIGINAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "ORIGINAL234"
+        ]
+      },
+      {
+        "key": "changed_echo",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "EXTERNAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EXTERNAL234"
+        ]
+      },
+      {
+        "key": "changed_empty",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                false,
+                [
+                  "EXTERNAL234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EXTERNAL234"
+        ]
+      },
+      {
+        "key": "edit",
+        "events": [
+          {
+            "plan": true,
+            "available": true,
+            "result": []
+          },
+          {
+            "tool": "ExitPlanMode",
+            "fields": [
+              "plan",
+              "planFilePath"
+            ],
+            "preview": "ORIGINAL234"
+          },
+          {
+            "plan": true,
+            "available": true,
+            "result": [
+              [
+                null,
+                true,
+                [
+                  "EDITED234"
+                ]
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "EDITED234"
+        ]
+      }
+    ]
+  },
+  "deliveryUp": {
+    "evidence_id": "ev_bee0ae561894395c7a84b4d802cc5cd6831e15c5d4723ed2fda8d32ce77dce03",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          true
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox — nothing was sent. Try again, or message the lead.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox — nothing was sent. Try again, or message the lead.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "deliveryOld": {
+    "evidence_id": "ev_16fa1bb010b8676d3441b89a34382bc15aa9b13cf9f45a2d3e25b3c3de31963d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          true
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                true,
+                "\"EEXIST: file already exists, mkdir '<tmp>/config/teams/box232/inboxes'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "deliveryFinal": {
+    "evidence_id": "ev_521324e7df5ec804ede03bf463fa326a34acc0b987ebac7f8891d0dd24901df0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          true
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox. No message was sent.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox. No message was sent.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "broadcastUp": {
+    "evidence_id": "ev_3932163a8d04d1ab7c0012d8f5bd814f8f1ce4601d87368be288f6bd118541f6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                true,
+                "\"<tool_use_error>broadcast (to: \\\"*\\\") is no longer supported — send a message per recipient</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                true,
+                "\"<tool_use_error>broadcast (to: \\\"*\\\") is no longer supported — send a message per recipient</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                true,
+                "\"<tool_use_error>broadcast (to: \\\"*\\\") is no longer supported — send a message per recipient</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "broadcastOld": {
+    "evidence_id": "ev_51758f117f7aee8f8a90287efccb7af22260bc9d65070717958f6ee912c969be",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message broadcast to 2 teammate(s): team-lead, fixture\\\",\\\"recipients\\\":[\\\"team-lead\\\",\\\"fixture\\\"],\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@team\\\",\\\"summary\\\":\\\"Mailbox fixture\\\",\\\"content\\\":\\\"LOCAL232\\\"}}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          true
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message broadcast to 2 teammate(s): team-lead, fixture\\\",\\\"recipients\\\":[\\\"team-lead\\\",\\\"fixture\\\"],\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@team\\\",\\\"summary\\\":\\\"Mailbox fixture\\\",\\\"content\\\":\\\"LOCAL232\\\"}}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                true,
+                "\"EEXIST: file already exists, mkdir '<tmp>/config/teams/box232/inboxes'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "broadcastFinal": {
+    "evidence_id": "ev_c647f5d4a766f6ca36408d068845bc90c2a530f77115304f88cb8d5cefcc5d4a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message broadcast to 2 teammate(s): team-lead, fixture\\\",\\\"recipients\\\":[\\\"team-lead\\\",\\\"fixture\\\"],\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@team\\\",\\\"summary\\\":\\\"Mailbox fixture\\\",\\\"content\\\":\\\"LOCAL232\\\"}}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          true
+        ]
+      },
+      {
+        "key": "folder",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Delivery failed for: fixture. Retry only these recipients.\\\",\\\"recipients\\\":[\\\"team-lead\\\"]}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      },
+      {
+        "key": "noroom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Delivery failed for: team-lead, fixture. Retry only these recipients.\\\",\\\"recipients\\\":[]}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          false
+        ]
+      }
+    ]
+  },
+  "endingUp": {
+    "evidence_id": "ev_d2fb1d6b2455aa528c430d0b59dcf54baf48a571a34e79f6df384767543004be",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb\r\nc\n"
+        ]
+      },
+      {
+        "key": "reverse",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\nc\r\n"
+        ]
+      },
+      {
+        "key": "lf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\n"
+        ]
+      },
+      {
+        "key": "crlf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\r\nb\r\n"
+        ]
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb"
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\none\ntwo\nb\r\nc\n"
+        ]
+      }
+    ]
+  },
+  "endingOld": {
+    "evidence_id": "ev_358e18163e472201414bd73a9f8155a1ec4d0ee2fbcc6ad890ee5351b87117f3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\nc\n"
+        ]
+      },
+      {
+        "key": "reverse",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\nc\n"
+        ]
+      },
+      {
+        "key": "lf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\n"
+        ]
+      },
+      {
+        "key": "crlf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\r\nb\r\n"
+        ]
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb"
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\none\ntwo\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "endingNew": {
+    "evidence_id": "ev_c185bbf8123312ebe91d9637cc37dacc4c34b18a17dc41b94d74e32d776fb071",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb\r\nc\n"
+        ]
+      },
+      {
+        "key": "reverse",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\nc\r\n"
+        ]
+      },
+      {
+        "key": "lf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nb\n"
+        ]
+      },
+      {
+        "key": "crlf",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\r\nb\r\n"
+        ]
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb"
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\none\ntwo\nb\r\nc\n"
+        ]
+      }
+    ]
+  },
+  "endExtUp": {
+    "evidence_id": "ev_aa81dfc1ac27afa7a5577f552293d1de7b65f1791657721e90861ba9f971fbb9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "major",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb\r\nc\r\n"
+        ]
+      },
+      {
+        "key": "all",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "CHANGED\nx\r\nCHANGED\ny\n"
+        ]
+      },
+      {
+        "key": "del",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nb\r\nc\n"
+        ]
+      },
+      {
+        "key": "span",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nc\n"
+        ]
+      },
+      {
+        "key": "part",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED abc\nb\nc\r\n"
+        ]
+      },
+      {
+        "key": "late",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\nCHANGED\nb\r\n"
+        ]
+      }
+    ]
+  },
+  "endExtOld": {
+    "evidence_id": "ev_bf0873ebf63fcc739e75a460c00ed1fba351d228e764bef454d819dcc32e1c53",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "major",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\r\nb\r\nc\r\n"
+        ]
+      },
+      {
+        "key": "all",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "CHANGED\nx\nCHANGED\ny\n"
+        ]
+      },
+      {
+        "key": "del",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nb\nc\n"
+        ]
+      },
+      {
+        "key": "span",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nc\n"
+        ]
+      },
+      {
+        "key": "part",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED abc\nb\nc\n"
+        ]
+      },
+      {
+        "key": "late",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nCHANGED\nb\n"
+        ]
+      }
+    ]
+  },
+  "endExtNew": {
+    "evidence_id": "ev_fdf092179559ca9b00b4c22a262ff5389df2c343c16a167d61490e77899c3241",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "major",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\r\nCHANGED\nb\r\nc\r\n"
+        ]
+      },
+      {
+        "key": "all",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "CHANGED\nx\r\nCHANGED\ny\n"
+        ]
+      },
+      {
+        "key": "del",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nb\r\nc\n"
+        ]
+      },
+      {
+        "key": "span",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED\nc\n"
+        ]
+      },
+      {
+        "key": "part",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nCHANGED abc\nb\nc\r\n"
+        ]
+      },
+      {
+        "key": "late",
+        "events": [
+          {
+            "result": []
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ]
+            ]
+          },
+          {
+            "result": [
+              [
+                "toolu221_read",
+                false
+              ],
+              [
+                "toolu221_edit",
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\nCHANGED\nb\r\n"
+        ]
+      }
+    ]
+  }
+}
