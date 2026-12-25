@@ -13,6 +13,7 @@ import { findToolByName, type Tool, type Tools } from '../Tool.js'
 import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
 import { FILE_EDIT_TOOL_NAME } from '../tools/FileEditTool/constants.js'
 import type { Input as FileReadInput } from '../tools/FileReadTool/FileReadTool.js'
+import { readDecimal } from '../tools/FileReadTool/readRangeInput.js'
 import {
   FILE_READ_TOOL_NAME,
   FILE_UNCHANGED_STUB,
@@ -496,12 +497,12 @@ export function extractReadFilesFromMessages(
   messages: Message[],
   cwd: string,
   maxSize: number = ASK_READ_FILE_STATE_CACHE_SIZE,
+  options?: { maxSizeBytes?: number; confirmedReadsOnly?: boolean },
 ): FileStateCache {
-  const cache = createFileStateCacheWithSizeLimit(maxSize)
+  const cache = createFileStateCacheWithSizeLimit(maxSize, options?.maxSizeBytes)
 
   // First pass: find all FileReadTool/FileWriteTool/FileEditTool uses in assistant messages
-  const fileReadToolUseIds = new Map<string, string>() // toolUseId -> filePath
-  const largeReadIds = new Set<string>()
+  const fileReadToolUseIds = new Map<string, FileReadInput>()
   const fileWriteToolUseIds = new Map<
     string,
     { filePath: string; content: string }
@@ -520,16 +521,17 @@ export function extractReadFilesFromMessages(
         ) {
           // Extract file_path from the tool use input
           const input = content.input as FileReadInput | undefined
-          // Ranged reads are not added to the cache.
-          if (
-            input?.file_path &&
-            input?.offset === undefined &&
-            input?.limit === undefined
-          ) {
-            // Normalize to absolute path for consistent cache lookups
-            const absolutePath = expandPath(input.file_path, cwd)
-            fileReadToolUseIds.set(content.id, absolutePath)
-            if (input.allow_large) largeReadIds.add(content.id)
+          if (typeof input?.file_path === 'string' && input.file_path) {
+            const offset = readDecimal(input.offset)
+            const limit = readDecimal(input.limit)
+            if (offset !== undefined && (typeof offset !== 'number' || !Number.isInteger(offset) || offset < 0)) continue
+            if (limit !== undefined && (typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1)) continue
+            fileReadToolUseIds.set(content.id, {
+              ...input,
+              file_path: expandPath(input.file_path, cwd),
+              offset,
+              limit,
+            })
           }
         } else if (
           content.type === 'tool_use' &&
@@ -539,7 +541,8 @@ export function extractReadFilesFromMessages(
           const input = content.input as
             | { file_path?: string; content?: string }
             | undefined
-          if (input?.file_path && input?.content) {
+          if (typeof input?.file_path === 'string' && input.file_path &&
+              typeof input.content === 'string' && (options?.confirmedReadsOnly || input.content)) {
             // Normalize to absolute path for consistent cache lookups
             const absolutePath = expandPath(input.file_path, cwd)
             fileWriteToolUseIds.set(content.id, {
@@ -554,7 +557,7 @@ export function extractReadFilesFromMessages(
           // Edit's input has old_string/new_string, not the resulting content.
           // Track the path so the second pass can read current disk state.
           const input = content.input as { file_path?: string } | undefined
-          if (input?.file_path) {
+          if (typeof input?.file_path === 'string' && input.file_path) {
             const absolutePath = expandPath(input.file_path, cwd)
             fileEditToolUseIds.set(content.id, absolutePath)
           }
@@ -569,9 +572,9 @@ export function extractReadFilesFromMessages(
       for (const content of message.message.content) {
         if (content.type === 'tool_result' && content.tool_use_id) {
           // Handle Read tool results
-          const readFilePath = fileReadToolUseIds.get(content.tool_use_id)
+          const read = fileReadToolUseIds.get(content.tool_use_id)
           if (
-            readFilePath && !content.is_error &&
+            read && !content.is_error &&
             typeof content.content === 'string' &&
             // Dedup stubs contain no file content — the earlier real Read
             // already cached it. Chronological last-wins would otherwise
@@ -579,7 +582,8 @@ export function extractReadFilesFromMessages(
             !content.content.startsWith(FILE_UNCHANGED_STUB)
           ) {
             let fileContent: string
-            if (largeReadIds.has(content.tool_use_id)) {
+            const { file_path: readFilePath, offset, limit, allow_large } = read
+            if (options?.confirmedReadsOnly || allow_large || offset !== undefined || limit !== undefined) {
               // Transcripts without a structured result cannot establish that
               // the entire selection was returned before the session stopped.
               const result = message.toolUseResult as {
@@ -604,17 +608,27 @@ export function extractReadFilesFromMessages(
             // Cache the file content with the message timestamp
             if (message.timestamp) {
               const timestamp = new Date(message.timestamp).getTime()
+              if (!Number.isFinite(timestamp)) continue
               cache.set(readFilePath, {
                 content: fileContent,
                 timestamp,
-                offset: undefined,
-                limit: undefined,
+                offset,
+                limit,
+                ...(allow_large && { allowLarge: true }),
               })
             }
           }
 
           // Handle Write tool results - use content from the tool input
           const writeToolData = fileWriteToolUseIds.get(content.tool_use_id)
+          const editFilePath = fileEditToolUseIds.get(content.tool_use_id)
+          if (options?.confirmedReadsOnly) {
+            // A successful mutation invalidates older snapshots. Never seed
+            // a desktop session by reading today's disk contents as history.
+            const changedPath = writeToolData?.filePath ?? editFilePath
+            if (changedPath && !content.is_error) cache.delete(changedPath)
+            continue
+          }
           if (writeToolData && message.timestamp) {
             const timestamp = new Date(message.timestamp).getTime()
             cache.set(writeToolData.filePath, {
@@ -634,7 +648,6 @@ export function extractReadFilesFromMessages(
           // Cowork cold-restart per turn), so disk content at extraction time
           // IS the post-edit state. No dedup: processing every Edit preserves
           // last-wins semantics when Read/Write interleave (Edit→Read→Edit).
-          const editFilePath = fileEditToolUseIds.get(content.tool_use_id)
           if (editFilePath && content.is_error !== true) {
             try {
               const { content: diskContent } =

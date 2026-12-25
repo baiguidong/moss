@@ -222,6 +222,45 @@ test('cancellation leaves the file cache empty, notebook limits and PDF page val
   expect(validity.result).toBe(false)
 })
 
+test('resume preserves explicit text ranges without promoting incomplete results', () => {
+  const restore = (toolUseResult: unknown, is_error = false) => extractReadFilesFromMessages([
+    { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'r', name: 'Read',
+      input: { file_path: 'large.txt', offset: 2, limit: 1 } }] } },
+    { type: 'user', timestamp: new Date(1234).toISOString(), toolUseResult,
+      message: { content: [{ type: 'tool_result', tool_use_id: 'r', content: '2\t  text ', is_error }] } },
+  ] as Parameters<typeof extractReadFilesFromMessages>[0], dir).get(path)
+  const result = { type: 'text', file: { content: '  text ' } }
+  expect(restore(result)).toMatchObject({ content: '  text ', offset: 2, limit: 1, timestamp: 1234 })
+  expect(restore(result, true)).toBeUndefined()
+  expect(restore(undefined)).toBeUndefined()
+  expect(restore({ type: 'notebook', file: result.file })).toBeUndefined()
+  expect(restore({ type: 'text', file: { ...result.file, truncatedByTokenCap: true } })).toBeUndefined()
+})
+
+test('desktop resume invalidates older reads only after successful mutations', async () => {
+  await writeFile(path, 'external change')
+  const restore = (name: string, is_error: boolean) => {
+    const messages = [
+      { type: 'assistant', message: { content: [
+        { type: 'tool_use', id: 'r', name: 'Read', input: { file_path: path } },
+      ] } },
+      { type: 'user', timestamp: new Date(1234).toISOString(),
+        toolUseResult: { type: 'text', file: { content: 'seen' } },
+        message: { content: [{ type: 'tool_result', tool_use_id: 'r', content: '1\tseen' }] } },
+      { type: 'assistant', message: { content: [
+        { type: 'tool_use', id: 'w', name, input: { file_path: path, content: '' } },
+      ] } },
+      { type: 'user', timestamp: new Date(5678).toISOString(),
+        message: { content: [{ type: 'tool_result', tool_use_id: 'w', content: 'result', is_error }] } },
+    ] as Parameters<typeof extractReadFilesFromMessages>[0]
+    return extractReadFilesFromMessages(messages, dir, 10, { confirmedReadsOnly: true }).get(path)
+  }
+  for (const name of ['Edit', 'Write']) {
+    expect(restore(name, false)).toBeUndefined()
+    expect(restore(name, true)?.content).toBe('seen')
+  }
+})
+
 test('resume restores successful whole reads and skips partial or unconfirmed large reads', () => {
   const assistant = { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'id', name: 'Read', input: { file_path: path, allow_large: true } }] } }
   const restore = (toolUseResult: unknown) => extractReadFilesFromMessages([assistant, {

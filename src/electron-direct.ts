@@ -56,7 +56,7 @@ import {
   mergeAndFilterTools,
 } from './utils/toolPool.js'
 import { getCommands } from './commands.js'
-import { createFileStateCacheWithSizeLimit } from './utils/fileStateCache.js'
+import { extractReadFilesFromMessages } from './utils/queryHelpers.js'
 import { getGlobalConfig } from './utils/config.js'
 import { getAccountInformation, getAnthropicApiKeyWithSource, getAuthTokenSource } from './utils/auth.js'
 import { getSettings_DEPRECATED } from './utils/settings/settings.js'
@@ -1328,7 +1328,10 @@ export class ClaudeSession {
     })
 
     // 文件状态缓存（100MB 上限）
-    const fileCache = createFileStateCacheWithSizeLimit(1000, 100 * 1024 * 1024)
+    const fileCache = extractReadFilesFromMessages(resumedMessages ?? [], cwd, 1000, {
+      maxSizeBytes: 100 * 1024 * 1024,
+      confirmedReadsOnly: true,
+    })
 
     // Coordinator mode: use coordinator system prompt (replaces default)
     const coordinatorSystemPrompt = this.#opts.coordinatorMode
