@@ -1,4 +1,5 @@
 import { expect, spyOn, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
 import * as permissions from '../utils/permissions/permissions.js'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -15,6 +16,38 @@ test('text results print immediately with a blank line between completed turns',
   write({ subtype: 'error_max_turns' })
   write({ subtype: 'success', result: 'last' })
   expect(chunks.join('')).toBe('first\n\nsecond\n\nError: Reached max turns (1)\n\nlast\n')
+})
+
+test('shutdown waits for a pending shell tree kill after the tool result settles', () => {
+  // Keep the mocked tree-kill and process cleanup registry local to this probe.
+  const probe = `
+    import { mock } from 'bun:test'
+    import { EventEmitter } from 'node:events'
+    let complete
+    mock.module('tree-kill', () => ({
+      default: (_pid, _signal, callback) => { complete = callback },
+    }))
+    const { wrapSpawn } = await import('./src/utils/ShellCommand.ts')
+    const { runCleanupFunctions } = await import('./src/utils/cleanupRegistry.ts')
+    const controller = new AbortController()
+    const child = Object.assign(new EventEmitter(), { pid: 'mock-shell' })
+    const shell = wrapSpawn(child, controller.signal, 5000, {
+      getStdout: () => '', getStderr: () => '',
+    })
+    controller.abort()
+    const result = await shell.result
+    let finished = false
+    const cleanup = runCleanupFunctions().then(() => { finished = true })
+    await Bun.sleep(5)
+    if (!result.interrupted || finished) throw Error('shutdown did not wait for tree termination')
+    complete()
+    await cleanup
+    if (!finished) throw Error('shutdown did not resume')
+    console.log('done')
+  `
+  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 5000 })
+  expect(child.status, child.stderr).toBe(0)
+  expect(child.stdout.trim()).toBe('done')
 })
 
 test('print keeps the current shell directory between turns until it disappears', async () => {

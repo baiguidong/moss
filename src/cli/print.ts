@@ -1041,6 +1041,9 @@ function runHeadlessStreaming(
     void gracefulShutdown(0)
   }
   process.on('SIGINT', sigintHandler)
+  // The global SIGTERM handler owns shutdown and exit code 143. Abort the
+  // active turn before its cleanup pass so in-flight tools can stop too.
+  process.on('SIGTERM', () => abortController?.abort())
 
   const unsubscribeCatalog = syncMcpToolCatalog(getAppState, setAppState)
 

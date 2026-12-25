@@ -3,6 +3,7 @@ import { stat } from 'fs/promises'
 import type { Readable } from 'stream'
 import treeKill from 'tree-kill'
 import { generateTaskId } from '../Task.js'
+import { registerCleanup } from './cleanupRegistry.js'
 import { formatDuration } from './format.js'
 import {
   MAX_TASK_OUTPUT_BYTES,
@@ -343,8 +344,15 @@ class ShellCommandImpl implements ShellCommand {
 
   #doKill(code?: number): void {
     this.#status = 'killed'
-    if (this.#childProcess.pid) {
-      treeKill(this.#childProcess.pid, 'SIGKILL')
+    const pid = this.#childProcess.pid
+    if (pid) {
+      // The tool result settles immediately, but tree-kill must finish
+      // enumerating and signalling descendants before the CLI exits.
+      const stopped = new Promise<void>(resolve => {
+        treeKill(pid, 'SIGKILL', () => resolve())
+      })
+      const unregister = registerCleanup(() => stopped)
+      void stopped.then(unregister, unregister)
     }
     this.#resolveExitCode(code ?? SIGKILL)
   }
