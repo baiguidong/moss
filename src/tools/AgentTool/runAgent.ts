@@ -266,6 +266,7 @@ export async function* runAgent({
   querySource,
   override,
   model,
+  inheritedModel,
   maxTurns,
   preserveToolUseResults,
   availableTools,
@@ -306,6 +307,7 @@ export async function* runAgent({
     agentId?: AgentId
   }
   model?: ModelAlias
+  inheritedModel?: string
   maxTurns?: number
   /** Preserve toolUseResult on messages for subagents with viewable transcripts */
   preserveToolUseResults?: boolean
@@ -374,6 +376,7 @@ export async function* runAgent({
     toolUseContext.options.mainLoopModel,
     model,
     permissionMode,
+    inheritedModel,
   )
 
   const agentId = override?.agentId ? override.agentId : createAgentId()
@@ -744,8 +747,14 @@ export async function* runAgent({
   ).catch(_err =>
     logForDebugging(`Failed to record sidechain transcript: ${_err}`),
   )
+  // Older transcripts have no launch model. Don't pin them to the model
+  // of whichever parent happened to resume them first.
+  const launchModel = inheritedModel ?? (persistedMessageCount === 0 ? resolvedAgentModel : undefined)
   await writeAgentMetadata(agentId, {
     agentType: agentDefinition.agentType,
+    ...(model
+      ? { model }
+      : launchModel && { model: launchModel, modelNotNamed: true }),
     ...(agentName && { agentName }),
     ...(teamName && { teamName }),
     ...(worktreePath && { worktreePath }),

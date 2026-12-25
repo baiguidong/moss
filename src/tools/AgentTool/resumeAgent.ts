@@ -17,7 +17,7 @@ import {
   filterUnresolvedToolUses,
   filterWhitespaceOnlyAssistantMessages,
 } from '../../utils/messages.js'
-import { getAgentModel } from '../../utils/model/agent.js'
+import { getAgentModel, getSavedAgentModel } from '../../utils/model/agent.js'
 import { getQuerySourceForAgent } from '../../utils/promptCategory.js'
 import {
   getTaskScopeContext,
@@ -212,11 +212,13 @@ export async function resumeAgentBackground({
   }
 
   // Resolve model for analytics metadata (runAgent resolves its own internally)
+  const savedModel = getSavedAgentModel(meta)
   const resolvedAgentModel = getAgentModel(
     selectedAgent.model,
     toolUseContext.options.mainLoopModel,
-    undefined,
+    savedModel.model,
     permissionMode,
+    savedModel.inheritedModel,
   )
 
   const resumedCwdPath = resumedWorktreePath ?? resumedWorkspacePath
@@ -266,7 +268,7 @@ export async function resumeAgentBackground({
       selectedAgent.agentType,
       isBuiltInAgent(selectedAgent),
     ),
-    model: undefined,
+    ...savedModel,
     // Fork resume: pass parent's system prompt (cache-identical prefix).
     // Non-fork: undefined → runAgent recomputes under wrapWithCwd so
     // getCwd() sees resumedWorktreePath.

@@ -308,6 +308,9 @@ function getAgentMetadataPath(agentId: AgentId): string {
 
 export type AgentMetadata = {
   agentType: string
+  /** Explicit Agent alias, or the resolved model ID when no alias was given. */
+  model?: string
+  modelNotNamed?: boolean
   /** Stable caller-assigned name used to route SendMessage after restart. */
   agentName?: string
   /** Agent Team ownership. Team sidechains are rendered in the team workbench. */

@@ -1,6 +1,6 @@
 import type { PermissionMode } from '../permissions/PermissionMode.js'
 import { capitalize } from '../stringUtils.js'
-import { MODEL_ALIASES, type ModelAlias } from './aliases.js'
+import { isModelAlias, MODEL_ALIASES, type ModelAlias } from './aliases.js'
 import { applyBedrockRegionPrefix, getBedrockRegionPrefix } from './bedrock.js'
 import {
   getCanonicalName,
@@ -26,6 +26,15 @@ export function getDefaultSubagentModel(): string {
   return 'inherit'
 }
 
+export function getSavedAgentModel(
+  metadata: { model?: string; modelNotNamed?: boolean } | null,
+): { model?: ModelAlias; inheritedModel?: string } {
+  const model = metadata?.model
+  if (typeof model !== 'string' || !model.trim()) return {}
+  if (metadata?.modelNotNamed === true) return { inheritedModel: model }
+  return isModelAlias(model) ? { model } : {}
+}
+
 /**
  * Get the effective model string for an agent.
  *
@@ -39,10 +48,13 @@ export function getAgentModel(
   parentModel: string,
   toolSpecifiedModel?: ModelAlias,
   permissionMode?: PermissionMode,
+  inheritedModel?: string,
 ): string {
   if (process.env.CLAUDE_CODE_SUBAGENT_MODEL) {
     return parseUserSpecifiedModel(process.env.CLAUDE_CODE_SUBAGENT_MODEL)
   }
+  // A resumed worker keeps its resolved ID, including any provider region.
+  if (inheritedModel && !toolSpecifiedModel) return inheritedModel
 
   // Extract Bedrock region prefix from parent model to inherit for subagents.
   // This ensures subagents use the same cross-region inference profile (e.g., "eu.", "us.")
