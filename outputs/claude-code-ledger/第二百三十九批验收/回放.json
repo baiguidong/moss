@@ -1,0 +1,667 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "7eae6da0a",
+  "signalUp239": {
+    "evidence_id": "ev_5dde94da9d27d3ce2f282ef2462c2106fc6f7424fb1a6e906bbdc8bd04428915",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "term",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true,
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            true,
+            "\"Exit code 137\""
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          }
+        ],
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            false,
+            "\"(Bash completed with no output)\""
+          ]
+        ]
+      },
+      {
+        "key": "int",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true,
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            true,
+            "\"The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you"
+          ]
+        ]
+      }
+    ]
+  },
+  "signalOld239": {
+    "evidence_id": "ev_88ee0ccc94aa88c4eb6cb05ebe796b055cd0bc9db37d4fa7195cc50db764308d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "term",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true,
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            true,
+            "\"Exit code 137\\n[Request interrupted by user for tool use]\""
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          }
+        ],
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            false,
+            "\"(Bash completed with no output)\""
+          ]
+        ]
+      },
+      {
+        "key": "int",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true,
+        "history": [
+          [
+            "tool_use",
+            "tool229_1",
+            null,
+            "\"\""
+          ],
+          [
+            "tool_result",
+            "tool229_1",
+            true,
+            "\"Exit code 137\\n[Request interrupted by user for tool use]\""
+          ]
+        ]
+      }
+    ]
+  },
+  "imgUp239": {
+    "evidence_id": "ev_2db577d709a7a167031475dad6a1d57c357a39a42a04710da783acc8f743d656",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 0,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "path",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "imgOld239": {
+    "evidence_id": "ev_d6d7c26555e7d8748270c5fa1b47f1821c547fc6f516677f5a789614520667b4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 0,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "skills": false,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "path",
+        "events": [
+          {
+            "phase": 0,
+            "skills": false,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "imgNew239": {
+    "evidence_id": "ev_9906acde85448d0bb3b28168728f322835009d7f53a32aad9c0a05eb1e841223",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 0,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": true,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "path",
+        "events": [
+          {
+            "phase": 0,
+            "skills": true,
+            "images": 1,
+            "context": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  }
+}
