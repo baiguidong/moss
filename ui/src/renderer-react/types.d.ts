@@ -163,7 +163,6 @@ export type ProjectCreationDraft = {
     workspace?: string | null;
     workspaces?: string[];
     mode?: 'chat' | 'boss';
-    permissionMode?: PermissionMode | null;
     agentTeamsEnabled?: boolean;
     assistantName?: string | null;
     appServiceIds?: string[];
@@ -552,7 +551,6 @@ export type Project = {
   appIds?: string[];
   appServiceIds?: string[];
   assistantName?: string | null;
-  permissionMode?: PermissionMode | null;
   mode?: 'chat' | 'boss';
   agentTeamsEnabled?: boolean;
   workspaces?: string[];
@@ -1543,6 +1541,7 @@ declare global {
       listProjectTemplates: () => Promise<ProjectTemplate[]>;
       listProjects: (payload?: { includeArchived?: boolean }) => Promise<Project[]>;
       getProject: (payload: { projectId: string }) => Promise<Project>;
+      previewProjectInstructions: (payload: { directory: string }) => Promise<string | null>;
       createProject: (payload: Partial<Project> & {
         name: string;
         instructions?: string;

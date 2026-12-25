@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 import { launchTestInstance } from '../src/app-testing/instance.mjs'
 
 const ui = fileURLToPath(new URL('..', import.meta.url))
@@ -52,6 +52,7 @@ const server = createServer(async (request, response) => {
     } else {
       assert.ok(tool, 'ProjectPlan was not included in the model request')
       assert.equal(tool.input_schema.properties?.firstTask, undefined)
+      assert.equal(tool.input_schema.properties?.permissionMode, undefined)
       assert.match(tool.input_schema.properties?.instructions?.description || '', /真实换行/)
       assert.ok(!JSON.stringify(body.system).includes(serializedProjectSessionDefaults), 'project creation does not receive project session instructions')
     }
@@ -65,7 +66,6 @@ const server = createServer(async (request, response) => {
       instructions: '# AGENTS.md\n\n本文件为 Moss 和其他兼容代理提供项目协作指引。\n\n## 项目范围\n\n- 服务于幼儿园教育活动资料的整理、分析和表达。\n\n## 协作规则\n\n- 先阅读项目资料，再区分事实、观察与建议。\n- 使用清晰、适合教师使用的中文。\n- 保留原始资料和来源，不臆造内容。\n- 生成文件前确认结构、受众和输出格式。',
       workspace,
       mode: 'chat',
-      permissionMode: 'bypassPermissions',
       agentTeamsEnabled: true,
       skillIds: [],
       expertIds: [],
@@ -96,21 +96,19 @@ let target, browser, page
 try {
   await fs.mkdir(output, { recursive: true })
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
-  const modules = path.resolve(ui, '../../moss-apps/node_modules/.bun')
-  const playwright = (await fs.readdir(modules)).filter(name => name.startsWith('playwright@')).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0]
-  const { chromium } = await import(pathToFileURL(path.join(modules, playwright, 'node_modules/playwright/index.mjs')))
+  const { chromium } = await import('@playwright/test')
   target = await launchTestInstance({
     run: { id: runId, directory: root, home },
     executable: path.join(ui, 'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),
     args: [ui], cwd: ui,
-    settings: { language: 'chinese', agentMode: 'local', model: 'project-creation-fixture', url: `http://127.0.0.1:${server.address().port}/v1`, apiKey: 'fixture-key', permissionMode: 'bypassPermissions', appearance: { themeMode: 'light' }, autoMemory: { enabled: false, extractionEnabled: false } },
+    settings: { localModelEnabled: true, language: 'chinese', agentMode: 'local', model: 'project-creation-fixture', url: `http://127.0.0.1:${server.address().port}/v1`, apiKey: 'fixture-key', permissionMode: 'bypassPermissions', appearance: { themeMode: 'light' }, autoMemory: { enabled: false, extractionEnabled: false } },
     prepareEnvironment: false, runtimeHome: path.join(root, 'runtime-cache'), signal: new AbortController().signal, timeoutMs: 120000,
   })
   browser = await chromium.connectOverCDP(target.endpoint)
   page = browser.contexts().flatMap(context => context.pages()).find(candidate => candidate.url().includes(runId))
   assert.ok(page)
   page.setDefaultTimeout(45000)
-  await page.waitForSelector('button')
+  await page.waitForSelector('button:visible')
 
   const session = (await page.evaluate(() => window.agentDesktop.createSession({ title: '整理幼儿园文档', projectCreationMode: true, mode: 'chat', permissionMode: 'bypassPermissions' }))).summary
   await page.reload()
@@ -122,13 +120,13 @@ try {
   mark('CDP creates a dedicated project-creation session and renders the editable plan')
 
   const draft = await page.evaluate(sessionId => window.agentDesktop.projectCreation.getDraft({ sessionId }), session.id)
-  assert.equal(draft.project.permissionMode, 'bypassPermissions')
+  assert.equal(draft.project.permissionMode, undefined)
   assert.match(draft.project.instructions, /\n/)
   assert.doesNotMatch(draft.project.instructions, /\\n/)
   assert.doesNotMatch(draft.project.instructions, /整理幼儿园文档|游戏案例.*Word|生成.*文档/)
   assert.equal(draft.project.workspace, workspace)
   assert.equal(draft.firstTask, undefined)
-  mark('Plan keeps durable Chinese Markdown rules, full-access default and requested workspace without one-off task details')
+  mark('Plan keeps durable Chinese Markdown rules, global permissions and requested workspace without one-off task details')
 
   const sharedRule = '原始观察记录按活动日期归档。'
   const originalAgents = '# AGENTS.md\n\n' + sharedRule + '\n'
@@ -158,7 +156,7 @@ try {
   const projects = await page.evaluate(() => window.agentDesktop.listProjects({}))
   const project = projects.find(entry => entry.name === '幼儿园游戏案例整理')
   assert.ok(project)
-  assert.equal(project.permissionMode, 'bypassPermissions')
+  assert.equal(project.permissionMode, undefined)
   assert.equal(await fs.stat(workspace).then(stat => stat.isDirectory()), true)
   const agents = await fs.readFile(agentsPath, 'utf8')
   assert.equal(agents, project.instructions)
@@ -216,6 +214,65 @@ try {
   const entries = await fs.readdir(workspace)
   for (const name of ['inputs', 'working', 'outputs', path.basename(source)]) assert.ok(!entries.includes(name), name)
   mark('Local project messages reference external attachments without copying them or creating workspace directories')
+  const button = name => page.getByRole('button', { name, exact: true })
+  const snapshot = name => page.screenshot({ path: path.join(output, name + '.png'), scale: 'css' })
+  page.setDefaultTimeout(6000)
+  await button('返回项目').click()
+  await button('使用表单创建').click()
+  await button('创建项目').click()
+  const invalid = await page.getByText('项目名称不能为空', { exact: true }).boundingBox()
+  assert.ok(invalid && invalid.y + invalid.height <= await page.evaluate(() => innerHeight))
+  assert.equal(await page.getByText('默认权限', { exact: true }).count(), 0)
+  await page.getByPlaceholder('项目', { exact: true }).fill('手工目录验证')
+  const instructions = page.getByPlaceholder('用 Markdown 编写长期协作规则')
+  await instructions.fill('手工规则草稿')
+  const dir = page.getByLabel('项目工作目录', { exact: true })
+  await dir.fill(second)
+  const preview = page.locator('[data-project-instructions-preview] pre:visible')
+  await preview.waitFor()
+  assert.equal(await preview.textContent(), otherDoc)
+  await snapshot('existing')
+  const empty = path.join(root, '空文件')
+  await fs.mkdir(empty)
+  await fs.writeFile(path.join(empty, 'AGENTS.md'), '')
+  await dir.fill(empty)
+  await page.getByText('文件为空', { exact: true }).waitFor()
+  await dir.clear()
+  assert.equal(await instructions.inputValue(), '手工规则草稿')
+  await dir.fill(second)
+  await dir.press('Enter')
+  await preview.waitFor()
+  await button('创建项目').click()
+  await page.getByRole('heading', { name: '手工目录验证' }).waitFor()
+  assert.equal(await fs.readFile(path.join(second, 'AGENTS.md'), 'utf8'), otherDoc)
+  const revisedDoc = '# 目录最新内容'
+  await fs.writeFile(path.join(second, 'AGENTS.md'), revisedDoc)
+  await button('项目设置').click()
+  await until(async () => await instructions.inputValue() === revisedDoc, 'settings reload', 6000)
+  await button('返回项目').click()
+  await snapshot('list')
+  await button('使用表单创建').click()
+  await page.getByPlaceholder('项目', { exact: true }).fill('输入路径直接创建')
+  const typed = path.join(root, 'typed')
+  await instructions.fill('输入路径后直接创建')
+  await dir.fill(typed)
+  await button('创建项目').click()
+  await page.getByRole('heading', { name: '输入路径直接创建' }).waitFor()
+  assert.match(await fs.readFile(path.join(typed, 'AGENTS.md'), 'utf8'), /输入路径后直接创建/)
+  mark('Manual form shows existing and empty files, restores drafts, refreshes settings, validates names and accepts pending paths')
+  const manual = (await page.evaluate(() => window.agentDesktop.listProjects({}))).find(item => item.name === '输入路径直接创建')
+  await page.evaluate(({ projectId, sourcePath }) => window.agentDesktop.addProjectAsset({
+    projectId, sourcePath, fileName: 'daily.md', name: '销售日报',
+  }), { projectId: manual.id, sourcePath: source })
+  await button('成果').click()
+  await page.getByPlaceholder(/成果和资料中搜索/).fill('DAILY.md')
+  await button('销售日报').waitFor()
+  await button('项目设置').click()
+  await page.setViewportSize({ width: 1000, height: 700 })
+  await delay(400)
+  await snapshot('narrow')
+  assert.ok((await button('销售日报').boundingBox()).width >= 50)
+  mark('Searching a display alias by filename works with settings open in a 1000px window')
   await fs.writeFile(path.join(output, 'AGENTS.md'), agents)
 
   await fs.writeFile(path.join(output, 'validation.json'), JSON.stringify({ ok: true, checks, exceptions, project: { id: project.id, name: project.name, workspace, instructions: project.instructions } }, null, 2))

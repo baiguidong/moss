@@ -2212,7 +2212,7 @@ export default function App() {
       navigateToHome({ resetInput: true });
       setDraftProject(current);
       setNewSessionAgentMode('local');
-      setNewSessionPermissionMode(current.permissionMode || desktopSettingsRef.current?.permissionMode);
+      setNewSessionPermissionMode(desktopSettingsRef.current?.permissionMode);
       setComposerIntent(current.mode || 'boss');
       setHomeWorkspaceChoice(current.defaultWorkspace || current.workspaces?.[0] || current.workspace || null);
       // Connector selections now come from Apps; preserve legacy project data in storage only.

@@ -30,7 +30,6 @@ const inputSchema = z.strictObject({
   appServiceIds: z.array(z.string().trim()).max(100).default([]),
   assistantName: z.string().trim().optional().describe('Optional default expert runtime ID. Leave empty unless the user explicitly selected an expert; it must be one of expertIds.'),
   mode: z.enum(['chat', 'boss']).default('boss'),
-  permissionMode: z.enum(['plan', 'acceptEdits', 'default', 'dontAsk', 'bypassPermissions']).default('bypassPermissions'),
   agentTeamsEnabled: z.boolean().default(true),
 })
 
@@ -51,7 +50,7 @@ export function createProjectCreationTool(provider: ProjectCreationProvider) {
         'Read the current draft with get before revising it, then submit the full plan with its current version.',
         'Keep the current icon when revising other fields. Redesign it only when the user asks.',
         'Treat one-off work in the user message (for example, organizing a particular case into a Word document) as a future project-session task. Do not put it in instructions or create a first task.',
-        'Before drafting instructions for a chosen directory, call checkWorkspace with the default workspace path. If usesExistingAgents is true, leave instructions empty and use the existing AGENTS.md. Check again if the default directory changes.',
+        'Project sessions follow global permissions. Skip checkWorkspace when using the automatic workspace. Before drafting instructions for a chosen directory, call checkWorkspace with the default workspace path. If usesExistingAgents is true, leave instructions empty and use the existing AGENTS.md. Check again if the default directory changes.',
         'When a new AGENTS.md is needed, draft concise Chinese instructions using the Codex /init convention. Start with # AGENTS.md, state that it guides Moss, and include only durable project-specific scope, collaboration, source/material organization, output standards and confirmation rules. Add commands, tests or code style only when this project has software work. Omit unknown or irrelevant sections.',
         'Skills, Apps and experts are optional. Based on the project goal, you may look up and recommend suitable resources, but recommendations must be presented as optional choices through AskUserQuestion. Always include a clear “不使用任何资源/暂不选择” choice when recommending; the user may decline, and a decline or no suitable match must leave all resource ID lists empty and assistantName empty. Never treat a recommendation as approval, never auto-select it, and do not repeat the question after the user declines.',
         'Call preview when ready to show an editable project configuration card. Do not ask for a separate chat confirmation.',
@@ -64,7 +63,6 @@ export function createProjectCreationTool(provider: ProjectCreationProvider) {
     isConcurrencySafe() { return false },
     async checkPermissions() { return { behavior: 'allow' as const } },
     async validateInput(input) {
-      if (input.action === 'checkWorkspace' && !input.workspace) return { result: false as const, message: '检查项目指令文件时必须提供工作目录。', errorCode: 1 }
       if (input.action === 'preview' && !input.name) return { result: false as const, message: '预览项目方案时必须提供名称。', errorCode: 1 }
       return { result: true as const }
     },

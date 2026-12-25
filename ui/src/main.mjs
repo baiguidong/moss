@@ -27,7 +27,6 @@ import { createProjectCreationResources } from './project-creation-resources.mjs
 import { createWorkModeStore, workModeFromProject } from './work-modes.mjs';
 import { ensureProjectAgentsFile, hasProjectAgentsFile, writeProjectAgentsFile } from './project-agents.mjs';
 import { validateProjectWorkspace, prepareProjectWorkspaces } from './project-workspaces.mjs';
-import { DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.mjs';
 import { createProjectStore } from './project-store.mjs';
 import { createSessionPaths, normalizeSessionDirName } from './session-paths.mjs';
 import { createSessionBookmarks } from './session-bookmarks.mjs';
@@ -1761,7 +1760,6 @@ async function enrichProject(project) {
     path: getProjectDir(project.id),
     workspace: project.defaultWorkspace || project.workspaces?.[0] || getProjectWorkspaceDir(project.id),
     workspaces: project.workspaces?.length ? project.workspaces : [getProjectWorkspaceDir(project.id)],
-    permissionMode: project.permissionMode || desktopSettings.permissionMode,
     assetCount: assets.filter(asset => asset.sourceType !== 'project_workspace').length,
     taskCount: tasks.length,
     sessionCount,
@@ -1774,7 +1772,6 @@ function buildProjectEnrichmentFallback(project) {
     path: getProjectDir(project.id),
     workspace: project.defaultWorkspace || project.workspaces?.[0] || getProjectWorkspaceDir(project.id),
     workspaces: project.workspaces?.length ? project.workspaces : [getProjectWorkspaceDir(project.id)],
-    permissionMode: project.permissionMode || desktopSettings.permissionMode,
     assetCount: 0,
     taskCount: 0,
     sessionCount: Array.from(sessions.values()).filter((entry) => entry.projectId === project.id).length,
@@ -1819,7 +1816,7 @@ async function createProject(payload = {}, internal = {}) {
     connectorIds,
     expertIds: normalizeStringList(payload.expertIds),
     skillIds: normalizeStringList(payload.skillIds),
-    ...normalizeProjectDefaults({ ...payload, permissionMode: payload.permissionMode ?? DEFAULT_PROJECT_PERMISSION_MODE }),
+    ...normalizeProjectDefaults(payload),
     createdAt: now,
     updatedAt: now,
     archivedAt: null,
@@ -1857,7 +1854,7 @@ const PROJECT_CREATION_SYSTEM_PROMPT = [
   '用自然语言了解项目名称、长期目标、工作目录和必要的长期协作规则。根据项目目标判断是否有明显适用的技能、App 或专家；如有，可以查询并给出少量推荐，但推荐必须通过 AskUserQuestion 明确征求选择，并始终提供“不使用任何资源/暂不选择”选项。资源是可选项，用户拒绝、暂不选择或没有合适候选时继续创建，所有资源 ID 保持为空，不得把推荐当成用户同意或反复追问。只询问会影响项目配置的内容，不追问一次性任务的执行细节。',
   '根据项目目标自动设计一个简洁的矢量图标，通过 ProjectPlan 的 icon 字段提交，默认用 generated 和 24×24 的 SVG path 数据及配色。不要输出 SVG 标记、图片链接或请求额外工具。用户指定内置图标时使用 builtin。',
   '图标与项目方案一起在确认卡中供用户确认；用户可改选内置图标、配色，或继续会话要求重新设计。修改其他配置时保留用户已选图标。',
-  '确定默认工作目录后，先调用 ProjectPlan checkWorkspace 检查 AGENTS.md，workspace 填默认工作目录。返回 usesExistingAgents: true 时，直接沿用已有文件，留空 instructions，也无需再收集写入文件的规则。更换默认工作目录时重新检查。',
+  '自动创建默认目录时跳过 checkWorkspace。仅当已指定默认工作目录路径时，先调用 ProjectPlan checkWorkspace 检查 AGENTS.md，workspace 填默认工作目录。返回 usesExistingAgents: true 时，直接沿用已有文件，留空 instructions，也无需再收集写入文件的规则。更换默认工作目录时重新检查。',
   '仅在项目默认工作目录没有 AGENTS.md 或由 Moss 自动新建目录时起草 instructions。提供完整的 Markdown 内容，使用真实换行，不要字面量反斜杠 n，也不要代码围栏。借鉴 Codex /init 的核心原则：以 # AGENTS.md 开始，说明文件为 Moss 和兼容代理提供项目指引，只保留长期且不易直接猜到的项目规则。普通用户项目优先写项目范围、协作方式、资料整理、输出标准和确认规则；只有确实涉及代码时才写项目结构、命令、测试或代码风格，不能把代码模板硬套到普通项目。未知或无关章节省略，保持简洁。',
   '用户消息里的具体事项（例如整理某个游戏案例、面向幼儿园写 Word 文档）属于未来项目会话任务，只能用来理解项目可能需要的能力，绝不能写入 AGENTS.md、项目指令或首个任务。项目创建不保存 firstTask，也不自动发送任何任务。',
   'AGENTS.md 内容可参考 Codex /init 的结构：项目结构与文件组织、构建/测试/开发命令、代码风格与命名、测试约定、提交与协作约定；不要复制通用空话，不要编造尚未确认的命令。',
@@ -1868,7 +1865,7 @@ const PROJECT_CREATION_SYSTEM_PROMPT = [
   '收集到足够的项目配置后直接调用 ProjectPlan preview 生成可编辑确认卡，无需把一次性任务继续拆成细节。',
   '修改前调用 ProjectPlan get 读取当前草稿，preview 提交当前 version 和完整方案。确认卡的编辑优先于旧聊天内容。',
   'ProjectPlan 只保存草稿。用户点击确认并创建后宿主才安装缺失资源、处理权限并创建项目。不要声称已安装或已创建。',
-  '默认权限使用 bypassPermissions（完全访问），用户明确指定时采用指定值。用户可以直接在卡片修改配置、移除资源、选择服务、重试或取消。授权暂停时指导完成 App 设置后返回继续。',
+  '项目会话沿用全局权限，不在项目中设置权限。用户可以直接在卡片修改配置、移除资源、选择服务、重试或取消。授权暂停时指导完成 App 设置后返回继续。',
 ].join('\n');
 const PROJECT_CREATION_TOOLS = ['ProjectPlan', 'ProjectResource', 'AskUserQuestion'];
 const PROJECT_SESSION_DEFAULTS = fs.readFileSync(new URL('./project-session-defaults.md', import.meta.url), 'utf8').trim();
@@ -2004,6 +2001,7 @@ async function projectCreationProvider(input, sessionId) {
   assertProjectCreationSession(sessionId);
   if (input.action === 'get') return projectCreationService.get({ sessionId });
   if (input.action === 'checkWorkspace') {
+    if (!input.workspace) return { usesExistingAgents: false };
     await validateProjectWorkspace(input.workspace);
     return { usesExistingAgents: await hasProjectAgentsFile(input.workspace) };
   }
@@ -2052,7 +2050,7 @@ async function updateProject(projectId, updates = {}) {
       ...(Object.prototype.hasOwnProperty.call(updates, 'templateId') ? {
         templateId: typeof updates.templateId === 'string' && updates.templateId.trim() ? updates.templateId.trim() : null,
       } : {}),
-      ...normalizeProjectDefaults({ ...existing, ...updates, permissionMode: updates.permissionMode ?? existing.permissionMode ?? DEFAULT_PROJECT_PERMISSION_MODE }),
+      ...normalizeProjectDefaults({ ...existing, ...updates }),
       ...(selectedApps || {}),
       ...(updates.resourceBindings ? { resourceBindings: updates.resourceBindings } : {}),
       ...(connectorIds ? { connectorIds } : {}),
@@ -2062,8 +2060,8 @@ async function updateProject(projectId, updates = {}) {
     };
     if (next.defaultWorkspace !== existing.defaultWorkspace || changesInstructions) {
       const directory = next.defaultWorkspace || next.workspaces[0];
-      const agents = next.defaultWorkspace !== existing.defaultWorkspace && !changesInstructions
-        ? await ensureProjectAgentsFile(directory)
+      const agents = next.defaultWorkspace !== existing.defaultWorkspace
+        ? await ensureProjectAgentsFile(directory, changesInstructions ? next.instructions : '')
         : await writeProjectAgentsFile(directory, next.instructions);
       next.instructions = agents.content;
     }
@@ -10247,6 +10245,12 @@ ipcMain.handle('project:get', async (_event, { projectId } = {}) => {
     assistantName: assistants[0]?.name || (catalog ? null : assistantId) || null,
   } };
 
+});
+
+ipcMain.handle('project:preview-instructions', async (_event, { directory }) => {
+  await validateProjectWorkspace(directory);
+  if (!await hasProjectAgentsFile(directory)) return null;
+  return fsp.readFile(path.join(directory, 'AGENTS.md'), 'utf8');
 });
 
 ipcMain.handle('project:create', async (_event, payload = {}) => {

@@ -7,5 +7,3 @@ export function normalizeGeneratedProjectInstructions(value) {
   const fenced = text.match(/^```(?:markdown|md)\s*\n([\s\S]*?)\n```$/i);
   return fenced ? fenced[1].trim() : text;
 }
-
-export const DEFAULT_PROJECT_PERMISSION_MODE = 'bypassPermissions';

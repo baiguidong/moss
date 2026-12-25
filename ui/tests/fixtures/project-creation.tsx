@@ -6,7 +6,7 @@ import '@/globals.css';
 
 const initial: ProjectCreationDraft = {
   id: 'draft-fixture', sessionId: 'session-fixture', version: 1, status: 'awaiting_confirmation',
-  project: { name: '客户研究', icon: { kind: 'generated', color: 'violet', paths: ['M15 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0', 'M13 13l8 8', 'M6 9h6M9 6v6'] }, instructions: '收集用户反馈\n分析客户需求\n给出改进建议\n保留来源\n完整展示第五行指令', workspaces: [], mode: 'chat', permissionMode: 'default', agentTeamsEnabled: true },
+  project: { name: '客户研究', icon: { kind: 'generated', color: 'violet', paths: ['M15 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0', 'M13 13l8 8', 'M6 9h6M9 6v6'] }, instructions: '收集用户反馈\n分析客户需求\n给出改进建议\n保留来源\n完整展示第五行指令', workspaces: [], mode: 'chat', agentTeamsEnabled: true },
   resources: [
     { kind: 'skill', id: 'research', displayName: '用户研究', installed: false, version: '1.0', source: 'marketplace' },
     { kind: 'expert', id: 'analyst', displayName: '分析专家', installed: true, source: 'builtin' },

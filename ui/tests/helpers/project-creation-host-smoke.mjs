@@ -66,7 +66,7 @@ app.on('browser-window-created', (_event, window) => {
         assert.deepEqual(project.icon, generatedIcon);
         const manual = await invoke('project:create', { name: '手动创建图标项目', icon: manualIcon, workspaces: [path.join(root, 'new', 'manual-workspace')] });
         assert.deepEqual(manual.icon, manualIcon);
-        assert.equal(manual.permissionMode, 'bypassPermissions');
+        assert.equal(manual.permissionMode, undefined);
         assert.equal((await stat(manual.defaultWorkspace)).isDirectory(), true);
         const nextDirectory = path.join(root, 'new', 'updated-workspace');
         const moved = await invoke('project:update', { projectId: manual.id, updates: { workspaces: [nextDirectory], defaultWorkspace: nextDirectory } });

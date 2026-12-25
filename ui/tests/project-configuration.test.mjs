@@ -32,8 +32,8 @@ test('generated Markdown survives JSON persistence with real line breaks and lea
   const code = '## 示例\n\n```js\nconst separator = "\\n";\n```';
   assert.equal(normalizeGeneratedProjectInstructions(code), code);
   assert.equal(normalizeGeneratedProjectInstructions('输出字面量 \\n'), '输出字面量 \\n');
-  assert.equal(normalizeCreationPlan({ name: 'New' }).project.permissionMode, 'bypassPermissions');
-  assert.equal(normalizeCreationPlan({ name: 'New', permissionMode: 'plan' }).project.permissionMode, 'plan');
+  assert.equal(normalizeCreationPlan({ name: 'New' }).project.permissionMode, undefined);
+  assert.equal(normalizeCreationPlan({ name: 'New', permissionMode: 'plan' }).project.permissionMode, undefined);
   const literal = '## Literal example\\n\\n- Preserve typed escapes';
   assert.equal(normalizeCreationPlan({ name: 'Edited', instructions: literal }, { generated: false }).project.instructions, literal);
 });

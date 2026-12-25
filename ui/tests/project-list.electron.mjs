@@ -27,6 +27,8 @@ app.whenReady().then(async () => {
     await waitFor("document.querySelectorAll('[data-project-card]').length === 24");
     assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-project-card] [data-project-icon]')].slice(0, 3).map(icon => icon.dataset.projectIcon)"), ['generated', 'book', 'folder']);
     assert.equal(await evaluate("[...document.querySelectorAll('button')].some(b => b.textContent.trim() === '通过会话创建项目')"), false);
+    assert.equal(await evaluate("document.querySelector('textarea')"), null);
+    await click('新建项目');
     assert.equal(await evaluate("document.querySelector('[aria-label=\"发送项目需求\"]').disabled"), true);
     assert.equal(await evaluate("document.querySelector('textarea').getBoundingClientRect().bottom < document.querySelector('[data-project-card]').getBoundingClientRect().top"), true);
     assert.equal(await evaluate("(() => { const cards = [...document.querySelectorAll('[data-project-card]')]; return cards.filter(card => card.getBoundingClientRect().top === cards[0].getBoundingClientRect().top).length; })()"), 3);
@@ -48,9 +50,11 @@ app.whenReady().then(async () => {
     assert(scrollTop > 0); assert.equal(await evaluate('document.scrollingElement.scrollTop'), 0);
     await evaluate("document.querySelector('[data-project-card=\"project-23\"] > button').click()");
     await waitFor("document.body.textContent.includes('返回项目')");
-    assert.equal(await evaluate("[...document.querySelectorAll('[data-project-toolbar] button')].filter(button => ['返回项目', '新会话', '添加资料', '整理项目', '项目设置'].includes(button.getAttribute('aria-label'))).length"), 5);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-project-toolbar] button')].filter(button => ['返回项目', '新会话', '添加资料', '更多项目操作', '项目设置'].includes(button.getAttribute('aria-label'))).length"), 5);
     assert.equal(await evaluate("document.body.textContent.includes('会话空闲后自动提炼')"), false);
-    await evaluate("document.querySelector('[aria-label=\"新会话\"]').click(); document.querySelector('[aria-label=\"整理项目\"]').click()");
+    await evaluate("document.querySelector('[aria-label=\"新会话\"]').click(); document.querySelector('[aria-label=\"更多项目操作\"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}))");
+    await waitFor("document.querySelector('[role=menuitem]')");
+    await evaluate("[...document.querySelectorAll('[role=menuitem]')].find(item => item.textContent === '整理项目').click()");
     await waitFor("window.projectFixture.actions.includes('organize')");
     await evaluate("document.querySelector('[aria-label=\"添加资料\"]').click()");
     await waitFor("document.body.textContent.includes('reference.md')");

@@ -158,6 +158,7 @@ export function createMossClient(transport, platform = {}) {
   listProjectTemplates: () => transport.invoke('project:list-templates'),
   listProjects: (payload) => transport.invoke('project:list', payload),
   getProject: (payload) => transport.invoke('project:get', payload),
+  previewProjectInstructions: (payload) => transport.invoke('project:preview-instructions', payload),
   createProject: (payload) => transport.invoke('project:create', payload),
   projectResources: (payload) => transport.invoke('project:resources', payload),
   projectCreation: {

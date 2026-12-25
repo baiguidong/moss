@@ -2,11 +2,11 @@ import * as React from 'react';
 import { Loader2 } from 'lucide-react';
 import { ProjectIcon, ProjectIconPicker } from '@/components/projects/project-icon';
 import { ProjectInstructionsField, ProjectInstructionsPreview } from './project-instructions-field';
-import { ProjectWorkspaceFields } from './project-workspace-fields';
+import { ProjectWorkspaceFields, useProjectDirectory } from './project-workspace-fields';
 import { ProjectResourcePicker } from './project-resource-picker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import type { PermissionMode, ProjectCreationDraft } from '@/types';
+import type { ProjectCreationDraft } from '@/types';
 
 type Patch = Parameters<Window['agentDesktop']['projectCreation']['updateDraft']>[0]['patch'];
 type Props = {
@@ -20,19 +20,20 @@ type Props = {
 };
 const KIND_LABELS = { skill: '技能', expert: '专家', app: 'App' } as const;
 const SOURCE_LABELS: Record<string, string> = { builtin: '内置', installed: '已安装', marketplace: '市场' };
-const PERMISSION_LABELS: Record<PermissionMode, string> = { default: '标准', plan: '仅规划', acceptEdits: '自动编辑', dontAsk: '不询问（需确认的操作拒绝）', bypassPermissions: '完全访问' };
 const STATUS_LABELS: Record<ProjectCreationDraft['status'], string> = { awaiting_confirmation: '请检查方案', installing: '正在准备资源', creating: '正在创建项目', awaiting_authorization: '需要完成 App 配置', completed: '项目已创建', failed: '创建未完成，可重试', cancelled: '方案已取消' };
 const resourceKey = (entry: ProjectCreationDraft['resources'][number]) => `${entry.kind}:${entry.id}`;
 
 export function ProjectCreationDraftCard({ draft, busy = false, onConfirm, onCancel, onSave, onOpenProject, onConfigureApp }: Props) {
   const [editing, setEditing] = React.useState(false);
   const [project, setProject] = React.useState(draft.project);
+  const entry = useProjectDirectory(project.workspaces, project.workspace, draft.usesExistingAgents ? draft.project.workspace : null);
   const [candidates, setCandidates] = React.useState(draft.resources);
   const [selected, setSelected] = React.useState(draft.resources.map(resourceKey));
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState('');
   React.useEffect(() => { setEditing(false); setError(''); }, [draft.id, draft.version]);
   const beginEdit = () => {
+    entry.setInput('');
     setCandidates(draft.resources); setProject(draft.project); setSelected(draft.resources.map(resourceKey)); setError(''); setEditing(true);
   };
   const save = async () => {
@@ -40,7 +41,8 @@ export function ProjectCreationDraftCard({ draft, busy = false, onConfirm, onCan
     try {
       const retained = candidates.filter(entry => selected.includes(resourceKey(entry)));
       const experts = retained.filter(entry => entry.kind === 'expert').map(entry => entry.id);
-      await onSave({ ...project, skillIds: retained.filter(entry => entry.kind === 'skill').map(entry => entry.id), expertIds: experts,
+      const directories = await entry.resolve();
+      await onSave({ ...project, ...directories, workspace: directories.defaultWorkspace, skillIds: retained.filter(entry => entry.kind === 'skill').map(entry => entry.id), expertIds: experts,
         assistantName: project.assistantName && !experts.includes(project.assistantName) ? null : project.assistantName,
         appIds: retained.filter(entry => entry.kind === 'app').map(entry => entry.id),
         appServiceIds: (project.appServiceIds || []).filter(id => retained.some(entry => entry.services?.some(service => service.id === id))),
@@ -70,19 +72,18 @@ export function ProjectCreationDraftCard({ draft, busy = false, onConfirm, onCan
           <label className="grid gap-1.5">项目名称<Input value={project.name} maxLength={80} onChange={event => setProject({ ...project, name: event.target.value })} /></label>
           {draft.usesExistingAgents && project.workspace === draft.project.workspace
             ? existingInstructions
-            : <ProjectInstructionsField value={project.instructions} disabled={locked} onChange={instructions => setProject({ ...project, instructions })} />}
+            : entry.previewField || <ProjectInstructionsField value={project.instructions} disabled={locked} onChange={instructions => setProject({ ...project, instructions })} />}
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="grid gap-1.5">默认模式<select className="rounded-md border bg-background p-2" value={project.mode || 'boss'} onChange={event => setProject({ ...project, mode: event.target.value as 'chat' | 'boss' })}><option value="boss">Boss</option><option value="chat">Chat</option></select></label>
-            <label className="grid gap-1.5">默认权限<select className="rounded-md border bg-background p-2" value={project.permissionMode || 'bypassPermissions'} onChange={event => setProject({ ...project, permissionMode: event.target.value as PermissionMode })}>{Object.entries(PERMISSION_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
           </div>
-          <ProjectWorkspaceFields directories={project.workspaces || []} defaultDirectory={project.workspace} onChange={(workspaces, workspace) => setProject({ ...project, workspaces, workspace })} />
+          <ProjectWorkspaceFields entry={entry} directories={project.workspaces || []} defaultDirectory={project.workspace} onChange={(workspaces, workspace) => setProject({ ...project, workspaces, workspace })} />
           <label className="flex items-center gap-2"><input type="checkbox" checked={project.agentTeamsEnabled !== false} onChange={event => setProject({ ...project, agentTeamsEnabled: event.target.checked })} />启用智能体团队协作</label>
           <label className="grid gap-1.5">默认专家<select className="rounded-md border bg-background p-2" value={project.assistantName ?? '__auto'} onChange={event => setProject({ ...project, assistantName: event.target.value === '__auto' ? null : event.target.value })}><option value="__auto">按项目专家配置自动选择</option><option value="">不使用默认专家</option>{resources.filter(entry => entry.kind === 'expert' && selected.includes(resourceKey(entry))).map(entry => <option key={entry.id} value={entry.id}>{entry.displayName}</option>)}</select></label>
         </fieldset> : <>
           <div className="flex items-center gap-3"><ProjectIcon icon={draft.project.icon} className="h-12 w-12" /><div><p className="text-xs text-muted-foreground">项目图标</p><p className="mt-1 text-xs">{draft.project.icon?.kind === 'generated' ? 'AI 生成 · 随方案确认' : '内置图标'}{!completed && '，可修改方案或继续讨论调整'}</p></div></div>
           <div><p className="text-xs text-muted-foreground">项目名称</p><p className="mt-1 break-words font-medium">{draft.project.name}</p></div>
           <div className="grid gap-2"><p className="text-xs text-muted-foreground">项目指令</p>{draft.usesExistingAgents ? existingInstructions : <ProjectInstructionsPreview value={draft.project.instructions} />}</div>
-          <p className="text-xs text-muted-foreground">{draft.project.mode === 'chat' ? 'Chat' : 'Boss'} · {PERMISSION_LABELS[draft.project.permissionMode || 'bypassPermissions']} · 团队协作{draft.project.agentTeamsEnabled === false ? '关闭' : '开启'}</p>
+          <p className="text-xs text-muted-foreground">{draft.project.mode === 'chat' ? 'Chat' : 'Boss'} · 团队协作{draft.project.agentTeamsEnabled === false ? '关闭' : '开启'}</p>
           <div className="text-xs"><p className="text-muted-foreground">工作目录</p>{draft.project.workspaces?.length ? draft.project.workspaces.map(directory => <p className="mt-1 break-all" key={directory}>{directory}{directory === draft.project.workspace ? '（默认）' : ''}</p>) : <p className="mt-1">自动建立项目默认目录</p>}</div>
           <p className="text-xs">默认专家：{draft.project.assistantName === '' ? '不使用' : resources.find(entry => entry.kind === 'expert' && entry.id === draft.project.assistantName)?.displayName || '按项目专家配置自动选择'}</p>
         </>}

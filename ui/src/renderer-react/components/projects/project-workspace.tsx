@@ -38,6 +38,7 @@ import { ProjectResourcePicker } from '@/components/projects/project-resource-pi
 import { ProjectTasksTab } from '@/components/projects/project-tasks-tab';
 import { MarkdownRenderer } from '@/components/markdown/markdown-renderer';
 import { cn } from '@/lib/utils';
+import { ProjectWorkspaceFields, useProjectDirectory, projectError } from './project-workspace-fields';
 import { ProjectInstructionsField } from './project-instructions-field';
 import { PanelResizeHandle } from '@/components/panel-resize-handle';
 import { useSessionPanelLayout, type SessionPanelLayout } from '@/lib/use-session-panel-layout';
@@ -87,7 +88,6 @@ const EMPTY_FORM: ProjectFormState = {
   templateId: null,
   expertIds: [],
   skillIds: [],
-  permissionMode: 'bypassPermissions',
 };
 
 const NEW_PROJECT_DRAFT_KEY = 'ui.newProjectDraft';
@@ -159,13 +159,16 @@ function NewProjectDialog({
   onClose: () => void;
   onCreated: (project: Project) => void;
 }) {
+  const nameRef = React.useRef<HTMLInputElement>(null);
   const [form, setForm] = React.useState<ProjectFormState>(() => readFormDraft(NEW_PROJECT_DRAFT_KEY) || EMPTY_FORM);
+  const entry = useProjectDirectory(form.workspaces, form.defaultWorkspace);
   const [saving, setSaving] = React.useState(false);
   const [savingStatus, setSavingStatus] = React.useState('');
   const [error, setError] = React.useState('');
 
   React.useEffect(() => {
     if (open) {
+      entry.setInput('');
       setForm(readFormDraft(NEW_PROJECT_DRAFT_KEY) || EMPTY_FORM);
       setSavingStatus('');
       setError('');
@@ -179,6 +182,7 @@ function NewProjectDialog({
 
   const createProject = async () => {
     if (!form.name.trim()) {
+      nameRef.current?.focus();
       setError('项目名称不能为空');
       return;
     }
@@ -186,11 +190,13 @@ function NewProjectDialog({
     setSavingStatus('正在准备项目...');
     setError('');
     try {
-      setSavingStatus('正在创建项目...');
+      const directories = await entry.resolve();
+      setSavingStatus('正在准备资源并创建项目…');
       const project = await window.agentDesktop.createProject({
         ...form,
+        ...directories,
         name: form.name.trim(),
-        instructions: form.instructions,
+        instructions: entry.existing ? '' : form.instructions,
         templateId: form.templateId,
         expertIds: form.expertIds,
         skillIds: form.skillIds,
@@ -198,7 +204,7 @@ function NewProjectDialog({
       onCreated(project);
       close();
     } catch (err: any) {
-      setError(err?.message || String(err));
+      setError(projectError(err));
     } finally {
       setSaving(false);
       setSavingStatus('');
@@ -217,7 +223,8 @@ function NewProjectDialog({
           </Button>
         </div>
         <ScrollArea className="min-h-0 flex-1 overflow-hidden">
-          <div className="space-y-5 p-5 pb-8">
+          <div className="space-y-4 p-5">
+            <div className="grid grid-cols-[auto_1fr] items-end gap-4 [&:has([aria-expanded=true])]:grid-cols-1">
             <ProjectIconPicker value={form.icon} disabled={saving} onChange={icon => setForm(current => ({ ...current, icon }))} />
             <div className="grid gap-2">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -226,13 +233,17 @@ function NewProjectDialog({
               </div>
               <Input
                 value={form.name}
+                autoFocus ref={nameRef} aria-label="项目名称"
                 maxLength={30}
                 placeholder="项目"
-                onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
+                onChange={(event) => { setError(''); setForm((prev) => ({ ...prev, name: event.target.value })); }}
               />
             </div>
 
-            <ProjectInstructionsField value={form.instructions} disabled={saving} onChange={instructions => setForm(current => ({ ...current, instructions }))} />
+            </div>
+            <ProjectWorkspaceFields entry={entry} directories={form.workspaces || []} defaultDirectory={form.defaultWorkspace}
+              onChange={(workspaces, defaultWorkspace) => setForm(current => ({ ...current, workspaces, defaultWorkspace }))} />
+            {entry.previewField || <ProjectInstructionsField value={form.instructions} disabled={saving} onChange={instructions => setForm(current => ({ ...current, instructions }))} />}
 
             <ProjectResourcePicker
               kind="skill"
@@ -248,12 +259,11 @@ function NewProjectDialog({
               onChange={(expertIds) => setForm((prev) => ({ ...prev, expertIds, assistantName: expertIds.length === 1 ? expertIds[0] : '' }))}
             />
             <ProjectDefaultsFields value={form} onChange={patch => setForm(current => ({ ...current, ...patch }))} />
-            {error && <div className="rounded-md border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">{error}</div>}
           </div>
         </ScrollArea>
         <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-t border-border bg-background px-5 py-4">
-          <div aria-live="polite" className="min-w-0 truncate text-xs text-muted-foreground">
-            {savingStatus}
+          <div aria-live="polite" className="min-w-0 break-words text-xs text-muted-foreground">
+            {error ? <span role="alert" className="text-destructive">{error}</span> : savingStatus}
           </div>
           <div className="flex shrink-0 gap-2">
             <Button variant="outline" onClick={close} disabled={saving}>取消</Button>
@@ -316,6 +326,7 @@ function ProjectList({
   const [sort, setSort] = React.useState('updated');
   const [visibleCount, setVisibleCount] = React.useState(24);
   const scrollRef = React.useRef<HTMLDivElement>(null);
+  const [creating, setCreating] = React.useState(Boolean(creationPrompt));
   const listRef = React.useRef<HTMLElement>(null);
   const moreRef = React.useRef<HTMLDivElement>(null);
   const filtered = React.useMemo(() => {
@@ -329,8 +340,8 @@ function ProjectList({
   React.useEffect(() => {
     if (!hasMore || !moreRef.current || !scrollRef.current) return;
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) setVisibleCount(count => Math.min(count + 24, filtered.length));
-    }, { root: scrollRef.current, rootMargin: '0px 0px 240px 0px' });
+      if (scrollRef.current?.clientHeight && entries.some(entry => entry.isIntersecting && entry.rootBounds?.height)) setVisibleCount(count => Math.min(count + 24, filtered.length));
+    }, { root: scrollRef.current, rootMargin: '0px' });
     observer.observe(moreRef.current);
     return () => observer.disconnect();
   }, [hasMore, visibleCount, filtered.length]);
@@ -404,10 +415,6 @@ function ProjectList({
   return (
     <div ref={scrollRef} data-project-list-scroll className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain bg-background [scrollbar-gutter:stable]">
       <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-5">
-        <ProjectCreationComposer value={creationPrompt} onChange={onCreationPromptChange} busy={creatingProjectSession} onSend={onCreateProjectConversation}
-          workspace={creationWorkspace} onWorkspaceChange={onCreationWorkspaceChange}
-          model={creationModel} onModelChange={onCreationModelChange} modelSettings={creationModelSettings}
-          resourceSelection={creationResourceSelection} />
         <section ref={listRef} aria-label="我的项目" className="pb-6">
           <div className="sticky top-0 z-10 -mx-1 flex flex-wrap items-center gap-2 bg-background/95 px-1 py-3 backdrop-blur">
             <h2 className="mr-1 shrink-0 text-sm font-semibold">我的项目 <span className="ml-1 font-normal text-muted-foreground">{filtered.length}</span></h2>
@@ -416,8 +423,15 @@ function ProjectList({
               value={sort} onChange={event => { setSort(event.target.value); scrollToList(); }}>
               <option value="updated">最近更新</option><option value="created">最近创建</option><option value="name">名称排序</option>
             </select>
-            <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="sm" className="h-8 gap-1.5 rounded-lg px-2.5 text-xs text-muted-foreground" onClick={onNew}><Plus className="h-3.5 w-3.5" />使用表单创建</Button></TooltipTrigger><TooltipContent>手动填写项目名称、指令、资源和默认设置</TooltipContent></Tooltip>
+            {!!projects.length && <Button size="sm" className="h-8 gap-1.5" aria-expanded={creating} onClick={() => setCreating(!creating)}>
+              {creating ? <X /> : <Plus />}{creating ? '收起' : '新建项目'}
+            </Button>}
+            <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="sm" className="h-8 gap-1.5 rounded-lg px-2.5 text-xs text-muted-foreground" onClick={onNew}><Pencil className="h-3.5 w-3.5" />使用表单创建</Button></TooltipTrigger><TooltipContent>手动填写项目名称、指令、资源和默认设置</TooltipContent></Tooltip>
           </div>
+          {(!projects.length || creating) && <ProjectCreationComposer value={creationPrompt} onChange={onCreationPromptChange} busy={creatingProjectSession} onSend={onCreateProjectConversation}
+            workspace={creationWorkspace} onWorkspaceChange={onCreationWorkspaceChange}
+            model={creationModel} onModelChange={onCreationModelChange} modelSettings={creationModelSettings}
+            resourceSelection={creationResourceSelection} />}
           {deleteError ? (
             <div className="mt-3 text-sm text-destructive">{deleteError}</div>
           ) : null}
@@ -436,13 +450,12 @@ function ProjectList({
                     <div className="min-w-0 flex-1">
                       <h3 className="truncate pr-8 text-sm font-semibold text-foreground" title={project.name}>{project.name}</h3>
                       <p className="mt-0.5 truncate pr-8 text-xs text-muted-foreground">{formatTime(project.updatedAt)} 更新</p>
-                      <p className="mt-2 line-clamp-2 h-9 text-xs leading-[18px] text-muted-foreground">{project.instructions || '汇集项目会话、资源和成果'}</p>
-                      <p className="mt-2 truncate text-xs text-muted-foreground">{[
+                      <p className="mt-2 truncate text-xs text-muted-foreground empty:hidden">{[
                         project.skillIds?.length ? `${project.skillIds.length} 技能` : '',
                         project.expertIds?.length ? `${project.expertIds.length} 专家` : '',
                         project.appIds?.length ? `${project.appIds.length} App` : '',
                         project.appServiceIds?.length ? `${project.appServiceIds.length} 服务` : '',
-                      ].filter(Boolean).join(' · ') || '暂未配置资源'}</p>
+                      ].filter(Boolean).join(' · ')}</p>
                       <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground"><span>{project.sessionCount || 0} 会话</span><span>{project.assetCount || 0} 成果</span></div>
                     </div>
                   </div>
@@ -561,10 +574,25 @@ function ProjectConfigPanel({
   onRestoreSplit: () => void;
   onSaved: (project: Project) => void;
 }) {
+  const nameRef = React.useRef<HTMLInputElement>(null);
   const [draft, setDraft] = React.useState<ProjectFormState>(() => readFormDraft(projectDraftKey(project.id), project.updatedAt) || projectFormFromProject(project));
   const [saving, setSaving] = React.useState(false);
   const [savingStatus, setSavingStatus] = React.useState('');
   const [error, setError] = React.useState('');
+
+  const entry = useProjectDirectory(draft.workspaces, draft.defaultWorkspace, project.defaultWorkspace);
+  const [original, setOriginal] = React.useState(project.instructions);
+  React.useEffect(() => {
+    if (!open || !project.defaultWorkspace) return;
+    let stale = false;
+    window.agentDesktop.previewProjectInstructions({ directory: project.defaultWorkspace }).then(content => {
+      if (stale) return;
+      const instructions = content ?? '';
+      setDraft(current => current.instructions === original ? { ...current, instructions } : current);
+      setOriginal(instructions);
+    }).catch(err => { if (!stale) setError(projectError(err)); });
+    return () => { stale = true; };
+  }, [open, project.defaultWorkspace, original]);
 
   React.useEffect(() => {
     saveFormDraft(projectDraftKey(project.id), JSON.stringify(draft) === JSON.stringify(projectFormFromProject(project)) ? null : draft, project.updatedAt);
@@ -572,6 +600,7 @@ function ProjectConfigPanel({
 
   const save = async () => {
     if (!draft.name.trim()) {
+      nameRef.current?.focus();
       setError('项目名称不能为空');
       return;
     }
@@ -579,15 +608,19 @@ function ProjectConfigPanel({
     setSavingStatus('正在准备资源并保存...');
     setError('');
     try {
+      const directories = await entry.resolve();
       const { instructions, ...settings } = draft;
+      const changed = instructions !== original && !entry.existing;
       const saved = await window.agentDesktop.updateProject({
         projectId: project.id,
-        updates: instructions === project.instructions ? settings : draft,
+        updates: { ...settings, ...directories, ...(changed ? { instructions } : {}) },
       });
+      entry.setInput('');
+      setOriginal(saved.instructions);
       setDraft(projectFormFromProject(saved));
       onSaved(saved);
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      setError(projectError(err));
     } finally {
       setSaving(false);
       setSavingStatus('');
@@ -605,12 +638,14 @@ function ProjectConfigPanel({
           <div className="grid gap-2">
             <div className="text-xs font-medium text-muted-foreground">项目名称</div>
             <Input
-              value={draft.name}
+              ref={nameRef} aria-label="项目名称" value={draft.name}
               onChange={(event) => setDraft((prev) => ({ ...prev, name: event.target.value }))}
               className="h-8 text-xs"
             />
           </div>
-          <ProjectInstructionsField value={draft.instructions} disabled={saving} onChange={instructions => setDraft(current => ({ ...current, instructions }))} />
+          <ProjectWorkspaceFields entry={entry} directories={draft.workspaces || []} defaultDirectory={draft.defaultWorkspace}
+            onChange={(workspaces, defaultWorkspace) => setDraft(current => ({ ...current, workspaces, defaultWorkspace }))} />
+          {entry.previewField || <ProjectInstructionsField value={draft.instructions} disabled={saving} onChange={instructions => setDraft(current => ({ ...current, instructions }))} />}
           <ProjectResourcePicker
             kind="skill"
             title="添加技能"
@@ -625,10 +660,10 @@ function ProjectConfigPanel({
             onChange={(expertIds) => setDraft((prev) => ({ ...prev, expertIds, assistantName: expertIds.length === 1 ? expertIds[0] : '' }))}
           />
           <ProjectDefaultsFields value={draft} onChange={patch => setDraft(current => ({ ...current, ...patch }))} />
-          {error ? <div className="text-xs text-destructive">{error}</div> : null}
         </div>
       </ScrollArea>
       <div className="border-t border-border p-4">
+        {error && <div role="alert" className="mb-2 break-words text-xs text-destructive">{error}</div>}
         {savingStatus ? (
           <div aria-live="polite" className="mb-2 truncate text-xs text-muted-foreground">{savingStatus}</div>
         ) : null}
@@ -655,9 +690,22 @@ function ProjectAssetsTab({
 }) {
   const [error, setError] = React.useState('');
   const [busyAssetId, setBusyAssetId] = React.useState<string | null>(null);
-  const [assetQuery, setAssetQuery] = React.useState('');
+  const [assetQuery, setAssetQuery] = React.useState(() => sessionStorage.getItem('ui.assetSearch:' + projectId) || '');
+  const [filter, setFilter] = React.useState(() => sessionStorage.getItem('ui.assetFilter:' + projectId) || 'all');
+  const openSource = (sessionId: string) => {
+    sessionStorage.setItem('ui.assetSearch:' + projectId, assetQuery);
+    sessionStorage.setItem('ui.assetFilter:' + projectId, filter);
+    sessionStorage.setItem('ui.returnToAssets', projectId);
+    onOpenSession(sessionId);
+  };
+  React.useEffect(() => {
+    sessionStorage.removeItem('ui.assetSearch:' + projectId);
+    sessionStorage.removeItem('ui.assetFilter:' + projectId);
+    sessionStorage.removeItem('ui.returnToAssets');
+  }, [projectId]);
 
   const remove = async (assetId: string) => {
+    if (!window.confirm('从项目列表移除此项？本地文件将保留。')) return;
     setBusyAssetId(assetId);
     setError('');
     try {
@@ -679,13 +727,17 @@ function ProjectAssetsTab({
     }
   };
   const visibleAssets = assets.filter((asset) => {
-    if (!assetQuery.trim()) return true;
-    return asset.name.toLocaleLowerCase().includes(assetQuery.trim().toLocaleLowerCase());
+    if (filter !== 'all' && (filter === 'results') !== (asset.sourceType === 'session_output')) return false;
+    const query = assetQuery.trim().toLocaleLowerCase();
+    return !query || [asset.name, asset.fileName, asset.relativePath].some(value => value?.toLocaleLowerCase().includes(query));
   });
 
   return (
-    <div className="grid min-h-0 gap-4">
-      <div className="flex items-center justify-between gap-3">
+    <div className="@container min-w-0 space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <select aria-label="文件类型" value={filter} onChange={event => setFilter(event.target.value)} className="h-8 rounded-md border border-border bg-background px-2 text-xs">
+          <option value="all">全部文件</option><option value="results">会话成果</option><option value="uploads">项目资料</option>
+        </select>
         <div className="relative min-w-0 max-w-sm flex-1">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input value={assetQuery} onChange={(event) => setAssetQuery(event.target.value)} placeholder={`${assets.length} 项成果和资料中搜索`} className="pl-8" />
@@ -693,7 +745,7 @@ function ProjectAssetsTab({
       </div>
       {error ? <div className="text-sm text-destructive">{error}</div> : null}
       <div className="overflow-hidden rounded-lg border border-border">
-        <div className="hidden grid-cols-[minmax(0,1fr)_100px_110px_120px] border-b border-border bg-muted/30 px-4 py-2 text-xs text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[minmax(0,1fr)_76px_96px_80px] border-b border-border bg-muted/30 px-4 py-2 text-xs text-muted-foreground @lg:grid">
           <div>名称</div>
           <div>大小</div>
           <div>更新</div>
@@ -701,16 +753,16 @@ function ProjectAssetsTab({
         </div>
         {visibleAssets.length > 0 ? visibleAssets.map((asset) => {
                 return (
-          <div key={asset.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-border/70 px-4 py-3 text-sm last:border-b-0 md:grid-cols-[minmax(0,1fr)_100px_110px_120px] md:gap-0 md:py-2">
-            <div className="col-span-2 min-w-0 md:col-span-1">
-              <div className="truncate font-medium text-foreground">{asset.name}</div>
+          <div key={asset.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-border/70 px-4 py-3 text-sm last:border-b-0 @lg:grid-cols-[minmax(0,1fr)_76px_96px_80px] @lg:gap-0 @lg:py-2">
+            <div className="min-w-0">
+              <button type="button" className="block max-w-full truncate text-left font-medium hover:text-primary hover:underline" title={asset.name} onClick={() => void open(asset)}>{asset.name}</button>
               <div className="truncate text-xs text-muted-foreground">{asset.relativePath || asset.fileName || asset.name}</div>
               <div className="mt-1 text-xs text-muted-foreground">{asset.sourceType === 'session_output' ? '会话成果' : '项目资料'}
-                {asset.sourceSessionId && <button type="button" className="ml-2 text-primary hover:underline" onClick={() => onOpenSession(asset.sourceSessionId!)}>查看来源会话</button>}
+                {asset.sourceSessionId && <button type="button" className="ml-2 whitespace-nowrap text-primary hover:underline" onClick={() => openSource(asset.sourceSessionId!)}>查看来源会话</button>}
               </div>
             </div>
-            <div className="hidden text-xs text-muted-foreground md:block">{formatBytes(asset.size)}</div>
-            <div className="hidden text-xs text-muted-foreground md:block">{formatTime(asset.updatedAt)}</div>
+            <div className="hidden text-xs text-muted-foreground @lg:block">{formatBytes(asset.size)}</div>
+            <div className="hidden text-xs text-muted-foreground @lg:block">{formatTime(asset.updatedAt)}</div>
 
             <div className="flex justify-end gap-1">
 
@@ -729,7 +781,7 @@ function ProjectAssetsTab({
                 size="icon-sm"
                 onClick={() => void remove(asset.id)}
                 disabled={busyAssetId !== null}
-                title="移除成果"
+                title="从列表移除，保留本地文件"
                 aria-label={`移除成果：${asset.name}`}
               >
                 {busyAssetId === asset.id
@@ -765,7 +817,7 @@ function ProjectDetail({
   onOpenSession: (sessionId: string) => void;
   onNewSession: (project: Project) => void;
 }) {
-  const [activeTab, setActiveTab] = React.useState<ProjectTab>('activity');
+  const [activeTab, setActiveTab] = React.useState<ProjectTab>(() => sessionStorage.getItem('ui.returnToAssets') === project.id ? 'assets' : 'activity');
   const [detail, setDetail] = React.useState<Project>(project);
   const [assets, setAssets] = React.useState<ProjectAsset[]>([]);
   const [tasks, setTasks] = React.useState<ProjectTask[]>([]);
@@ -907,18 +959,24 @@ function ProjectDetail({
             <Button variant="ghost" size="sm" className="shrink-0 px-2" onClick={() => void upload()} disabled={uploading} aria-label="添加资料" title="添加资料">
               {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}<span className="hidden md:inline">添加资料</span>
             </Button>
-            <Button variant="ghost" size="sm" className="shrink-0 px-2" onClick={() => void updateMemory()} disabled={memoryPending || memory?.maintenance?.phase === 'running'} aria-label="整理项目" title="整理项目">
-              {memoryPending || memory?.maintenance?.phase === 'running' ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}<span className="hidden md:inline">{memoryPending || memory?.maintenance?.phase === 'running' ? '正在整理…' : '整理项目'}</span>
-            </Button>
-            <Button variant="ghost" size="icon-sm" className="shrink-0" aria-label="存为模式" title="存为模式"
-              onClick={() => void window.agentDesktop.workModeFromProject(detail.id).then(setModeDraft).catch(error => setLoadError(String(error)))}>
-              <BookmarkPlus className="size-4" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon-sm" aria-label="更多项目操作" title="更多项目操作"><MoreHorizontal /></Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => void updateMemory()} disabled={memoryPending || memory?.maintenance?.phase === 'running'}>
+                  <RefreshCw />整理项目
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => void window.agentDesktop.workModeFromProject(detail.id).then(setModeDraft).catch(error => setLoadError(projectError(error)))}>
+                  <BookmarkPlus />存为模式
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button variant={configOpen ? 'secondary' : 'ghost'} size="icon-sm" className="shrink-0" onClick={() => setConfigOpen(!configOpen)} aria-label="项目设置" title="项目设置" aria-expanded={configOpen}>
               <Settings className="h-4 w-4" />
             </Button>
           </div>
-          <div className="mt-4 flex flex-wrap gap-1.5 border-b border-border/0">
+          <div className="mt-2 flex flex-wrap gap-1.5 border-b border-border/0">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -939,14 +997,28 @@ function ProjectDetail({
       <div ref={panel.containerRef} className="flex min-h-0 flex-1">
       <div className={cn('flex min-w-0 flex-1 flex-col', configOpen && panel.tabbed && 'hidden')}>
         <ScrollArea className="min-h-0 flex-1">
-          <div className="p-6">
+          <div className="p-4">
             {loadError ? (
               <div className="mb-4 rounded-md border border-destructive/30 px-3 py-2 text-sm text-destructive">
                 {loadError}
               </div>
             ) : null}
             {activeTab === 'activity' && (
-              <div className="grid gap-6">
+              <div className="@container min-w-0 space-y-5">
+                {(tasks.length > 0 || assets.length > 0) && <div className="grid gap-4 @2xl:grid-cols-2">
+                  {tasks.length > 0 && <section className="min-w-0">
+                    <button className="mb-1 text-sm font-medium hover:text-primary" onClick={() => setActiveTab('tasks')}>最近会话</button>
+                    {tasks.slice(0, 3).map(task => <button key={task.id} className="flex w-full items-center gap-2 rounded-md py-1.5 text-left text-sm hover:bg-muted" onClick={() => onOpenSession(task.sessionId)}>
+                      <MessageSquarePlus className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{task.subject}</span>
+                    </button>)}
+                  </section>}
+                  {assets.length > 0 && <section className="min-w-0">
+                    <button className="mb-1 text-sm font-medium hover:text-primary" onClick={() => setActiveTab('assets')}>最近文件</button>
+                    {assets.slice(0, 3).map(asset => <button key={asset.id} className="flex w-full items-center gap-2 rounded-md py-1.5 text-left text-sm hover:bg-muted" onClick={() => void window.agentDesktop.shell.openFile(asset.path).catch(err => setLoadError(projectError(err)))}>
+                      <FileText className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{asset.name}</span>
+                    </button>)}
+                  </section>}
+                </div>}
                 <section>
                   <div className="flex items-center justify-between gap-3 border-b border-border pb-2">
                     <div className="text-sm font-medium text-foreground">项目沉淀</div>
@@ -958,16 +1030,14 @@ function ProjectDetail({
                   </div>
                   {memory?.maintenance?.message && <p role="status" className="mt-2 text-xs text-muted-foreground">{memory.maintenance.message}</p>}
                   {memory?.maintenance?.error && <p className="mt-2 text-xs text-destructive">{memory.maintenance.error}</p>}
-                  <div className="max-h-[320px] overflow-auto py-3 text-sm text-muted-foreground">
+                  <div className="max-h-[320px] overflow-auto py-3 text-sm text-muted-foreground empty:hidden">
                     {memoryOverview ? (
                       <MarkdownRenderer
                         content={memoryOverview}
                         variant="compact"
                         sourceId={`project-memory:${detail.id}:${memory?.version || 0}`}
                       />
-                    ) : (
-                      <div className="py-3 text-sm text-muted-foreground">暂无项目沉淀</div>
-                    )}
+                    ) : null}
                   </div>
                   {!!memory?.sourceIds?.length && <div className="flex flex-wrap gap-2 py-2 text-xs">来源会话：{memory.sourceIds.map(id =>
                     <button key={id} type="button" className="text-primary hover:underline" onClick={() => onOpenSession(id)}>{tasks.find(task => task.sessionId === id)?.subject || id.slice(0, 12)}</button>)}</div>}

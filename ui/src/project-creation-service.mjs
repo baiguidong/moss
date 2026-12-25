@@ -1,9 +1,8 @@
 import path from 'node:path';
-import { normalizeGeneratedProjectInstructions, DEFAULT_PROJECT_PERMISSION_MODE } from './shared/project-instructions.mjs';
+import { normalizeGeneratedProjectInstructions } from './shared/project-instructions.mjs';
 import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import { runInKeyedQueue } from './shared/keyed-queue.mjs';
-import { PERMISSION_MODES } from './permission-modes.mjs';
 import { parseAppServiceKey } from '../../packages/app-sdk/src/tool-services.mjs';
 import { normalizeProjectIcon } from '../../shared/project-icon.mjs';
 import { hasProjectAgentsFile, projectAgentsPath } from './project-agents.mjs';
@@ -20,7 +19,6 @@ export function normalizeCreationPlan(input, { generated = true } = {}) {
   if (typeof input.name !== 'string' || !input.name.trim() || input.name.trim().length > 80) throw new Error('项目名称应为 1–80 个字符。');
   if (input.instructions != null && (typeof input.instructions !== 'string' || input.instructions.length > 20000)) throw new Error('项目指令过长或无效。');
   if (input.mode != null && !['chat', 'boss'].includes(input.mode)) throw new Error('会话模式无效。');
-  if (input.permissionMode != null && !PERMISSION_MODES.includes(input.permissionMode)) throw new Error('权限模式无效。');
   if (input.agentTeamsEnabled != null && typeof input.agentTeamsEnabled !== 'boolean') throw new Error('协作配置无效。');
   const workspaces = list(input.workspaces ?? (input.workspace ? [input.workspace] : []), 8);
   if (workspaces.some(directory => !path.isAbsolute(directory))) throw new Error('工作目录必须是绝对路径。');
@@ -32,7 +30,7 @@ export function normalizeCreationPlan(input, { generated = true } = {}) {
   if (assistantName !== null && assistantName !== '' && (typeof assistantName !== 'string' || !expertIds.includes(assistantName))) throw new Error('默认专家必须来自已选专家。');
   return {
     project: { name: input.name.trim(), icon: normalizeProjectIcon(input.icon, { strict: true }), instructions: generated ? normalizeGeneratedProjectInstructions(input.instructions) : input.instructions || '', workspaces, workspace, defaultWorkspace: workspace,
-      mode: input.mode || 'boss', permissionMode: input.permissionMode || DEFAULT_PROJECT_PERMISSION_MODE, agentTeamsEnabled: input.agentTeamsEnabled !== false,
+      mode: input.mode || 'boss', agentTeamsEnabled: input.agentTeamsEnabled !== false,
       assistantName, appServiceIds },
     refs: [ ...skillIds.map(id => ({ kind: 'skill', id })), ...expertIds.map(id => ({ kind: 'expert', id })),
       ...[...new Set([...appIds, ...appServiceIds.map(id => parseAppServiceKey(id).appId)])].map(id => ({ kind: 'app', id })) ],
