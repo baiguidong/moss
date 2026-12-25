@@ -23,3 +23,39 @@ test('all compaction paths preserve the snapshot and SDK round trip without chan
   expect(metadata.context.entries[0].content).toBe('exact summary');
   expect(JSON.parse(JSON.stringify(messages[0])).compactMetadata.context).toEqual(metadata.context);
 });
+
+test('compaction restores only missing skills and respects the attachment switch', async () => {
+  const { getPostCompactSkillListing } = await import('../../utils/attachments');
+  const { getSkillToolCommands } = await import('../../commands');
+  const { skillCatalogCacheKey } = await import('../../skills/loadSkillsDir');
+  const { getProjectRoot } = await import('../../bootstrap/state');
+  const context = {
+    options: { tools: [{ name: 'Skill' }], mainLoopModel: 'sonnet' },
+    getAppState: () => ({ mcp: { commands: [] } }),
+  } as any;
+  const key = skillCatalogCacheKey(getProjectRoot());
+  const cache = getSkillToolCommands.cache;
+  const previous = cache.get(key);
+  const { NODE_ENV, CLAUDE_CODE_DISABLE_ATTACHMENTS } = process.env;
+  try {
+    process.env.NODE_ENV = 'production';
+    delete process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS;
+    cache.set(key, Promise.resolve([{ type: 'prompt', name: 'fixture', description: 'sample' }]));
+    const restored = await getPostCompactSkillListing(context, []);
+    expect(restored).toHaveLength(1);
+    expect(restored[0]?.attachment.content).toBe('- fixture: sample');
+    expect(await getPostCompactSkillListing(context, restored)).toEqual([]);
+    process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1';
+    expect(await getPostCompactSkillListing(context, [])).toEqual([]);
+    delete process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS;
+    context.options.tools = [];
+    expect(await getPostCompactSkillListing(context, [])).toEqual([]);
+  } finally {
+    if (previous) cache.set(key, previous);
+    else cache.delete(key);
+    if (NODE_ENV === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = NODE_ENV;
+    if (CLAUDE_CODE_DISABLE_ATTACHMENTS === undefined) delete process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS;
+    else process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS = CLAUDE_CODE_DISABLE_ATTACHMENTS;
+  }
+});

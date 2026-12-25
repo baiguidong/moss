@@ -2126,6 +2126,21 @@ export function filterToBundledAndMcp(commands: Command[]): Command[] {
   return filtered
 }
 
+export async function getPostCompactSkillListing(
+  context: ToolUseContext,
+  retained: readonly Message[],
+): Promise<AttachmentMessage[]> {
+  // Compaction collects its attachments outside getAttachments.
+  if (
+    isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_ATTACHMENTS) ||
+    isEnvTruthy(process.env.CLAUDE_CODE_SIMPLE)
+  ) return []
+  const listings = await maybe('skill_listing', () =>
+    getSkillListingAttachments(context, retained),
+  )
+  return listings.map(listing => createAttachmentMessage(listing))
+}
+
 async function getSkillListingAttachments(
   toolUseContext: ToolUseContext,
   messages: readonly Message[] = [],

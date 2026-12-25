@@ -35,6 +35,7 @@ import {
   getAgentListingDeltaAttachment,
   getDeferredToolsDeltaAttachment,
   getMcpInstructionsDeltaAttachment,
+  getPostCompactSkillListing,
 } from '../../utils/attachments.js'
 import { getMemoryPath } from '../../utils/config.js'
 import { COMPACT_MAX_OUTPUT_TOKENS } from '../../utils/context.js'
@@ -543,6 +544,8 @@ export async function compactConversation(
       postCompactFileAttachments.push(skillAttachment)
     }
 
+    postCompactFileAttachments.push(...await getPostCompactSkillListing(context, []))
+
     // Compaction ate prior delta attachments. Re-announce from the current
     // state so the model has tool/instruction context on the first
     // post-compact turn. Empty message history → diff against nothing →
@@ -924,6 +927,10 @@ export async function partialCompactConversation(
     if (skillAttachment) {
       postCompactFileAttachments.push(skillAttachment)
     }
+
+    postCompactFileAttachments.push(
+      ...await getPostCompactSkillListing(context, messagesToKeep),
+    )
 
     // Re-announce only what was in the summarized portion — messagesToKeep
     // is scanned, so anything already announced there is skipped.
