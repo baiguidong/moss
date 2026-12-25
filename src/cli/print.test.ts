@@ -5,7 +5,17 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, joinPromptValues } from './print.js'
+import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues } from './print.js'
+
+test('only an unanswered prompt can be retried once with its stored UUID', () => {
+  const received = new Set<string>()
+  expect(isDuplicatePrompt('done', true, received, 'pending')).toBe(true)
+  expect(isDuplicatePrompt('pending', true, received, 'pending')).toBe(false)
+  received.add('pending')
+  expect(isDuplicatePrompt('pending', true, received, 'pending')).toBe(true)
+  expect(isDuplicatePrompt('new', false, received, 'pending')).toBe(false)
+  expect(isDuplicatePrompt('done', true, received, undefined)).toBe(true)
+})
 
 test('text results print immediately with a blank line between completed turns', () => {
   const chunks: string[] = []

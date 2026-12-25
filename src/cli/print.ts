@@ -370,6 +370,15 @@ The user cannot receive your response until the team is completely shut down.
 
 Shut down your team and prepare your final response for the user.`
 
+export function isDuplicatePrompt(
+  uuid: string,
+  stored: boolean,
+  received: ReadonlySet<string>,
+  unansweredUuid: string | undefined,
+): boolean {
+  return received.has(uuid) || (stored && uuid !== unansweredUuid)
+}
+
 // Track message UUIDs received during the current session runtime
 const MAX_RECEIVED_UUIDS = 10_000
 const receivedMessageUuids = new Set<UUID>()
@@ -1184,6 +1193,14 @@ function runHeadlessStreaming(
   // left off without requiring the SDK to re-send the prompt.
   const resumeInterruptedTurnEnv =
     process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN
+  // The transcript can contain a prompt for which no response was saved.
+  // Synthetic continuations after tool calls are not client prompts.
+  const unansweredUuid = turnInterruptionState?.kind === 'interrupted_prompt' &&
+    !turnInterruptionState.message.isMeta &&
+    mutableMessages.some(m => m.uuid === turnInterruptionState.message.uuid)
+    ? turnInterruptionState.message.uuid
+    : undefined
+  let retryableUuid = resumeInterruptedTurnEnv ? undefined : unansweredUuid
   if (
     turnInterruptionState &&
     turnInterruptionState.kind !== 'none' &&
@@ -1201,7 +1218,7 @@ function runHeadlessStreaming(
     enqueue({
       mode: 'prompt',
       value: turnInterruptionState.message.message.content,
-      uuid: randomUUID(),
+      uuid: unansweredUuid ?? randomUUID(),
     })
   }
 
@@ -3478,7 +3495,14 @@ function runHeadlessStreaming(
         )
 
         // Check both historical duplicates (from file) and runtime duplicates (this session)
-        if (existsInSession || receivedMessageUuids.has(message.uuid)) {
+        if (isDuplicatePrompt(message.uuid, existsInSession, receivedMessageUuids, retryableUuid)) {
+          // A client may implicitly initialize by resending the prompt that
+          // auto-resume has already queued. Drain it once, without re-enqueuing.
+          if (resumeInterruptedTurnEnv && message.uuid === unansweredUuid &&
+              peek(cmd => cmd.uuid === message.uuid)) {
+            void run()
+            continue
+          }
           logForDebugging(`Skipping duplicate user message: ${message.uuid}`)
           // Send acknowledgment for duplicate message if replay mode is enabled
           if (options.replayUserMessages) {
@@ -3508,6 +3532,7 @@ function runHeadlessStreaming(
         // Track this UUID to prevent runtime duplicates
         trackReceivedMessageUuid(message.uuid)
       }
+      retryableUuid = undefined
 
       enqueue({
         mode: 'prompt' as const,
