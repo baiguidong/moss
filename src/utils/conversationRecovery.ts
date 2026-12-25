@@ -61,6 +61,8 @@ function hasUsableAttachment(message: Message): boolean {
   if (!payload || typeof payload !== 'object' || typeof payload.type !== 'string') {
     return false
   }
+  // Diagnostics describe an earlier editor state. Only replay live reports.
+  if (payload.type === 'diagnostics') return false
   if (payload.type === 'file') {
     return typeof payload.filename === 'string' && typeof payload.content?.type === 'string'
   }

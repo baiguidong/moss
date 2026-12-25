@@ -36,6 +36,8 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         { type: 'mcp_instructions_delta', addedNames: ['server'], addedBlocks: [null, 'keep', {}] },
       ]
       const bad = [null, undefined, {}, 'broken', { type: 'file' }]
+      bad.push({ type: 'diagnostics' }, { type: 'diagnostics', files: [null] },
+        { type: 'diagnostics', files: [{ uri: 'file:///old.ts', diagnostics: [] }] })
       const attachments = deserializeMessages([...bad, ...deltas].map(attachment => ({ type: 'attachment', attachment })))
         .filter(m => m.type === 'attachment').map(m => m.attachment)
       const legacy = [{ field: 'sample' }, 42, 0, true, false, 'plain', [{ type: 'text', text: 'ok' }]]
