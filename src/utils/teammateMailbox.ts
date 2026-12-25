@@ -150,8 +150,7 @@ export async function writeToMailbox(
   recipientName: string,
   message: Omit<TeammateMessage, 'read'>,
   teamName?: string,
-): Promise<void> {
-  await ensureInboxDir(teamName)
+): Promise<boolean> {
 
   const inboxPath = getInboxPath(recipientName, teamName)
   const lockFilePath = `${inboxPath}.lock`
@@ -162,6 +161,12 @@ export async function writeToMailbox(
 
   // Ensure the inbox file exists before locking (proper-lockfile requires the file to exist)
   try {
+    await ensureInboxDir(teamName)
+  } catch (error) {
+    logError(error)
+    return false
+  }
+  try {
     await writeFile(inboxPath, '[]', { encoding: 'utf-8', flag: 'wx' })
     logForDebugging(`[TeammateMailbox] writeToMailbox: created new inbox file`)
   } catch (error) {
@@ -171,7 +176,7 @@ export async function writeToMailbox(
         `[TeammateMailbox] writeToMailbox: failed to create inbox file: ${error}`,
       )
       logError(error)
-      return
+      return false
     }
   }
 
@@ -196,12 +201,15 @@ export async function writeToMailbox(
     logForDebugging(
       `[TeammateMailbox] Wrote message to ${recipientName}'s inbox from ${message.from}`,
     )
+    return true
   } catch (error) {
     logForDebugging(`Failed to write to inbox for ${recipientName}: ${error}`)
     logError(error)
+    return false
   } finally {
     if (release) {
-      await release()
+      // A release error must not prompt a second delivery after a successful write.
+      await release().catch(logError)
     }
   }
 }

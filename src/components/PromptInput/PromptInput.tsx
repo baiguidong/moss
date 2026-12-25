@@ -898,6 +898,14 @@ function PromptInput({
           clearBuffer();
           resetHistory();
           return;
+        } else if (result.error === 'delivery_failed') {
+          addNotification({
+            key: 'direct-message-failed',
+            text: `Could not deliver to @${directMessage.recipientName}. Your message is still in the input.`,
+            priority: 'immediate',
+            timeoutMs: 5000
+          });
+          return;
         } else if (result.error === 'no_team_context') {
           // No team context - fall through to normal prompt submission
         } else {

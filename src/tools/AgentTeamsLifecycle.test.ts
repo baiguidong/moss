@@ -6,6 +6,7 @@ import type { ToolUseContext } from '../Tool.js'
 import { getSessionCreatedTeams } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
 import { runWithSessionIdContext } from '../utils/sessionIdContext.js'
+import { sendDirectMemberMessage } from '../utils/directMemberMessage.js'
 import {
   readTeamFile,
   removeTeammateFromTeamFile,
@@ -60,8 +61,17 @@ describe('Agent Teams lifecycle', () => {
             { ...first, read: false }, { ...last, read: true },
           ])
           await writeFile(path, '{}')
-          await writeToMailbox('peer', first, 'demo')
+          expect(await writeToMailbox('peer', first, 'demo')).toBe(true)
           expect(await readMailbox('peer', 'demo')).toEqual([{ ...first, read: false }])
+          await rm(path)
+          await mkdir(path)
+          expect(await writeToMailbox('peer', first, 'demo')).toBe(false)
+          const team = { teamName: 'demo', teammates: { one: { name: 'peer' } } }
+          expect(await sendDirectMemberMessage('peer', 'direct', team as never, writeToMailbox))
+            .toEqual({ success: false, error: 'delivery_failed', recipientName: 'peer' })
+          await rm(dirname(path), { recursive: true })
+          await writeFile(dirname(path), 'blocked')
+          expect(await writeToMailbox('peer', first, 'demo')).toBe(false)
         },
         undefined,
         { MOSS_CONFIG_DIR: configDir },

@@ -142,6 +142,15 @@ function findTeammateColor(
   return undefined
 }
 
+function deliveryFailure(recipient: string) {
+  return {
+    data: {
+      success: false,
+      message: `Failed to write to ${recipient}'s inbox. No message was sent.`,
+    },
+  }
+}
+
 async function handleMessage(
   recipientName: string,
   content: string,
@@ -158,7 +167,7 @@ async function handleMessage(
     getAgentName() || (isTeammate() ? 'teammate' : TEAM_LEAD_NAME)
   const senderColor = getTeammateColor()
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     recipientName,
     {
       from: senderName,
@@ -170,6 +179,7 @@ async function handleMessage(
     teamName,
   )
 
+  if (!delivered) return deliveryFailure(recipientName)
   const recipientColor = findTeammateColor(appState, recipientName)
 
   return {
@@ -235,8 +245,10 @@ async function handleBroadcast(
     }
   }
 
+  const delivered: string[] = []
+  const failed: string[] = []
   for (const recipientName of recipients) {
-    await writeToMailbox(
+    const sent = await writeToMailbox(
       recipientName,
       {
         from: senderName,
@@ -247,6 +259,17 @@ async function handleBroadcast(
       },
       teamName,
     )
+    if (sent) delivered.push(recipientName)
+    else failed.push(recipientName)
+  }
+  if (failed.length > 0) {
+    return {
+      data: {
+        success: false,
+        message: `Delivery failed for: ${failed.join(', ')}. Retry only these recipients.`,
+        recipients: delivered,
+      },
+    }
   }
 
   return {
@@ -269,7 +292,7 @@ async function handleShutdownRequest(
   targetName: string,
   reason: string | undefined,
   context: ToolUseContext,
-): Promise<{ data: RequestOutput }> {
+): Promise<{ data: RequestOutput | MessageOutput }> {
   const appState = context.getAppState()
   const teamName = getTeamName(appState.teamContext)
   const senderName = getAgentName() || TEAM_LEAD_NAME
@@ -281,7 +304,7 @@ async function handleShutdownRequest(
     reason,
   })
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     targetName,
     {
       from: senderName,
@@ -291,6 +314,7 @@ async function handleShutdownRequest(
     },
     teamName,
   )
+  if (!delivered) return deliveryFailure(targetName)
 
   return {
     data: {
@@ -334,7 +358,7 @@ async function handleShutdownApproval(
     backendType: ownBackendType,
   })
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     TEAM_LEAD_NAME,
     {
       from: agentName,
@@ -344,6 +368,7 @@ async function handleShutdownApproval(
     },
     teamName,
   )
+  if (!delivered) return deliveryFailure(TEAM_LEAD_NAME)
 
   if (ownBackendType === 'in-process') {
     logForDebugging(
@@ -411,7 +436,7 @@ async function handleShutdownRejection(
     reason,
   })
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     TEAM_LEAD_NAME,
     {
       from: agentName,
@@ -421,6 +446,7 @@ async function handleShutdownRejection(
     },
     teamName,
   )
+  if (!delivered) return deliveryFailure(TEAM_LEAD_NAME)
 
   return {
     data: {
@@ -456,7 +482,7 @@ async function handlePlanApproval(
     permissionMode: modeToInherit,
   }
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     recipientName,
     {
       from: TEAM_LEAD_NAME,
@@ -465,6 +491,7 @@ async function handlePlanApproval(
     },
     teamName,
   )
+  if (!delivered) return deliveryFailure(recipientName)
 
   return {
     data: {
@@ -498,7 +525,7 @@ async function handlePlanRejection(
     timestamp: new Date().toISOString(),
   }
 
-  await writeToMailbox(
+  const delivered = await writeToMailbox(
     recipientName,
     {
       from: TEAM_LEAD_NAME,
@@ -507,6 +534,7 @@ async function handlePlanRejection(
     },
     teamName,
   )
+  if (!delivered) return deliveryFailure(recipientName)
 
   return {
     data: {
