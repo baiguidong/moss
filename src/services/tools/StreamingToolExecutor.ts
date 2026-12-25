@@ -383,10 +383,9 @@ export class StreamingToolExecutor {
 
         if (isErrorResult) {
           thisToolErrored = true
-          // Only Bash errors cancel siblings. Bash commands often have implicit
-          // dependency chains (e.g. mkdir fails → subsequent commands pointless).
-          // Read/WebFetch/etc are independent — one failure shouldn't nuke the rest.
-          if (tool.block.name === BASH_TOOL_NAME) {
+          // Bash marks read-only commands as concurrency-safe. Only a failed
+          // mutating command may invalidate later work (e.g. a failed mkdir).
+          if (tool.block.name === BASH_TOOL_NAME && !tool.isConcurrencySafe) {
             this.hasErrored = true
             this.erroredToolDescription = this.getToolDescription(tool)
             this.siblingAbortController.abort('sibling_error')
