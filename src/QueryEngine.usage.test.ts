@@ -179,6 +179,27 @@ test('a prompt queued during the last tool turn stays available for the next sub
   }
 })
 
+test('local command output is on disk when the SDK reports success', async () => {
+  delete process.env.CLAUDE_CODE_EAGER_FLUSH
+  const sessionId = asSessionId(randomUUID())
+  const { default: cost } = await import('./commands/cost/index.js')
+  await runWithSessionIdContext(sessionId, root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [cost], mcpClients: [], agents: [],
+      canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
+    let saved
+    for await (const event of engine.submitMessage('/cost')) {
+      if (event.type !== 'result') continue
+      expect(event.subtype).toBe('success')
+      saved = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+    }
+    expect(saved).toContain('<command-name>/cost</command-name>')
+    expect(saved).toContain('<local-command-stdout>')
+  })
+})
+
 for (const limit of ['budget', 'schema']) {
   test(`the ${limit} limit result is sent after the last message is on disk`, async () => {
     delete process.env.CLAUDE_CODE_EAGER_FLUSH
