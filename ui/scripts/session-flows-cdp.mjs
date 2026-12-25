@@ -64,7 +64,7 @@ export async function testSession({ page, capture, reopen }) {
   for (let i = 0; i < 2; i++) {
     await submit('/recap');
     await panel.getByText(recap).waitFor();
-    assert.match(await panel.innerText(), /1 轮/);
+    assert.equal(await panel.locator('strong').getAttribute('title'), '当前上下文 · 1 轮');
     if (!i) await capture('recap');
     await button('关闭回顾').click();
   }

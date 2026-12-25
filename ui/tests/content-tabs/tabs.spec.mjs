@@ -20,6 +20,15 @@ async function session(page, host, info) {
   await writeFile(join(workspace, 'revenue.ts'), 'export const revenue = 42');
   const id = await page.evaluate(async args => (await window.agentDesktop.createSession(args)).summary.id,
     { title, workspace, agentMode: 'local' });
+  if (info.title.startsWith('18d ')) {
+    await page.getByRole('button', { name:'个人中心' }).click();
+    await page.getByRole('menuitem', { name:'设置', exact:true }).click();
+    if (mobile) await page.getByRole('navigation', { name:'设置分类' }).getByRole('button',{name:'通用', exact:true}).click();
+    const toggle = page.getByRole('switch', { name:'自动回顾会话' });
+    await expect(toggle).toBeChecked();
+    await toggle.press('Space');
+    await expect.poll(() => page.evaluate(async () => (await window.agentDesktop.getSettings()).automaticSessionRecap)).toBe(false);
+  }
   if (info.title.startsWith('13 ')) {
     const folder = join(host.home, 'tasks', id);
     await mkdir(folder, {recursive:true});
@@ -39,20 +48,27 @@ async function session(page, host, info) {
       window.agentDesktop.cancelAppAuthoringOperation = async (_,ref) => { window.canceledBuild = ref; };
     });
   }
-  if (/^(17|18) /.test(info.title)) {
+  if (/^(17|18[b-d]?) /.test(info.title)) {
     await page.waitForFunction(() => window.agentDesktop?.getSession != null);
-    await page.evaluate(() => {
+    await page.evaluate(scenario => {
       const getSession = window.agentDesktop.getSession;
+      window.recaps = [];
+      window.agentDesktop.sessionRecap = async payload => {
+        window.recaps.push(payload);
+        return {text:'已核对 11 月退款，差异集中在两笔跨月订单。下一步是确认这两笔订单的实际入账日期，再更新月度对账表。', turns:15};
+      };
       window.agentDesktop.getSession = async args => {
         const detail = await getSession(args);
         const history = Array.from({length:15},(_,i)=>[
           { type:'user', uuid:'question-'+i, message:{role:'user', content:'统计口径第'+(i+1)+'轮'} },
           { type:'assistant', uuid:'response-'+i, message:{role:'assistant', content:[{type:'text',text:'示例回复'+i}]} },
         ]).flat();
+        if (scenario === '18b') return { ...detail, history };
+        if (scenario === '18c' || scenario === '18d') return { ...detail, history, updatedAt: Date.now() - 31 * 60000 };
         return { ...detail, history:[...history, { type:'system', subtype:'away_summary', uuid:'auto-1',
           timestamp:'2026-12-23T10:00:00Z', content:'已自动复核月度退款。' }] };
       };
-    });
+    }, info.title.split(' ')[0]);
   }
   if (info.title.startsWith('29 ')) {
     await page.waitForFunction(() => window.agentDesktop?.agentTeams?.list != null);
@@ -674,20 +690,63 @@ test('17 filter numbered prompts without showing answer excerpts', async ({ page
   if (!mobile) await expect(entry).toHaveAttribute('aria-current','true');
 });
 
-test('18 open an automatic recap and regenerate with a timestamp', async ({ page, host }, info) => {
-  const { mobile, action, capture } = await session(page, host, info);
-  if (mobile) {
-    await page.getByLabel('打开会话操作').tap();
-    await page.getByRole('menuitem', {name:'工作区与结果'}).tap();
-    await action('select','recap');
-  } else await page.getByRole('button',{name:/回顾会话.*有新消息/}).click({timeout:3500});
-  const recap = page.getByRole('region',{name:'会话回顾'});
+test('18 show a recorded recap inline and regenerate without opening a panel', async ({ page, host }, info) => {
+  const { mobile, capture, snapshot } = await session(page, host, info);
+  const recap = page.locator('[data-chat-transcript]').getByRole('region',{name:'会话回顾'});
   await expect(recap.getByText('已自动复核月度退款。')).toBeVisible();
-  await expect(recap.locator('time')).toHaveAttribute('datetime','2026-12-23T10:00:00.000Z');
-  await page.evaluate(()=>{ window.agentDesktop.sessionRecap = async () => ({text:'重新核对通过。'}); });
-  await recap.getByText('重新生成').click();
-  await expect(recap.getByText('重新核对通过。')).toBeVisible();
+  await expect(page.getByText('已自动复核月度退款。')).toHaveCount(1);
+  if (!mobile) await page.getByRole('button',{name:/回顾会话.*有新消息/}).click({timeout:3500});
+  expect(await page.evaluate(() => window.recaps.length)).toBe(0);
+  await recap.getByRole('button', { name:'重新生成' }).click();
+  await expect(recap.getByText(/已核对 11 月退款/)).toBeVisible();
+  expect(await page.evaluate(() => window.recaps[0].refresh)).toBe(true);
+  expect((await snapshot()).state.visible).toBe(false);
+  await page.mouse.move(0,0);
   await capture('recap');
+  await recap.getByRole('button', { name:'关闭回顾' }).click();
+  await expect(recap).toHaveCount(0);
+});
+
+test('18b recap on return after 30 minutes and only once per turn', async ({ page, host }, info) => {
+  const { capture } = await session(page, host, info);
+  await expect(page.getByText('示例回复14', { exact:true })).toBeVisible();
+  const recap = page.locator('[data-chat-transcript] [aria-label="会话回顾"]');
+  const leaveFor = async minutes => {
+    await page.evaluate(minutes => {
+      window.dispatchEvent(new Event('blur'));
+      const now = Date.now();
+      Date.now = () => now + minutes * 60000;
+      window.dispatchEvent(new Event('focus'));
+    }, minutes);
+    await page.waitForTimeout(300);
+  };
+  await page.waitForTimeout(350);
+  await leaveFor(29);
+  await expect(recap).toHaveCount(0);
+  await leaveFor(30);
+  await expect(recap).toBeInViewport();
+  await capture('auto-recap');
+  await leaveFor(31);
+  expect(await page.evaluate(() => window.recaps.length)).toBe(1);
+});
+
+test('18c reopening an old session generates an inline recap', async ({ page, host }, info) => {
+  await session(page, host, info);
+  await expect(page.locator('[data-chat-transcript] [aria-label="会话回顾"]')).toBeInViewport();
+  expect(await page.evaluate(() => window.recaps.length)).toBe(1);
+});
+
+test('18d disabling automatic recap survives reload and keeps manual recap available', async ({ page, host }, info) => {
+  await session(page, host, info);
+  await expect(page.getByText('示例回复14', { exact:true })).toBeVisible();
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.recaps.length)).toBe(0);
+  const field = page.locator('[data-session-composer-input]').last();
+  await field.fill('/recap');
+  await field.press('Enter');
+  await expect(page.locator('[data-chat-transcript] [aria-label="会话回顾"]')).toBeInViewport();
+  expect(await page.evaluate(() => window.recaps.length)).toBe(1);
+  await page.evaluate(() => window.agentDesktop.updateSettings({automaticSessionRecap:true}));
 });
 
 test('19 show essential status before expandable accounting details', async ({ page, host }, info) => {

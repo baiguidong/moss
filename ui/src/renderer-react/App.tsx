@@ -3982,6 +3982,8 @@ export default function App() {
                 messages={chatMessages}
                 onRetryReply={handleRetryReply}
                 history={activeDetail?.id === activeSessionId ? activeDetail.history : undefined}
+                autoRecapUpdatedAt={desktopSettings && desktopSettings.automaticSessionRecap !== false &&
+                  toolSession && !toolSession.isSubAgent ? toolSession.updatedAt : undefined}
                 projectCreationReview={projectCreationDraft?.sessionId === activeSessionId && activeDetail?.projectCreationMode ? (
                   <ProjectCreationDraftCard
                     draft={projectCreationDraft}

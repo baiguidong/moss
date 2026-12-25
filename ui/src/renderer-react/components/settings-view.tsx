@@ -191,7 +191,7 @@ const DEFAULT_ADVANCED_SETTINGS: NonNullable<DesktopSettings['advanced']> = {
 const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
   {
     id: 'basic', title: '通用', icon: Monitor,
-    keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规'],
+    keywords: ['通用', '自动下载增量更新', 'general', '基础', '基本', '常规', '自动回顾会话', '会话回顾', 'recap'],
     sections: [
       { id: 'basic-info', title: '基本信息', keywords: ['更新', '自动下载', '用户', '头像', 'avatar', '回复语言', '中文', 'language', '连接', 'connection', 'remote', 'server', 'workspace', '认证', '运行环境', 'runtime', 'node', 'python', 'git', 'bash', '新会话默认权限', '权限模式', 'permission', 'bypass', '上下文压缩策略', '主动压缩', '响应式压缩', '超限后压缩', 'compact'] },
     ],
@@ -1525,6 +1525,10 @@ export function SettingsView({
                           onChange={(mode) => updateSetting('permissionMode', mode)}
                           compact={false}
                         />
+                      </SettingsRow>
+                      <SettingsRow title="自动回顾会话" description="离开会话满 30 分钟后，回来时调用当前模型生成简短回顾。" inline>
+                        <SettingsToggle checked={settingsDraft.automaticSessionRecap !== false} label="自动回顾会话"
+                          onCheckedChange={enabled => updateSetting('automaticSessionRecap', enabled)} />
                       </SettingsRow>
                       {!isWebUI() && <SettingsRow title="共享打开的文件" description="允许本地 Agent 查看本会话已打开的文件名和预览状态。" inline>
                         <SettingsToggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"

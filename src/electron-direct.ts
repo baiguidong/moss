@@ -1789,8 +1789,8 @@ export class ClaudeSession {
     return this.#readContext(signal, (engine, controller) => engine.askSideQuestion(question, controller))
   }
 
-  async recap(signal?: AbortSignal) {
-    return this.#readContext(signal, (engine, controller) => engine.recap(controller))
+  async recap(signal?: AbortSignal, refresh = false) {
+    return this.#readContext(signal, (engine, controller) => engine.recap(controller, refresh))
   }
 
   async #readContext<T>(signal: AbortSignal | undefined, query: (engine: QueryEngine, controller: AbortController) => Promise<T>) {

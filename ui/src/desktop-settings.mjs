@@ -62,6 +62,7 @@ export const DEFAULT_DESKTOP_SETTINGS = Object.freeze({
     ...DEFAULT_MOSS_TOOL_LOADING,
   },
   shareOpenEditors: true,
+  automaticSessionRecap: true,
   agentSettings: {
     disabled: ['verification'],
   },
@@ -305,6 +306,7 @@ export function normalizeDesktopSettings(input, existing = {}) {
   result.desktopControl = normalizeDesktopControlSettings(source.desktopControl ?? existing.desktopControl ?? source.computerUse ?? existing.computerUse);
   delete result.computerUse;
   result.shareOpenEditors = (source.shareOpenEditors ?? existing.shareOpenEditors) !== false;
+  result.automaticSessionRecap = (source.automaticSessionRecap ?? existing.automaticSessionRecap) !== false;
   result.userAvatar = normalizeUserAvatar(source.userAvatar ?? result.userAvatar);
   const sourceModels = objectField(source, 'models');
   const sourceText = objectField(sourceModels, 'text');

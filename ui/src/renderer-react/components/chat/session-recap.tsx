@@ -1,60 +1,110 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { CornerDownRight, RotateCcw, X } from 'lucide-react';
 import { SessionToolsContext } from '../session-tools';
 import { Button } from '@/components/ui/button';
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
+import { useRecapOnReturn } from './use-recap-on-return';
 
-export const SessionRecap = React.forwardRef<{ open: () => void }, { sessionId: string; automaticRecap?: { id: string; text: string; timestamp?: string } }>(function SessionRecap({ sessionId, automaticRecap }, ref) {
+type Recap = {
+  text: string;
+  timestamp?: string;
+  pending?: boolean;
+  turns?: number;
+  incomplete?: boolean;
+};
+
+type RecapState = {
+  sessionId: string;
+  key: string;
+  turnId?: string;
+  result?: Recap;
+};
+
+export function useSessionRecap({ sessionId, model, turnId, automaticRecap, updatedAt, canAutoRecap, reveal }: {
+  sessionId?: string;
+  model?: string;
+  turnId?: string;
+  automaticRecap?: { id: string; text: string; timestamp?: string };
+  updatedAt?: number;
+  canAutoRecap: boolean;
+  reveal: () => void;
+}) {
   const tools = React.useContext(SessionToolsContext);
-  const [notice, setNotice] = React.useState<{ title: string; text: string; timestamp?: string }>();
-  const [pending, setPending] = React.useState(false);
+  const key = JSON.stringify([sessionId, model, turnId, automaticRecap?.id]);
+  const [state, setState] = React.useState<RecapState>();
   const active = React.useRef<string | null>(null);
   const cancel = React.useCallback(() => {
     const id = active.current;
     active.current = null;
-    if (id) void window.agentDesktop.sessionRecap({ sessionId, id, cancel: true }).catch(() => {});
+    if (sessionId && id) void window.agentDesktop.sessionRecap({ sessionId, id, cancel: true }).catch(() => {});
   }, [sessionId]);
-  React.useEffect(() => cancel, [cancel]);
-  const open = React.useCallback(() => {
-      if (active.current) return;
-      const id = crypto.randomUUID();
-      active.current = id;
-      setPending(true);
-      setNotice({ title: '会话回顾', text: '正在生成…' });
-      void window.agentDesktop.sessionRecap({ sessionId, id }).then(result => {
-        if (!result || active.current !== id) return;
-        setNotice({
-          timestamp: new Date().toISOString(),
-          title: result.text ? `会话回顾 · ${result.incomplete ? '根据已恢复的记录' : '当前上下文'}${result.turns ? ` · ${result.turns} 轮` : ''}` : '会话回顾',
-          text: result.text || '还没有可回顾的已完成对话。',
-        });
-      }).catch(error => {
-        if (active.current === id) setNotice({ title: '无法生成会话回顾', text: cleanIpcErrorMessage(error) });
-      }).finally(() => { if (active.current === id) { active.current = null; setPending(false); } });
-  }, [sessionId]);
-  React.useImperativeHandle(ref, () => ({ open }), [open]);
-  React.useEffect(() => {
-    if (automaticRecap) { cancel(); setPending(false); setNotice(undefined); }
-  }, [automaticRecap?.id, cancel]);
-  if (tools) {
-    if (!tools.target || tools.view !== 'recap') return null;
-    const current = notice || automaticRecap;
-    const date = current?.timestamp && new Date(current.timestamp);
-    return createPortal(<section aria-label="会话回顾" className="space-y-3 p-4 text-sm">
+  React.useEffect(() => cancel, [key, cancel]);
+  React.useEffect(() => setState(undefined), [sessionId, model, automaticRecap?.id]);
+
+  // Keep the latest finished recap attached to its original turn as the chat continues.
+  const current = state?.key === key;
+  const previous = state && state.sessionId === sessionId && !state.result?.pending && state.result?.timestamp ? state : undefined;
+  const result: Recap | undefined = current ? state.result : automaticRecap ?? previous?.result;
+  const anchor = current || automaticRecap ? turnId : previous?.turnId;
+  const generate = (automatic = false, refresh = false) => {
+    if (!sessionId || active.current) return;
+    const id = crypto.randomUUID();
+    active.current = id;
+    const show = (result?: Recap) => setState({ sessionId, key, turnId, result });
+    show({ pending: true, text: '正在生成…' });
+    void window.agentDesktop.sessionRecap({ sessionId, id, refresh }).then(reply => {
+      if (active.current !== id) return;
+      if (reply?.text) show({ ...reply, timestamp: new Date().toISOString() });
+      else show(automatic ? undefined : { text: '还没有可回顾的已完成对话。' });
+    }).catch(error => {
+      if (active.current === id) show(automatic ? undefined : { text: cleanIpcErrorMessage(error) });
+    }).finally(() => {
+      if (active.current === id) active.current = null;
+    });
+  };
+  useRecapOnReturn(sessionId, updatedAt, () => {
+    if (canAutoRecap && !current && !automaticRecap) generate(true);
+  });
+  const close = () => {
+    cancel();
+    if (sessionId) setState({ sessionId, key, turnId });
+  };
+  const open = sessionId ? () => {
+    tools?.showConversation();
+    if (!result || anchor !== turnId) generate();
+    requestAnimationFrame(reveal);
+  } : undefined;
+  const refresh = () => generate(false, true);
+  const inline = sessionId && result && <SessionRecap result={result} close={close}
+    refresh={anchor === turnId && !result.pending ? refresh : undefined} />;
+  // Older saved presentation layouts can still have the recap tab open.
+  const panel = sessionId && tools?.target && tools.view === 'recap' && createPortal(
+    <section aria-label="回顾详情" className="space-y-3 p-4 text-sm">
       <div className="flex items-center gap-2">
-        {date && Number.isFinite(date.getTime()) && <time dateTime={date.toISOString()} className="text-xs text-muted-foreground">{date.toLocaleString()}</time>}
-        <Button className="ml-auto" size="sm" variant="ghost" onClick={pending ? () => {
-          cancel(); setPending(false); setNotice(undefined);
-        } : open}>{pending ? '取消回顾' : current ? '重新生成' : '生成会话回顾'}</Button>
+        {result?.timestamp && Number.isFinite(Date.parse(result.timestamp)) &&
+          <time dateTime={new Date(result.timestamp).toISOString()} className="text-xs text-muted-foreground">{new Date(result.timestamp).toLocaleString()}</time>}
+        <Button className="ml-auto" size="sm" variant="ghost" onClick={result?.pending ? close : refresh}>
+          {result?.pending ? '取消回顾' : result ? '重新生成' : '生成会话回顾'}
+        </Button>
       </div>
-      {current && <p role="status" className="whitespace-pre-wrap break-words leading-relaxed">{current.text}</p>}
+      {result && <p className="whitespace-pre-wrap break-words leading-relaxed">{result.text}</p>}
     </section>, tools.target);
-  }
-  if (!notice) return null;
-  const content = <section aria-label="会话回顾" className={tools ? 'p-3 text-sm' : 'mb-2 rounded-lg border border-border bg-background px-3 py-2 text-sm'}>
-    <div className="flex items-center justify-between gap-2"><strong>{notice.title}</strong>
-      <Button size="sm" variant="ghost" onClick={() => { cancel(); setPending(false); setNotice(undefined); }}>{pending ? '取消回顾' : '关闭回顾'}</Button>
-    </div><p role="status" className="whitespace-pre-wrap break-words">{notice.text}</p>
+  return { open, anchor, inline, panel };
+}
+
+function SessionRecap({ result, close, refresh }: { result: Recap; close: () => void; refresh?: () => void }) {
+  const closeLabel = result.pending ? '取消回顾' : '关闭回顾';
+  const action = 'grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring mobile:size-8';
+  return <section aria-label="会话回顾" className="group/recap my-3 flex min-w-0 items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+    <CornerDownRight aria-hidden="true" size={15} className="mt-1 shrink-0" />
+    <strong className="shrink-0 font-semibold italic" title={result.turns ? `当前上下文 · ${result.turns} 轮` : undefined}>回顾</strong>
+    <p role="status" className="min-w-0 flex-1 whitespace-pre-wrap italic [overflow-wrap:anywhere]">
+      {result.incomplete && <span>根据已恢复的记录，</span>}{result.text}
+    </p>
+    <div className={`flex shrink-0 items-center transition-opacity ${result.pending ? '' : 'opacity-0 group-hover/recap:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100'}`}>
+      {refresh && <button type="button" className={action} title="重新生成" aria-label="重新生成" onClick={refresh}><RotateCcw size={14} /></button>}
+      <button type="button" className={action} title={closeLabel} aria-label={closeLabel} onClick={close}><X size={15} /></button>
+    </div>
   </section>;
-  return content;
-});
+}

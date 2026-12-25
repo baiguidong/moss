@@ -866,6 +866,7 @@ export type DesktopSettings = {
   };
   toolLoading: Record<string, 'always' | 'deferred'>;
   shareOpenEditors?: boolean;
+  automaticSessionRecap?: boolean;
   runtimeLifecycle?: import('../runtime-lifecycle-settings.mjs').RuntimeLifecycleSettings;
   workspaceVersionLimits?: { maxFiles: number; maxTotalMB: number };
   agentSettings?: {
@@ -1595,7 +1596,7 @@ declare global {
       setSessionModel: (payload: { sessionId: string; model: string | null; failedReplyId?: string }) => Promise<SessionDetail>;
       listSessionTasks: (payload: { sessionId: string }) => Promise<{ tasks: SessionTask[] }>;
       sendQueuedNow: (payload: { sessionId: string; workspace?: string; turnId: string; targetId: string; items: SendRequest[] }) => Promise<{ status: 'nothing_waiting' | 'blocked' | 'finished'; completedCommands?: string[] }>;
-      sessionRecap: (payload: { sessionId: string; id: string; cancel?: boolean }) => Promise<{ text: string; turns: number; incomplete?: boolean } | null>;
+      sessionRecap: (payload: { sessionId: string; id: string; cancel?: boolean; refresh?: boolean }) => Promise<{ text: string; turns: number; incomplete?: boolean } | null>;
       retrySessionSave: (payload: { sessionId: string }) => Promise<void>;
       getBookmarks: (payload: { sessionId: string }) => Promise<{ messageId: string; addedAt: number }[]>;
       setBookmark: (payload: { sessionId: string; messageId: string; saved: boolean }) => Promise<void>;

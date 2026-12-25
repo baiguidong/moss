@@ -323,8 +323,8 @@ api.runSelectionChecks = async () => {
     type("/recap");
     await delay(0);
     press("Enter");
-    await waitFor(() => document.querySelector('[aria-label="会话回顾"]')?.textContent?.includes("已完成键盘命令测试。") === true,
-      "recap command did not open the real recap panel");
+    await waitFor(() => document.querySelector('[data-chat-transcript] [aria-label="会话回顾"]')?.textContent?.includes("已完成键盘命令测试。") === true,
+      "recap command did not show the recap inline");
     assert(recapRequests.join() === "slash-test" && !sent.length && !input.value, "recap was sent as an ordinary message");
     type("/plan 设计迁移步骤");
     await delay(0);

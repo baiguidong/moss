@@ -255,7 +255,7 @@ export class QueryEngine {
     return this.sideQuestionContext || await this.sideQuestionContextPromise!
   }
 
-  async recap(abortController: AbortController) {
+  async recap(abortController: AbortController, refresh = false) {
     const messages = getMessagesAfterCompactBoundary(this.recapBeforeTurn ?? this.mutableMessages).slice()
     const answered = messages.findLastIndex(message => message.type === 'assistant' && !message.isApiErrorMessage && !isSyntheticMessage(message))
     if (answered === -1) return { text: '', turns: 0 }
@@ -266,7 +266,7 @@ export class QueryEngine {
     const context = await this.getSideQuestionContext()
     const model = this.config.userSpecifiedModel ? parseUserSpecifiedModel(this.config.userSpecifiedModel) : context.toolUseContext.options.mainLoopModel
     const key = JSON.stringify([model, messages.length, messages[0]?.uuid, messages.at(-1)?.uuid])
-    if (this.lastRecap?.key === key) return { text: this.lastRecap.text, turns }
+    if (!refresh && this.lastRecap?.key === key) return { text: this.lastRecap.text, turns }
     const result = await runIsolatedContextQuery(
       '用用户的语言写一两句简短的会话回顾。先写用户最后确认的总体目标和已验证的当前进度，再写唯一明确的下一步。等待、失败、未获授权均不能写成已完成。任务已完成或下一步未定时如实说明。只用纯文本，不列清单，不执行任务。',
       { ...context, forkContextMessages: messages, toolUseContext: { ...context.toolUseContext,

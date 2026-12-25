@@ -49,9 +49,11 @@ export function visibleSessionTools(settings: ToolPreferences, capacity: number,
 }
 
 export function latestAutomaticRecap(history: readonly AgentEvent[] = []) {
-  const item = history.findLast(event => event.type === 'system' && event.subtype === 'away_summary'
-    && !event.isSidechain && event.parent_tool_use_id == null && typeof event.content === 'string' && event.content.trim());
-  return item ? { id: String(item.uuid || item.timestamp || item.content), text: String(item.content), ...(item.timestamp ? { timestamp: String(item.timestamp) } : {}) } : undefined;
+  const item = history.findLast(event => !event.isSidechain && event.parent_tool_use_id == null && (
+    (event.type === 'user' && !event.isMeta && !event.isCompactSummary) ||
+    (event.type === 'system' && event.subtype === 'away_summary' && typeof event.content === 'string' && event.content.trim())
+  ));
+  return item?.subtype === 'away_summary' ? { id: String(item.uuid || item.timestamp || item.content), text: String(item.content), ...(item.timestamp ? { timestamp: String(item.timestamp) } : {}) } : undefined;
 }
 
 export function hasBoundPlugins(session: SessionDetail | null) {

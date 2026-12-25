@@ -102,7 +102,7 @@ import { FilePreview } from "@/components/file-preview";
 import { PermissionModeSelector } from "@/components/permission-mode-selector";
 import { SessionTerminalActions, SessionTerminalButton } from "./session-terminal-actions";
 import { SessionEffortSelector } from "@/components/session-effort-selector";
-import { SessionRecap } from "./chat/session-recap";
+import { useSessionRecap } from "./chat/session-recap";
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 import { SessionHistoryNotices } from "./chat/session-history-notices";
 import { AnswerBookmarksButton, AnswerBookmarksProvider } from "./chat/answer-bookmarks";
@@ -2751,6 +2751,7 @@ export function ChatArea({
   waitingForServerModel = false,
   messages,
   history,
+  autoRecapUpdatedAt,
   projectCreationReview,
   onRetryReply,
   value,
@@ -2855,6 +2856,7 @@ export function ChatArea({
 }: {
   messages: TranscriptRenderMessage[];
   history?: AgentEvent[];
+  autoRecapUpdatedAt?: number;
   projectCreationReview?: React.ReactNode;
   onRetryReply?: (sessionId: string, replyId: string) => Promise<void>;
   waitingForServerModel?: boolean;
@@ -2971,7 +2973,6 @@ export function ChatArea({
   const [transcriptToolbar, setTranscriptToolbar] = React.useState<HTMLDivElement | null>(null);
   const toolCallDrafts = useSessionToolCallDrafts(sessionId);
   const pendingDraftTools = React.useMemo(() => new Set(toolCallDrafts.filter(d => d.status === 'draft').map(d => d.toolCall!.toolUseId)), [toolCallDrafts]);
-  const recapRef = React.useRef<{ open: () => void }>(null);
   const automaticRecap = React.useMemo(() => latestAutomaticRecap(history), [history]);
   const sideReply = interactions.findLast(item => item.kind === 'side_question' &&
     ['completed', 'failed', 'truncated', 'timeout', 'tool_unavailable', 'empty'].includes(item.status));
@@ -2990,12 +2991,6 @@ export function ChatArea({
     if (!sessionId || !tools || !viewing || !version) return;
     tools.seen.set(sessionId, { ...tools.seen.get(sessionId), [viewing]: version });
   }, [sessionId, tools?.seen, viewing, version]);
-  const openRecap = sessionId && sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason
-    ? () => {
-      tools?.select('recap');
-      if (tools?.view !== 'recap' && !(tools && automaticRecap)) recapRef.current?.open();
-    } : undefined;
-  const recapHead = messages.findLast(message => message.type === 'user_text')?.id;
   const composerRegion = React.useRef<HTMLDivElement>(null);
   const sideDraft = React.useRef<{ appendQuote: (quote: string) => void }>(null);
   const [sideOpen, setSideOpen] = React.useState(false);
@@ -3007,6 +3002,21 @@ export function ChatArea({
   const stoppedShellTools = React.useMemo(() => new Set((backgroundTasks || [])
     .flatMap(task => task.stopReason === 'client-quit' && task.toolUseId ? [task.toolUseId] : [])), [backgroundTasks]);
   const appWorkbench = useAppConversationWorkbench(sessionId, backgroundTasks || [], history);
+  const recapHead = messages.findLast(message => message.type === 'user_text');
+  const recap = useSessionRecap({
+    sessionId: sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason ? sessionId : undefined,
+    model: currentModel,
+    turnId: recapHead?.turnId || recapHead?.id,
+    automaticRecap,
+    updatedAt: autoRecapUpdatedAt,
+    canAutoRecap: !loading && !waitingForServerModel && !pendingPlanApproval && !toolPermissionRequest && !questionRequest &&
+      Boolean(recapHead) && messages.some(message => message.type === 'assistant_text' && !message.streaming && !message.diagnostic),
+    reveal: () => {
+      appWorkbench.close();
+      virtualListRef.current?.scrollToBottom('auto');
+    },
+  });
+  const openRecap = recap.open;
   const visibleBackgroundTasks = (backgroundTasks || []).filter(task =>
     (task.kind === 'app' || task.status === 'running') && task.appId !== "moss.workflow" && !appWorkbench.appIds.has(task.appId || ""));
   const [agentTeamsOpen, setAgentTeamsOpen] = React.useState(false);
@@ -3359,6 +3369,7 @@ export function ChatArea({
             } : undefined}
             className="flex-1"
             messages={messages}
+            afterTurn={recap.anchor && recap.inline ? { turnId: recap.anchor, content: recap.inline } : undefined}
             sessionId={sessionId}
             workspace={sessionWorkspace}
             agentMode={sessionAgentMode}
@@ -3370,7 +3381,7 @@ export function ChatArea({
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
             latestMessageActions={(recoveryAction || onForkSession) && <>{recoveryAction}{onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}</>}
             sessionShareAction={!loading && onShareSession && <ShareSessionButton onShare={onShareSession} />}
-            footer={appWorkbench.open ? undefined : <>{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
+            footer={appWorkbench.open ? undefined : <>{!recap.anchor && recap.inline}{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />
         </ToolDisplaySettingsProvider>
         </PendingToolDraftContext.Provider>
@@ -3394,7 +3405,6 @@ export function ChatArea({
           <QueuedMessages messages={queuedMessages ?? []} onEdit={onEditQueuedMessage} onRemove={onRemoveQueuedMessage}
             onSendNow={onSendQueuedNow} sendNowDisabled={queueBusy || Boolean(toolPermissionRequest || questionRequest || pendingPlanApproval)} />
           {sessionId && <SessionInteractions key={sessionId} sessionId={sessionId} items={interactions} busy={loading} onRestore={item => onRestoreInteraction ? onRestoreInteraction(item) : onChange(value ? `${value}\n\n${item.prompt}` : item.prompt)} />}
-          {!tools && openRecap && sessionId && <SessionRecap ref={recapRef} key={JSON.stringify([sessionId, currentModel, recapHead])} sessionId={sessionId} />}
           {commandNotice && <div className="mb-2 rounded-xl border border-border/70 bg-card/90 px-4 py-3 text-xs shadow-sm" role="status">
             <div className="font-medium">{commandNotice.title}</div>
             <div className="mt-1 break-words text-muted-foreground">{commandNotice.message}</div>
@@ -3443,7 +3453,7 @@ export function ChatArea({
       ) : null}
       </AppConversationFlow>
       <OutlineDialog open={outlineOpen} outline={outline} onJump={handleJumpToOutlineItem} onClose={() => setOutlineOpen(false)} />
-      {tools && openRecap && sessionId && <SessionRecap ref={recapRef} key={sessionId} sessionId={sessionId} automaticRecap={automaticRecap} />}
+      {recap.panel}
       {tools?.target && tools.view === 'status' && createPortal(<div className="p-3">{sessionInfo}</div>, tools.target)}
       {tools?.target && tools.view === 'outline' && createPortal(<div className="space-y-1 p-2">
         {outline.length > 12 && <input type="search" aria-label="搜索提问" placeholder="搜索提问" value={outlineQuery}

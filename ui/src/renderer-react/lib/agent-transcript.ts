@@ -1573,6 +1573,7 @@ function renderTranscript(
     }
 
     if (event?.type === 'system') {
+      if (event.subtype === 'away_summary') continue;
       if (event.subtype === 'api_retry' || event.subtype === 'api_error') {
         const content = formatApiRetry(event);
         if (state.currentAssistantTurn) {

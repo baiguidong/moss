@@ -23,6 +23,7 @@ test('new activity temporarily overrides personal limits but never overrides per
 
 test('recap shortcut reads the latest main conversation summary and ignores worker summaries', () => {
   const summary = { type: 'system', subtype: 'away_summary', uuid: 'first', content: '之前的回顾' };
+  expect(latestAutomaticRecap([summary, { type: 'user', content: '新的问题' }])).toBeUndefined();
   expect(latestAutomaticRecap([summary, { ...summary, uuid: 'second', content: '最新回顾' },
     { ...summary, isSidechain: true }, { ...summary, subtype: 'compact_boundary' }]))
     .toEqual({ id: 'second', text: '最新回顾' });

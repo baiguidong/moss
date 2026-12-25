@@ -596,6 +596,7 @@ export const VirtualMessageList = React.forwardRef<
   VirtualMessageListHandle,
   {
     messages: TranscriptRenderMessage[];
+    afterTurn?: { turnId: string; content: React.ReactNode };
     workspace?: string;
     loading?: boolean;
     loadingStartTime?: number;
@@ -620,6 +621,7 @@ export const VirtualMessageList = React.forwardRef<
 >(function VirtualMessageList(
   {
     messages,
+    afterTurn,
     workspace,
     loading,
     loadingStartTime,
@@ -988,6 +990,7 @@ export const VirtualMessageList = React.forwardRef<
               </div>
             )}
             {!reply && turnChange && <TurnChangeCard sessionId={sessionId!} {...turnChange} />}
+            {afterTurn && turnId === afterTurn.turnId && turn?.lastId === id && afterTurn.content}
           </div>
           );
         }}
@@ -1004,6 +1007,7 @@ export const MessageListPane = React.forwardRef<
   VirtualMessageListHandle,
   {
     messages: TranscriptRenderMessage[];
+    afterTurn?: { turnId: string; content: React.ReactNode };
     searchable?: boolean;
     bookmarkAction?: React.ReactNode;
     changesAction?: React.ReactNode;
