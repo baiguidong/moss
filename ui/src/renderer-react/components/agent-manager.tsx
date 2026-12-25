@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { SettingsToggle } from './settings-toggle';
 import { cn } from '@/lib/utils';
 import type {
   DesktopAgentCatalog,
@@ -51,38 +52,6 @@ function createEmptyDraft(workspace?: string): AgentEditorState {
     },
     toolsText: '',
   };
-}
-
-function AgentToggle({
-  checked,
-  disabled,
-  label,
-  onChange,
-}: {
-  checked: boolean;
-  disabled?: boolean;
-  label: string;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 items-center overflow-hidden rounded-full p-0.5 transition-colors disabled:cursor-not-allowed disabled:opacity-45',
-        checked ? 'bg-primary' : 'bg-muted-foreground/25',
-      )}
-    >
-      <span className={cn(
-        'block h-5 w-5 shrink-0 rounded-full bg-white shadow-sm transition-transform',
-        checked ? 'translate-x-5' : 'translate-x-0',
-      )} />
-    </button>
-  );
 }
 
 function AgentEditor({
@@ -444,11 +413,11 @@ export function AgentManager({ workspace }: { workspace?: string }) {
                   <Trash2 className="h-4 w-4" />
                 </Button>
               ) : null}
-              <AgentToggle
+              <SettingsToggle
                 checked={agent.enabled && agent.effective}
                 disabled={!agent.effective || Boolean(busyAgent)}
                 label={`${agent.enabled ? '停用' : '启用'} ${agent.agentType}`}
-                onChange={(enabled) => void toggleAgent(agent, enabled)}
+                onCheckedChange={(enabled) => void toggleAgent(agent, enabled)}
               />
             </div>
           </div>

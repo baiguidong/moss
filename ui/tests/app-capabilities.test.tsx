@@ -3,7 +3,7 @@ import * as React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {appCapabilitySummary} from '../src/renderer-react/lib/app-capabilities';
 import {AppAgentTools,AppCapabilityButton} from '../src/renderer-react/components/app-capabilities';
-import {AppToolSettingsTable} from '../src/renderer-react/components/settings-view';
+import {AppToolSettingsList} from '../src/renderer-react/components/settings-view';
 import type {StoredApp,AppMcpServiceTools} from '../src/renderer-react/types';
 const base={id:'test.app',name:'test.app',displayName:'测试 App',enabled:true,toolScope:'session'} as StoredApp;
 const service={appId:'test.app',instanceId:'default',name:'upstream',revision:'one',runtimeName:'test',status:'connected',tools:[{name:'index',description:'索引',disabled:false},{name:'query',description:'查询',disabled:true}]} as AppMcpServiceTools;
@@ -33,8 +33,8 @@ test('cached catalogs retain counts without claiming a live connection, includin
  const button=renderToStaticMarkup(<AppCapabilityButton app={app} compact/>);
  expect(button).toContain('text-[11px]');expect(button).toContain('lucide-blocks');expect(button).toContain('查看此 App 提供的工具与技能');
 });
-test('CLI-only Apps remain visible in the global capability table',()=>{
+test('CLI-only Apps remain visible in the global capability list',()=>{
  const app={...base,contributes:{skills:[{id:'cli',title:'Pandoc 转换',description:'操作本地文档',path:'skill.md',cli:'cli.mjs'}]}};
- const markup=renderToStaticMarkup(<AppToolSettingsTable apps={[app]}/>);
+ const markup=renderToStaticMarkup(<AppToolSettingsList apps={[app]}/>);
  expect(markup).toContain('Pandoc 转换');expect(markup).toContain('CLI skill');expect(markup).not.toContain('暂未提供 AI 工具');
 });

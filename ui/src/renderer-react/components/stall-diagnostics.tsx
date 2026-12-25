@@ -1,6 +1,7 @@
 import { downloadBlob } from '@/lib/download-blob';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { SettingsToggle } from './settings-toggle';
 import type { StallRecord } from '@/types';
 
 export function useDiagnosticSetting() {
@@ -45,16 +46,17 @@ export function RendererStallObserver() {
 export function StallSetting() {
   const { enabled, setEnabled, error, setError } = useDiagnosticSetting();
   const [saving, setSaving] = useState(false);
+  const toggleId = useId();
   return <div>
-    <label className="flex items-center justify-between gap-4 text-sm">
-      <span>复现性能问题时开启，可在「概览」的「卡顿记录」中查看和导出。</span>
-      <input type="checkbox" role="switch" aria-label="卡顿诊断" checked={enabled === true} disabled={saving || enabled === null}
-        className="h-5 w-5 shrink-0 accent-primary" onChange={async event => {
+    <div className="flex items-center justify-between gap-4 text-sm">
+      <label htmlFor={toggleId}>复现性能问题时开启，可在「概览」的「卡顿记录」中查看和导出。</label>
+      <SettingsToggle id={toggleId} label="卡顿诊断" checked={enabled === true} disabled={saving || enabled === null}
+        onCheckedChange={async checked => {
           setSaving(true);
-          try { setEnabled(await window.agentDesktop.diagnostics.configure(event.target.checked)); setError(''); }
+          try { setEnabled(await window.agentDesktop.diagnostics.configure(checked)); setError(''); }
           catch (reason) { setError(String(reason)); } finally { setSaving(false); }
         }} />
-    </label>
+    </div>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
   </div>;
 }

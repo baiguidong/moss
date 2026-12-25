@@ -68,7 +68,10 @@ describe('desktop settings', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'moss-context-settings-'));
     temporaryRoots.push(root);
     const settingsPath = path.join(root, 'settings.json');
-    expect(normalizeDesktopSettings({}).contextWindowLimit).toBe(200_000);
+    expect(normalizeDesktopSettings({}).contextWindowLimit).toBe(400_000);
+    expect(normalizeDesktopSettings({ contextWindowLimit: 200_000 }).contextWindowLimit).toBe(200_000);
+    expect(normalizeDesktopSettings({ contextWindowLimit: 128_000 }).contextWindowLimit).toBe(200_000);
+    expect(normalizeDesktopSettings({ contextWindowLimit: 500_000 }).contextWindowLimit).toBe(400_000);
     fs.writeFileSync(settingsPath, JSON.stringify({ models: { text: {
       model: 'self-hosted',
       fastModel: 'fast-model',
@@ -78,11 +81,11 @@ describe('desktop settings', () => {
     expect(store.value.contextWindowLimit).toBe(1_000_000);
     store.save({ model: 'another-model' });
     expect(store.value.contextWindowLimit).toBe(1_000_000);
-    store.save({ contextWindowLimit: 800_000 });
+    store.save({ contextWindowLimit: 600_000 });
     const restarted = createDesktopSettingsStore({ settingsPath });
-    expect(restarted.value.contextWindowLimit).toBe(800_000);
+    expect(restarted.value.contextWindowLimit).toBe(600_000);
     expect(normalizeDesktopSettings({ declaredContextByModel: { legacy: 258_000, auto: null, medium: 510_000, high: 790_000, large: 1_050_000 } }).declaredContextByModel)
-      .toEqual({ legacy: 200_000, auto: 200_000, medium: 500_000, high: 500_000, large: 1_000_000 });
+      .toEqual({ legacy: 200_000, auto: 400_000, medium: 400_000, high: 600_000, large: 1_000_000 });
   });
   it('uses model defaults when thinking is unset or the legacy default option is blank', () => {
     for (const input of [{}, { thinkingMode: '' }, { models: { text: { thinking: { mode: '' } } } }]) {

@@ -6,11 +6,11 @@ import './settings-view.css';
 import * as React from 'react';
 import { SessionToolSettings } from './session-tools';
 import { AppMcpToolRows } from '@/components/app-mcp-tool-rows';
+import { AppToolSettingsRow, appToolLoadingLabel } from './app-tool-settings-row';
 import { AppIcon } from '@/components/app-icon';
 import { EmbeddedAppView } from '@/components/embedded-app-view';
 import { AppToolbarActions } from '@/components/app-settings';
 import { getVisibleAppSettingsEntries, type AppSettingsEntry } from '@/lib/app-navigation';
-import { ToolDescription } from '@/components/tool-description';
 import { MemoryDreamControl } from '@/components/memory-dream-control';
 import {
   Blocks,
@@ -43,6 +43,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
 import { AppearanceSettings } from './appearance-settings';
+import { SettingsToggle } from './settings-toggle';
 import { PermissionModeSelector } from '@/components/permission-mode-selector';
 import { DEFAULT_NEW_SESSION_PERMISSION_MODE } from '../../permission-modes.mjs';
 import { isWebUI, supportsHostFeature } from '@/lib/host-environment';
@@ -69,7 +70,7 @@ import { WorkModeManager } from './work-modes';
 
 type ThemeMode = 'dark' | 'light' | 'system';
 type NavigationGroupId = 'work-modes' | 'basic' | 'appearance' | 'ai' | 'agents' | 'tools' | 'memory' | 'storage' | 'advanced' | 'apps';
-type SectionId = 'work-modes' | 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'diagnostics' | 'service-address';
+type SectionId = 'work-modes' | 'basic-info' | 'model' | 'conversation' | 'web-search' | 'agents' | 'tools' | 'appearance' | 'session-tools' | 'permission' | 'memory' | 'storage' | 'agent-execution' | 'tool-performance' | 'prompt' | 'diagnostics' | 'service-address';
 
 type SettingsViewProps = {
   serverAuthentication?: ServerAuthentication;
@@ -109,7 +110,7 @@ type SettingsNavigationGroup = {
 
 type SettingsSectionProps = {
   id: SectionId;
-  title: string;
+  title?: string;
   children: React.ReactNode;
   sectionRef: (element: HTMLElement | null) => void;
 };
@@ -129,14 +130,6 @@ type SettingsRowProps = {
   className?: string;
 };
 
-type ToggleProps = {
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
-  label: string;
-  disabled?: boolean;
-  trackClassName?: string;
-};
-
 type NavigationGroupButtonProps = {
   group: SettingsNavigationGroup;
   active: boolean;
@@ -147,13 +140,6 @@ type NavigationGroupButtonProps = {
 const DEFAULT_IMAGE_SETTINGS: DesktopSettings['image'] = {
   model: 'gpt-image-2',
 };
-const CONTEXT_WINDOW_OPTIONS = [
-  { label: '200k', limit: DECLARED_CONTEXT_WINDOW_CHOICES[0] },
-  { label: '500k', limit: DECLARED_CONTEXT_WINDOW_CHOICES[1] },
-  { label: '800k', limit: DECLARED_CONTEXT_WINDOW_CHOICES[2] },
-  { label: '1M', limit: DECLARED_CONTEXT_WINDOW_CHOICES[3] },
-];
-const GREEN_TOGGLE_TRACK = 'bg-[#71847a] after:bg-white peer-checked:bg-[#15803d] peer-focus-visible:ring-[#22c55e]';
 const MODEL_LIST_OPTION_CLASS_NAME = 'block rounded-md px-3 py-1.5 text-xs whitespace-nowrap text-muted-foreground peer-hover:text-foreground peer-checked:bg-background peer-checked:font-medium peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-ring';
 
 const DEFAULT_WEB_SEARCH_SETTINGS: NonNullable<DesktopSettings['webSearch']> = {
@@ -217,14 +203,17 @@ const SETTINGS_NAVIGATION_GROUPS: SettingsNavigationGroup[] = [
   {
     id: 'appearance', title: '外观', icon: Palette,
     keywords: ['外观', 'appearance', 'theme'],
-    sections: [{ id: 'appearance', title: '外观', keywords: ['appearance', 'theme', 'background', 'collapse', 'density', 'font', 'spacing', '主题', '工具', '折叠', '字体', '行间距', '消息间距', 'AI', '回复', '边框', '图标', '头像', 'border', 'avatar'] }],
+    sections: [
+      { id: 'appearance', title: '外观', keywords: ['appearance', 'theme', 'background', 'collapse', 'density', 'font', 'spacing', '主题', '工具', '折叠', '字体', '行间距', '消息间距', 'AI', '回复', '边框', '图标', '头像', 'border', 'avatar'] },
+      { id: 'session-tools', title: '右侧工具', keywords: ['会话工具', '快捷入口', '右栏', '侧问', '工作区', 'session tools'] },
+    ],
   },
   {
     id: 'ai', title: '模型与搜索', icon: Sparkles,
     keywords: ['模型', '搜索', 'model', 'web search', 'ai', 'provider', 'api', 'key'],
     sections: [
       { id: 'model', title: '模型', keywords: ['文本模型', '快速模型', '图片模型', '模型列表', '自动跟随', '手动筛选', 'model', 'fast', 'image', 'provider', 'api', 'key', 'anthropic', 'claude', 'url', '测试'] },
-      { id: 'conversation', title: '会话', keywords: ['会话', '右侧工具', '侧问', '工作区', '上下文上限', '上下文窗口', 'context window', 'thinking', '思考模式', '思考预算'] },
+      { id: 'conversation', title: '会话', keywords: ['会话', '上下文上限', '上下文窗口', 'context window', 'thinking', '思考模式', '思考预算'] },
       { id: 'web-search', title: '网页搜索', keywords: ['websearch', 'web search', '网页搜索', '搜索', 'tavily', 'brave', '原生搜索', 'endpoint'] },
     ],
   },
@@ -291,11 +280,11 @@ function Surface({ children, className }: SettingsGroupProps) {
 function SettingsSection({ id, title, children, sectionRef }: SettingsSectionProps) {
   return (
     <section id={id} ref={sectionRef} className="scroll-mt-6 settings-section">
-      <div className="settings-section-heading mb-1">
+      {title && <div className="settings-section-heading mb-1">
         <h2 className="text-sm font-semibold text-foreground">
           {title}
         </h2>
-      </div>
+      </div>}
       {children}
     </section>
   );
@@ -374,7 +363,12 @@ function AppSettingsGroups({ entries, onSelect }: {
   );
 }
 
-export function ToolLoadingSettingsTable({
+const TOOL_LOADING_CHOICES = [
+  { value: 'always', label: '常驻' },
+  { value: 'deferred', label: '按需' },
+] as const;
+
+export function ToolLoadingSettingsList({
   value,
   onChange,
   featureEnabled = {},
@@ -384,154 +378,99 @@ export function ToolLoadingSettingsTable({
   featureEnabled?: Record<string, boolean>;
 }) {
   return (
-    <Surface>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] table-fixed text-left">
-          <colgroup>
-            <col className="w-24" />
-            <col className="w-[210px]" />
-            <col />
-            <col className="w-[72px]" />
-            <col className="w-[72px]" />
-            <col className="w-[72px]" />
-          </colgroup>
-          <thead>
-            <tr className="border-b border-sidebar-border bg-sidebar-accent/45 text-xs font-medium text-muted-foreground">
-              <th className="px-4 py-3 font-medium">分组</th>
-              <th className="px-4 py-3 font-medium">工具</th>
-              <th className="px-4 py-3 font-medium">简短说明</th>
-              <th className="px-2 py-3 text-center font-medium">关闭</th>
-              <th className="px-2 py-3 text-center font-medium">常驻</th>
-              <th className="px-2 py-3 text-center font-medium">按需</th>
-            </tr>
-          </thead>
-          {MOSS_TOOL_GROUPS.map((group) => (
-            <tbody key={group.id} className="border-b border-sidebar-border last:border-b-0">
-              {group.tools.map((tool, toolIndex) => {
-                const selectedMode = value[tool.name] ?? tool.defaultMode;
-                const closed = group.feature
-                  ? featureEnabled[group.feature] !== true
-                  : false;
-                return (
-                  <tr
-                    key={tool.name}
-                    className="border-t border-sidebar-border first:border-t-0"
-                  >
-                    {toolIndex === 0 ? (
-                      <th
-                        scope="rowgroup"
-                        rowSpan={group.tools.length}
-                        className="border-r border-sidebar-border bg-sidebar/45 px-4 py-3 align-middle text-xs font-semibold text-foreground"
-                      >
-                        {group.label}
-                      </th>
-                    ) : null}
-                    <td className="px-4 py-3 align-middle">
-                      <code className="block truncate text-[12px] font-medium text-foreground">
-                        {tool.name}
-                      </code>
-                    </td>
-                    <td className="px-4 py-3 align-middle text-xs leading-5 text-muted-foreground">
-                      <ToolDescription description={tool.description} toolName={tool.name} />
-                    </td>
-                    <td className="px-2 py-3 text-center align-middle">
-                      <input
-                        type="radio"
-                        name={`tool-loading-${tool.name}`}
-                        value="disabled"
-                        checked={closed}
-                        disabled
-                        aria-label={`${tool.name} 关闭`}
-                        className="h-4 w-4 accent-muted-foreground"
-                      />
-                    </td>
-                    {(['always', 'deferred'] as const).map((mode) => (
-                      <td key={mode} className="px-2 py-3 text-center align-middle">
-                        <label className={cn(
-                          'inline-flex items-center justify-center',
-                          closed ? 'cursor-not-allowed opacity-45' : 'cursor-pointer',
-                        )}>
+    <Surface className="@container divide-y divide-border">
+      {MOSS_TOOL_GROUPS.map(group => {
+        const unavailable = group.feature && featureEnabled[group.feature] !== true;
+        return (
+          <section key={group.id}>
+            <h4 className="bg-muted/35 px-4 py-2 text-xs font-semibold">{group.label}</h4>
+            <ul className="divide-y divide-border">
+              {group.tools.map(tool => (
+                <li key={tool.name} className="flex flex-col gap-2 px-4 py-3 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-6">
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                    <code className="block text-[13px] font-medium">{tool.name}</code>
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">{tool.description}</p>
+                  </div>
+                  {unavailable ? (
+                    <span className="text-xs text-muted-foreground">关闭</span>
+                  ) : (
+                    <fieldset aria-label={`${tool.name} 加载方式`} className="flex w-fit shrink-0 gap-0.5 rounded-md border border-border bg-muted/35 p-0.5">
+                      {TOOL_LOADING_CHOICES.map(mode => (
+                        <label key={mode.value} className="relative cursor-pointer">
                           <input
                             type="radio"
+                            className="peer sr-only"
                             name={`tool-loading-${tool.name}`}
-                            value={mode}
-                            checked={!closed && selectedMode === mode}
-                            disabled={closed}
-                            onChange={() => onChange(tool.name, mode)}
-                            aria-label={`${tool.name} ${mode === 'always' ? '常驻' : '按需'}`}
-                            className="h-4 w-4 accent-primary"
+                            value={mode.value}
+                            aria-label={`${tool.name} ${mode.label}`}
+                            checked={(value[tool.name] ?? tool.defaultMode) === mode.value}
+                            onChange={() => onChange(tool.name, mode.value)}
                           />
+                          <span className="block whitespace-nowrap rounded px-3 py-1.5 text-xs text-muted-foreground peer-hover:text-foreground peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                            {mode.label}
+                          </span>
                         </label>
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          ))}
-        </table>
-      </div>
+                      ))}
+                    </fieldset>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </Surface>
   );
 }
 
-export function AppToolSettingsTable({ apps }: { apps: StoredApp[] }) {
+export function AppToolSettingsList({ apps }: { apps: StoredApp[] }) {
   const groups = apps.filter(app => app.enabled && (app.agentTools?.length || app.mcpServices?.length || app.contributes?.skills?.length));
-  const hasServices = groups.some(app => app.mcpServices?.length);
   return (
-    <Surface>
-      {groups.length === 0 ? (
-        <p className="px-4 py-5 text-xs text-muted-foreground">已启用的 App 暂未提供 AI 工具。</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className={cn('w-full table-fixed text-left', hasServices ? 'min-w-[840px]' : 'min-w-[720px]')} aria-label="App 提供的工具">
-            <colgroup>
-              <col className={hasServices ? 'w-56' : 'w-40'} />
-              <col className="w-[200px]" />
-              <col />
-              <col className="w-20" />
-              <col className="w-20" />
-            </colgroup>
-            <thead>
-              <tr className="border-b border-sidebar-border bg-sidebar-accent/45 text-xs text-muted-foreground">
-                <th className="px-4 py-3 text-center font-medium">来源</th>
-                <th className="px-4 py-3 font-medium">工具</th>
-                <th className="px-4 py-3 font-medium">简短说明</th>
-                <th className="px-3 py-3 font-medium">加载方式</th>
-                <th className="px-3 py-3 font-medium">状态</th>
-              </tr>
-            </thead>
-            {groups.map(app => (
-              <React.Fragment key={app.id || app.name}>
-                {Boolean(app.agentTools?.length) && <tbody className="border-b border-sidebar-border last:border-b-0">
-                  {app.agentTools!.map((tool, index) => (
-                    <tr key={tool.id} className="border-t border-sidebar-border first:border-t-0">
-                      {index === 0 && <th scope="rowgroup" rowSpan={app.agentTools!.length} className="border-r border-sidebar-border bg-sidebar/45 px-4 py-3 text-center align-middle text-xs font-semibold text-foreground">
-                        <span className="block break-words">{app.displayName || app.title || app.name} · App</span>
-                        <code className="mt-1 block break-all text-[11px] font-normal text-muted-foreground">{app.id || app.name}</code>
-                      </th>}
-                      <td className="px-4 py-3 text-xs">
-                        <span className="block break-words font-medium text-foreground">{tool.title}</span>
-                        <code className="mt-1 block break-all text-[11px] text-muted-foreground">工具名称：{tool.name || tool.id}</code>
-                      </td>
-                      <td className="break-words px-4 py-3 text-xs leading-5 text-muted-foreground">
-                        <ToolDescription description={tool.description} toolName={tool.id} />
-                      </td>
-                      <td className="px-3 py-3 text-xs text-muted-foreground">{app.toolScope === 'global' ? app.toolLoading === 'always' ? '全局常驻' : '全局按需' : '指定 · 选择后常驻'}</td>
-                      <td className="px-3 py-3 text-xs text-muted-foreground">{tool.permission && !app.grants?.includes(tool.permission) ? '未授权' : '已注册'}</td>
-                    </tr>
+    <Surface className="@container divide-y divide-border">
+      {groups.length === 0 && <p className="px-4 py-5 text-xs text-muted-foreground">已启用的 App 暂未提供 AI 工具。</p>}
+      {groups.map(app => {
+        const appId = app.id || app.name;
+        const title = app.displayName || app.title || app.name;
+        const skills = app.contributes?.skills;
+        const loading = appToolLoadingLabel(app);
+        return (
+          <React.Fragment key={appId}>
+            {(Boolean(app.agentTools?.length) || Boolean(skills?.length)) && (
+              <section>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 bg-muted/35 px-4 py-2 [overflow-wrap:anywhere]">
+                  <h4 className="min-w-0 text-xs font-semibold">{title}</h4>
+                  {appId !== title && <code className="min-w-0 text-xs text-muted-foreground">{appId}</code>}
+                </div>
+                <ul className="divide-y divide-border">
+                  {app.agentTools?.map(tool => (
+                    <AppToolSettingsRow
+                      key={tool.id}
+                      title={tool.title}
+                      identifier={`工具名称：${tool.name || tool.id}`}
+                      description={tool.description}
+                      loading={loading}
+                      status={tool.permission && !app.grants?.includes(tool.permission) ? '未授权' : '已注册'}
+                    />
                   ))}
-                </tbody>}
-                {!!app.contributes?.skills?.length && <tbody className="border-b border-sidebar-border">{app.contributes.skills.map((skill,index)=><tr key={skill.id} className="border-t border-sidebar-border">
-                  {index===0&&<th scope="rowgroup" rowSpan={app.contributes!.skills!.length} className="border-r border-sidebar-border px-4 py-3 text-center text-xs">{app.displayName||app.name}</th>}
-                  <td className="px-4 py-3 text-xs"><span className="block font-medium">{skill.title}</span><code>{skill.cli ? 'CLI skill' : '技能'} · {skill.id}</code></td><td className="px-4 py-3 text-xs text-muted-foreground">{skill.description}</td><td className="px-3 py-3 text-xs text-muted-foreground">{app.toolScope==='global'?'全局 · 按需':'指定 · 选择后常驻'}</td><td className="px-3 py-3 text-xs text-muted-foreground">已注册</td>
-                </tr>)}</tbody>}
-                {app.mcpServices?.map(service => <AppMcpToolRows key={`${service.instanceId}/${service.name}/${service.revision}`} app={app} service={service} />)}
-              </React.Fragment>
+                  {skills?.map(skill => (
+                    <AppToolSettingsRow
+                      key={`skill:${skill.id}`}
+                      title={skill.title}
+                      identifier={`${skill.cli ? 'CLI skill' : '技能'} · ${skill.id}`}
+                      description={skill.description}
+                      loading={app.toolScope === 'global' ? '全局 · 按需' : loading}
+                      status="已注册"
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
+            {app.mcpServices?.map(service => (
+              <AppMcpToolRows key={`${service.instanceId}/${service.name}/${service.revision}`} app={app} service={service} />
             ))}
-          </table>
-        </div>
-      )}
+          </React.Fragment>
+        );
+      })}
     </Surface>
   );
 }
@@ -622,9 +561,8 @@ function BackgroundUpdateSetting() {
         description={error || '新版准备好后，可在待处理中重启更新，或下次打开时自动切换。'}
         inline
       >
-        <Toggle
+        <SettingsToggle
           label="自动下载增量更新"
-          trackClassName={GREEN_TOGGLE_TRACK}
           checked={enabled}
           onCheckedChange={async checked => {
             const result = await window.agentDesktop.update.setBackground({ enabled: checked });
@@ -633,30 +571,6 @@ function BackgroundUpdateSetting() {
         />
       </SettingsRow>
     </SettingsGroup>
-  );
-}
-
-function Toggle({ checked, onCheckedChange, label, disabled = false, trackClassName }: ToggleProps) {
-  return (
-    <label className={cn(
-      'relative inline-flex h-6 w-11 items-center',
-      disabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer',
-    )}>
-      <input
-        type="checkbox"
-        className="peer sr-only"
-        checked={checked}
-        disabled={disabled}
-        aria-label={label}
-        onChange={(event) => onCheckedChange(event.target.checked)}
-      />
-      <span
-        className={cn(
-          'h-full w-full rounded-full bg-foreground/15 transition-colors after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-background after:shadow-sm after:transition-transform peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-checked:bg-foreground peer-checked:after:translate-x-5',
-          trackClassName,
-        )}
-      />
-    </label>
   );
 }
 
@@ -736,8 +650,7 @@ function RuntimeRow({
         </div>
         <div className="flex shrink-0 items-center gap-3">
           {busy ? <RefreshCw className="h-4 w-4 shrink-0 animate-spin text-muted-foreground" /> : null}
-          <Toggle
-            trackClassName={GREEN_TOGGLE_TRACK}
+          <SettingsToggle
             checked={enabled}
             onCheckedChange={onEnabledChange}
             label={name}
@@ -930,6 +843,7 @@ export function SettingsView({
   });
   const mobileNavigationRef = React.useRef<HTMLDivElement | null>(null);
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
+  const pendingNavigationSection = React.useRef<SectionId | null>(null);
   const sectionRefs = React.useRef<Partial<Record<SectionId, HTMLElement | null>>>({
     'basic-info': null,
     model: null,
@@ -938,6 +852,7 @@ export function SettingsView({
     agents: null,
     tools: null,
     appearance: null,
+    'session-tools': null,
     permission: null,
     memory: null,
     storage: null,
@@ -1089,6 +1004,15 @@ export function SettingsView({
     }
   }, [activeSectionVisible, firstVisibleSectionId]);
 
+  React.useLayoutEffect(() => {
+    const targetSection = pendingNavigationSection.current;
+    if (deferredSearchQuery || mobileSettingsList || !targetSection) return;
+    const section = sectionRefs.current[targetSection];
+    if (!section) return;
+    pendingNavigationSection.current = null;
+    section.scrollIntoView({ block: 'start' });
+  }, [deferredSearchQuery, mobileSettingsList, visibleSectionKey]);
+
   React.useEffect(() => {
     const container = mobileNavigationRef.current;
     if (!container) return;
@@ -1148,14 +1072,16 @@ export function SettingsView({
 
   const selectNavigationGroup = (group: SettingsNavigationGroup) => {
     const targetSection = group.sections[0]?.id;
+    const groupFirstSection = navigationGroups.find((entry) => entry.id === group.id)?.sections[0]?.id;
+    pendingNavigationSection.current = targetSection && targetSection !== groupFirstSection ? targetSection : null;
     setSearchQuery('');
     setSelectedAppSettingId(null);
     setActiveGroupId(group.id);
     if (mobile) setMobileSettingsList(false);
     if (targetSection) setActiveSection(targetSection);
-    window.requestAnimationFrame(() => {
-      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    if (!pendingNavigationSection.current) {
+      window.requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
   };
 
   const selectAppSetting = (entry: AppSettingsEntry) => {
@@ -1442,7 +1368,7 @@ export function SettingsView({
                 </div>
                 <div className="min-h-0 flex-1"><EmbeddedAppView key={`${selectedAppSetting.id}:${selectedAppSetting.version}:${selectedAppSetting.route}:${appRefreshKey}`} appName={selectedAppSetting.appName} app={selectedApp} route={selectedAppSetting.route} compact /></div>
               </section> : <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-                <div className={cn("settings-detail mx-auto max-w-3xl space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
+                <div className={cn("settings-detail mx-auto space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.some(section => section.id === 'tools') ? "max-w-5xl" : "max-w-3xl", !deferredSearchQuery && visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
                   {(deferredSearchQuery || activeGroup.id !== 'work-modes') && <div>
                     <h1 className="text-xl font-semibold tracking-tight text-foreground">
                       {deferredSearchQuery ? '搜索设置' : activeGroup.title}
@@ -1551,7 +1477,7 @@ export function SettingsView({
                         />
                       </SettingsRow>
                       {!isWebUI() && <SettingsRow title="共享打开的文件" description="允许本地 Agent 查看本会话已打开的文件名和预览状态。" inline>
-                        <Toggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"
+                        <SettingsToggle checked={settingsDraft.shareOpenEditors !== false} label="共享打开的文件"
                           onCheckedChange={enabled => updateSetting('shareOpenEditors', enabled)} />
                       </SettingsRow>}
                       <SettingsRow
@@ -1559,8 +1485,7 @@ export function SettingsView({
                         description="开启后，App 或 MCP 工具可以按工具设置先生成参数草稿，等待你确认后再执行。关闭后不会拦截工具调用，工具详情中的草稿确认设置也会暂时失效；重新开启后恢复原有设置。"
                         inline
                       >
-                        <Toggle
-                          trackClassName={GREEN_TOGGLE_TRACK}
+                        <SettingsToggle
                           checked={settingsDraft.toolCallDrafts?.enabled !== false}
                           onCheckedChange={(enabled) => updateSetting('toolCallDrafts', { enabled })}
                           label="启用草稿箱"
@@ -1708,7 +1633,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_bash_ast_permissions)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_bash_ast_permissions: checked })}
                             label="实验性 Bash AST 权限解析"
@@ -1756,7 +1681,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_auto_background_agents)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_auto_background_agents: checked })}
                             label="Boss 长任务自动转后台"
@@ -1770,7 +1695,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_scratchpad)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_scratchpad: checked })}
                             label="会话临时工作区"
@@ -1784,7 +1709,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_plan_mode_interview)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_plan_mode_interview: checked })}
                             label="Plan 引导访谈"
@@ -1798,7 +1723,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_fast_web_search)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_fast_web_search: checked })}
                             label="快速网页搜索"
@@ -1824,8 +1749,7 @@ export function SettingsView({
                         description="允许本地 Agent 创建协作团队、共享任务依赖并通过消息协调。新运行时生效。"
                         inline
                       >
-                        <Toggle
-                          trackClassName={GREEN_TOGGLE_TRACK}
+                        <SettingsToggle
                           checked={settingsDraft.agentTeamsEnabled === true}
                           disabled={settingsDraft.managedPolicy?.agentTeamsEnabled !== undefined}
                           onCheckedChange={(checked) => updateSetting('agentTeamsEnabled', checked)}
@@ -1854,7 +1778,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_idle_session_cleanup)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_idle_session_cleanup: checked })}
                             label="闲置会话优化"
@@ -1868,7 +1792,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_streaming_tool_execution)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_streaming_tool_execution: checked })}
                             label="流式工具执行"
@@ -1882,7 +1806,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_disable_nonstreaming_fallback)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_disable_nonstreaming_fallback: checked })}
                             label="禁止失败恢复"
@@ -1896,7 +1820,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_session_debug_logging)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_session_debug_logging: checked })}
                             label="会话调试日志"
@@ -1910,7 +1834,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_large_tool_result_protection)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_large_tool_result_protection: checked })}
                             label="大型工具结果保护"
@@ -2012,7 +1936,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(autoMemoryDraft.pastContextSearchEnabled)}
                             onCheckedChange={(checked) => updateAutoMemorySettings({ pastContextSearchEnabled: checked })}
                             label="历史上下文搜索"
@@ -2026,7 +1950,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_memory_learn_from_corrections)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_memory_learn_from_corrections: checked })}
                             label="从纠正中学习"
@@ -2045,7 +1969,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(autoMemoryDraft.enabled)}
                             onCheckedChange={(checked) => updateAutoMemorySettings({ enabled: checked })}
                             label="长期记忆"
@@ -2059,7 +1983,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(autoMemoryDraft.extractionEnabled)}
                             onCheckedChange={(checked) => updateAutoMemorySettings({ extractionEnabled: checked })}
                             label="自动提取长期记忆"
@@ -2100,7 +2024,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(autoMemoryDraft.dreamEnabled)}
                             onCheckedChange={(checked) => updateAutoMemorySettings({ dreamEnabled: checked })}
                             label="自动整理长期记忆"
@@ -2166,7 +2090,7 @@ export function SettingsView({
                       <h3 className="text-[15px] font-semibold text-foreground">Moss 内置工具</h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">常驻工具会在每次请求中提供完整参数；按需工具只公布名称，首次命中时会按分组一起加载。</p>
                     </div>
-                    <ToolLoadingSettingsTable
+                    <ToolLoadingSettingsList
                       value={toolLoadingDraft}
                       onChange={updateToolLoading}
                     />
@@ -2174,7 +2098,7 @@ export function SettingsView({
                       <h3 className="text-[15px] font-semibold text-foreground">App 提供的工具</h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">工具范围由 App 统一声明，默认需在会话中选择。选中的 App 或子服务工具常驻；未选中的全局工具按需加载。</p>
                     </div>
-                    <AppToolSettingsTable apps={apps} />
+                    <AppToolSettingsList apps={apps} />
                   </section>
                 ) : null}
 
@@ -2241,8 +2165,7 @@ export function SettingsView({
                           ? '关闭后使用 Moss Server 提供的文本模型。本地配置会保留。'
                           : 'Moss Server 暂未提供可用的文本模型。'}
                       >
-                        <Toggle checked={useLocalModel} label="使用本地模型配置"
-                          trackClassName={GREEN_TOGGLE_TRACK}
+                        <SettingsToggle checked={useLocalModel} label="使用本地模型配置"
                           onCheckedChange={enabled => updateSetting('localModelEnabled', enabled)} />
                       </SettingsRow>
                       <SettingsRow
@@ -2435,9 +2358,6 @@ export function SettingsView({
                     }}
                   >
                     <SettingsGroup>
-                      <SettingsRow title="右侧工具" controlClassName="sm:w-[320px]">
-                        <SessionToolSettings />
-                      </SettingsRow>
                       <SettingsRow
                         title="思考模式"
                         description="关闭思考需模型接口支持。"
@@ -2469,7 +2389,9 @@ export function SettingsView({
                           value={settingsDraft.contextWindowLimit ?? DEFAULT_DECLARED_CONTEXT_WINDOW}
                           onChange={(event) => updateSetting('contextWindowLimit', Number(event.target.value))}
                         >
-                          {CONTEXT_WINDOW_OPTIONS.map(option => <option key={option.limit} value={option.limit}>{option.label}</option>)}
+                          {DECLARED_CONTEXT_WINDOW_CHOICES.map(limit => (
+                            <option key={limit} value={limit}>{limit === 1_000_000 ? '1M' : `${limit / 1_000}k`}</option>
+                          ))}
                         </select>
                       </SettingsRow>
 
@@ -2669,7 +2591,7 @@ export function SettingsView({
                         controlClassName="sm:w-[56px]"
                       >
                         <div className="flex justify-start sm:justify-end">
-                          <Toggle
+                          <SettingsToggle
                             checked={Boolean(advancedDraft.moss_request_attribution_enabled)}
                             onCheckedChange={(checked) => updateAdvancedSettings({ moss_request_attribution_enabled: checked })}
                             label="发送请求归因信息"
@@ -2702,7 +2624,7 @@ export function SettingsView({
                 {visibleSections.some((section) => section.id === 'appearance') ? (
                   <SettingsSection
                     id="appearance"
-                    title="外观"
+                    title={deferredSearchQuery ? '外观' : undefined}
                     sectionRef={(element) => {
                       sectionRefs.current.appearance = element;
                     }}
@@ -2768,7 +2690,7 @@ export function SettingsView({
                         description="为 AI 回复添加细边框和内边距。"
                         controlClassName="sm:w-auto"
                       >
-                        <Toggle
+                        <SettingsToggle
                           checked={settingsDraft.appearance.showAssistantMessageBorder ?? false}
                           onCheckedChange={(checked) => onAppearanceCommit({ showAssistantMessageBorder: checked })}
                           label="显示 AI 回复边框"
@@ -2780,7 +2702,7 @@ export function SettingsView({
                         description="统一显示用户、AI、工具和思考图标。关闭后，消息会收回图标占用的空间。"
                         controlClassName="sm:w-auto"
                       >
-                        <Toggle
+                        <SettingsToggle
                           checked={settingsDraft.appearance.showAssistantAvatar ?? true}
                           onCheckedChange={(checked) => onAppearanceCommit({ showAssistantAvatar: checked })}
                           label="显示消息图标"
@@ -2846,6 +2768,19 @@ export function SettingsView({
                     </SettingsGroup>
                   </SettingsSection>
                 ) : null}
+                {visibleSections.some((section) => section.id === 'session-tools') && (
+                  <SettingsSection
+                    id="session-tools"
+                    title="右侧工具"
+                    sectionRef={(element) => {
+                      sectionRefs.current['session-tools'] = element;
+                    }}
+                  >
+                    <div className="pt-2">
+                      <SessionToolSettings />
+                    </div>
+                  </SettingsSection>
+                )}
                   {(activeGroup.id === 'apps' || deferredSearchQuery) && Boolean(visibleAppEntries.length) && <AppSettingsGroups entries={visibleAppEntries} onSelect={selectAppSetting} />}
               </div>
             </div>)}

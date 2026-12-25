@@ -119,15 +119,32 @@ test('设置分类逐项打开、检查内容、返回，关于页可达', async
   await expect(nav).toBeVisible();
   const labels = await nav.getByRole('button').allTextContents();
   expect(labels).toEqual(expect.arrayContaining(['通用', '外观', '存储']));
+  const sessionTools = page.getByRole('region', { name: '右侧工具', exact: true });
   for (const label of labels) {
     await test.step(label, async () => {
       await nav.getByRole('button', { name: label, exact: true }).tap();
       await expect(page.locator('.settings-detail')).toBeVisible();
+      if (label === '外观') await expect(button(sessionTools, '增加一个')).toBeVisible();
+      if (label === '模型与搜索') {
+        await expect(page.getByLabel('思考模式')).toBeVisible();
+        await expect(sessionTools).toHaveCount(0);
+      }
+      if (label === '工具与性能') {
+        await expect(page.getByText('connector_mcp_authenticate', { exact: true })).toBeVisible();
+        const loading = page.getByRole('group', { name: 'image_gen 加载方式' });
+        await loading.getByText('按需', { exact: true }).tap();
+        await expect(loading.getByRole('radio', { name: 'image_gen 按需' })).toBeChecked();
+        await expect(page.getByRole('heading', { name: 'App 提供的工具' })).toBeVisible();
+      }
       await checkLayout(page, '设置/' + label);
       await button(page, '设置分类').tap();
       await expect(nav).toBeVisible();
     });
   }
+  await page.getByRole('searchbox', { name: '搜索设置' }).fill('右侧工具');
+  await expect(nav.getByRole('button')).toHaveText(['外观']);
+  await button(nav, '外观').tap();
+  await expect(button(sessionTools, '增加一个')).toBeInViewport();
   await button(page, '返回会话列表').tap();
   await button(page, '个人中心').tap();
   await menuItem(page, '关于').tap();

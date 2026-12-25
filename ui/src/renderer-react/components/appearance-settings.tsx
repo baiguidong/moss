@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Check, ChevronDown, Monitor, Moon, RotateCcw, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
+import { SettingsToggle } from './settings-toggle';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { isWebUI } from '@/lib/host-environment';
@@ -22,9 +23,6 @@ function radioKey(event: React.KeyboardEvent<HTMLButtonElement>) {
 }
 function Row({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3.5"><div className="min-w-0 flex-1"><p className="text-[13px] font-medium">{title}</p>{description && <p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p>}</div><div className="flex max-w-full shrink-0 items-center justify-end">{children}</div></div>;
-}
-function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange(value: boolean): void }) {
-  return <button type="button" role="switch" aria-label={label} aria-checked={checked} onClick={() => onChange(!checked)} className={cn('relative h-5 w-9 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', checked ? 'bg-foreground' : 'bg-foreground/20')}><span className={cn('absolute top-0.5 h-4 w-4 rounded-full bg-background shadow-sm transition-transform', checked ? 'left-0.5 translate-x-4' : 'left-0.5')} /></button>;
 }
 function Swatch({ colors }: { colors: { accent: string; background: string; foreground: string } }) {
   return <span className="flex h-4 w-10 overflow-hidden rounded border border-foreground/15" aria-hidden="true">{[colors.background, colors.foreground, colors.accent].map((color, index) => <span key={index} className="flex-1" style={{ background: color }} />)}</span>;
@@ -84,7 +82,7 @@ export function AppearanceSettings({ value, onPreview, onCommit }: { value: Appe
           </DropdownMenu>
         </Row>
         {(['accent', 'background', 'foreground'] as const).map((field, index) => <Row key={field} title={['强调色', '背景', '文字'][index]}><ColorField label={`${mode === 'dark' ? '深色' : '浅色'}${['强调色', '背景色', '文字色'][index]}`} value={palette[field]} custom={Boolean(savedProfile[field])} onChange={color => updateProfile({ [field]: color })} /></Row>)}
-        <Row title="浅色与深色独立设置" description="分别保存主题、颜色、字体和对比度。"><Toggle label="浅色与深色独立设置" checked={Boolean(appearance.separateLightDark)} onChange={checked => {
+        <Row title="浅色与深色独立设置" description="分别保存主题、颜色、字体和对比度。"><SettingsToggle label="浅色与深色独立设置" checked={Boolean(appearance.separateLightDark)} onCheckedChange={checked => {
           onCommit({ separateLightDark: checked });
         }} /></Row>
       </div>
@@ -93,14 +91,14 @@ export function AppearanceSettings({ value, onPreview, onCommit }: { value: Appe
       <Row title="界面字号" description="调整整个应用的界面文字大小。"><NumberField label="界面字号" value={profile.uiFontSize} min={12} max={18} onChange={uiFontSize => updateTypography({ uiFontSize })} /></Row>
       <Row title="代码字号" description="用于聊天、文件预览和差异视图。"><NumberField label="代码字号" value={profile.codeFontSize} min={10} max={20} onChange={codeFontSize => updateTypography({ codeFontSize })} /></Row>
       {(['uiFont', 'contentFont', 'codeFont'] as const).map((field, index) => <Row key={field} title={['界面字体', '内容字体', '代码字体'][index]}><select aria-label={['界面字体', '内容字体', '代码字体'][index]} className={`${selectClass} w-[184px]`} value={profile[field]} onChange={event => updateTypography({ [field]: event.target.value })}>{(field === 'codeFont' ? CODE_FONTS : UI_FONTS).map(font => <option key={font.id} value={font.id}>{font.name}</option>)}</select></Row>)}
-      {mac && <Row title="字体平滑" description="使用 macOS 原生字体抗锯齿。"><Toggle label="字体平滑" checked={Boolean(appearance.fontSmoothing)} onChange={fontSmoothing => onCommit({ fontSmoothing })} /></Row>}
+      {mac && <Row title="字体平滑" description="使用 macOS 原生字体抗锯齿。"><SettingsToggle label="字体平滑" checked={Boolean(appearance.fontSmoothing)} onCheckedChange={fontSmoothing => onCommit({ fontSmoothing })} /></Row>}
     </div></section>
     <section><h2 className="mb-1 text-xs font-medium text-muted-foreground">界面与交互</h2><div className="divide-y divide-border">
       <Row title="减少动画"><select aria-label="减少动画" className={selectClass} value={appearance.reduceMotion} onChange={event => onCommit({ reduceMotion: event.target.value as Appearance['reduceMotion'] })}><option value="system">跟随系统</option><option value="always">开启</option><option value="never">关闭</option></select></Row>
-      <Row title="半透明侧栏" description="透出窗口内的背景，并添加模糊效果。"><Toggle label="半透明侧栏" checked={Boolean(appearance.translucentSidebar)} onChange={translucentSidebar => onCommit({ translucentSidebar })} /></Row>
+      <Row title="半透明侧栏" description="透出窗口内的背景，并添加模糊效果。"><SettingsToggle label="半透明侧栏" checked={Boolean(appearance.translucentSidebar)} onCheckedChange={translucentSidebar => onCommit({ translucentSidebar })} /></Row>
       <Row title="对比度"><div className="flex w-[184px] items-center gap-3"><Slider aria-label="对比度" min={0} max={100} step={1} value={[profile.contrast]} onValueChange={([contrast]) => updateTypography({ contrast }, true)} onValueCommit={([contrast]) => updateTypography({ contrast })} /><span className="w-6 text-right text-xs tabular-nums">{profile.contrast}</span></div></Row>
       <Row title="差异标记" description="用颜色、+ / − 符号或两者标记改动。"><select aria-label="差异标记" className={selectClass} value={appearance.diffMarkers} onChange={event => onCommit({ diffMarkers: event.target.value as Appearance['diffMarkers'] })}><option value="colors">颜色</option><option value="markers">+ / − 符号</option><option value="both">颜色与符号</option></select></Row>
-      <Row title="使用手形光标" description="悬停在可操作元素上时显示手形光标。"><Toggle label="使用手形光标" checked={Boolean(appearance.pointerCursors)} onChange={pointerCursors => onCommit({ pointerCursors })} /></Row>
+      <Row title="使用手形光标" description="悬停在可操作元素上时显示手形光标。"><SettingsToggle label="使用手形光标" checked={Boolean(appearance.pointerCursors)} onCheckedChange={pointerCursors => onCommit({ pointerCursors })} /></Row>
       {mac && <Row title="Dock 图标"><div role="radiogroup" aria-label="Dock 图标" className="flex gap-2">{([['default', '彩色', 'icon.png'], ['graphite', '石墨', 'icon-graphite.png'], ['inverted', '反色', 'icon-inverted.png']] as const).map(([id, label, filename]) => <button role="radio" aria-label={label} aria-checked={appearance.dockIcon === id} tabIndex={appearance.dockIcon === id ? 0 : -1} onKeyDown={radioKey} key={id} onClick={() => onCommit({ dockIcon: id })} className={cn('rounded-lg p-1.5', appearance.dockIcon === id && 'ring-1 ring-foreground/40 bg-muted')}><img alt="" src={`./build/${filename}`} className="h-12 w-12" /><span className="mt-1 block text-[10px]">{label}</span></button>)}</div></Row>}
     </div></section>
   </div>;

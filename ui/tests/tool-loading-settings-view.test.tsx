@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { AppToolSettingsTable, SettingsView, ToolLoadingSettingsTable } from '../src/renderer-react/components/settings-view';
+import { AppToolSettingsList, SettingsView, ToolLoadingSettingsList } from '../src/renderer-react/components/settings-view';
 import { DEFAULT_MOSS_TOOL_LOADING } from '../src/tool-loading-settings.mjs';
 import { normalizeDesktopSettings } from '../src/desktop-settings.mjs';
 import type { DesktopSettings, StoredApp } from '../src/renderer-react/types';
@@ -29,27 +29,25 @@ test('conversation settings show a single context limit alongside thinking mode'
   const html = render(settings);
   const conversation = html.match(/<section[^>]+id="conversation"[^>]*>(.*?)<\/section>/)?.[1];
   expect(conversation).toContain('aria-label="思考模式"');
-  expect(conversation).toMatch(/aria-label="上下文上限"[^>]*><option value="200000">200k<\/option><option value="500000">500k<\/option><option value="800000" selected="">800k<\/option><option value="1000000">1M<\/option>/);
+  expect(conversation).toMatch(/aria-label="上下文上限"[^>]*><option value="200000">200k<\/option><option value="400000">400k<\/option><option value="600000">600k<\/option><option value="800000" selected="">800k<\/option><option value="1000000">1M<\/option>/);
   expect(html.match(/aria-label="上下文上限"/g)).toHaveLength(1);
   expect(render(normalizeDesktopSettings({ model: 'self-hosted' }) as DesktopSettings))
-    .toMatch(/aria-label="上下文上限"[^>]*><option value="200000" selected="">200k<\/option>/);
+    .toMatch(/aria-label="上下文上限"[^>]*><option value="200000">200k<\/option><option value="400000" selected="">400k<\/option>/);
 });
 
 test('tool loading settings renders grouped resident and deferred radio choices', () => {
   const html = renderToStaticMarkup(
-    <ToolLoadingSettingsTable
+    <ToolLoadingSettingsList
       value={{ ...DEFAULT_MOSS_TOOL_LOADING, connector_cli_setup: 'always' }}
       onChange={() => {}}
       featureEnabled={{ computerUse: true }}
     />,
   );
 
-  expect(html).toContain('工具');
-  expect(html).toContain('分组');
-  expect(html).toContain('简短说明');
+  expect(html).toContain('moss_browser_open 加载方式');
+  expect(html).toContain('安装并认证连接器 CLI');
   expect(html).toContain('常驻');
   expect(html).toContain('按需');
-  expect(html).toContain('关闭');
   expect(html).toContain('浏览器');
   expect(html).not.toContain('App 管理');
   expect(html).not.toContain('moss_self_test');
@@ -63,11 +61,9 @@ test('tool loading settings renders grouped resident and deferred radio choices'
   for (const name of ['browser_snapshot', 'browser_click', 'browser_type', 'browser_press', 'browser_scroll', 'browser_wait', 'browser_reload']) {
     expect(html).not.toContain(name);
   }
-  expect(html).toContain('rowSpan="1"');
-  expect(html).toContain('rowSpan="2"');
   expect(html.match(/>内置浏览器</g)).toHaveLength(1);
   expect(html.match(/>App 管理</g)).toBeNull();
-  expect(html.match(/type="radio"/g)).toHaveLength(15);
+  expect(html.match(/type="radio"/g)).toHaveLength(10);
   expect(html).toMatch(/aria-label="connector_cli_setup 常驻"[^>]*checked=""[^>]*value="always"/);
   expect(html).toMatch(/aria-label="image_gen 常驻"[^>]*checked=""[^>]*value="always"/);
 });
@@ -91,10 +87,10 @@ const toolApps = [
 ] as StoredApp[];
 
 test('App tool groups hide disabled Apps and retain ungranted tools, without per-tool controls or UI-only actions', () => {
-  const html = renderToStaticMarkup(<AppToolSettingsTable apps={toolApps} />);
-  const groups = html.match(/<tbody[\s\S]*?<\/tbody>/g)!;
+  const html = renderToStaticMarkup(<AppToolSettingsList apps={toolApps} />);
+  const groups = html.match(/<section[\s\S]*?<\/section>/g)!;
   expect(groups).toHaveLength(1);
-  expect(groups[0]).toContain('rowSpan="2"');
+  expect(groups[0].match(/<li\b/g)).toHaveLength(2);
   expect(groups[0]).toContain('应用目录');
   expect(groups[0]).toContain('example.catalog');
   expect(groups[0]).toContain('查找目录中的条目');
@@ -107,7 +103,7 @@ test('App tool groups hide disabled Apps and retain ungranted tools, without per
   expect(html).not.toMatch(/<(input|button|select)\b/);
   expect(html).not.toContain('HTTP 调试');
   expect(html).not.toContain('request.send');
-  const empty = renderToStaticMarkup(<AppToolSettingsTable apps={toolApps.slice(1)} />);
+  const empty = renderToStaticMarkup(<AppToolSettingsList apps={toolApps.slice(1)} />);
   expect(empty).toContain('已启用的 App 暂未提供 AI 工具');
 });
 
@@ -144,7 +140,7 @@ test('Settings shows dynamically discovered MCP tools alongside static tools, in
   const service = { appId: 'moss.mcp', instanceId: 'mcp-default', name: 'playwright-cdp', runtimeName: 'playwright-cdp', revision: 'v1', status: 'connected' as const,
     tools: [{ name: 'browser_click', description: 'Click an element', disabled: false }, { name: 'browser_close', description: 'Close browser', disabled: true }] }
   const app = { id: 'moss.mcp', name: 'moss.mcp', displayName: 'MCP', enabled: true, agentTools: [], mcpServices: [service] } as StoredApp
-  const html = renderToStaticMarkup(<AppToolSettingsTable apps={[...toolApps, app]} />)
+  const html = renderToStaticMarkup(<AppToolSettingsList apps={[...toolApps, app]} />)
   expect(html).toContain('playwright-cdp')
   expect(html).toContain('browser_click')
   expect(html).toContain('browser_close')
@@ -152,14 +148,14 @@ test('Settings shows dynamically discovered MCP tools alongside static tools, in
   expect(html).toContain('可用')
   expect(html).toContain('查询目录')
   expect(html).not.toContain('暂未提供 AI 工具')
-  const disabled = renderToStaticMarkup(<AppToolSettingsTable apps={[{ ...app, enabled: false }]} />)
+  const disabled = renderToStaticMarkup(<AppToolSettingsList apps={[{ ...app, enabled: false }]} />)
   expect(disabled).toContain('已启用的 App 暂未提供 AI 工具')
   expect(disabled).not.toContain('playwright-cdp')
   expect(disabled).not.toContain('browser_click')
   expect(disabled).not.toContain('browser_close')
   expect(disabled).not.toContain('App 已停用')
   for (const [status, label] of [['unchecked', '正在加载工具'], ['disabled', '服务已停用'], ['unauthorized', '未授权'], ['needs-auth', '需要授权'], ['failed', '连接失败']] as const) {
-    const pending = renderToStaticMarkup(<AppToolSettingsTable apps={[{ ...app, mcpServices: [{ ...service, status, tools: [] }] }]} />)
+    const pending = renderToStaticMarkup(<AppToolSettingsList apps={[{ ...app, mcpServices: [{ ...service, status, tools: [] }] }]} />)
     expect(pending).toContain('playwright-cdp')
     expect(pending).toContain(label)
     expect(pending).not.toContain('暂未提供 AI 工具')

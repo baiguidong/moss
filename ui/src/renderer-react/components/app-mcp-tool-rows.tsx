@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { AppMcpServiceTools, StoredApp } from '../types';
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
-import { ToolDescription } from '@/components/tool-description';
+import { AppToolSettingsRow, appToolLoadingLabel } from './app-tool-settings-row';
 import { hasMcpCatalog } from '@/lib/app-capabilities';
 import { normalizeAppToolName } from '../../../../packages/app-sdk/src/tool-names.mjs';
 
@@ -37,35 +37,40 @@ export function AppMcpToolRows({ app, service, onDiscovered }: { app: StoredApp;
   const available = ['unchecked', 'authorized', 'connected', 'failed', 'needs-auth'].includes(current.status);
   const label = !app.enabled ? 'App 已停用' : !available ? statusLabels[current.status] : loading ? '正在加载工具…' : error ? '加载失败' : current.catalogStale ? '目录待刷新' : statusLabels[current.status];
   const tools = current.tools.map(tool => ({ ...tool, name: normalizeAppToolName(tool.name, app.id || app.name) }));
-  const serviceHeader = <th scope="rowgroup" rowSpan={Math.max(tools.length, 1)} className="border-r border-sidebar-border bg-sidebar/45 px-4 py-3 text-center align-middle text-xs font-normal">
-    <span className="block break-words font-semibold text-foreground">{app.displayName || app.title || app.name} · MCP</span>
-    <code className="mt-1 block break-all text-[11px] text-muted-foreground">{app.id || app.name}.{name}</code>
-    <div className="mt-2 text-muted-foreground">
-      <span>{current.truncated ? `仅展示前 ${tools.length} 个工具` : !hasMcpCatalog(current) ? '首次连接后显示清单' : `${tools.length} 个工具`}</span>
-      <span aria-hidden="true"> · </span><span role="status">{label}</span>
-    </div>
-    {current.catalogSource === 'cache' && current.checkedAt != null && <span className="mt-1 block text-muted-foreground">上次获取：{new Date(current.checkedAt).toLocaleString()}</span>}
-    {available && app.enabled && <button type="button" disabled={loading} className="mt-2 text-primary disabled:opacity-50" onClick={() => void load()} aria-label={`重新加载 ${name} 工具`}>{loading ? '正在加载' : '重新加载工具'}</button>}
-    {tools.length > 0 && (error || current.error) && <p role="alert" className="mt-2 break-words text-muted-foreground">{error || current.error}</p>}
-  </th>;
-  if (!tools.length) return <tbody className="border-b border-sidebar-border last:border-b-0"><tr className="border-t border-sidebar-border first:border-t-0">
-    {serviceHeader}
-    <td colSpan={4} className="px-4 py-5 text-xs text-muted-foreground">
-      {error || current.error ? <p role="alert">{error || current.error}</p>
-        : loading && available ? '连接后会自动展示可用工具。'
-          : current.status === 'connected' ? '服务已连接，目前没有提供工具。'
-            : ['needs-auth', 'unauthorized', 'credentials-missing'].includes(current.status) ? '请在 App 中完成授权或补充连接凭据。'
-              : current.catalogSource === 'cache' ? '上次连接时未提供工具；使用时会更新，也可手动刷新。'
-              : label}
-    </td>
-  </tr></tbody>;
-  return <tbody className="border-b border-sidebar-border last:border-b-0">{tools.map((tool, index) => <tr key={tool.name} className="border-t border-sidebar-border first:border-t-0">
-    {index === 0 && serviceHeader}
-    <td className="break-all px-4 py-3 text-xs font-medium">{tool.name}</td>
-    <td className="break-words px-4 py-3 text-xs leading-5 text-muted-foreground">
-      <ToolDescription description={tool.description || '此工具未提供描述。'} toolName={tool.name} />
-    </td>
-    <td className="px-3 py-3 text-xs text-muted-foreground">{app.toolScope === 'global' ? app.toolLoading === 'always' ? '全局常驻' : '全局按需' : '指定 · 选择后常驻'}</td>
-    <td className="px-3 py-3 text-xs text-muted-foreground">{current.status !== 'connected' || !app.enabled || current.catalogStale ? label : tool.disabled ? '已排除' : '可用'}</td>
-  </tr>)}</tbody>;
+  const emptyMessage = loading && available ? '连接后会自动展示可用工具。'
+    : current.status === 'connected' ? '服务已连接，目前没有提供工具。'
+      : ['needs-auth', 'unauthorized', 'credentials-missing'].includes(current.status) ? '请在 App 中完成授权或补充连接凭据。'
+        : current.catalogSource === 'cache' ? '上次连接时未提供工具。使用时会更新，也可手动刷新。' : null;
+  return (
+    <section>
+      <div className="flex flex-wrap items-start justify-between gap-2 bg-muted/35 px-4 py-2 text-xs [overflow-wrap:anywhere]">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h4 className="min-w-0 font-semibold text-foreground">{app.displayName || app.title || app.name} · MCP</h4>
+            <code className="min-w-0 text-muted-foreground">{app.id || app.name}.{name}</code>
+          </div>
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground">
+            <span>{current.truncated ? `仅展示前 ${tools.length} 个工具` : !hasMcpCatalog(current) ? '首次连接后显示清单' : `${tools.length} 个工具`}</span>
+            <span role="status">{label}</span>
+            {current.catalogSource === 'cache' && current.checkedAt != null && <span>上次获取：{new Date(current.checkedAt).toLocaleString()}</span>}
+          </div>
+        </div>
+        {available && app.enabled && <button type="button" disabled={loading} className="shrink-0 text-primary hover:underline disabled:opacity-50" onClick={() => void load()} aria-label={`重新加载 ${name} 工具`}>{loading ? '正在加载' : '重新加载工具'}</button>}
+      </div>
+      {(error || current.error) && <p role="alert" className="px-4 py-3 text-xs text-muted-foreground [overflow-wrap:anywhere]">{error || current.error}</p>}
+      {tools.length > 0 ? (
+        <ul className="divide-y divide-border">
+          {tools.map(tool => (
+            <AppToolSettingsRow
+              key={tool.name}
+              title={tool.name}
+              description={tool.description || '此工具未提供描述。'}
+              loading={appToolLoadingLabel(app)}
+              status={current.status !== 'connected' || !app.enabled || current.catalogStale ? label : tool.disabled ? '已排除' : '可用'}
+            />
+          ))}
+        </ul>
+      ) : !error && !current.error && emptyMessage && <p className="px-4 py-3 text-xs text-muted-foreground">{emptyMessage}</p>}
+    </section>
+  );
 }
