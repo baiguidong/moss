@@ -46,6 +46,7 @@ import { Readable } from 'node:stream'
 import { setTimeout as delay } from 'node:timers/promises'
 import { utf8Prefix } from './boundedToolOutput.js'
 import { formatFileSize } from './format.js'
+import { toError } from './errors.js'
 
 const FAST_PATH_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
 
@@ -453,6 +454,23 @@ async function* readPipe(path: string, onStat: (mtime: number) => void, signal?:
   }
 }
 
+// An exception in an event listener escapes the read promise. Destroying
+// the stream also routes decoder and join failures to its error listener.
+function guardReadHandler<Args extends unknown[]>(
+  handler: (this: StreamState, ...args: Args) => void,
+) {
+  return function (this: StreamState, ...args: Args): void {
+    try {
+      handler.apply(this, args)
+    } catch (error) {
+      this.stream.destroy(toError(error))
+    }
+  }
+}
+
+const guardedData = guardReadHandler(streamOnData)
+const guardedEnd = guardReadHandler(streamOnEnd)
+
 function readFileInRangeStreaming(
   filePath: string,
   offset: number,
@@ -495,8 +513,8 @@ function readFileInRangeStreaming(
     })
 
     state.stream.once('open', streamOnOpen.bind(state))
-    state.stream.on('data', streamOnData.bind(state))
-    state.stream.once('end', streamOnEnd.bind(state))
+    state.stream.on('data', guardedData.bind(state))
+    state.stream.once('end', guardedEnd.bind(state))
     state.stream.once('error', reject)
   })
 }
