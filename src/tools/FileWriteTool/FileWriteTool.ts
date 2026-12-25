@@ -1,6 +1,7 @@
 import { basename, dirname } from 'path'
 import { logEvent } from 'src/services/analytics/index.js'
 import { z } from 'zod/v4'
+import { isAutoMemPath } from '../../memdir/paths.js'
 import { withAutoMemoryWriteLock } from '../../memdir/writeQueue.js'
 import { diagnosticTracker } from '../../services/diagnosticTracking.js'
 import { clearDeliveredDiagnosticsForFile } from '../../services/lsp/LSPDiagnosticRegistry.js'
@@ -49,6 +50,21 @@ import {
 const MAX_PREVIOUS_CONTENT_FOR_DIFF = 10 * 1024 * 1024
 const START_ONLY_ERROR =
   'Nothing was written. Write could overwrite text you have not seen. Read the whole file in one call without offset or limit. If only a page is returned, retry Read with allow_large: true. If you cannot read it all, use Edit.'
+
+function quoteMemoryDescription(content: string): string {
+  const header = /^(\uFEFF?---\r?\n)([\s\S]*?)\r?\n---(?=\r?\n|$)/.exec(content)
+  if (!header) return content
+  const field = /^(description:[ \t]+)([^\r\n]+)$/m.exec(header[2]!)
+  if (!field) return content
+  const value = field[2]!.trim()
+  // YAML drops an unquoted inline # and everything after it. Leave structured
+  // values and indented continuations untouched.
+  if (!value.includes('#') || /^["'|>!&*\[{]/.test(value)) return content
+  const tail = header[2]!.slice(field.index + field[0].length)
+  if (/^\r?\n[ \t]/.test(tail)) return content
+  const start = header[1]!.length + field.index + field[1]!.length
+  return content.slice(0, start) + JSON.stringify(value) + content.slice(start + field[2]!.length)
+}
 
 const inputSchema = lazySchema(() =>
   z.strictObject({
@@ -236,6 +252,9 @@ export const FileWriteTool = buildTool({
   ) {
     const fullFilePath = expandPath(file_path)
     const dir = dirname(fullFilePath)
+    if (fullFilePath.endsWith('.md') && isAutoMemPath(fullFilePath)) {
+      content = quoteMemoryDescription(content)
+    }
 
     // Discover skills from this file's path (fire-and-forget, non-blocking)
     const cwd = getCwd()

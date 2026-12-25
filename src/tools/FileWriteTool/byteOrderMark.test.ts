@@ -7,6 +7,30 @@ import { createAssistantMessage } from '../../utils/messages.js'
 import { getFileModificationTime } from '../../utils/file.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { FileWriteTool } from './FileWriteTool.js'
+import { parseFrontmatter } from '../../utils/frontmatterParser.js'
+import { getAutoMemPath } from '../../memdir/paths.js'
+
+test('memory descriptions keep inline hashes without changing the body or line endings', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-memory-write-'))
+  const old = process.env.CLAUDE_COWORK_MEMORY_PATH_OVERRIDE
+  try {
+    process.env.CLAUDE_COWORK_MEMORY_PATH_OVERRIDE = root
+    getAutoMemPath.cache.clear?.()
+    const file = join(root, 'issue.md')
+    const content = '---\r\n# description: Issue #42 summary\r\ndescription: Issue #42 summary\r\n---\r\nBody #42\r\n'
+    const context = { readFileState: new Map() } as unknown as ToolUseContext
+    await FileWriteTool.call({ file_path: file, content }, context, hasPermissionsToUseTool, createAssistantMessage({ content: 'write' }))
+    const saved = await readFile(file, 'utf8')
+    expect(parseFrontmatter(saved).frontmatter.description).toBe('Issue #42 summary')
+    expect(saved).toBe(content.replace('\ndescription: Issue #42 summary', '\ndescription: "Issue #42 summary"'))
+    expect(context.readFileState.get(file)?.content).toBe(saved)
+  } finally {
+    if (old === undefined) delete process.env.CLAUDE_COWORK_MEMORY_PATH_OVERRIDE
+    else process.env.CLAUDE_COWORK_MEMORY_PATH_OVERRIDE = old
+    getAutoMemPath.cache.clear?.()
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('whole-file replacement preserves the original BOM once, unless the replacement is empty', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-write-bom-'))
