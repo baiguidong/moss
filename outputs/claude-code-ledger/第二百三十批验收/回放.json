@@ -1,0 +1,4607 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "c9aa9794f",
+    "cdb60be50",
+    "38fe206f0",
+    "41578dcbc"
+  ],
+  "signalUp": {
+    "evidence_id": "ev_3faf71c3d8bb4f8e79d0954d515fe164ca0904d6aed0033e8d28bc1ac883044d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "term",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "int",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          }
+        ]
+      }
+    ]
+  },
+  "signalOld": {
+    "evidence_id": "ev_fcbb0b3eee4aef503c3348169c97cc406b36ab4cab28931a2b50ff55980486e8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "term",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "int",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": true,
+            "wrote": true
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          }
+        ]
+      }
+    ]
+  },
+  "signalNew": {
+    "evidence_id": "ev_8c5b6006d3ddbe5c2a9d0e0e137152a7f0e7d76288dd8484146e7b088bfce57a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "term",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "int",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": false
+          }
+        ],
+        "sent": true
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "proc": "parent",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          },
+          {
+            "proc": "leaf",
+            "started": true,
+            "alive": false,
+            "wrote": true
+          }
+        ]
+      }
+    ]
+  },
+  "retryUp": {
+    "evidence_id": "ev_b9ac49131e7e2b0a9b9b7c6616bb2f17beebdcf7e1c2289ea75f6d8bca87d5a4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "skip",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "newuuid",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "retryOld": {
+    "evidence_id": "ev_618847c43da10ccc5c9c4f66516551cdaf72881a7660ccdf4f4db67c604798b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "skip",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "newuuid",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "retryNew": {
+    "evidence_id": "ev_10f5be70b1546502d4a5cbeb2891d3ee7ca0ac0fc4798dd79325034b119c8064",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "skip",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "newuuid",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "twiceUp": {
+    "evidence_id": "ev_fd75328f0fa4065c9d68e5a9a155b10c6f5181589d7a562cdd795edb0948ce22",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "dupe",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "auto",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "twiceOld": {
+    "evidence_id": "ev_0e2394e73fa1b95d6e2e28f7a049c68a27c7f5cca40c0ff93513d341b82b270e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "dupe",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "auto",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "twiceNew": {
+    "evidence_id": "ev_e86baec46f550cfb39adf449656a3d07c69433af131f1a28eec5d64ea2cc7c5d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "dupe",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"No response requested.\"}]",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      },
+      {
+        "key": "auto",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 1,
+            "counts": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": 2,
+            "counts": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "FIRST230",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE230",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "END230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\""
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 1,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          },
+          {
+            "phase": 2,
+            "content": [
+              "\"START221\"",
+              "[{\"type\":\"text\",\"text\":\"FIRST230\"}]",
+              "\"SECOND230\"",
+              "[{\"type\":\"text\",\"text\":\"DONE230\"}]",
+              "\"NEXT221\"",
+              "[{\"type\":\"text\",\"text\":\"END230\"}]"
+            ],
+            "repeats": 1,
+            "dupes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "limitsUp": {
+    "evidence_id": "ev_0e9f3fec0065ca59e976fd229de652421c75129769406eecc0d9cdddff063bc2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "limit",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "prompt_snapshot"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "prompt_snapshot",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "crash",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "user",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": true
+          }
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      }
+    ]
+  },
+  "limitsOld": {
+    "evidence_id": "ev_4f58d644ab9219fcf823db229dbb68b01c2ef0a168c53e544107dea81334f680",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "limit",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "user",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": true
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "crash",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "user",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": true
+          }
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "user",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitsFinal": {
+    "evidence_id": "ev_d70cfb97a49ecd1c313ace49e159192bb87cf0aaa02a46d3a73a4d317d62dc35",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "limit",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "crash",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": false,
+            "result": true
+          },
+          {
+            "phase": 1,
+            "continuation": true,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "user",
+              "assistant",
+              "user",
+              "assistant"
+            ],
+            "continuation": true
+          }
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      }
+    ]
+  },
+  "deleteUp": {
+    "evidence_id": "ev_f188195c3b1b2c53e56a811e2e6fb7ad19ee7ce16910d1b769ccb98a5958ea19",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "idle",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "term",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 143,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "replace",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "test-replacement",
+              "last-prompt",
+              "atis-latch",
+              "api-request-route",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "keep",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "api-request-route",
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "attachment",
+              "attachment",
+              "attachment",
+              "atis-latch",
+              "attachment",
+              "attachment",
+              "attachment",
+              "attachment",
+              "api-request-shape",
+              "api-request-blob",
+              "api-request-blob",
+              "api-request",
+              "assistant",
+              "attachment",
+              "last-prompt",
+              "atis-latch",
+              "api-request-route",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      }
+    ]
+  },
+  "deleteOld": {
+    "evidence_id": "ev_0c47f4c11b8a4abd841f03d1571ef7cba9635b0320e6014a79229888827e8bd4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "idle",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "term",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "replace",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "test-replacement",
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "keep",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "attachment",
+              "assistant",
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      }
+    ]
+  },
+  "deleteNew": {
+    "evidence_id": "ev_80ad8f475bf4144c03554900a9afb2f609db3e4a4e9f23925d4da9b6c8b70418",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "idle",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "term",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "replace",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "test-replacement",
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      },
+      {
+        "key": "keep",
+        "events": [
+          {
+            "phase": 0,
+            "counts": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "FIRST230",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "types": [
+              "queue-operation",
+              "queue-operation",
+              "user",
+              "attachment",
+              "assistant",
+              "last-prompt",
+              "cost-state"
+            ],
+            "prompt": true
+          }
+        ],
+        "before": {
+          "stored": true,
+          "answered": true
+        }
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "max",
+      "events": [
+        {
+          "phase": 0,
+          "continuation": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 1,
+          "continuation": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "capped": true
+        }
+      ],
+      "firstVisible": true,
+      "limitVisible": null
+    }
+  ]
+}
