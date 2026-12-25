@@ -29,19 +29,29 @@ export function toInternalMessages(
 ): Message[] {
   return messages.flatMap(message => {
     switch (message.type) {
-      case 'assistant':
+      case 'assistant': {
+        // Stream clients can omit both the transcript key and the response
+        // ID used to group content blocks. Missing keys must not be shared.
+        const response = message.message
+        const content = typeof response.content === 'string'
+          ? assistantTextBlocks(response.content)
+          : response.content
+        const id = typeof response.id === 'string' && response.id.trim()
+          ? response.id
+          : randomUUID()
         return [
           {
             type: 'assistant',
             ...toolSourceMetadata(message),
-            message: typeof message.message.content === 'string'
-              ? { ...message.message, content: assistantTextBlocks(message.message.content) }
-              : message.message,
-            uuid: message.uuid,
+            message: id === response.id && content === response.content
+              ? response
+              : { ...response, id, content },
+            uuid: message.uuid || randomUUID(),
             requestId: undefined,
             timestamp: new Date().toISOString(),
           } as Message,
         ]
+      }
       case 'user':
         return [
           {

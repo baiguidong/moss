@@ -23,6 +23,32 @@ test('stream-json history accepts assistant text and preserves existing blocks',
   }
 })
 
+test('stream-json assigns distinct transcript and response IDs to injected tool calls', () => {
+  const sdk = toSDKMessages([createAssistantMessage({ content: 'previous answer' })])[0]
+  if (sdk?.type !== 'assistant') throw new Error('Expected an SDK assistant message')
+  const calls = ['first', 'second'].map(id => ({
+    ...sdk,
+    uuid: undefined,
+    message: {
+      ...sdk.message,
+      id: undefined,
+      content: [{ type: 'tool_use', name: 'Read', id, input: { file_path: id } }],
+    },
+  }))
+  const imported = toInternalMessages(calls as unknown as typeof sdk[])
+  expect(imported).toHaveLength(2)
+  for (const [index, message] of imported.entries()) {
+    if (message.type !== 'assistant') throw new Error('Expected an assistant message')
+    expect(message.uuid).toBeTruthy()
+    expect(message.message.id).toBeTruthy()
+    expect(message.message.content).toEqual(calls[index]?.message.content)
+    expect(calls[index]?.message.id).toBeUndefined()
+    expect(calls[index]?.uuid).toBeUndefined()
+  }
+  expect(new Set(imported.map(m => m.uuid)).size).toBe(2)
+  expect(new Set(imported.map(m => m.type === 'assistant' && m.message.id)).size).toBe(2)
+})
+
 test('history drops standalone placeholders and retains siblings of a substantive response', () => {
   const placeholder = createAssistantMessage({ content: '' })
   const removedText = createAssistantMessage({ content: ' [Empty text removed] ' })
