@@ -144,6 +144,22 @@ test('unchanged files, whole-file mentions and edits without a mention', async (
   expect(await getChangedFiles(context)).toMatchObject([{ type: 'edited_text_file', snippet: expect.stringContaining('another owner') }])
 })
 
+test('mentions after a partial read attach the requested lines or the full file', async () => {
+  expect((await mention(2, 1))?.type).toBe('file')
+  expect(await mention(2, 1)).toMatchObject({ type: 'file', content: { file: { content: 'two' } } })
+  expect(await mention(3, 1)).toMatchObject({ type: 'file', content: { file: { content: 'three' } } })
+  expect(await mention()).toMatchObject({ type: 'file', content: { file: { content: initial } } })
+  expect((await mention())?.type).toBe('already_read_file')
+})
+
+test('only a range reaching EOF before its limit can suppress another mention', async () => {
+  for (const limit of [5, 6, 7]) {
+    context.readFileState.clear()
+    expect((await mention(1, limit))?.type).toBe('file')
+    expect((await mention())?.type).toBe(limit > 6 ? 'already_read_file' : 'file')
+  }
+})
+
 test('a first ranged mention discloses only the selection', async () => {
   expect(await mention(2, 1)).toMatchObject({ type: 'file', content: { file: { content: 'two' } } })
   await save(initial.replace('old owner', 'private edit'))

@@ -14,6 +14,15 @@ export type FileState = {
   isPartialView?: boolean
 }
 
+export function hasCompleteFileContent(read: FileState): boolean {
+  if (read.isPartialView || read.contentNotInModelContext || (read.offset ?? 1) > 1) {
+    return false
+  }
+  // Returning fewer lines than requested confirms that we reached EOF.
+  return read.limit === undefined ||
+    (read.content !== '' && read.content.split('\n').length < read.limit)
+}
+
 // Default max entries for read file state caches
 export const READ_FILE_STATE_CACHE_SIZE = 100
 
@@ -43,12 +52,7 @@ export class FileStateCache {
   holdsOnlyStartOf(key: string): boolean {
     if (!this.startOnly.has(normalize(key))) return false
     const read = this.get(key)
-    if (!read || read.isPartialView || read.contentNotInModelContext || (read.offset ?? 1) > 1) {
-      return true
-    }
-    if (read.limit === undefined) return false
-    // A range ending before the requested limit reached EOF.
-    return !read.content || read.content.split('\n').length >= read.limit
+    return !read || !hasCompleteFileContent(read)
   }
 
   constructor(maxEntries: number, maxSizeBytes: number) {

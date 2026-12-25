@@ -100,7 +100,7 @@ import {
   FILE_READ_TOOL_NAME,
 } from 'src/tools/FileReadTool/prompt.js'
 import { getDefaultFileReadingLimits } from 'src/tools/FileReadTool/limits.js'
-import { cacheKeys, createFileStateCacheWithSizeLimit } from './fileStateCache.js'
+import { cacheKeys, createFileStateCacheWithSizeLimit, hasCompleteFileContent } from './fileStateCache.js'
 import { createAbortController } from './abortController.js'
 import { getFileModificationTimeAsync } from './file.js'
 import type { AgentDefinition } from '../tools/AgentTool/loadAgentsDir.js'
@@ -2546,7 +2546,7 @@ export async function generateFileAttachment(
 
   // Check if file is already in context with latest version
   const existingFileState = toolUseContext.readFileState.get(filename)
-  if (existingFileState && mode === 'at-mention') {
+  if (existingFileState && mode === 'at-mention' && hasCompleteFileContent(existingFileState)) {
     try {
       // Check if the file has been modified since we last read it
       const mtimeMs = await getFileModificationTimeAsync(filename)
