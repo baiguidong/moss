@@ -9,7 +9,12 @@ import {
 } from '../../utils/bash/commands.js'
 import { tryParseShellCommand } from '../../utils/bash/shellQuote.js'
 import { getDirectoryForPath } from '../../utils/path.js'
-import { allWorkingDirectories } from '../../utils/permissions/filesystem.js'
+import { getPathsForPermissionCheck } from '../../utils/fsOperations.js'
+import {
+  allWorkingDirectories,
+  matchingRuleForInput,
+  pathInAllowedWorkingPath,
+} from '../../utils/permissions/filesystem.js'
 import type { PermissionResult } from '../../utils/permissions/PermissionResult.js'
 import { createReadRuleSuggestion } from '../../utils/permissions/PermissionUpdate.js'
 import type { PermissionUpdate } from '../../utils/permissions/PermissionUpdateSchema.js'
@@ -17,9 +22,12 @@ import {
   expandTilde,
   type FileOperationType,
   formatDirectoryList,
+  getGlobBaseDirectory,
   isDangerousRemovalPath,
   validatePath,
 } from '../../utils/permissions/pathValidation.js'
+import { getEnabledSettingSources } from '../../utils/settings/constants.js'
+import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
 import { stripSafeWrappers } from './bashPermissions.js'
 import { sedCommandIsAllowedByAllowlist } from './sedValidation.js'
@@ -598,6 +606,53 @@ const COMMAND_VALIDATOR: Partial<
 > = {
   mv: (args: string[]) => !args.some(arg => arg?.startsWith('-')),
   cp: (args: string[]) => !args.some(arg => arg?.startsWith('-')),
+}
+
+// The shell expands patterns even where the command expects an option value.
+// Check hard read boundaries only. This never grants permission to run a glob.
+export function checkReadGlobRestrictions(
+  commands: SimpleCommand[],
+  cwd: string,
+  context: ToolPermissionContext,
+): PermissionResult | undefined {
+  const bases = new Set<string>()
+  for (const { argv, globArgs } of commands) {
+    if (!globArgs?.length) continue
+    const [command] = stripWrappersFromArgv(argv)
+    if (!command || COMMAND_OPERATION_TYPE[command as PathCommand] !== 'read') {
+      continue
+    }
+    for (const pattern of globArgs) {
+      bases.add(resolve(cwd, getGlobBaseDirectory(expandTilde(pattern))))
+    }
+  }
+  if (!bases.size) return
+  const blockOutside = getEnabledSettingSources().some(
+    source =>
+      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
+  )
+  for (const base of bases) {
+    const paths = getPathsForPermissionCheck(base)
+    for (const path of paths) {
+      const rule = matchingRuleForInput(path, context, 'read', 'deny')
+      if (rule) {
+        return {
+          behavior: 'deny',
+          message: 'Read access to the wildcard directory has been denied.',
+          decisionReason: { type: 'rule', rule },
+        }
+      }
+    }
+    if (blockOutside && !pathInAllowedWorkingPath(base, context, paths)) {
+      const reason =
+        'Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting.'
+      return {
+        behavior: 'deny',
+        message: reason,
+        decisionReason: { type: 'other', reason },
+      }
+    }
+  }
 }
 
 function validateCommandPaths(

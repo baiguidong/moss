@@ -56,7 +56,7 @@ import {
   stripSafeHeredocSubstitutions,
 } from './bashSecurity.js'
 import { checkPermissionMode } from './modeValidation.js'
-import { checkPathConstraints } from './pathValidation.js'
+import { checkPathConstraints, checkReadGlobRestrictions } from './pathValidation.js'
 import { checkSedConstraints } from './sedValidation.js'
 import { shouldUseSandbox } from './shouldUseSandbox.js'
 
@@ -1438,6 +1438,25 @@ export async function bashToolHasPermission(
         decisionReason,
         message: createPermissionRequestMessage(BashTool.name, decisionReason),
       }
+    }
+  }
+
+  // Legacy shell-quote loses bracket expressions and escape information.
+  // Use the same word boundaries for read restrictions in both modes.
+  if (/[*?[]/.test(input.command)) {
+    let commands = astCommands
+    if (!commands) {
+      const root = await parseCommandRaw(input.command, true)
+      const parsed = root && parseForSecurityFromAst(input.command, root)
+      if (parsed?.kind === 'simple') commands = parsed.commands
+    }
+    if (commands) {
+      const restriction = checkReadGlobRestrictions(
+        commands,
+        getCwd(),
+        appState.toolPermissionContext,
+      )
+      if (restriction) return restriction
     }
   }
 

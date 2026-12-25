@@ -32,6 +32,8 @@ export type Redirect = {
 export type SimpleCommand = {
   /** argv[0] is the command name, rest are arguments with quotes already resolved */
   argv: string[]
+  /** Arguments subject to pathname expansion, before option parsing. */
+  globArgs?: string[]
   /** Leading VAR=val assignments */
   envVars: { name: string; value: string }[]
   /** Output/input redirects */
@@ -1242,6 +1244,7 @@ function walkCommand(
   varScope: Map<string, string>,
 ): ParseForSecurityResult {
   const argv: string[] = []
+  const globArgs: string[] = []
   const envVars: { name: string; value: string }[] = []
   const redirects: Redirect[] = [...extraRedirects]
 
@@ -1277,6 +1280,7 @@ function walkCommand(
       case 'arithmetic_expansion': {
         const arg = walkArgument(child, innerCommands, varScope)
         if (typeof arg !== 'string') return arg
+        if (hasPathnameExpansion(child)) globArgs.push(arg)
         argv.push(arg)
         break
       }
@@ -1359,8 +1363,23 @@ function walkCommand(
       : node.text
   return {
     kind: 'simple',
-    commands: [{ argv, envVars, redirects, text }],
+    commands: [
+      { argv, envVars, redirects, text, ...(globArgs.length > 0 && { globArgs }) },
+    ],
   }
+}
+
+function hasPathnameExpansion(node: Node): boolean {
+  if (node.type === 'concatenation') {
+    return node.children.some(hasPathnameExpansion)
+  }
+  if (node.type !== 'word') return false
+  for (let i = 0; i < node.text.length; i++) {
+    const c = node.text[i]
+    if (c === '\\') i++
+    else if (c === '*' || c === '?' || c === '[') return true
+  }
+  return false
 }
 
 /**

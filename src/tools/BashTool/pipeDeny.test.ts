@@ -1,5 +1,12 @@
 import { expect, test } from 'bun:test'
+import { mkdtemp, rm, writeFile } from 'fs/promises'
+import { tmpdir } from 'os'
+import { join } from 'path'
+import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
+import { resetCurrentSessionSettingsCache } from '../../utils/settings/settingsCache.js'
 import { checkCommandOperatorPermissions } from './bashCommandHelpers.js'
+import { bashToolHasPermission } from './bashPermissions.js'
+import { checkReadGlobRestrictions } from './pathValidation.js'
 
 const checkers = {
   isNormalizedCdCommand: (cmd: string) => cmd.startsWith('cd '),
@@ -20,3 +27,85 @@ for (const command of ['cd sub | cd sub | echo ok', 'cd sub | git --version']) {
     expect((await evaluate(false)).behavior).toBe('ask')
   })
 }
+
+async function checkGlobPermission(command: string, rule = 'Read(./rules/**)') {
+  const toolPermissionContext = {
+    ...getEmptyToolPermissionContext(),
+    alwaysDenyRules: { session: [rule] },
+  }
+  return bashToolHasPermission(
+    { command },
+    {
+      getAppState: () => ({ toolPermissionContext }),
+      options: { isNonInteractiveSession: true },
+      abortController: new AbortController(),
+    } as ToolUseContext,
+  )
+}
+
+for (const command of [
+  'find . -name rules/*.txt',
+  'grep -v rules/* example.txt',
+  'grep -e rules/one.t?t example.txt',
+  'rg -g rules/one.[t]xt HELLO example.txt',
+  'grep -f rules/*.missing example.txt',
+  'git grep -e rules/*.txt -- example.txt',
+  'grep -e "rules"/*.txt example.txt',
+  'grep -e rules/*.txt example.txt | wc -l',
+]) {
+  test('Read deny takes precedence over approval for ' + command, async () => {
+    expect(await checkGlobPermission(command)).toMatchObject({
+      behavior: 'deny',
+      decisionReason: { type: 'rule' },
+    })
+  })
+}
+
+test('quoted and escaped patterns stay literal, including beside a separate glob', async () => {
+  for (const pattern of ["'rules/*'", '"rules/?.txt"', 'rules/\\*', 'rules/one.txt']) {
+    expect((await checkGlobPermission('grep -e ' + pattern + ' *.txt')).behavior).not.toBe('deny')
+  }
+})
+
+test('a glob checks its directory without enumerating files or inferring approval', async () => {
+  const input = 'grep -e rules/*.txt example.txt'
+  expect((await checkGlobPermission(input, 'Read(./rules/one.txt)')).behavior).not.toBe('deny')
+  expect((await checkGlobPermission(input, 'Read(./other/**)')).behavior).not.toBe('allow')
+})
+
+test('outside-directory blocking follows current settings and explicit workspace roots', async () => {
+  const original = process.env.MOSS_CONFIG_DIR
+  const dir = await mkdtemp(join(tmpdir(), 'moss-read-glob-'))
+  const workspace = join(dir, 'project')
+  const extra = join(dir, 'extra')
+  const glob = join(extra, '*.txt')
+  const evaluate = (roots: string[]) =>
+    checkReadGlobRestrictions(
+      [{
+        argv: ['find', '.', '-name', glob],
+        globArgs: [glob],
+        envVars: [],
+        redirects: [],
+        text: 'find . -name ' + glob,
+      }],
+      workspace,
+      { ...getEmptyToolPermissionContext(), workingDirectoriesOverride: roots },
+    )
+  try {
+    process.env.MOSS_CONFIG_DIR = dir
+    for (const enabled of [true, false]) {
+      await writeFile(
+        join(dir, 'settings.json'),
+        JSON.stringify({ permissions: { blockReadsOutsideWorkingDirectories: enabled } }),
+      )
+      resetCurrentSessionSettingsCache()
+      expect(evaluate([workspace])?.behavior).toBe(enabled ? 'deny' : undefined)
+      expect(evaluate([workspace, extra])).toBeUndefined()
+    }
+  } finally {
+    if (original === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = original
+    resetCurrentSessionSettingsCache()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
