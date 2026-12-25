@@ -1,6 +1,16 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('sleep with arguments stays in the foreground only when it leads the command', async () => {
+  const { isAutobackgroundingAllowed } = await import('./BashTool.js')
+  for (const command of ['sleep 3', 'sleep 3 && echo done', '  sleep\t2']) {
+    expect(isAutobackgroundingAllowed(command)).toBe(false)
+  }
+  for (const command of ['echo first && sleep 3', "sh -c 'sleep 3'", 'sleeper 1']) {
+    expect(isAutobackgroundingAllowed(command)).toBe(true)
+  }
+})
+
 test('distinguishes a killed process from an ordinary search exit code', () => {
   for (const command of ['grep missing fixture', 'diff a b']) {
     expect(interpretCommandResult(command, 1, '', '', 'SIGKILL')).toEqual({ isError: true })

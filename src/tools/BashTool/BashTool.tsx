@@ -310,12 +310,12 @@ import type { BashProgress } from '../../types/tools.js';
  * @param command The command to check
  * @returns false for commands that should not be auto-backgrounded (like sleep)
  */
-function isAutobackgroundingAllowed(command: string): boolean {
+export function isAutobackgroundingAllowed(command: string): boolean {
   const parts = splitCommand_DEPRECATED(command);
   if (parts.length === 0) return true;
 
-  // Get the first part which should be the base command
-  const baseCommand = parts[0]?.trim();
+  // Each part still includes its arguments, e.g. "sleep 3".
+  const baseCommand = parts[0]?.trim().split(/\s+/, 1)[0];
   if (!baseCommand) return true;
   return !DISALLOWED_AUTO_BACKGROUND_COMMANDS.includes(baseCommand);
 }
