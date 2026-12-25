@@ -1613,11 +1613,14 @@ async function* queryLoop(
       querySource.startsWith('repl_main_thread') || querySource === 'sdk'
     const currentAgentId = toolUseContext.agentId
     const ownerSessionId = getSessionIdContext()
+    const nextTurnCount = turnCount + 1
     const queuedCommandsSnapshot = getCommandsByMaxPriority(
       sleepRan ? 'later' : 'next',
     ).filter(cmd => {
       if (ownerSessionId && cmd.sessionId !== ownerSessionId) return false
       if (isSlashCommand(cmd)) return false
+      // Leave prompts for the outer loop if no next request can consume them.
+      if (cmd.mode === 'prompt' && maxTurns && nextTurnCount > maxTurns) return false
       if (isMainThread) return cmd.agentId === undefined
       // Subagents only drain task-notifications addressed to them — never
       // user prompts, even if someone stamps an agentId on one.
@@ -1696,9 +1699,6 @@ async function* queryLoop(
       ...updatedToolUseContext,
       queryTracking,
     }
-
-    // Each time we have tool results and are about to recurse, that's a turn
-    const nextTurnCount = turnCount + 1
 
     // Periodic task summary for `claude ps` — fires mid-turn so a
     // long-running agent still refreshes what it's working on. Gated

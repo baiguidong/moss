@@ -93,6 +93,54 @@ async function responseStream(interrupted = false) {
   }), { headers: { 'content-type': 'text/event-stream', 'request-id': 'fixture-http-request' } })
 }
 
+function toolResponseStream(id: number, plain = false) {
+  const events = [
+    { type: 'message_start', message: { id: 'msg-' + id, type: 'message', role: 'assistant',
+      model: 'gpt-6-sol', content: [], stop_reason: null, usage: { input_tokens: 12, output_tokens: 0 } } },
+    { type: 'content_block_start', index: 0, content_block: plain ? { type: 'text', text: '' }
+      : { type: 'tool_use', id: 'tool-' + id, name: 'StructuredOutput', input: {} } },
+    { type: 'content_block_delta', index: 0, delta: plain ? { type: 'text_delta', text: 'ordinary text' }
+      : { type: 'input_json_delta', partial_json: JSON.stringify({ value: String(id) }) } },
+    { type: 'content_block_stop', index: 0 },
+    { type: 'message_delta', delta: { stop_reason: plain ? 'end_turn' : 'tool_use' }, usage: { output_tokens: 5 } },
+    { type: 'message_stop' },
+  ]
+  return new Response(events.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''),
+    { headers: { 'content-type': 'text/event-stream' } })
+}
+
+test('a prompt queued during the last tool turn stays available for the next submission', async () => {
+  const { enqueue, peek, removeByFilter } = await import('./utils/messageQueueManager.js')
+  const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')
+  const built = createSyntheticOutputTool({ type: 'object' })
+  if ('error' in built) throw new Error(built.error)
+  const uuid = randomUUID()
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    enqueue({ mode: 'prompt', value: 'follow-up', uuid })
+    return toolResponseStream(1)
+  })
+  try {
+    await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+      const store = createStore(getDefaultAppState())
+      const engine = new QueryEngine({ cwd: root, tools: [built.tool], commands: [], mcpClients: [], agents: [],
+        maxTurns: 1, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+        getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+        userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
+      let result
+      for await (const event of engine.submitMessage('initial')) {
+        if (event.type === 'result') result = event
+      }
+      expect(result?.subtype).toBe('error_max_turns')
+      expect(peek(cmd => cmd.uuid === uuid)?.value).toBe('follow-up')
+    })
+  } finally {
+    removeByFilter(cmd => cmd.uuid === uuid)
+  }
+})
+
 describe('SDK final usage end-to-end', () => {
   test('each schema turn ends on its own validated result without another request', async () => {
     const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')
@@ -105,20 +153,7 @@ describe('SDK final usage end-to-end', () => {
       if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
       if (!path.endsWith('/messages')) throw new Error('Unexpected request')
       const id = ++requests
-      const plain = id === 2
-      const events = [
-        { type: 'message_start', message: { id: 'msg-' + id, type: 'message', role: 'assistant',
-          model: 'gpt-6-sol', content: [], stop_reason: null, usage: { input_tokens: 12, output_tokens: 0 } } },
-        { type: 'content_block_start', index: 0, content_block: plain ? { type: 'text', text: '' }
-          : { type: 'tool_use', id: 'tool-' + id, name: 'StructuredOutput', input: {} } },
-        { type: 'content_block_delta', index: 0, delta: plain ? { type: 'text_delta', text: 'ordinary text' }
-          : { type: 'input_json_delta', partial_json: JSON.stringify({ value: String(id) }) } },
-        { type: 'content_block_stop', index: 0 },
-        { type: 'message_delta', delta: { stop_reason: plain ? 'end_turn' : 'tool_use' }, usage: { output_tokens: 5 } },
-        { type: 'message_stop' },
-      ]
-      return new Response(events.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''),
-        { headers: { 'content-type': 'text/event-stream' } })
+      return toolResponseStream(id, id === 2)
     })
     await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
       const store = createStore(getDefaultAppState())
