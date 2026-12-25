@@ -1,0 +1,4493 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "63b69f971",
+    "0eb2a1331",
+    "9fb77a6f6"
+  ],
+  "desktop": [
+    {
+      "key": "moved",
+      "events": [
+        {
+          "phase": 0,
+          "model": "claude-opus-4-6"
+        },
+        {
+          "phase": 1,
+          "model": "claude-opus-4-6"
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "deleted",
+      "events": [
+        {
+          "phase": 0,
+          "model": "claude-opus-4-6"
+        },
+        {
+          "phase": 1,
+          "model": "claude-opus-4-6"
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "localJsonUp": {
+    "evidence_id": "ev_ecd8de43ae13ea34d9633afe930c51409a6368a6e574a7542fd432c0bedd5418",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "compact",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Error: No messages to compact\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "Error: No messages to compact",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_stream-json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "Error: No messages to compact",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "cost",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Estimated cost:        $0.0000\nTotal duration (API):  0s\nTotal duration (wall): 0s\nTotal code changes:    0 lines added, 0 lines removed\nUsage:                 0 input, 0 output, 0 cache read, 0 cache write\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "localJsonOld": {
+    "evidence_id": "ev_84936464880292481947ecb6eec8aeedb11c7dfd521059b9a633903ecd99b909",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "compact",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_stream-json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "cost",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Total cost:            $0.0000\nTotal duration (API):  0s\nTotal duration (wall): 0s\nTotal code changes:    0 lines added, 0 lines removed\nUsage:                 0 input, 0 output, 0 cache read, 0 cache write\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "localJsonNew": {
+    "evidence_id": "ev_0d60d5d08ec4ee852485797684b21b55947208b581041a57717392b566079045",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "compact",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Error: No messages to compact\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "Error: No messages to compact",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "compact_stream-json",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "result": "Error: No messages to compact",
+            "isError": false,
+            "subtype": "success",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "cost",
+        "events": [],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Total cost:            $0.0000\nTotal duration (API):  0s\nTotal duration (wall): 0s\nTotal code changes:    0 lines added, 0 lines removed\nUsage:                 0 input, 0 output, 0 cache read, 0 cache write\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "goneUp": {
+    "evidence_id": "ev_9838bef2c12f4bca50d1b4fe05dc1bf4ff4431e5928d1354de341c03dd698e2e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                false,
+                "ORIGINAL231"
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "moved",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                false,
+                "ORIGINAL231"
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                false,
+                "ORIGINAL231"
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goneOld": {
+    "evidence_id": "ev_7310d18a0d7195e6c61451d6ee964d51e09e675566d4c3c1671e9f5d4f00db16",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                false,
+                "ORIGINAL231"
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "moved",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                true,
+                null
+              ]
+            ],
+            "code": 1,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231"
+              ],
+              [
+                true,
+                null
+              ]
+            ],
+            "code": 1,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goneErrOld": {
+    "evidence_id": "ev_76bbaa0b8b677dee64a35fd8b3ae0830a8f7555ce6a6dc13cfb6f8d4b4119d93",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "moved",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ],
+              [
+                true,
+                null,
+                [
+                  "Path \"<tmp>/cwd\" does not exist"
+                ]
+              ]
+            ],
+            "code": 1,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ],
+              [
+                true,
+                null,
+                [
+                  "Path \"<tmp>/cwd\" does not exist"
+                ]
+              ]
+            ],
+            "code": 1,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goneNew": {
+    "evidence_id": "ev_6a19cf160a2dcab90945ea095b32b90d1fb2a679866a9072f67dceccaa6b96c6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ],
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "moved",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ],
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ],
+              [
+                false,
+                "ORIGINAL231",
+                null
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "treeActUp": {
+    "evidence_id": "ev_5069639d3e5e553353cd091c0172a8f00c85f2840450a47a66b675be8db92d31",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continuenormal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "exit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continueexit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gone",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": "S7GDLa/side for this session no longer exists; continuing in the current directory without worktree isolation. The worktree binding has been cleared.\n"
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "treeActOld": {
+    "evidence_id": "ev_261a207f6c86383be7f1774f2f2dee19277e28c8c9c1dc44ed8a62f77a94ff28",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continuenormal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "exit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": true
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continueexit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": true
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gone",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "treeActNew": {
+    "evidence_id": "ev_f0bb0d5f2c44bb53db417ce817506a6397c0ef13cff72871fb7d15f3dfd38ee2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continuenormal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "exit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              null,
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "continueexit",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              null,
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gone",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              null,
+              null
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": true,
+            "read": "side",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/side",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": [
+              "side",
+              "side",
+              "side"
+            ]
+          },
+          {
+            "phase": 2,
+            "worktree": [
+              "side",
+              "side",
+              "side",
+              "side",
+              "side"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "treeForkUp": {
+    "evidence_id": "ev_e238cc80a71c48b1a0eb4057988e4fd47804f7d732079d50a35bf1a65c4456b3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": []
+          },
+          {
+            "phase": 2,
+            "worktree": []
+          }
+        ]
+      },
+      {
+        "key": "continuenormal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": false,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": []
+          },
+          {
+            "phase": 2,
+            "worktree": []
+          }
+        ]
+      }
+    ]
+  },
+  "treeForkNew": {
+    "evidence_id": "ev_7975d770a559d9fa0bfbeff45cd3c0635ef3709718dbf9b2af22107425f0c79a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": []
+          },
+          {
+            "phase": 2,
+            "worktree": []
+          }
+        ]
+      },
+      {
+        "key": "continuenormal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": null,
+            "exitError": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "original": true,
+            "worktree": false,
+            "read": "base",
+            "exitError": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "cwd": "<tmp>/cwd",
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "worktree": [
+              "side"
+            ]
+          },
+          {
+            "phase": 1,
+            "worktree": []
+          },
+          {
+            "phase": 2,
+            "worktree": []
+          }
+        ]
+      }
+    ]
+  },
+  "startupUp": {
+    "evidence_id": "ev_fbb8164a56d5c232ebf8855075cc9674871e4364154d934ae5f3b71c68d6fcf7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "system",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: System prompt file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "append",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Append system prompt file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "cfg",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Settings file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "mcp",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid MCP configuration:\nMCP config file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resume",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "No conversation found with session ID: e9e12a69-5330-4242-a780-d3c5d903c278\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "session",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid session ID. Must be a valid UUID.\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "budget",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "error: option '--max-budget-usd <amount>' argument '0' is invalid. --max-budget-usd must be a number greater than 0\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "input",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: --input-format=stream-json requires output-format=stream-json.\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "model",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "agent",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid --agents configuration:\ninvalid JSON: JSON Parse error: Expected '}'\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "startupOld": {
+    "evidence_id": "ev_837671103f01daeea357d468dea7b25d3e918ce675e81c41924eccf21e440b7e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "system",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: System prompt file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "append",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Append system prompt file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "cfg",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Settings file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "mcp",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid MCP configuration:\nMCP config file not found: <tmp>/cwd/absent.txt\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resume",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "No conversation found with session ID: 985db7db-7314-4037-bb6f-2837643dae86\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "session",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid session ID. Must be a valid UUID.\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "budget",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "sync (file://<repo>/bin/cli.js:478796:18)\n    at run (file://<repo>/bin/cli.js:531602:20)\n    at main (file://<repo>/bin/cli.js:530335:9)\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "input",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: --input-format=stream-json requires output-format=stream-json.\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "model",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "agent",
+        "events": [],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "",
+            "stderr": "Error: Invalid --agents configuration:\ninvalid JSON\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ORIGINAL231\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "turnsUp": {
+    "evidence_id": "ev_17338a62fcc00be5ed033358137df70e77a7d97bd99f85f8c482bcf0886f3a0c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alt1",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 2,
+            "error": [
+              "Reached maximum number of turns (1)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "alt2",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "alt3",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 4,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 5,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 4,
+            "error": [
+              "Reached maximum number of turns (3)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bad2",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "trunc2",
+        "events": [
+          {
+            "n": 1,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 4,
+            "bad": false,
+            "trunc": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "done": " behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+            "subtype": "success",
+            "turns": 4,
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "n": 1,
+            "bad": false,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "turnsOld": {
+    "evidence_id": "ev_3260a74952df8dd6d00eacc9b97c99f22571cc1c2419cc1083751c2e0c2ff772",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alt1",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 2,
+            "error": [
+              "Reached maximum number of turns (1)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "alt2",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "alt3",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 4,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 5,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 4,
+            "error": [
+              "Reached maximum number of turns (3)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bad2",
+        "events": [
+          {
+            "n": 1,
+            "bad": true,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": true,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "trunc2",
+        "events": [
+          {
+            "n": 1,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 3,
+            "bad": false,
+            "trunc": true
+          },
+          {
+            "n": 4,
+            "bad": false,
+            "trunc": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": " behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+            "subtype": "success",
+            "turns": 1,
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "n": 1,
+            "bad": false,
+            "trunc": false
+          },
+          {
+            "n": 2,
+            "bad": false,
+            "trunc": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "subtype": "error_max_turns",
+            "turns": 3,
+            "error": [
+              "Reached maximum number of turns (2)"
+            ]
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
