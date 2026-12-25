@@ -1903,6 +1903,8 @@ function runHeadlessStreaming(
               ),
               prompt: input,
               promptUuid: cmd.uuid,
+              // The queue also generates UUIDs for inputs that arrived without one.
+              promptUuidFromClient: !!cmd.uuid && receivedMessageUuids.has(cmd.uuid),
               isMeta: cmd.isMeta,
               cwd: cwd(),
               tools: allTools,

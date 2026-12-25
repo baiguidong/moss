@@ -141,6 +141,33 @@ test('a prompt queued during the last tool turn stays available for the next sub
   }
 })
 
+test('replay acknowledges a client prompt even when pasted text contains command output tags', async () => {
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    return toolResponseStream(1, true)
+  })
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+      replayUserMessages: true, canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt', thinkingConfig: { type: 'disabled' } })
+    const prompt = 'explain <bash-stdout>example</bash-stdout>'
+    const uuid = randomUUID()
+    const replays = []
+    for await (const event of engine.submitMessage(prompt, { uuid })) {
+      if (event.type === 'user') replays.push(event)
+    }
+    expect(replays).toHaveLength(1)
+    expect(replays[0]).toMatchObject({ uuid, isReplay: true, message: { content: prompt } })
+    for await (const event of engine.submitMessage(prompt, { uuid: randomUUID(), uuidFromClient: false })) {
+      expect(event.type).not.toBe('user')
+    }
+  })
+})
+
 describe('SDK final usage end-to-end', () => {
   test('each schema turn ends on its own validated result without another request', async () => {
     const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')

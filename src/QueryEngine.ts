@@ -168,7 +168,7 @@ export type QueryEngineConfig = {
   refreshTools?: () => Tools
 }
 
-function isRecapUser(message: Message): boolean {
+function isUserPrompt(message: Message): boolean {
   return message.type === 'user' && !message.isMeta && !message.isCompactSummary && !message.toolUseResult &&
     !message.isVisibleInTranscriptOnly && !isSyntheticMessage(message) &&
     !(Array.isArray(message.message.content) && message.message.content.some(block => block.type === 'tool_result'))
@@ -260,9 +260,9 @@ export class QueryEngine {
     const answered = messages.findLastIndex(message => message.type === 'assistant' && !message.isApiErrorMessage && !isSyntheticMessage(message))
     if (answered === -1) return { text: '', turns: 0 }
     // A restored file may end with an interrupted user input.
-    const nextUser = messages.findIndex((message, i) => i > answered && isRecapUser(message))
+    const nextUser = messages.findIndex((message, i) => i > answered && isUserPrompt(message))
     if (nextUser >= 0) messages.length = nextUser
-    const turns = messages.filter(isRecapUser).length
+    const turns = messages.filter(isUserPrompt).length
     const context = await this.getSideQuestionContext()
     const model = this.config.userSpecifiedModel ? parseUserSpecifiedModel(this.config.userSpecifiedModel) : context.toolUseContext.options.mainLoopModel
     const key = JSON.stringify([model, messages.length, messages[0]?.uuid, messages.at(-1)?.uuid])
@@ -360,6 +360,7 @@ export class QueryEngine {
     prompt: string | ContentBlockParam[],
     options?: {
       uuid?: string
+      uuidFromClient?: boolean
       isMeta?: boolean
       mode?: PromptInputMode
       preparedTools?: string[]
@@ -715,7 +716,10 @@ export class QueryEngine {
         (msg.type === 'user' &&
           !msg.isMeta && // Skip synthetic caveat messages
           !msg.toolUseResult && // Skip tool results (they'll be acked from query)
-          messageSelector().selectableUserMessagesFilter(msg)) || // Skip non-user-authored messages (task notifications, etc.)
+          // A host-supplied ID identifies the prompt even if pasted text
+          // contains tags that the terminal history selector hides.
+          ((options?.uuid && options.uuidFromClient !== false && msg.uuid === options.uuid && isUserPrompt(msg)) ||
+            messageSelector().selectableUserMessagesFilter(msg))) ||
         (msg.type === 'system' && msg.subtype === 'compact_boundary'), // Always ack compact boundaries
     )
     const messagesToAck = replayUserMessages ? replayableMessages : []
@@ -1562,6 +1566,7 @@ export async function* ask({
   commands,
   prompt,
   promptUuid,
+  promptUuidFromClient,
   isMeta,
   cwd,
   tools,
@@ -1595,6 +1600,7 @@ export async function* ask({
   commands: Command[]
   prompt: string | Array<ContentBlockParam>
   promptUuid?: string
+  promptUuidFromClient?: boolean
   isMeta?: boolean
   cwd: string
   tools: Tools
@@ -1659,6 +1665,7 @@ export async function* ask({
   try {
     yield* engine.submitMessage(prompt, {
       uuid: promptUuid,
+      uuidFromClient: promptUuidFromClient,
       isMeta,
     })
   } finally {
