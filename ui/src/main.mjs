@@ -19,7 +19,6 @@ import { resolveAppSkills } from './apps/app-skills.mjs';
 import { appSessionResponseStylePrompt, isAppScopedSession, normalizeAppScopedPolicy, isolateAppSession } from './apps/app-session-policy.mjs';
 import { createAppSessionStorage } from './apps/app-session-storage.mjs';
 import { registerAppUiRequests } from './apps/app-ui-requests.mjs';
-import { registerAppVideoSurface } from './apps/app-video-surface.mjs';
 import { defaultInstanceId as appDefaultInstanceId } from '../../packages/app-runtime/src/state/index.mjs';
 import { AppExecutionHost } from './apps/app-execution-host.mjs';
 import { createExecutionProtocolDefinitions } from '../../packages/app-sdk/src/execution/index.mjs';
@@ -5450,7 +5449,6 @@ function disposeAppWebContentsState(webContentsId) {
     });
   }
   appUiRequests.dispose(webContentsId);
-  appVideoSurface.close(webContentsId);
   revokeAppUiBundleRoot(state.bundleToken);
   disposedAppWebContents.add(state.webContents);
   appWindowStates.delete(webContentsId);
@@ -5470,9 +5468,6 @@ function attachEmbeddedAppWebContents(pending, targetWebContents, embedId) {
     embedId,
     settingId: pending.view?.settingId,
   });
-  if (state.id === 'moss.player' && targetWebContents.hostWebContents) {
-    state.videoWindow = BrowserWindow.fromWebContents(targetWebContents.hostWebContents);
-  }
   state.sessionId = pending.sessionId;
   state.workspace = pending.sessionId ? getSessionRecord(pending.sessionId).workspace : pending.workspace;
   configureAppWebContents(targetWebContents, pending.bundleToken);
@@ -11709,8 +11704,6 @@ updateGuardedAppIpc.handle('app:embedded-open', async (_event, { name, sessionId
       embedId,
       url: view ? entryUrl.split('#')[0] + view.route : entryUrl,
       preload: appUiPreloadPath(appEntry.id || appEntry.name),
-      nativeVideoSurface: (process.platform === 'win32' || (process.platform === 'darwin' && process.arch === 'arm64')) &&
-        appEntry.id === 'moss.player',
       app: {
         id: appEntry.id || appEntry.name,
         name: appEntry.name || appEntry.id,
@@ -11880,22 +11873,6 @@ async function getAppUiInstance(state, instanceId) {
   const instances = await state.runtime.listInstances(state.id);
   return instances.find((instance) => instance.id === instanceId) || null;
 }
-
-const appVideoSurface = registerAppVideoSurface({
-  ipc: ipcMain, app, screen, getState: getAppWindowStateBySender,
-  getEmbeddedBounds: embedId => pendingEmbeddedApps.get(embedId)?.videoBounds,
-});
-
-ipcMain.handle('app:embedded-video-bounds', (event, { embedId, bounds } = {}) => {
-  if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame) return;
-  const pending = pendingEmbeddedApps.get(embedId);
-  if (pending?.appEntry.id !== 'moss.player') return;
-  const { x, y, width, height, visible } = bounds || {};
-  if (![x, y, width, height].every(Number.isFinite)) return;
-  const zoom = event.sender.getZoomFactor();
-  pending.videoBounds = { x: x * zoom, y: y * zoom, width: width * zoom, height: height * zoom, visible: visible === true };
-  if (pending.webContentsId) appVideoSurface.reposition(pending.webContentsId);
-});
 
 ipcMain.handle('app-ui:view-state', (event, input) => {
   const state = getAppWindowStateBySender(event.sender);

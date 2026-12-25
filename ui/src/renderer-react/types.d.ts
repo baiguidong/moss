@@ -1739,7 +1739,6 @@ declare global {
       listAppVersions: (payload: { name: string }) => Promise<AppVersion[]>;
       launchApp: (payload: { name: string }) => Promise<{ ok: boolean; error?: string }>;
       openEmbeddedApp: (payload: { settingId?: string; version?: string; name: string; previewRef?: string; sessionId?: string; workspace?: string }) => Promise<{
-        nativeVideoSurface?: boolean;
         ok: boolean;
         error?: string;
         embedId?: string;

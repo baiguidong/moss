@@ -138,15 +138,6 @@ const request = (channel, payload) => ipcRenderer.invoke(channel, payload)
 
 const mossApp = {
   view: { setState: state => request('app-ui:view-state', state) },
-  videoSurface: {
-    available: () => request('app-ui:video-surface', { action: 'available' }),
-    prepare: () => request('app-ui:video-surface', { action: 'prepare' }),
-    open: (bounds, detached) => request('app-ui:video-surface', { action: 'open', bounds, detached }),
-    place: (bounds, detached) => request('app-ui:video-surface', { action: 'place', bounds, detached }),
-    fullscreen: () => request('app-ui:video-surface', { action: 'fullscreen' }),
-    resize: bounds => request('app-ui:video-surface', { action: 'resize', bounds }),
-    close: () => request('app-ui:video-surface', { action: 'close' }),
-  },
   app: {
     getInfo: () => ipcRenderer.invoke('app-ui:get-info'),
     getStatus: () => ipcRenderer.invoke('app-ui:get-status'),
