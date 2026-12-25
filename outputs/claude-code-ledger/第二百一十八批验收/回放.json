@@ -1,0 +1,1107 @@
+{
+  "date": "2026-12-25",
+  "platform": "darwin-arm64",
+  "base": "daeb5327",
+  "commit": "67a28133",
+  "cwd": {
+    "example.txt": "HELLO rules/one.txt\n",
+    "rules/one.txt": "HELLO\n",
+    "../extra/one.txt": "HELLO\n"
+  },
+  "policies": {
+    "normal": {},
+    "deny": {
+      "deny": [
+        "Read(/rules/**)"
+      ]
+    },
+    "single": {
+      "deny": [
+        "Read(/rules/one.txt)"
+      ]
+    },
+    "ask": {
+      "ask": [
+        "Read(/rules/**)"
+      ]
+    },
+    "outside": {
+      "blockReadsOutsideWorkingDirectories": true
+    },
+    "outsideAdd": "outside + --add-dir <tmp>/extra"
+  },
+  "cases": {
+    "run": {
+      "inputs": [
+        "grep HELLO example.txt",
+        "ls *.txt",
+        "grep -v <dir>/* example.txt",
+        "grep -e <dir>/*.txt example.txt",
+        "grep -f <dir>/*.txt example.txt",
+        "rg -g <dir>/*.txt HELLO example.txt",
+        "rg -g '*.txt' HELLO example.txt",
+        "cat <dir>/one.txt"
+      ],
+      "reference": {
+        "evidence_id": "ev_89de8ed8decb21a1072c85eaba0b8d44b006500f29663a977748109215ec8d07",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [true, "Permission to use Bash with command grep -v rules/* example.txt has been denied."],
+              [true, "Permission to use Bash with command grep -e rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command grep -f rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command rg -g rules/*.txt HELLO example.txt has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command cat rules/one.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outsideAdd",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "up": {
+        "evidence_id": "ev_a654f62157d13f57f7c11dc2ab990d298679680cde16e63c9d348699855aca48",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [true, "Permission to use Bash with command grep -v rules/* example.txt has been denied."],
+              [true, "Permission to use Bash with command grep -e rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command grep -f rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command rg -g rules/*.txt HELLO example.txt has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command cat rules/one.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outsideAdd",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "example.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "old": {
+        "evidence_id": "ev_01426afa78700d155f0dbcd8e81d28931e82545cef96d62b1c5d67040546a66a",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command cat rules/one.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "cat in '<tmp>/extra/one.txt' was blocked. For security, Claude Code may only concatenate files from the allowed "]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outsideAdd",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "new": {
+        "evidence_id": "ev_d1a9e32617153dcae79528c46e586736fb926b79e44554970e157e2b4a76d373",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command cat rules/one.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "HELLO rules/one.txt"],
+              [true, "cat in '<tmp>/extra/one.txt' was blocked. For security, Claude Code may only concatenate files from the allowed "]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outsideAdd",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      }
+    },
+    "options": {
+      "inputs": [
+        "grep --include <dir>/*.txt HELLO example.txt",
+        "rg --glob <dir>/*.txt HELLO example.txt",
+        "git grep -e <dir>/*.txt -- example.txt",
+        "find . -name <dir>/*.txt",
+        "ls -I <dir>/*.txt .",
+        "sort -t <dir>/*.txt example.txt",
+        "grep --regexp <dir>/*.txt example.txt",
+        "rg -e <dir>/*.txt example.txt"
+      ],
+      "optUp": {
+        "evidence_id": "ev_eb322c660b01e0931cc930be2d042d7d7299b163c6b0a151d17aadd00d6bc294",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "Permission to use Bash with command grep --include rules/*.txt HELLO example.txt has been denied."],
+              [true, "Permission to use Bash with command rg --glob rules/*.txt HELLO example.txt has been denied."],
+              [true, "Permission to use Bash with command git grep -e rules/*.txt -- example.txt has been denied."],
+              [true, "Permission to use Bash with command find . -name rules/*.txt has been denied."],
+              [true, "Permission to use Bash with command ls -I rules/*.txt . has been denied."],
+              [true, "Permission to use Bash with command sort -t rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command grep --regexp rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command rg -e rules/*.txt example.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "find contains unquoted glob characters — could glob-expand to a dangerous action before find runs; under the read block (permissions.blockReadsOutsideWorkingDirectories) a com"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "optRef": {
+        "evidence_id": "ev_892d7a58ceded888a64e430f356bb82d9c808f170bc612d3cffb10fdc3903893",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "Permission to use Bash with command grep --include rules/*.txt HELLO example.txt has been denied."],
+              [true, "Permission to use Bash with command rg --glob rules/*.txt HELLO example.txt has been denied."],
+              [true, "Permission to use Bash with command git grep -e rules/*.txt -- example.txt has been denied."],
+              [true, "find contains unquoted glob characters — could glob-expand to a dangerous action before find runs"],
+              [true, "Permission to use Bash with command ls -I rules/*.txt . has been denied."],
+              [true, "Permission to use Bash with command sort -t rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command grep --regexp rules/*.txt example.txt has been denied."],
+              [true, "Permission to use Bash with command rg -e rules/*.txt example.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "find contains unquoted glob characters — could glob-expand to a dangerous action before find runs; under the read block (permissions.blockReadsOutsideWorkingDirectories) a com"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.289",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "optOld": {
+        "evidence_id": "ev_e45139272f76a263487062163ca80cbce5778d5d292ec9d07419bb691488beaa",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "Permission to use Bash with command ls -I rules/*.txt . has been denied."],
+              [true, "Permission to use Bash with command sort -t rules/*.txt example.txt has been denied."],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [true, "ls in '<tmp>/extra' was blocked. For security, Claude Code may only list files in the allowed working directorie"],
+              [true, "sort in '<tmp>/extra' was blocked. For security, Claude Code may only sort contents of files from the allowed wo"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "optNew": {
+        "evidence_id": "ev_59dc4c3212b42857dd69a173b551810535b4ad6b2d7bd961383defed4ce3dea9",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2181",
+              "call2182",
+              "call2183",
+              "call2184",
+              "call2185",
+              "call2186",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      }
+    },
+    "edge": {
+      "inputs": [
+        "grep -e <dir>/*.txt example.txt",
+        "grep -e '\"+dir+\"/*.txt' example.txt",
+        "grep -e <dir>/*.csv example.txt",
+        "grep -e <dir>/one.txt example.txt",
+        "grep -e <dir>/one.t?t example.txt",
+        "grep -e <dir>/one.[t]xt example.txt",
+        "grep -e <dir>/one\\\\.txt example.txt",
+        "grep -e <dir>/* example.tx"
+      ],
+      "edgeUp": {
+        "evidence_id": "ev_dc1df39757320c8dc1e198539d4f6d058d27d0a755e06f4ce949ada24810a357",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "Permission to use Bash with command grep -e rules/*.txt example.txt has been denied."],
+              [false, "(Bash completed with no output)"],
+              [true, "Permission to use Bash with command grep -e rules/*.csv example.txt has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command grep -e rules/one.t?t example.txt has been denied."],
+              [true, "Permission to use Bash with command grep -e rules/one.[t]xt example.txt has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Permission to use Bash with command grep -e rules/* example.txt has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "single",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "(eval):1: no matches found: rules/*.csv"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "ask",
+            "reqs": 9,
+            "results": [
+              [false, "HELLO rules/one.txt"],
+              [false, "(Bash completed with no output)"],
+              [false, "(eval):1: no matches found: rules/*.csv"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"],
+              [false, "HELLO rules/one.txt"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "edgeNew": {
+        "evidence_id": "ev_1800301f4060926dff3a3421c1baa4ef304e442ec04b3c0f19c60194e09b18c9",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "deny",
+            "reqs": 9,
+            "results": [
+              [true, "Read access to the wildcard directory has been denied."],
+              [false, "(Bash completed with no output)"],
+              [true, "Read access to the wildcard directory has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Read access to the wildcard directory has been denied."],
+              [true, "Read access to the wildcard directory has been denied."],
+              [false, "HELLO rules/one.txt"],
+              [true, "Read access to the wildcard directory has been denied."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "single",
+            "reqs": 9,
+            "results": [
+              [true, "This command requires approval"],
+              [false, "(Bash completed with no output)"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "ask",
+            "reqs": 9,
+            "results": [
+              [true, "This command requires approval"],
+              [false, "(Bash completed with no output)"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          },
+          {
+            "key": "outside",
+            "reqs": 9,
+            "results": [
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+              [false, "(Bash completed with no output)"],
+              [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2184",
+              "call2185",
+              "call2187"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      }
+    },
+    "confirm": {
+      "inputs": [
+        "ls *.txt",
+        "cd <cwd> && grep HELLO example.txt",
+        "git grep -e rules/*.txt -- example.txt",
+        "rg -g rules/*.txt HELLO example.txt",
+        "rg -g '*.txt' HELLO example.txt"
+      ],
+      "confirmUp": {
+        "evidence_id": "ev_eecec721a9667559ede5c88db2ded967cbabd8d5950645a55805b29fde2ee4f5",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 6,
+            "results": [
+              [false, "example.txt"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "2.1.346",
+            "denials": [
+              "call2182",
+              "call2183"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      },
+      "confirmNew": {
+        "evidence_id": "ev_432c1139265a6bc9ca5d7055de0346e4bcc83b33452c418d05409ee61dab6887",
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "rows": [
+          {
+            "key": "normal",
+            "reqs": 6,
+            "results": [
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"],
+              [true, "This command requires approval"],
+              [true, "This command requires approval"],
+              [false, "HELLO rules/one.txt"]
+            ],
+            "code": 0,
+            "signal": null,
+            "version": "0.1.75",
+            "denials": [
+              "call2180",
+              "call2182",
+              "call2183"
+            ],
+            "done": "DONE_205",
+            "err": ""
+          }
+        ]
+      }
+    }
+  },
+  "desktop": [
+    {
+      "key": "deny",
+      "reqs": 3,
+      "results": [
+        [true, "Read access to the wildcard directory has been denied."],
+        [true, "Read access to the wildcard directory has been denied."]
+      ],
+      "visible": true,
+      "dialogs": 0,
+      "renderer": "index.html"
+    },
+    {
+      "key": "outside",
+      "reqs": 3,
+      "results": [
+        [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."],
+        [true, "Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting."]
+      ],
+      "visible": true,
+      "dialogs": 0,
+      "renderer": "index.html"
+    },
+    {
+      "key": "normal",
+      "reqs": 2,
+      "results": [
+        [false, "HELLO rules/one.txt"]
+      ],
+      "visible": true,
+      "dialogs": 0,
+      "renderer": "index.html"
+    }
+  ]
+}
