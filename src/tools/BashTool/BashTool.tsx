@@ -665,8 +665,10 @@ export const BashTool = buildTool({
         }
       }
 
-      // Annotate output with sandbox violations if any (stderr is in stdout)
-      const outputWithSbFailures = SandboxManager.annotateStderrWithSandboxFailures(input.command, result.stdout || '');
+      // The child's streams share one fd. ShellCommand adds its own timeout
+      // diagnostic separately, after that combined output has been read.
+      const combinedOutput = [result.stderr, result.stdout].filter(Boolean).join('\n');
+      const outputWithSbFailures = SandboxManager.annotateStderrWithSandboxFailures(input.command, combinedOutput);
       if (result.preSpawnError) {
         throw new Error(result.preSpawnError);
       }

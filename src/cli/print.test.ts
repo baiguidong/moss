@@ -50,6 +50,28 @@ test('text results print immediately with a blank line between completed turns',
   expect(chunks.join('')).toBe('first\n\nsecond\n\nError: Reached max turns (1)\n\nlast\n')
 })
 
+test('only a shell timer can label exit 143 as a timeout', () => {
+  const probe = `
+    import { EventEmitter } from 'node:events'
+    const { wrapSpawn } = await import('./src/utils/ShellCommand.ts')
+    for (const timedOut of [false, true]) {
+      const child = new EventEmitter()
+      const shell = wrapSpawn(child, new AbortController().signal, 20, {
+        getStdout: () => 'first', getStderr: () => '',
+      })
+      if (!timedOut) child.emit('exit', 143, null)
+      const { code, stderr, stdout } = await shell.result
+      console.log(JSON.stringify([code, stderr, stdout]))
+    }
+  `
+  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 5000 })
+  expect(child.status, child.stderr).toBe(0)
+  expect(child.stdout.trim().split('\n').map(line => JSON.parse(line))).toEqual([
+    [143, '', 'first'],
+    [143, 'Command timed out after 20ms', 'first'],
+  ])
+})
+
 test('shutdown waits for a pending shell tree kill after the tool result settles', () => {
   // Keep the mocked tree-kill and process cleanup registry local to this probe.
   const probe = `

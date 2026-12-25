@@ -123,6 +123,7 @@ class ShellCommandImpl implements ShellCommand {
   #forcedShutdown = false
   #sizeWatchdog: NodeJS.Timeout | null = null
   #killedForSize = false
+  #timedOut = false
   #maxOutputBytes: number
   #abortSignal: AbortSignal
   #onTimeoutCallback:
@@ -140,6 +141,7 @@ class ShellCommandImpl implements ShellCommand {
     if (self.#shouldAutoBackground && self.#onTimeoutCallback) {
       self.#onTimeoutCallback(self.background.bind(self))
     } else {
+      self.#timedOut = true
       self.#doKill(SIGTERM)
     }
   }
@@ -328,9 +330,10 @@ class ShellCommandImpl implements ShellCommand {
         `Background command killed: output file exceeded ${MAX_TASK_OUTPUT_BYTES_DISPLAY}`,
         result.stderr,
       )
-    } else if (code === SIGTERM) {
+    } else if (this.#timedOut) {
+      const duration = this.#timeout < 1000 ? `${this.#timeout}ms` : formatDuration(this.#timeout)
       result.stderr = prependStderr(
-        `Command timed out after ${formatDuration(this.#timeout)}`,
+        `Command timed out after ${duration}`,
         result.stderr,
       )
     }
