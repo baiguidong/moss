@@ -1,0 +1,7706 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "46794898a",
+    "94e795aca",
+    "45cf3459a"
+  ],
+  "desktop": [
+    {
+      "key": "mailbox",
+      "events": [
+        {
+          "step": 1,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 2,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 3,
+          "available": true,
+          "received": true
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "active": true
+        },
+        {
+          "read": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signature",
+      "events": [
+        {
+          "phase": 0,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "rejected": false,
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "rejected": false,
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "rejected": false,
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        },
+        {
+          "phase": 1,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "rejected": false,
+          "markers": [
+            "START221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        },
+        {
+          "phase": 2,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",null],
+            ["text",null],
+            ["text",null]
+          ],
+          "rejected": false,
+          "markers": [
+            "START221",
+            "HELLO",
+            "DONE221",
+            "NEXT221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        },
+        {
+          "phase": 2,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "effort",
+      "events": [
+        {
+          "phase": 0,
+          "effort": "high",
+          "model": "claude-opus-4-6"
+        },
+        {
+          "phase": 0,
+          "effort": "medium",
+          "model": "claude-opus-4-6"
+        },
+        {
+          "phase": 1,
+          "effort": "medium",
+          "model": "claude-opus-4-6"
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "model": "claude-opus-4-6",
+          "configured": "high",
+          "applied": "high",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "overridden": false
+        },
+        {
+          "model": "claude-opus-4-6",
+          "configured": "high",
+          "applied": "high",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "overridden": false
+        }
+      ]
+    }
+  ],
+  "boxUp": {
+    "evidence_id": "ev_9b7ce708d285ce6e47de5ee29b69bcfbdaa6628d2279a8f7908fde6d647293f5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "a2fd90ab-f266-4dd8-8b64-4fc8bb1d16af",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "e25e134e-1310-4822-aa01-c0199ad4e962",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "root",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "fe757370-0125-4e5d-878b-1eb0698af7bf",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "obj",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "41c6c8d4-52cf-4df1-9273-cbbb9c4a0aa0",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badtext",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "513207f0-6132-43c5-91f9-36303c9114a4",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badfrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "aac851b7-5686-4410-98dd-037d1cbd7e6a",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "9e1d1680-5ccd-4197-af1c-da4cc8e03281",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badread",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "5511adea-57bd-4a20-bac2-153cb4bf67b1",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "boxOld": {
+    "evidence_id": "ev_b87fa3c7fed06f926446252df67e984e83f064069f419cf088c26cce48a92957",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            null,
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "root",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "bad": true
+          }
+        ]
+      },
+      {
+        "key": "obj",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {},
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badtext",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": 1,
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badfrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": {},
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "EARLY232"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badread",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": "false",
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "boxNew": {
+    "evidence_id": "ev_cd0a2ca154ac838c65697b31457a243f2e003966ed3612a2b3d6b104cde9219c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "null",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "root",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "obj",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badtext",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badfrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "missing",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badread",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "boxExtUp": {
+    "evidence_id": "ev_293bfc839933adaa9bcb070e8ccab3fa2bf34bc2d9f960a45955cb9c5f09938b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "e9c1f904-1945-4692-968a-21d23480da45",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "539e9a27-372a-4d34-9503-ba8474b3f712",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noRead",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "9bcc84df-c021-48a9-bf66-489e8aaaebf6",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noColor",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "a9ac872b-98a9-4204-b06a-de7e022a0de9",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badSum",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "40e385fa-83b2-4983-ba12-e0c749f9680e",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "8d4ee117-506b-48ca-9526-0a32eb42725d",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noFrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "6608ac03-34bb-4906-a8dd-c99f9a0a75a7",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "b44510a9-4fe7-4d29-a266-8e0f6144f773",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTimeStr",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "cb54dc35-4cca-4f32-807e-3a2ef246371c",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "unknown",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "type": "newKind"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "6d214228-4ed9-4976-be48-7f16dbdb5cb9",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "prior",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": true,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "067bb0df-1f28-4de0-bee8-4719e4688484",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "more",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "extra": 1,
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "7b3191ee-2546-46ae-9a58-79b4a3a990db",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "boxExtOld": {
+    "evidence_id": "ev_5eedd8c266b2d9085dbe5b631567c74b3f50ebb7adb669f720625b72acebe81d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noRead",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noColor",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "color": null
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badSum",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "summary": 1
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noFrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTimeStr",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "unknown",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "type": "newKind"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "prior",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": true,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "more",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "extra": 1
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "boxExtNew": {
+    "evidence_id": "ev_85220416edae7b2bfe017e9177f7abd569e3244e1ccdad5b044f194b799389c9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noRead",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "timestamp": "time",
+              "read": false
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noColor",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badSum",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTime",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "noFrom",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "badTimeStr",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "unknown",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "type": "newKind"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "prior",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": true,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "more",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "TEST",
+              "read": false,
+              "timestamp": "time",
+              "extra": 1
+            },
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "singleUp": {
+    "evidence_id": "ev_284302f223266fa83c904d6702ab23464d3ba38c4b234970836e20e1b4eb8701",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "tool_name_missing",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                true,
+                "\"<tool_use_error>Error: No such tool available: tool_name_missing. The call arrived with no tool name; tool_name_missing is a placeholder for it. Call the tool you meant "
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "nul",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "tool_name_missing",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                true,
+                "\"<tool_use_error>Error: No such tool available: tool_name_missing. The call arrived with no tool name; tool_name_missing is a placeholder for it. Call the tool you meant "
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "Read",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                null,
+                "\"1\\tHELLO rules/one.txt\\n2\\t\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      }
+    ]
+  },
+  "singleNew": {
+    "evidence_id": "ev_017ef67844515d1f5d111fbea8d682608d03ce01e3f45c470d3c2a35fadbc3df",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "tool_name_missing",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                true,
+                "\"<tool_use_error>Error: No such tool available: tool_name_missing</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "nul",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "tool_name_missing",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                true,
+                "\"<tool_use_error>Error: No such tool available: tool_name_missing</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "history": []
+          },
+          {
+            "phase": 0,
+            "history": [
+              [
+                "tool_use",
+                "toolu221_1",
+                "Read",
+                null,
+                null
+              ],
+              [
+                "tool_result",
+                "toolu221_1",
+                null,
+                null,
+                "\"1\\tHELLO rules/one.txt\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analys"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": false
+          }
+        ]
+      }
+    ]
+  },
+  "namesUp": {
+    "evidence_id": "ev_afa217b3a3b62cab2681e38fbed1d0500721b7b8abe8ea5eae621b5eefe41cdc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time",
+              "type": "message"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "1b1596c5-ccd3-48a6-a6a9-4ddc278ffb5b",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "han",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "校对员",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "e002fe13-3a97-4f70-a142-19f687a9f7b5",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "accent",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "Jóse",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "8b8e5557-9f53-4695-a7b7-abbab92ad04c",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "emoji",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "text📖",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "msgV": 1,
+              "msg_id": "2860432e-0483-4db5-8d27-73e70c646c9b",
+              "type": "message",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "namesOld": {
+    "evidence_id": "ev_af77a56534eedc96bf57bd09b55050d1145579faddf7ab44e0241102b2b67c66",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "self",
+              "text": "PAST232",
+              "read": false,
+              "timestamp": "time"
+            },
+            {
+              "from": "self",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "han",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"校对员\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "校对员",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "accent",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"Jóse\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "Jóse",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      },
+      {
+        "key": "emoji",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"text📖\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "from": "text📖",
+              "text": "LOCAL232",
+              "summary": "Mailbox fixture",
+              "timestamp": "time",
+              "read": false
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "confUp": {
+    "evidence_id": "ev_878921700c52882e76a04c4d29f1262ac5705d65d3611456aceb652a9e5a02c8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "badTheme",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeObj",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeNull",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeStr",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "num",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "str",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nul",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "arr",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "prj",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "wrong",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcp",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "confOld": {
+    "evidence_id": "ev_03dcb97269f700fe75d22ec1002efdd952633b598e75b482989b129d3c5b2db8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "badTheme",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeObj",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeNull",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "themeStr",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "num",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "str",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nul",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "arr",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "prj",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "wrong",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "mcp",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [
+              "START221"
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "redUp": {
+    "evidence_id": "ev_bb6803b8d7c3e06ba26a535e9fab9931d7b1aeba65add9eab4ebbe0f9e42d483",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking",
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "done": " 400 messages.1.content.0: Invalid `data` in `redacted_thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "signature",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "redOld": {
+    "evidence_id": "ev_f147c37104a000862f2eb399c29c1100b78c9052bf02613cbfa3cdc5ce67b031",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": " 400 messages.1.content.0: Invalid `data` in `redacted_thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking",
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": " 400 messages.1.content.0: Invalid `data` in `redacted_thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": " 400 messages.1.content.0: Invalid `data` in `redacted_thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid `data` in `image` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "signature",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid `signature` in `thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "redFinal": {
+    "evidence_id": "ev_f585bb8781561ec4a1bcf12914fe6569f4a4c430481e98d19af7b8ade7cc6f08",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking",
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": " 400 messages.1.content.0: Invalid `data` in `redacted_thinking` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid `data` in `image` block",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [
+              "redacted_thinking"
+            ],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      },
+      {
+        "key": "signature",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false,
+            "body": false,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [
+              "thinking"
+            ],
+            "rejected": true,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false,
+            "body": true,
+            "thinking": "adaptive"
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "effUp": {
+    "evidence_id": "ev_6f1e397cb559060494f211c3699633d8ddb7c977849a333d478263b54d9c8a3f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cap",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "org",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "low",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "low",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "max",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effOld": {
+    "evidence_id": "ev_ff6778f64f82d268cb7fd1dd899e381cecd4048f95e79d6b0d61e9b17948d065",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cap",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "org",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "max",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effFinal": {
+    "evidence_id": "ev_cd7a6783faad0c69f621b71435910fc96cd62c54934d3c81164fe7249272f00e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cap",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level: high. Allowed values: low, medium",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "org",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": " effort level. Your organization limits this model's effort to medium.",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "always",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "low",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "low",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "max",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "medium",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid format",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "effort": "high",
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              [
+                "text"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "types": [
+              [
+                "text"
+              ],
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effLiveUp": {
+    "evidence_id": "ev_a84499dc3504ecb938c03615d586f1210d6e6b24b25aa387c28aa0b0bcbfb0f9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Your organization limits effort for Opus 4.6, so Claude Code is using 'medium' instead of 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effLiveOld": {
+    "evidence_id": "ev_78a2355c02962e8b4821565d6915c4b72b47b48b2863f3051a13bb455f630a06",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effLiveFinal": {
+    "evidence_id": "ev_d3b2db6dbbbd00a7e53e8a4303415e8d374217cda6f635583a6f3ca0ddd77e78",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'high'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "max",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "max",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "medium",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [
+              [
+                "informational",
+                "Using 'medium' effort for Opus 4.6 because the service rejected 'max'. Your effort setting is unchanged."
+              ]
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": false,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effBodyUp": {
+    "evidence_id": "ev_cee44b42d468af1aa321f110430db88b3d8962e5b3fff83b118ea5741d0797c5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": true
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "effBodyFinal": {
+    "evidence_id": "ev_5f7c0b7ebf23958849089f9c9cc66d8644b9b3a331ecabaa2374852fd45e0c6c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "basic",
+        "events": [
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": false
+          },
+          {
+            "phase": 0,
+            "effort": "high",
+            "rejected": true,
+            "second": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "info": [],
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Invalid effort level",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "text",
+              "text"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
