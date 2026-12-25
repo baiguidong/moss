@@ -1,0 +1,7822 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "2487ab5e4",
+    "932c5a87b",
+    "428df90b6"
+  ],
+  "desktopCompact": [
+    {
+      "key": "compact",
+      "events": [
+        {
+          "step": 1,
+          "phase": 0,
+          "history": [
+            "START221"
+          ]
+        },
+        {
+          "step": 2,
+          "phase": 0,
+          "history": [
+            "START221",
+            "DONE221"
+          ]
+        },
+        {
+          "step": 3,
+          "phase": 0,
+          "history": [
+            "START221",
+            "DONE221"
+          ]
+        },
+        {
+          "step": 4,
+          "phase": 1,
+          "history": [
+            "SUMMARY245",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "compactVisible": true
+        }
+      ]
+    }
+  ],
+  "inputUp245": {
+    "evidence_id": "ev_afcf6d0a4864d08e7e31ed3136f37046e0ca3b09505d3e67eedfa96143c36937",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "[1]",
+                  "len": 3
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "false",
+                  "len": 5
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "4",
+                  "len": 1
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "\"raw\"",
+                  "len": 5
+                }
+              },
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "[1]",
+                  "len": 3
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "false",
+                  "len": 5
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "4",
+                  "len": 1
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "\"raw\"",
+                  "len": 5
+                }
+              },
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "legacy",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              null,
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              null,
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "[1]",
+                  "len": 3
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "false",
+                  "len": 5
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "4",
+                  "len": 1
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "\"raw\"",
+                  "len": 5
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": "null",
+                  "len": 4
+                }
+              },
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputOld245": {
+    "evidence_id": "ev_5a48491806537970c949ea97d601627bc8916d51ee06fa61073604064afa3d3b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                [
+                  1
+                ]
+              ],
+              [
+                "Read",
+                false
+              ],
+              [
+                "Read",
+                4
+              ],
+              [
+                "Read",
+                "raw"
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                [
+                  1
+                ]
+              ],
+              [
+                "Read",
+                false
+              ],
+              [
+                "Read",
+                4
+              ],
+              [
+                "Read",
+                "raw"
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "essages.1.content.0.tool_use.input: Input should be a valid dictionary",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "essages.1.content.0.tool_use.input: Input should be a valid dictionary",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "legacy",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                [
+                  1
+                ]
+              ],
+              [
+                "Read",
+                false
+              ],
+              [
+                "Read",
+                4
+              ],
+              [
+                "Read",
+                "raw"
+              ],
+              [
+                "Read",
+                null
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "essages.1.content.0.tool_use.input: Input should be a valid dictionary",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              null,
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputNew245": {
+    "evidence_id": "ev_2a8aacd06d25adab1f81a5a4b6d2206c05ecdcc6ea1fca483ef99844303c0f9f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "legacy",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {}
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[1]",
+                    "len": 3
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "false",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "4",
+                    "len": 1
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"raw\"",
+                    "len": 5
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad2",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad3",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad4",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                1
+              ],
+              false,
+              4,
+              "raw",
+              null,
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "capUp245": {
+    "evidence_id": "ev_c36352581c3113a7b0f1cf0bb0c08bb11c19950f2356fddc237ca71a88bdd753",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "yyyyyyyyyyyyyyyyyyyy"
+                    ],
+                    "len": 48002
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "zzzzzzzzzzzzzzzzzzzz"
+                    ],
+                    "len": 14004
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "yyyyyyyyyyyyyyyyyyyy"
+                    ],
+                    "len": 48002
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "zzzzzzzzzzzzzzzzzzzz"
+                    ],
+                    "len": 14004
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": [
+                    2048,
+                    "yyyyyyyyyyyyyyyyyyyy"
+                  ],
+                  "len": 48002
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": [
+                    2048,
+                    "zzzzzzzzzzzzzzzzzzzz"
+                  ],
+                  "len": 14004
+                }
+              },
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": [
+                    2048,
+                    "yyyyyyyyyyyyyyyyyyyy"
+                  ],
+                  "len": 48002
+                }
+              },
+              {
+                "__unparsedToolInput": {
+                  "raw": [
+                    2048,
+                    "zzzzzzzzzzzzzzzzzzzz"
+                  ],
+                  "len": 14004
+                }
+              },
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "capNew245": {
+    "evidence_id": "ev_b37735f1d6a62d5474d65c815cda344719b2da70406c4a5c7ad99d5347f5ce9a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "yyyyyyyyyyyyyyyyyyyy"
+                    ],
+                    "len": 48002
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "zzzzzzzzzzzzzzzzzzzz"
+                    ],
+                    "len": 14004
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "yyyyyyyyyyyyyyyyyyyy"
+                    ],
+                    "len": 48002
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "__unparsedToolInput": {
+                    "raw": [
+                      2048,
+                      "zzzzzzzzzzzzzzzzzzzz"
+                    ],
+                    "len": 14004
+                  }
+                }
+              ],
+              [
+                "Read",
+                {
+                  "file_path": "<tmp>/cwd/example.txt"
+                }
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad0",
+                true,
+                false
+              ],
+              [
+                "toolu221_bad1",
+                true,
+                false
+              ],
+              [
+                "toolu221_read",
+                false,
+                true
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ],
+            "records": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              [
+                48000,
+                "yyyyyyyyyyyyyyyyyyyy"
+              ],
+              [
+                [
+                  14000,
+                  "zzzzzzzzzzzzzzzzzzzz"
+                ]
+              ],
+              {
+                "file_path": "<tmp>/cwd/example.txt"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "mentionUp245": {
+    "evidence_id": "ev_014d1c4490a76ee8e95c86571d14247517886ab52376a3cc4d13b56cc04fdcb9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "none",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "ALPHA235\nHELLO\nGAMMA235\nTAIL235\n"
+        ]
+      },
+      {
+        "key": "full",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "HOOK245"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "HOOK245"
+        ]
+      },
+      {
+        "key": "prompt",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "HOOK245"
+        ]
+      }
+    ]
+  },
+  "mentionOld245": {
+    "evidence_id": "ev_c6ef0d28901bf1492038ac84edf4a00d126588cee8387bed7084e09e8fa727ee",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "none",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "ALPHA235\nHELLO\nGAMMA235\nTAIL235\n"
+        ]
+      },
+      {
+        "key": "full",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "HOOK245"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "HOOK245"
+        ]
+      },
+      {
+        "key": "prompt",
+        "events": [
+          {
+            "phase": 0,
+            "attached": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "attached": [
+              [
+                "ALPHA235",
+                "HELLO",
+                "GAMMA235",
+                "TAIL235"
+              ],
+              [
+                "NEXT221"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          },
+          "HOOK245"
+        ]
+      }
+    ]
+  },
+  "limitUp245": {
+    "evidence_id": "ev_666d9b754ef299873ee9e77cfba884473185a95a84a82c88448866e21696a5c2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "textdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "schema",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                16,
+                "StructuredOutput",
+                "StructuredOutput"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_schema",
+                true,
+                "\"Output does not match required schema: /label: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts — last StructuredOutput error: Output doe"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "schemadelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                16,
+                "StructuredOutput",
+                "StructuredOutput"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_schema",
+                true,
+                "\"Output does not match required schema: /label: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts — last StructuredOutput error: Output doe"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "limitOld245": {
+    "evidence_id": "ev_054bd79c75ced34f1e0a22eaf00fafc7f08f1ddd472354b1ecf2160c112143a3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "error_during_execution",
+            "code": 1,
+            "signal": null,
+            "error": [
+              "No conversation found with session ID: ccfe691c-d0a1-460c-bf66-52a2e3172d06"
+            ]
+          }
+        ],
+        "disk": [
+          [],
+          []
+        ]
+      },
+      {
+        "key": "textdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "schema",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "error_during_execution",
+            "code": 1,
+            "signal": null,
+            "error": [
+              "No conversation found with session ID: e695ad3d-8095-4b6b-b4f0-c3223ae1fbe2"
+            ]
+          }
+        ],
+        "disk": [
+          [],
+          []
+        ]
+      },
+      {
+        "key": "schemadelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                16,
+                "StructuredOutput",
+                "StructuredOutput"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_schema",
+                true,
+                "\"Output does not match required schema: /label: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "limitNew245": {
+    "evidence_id": "ev_3b6ae781a8eeb63991974ebfd8cb4ef3494497d35c5eae820937617d76535e54",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "textdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_budget_usd",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Reached maximum budget ($0.000001)"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "schema",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                16,
+                "StructuredOutput",
+                "StructuredOutput"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_schema",
+                true,
+                "\"Output does not match required schema: /label: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "schemadelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                16,
+                "StructuredOutput",
+                "StructuredOutput"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["NEXT221"]]
+            ],
+            "result": [
+              [
+                "toolu221_schema",
+                true,
+                "\"Output does not match required schema: /label: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": [
+              "Failed to provide valid structured output after 1 attempts"
+            ]
+          },
+          {
+            "phase": 1,
+            "subtype": "success",
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "toolu221_schema",
+              "toolu221_schema",
+              "toolu221_schema",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "localUp245": {
+    "evidence_id": "ev_67b5cac5e0c6d485daf4cfc5e30bcb0d2cb816323820f5735b64185e4b901bb9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cost",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "costdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compact",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compactdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "localOld245": {
+    "evidence_id": "ev_ca45f7f19d1eaf285f0a651be1cd469cfafe072a3a3a6bfd2f5aa5382ee68e39",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cost",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "costdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compact",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compactdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "localNew245": {
+    "evidence_id": "ev_2f860a31fbdf7ef9079bcc3c1b357d6f6a152ee8252939e25fccaf89c8f1e116",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cost",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "costdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compact",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "compactdelay",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["DONE221"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            [
+              "START221",
+              "START221",
+              "START221",
+              "DONE221",
+              "START221",
+              "compact_boundary",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "DONE221",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "DONE221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "cutUp245": {
+    "evidence_id": "ev_c324e61d86fd03ac2cb9c6f8be771fde1b4ceeb7bba2622b94f8193cd255d741",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cut",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "cutOld245": {
+    "evidence_id": "ev_530b5dc3f18eceea321f4ac0b3686a039257c540c620a74d709527b34c9c55b9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cut",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "keepUp245": {
+    "evidence_id": "ev_128156e25af4427a54820b00cd70be1264e5af5c150cc17ff4370c8dca1a00d9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_2",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "normal3",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_3",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "cut1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_2",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "twice1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_3",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_3",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "cut2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_3",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "last2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_3",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "keepOld245": {
+    "evidence_id": "ev_88cfcbf075722aa0a9a80df9dbd66ad9dd86987fd612aa6afbb4116359f92b9c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "normal3",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "cut1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "twice1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_3",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "cut2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      },
+      {
+        "key": "last2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "relinkUp245": {
+    "evidence_id": "ev_d02ca5a4163ac6d2775c1203ca13354a78b8595fa6ad6b739f7e9be290d9417f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "START221",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_2",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      },
+      {
+        "key": "cut1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_2",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      },
+      {
+        "key": "twice1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_3",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "SUMMARY245",
+              "CONTINUED245_3",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      }
+    ]
+  },
+  "relinkOld245": {
+    "evidence_id": "ev_93cf23a0153b823e98af240ceeba244e1b388eb3fb18e324dfcbd3e3c1048670",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal2",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["SECOND243"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": false,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": false
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      },
+      {
+        "key": "cut1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_2",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_2\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      },
+      {
+        "key": "twice1",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["CONTINUED245_2"]],
+              ["text",["CONTINUED245_3"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["CONTINUED245_3"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "CONTINUED245_3",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": false,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221"
+            ]
+          ],
+          [
+            {
+              "headUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]",
+              "anchorUuid": "user:\"This session is being continued from a previous conversation that ran out of context. The summ",
+              "tailUuid": "assistant:[{\"type\":\"text\",\"text\":\"CONTINUED245_3\"}]"
+            },
+            {
+              "keep": true,
+              "tokens": true
+            },
+            [
+              "START221",
+              "START221",
+              "START221",
+              "ORIGINAL245",
+              "CONTINUED245_2",
+              "CONTINUED245_3",
+              "START221",
+              "compact_boundary",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "SUMMARY245",
+              "command-name",
+              "command-name",
+              "local-command-stdout",
+              "local-command-stdout",
+              "START221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221",
+              "NEXT221"
+            ]
+          ]
+        ],
+        "injected": true
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "partial",
+      "events": [
+        {
+          "step": 1,
+          "wrapped": [],
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "wrapped": [
+            {
+              "raw": "[1]",
+              "len": 3
+            },
+            null
+          ],
+          "receipts": [
+            [
+              "toolu_bad",
+              true,
+              "<tool_use_error>InputValidationError: Read failed due to the following issue:\nThe parameter `` type is expected as `object` but provided as `array`</tool_use_er"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "wrapped": [
+            {
+              "raw": "[1]",
+              "len": 3
+            },
+            null
+          ],
+          "receipts": [
+            [
+              "toolu_bad",
+              true,
+              "<tool_use_error>InputValidationError: Read failed due to the following issue:\nThe parameter `` type is expected as `object` but provided as `array`</tool_use_er"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "wrapped": [
+            {
+              "raw": "[1]",
+              "len": 3
+            },
+            null,
+            null
+          ],
+          "receipts": [
+            [
+              "toolu_bad",
+              true,
+              "<tool_use_error>InputValidationError: Read failed due to the following issue:\nThe parameter `` type is expected as `object` but provided as `array`</tool_use_er"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu221_2",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nHELLO\nb\r\nc\n",
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ]
+}
