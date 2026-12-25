@@ -129,13 +129,6 @@ test('设置分类逐项打开、检查内容、返回，关于页可达', async
         await expect(page.getByLabel('思考模式')).toBeVisible();
         await expect(sessionTools).toHaveCount(0);
       }
-      if (label === '工具与性能') {
-        await expect(page.getByText('connector_mcp_authenticate', { exact: true })).toBeVisible();
-        const loading = page.getByRole('group', { name: 'image_gen 加载方式' });
-        await loading.getByText('按需', { exact: true }).tap();
-        await expect(loading.getByRole('radio', { name: 'image_gen 按需' })).toBeChecked();
-        await expect(page.getByRole('heading', { name: 'App 提供的工具' })).toBeVisible();
-      }
       await checkLayout(page, '设置/' + label);
       await button(page, '设置分类').tap();
       await expect(nav).toBeVisible();

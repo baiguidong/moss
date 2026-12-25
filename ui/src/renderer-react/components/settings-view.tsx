@@ -6,11 +6,11 @@ import './settings-view.css';
 import * as React from 'react';
 import { SessionToolSettings } from './session-tools';
 import { AppMcpToolRows } from '@/components/app-mcp-tool-rows';
-import { AppToolSettingsRow, appToolLoadingLabel } from './app-tool-settings-row';
 import { AppIcon } from '@/components/app-icon';
 import { EmbeddedAppView } from '@/components/embedded-app-view';
 import { AppToolbarActions } from '@/components/app-settings';
 import { getVisibleAppSettingsEntries, type AppSettingsEntry } from '@/lib/app-navigation';
+import { ToolDescription } from '@/components/tool-description';
 import { MemoryDreamControl } from '@/components/memory-dream-control';
 import {
   Blocks,
@@ -363,12 +363,7 @@ function AppSettingsGroups({ entries, onSelect }: {
   );
 }
 
-const TOOL_LOADING_CHOICES = [
-  { value: 'always', label: '常驻' },
-  { value: 'deferred', label: '按需' },
-] as const;
-
-export function ToolLoadingSettingsList({
+export function ToolLoadingSettingsTable({
   value,
   onChange,
   featureEnabled = {},
@@ -378,99 +373,154 @@ export function ToolLoadingSettingsList({
   featureEnabled?: Record<string, boolean>;
 }) {
   return (
-    <Surface className="@container divide-y divide-border">
-      {MOSS_TOOL_GROUPS.map(group => {
-        const unavailable = group.feature && featureEnabled[group.feature] !== true;
-        return (
-          <section key={group.id}>
-            <h4 className="bg-muted/35 px-4 py-2 text-xs font-semibold">{group.label}</h4>
-            <ul className="divide-y divide-border">
-              {group.tools.map(tool => (
-                <li key={tool.name} className="flex flex-col gap-2 px-4 py-3 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-6">
-                  <div className="min-w-0 [overflow-wrap:anywhere]">
-                    <code className="block text-[13px] font-medium">{tool.name}</code>
-                    <p className="mt-1 text-xs leading-5 text-muted-foreground">{tool.description}</p>
-                  </div>
-                  {unavailable ? (
-                    <span className="text-xs text-muted-foreground">关闭</span>
-                  ) : (
-                    <fieldset aria-label={`${tool.name} 加载方式`} className="flex w-fit shrink-0 gap-0.5 rounded-md border border-border bg-muted/35 p-0.5">
-                      {TOOL_LOADING_CHOICES.map(mode => (
-                        <label key={mode.value} className="relative cursor-pointer">
+    <Surface>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] table-fixed text-left">
+          <colgroup>
+            <col className="w-24" />
+            <col className="w-[190px]" />
+            <col />
+            <col className="w-14" />
+            <col className="w-14" />
+            <col className="w-14" />
+          </colgroup>
+          <thead>
+            <tr className="border-b border-sidebar-border bg-sidebar-accent/45 text-xs font-medium text-muted-foreground">
+              <th className="px-4 py-3 font-medium">分组</th>
+              <th className="px-4 py-3 font-medium">工具</th>
+              <th className="px-4 py-3 font-medium">简短说明</th>
+              <th className="px-2 py-3 text-center font-medium">关闭</th>
+              <th className="px-2 py-3 text-center font-medium">常驻</th>
+              <th className="px-2 py-3 text-center font-medium">按需</th>
+            </tr>
+          </thead>
+          {MOSS_TOOL_GROUPS.map((group) => (
+            <tbody key={group.id} className="border-b border-sidebar-border last:border-b-0">
+              {group.tools.map((tool, toolIndex) => {
+                const selectedMode = value[tool.name] ?? tool.defaultMode;
+                const closed = group.feature
+                  ? featureEnabled[group.feature] !== true
+                  : false;
+                return (
+                  <tr
+                    key={tool.name}
+                    className="border-t border-sidebar-border first:border-t-0"
+                  >
+                    {toolIndex === 0 ? (
+                      <th
+                        scope="rowgroup"
+                        rowSpan={group.tools.length}
+                        className="border-r border-sidebar-border bg-sidebar/45 px-4 py-3 align-middle text-xs font-semibold text-foreground"
+                      >
+                        {group.label}
+                      </th>
+                    ) : null}
+                    <td className="px-4 py-3 align-middle">
+                      <code className="block [overflow-wrap:anywhere] text-[12px] font-medium text-foreground">
+                        {tool.name}
+                      </code>
+                    </td>
+                    <td className="px-4 py-3 align-middle text-xs leading-5 text-muted-foreground">
+                      <ToolDescription description={tool.description} toolName={tool.name} />
+                    </td>
+                    <td className="px-2 py-3 text-center align-middle">
+                      <input
+                        type="radio"
+                        name={`tool-loading-${tool.name}`}
+                        value="disabled"
+                        checked={closed}
+                        disabled
+                        aria-label={`${tool.name} 关闭`}
+                        className="h-4 w-4 accent-muted-foreground"
+                      />
+                    </td>
+                    {(['always', 'deferred'] as const).map((mode) => (
+                      <td key={mode} className="px-2 py-3 text-center align-middle">
+                        <label className={cn(
+                          'inline-flex items-center justify-center',
+                          closed ? 'cursor-not-allowed opacity-45' : 'cursor-pointer',
+                        )}>
                           <input
                             type="radio"
-                            className="peer sr-only"
                             name={`tool-loading-${tool.name}`}
-                            value={mode.value}
-                            aria-label={`${tool.name} ${mode.label}`}
-                            checked={(value[tool.name] ?? tool.defaultMode) === mode.value}
-                            onChange={() => onChange(tool.name, mode.value)}
+                            value={mode}
+                            checked={!closed && selectedMode === mode}
+                            disabled={closed}
+                            onChange={() => onChange(tool.name, mode)}
+                            aria-label={`${tool.name} ${mode === 'always' ? '常驻' : '按需'}`}
+                            className="h-4 w-4 accent-primary"
                           />
-                          <span className="block whitespace-nowrap rounded px-3 py-1.5 text-xs text-muted-foreground peer-hover:text-foreground peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
-                            {mode.label}
-                          </span>
                         </label>
-                      ))}
-                    </fieldset>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          ))}
+        </table>
+      </div>
     </Surface>
   );
 }
 
-export function AppToolSettingsList({ apps }: { apps: StoredApp[] }) {
+export function AppToolSettingsTable({ apps }: { apps: StoredApp[] }) {
   const groups = apps.filter(app => app.enabled && (app.agentTools?.length || app.mcpServices?.length || app.contributes?.skills?.length));
+  const hasServices = groups.some(app => app.mcpServices?.length);
   return (
-    <Surface className="@container divide-y divide-border">
-      {groups.length === 0 && <p className="px-4 py-5 text-xs text-muted-foreground">已启用的 App 暂未提供 AI 工具。</p>}
-      {groups.map(app => {
-        const appId = app.id || app.name;
-        const title = app.displayName || app.title || app.name;
-        const skills = app.contributes?.skills;
-        const loading = appToolLoadingLabel(app);
-        return (
-          <React.Fragment key={appId}>
-            {(Boolean(app.agentTools?.length) || Boolean(skills?.length)) && (
-              <section>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 bg-muted/35 px-4 py-2 [overflow-wrap:anywhere]">
-                  <h4 className="min-w-0 text-xs font-semibold">{title}</h4>
-                  {appId !== title && <code className="min-w-0 text-xs text-muted-foreground">{appId}</code>}
-                </div>
-                <ul className="divide-y divide-border">
-                  {app.agentTools?.map(tool => (
-                    <AppToolSettingsRow
-                      key={tool.id}
-                      title={tool.title}
-                      identifier={`工具名称：${tool.name || tool.id}`}
-                      description={tool.description}
-                      loading={loading}
-                      status={tool.permission && !app.grants?.includes(tool.permission) ? '未授权' : '已注册'}
-                    />
+    <Surface>
+      {groups.length === 0 ? (
+        <p className="px-4 py-5 text-xs text-muted-foreground">已启用的 App 暂未提供 AI 工具。</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] table-fixed text-left" aria-label="App 提供的工具">
+            <colgroup>
+              <col className={hasServices ? 'w-40' : 'w-32'} />
+              <col className="w-[180px]" />
+              <col />
+              <col className="w-20" />
+              <col className="w-20" />
+            </colgroup>
+            <thead>
+              <tr className="border-b border-sidebar-border bg-sidebar-accent/45 text-xs text-muted-foreground">
+                <th className="px-4 py-3 text-center font-medium">来源</th>
+                <th className="px-4 py-3 font-medium">工具</th>
+                <th className="px-4 py-3 font-medium">简短说明</th>
+                <th className="px-3 py-3 font-medium">加载方式</th>
+                <th className="px-3 py-3 font-medium">状态</th>
+              </tr>
+            </thead>
+            {groups.map(app => (
+              <React.Fragment key={app.id || app.name}>
+                {Boolean(app.agentTools?.length) && <tbody className="border-b border-sidebar-border last:border-b-0">
+                  {app.agentTools!.map((tool, index) => (
+                    <tr key={tool.id} className="border-t border-sidebar-border first:border-t-0">
+                      {index === 0 && <th scope="rowgroup" rowSpan={app.agentTools!.length} className="border-r border-sidebar-border bg-sidebar/45 px-4 py-3 text-center align-middle text-xs font-semibold text-foreground">
+                        <span className="block break-words">{app.displayName || app.title || app.name} · App</span>
+                        <code className="mt-1 block break-all text-[11px] font-normal text-muted-foreground">{app.id || app.name}</code>
+                      </th>}
+                      <td className="px-4 py-3 text-xs">
+                        <span className="block break-words font-medium text-foreground">{tool.title}</span>
+                        <code className="mt-1 block break-all text-[11px] text-muted-foreground">工具名称：{tool.name || tool.id}</code>
+                      </td>
+                      <td className="break-words px-4 py-3 text-xs leading-5 text-muted-foreground">
+                        <ToolDescription description={tool.description} toolName={tool.id} />
+                      </td>
+                      <td className="px-3 py-3 text-xs text-muted-foreground">{app.toolScope === 'global' ? app.toolLoading === 'always' ? '全局常驻' : '全局按需' : '指定 · 选择后常驻'}</td>
+                      <td className="px-3 py-3 text-xs text-muted-foreground">{tool.permission && !app.grants?.includes(tool.permission) ? '未授权' : '已注册'}</td>
+                    </tr>
                   ))}
-                  {skills?.map(skill => (
-                    <AppToolSettingsRow
-                      key={`skill:${skill.id}`}
-                      title={skill.title}
-                      identifier={`${skill.cli ? 'CLI skill' : '技能'} · ${skill.id}`}
-                      description={skill.description}
-                      loading={app.toolScope === 'global' ? '全局 · 按需' : loading}
-                      status="已注册"
-                    />
-                  ))}
-                </ul>
-              </section>
-            )}
-            {app.mcpServices?.map(service => (
-              <AppMcpToolRows key={`${service.instanceId}/${service.name}/${service.revision}`} app={app} service={service} />
+                </tbody>}
+                {!!app.contributes?.skills?.length && <tbody className="border-b border-sidebar-border">{app.contributes.skills.map((skill,index)=><tr key={skill.id} className="border-t border-sidebar-border">
+                  {index===0&&<th scope="rowgroup" rowSpan={app.contributes!.skills!.length} className="border-r border-sidebar-border px-4 py-3 text-center text-xs">{app.displayName||app.name}</th>}
+                  <td className="px-4 py-3 text-xs"><span className="block font-medium">{skill.title}</span><code>{skill.cli ? 'CLI skill' : '技能'} · {skill.id}</code></td><td className="px-4 py-3 text-xs text-muted-foreground">{skill.description}</td><td className="px-3 py-3 text-xs text-muted-foreground">{app.toolScope==='global'?'全局 · 按需':'指定 · 选择后常驻'}</td><td className="px-3 py-3 text-xs text-muted-foreground">已注册</td>
+                </tr>)}</tbody>}
+                {app.mcpServices?.map(service => <AppMcpToolRows key={`${service.instanceId}/${service.name}/${service.revision}`} app={app} service={service} />)}
+              </React.Fragment>
             ))}
-          </React.Fragment>
-        );
-      })}
+          </table>
+        </div>
+      )}
     </Surface>
   );
 }
@@ -1368,7 +1418,7 @@ export function SettingsView({
                 </div>
                 <div className="min-h-0 flex-1"><EmbeddedAppView key={`${selectedAppSetting.id}:${selectedAppSetting.version}:${selectedAppSetting.route}:${appRefreshKey}`} appName={selectedAppSetting.appName} app={selectedApp} route={selectedAppSetting.route} compact /></div>
               </section> : <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-                <div className={cn("settings-detail mx-auto space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", visibleSections.some(section => section.id === 'tools') ? "max-w-5xl" : "max-w-3xl", !deferredSearchQuery && visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
+                <div className={cn("settings-detail mx-auto max-w-3xl space-y-6 px-5 py-7 pb-16 sm:px-8 lg:px-10", !deferredSearchQuery && visibleSections.length === 1 && "[&_.settings-section-heading]:hidden")}>
                   {(deferredSearchQuery || activeGroup.id !== 'work-modes') && <div>
                     <h1 className="text-xl font-semibold tracking-tight text-foreground">
                       {deferredSearchQuery ? '搜索设置' : activeGroup.title}
@@ -2090,7 +2140,7 @@ export function SettingsView({
                       <h3 className="text-[15px] font-semibold text-foreground">Moss 内置工具</h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">常驻工具会在每次请求中提供完整参数；按需工具只公布名称，首次命中时会按分组一起加载。</p>
                     </div>
-                    <ToolLoadingSettingsList
+                    <ToolLoadingSettingsTable
                       value={toolLoadingDraft}
                       onChange={updateToolLoading}
                     />
@@ -2098,7 +2148,7 @@ export function SettingsView({
                       <h3 className="text-[15px] font-semibold text-foreground">App 提供的工具</h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">工具范围由 App 统一声明，默认需在会话中选择。选中的 App 或子服务工具常驻；未选中的全局工具按需加载。</p>
                     </div>
-                    <AppToolSettingsList apps={apps} />
+                    <AppToolSettingsTable apps={apps} />
                   </section>
                 ) : null}
 

@@ -160,14 +160,13 @@ describe('Apps management', () => {
     expect(prompt.detail).toContain('工具名称：computer_use');
   });
 
-  test('groups MCP tool rows under one service heading', () => {
-    const html = renderToStaticMarkup(<AppMcpToolRows app={settingsApp()} service={{
-      appId: 'example.settings', instanceId: 'instance', name: 'knowledge', revision: '1', status: 'connected',
+  test('centers the MCP service cell across long tool rows', () => {
+    const html = renderToStaticMarkup(<table><AppMcpToolRows app={settingsApp()} service={{
+      appId: 'moss.knowledge-rag', instanceId: 'instance', name: 'knowledge', revision: '1', status: 'connected',
       tools: [{ name: 'search_knowledge', description: 'Search documents', disabled: false }, { name: 'get_document', description: 'Read a document', disabled: false }],
-    } as any} />);
-    expect(html.match(/<h4\b/g)).toHaveLength(1);
-    expect(html.match(/<li\b/g)).toHaveLength(2);
-    expect(html).toContain('example.settings.knowledge');
+    } as any} /></table>);
+    expect(html).toContain('rowSpan="2"');
+    expect(html).toContain('align-middle');
   });
 
   test('shows tool names, purpose, effects and authorization independently of Backend actions', () => {

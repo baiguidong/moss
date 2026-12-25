@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { AppToolSettingsList } from '@/components/settings-view';
+import { AppToolSettingsTable } from '@/components/settings-view';
 import type { StoredApp } from '@/types';
 import '@/globals.css';
 
@@ -14,6 +14,6 @@ function Fixture() {
     refresh();
     return () => { active = false; off(); };
   }, []);
-  return <main className="mx-auto max-w-6xl p-6"><h1 className="mb-4 text-lg font-semibold">App 提供的工具</h1><AppToolSettingsList apps={apps} /></main>;
+  return <main className="mx-auto max-w-6xl p-6"><h1 className="mb-4 text-lg font-semibold">App 提供的工具</h1><AppToolSettingsTable apps={apps} /></main>;
 }
 createRoot(document.getElementById('root')!).render(<Fixture />);
