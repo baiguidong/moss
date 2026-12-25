@@ -351,12 +351,16 @@ it('restores persisted parallel hook context once and only for the matching tool
   const a = result('a')
   const b = result('b')
   const first = hook('a', call)
+  const followUp = hook('a', first)
+  const third = hook('a', followUp)
   const second = hook('b', a)
   const last = hook('b', b)
   const branch = transcriptEntry(5)
-  const entries = [call, first, a, second, b, last, hook('c', a), branch, hook('a', branch)]
+  const entries = [call, first, followUp, third, hook('b', third), a, second, b, last, hook('c', a), branch, hook('a', branch)]
   const { chain } = restoreChain(entries, last)
-  expect(chain.filter(m => m.type === 'attachment').map(m => m.uuid)).toEqual([first.uuid, second.uuid, last.uuid])
+  expect(chain.filter(m => m.type === 'attachment').map(m => m.uuid)).toEqual([
+    first.uuid, followUp.uuid, third.uuid, second.uuid, last.uuid,
+  ])
 })
 
 it('recovers a missing parent within five seconds on the same side of the transcript', () => {

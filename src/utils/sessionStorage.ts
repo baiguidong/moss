@@ -2088,17 +2088,25 @@ function recoverPersistedToolContext(
     }
   }
   const inserts = new Map<UUID, TranscriptMessage[]>()
+  const contextTargets = new Map<UUID, UUID>()
   for (const entry of messages.values()) {
     if (entry.type !== 'attachment' || seen.has(entry.uuid) || !entry.parentUuid ||
         entry.attachment.type !== 'hook_additional_context') continue
     const { hookEvent, toolUseID } = entry.attachment
     if (hookEvent !== 'PreToolUse' && hookEvent !== 'PostToolUse') continue
     const parent = messages.get(entry.parentUuid)
-    if (!parent || !seen.has(parent.uuid) || parent.isSidechain !== entry.isSidechain) continue
-    const assistant = parent.type === 'user' && parent.parentUuid ? messages.get(parent.parentUuid) : parent
-    if (assistant?.type !== 'assistant') continue
-    const target = results.get(assistant.message.id)?.get(toolUseID)
+    if (!parent || parent.isSidechain !== entry.isSidechain) continue
+    let target: UUID | undefined
+    if (parent.type === 'attachment' && parent.attachment.type === 'hook_additional_context') {
+      // Multiple hooks on one call can form a chain in transcript order.
+      if (parent.attachment.toolUseID !== toolUseID || parent.attachment.hookEvent !== hookEvent) continue
+      target = contextTargets.get(parent.uuid)
+    } else if (seen.has(parent.uuid)) {
+      const assistant = parent.type === 'user' && parent.parentUuid ? messages.get(parent.parentUuid) : parent
+      if (assistant?.type === 'assistant') target = results.get(assistant.message.id)?.get(toolUseID)
+    }
     if (!target) continue
+    contextTargets.set(entry.uuid, target)
     const list = inserts.get(target)
     if (list) list.push(entry)
     else inserts.set(target, [entry])
