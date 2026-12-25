@@ -1,0 +1,7444 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "0a756278f",
+    "e8b6e1712",
+    "8a7b66f7f",
+    "80aba968c",
+    "7cf97210f"
+  ],
+  "jsonUp228": {
+    "evidence_id": "ev_21427b8e88ffc819b5a5c752492751762be8ada2e52f3de062172c2030628452",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"hello\"}",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "format",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "email",
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"hello\"}",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "custom",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "unknown228",
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"hello\"}",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "invalid",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: data/properties/value/type must be equal to one of the allowed values, data/properties/value/type must be array, data/properties/value/type must match a schema in anyOf\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "broken",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: Invalid regular expression: missing terminating ] for character class\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badjson",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not valid JSON: JSON Parse error: Expected '}'\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "nil",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badroot",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bool",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: strict mode: unknown keyword: \"notAKeyword\"\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"hello\"}",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "scalar",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "blank",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "jsonOld228": {
+    "evidence_id": "ev_a3fc1641cd4908e388104361c5f881ffabd6887e476a9ad6da859b6e6386db4a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "format",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "custom",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "invalid",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "broken",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badjson",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Moss failed to start: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at jsonParse (file://<repo>/bin/cli.js:8411:50)\n    at Command.<anonymous> (file://<repo>/bin/cli.js:530538:20)"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "nil",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badroot",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bool",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "unknown",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "scalar",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "blank",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "jsonNew228": {
+    "evidence_id": "ev_3a26d9d220c26d673d0882cf0192d2107282c30e2b15275b7beef7fd23824e78",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "format",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "email",
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "email",
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "custom",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "unknown228",
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "format": "unknown228",
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "invalid",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: data/properties/value/type must be equal to one of the allowed values, data/properties/value/type must be array, data/properties/value/type must match a schema in anyOf\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "broken",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: Invalid regular expression: /[/u: Unterminated character class\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badjson",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not valid JSON: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "nil",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "badroot",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bool",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema must be a JSON object\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 1,
+            "signal": null,
+            "error": "Error: --json-schema is not a valid JSON Schema: strict mode: unknown keyword: \"notAKeyword\"\n"
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "hello"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "scalar",
+        "events": [
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: root: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "blank",
+        "events": [
+          {
+            "phase": 0,
+            "structured": false,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "resultUp": {
+    "evidence_id": "ev_13edddbc8c76beda98910689d6c383050f2ca4399ed8364c8294e3b2d8405f75",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "retry",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "valid"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"valid\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "valid"
+            },
+            "fail": false,
+            "done": "{\"value\":\"valid\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"second\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "done": "{\"value\":\"second\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "drop",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "follow",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          },
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t2"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t2\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "alwaysBad",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "disconnect",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      }
+    ]
+  },
+  "resultOld": {
+    "evidence_id": "ev_87abf32b3c0af7f157c767cc7232f4afabbf39ef87b666a5c324096578df2423",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 1,
+            "hit": 3,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 1,
+            "hit": 4,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_turns",
+            "fail": true,
+            "turns": 5,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "retry",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_turns",
+            "fail": true,
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "done": "DONE221",
+            "turns": 3,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "drop",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 CONNECTION228",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": true,
+            "done": "API Error: 400 CONNECTION228",
+            "turns": 2,
+            "stop": "stop_sequence"
+          }
+        ]
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 1,
+            "hit": 3,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 1,
+            "hit": 4,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ],
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_turns",
+            "fail": true,
+            "turns": 5,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "follow",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "PLAIN228",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "alwaysBad",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "disconnect",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "done": "d from model API. Transport error: other side closed (UND_ERR_SOCKET).",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": true,
+            "done": "API Error: No response received from model API. Transport er",
+            "turns": 2,
+            "stop": "stop_sequence"
+          }
+        ]
+      }
+    ]
+  },
+  "resultFinal": {
+    "evidence_id": "ev_87ea07454f70c93e1dc5b9b0309cea855e54bb6c22cd060bdbb678988fae0f49",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "repeat",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "retry",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "valid"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"valid\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "valid"
+            },
+            "fail": false,
+            "done": "{\"value\":\"valid\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"second\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "done": "{\"value\":\"second\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "drop",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "follow",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                null,
+                "\"Structured output provided successfully\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          },
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t2"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t2\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "alwaysBad",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "structured": true,
+            "prior": [
+              [
+                true,
+                "\"Output does not match required schema: /value: must be string\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "error_max_structured_output_retries",
+            "fail": true,
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ]
+      },
+      {
+        "key": "disconnect",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"t1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "t1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"t1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ]
+      }
+    ]
+  },
+  "receiptsUp": {
+    "evidence_id": "ev_3feab77f28467ead462ceaa2e7a1e80f375573b5b5cb6e05de97c69a8b7325c7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "multi",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"second\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "done": "{\"value\":\"second\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ],
+        "receipts": [
+          "s228_1_1",
+          "s228_1_1",
+          "s228_1_2",
+          "s228_1_2"
+        ]
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ],
+        "receipts": [
+          "s228_1_1",
+          "s228_1_1"
+        ]
+      }
+    ]
+  },
+  "receiptsNew": {
+    "evidence_id": "ev_c392b88fbb4e352cc823f77707fdf148afd6f4970238c64f22dce6a292bf7ee1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "multi",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"second\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "second"
+            },
+            "fail": false,
+            "done": "{\"value\":\"second\"}",
+            "turns": 3,
+            "stop": "tool_use"
+          }
+        ],
+        "receipts": [
+          "s228_1_1",
+          "s228_1_2",
+          "s228_1_1",
+          "s228_1_2"
+        ]
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "structured": true,
+            "prior": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "{\"value\":\"result1\"}",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "structured": {
+              "value": "result1"
+            },
+            "fail": false,
+            "done": "{\"value\":\"result1\"}",
+            "turns": 2,
+            "stop": "tool_use"
+          }
+        ],
+        "receipts": [
+          "s228_1_1",
+          "s228_1_1"
+        ]
+      }
+    ]
+  },
+  "injectUp228": {
+    "evidence_id": "ev_83188064f083307ba6e9eeaa57e24ab35eb88cb3d5ec0da159378b0478d686b5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              "msg228_1",
+              "msg228_2",
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              "msg228_1",
+              "msg228_2",
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withoutid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              "f388b8c2-a36a-419d-9e47-cfcc1da6520f",
+              "ae2ee342-901f-444c-8339-cfddaeafcdab",
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              "f388b8c2-a36a-419d-9e47-cfcc1da6520f",
+              "ae2ee342-901f-444c-8339-cfddaeafcdab",
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "injectOld228": {
+    "evidence_id": "ev_df7cf57626982e2adbbc4bd6bb5d6b0cc510f3fc0efbfad3fb442643fddeb5c9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              "msg228_1",
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              "msg228_1",
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withoutid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              null,
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              null,
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "injectNew228": {
+    "evidence_id": "ev_49e72a392550f8af9550f56786656677dd96c384226ab6ba7384a02b1e729061",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              "msg228_1",
+              "msg228_2",
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              "msg228_1",
+              "msg228_2",
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withoutid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"[Tool result missing due to internal error]\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"[Tool result missing due to internal error]\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              "c48f3e1e-1008-4295-9487-2eeefe233001",
+              "59a88dd4-e1c6-4a08-ae06-6b6dd4bb38b2",
+              "msg_1",
+              "msg_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              "c48f3e1e-1008-4295-9487-2eeefe233001",
+              "59a88dd4-e1c6-4a08-ae06-6b6dd4bb38b2",
+              "msg_1",
+              "msg_2",
+              "msg_3"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "orderedUp": {
+    "evidence_id": "ev_6a22223dfbbede6d57bb9cccda8bd1bae2f09498df3b63cdf456b07abbd44d18",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "59018ae7-b7fa-418f-9877-1b1ec0cdafec",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "25208a23-6860-4745-8aae-4fbaa6fc1368",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "59018ae7-b7fa-418f-9877-1b1ec0cdafec",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "25208a23-6860-4745-8aae-4fbaa6fc1368",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "4d8e6f8c-9a47-4ff9-8433-4f69a5d87fea",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "95463b89-b8d2-4827-aa6e-87754a69f663",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "4d8e6f8c-9a47-4ff9-8433-4f69a5d87fea",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "95463b89-b8d2-4827-aa6e-87754a69f663",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "orderedOld": {
+    "evidence_id": "ev_c8ef0b69f51b4c42e06c017a6e520194cf3280360f9608f077cabd5046869504",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                null,
+                false
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                null,
+                false
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                false
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                false
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "orderedNew": {
+    "evidence_id": "ev_763ab95bec868ce31a812225832da376d0644dbc6bf5305da8b8b03414842ee5",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "missing",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "f71fb692-fd70-45fe-9a41-a52f2b9e14c4",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "d7ee11ba-ae68-4c1d-bb46-961859a9ce6d",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "f71fb692-fd70-45fe-9a41-a52f2b9e14c4",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "d7ee11ba-ae68-4c1d-bb46-961859a9ce6d",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "withid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "031e5909-ac14-493c-b275-0a2493f7ffbd",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "2b9c9a4c-5703-48d7-a08b-7fa26eb59d33",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "031e5909-ac14-493c-b275-0a2493f7ffbd",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "2b9c9a4c-5703-48d7-a08b-7fa26eb59d33",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      },
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                "msg228_1",
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                "msg228_2",
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "legacyUp": {
+    "evidence_id": "ev_f529d236f3a9d7f727aed84a8bcdfd4a771f86534c088d246934184f085ba554",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "legacyOld": {
+    "evidence_id": "ev_d42a86b06a3a8485991ab5b32eab9c4f2cb00edbe4c70349365c97b26b54f03d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "legacyNew": {
+    "evidence_id": "ev_27d1bc3ccc2a271e2a1ee7c243c9699b4cc729a7f9e8c61cd54be634f288917f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "uuidwithid",
+        "events": [
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "blocks": [
+              [
+                "call",
+                "call228_1"
+              ],
+              [
+                "result",
+                "call228_1",
+                "\"RESULT228_1\""
+              ],
+              [
+                "call",
+                "call228_2"
+              ],
+              [
+                "result",
+                "call228_2",
+                "\"RESULT228_2\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          },
+          {
+            "phase": 1,
+            "ids": [
+              [
+                null,
+                true
+              ],
+              [
+                "msg_1",
+                true
+              ],
+              [
+                null,
+                true
+              ],
+              [
+                "msg_2",
+                true
+              ],
+              [
+                "msg_3",
+                true
+              ],
+              [
+                "msg_4",
+                true
+              ]
+            ],
+            "pairs": [
+              "call228_1",
+              "call228_1",
+              "call228_2",
+              "call228_2"
+            ],
+            "results": 2
+          }
+        ]
+      }
+    ]
+  },
+  "queueUp": {
+    "evidence_id": "ev_a89829f4067003e180bfb3e5f8b3ab910faedfda85434555229c4a1324ba9d6e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "q1",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          },
+          {
+            "hit": 2,
+            "start": true,
+            "next": 1,
+            "tool": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\"}]"
+          ],
+          [
+            "error_max_turns",
+            2,
+            null
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "success",
+            1,
+            "ANSWER228"
+          ]
+        ]
+      },
+      {
+        "key": "q4",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          },
+          {
+            "hit": 2,
+            "start": true,
+            "next": 1,
+            "tool": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER228",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\"}]"
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "success",
+            2,
+            "ANSWER228"
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\"normal prompt START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "bash",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\"<bash-stdout>log</bash-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "local",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\"<local-command-stdout>log</local-command-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\"here is <bash-stdout>log</bash-stdout> pasted START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      }
+    ]
+  },
+  "queueOld": {
+    "evidence_id": "ev_0553e53d97ceb13eeb3856cc0139535501f0fd12e59d4165f832184ec014cc66",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "q1",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\\n\\n<system-r"
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "error_max_turns",
+            2,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "q4",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          },
+          {
+            "hit": 2,
+            "start": true,
+            "next": 1,
+            "tool": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER228",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\\n\\n<system-r"
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "success",
+            2,
+            "ANSWER228"
+          ]
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\"normal prompt START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "bash",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "local",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      }
+    ]
+  },
+  "queueNew": {
+    "evidence_id": "ev_5bd9f13fa471cb88069deac18591c4cd72bc75ab3f8821dbf2d82ed72ccbb5ab",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "q1",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          },
+          {
+            "hit": 2,
+            "start": true,
+            "next": 1,
+            "tool": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_max_turns",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\\n\\n<system-r"
+          ],
+          [
+            "error_max_turns",
+            2,
+            null
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "success",
+            1,
+            "ANSWER228"
+          ]
+        ]
+      },
+      {
+        "key": "q4",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          },
+          {
+            "hit": 2,
+            "start": true,
+            "next": 1,
+            "tool": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER228",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            "\" START221\""
+          ],
+          [
+            "user",
+            false,
+            "[{\"tool_use_id\":\"read_1\",\"type\":\"tool_result\",\"content\":\"1\\tSNAPSHOT_222\\n2\\t\\n\\n<system-r"
+          ],
+          [
+            "user",
+            true,
+            "\"NEXT221\""
+          ],
+          [
+            "success",
+            2,
+            "ANSWER228"
+          ]
+        ]
+      }
+    ]
+  },
+  "ackUp": {
+    "evidence_id": "ev_6c5a97fb2726c2861d388ec8e71a9e64148c0e7943b0f19a83fdd6dfa3601e39",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"normal prompt START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "bash",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<bash-stdout>log</bash-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"here is <bash-stdout>log</bash-stdout> pasted START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "local",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<local-command-stdout>log</local-command-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "err",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<local-command-stderr>text</local-command-stderr> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "blocks",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "[{\"type\":\"text\",\"text\":\"<bash-stderr>log</bash-stderr> START221\"}]"
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "task",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<task-notification>sample</task-notification> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "tick",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<tick>text</tick> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "noid",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      }
+    ]
+  },
+  "ackOld": {
+    "evidence_id": "ev_e927cae77a435e2c6e020d0f5a8383fdcd8e0206413beb2aa34bf8b1fa2b4de8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"normal prompt START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "bash",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "local",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "err",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "blocks",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "task",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "tick",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "noid",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      }
+    ]
+  },
+  "ackFinal": {
+    "evidence_id": "ev_53a4b93c64eb072b892713144680f4aec3372406eed4f482fc7f2fcc9c5c1e69",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"normal prompt START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "bash",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<bash-stdout>log</bash-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"here is <bash-stdout>log</bash-stdout> pasted START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "local",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<local-command-stdout>log</local-command-stdout> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "err",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<local-command-stderr>text</local-command-stderr> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "blocks",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "[{\"type\":\"text\",\"text\":\"<bash-stderr>log</bash-stderr> START221\"}]"
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "task",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<task-notification>sample</task-notification> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "tick",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            true,
+            true,
+            true,
+            "\"<tick>text</tick> START221\""
+          ],
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "noid",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      },
+      {
+        "key": "off",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "success",
+            1,
+            "DONE221"
+          ]
+        ]
+      }
+    ]
+  }
+}
