@@ -400,6 +400,38 @@ function toBlocks(v: PromptValue): ContentBlockParam[] {
   return typeof v === 'string' ? [{ type: 'text', text: v }] : v
 }
 
+export function createTextResultWriter(
+  write: (text: string) => void,
+  options: { maxTurns?: number; maxBudgetUsd?: number },
+) {
+  let separator = ''
+  return (message:
+    | { subtype: 'success'; result: string }
+    | { subtype: 'error_during_execution' | 'error_max_turns' | 'error_max_budget_usd' | 'error_max_structured_output_retries' }
+  ) => {
+    let text: string
+    switch (message.subtype) {
+      case 'success':
+        text = message.result.endsWith('\n') ? message.result : message.result + '\n'
+        break
+      case 'error_during_execution':
+        text = 'Execution error'
+        break
+      case 'error_max_turns':
+        text = `Error: Reached max turns (${options.maxTurns})`
+        break
+      case 'error_max_budget_usd':
+        text = `Error: Exceeded USD budget (${options.maxBudgetUsd})`
+        break
+      case 'error_max_structured_output_retries':
+        text = 'Error: Failed to provide valid structured output after maximum retries'
+        break
+    }
+    write(separator + text)
+    separator = text.endsWith('\n') ? '\n' : '\n\n'
+  }
+}
+
 // Each headless prompt creates a new engine. Preserve a foreground Bash cd
 // without changing the process directory or the workspace root.
 export async function getPrintTurnCwd(): Promise<string> {
@@ -817,6 +849,9 @@ export async function runHeadless(
   // read for the exit code / final result. Avoid accumulating every message in
   // memory for the entire session.
   const needsFullArray = options.outputFormat === 'json' && options.verbose
+  const writeTextResult = options.outputFormat !== 'json' && options.outputFormat !== 'stream-json'
+    ? createTextResultWriter(writeToStdout, options)
+    : undefined
   const messages: SDKMessage[] = []
   let lastMessage: SDKMessage | undefined
   // Streamlined mode transforms messages when CLAUDE_CODE_STREAMLINED_OUTPUT=true and using stream-json
@@ -855,6 +890,9 @@ export async function runHeadless(
       }
     } else if (options.outputFormat === 'stream-json' && options.verbose) {
       await structuredIO.write(message)
+    } else if (message.type === 'result') {
+      // A background task can start a new turn before the stream closes.
+      writeTextResult?.(message)
     }
     // Should not be getting control messages or stream events in non-stream mode.
     // Also filter out streamlined types since they're only produced by the transformer.
@@ -904,28 +942,8 @@ export async function runHeadless(
       if (!lastMessage || lastMessage.type !== 'result') {
         throw new Error('No messages returned')
       }
-      switch (lastMessage.subtype) {
-        case 'success':
-          writeToStdout(
-            lastMessage.result.endsWith('\n')
-              ? lastMessage.result
-              : lastMessage.result + '\n',
-          )
-          break
-        case 'error_during_execution':
-          writeToStdout(`Execution error`)
-          break
-        case 'error_max_turns':
-          writeToStdout(`Error: Reached max turns (${options.maxTurns})`)
-          break
-        case 'error_max_budget_usd':
-          writeToStdout(`Error: Exceeded USD budget (${options.maxBudgetUsd})`)
-          break
-        case 'error_max_structured_output_retries':
-          writeToStdout(
-            `Error: Failed to provide valid structured output after maximum retries`,
-          )
-      }
+      // Each turn was printed as soon as its result arrived.
+      break
   }
 
   // Log headless latency metrics for the final turn

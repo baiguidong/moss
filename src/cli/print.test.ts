@@ -4,7 +4,18 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { getCanUseToolFn, getPrintTurnCwd, joinPromptValues } from './print.js'
+import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, joinPromptValues } from './print.js'
+
+test('text results print immediately with a blank line between completed turns', () => {
+  const chunks: string[] = []
+  const write = createTextResultWriter(text => chunks.push(text), { maxTurns: 1 })
+  write({ subtype: 'success', result: 'first' })
+  expect(chunks).toEqual(['first\n'])
+  write({ subtype: 'success', result: 'second\n' })
+  write({ subtype: 'error_max_turns' })
+  write({ subtype: 'success', result: 'last' })
+  expect(chunks.join('')).toBe('first\n\nsecond\n\nError: Reached max turns (1)\n\nlast\n')
+})
 
 test('print keeps the current shell directory between turns until it disappears', async () => {
   const initial = process.cwd()
