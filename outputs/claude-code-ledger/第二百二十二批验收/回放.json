@@ -1,0 +1,1951 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "c1c12099a",
+  "attUp": {
+    "evidence_id": "ev_e71bf0aa24204be387f2c5f2133472dcbf84d1c92dc62ff23896fdd1907d31f0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "directory",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "directory",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "directory",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "skill",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "prompt_snapshot"
+            ],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "attOld": {
+    "evidence_id": "ev_729e9ccab5db3b180c12873f18dea46de3c7cb017ab2f7cbac286e1e0bf7fec6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "directory",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "skill",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "attNew": {
+    "evidence_id": "ev_175c4b384956d51c8bbee96252a239ca0cd564a8111b217860e68f4cb8d58e8a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "deleted",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["note.txt"]],
+              ["text",["SNAPSHOT_222"]],
+              ["text",null],
+              ["text",["note.txt"]],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "file"
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "directory",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",["one.txt"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              "directory"
+            ],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [
+              "directory"
+            ],
+            "snapshot": []
+          }
+        ]
+      },
+      {
+        "key": "skill",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null]
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",["skills are available"]],
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              ["text",null],
+              ["text",null],
+              ["thinking",null],
+              ["text",null],
+              ["tool_use",null],
+              ["tool_result",["one.txt"]],
+              ["text",null],
+              ["text",["skills are available"]],
+              ["text",null]
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [],
+            "snapshot": []
+          },
+          {
+            "phase": 1,
+            "attachments": [],
+            "snapshot": []
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "changed",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "directory",
+      "events": [
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",["one.txt"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",["one.txt"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",null],
+            ["text",["one.txt"]],
+            ["text",null],
+            ["text",null],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null],
+            ["text",["skills are available"]],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "DONE221",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ]
+}
