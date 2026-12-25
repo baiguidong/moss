@@ -271,6 +271,12 @@ export function createMossClient(transport, platform = {}) {
   appDiscovery: (payload) => transport.invoke('app:discovery-preferences', payload),
   connectorApp: (payload) => transport.invoke('app:connector', payload),
   appMarketplace: {
+    notices: reason => transport.invoke('app-market:notices', reason),
+    noticeAction: payload => transport.invoke('app-market:notice-action', payload),
+    onNoticesChanged: callback => {
+      transport.on('app-market:notices-changed', callback);
+      return () => transport.off('app-market:notices-changed', callback);
+    },
     cancelDownload: payload => transport.invoke('app-market:cancel-download', payload),
     list: (payload) => transport.invoke('app-market:list', payload),
     getDetails: (payload) => transport.invoke('app-market:get-details', payload),

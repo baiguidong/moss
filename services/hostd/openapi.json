@@ -6,6 +6,281 @@
     "description": "HTTP over a private Unix socket or Windows named pipe. Read the local endpoint from MOSS_HOME/hostd/endpoint."
   },
   "paths": {
+    "/v1/apps/market-notices/state": {
+      "get": {
+        "summary": "Read current marketplace notices",
+        "operationId": "marketNoticesState",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Moss-Owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current market notices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/market-notices/sync": {
+      "post": {
+        "summary": "Reconcile cache, fresh market index, installed versions or record a failed refresh",
+        "operationId": "marketNoticesSync",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Moss-Owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fresh",
+                      "cache",
+                      "failed",
+                      "installed"
+                    ]
+                  },
+                  "catalogId": {
+                    "type": "string"
+                  },
+                  "generatedAt": {
+                    "type": "integer"
+                  },
+                  "apps": {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "appId",
+                        "targetVersion",
+                        "compatible"
+                      ]
+                    }
+                  },
+                  "previous": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "installed": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current market notices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/market-notices/wait": {
+      "post": {
+        "summary": "Wait for a new revision or an exclusive 60 second refresh lease",
+        "operationId": "marketNoticesWait",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Moss-Owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision",
+                  "startedAt"
+                ],
+                "properties": {
+                  "revision": {
+                    "type": "integer"
+                  },
+                  "startedAt": {
+                    "type": "integer"
+                  },
+                  "resumedAt": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current market notices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/market-notices/claim": {
+      "post": {
+        "summary": "Atomically claim previously unannounced events",
+        "operationId": "marketNoticesClaim",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Moss-Owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mode",
+                  "events"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "claim"
+                    ]
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current market notices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apps/market-notices/action": {
+      "post": {
+        "summary": "Ignore events or acknowledge successfully displayed new app details",
+        "operationId": "marketNoticesAction",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Moss-Owner",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mode",
+                  "events"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "ignore",
+                      "viewed"
+                    ]
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current market notices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/health": {
       "get": {
         "summary": "Service instance and API version",
@@ -2077,6 +2352,41 @@
   },
   "components": {
     "schemas": {
+      "MarketNotices": {
+        "type": "object",
+        "required": [
+          "revision",
+          "notices"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "eventId",
+                "kind",
+                "appId",
+                "targetVersion",
+                "detectedAt",
+                "announced"
+              ]
+            }
+          },
+          "claimed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "due": {
+            "type": "boolean"
+          }
+        }
+      },
       "Health": {
         "type": "object",
         "properties": {

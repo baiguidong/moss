@@ -246,6 +246,7 @@ import {
   isAllowedAppMediaPermission,
 } from './apps/app-platform-host.mjs';
 import { createAppMarketplaceService, registerAppMarketplaceIpc } from './apps/app-marketplace.mjs';
+import { createMarketNotices } from './apps/market-notices.mjs';
 import { requireEnabledAppForLaunch, requireVerifiedAppForLaunch } from './apps/app-launch-policy.mjs';
 import { loadAppMarketConfiguration, loadAppTrustConfiguration } from './apps/app-trust.mjs';
 import {
@@ -1869,6 +1870,7 @@ const PROJECT_CREATION_SYSTEM_PROMPT = [
 const PROJECT_CREATION_TOOLS = ['ProjectPlan', 'ProjectResource', 'AskUserQuestion'];
 const PROJECT_SESSION_DEFAULTS = fs.readFileSync(new URL('./project-session-defaults.md', import.meta.url), 'utf8').trim();
 let appMarketplaceService = null;
+let marketNotices = null;
 
 function assertProjectCreationSession(sessionId) {
   const record = getSessionRecord(sessionId);
@@ -5197,7 +5199,10 @@ async function emitAppsChanged(payload = {}, installedAction) {
     // Runtime status transitions can arrive several times while an App is
     // stopping. They do not change the installed resource catalog, so avoid
     // rebuilding session snapshots during that short lifecycle window.
-    if (nextPayload.action !== 'runtime') refreshActiveSessionModelResources();
+    if (nextPayload.action !== 'runtime') {
+      refreshActiveSessionModelResources();
+      marketNotices?.installed();
+    }
     if (appAuthoring?.initialized && appRuntime) {
       for (const installation of appRuntime.installations.list()) {
         void appRuntime.publishHostEvent(installation.appId, appDefaultInstanceId(installation.appId), 'moss.apps/v1', 'authoring.changed', { revision: Date.now() }).catch(() => {});
@@ -8822,6 +8827,7 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
   if (isWebHost) await restoreAppConnectors(await listAllStoredAppsAsync());
 
   appMarketplaceService = createAppMarketplaceService({
+    onIndex: !isWebHost ? (catalog, previous) => marketNotices?.index(catalog, previous) : undefined,
     packageChecksums: isWebHost ? undefined : hostdClient.packageChecksums,
     downloads: createMarketplaceDownloads({ home: MOSS_HOME, client: hostdClient, catalog: appMarketConfiguration.indexUrl,
       getOwner: () => appRuntime.currentOwner().key }),
@@ -8846,6 +8852,30 @@ if (hasSingleInstanceLock) app.whenReady().then(async () => {
     ipcMain: updateGuardedAppIpc,
     catalogIpc: isWebHost ? updateGuardedAppIpc : ipcMain,
     service: appMarketplaceService,
+  });
+  if (!isWebHost && !prepareInstall && !selfTestTarget) {
+    marketNotices = createMarketNotices({
+      home: MOSS_HOME, client: hostdClient, indexUrl: appMarketConfiguration.indexUrl,
+      getOwner: () => appRuntime.defaultOwner.key, getMarket: () => appMarketplaceService,
+      getInstalled: listAllStoredAppsAsync, getWindow: () => mainWindow, createWindow,
+      Notification: electron.Notification,
+      log: error => mossLog('warn', 'app-market', '应用市场提醒同步失败', { error: error.message }),
+    });
+    powerMonitor.on('resume', marketNotices.resume);
+    app.on('browser-window-focus', (_event, win) => {
+      if (win === mainWindow) marketNotices.focus();
+    });
+    app.once('will-quit', marketNotices.stop);
+    marketNotices.start();
+  }
+  ipcMain.handle('app-market:notices', (event, reason) => {
+    if (!marketNotices || event.sender !== mainWindow?.webContents) return { notices: [], revision: 0 };
+    if (reason === 'online') marketNotices.resume();
+    return marketNotices.list();
+  });
+  ipcMain.handle('app-market:notice-action', (event, input) => {
+    if (!marketNotices || event.sender !== mainWindow?.webContents) throw new Error('应用市场提醒仅支持桌面主窗口');
+    return marketNotices.action(input);
   });
 
   const appDiscoveryPreferences = createAppDiscoveryPreferences({ rootDir: path.join(MOSS_HOME, 'app-preferences') });

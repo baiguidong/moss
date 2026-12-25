@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cleanIpcErrorMessage } from "@/lib/app-notifications";
-import { AppMarketplacePanel } from "@/components/app-marketplace-panel";
+import { AppMarketplacePanel, type MarketTarget } from "@/components/app-marketplace-panel";
 import { AppInstallProgressView } from '@/components/app-install-progress';
 import { isAppInstallActive, useAppInstallProgress } from '@/lib/app-install-progress';
 import type { AppInstance, StoredApp, BuiltinApp } from "../types";
@@ -307,7 +307,8 @@ export function AppRuntimeControls({ app, instance, onChanged, onOpenSettings, o
 
 export type AppListPosition = { category: string; query: string; top: number; builtins: boolean };
 
-export function AppsPanel({ apps, loading, onLaunch, onOpenUi, onRefresh, initialTab, onTabChange, kind, position }: {
+export function AppsPanel({ apps, loading, onLaunch, onOpenUi, onRefresh, initialTab, onTabChange, kind, position, marketTarget }: {
+  marketTarget?: MarketTarget;
   position?: React.MutableRefObject<AppListPosition | undefined>;
   onOpenUi?: (name: string, route: string) => void;
   kind?: 'app' | 'connector';
@@ -412,7 +413,7 @@ export function AppsPanel({ apps, loading, onLaunch, onOpenUi, onRefresh, initia
 
   if (!selection && loading && kind === 'app') return <div role="status" className="p-5 text-sm text-muted-foreground">正在加载应用…</div>;
   if (tab === 'marketplace') {
-    return <AppMarketplacePanel kind={kind} installedApps={apps} onBack={() => changeTab('installed')} onInstalled={onRefresh} hub />;
+    return <AppMarketplacePanel target={marketTarget} kind={kind} installedApps={apps} onBack={() => changeTab('installed')} onInstalled={onRefresh} hub />;
   }
 
   return (

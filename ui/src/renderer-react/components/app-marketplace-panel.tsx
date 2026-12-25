@@ -26,7 +26,15 @@ import type {
 } from "../types";
 import { getAppKind } from '@/lib/app-discovery';
 
-export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = false, kind, updateAppId }: {
+export type MarketTarget = {
+  appId: string;
+  backLabel: string;
+  onViewed: () => void;
+  onBack: () => void;
+};
+
+export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = false, kind, updateAppId, target }: {
+  target?: MarketTarget;
   hub?: boolean;
   updateAppId?: string;
   kind?: 'app' | 'connector';
@@ -121,12 +129,20 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
 
   const openedUpdate = React.useRef(false);
   React.useEffect(() => {
-    const entry = updateAppId && catalog?.apps.find(item => item.id === updateAppId);
+    const id = target?.appId || updateAppId;
+    const entry = id && catalog?.apps.find(item => item.id === id);
     if (!openedUpdate.current && entry) {
       openedUpdate.current = true;
       void openDetails(entry);
     }
-  }, [catalog, updateAppId, openDetails]);
+  }, [catalog, updateAppId, target, openDetails]);
+  const viewed = React.useRef(false);
+  React.useEffect(() => {
+    if (target && selectedId === target.appId && details[selectedId] && !viewed.current) {
+      viewed.current = true;
+      target.onViewed();
+    }
+  }, [target, selectedId, details]);
 
   const install = async (entry: AppMarketplaceEntry, packageType: MarketPackageType) => {
     const version = selectedVersions[entry.id] || entry.latestVersion;
@@ -180,6 +196,13 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
   const visibleApps = groupApps(sectionApps).flatMap(group => group.apps);
 
   const selected = catalog?.apps.find(entry => entry.id === selectedId);
+  if (target && !selected) return <div className="flex flex-wrap items-center gap-3 p-4 text-sm">
+    <Button variant="ghost" size="sm" onClick={target.onBack}><ArrowLeft className="size-4" />返回</Button>
+    {loading || catalog?.apps.some(item => item.id === target.appId) ? '正在加载应用详情…' : <>
+      <span role="alert">{refreshResult?.kind === 'error' ? refreshResult.message : '该应用已下架或不适用于当前系统'}</span>
+      <Button variant="outline" size="sm" onClick={() => void loadCatalog(true)}>重试</Button>
+    </>}
+  </div>;
   const activeInstall = pendingAppIds.size > 0 || importing || Object.values(progress).some(isAppInstallActive) || Object.values(kitProgress).some(isAppInstallActive) || isAppInstallActive(archiveProgress.local);
   const toolbarActions = <>
     <Button size="sm" variant="outline" className="h-8 rounded-lg px-3 text-xs" title="本地安装 ZIP" aria-label="本地安装 ZIP" disabled={importing || isAppInstallActive(archiveProgress.local) || !supportsHostFeature('appInstallation')} onClick={() => void importArchive()}><Upload className="h-4 w-4" /><span className="@max-[24rem]:hidden">{importing ? '安装中…' : '添加应用'}</span></Button>
@@ -225,10 +248,11 @@ export function AppMarketplacePanel({ installedApps, onBack, onInstalled, hub = 
       </div>
     </div>
     {selected && <AppMarketplaceDetails key={selected.id} entry={selected} detail={details[selected.id]} installed={installedById.get(selected.id)}
+      backLabel={target?.backLabel}
       version={selectedVersions[selected.id] || selected.latestVersion} hostApiVersion={catalog?.hostApiVersion}
       promptUpdate={updateAppId === selected.id} hostPlatform={catalog?.platform} onSaveKit={platform => void saveOfflineKit(selected, platform)} kitProgress={kitProgress[selected.id]}
       busy={pendingAppIds.has(selected.id) || isAppInstallActive(progress[selected.id]) || isAppInstallActive(kitProgress[selected.id])} progress={progress[selected.id]}
-      error={error} detailError={detailErrors[selected.id]} onBack={updateAppId === selected.id ? onBack : () => setSelectedId(null)} onInstall={type => void install(selected, type)}
+      error={error} detailError={detailErrors[selected.id]} onBack={target?.onBack ?? (updateAppId === selected.id ? onBack : () => setSelectedId(null))} onInstall={type => void install(selected, type)}
       onVersion={version => setSelectedVersions(current => ({ ...current, [selected.id]: version }))} onRetry={() => void openDetails(selected)} />}
     </>;
 }

@@ -2,8 +2,22 @@ import { describe, expect, test } from 'bun:test';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PendingWorkPanel } from '../src/renderer-react/components/pending-work-panel';
+import { buildPendingWorkItems, inboxCounts } from '../src/renderer-react/lib/pending-work-items';
 
 describe('pending work panel', () => {
+  test('market events count once and offer separate open and ignore buttons', () => {
+    const notice = { appId: 'a', displayName: '知识库', eventId: 'event', targetVersion: '1.3.0', currentVersion: '1.2.0',
+      summary: '检索资料', detectedAt: 10, kind: 'update' as const };
+    const items = buildPendingWorkItems({ marketNotices: [notice, notice,
+      { ...notice, eventId: 'event2', kind: 'new', displayName: '日历', appId: 'b' }] });
+    expect(inboxCounts(items, [])).toEqual({ total: 2, unread: 0 });
+    const html = renderToStaticMarkup(<PendingWorkPanel items={items} onOpen={() => {}} onIgnoreMarket={() => {}} />);
+    expect(html).toContain('1.2.0 → 1.3.0');
+    expect(html).toContain('日历 新上架');
+    expect(html).toContain('查看详情');
+    expect(html).toMatch(/查看更新<\/span><\/button><button[^>]+忽略此版本/);
+  });
+
   test('opens on actionable work and exposes all three status filters', () => {
     const html = renderToStaticMarkup(
       <PendingWorkPanel

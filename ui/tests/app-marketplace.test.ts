@@ -11,6 +11,27 @@ import {
 } from '../src/apps/app-marketplace.mjs'
 
 const roots: string[] = []
+it('compares before replacing a validated cache and shares manual and background fetches', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'moss-market-notices-'))
+  roots.push(root)
+  const options = { indexUrl: 'https://example.com/index.json', cachePath: path.join(root, 'catalog.json'),
+    platform: 'darwin-arm64', getInstalledApps: async () => [] }
+  const index = catalog(version(Buffer.from('archive')))
+  const original = createAppMarketplaceService({ ...options, download: async () => Buffer.from(JSON.stringify(index)) })
+  await original.list()
+  const next = { ...index, apps: [...index.apps, { ...index.apps[0], id: 'new.app' }] }
+  let requests = 0
+  const captured: any[] = []
+  const service = createAppMarketplaceService({ ...options,
+    download: async () => { requests++; return Buffer.from(JSON.stringify(next)) },
+    onIndex: async (fresh: any, old: any) => captured.push({ fresh, old }),
+  })
+  await Promise.all([service.refreshIndex(), service.list({ forceRefresh: true })])
+  expect(requests).toBe(1)
+  expect(captured).toHaveLength(1)
+  expect(captured[0].old.apps.map((app: any) => app.appId)).toEqual(['example.app'])
+  expect(captured[0].fresh.apps[1]).toMatchObject({ appId: 'new.app', compatible: true })
+})
 afterEach(async () => Promise.all(roots.splice(0).map((root) => fs.rm(root, { recursive: true, force: true }))))
 
 it.each([0, 1].flatMap(response => [

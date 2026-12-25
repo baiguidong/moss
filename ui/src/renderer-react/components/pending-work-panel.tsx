@@ -22,6 +22,7 @@ const sourceMeta = {
   stopped: { label: '已停止', icon: CircleStop },
   operation: { label: '操作确认', icon: Send },
   update: { label: '版本更新', icon: Download },
+  marketplace: { label: '应用市场', icon: Download },
 } as const;
 
 const filters = {
@@ -72,7 +73,9 @@ function WorkItemRow({ item, onOpen, hideContext, selected }: { selected?: boole
   );
 }
 
-export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSettings, operationsOnly, loadError }: {
+export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSettings, operationsOnly, loadError, onIgnoreMarket, marketPosition }: {
+  onIgnoreMarket?: (ids: string[]) => void;
+  marketPosition?: React.MutableRefObject<{ filtered: boolean; top: number } | null>;
   onToolSettings?: (operation: OperationDraft) => void;
   operationsOnly?: boolean;
   loadError?: string;
@@ -85,6 +88,7 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
     !operationsOnly && messages && unread > 0 && !items.some(pendingWorkNeedsAttention) ? 'messages' : 'actionable');
   const [groupByProject, setGroupByProject] = React.useState(false);
   const [onlyOperations, setOnlyOperations] = React.useState(!!operationsOnly);
+  const [onlyMarket, setOnlyMarket] = React.useState(!operationsOnly && !!marketPosition?.current?.filtered);
   const [allHistory, setAllHistory] = React.useState(false);
   const [query, setQuery] = React.useState('');
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
@@ -92,6 +96,12 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
   const opener = React.useRef<HTMLButtonElement | null>(null);
   const back = React.useRef<HTMLButtonElement>(null);
   const list = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    if (marketPosition?.current && list.current && !operationsOnly) {
+      list.current.scrollTop = marketPosition.current.top;
+      marketPosition.current = null;
+    }
+  }, [marketPosition, operationsOnly]);
   React.useEffect(() => { if (selectedId) back.current?.focus(); }, [selectedId]);
   const close = () => {
     setSelectedId(null);
@@ -105,6 +115,7 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
   };
   const filteredItems = React.useMemo(() => {
     const source = items.filter(item => {
+      if (onlyMarket) return item.source === 'marketplace';
       if (item.olderOperation && !(onlyOperations && allHistory)) return false;
       if (!onlyOperations) return true;
       const draft = item.operation;
@@ -116,8 +127,30 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
       progress: source.filter(filters.progress.matches),
       done: source.filter(filters.done.matches),
     };
-  }, [items, onlyOperations, allHistory, query]);
+  }, [items, onlyOperations, onlyMarket, allHistory, query]);
   const visibleItems = filter === 'messages' ? [] : filteredItems[filter];
+  const newApps = visibleItems.flatMap(item => item.marketNotice?.kind === 'new' ? [item.marketNotice.eventId] : []);
+  const row = (item: PendingWorkItem) => {
+    const notice = item.marketNotice;
+    if (!notice) return <WorkItemRow key={item.id} item={item} selected={item.id === selectedId} onOpen={open} hideContext={groupByProject} />;
+    const update = notice.kind === 'update';
+    const ignore = update ? '忽略此版本' : '忽略';
+    return <div key={item.id} data-pending-work-item={item.id} className="flex flex-wrap items-center gap-x-3 border-b border-border/55 px-2.5 py-1 hover:bg-muted/35">
+      <button type="button" onClick={() => {
+        if (marketPosition) marketPosition.current = { filtered: onlyMarket, top: list.current?.scrollTop ?? 0 };
+        open(item);
+      }} className="flex min-w-0 flex-1 basis-56 items-center gap-2 py-1.5 text-left">
+        <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-xs font-medium">{item.title}</span>
+          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground" title={item.summary}>{item.summary}</span>
+        </span>
+        <span className="shrink-0 text-xs text-primary">{update ? '查看更新' : '查看详情'}</span>
+      </button>
+      <button type="button" className="ml-auto min-h-9 text-xs text-muted-foreground hover:text-foreground" aria-label={ignore + ' · ' + notice.displayName}
+        onClick={() => onIgnoreMarket?.([notice.eventId])}>{ignore}</button>
+    </div>;
+  };
   const projects = new Map<string, PendingWorkItem[]>();
   if (groupByProject) {
     for (const item of visibleItems) {
@@ -148,11 +181,14 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
           按项目
         </button>}
         {filter !== 'messages' && <div className="flex flex-wrap items-center gap-2 text-xs">
-          <select aria-label="事项类型" value={onlyOperations ? 'operation' : 'all'}
-            onChange={event => { setOnlyOperations(event.target.value === 'operation'); setSelectedId(null); }}
+          <select aria-label="事项类型" value={onlyOperations ? 'operation' : onlyMarket ? 'marketplace' : 'all'}
+            onChange={event => { setOnlyOperations(event.target.value === 'operation'); setOnlyMarket(event.target.value === 'marketplace'); setSelectedId(null); }}
             className="h-8 rounded-md border border-input bg-background px-2">
             <option value="all">全部类型</option><option value="operation">操作确认</option>
+            {onIgnoreMarket && <option value="marketplace">应用市场</option>}
           </select>
+          {onlyMarket && newApps.length > 1 && <button type="button" className="min-h-9 text-muted-foreground hover:text-foreground"
+            onClick={() => onIgnoreMarket?.(newApps)}>忽略全部上新（{newApps.length}）</button>}
           {onlyOperations && <>
             <input type="search" aria-label="搜索操作" placeholder="搜索 App 或工具" value={query}
               onChange={event => setQuery(event.target.value)} className="h-8 w-40 rounded-md border border-input bg-background px-2" />
@@ -170,9 +206,9 @@ export function PendingWorkPanel({ items, onOpen, unread = 0, messages, onToolSe
         ) : groupByProject ? Array.from(projects, ([project, group]) => (
           <section key={project} className="mb-3 last:mb-0" aria-label={project}>
             <h2 className="px-2.5 py-1 text-xs font-medium text-muted-foreground">{project}</h2>
-            {group.map((item) => <WorkItemRow key={item.id} item={item} selected={item.id === selectedId} onOpen={open} hideContext />)}
+            {group.map(row)}
           </section>
-        )) : visibleItems.map(item => <WorkItemRow key={item.id} item={item} selected={item.id === selectedId} onOpen={open} />)}
+        )) : visibleItems.map(row)}
       </div>}
       </div>
       {selected && <aside aria-label="操作详情" className="min-w-0 flex-1 overflow-y-auto px-4 pb-4 @3xl:border-l">

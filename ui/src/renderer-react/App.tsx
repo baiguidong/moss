@@ -80,6 +80,8 @@ import { ProjectCreationDraftCard } from '@/components/projects/project-creation
 import { BrowserPanel, openBrowserPanelUrl } from '@/components/browser-panel';
 import { NotificationCenter, NotificationToast } from '@/components/notification-center';
 import { PendingWorkPanel } from '@/components/pending-work-panel';
+import { useMarketNotices } from '@/components/market-notices';
+import type { MarketNotice } from './types';
 import { buildPendingWorkItems, inboxCounts, type PendingWorkItem } from '@/lib/pending-work-items';
 import {
   buildMainChatRenderMessagesFromHistory,
@@ -416,6 +418,9 @@ export default function App() {
     return () => viewport.removeEventListener('resize', resize);
   }, [mobile]);
   const [activeView, setActiveViewRaw] = React.useState<MainView>('chat');
+  const [marketTarget, setMarketTarget] = React.useState<{ item: MarketNotice; from: MainView }>();
+  const marketPosition = React.useRef<{ filtered: boolean; top: number } | null>(null);
+  const [marketListKey, setMarketListKey] = React.useState(0);
   const openSessionRequestIdRef = React.useRef(0);
   const [openingSessionId, setOpeningSessionId] = React.useState<string | null>(null);
   const showMobileDetail = React.useCallback(() => {
@@ -2033,6 +2038,20 @@ export default function App() {
   const onPendingVersionChange = React.useCallback((version?: string, ready = false) => {
     setDesktopUpdate(previous => version ? { version, ready, detectedAt: previous?.version === version ? previous.detectedAt : Date.now() } : undefined);
   }, []);
+  const openMarketNotice = React.useCallback((item?: MarketNotice) => {
+    if (!item) {
+      marketPosition.current = { filtered: true, top: 0 };
+      setMarketListKey(value => value + 1);
+      setActiveView('pending');
+      return;
+    }
+    setActiveView('apps');
+    setMarketTarget({ item, from: marketTarget?.from ?? activeView });
+  }, [activeView, marketTarget, setActiveView]);
+  const market = useMarketNotices(openMarketNotice, showPermissionNotice);
+  React.useEffect(() => {
+    if (activeView !== 'apps') setMarketTarget(undefined);
+  }, [activeView]);
   const pendingWorkItems = React.useMemo(
     () => buildPendingWorkItems({
       questions: questionRequests,
@@ -2040,14 +2059,16 @@ export default function App() {
       sessions: summaries,
       operationDrafts,
       desktopUpdate,
+      marketNotices: market.items,
       agentMailEnabled,
     }),
-    [agentMailEnabled, appNotifications, desktopUpdate, operationDrafts, questionRequests, summaries],
+    [agentMailEnabled, appNotifications, desktopUpdate, market.items, operationDrafts, questionRequests, summaries],
   );
   const { total: pendingWorkCount, unread: unreadMessages } = React.useMemo(
     () => inboxCounts(pendingWorkItems, appNotifications), [pendingWorkItems, appNotifications]);
 
   const handleOpenPendingWork = React.useCallback(async (item: PendingWorkItem) => {
+    if (item.marketNotice) return openMarketNotice(item.marketNotice);
     if (item.source === 'update') {
       window.dispatchEvent(new Event('moss:open-update-modal'));
       return;
@@ -2071,7 +2092,7 @@ export default function App() {
         window.dispatchEvent(new CustomEvent('moss:show-confirmation', { detail: item.actionRef }));
       }
     }
-  }, [openSession, updateQuestionRequests]);
+  }, [openMarketNotice, openSession, updateQuestionRequests]);
 
   const activeSessionQuestionRequest = React.useMemo(() => (
     questionRequests.find((request) => (
@@ -3960,7 +3981,8 @@ export default function App() {
                 if (prompt) setInput(previous => previous.trim() ? `${previous}\n\n${prompt}` : prompt);
               }} /> : null;
           })() : activeView === 'embedded-app' ? null : activeView === 'pending' || activeView === 'drafts' ? (
-            <PendingWorkPanel key={toolScope + activeView} operationsOnly={activeView === 'drafts'} loadError={operationError}
+            <PendingWorkPanel key={toolScope + activeView + marketListKey} operationsOnly={activeView === 'drafts'} loadError={operationError}
+              marketPosition={marketPosition} onIgnoreMarket={window.mossWeb ? undefined : events => market.act('ignore', events)}
               onToolSettings={draft => {
                 const app = apps.find(item => (item.id || item.name) === draft.appId);
                 if (!app || !draft.toolCall) return showPermissionNotice('该工具所属的应用不可用。', 'error', 5000);
@@ -4198,7 +4220,10 @@ export default function App() {
                   setDraftAppServiceIds([]);
                 }} />}
               appsContent={
-                <AppsPanel key="app" kind="app" position={appListPosition} onOpenUi={handleOpenEmbeddedApp} apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={appHubTab} onTabChange={setAppHubTab}
+                <AppsPanel key={marketTarget?.item.eventId ?? 'app'} kind="app" position={appListPosition} onOpenUi={handleOpenEmbeddedApp} apps={apps} loading={!appsLoaded} onLaunch={handleLaunchApp} onRefresh={refreshApps} initialTab={marketTarget ? 'marketplace' : appHubTab} onTabChange={setAppHubTab}
+                  marketTarget={marketTarget && { appId: marketTarget.item.appId, backLabel: marketTarget.from === 'pending' ? '待处理' : '返回',
+                    onBack: () => { setMarketTarget(undefined); setActiveView(marketTarget.from); },
+                    onViewed: () => { if (marketTarget.item.kind === 'new') market.act('viewed', [marketTarget.item.eventId]); } }}
                 />
               }
               connectorsContent={
@@ -4327,6 +4352,7 @@ export default function App() {
           onSelect={handleOpenSearchResult}
         />
         <UpdateModal onPendingVersionChange={onPendingVersionChange} />
+        {market.popup}
       </div>
       </WindowChrome>
       </SessionToolsContext.Provider>

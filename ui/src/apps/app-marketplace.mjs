@@ -1,5 +1,5 @@
 import { measureStage } from '../resource-monitor/stall-stages.mjs';
-import { normalizeAppDiscovery } from '../../../packages/app-sdk/src/discovery.mjs'
+import { getAppKind, normalizeAppDiscovery } from '../../../packages/app-sdk/src/discovery.mjs'
 import { assertReviewedPackage, packageReviewRevision } from './app-package-review.mjs'
 import fs from 'node:fs'
 import fsp from 'node:fs/promises'
@@ -257,6 +257,21 @@ export function createAppMarketplaceService(options = {}) {
   const getInstalledApp = options.getInstalledApp || (async appId =>
     (await options.getInstalledApps()).find(entry => (entry.id || entry.name) === appId))
   let memoryCache = readCache(cachePath, indexUrl)
+  let refresh
+  const noticeCatalog = index => ({
+    catalogId: index.catalogId,
+    generatedAt: Date.parse(index.generatedAt) || 0,
+    apps: index.apps.map(app => {
+      const { hostCompatible, platformCompatible } = platformCompatibility(app.latest, platform)
+      return { appId: app.id, targetVersion: app.latestVersion, displayName: app.displayName.slice(0, 200),
+        publisher: app.publisher?.id, summary: app.summary,
+        compatible: getAppKind(app) === 'app' && platformCompatible && hostCompatible }
+    }),
+  })
+  function cachedCatalog() {
+    try { return noticeCatalog(normalizeMarketplaceIndex(memoryCache?.index, indexUrl)) }
+    catch { return null }
+  }
   const installLocks = new Map()
   const enrichDetail = (detail) => ({
     ...detail,
@@ -282,17 +297,24 @@ export function createAppMarketplaceService(options = {}) {
     catch (error) { throw new Error(`Invalid App marketplace JSON: ${error.message}`) }
   }
 
-  async function persist(index, details = memoryCache?.details || {}) {
-    memoryCache = { schemaVersion: MARKET_CACHE_VERSION, indexUrl, fetchedAt: Date.now(), index, details }
+  async function persist(index, details = memoryCache?.details || {}, fetchedAt = Date.now()) {
+    memoryCache = { schemaVersion: MARKET_CACHE_VERSION, indexUrl, fetchedAt, index, details }
     await writeCache(cachePath, memoryCache)
   }
 
   async function loadApps({ forceRefresh = false } = {}) {
+    if (refresh) return refresh
     if (!forceRefresh && memoryCache?.index && Date.now() - Number(memoryCache.fetchedAt || 0) < MARKET_CACHE_TTL_MS) {
       return { index: memoryCache.index, cached: true, warning: '' }
     }
+    refresh = fetchIndex().finally(() => { refresh = null })
+    return refresh
+  }
+
+  async function fetchIndex() {
     try {
       const index = normalizeMarketplaceIndex(await downloadJson(indexUrl), indexUrl)
+      if (options.onIndex) await options.onIndex(noticeCatalog(index), cachedCatalog())
       await persist(index, retainCurrentDetails(index, memoryCache?.details))
       return { index, cached: false, warning: '' }
     } catch (error) {
@@ -391,7 +413,9 @@ export function createAppMarketplaceService(options = {}) {
       if (!detailMatchesSummary(normalized, summary)) {
         throw new Error(`Marketplace detail version mismatch: ${appId}@${summary.latestVersion}`)
       }
-      await persist(memoryCache.index, { ...(memoryCache?.details || {}), [appId]: normalized })
+      if (detailMatchesSummary(normalized, memoryCache.index.apps.find(app => app.id === appId))) {
+        await persist(memoryCache.index, { ...(memoryCache.details || {}), [appId]: normalized }, memoryCache.fetchedAt)
+      }
       return enrichDetail(normalized)
     } catch (error) {
       if (detailMatchesSummary(cachedDetail, summary)) {
@@ -691,7 +715,8 @@ export function createAppMarketplaceService(options = {}) {
       throw error
     } finally { saving.delete(appId) }
   }
-  return { list, getDetails, install, saveOfflineKit, cancelDownload: id => options.downloads.cancel(id) }
+  return { list, getDetails, install, saveOfflineKit, cancelDownload: id => options.downloads.cancel(id),
+    cachedCatalog, refreshIndex: () => loadApps({ forceRefresh: true }) }
 }
 
 export function registerAppMarketplaceIpc({ ipcMain, catalogIpc = ipcMain, service }) {

@@ -9,7 +9,8 @@ import { supportsHostFeature } from '@/lib/host-environment';
 import { describeAppPermission } from '../../shared/app-capability-descriptions.mjs';
 import type { AppInstallProgress, AppMarketplaceDetail, AppMarketplaceEntry, StoredApp } from '@/types';
 
-export function AppMarketplaceDetails({ entry, detail, installed, version, busy, progress, error, detailError, hostApiVersion, hostPlatform, promptUpdate, kitProgress, onSaveKit, onBack, onInstall, onVersion, onRetry }: {
+export function AppMarketplaceDetails({ entry, detail, installed, version, busy, progress, error, detailError, hostApiVersion, hostPlatform, promptUpdate, kitProgress, onSaveKit, onBack, onInstall, onVersion, onRetry, backLabel }: {
+  backLabel?: string;
   entry: AppMarketplaceEntry; detail?: AppMarketplaceDetail; installed?: StoredApp;
   version: string; busy: boolean; progress?: AppInstallProgress; error?: string; detailError?: string; hostApiVersion?: string;
   hostPlatform?: string; promptUpdate?: boolean; kitProgress?: AppInstallProgress; onSaveKit(platform: string): void;
@@ -40,7 +41,7 @@ export function AppMarketplaceDetails({ entry, detail, installed, version, busy,
   return <div data-app-market-details={entry.id} className="h-full min-h-0 overflow-y-auto bg-background">
     <div className="@container mx-auto max-w-3xl space-y-8 px-5 pb-12 pt-4 sm:px-9">
       <nav aria-label="市场详情导航" className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Button ref={backButton} variant="ghost" size="sm" className="-ml-2 gap-1.5 px-2" disabled={busy} onClick={onBack}><ArrowLeft className="h-4 w-4" />{release.connector ? '连接器市场' : '应用市场'}</Button>
+        <Button ref={backButton} variant="ghost" size="sm" className="-ml-2 gap-1.5 px-2" disabled={busy} onClick={onBack}><ArrowLeft className="h-4 w-4" />{backLabel ?? (release.connector ? '连接器市场' : '应用市场')}</Button>
         <ChevronRight className="h-3.5 w-3.5" /><span className="truncate text-foreground">{entry.displayName}</span>
       </nav>
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 @2xl:grid-cols-[auto_minmax(0,1fr)_auto]">

@@ -985,6 +985,11 @@ export type ManagedRuntimeStatus = {
 };
 
 export type AppDiscoveryPreferences = { sections: { installed: string; marketplace: string } };
+export type MarketNotice = {
+  eventId: string; appId: string; kind: 'new' | 'update'; displayName: string; summary: string;
+  currentVersion?: string; targetVersion: string; detectedAt: number; localModification?: boolean;
+};
+export type MarketNotices = { revision: number; notices: MarketNotice[]; prompt?: string[]; open?: string[] };
 export type AppDiscoveryPreferenceUpdate = { action?: 'section'; surface?: 'installed' | 'marketplace'; section?: string };
 
 export type BuiltinApp = { id: string; version: string; displayName: string; description: string; installed: boolean; installedVersion?: string | null; error: string | null };
@@ -1696,6 +1701,9 @@ declare global {
       appDiscovery: (payload: AppDiscoveryPreferenceUpdate) => Promise<AppDiscoveryPreferences>;
       connectorApp: (payload: { appId: string; action?: 'status' | 'refresh' | 'setup' | 'auth' | 'credentials' | 'provision'; values?: Record<string, string>; sessionId?: string }) => Promise<{ connector: InstalledConnector; auth?: { status?: string } }>;
       appMarketplace: {
+        notices: (reason?: 'online') => Promise<MarketNotices>;
+        noticeAction: (input: { mode: 'viewed' | 'ignore'; events: string[] }) => Promise<MarketNotices>;
+        onNoticesChanged: (callback: (payload: MarketNotices) => void) => () => void;
         cancelDownload: (payload: { id: string }) => Promise<unknown>;
         saveOfflineKit: (payload: { appId: string; version: string; platform: string }) => Promise<{ ok: boolean; canceled?: boolean; filePath?: string }>;
         list: (payload?: { forceRefresh?: boolean }) => Promise<AppMarketplaceCatalog>;

@@ -218,6 +218,8 @@ export function createHostdClient({ home, executable, idle }) {
       const { transferUpdate } = await import('../hostd-update-transfer.mjs');
       return transferUpdate(endpoint, options);
     },
+    marketNotices: (owner, operation, body, signal) =>
+      request('/v1/apps/market-notices/' + operation, body, operation === 'state' ? 'GET' : 'POST', owner, signal),
     async waitForUpdateCheck(schedule, signal) {
       const health = await request('/v1/health');
       signal.throwIfAborted();

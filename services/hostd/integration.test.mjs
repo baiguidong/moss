@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import { createMarketplaceDownloads } from '../../ui/src/apps/marketplace-downloads.mjs';
+import { createMarketNotices } from '../../ui/src/apps/market-notices.mjs';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -23,6 +24,46 @@ function verify(route, body) {
   const validate = validator.getSchema('urn:moss:hostd' + schema.$ref);
   assert.ok(validate(body), JSON.stringify(validate.errors));
 }
+
+test('market changes reach one desktop prompt and survive ignore, refresh and reopen', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'market-notices-'));
+  const client = createHostdClient({ home: root, executable: buildHostd({ directory: path.join(root, 'bin') }), idle: '3s' });
+  const health = await client.health();
+  assert.ok(health.capabilities.includes('appMarketNotices'));
+  const events = [];
+  const win = { isFocused: () => true, isDestroyed: () => false, webContents: { send: (_, data) => events.push(data) } };
+  const errors = [];
+  const options = { client, home: root, getWindow: () => win, getOwner: () => 'desktop',
+    indexUrl: 'https://example.com/index.json', getMarket: () => ({ cachedCatalog: () => null }),
+    getInstalled: async () => [{ id: 'notes', currentVersion: '1.0.0' }], log: error => errors.push(error) };
+  const notices = createMarketNotices(options);
+  t.after(async () => {
+    notices.stop();
+    try { process.kill(health.pid); } catch {}
+    await fs.rm(root, { recursive: true, force: true, maxRetries: 10 });
+  });
+  notices.start();
+  notices.list();
+  const apps = ['notes', 'calendar'].map(appId => ({ appId, targetVersion: '1.1.0', compatible: true, displayName: appId }));
+  const catalog = { catalogId: 'test', generatedAt: 1, apps };
+  await notices.index(catalog, { ...catalog, apps: apps.slice(0, 1) });
+  const initial = notices.list();
+  assert.deepEqual(initial.notices.map(item => item.kind), ['update', 'new']);
+  assert.deepEqual(events.filter(item => item.prompt).map(item => item.prompt.length), [2]);
+  await notices.action({ mode: 'viewed', events: initial.notices.map(item => item.eventId) });
+  assert.deepEqual(notices.list().notices.map(item => item.kind), ['update']);
+  await notices.action({ mode: 'ignore', events: [initial.notices[0].eventId] });
+  notices.stop();
+  const reopened = createMarketNotices(options);
+  reopened.list();
+  await reopened.index(catalog, null);
+  assert.equal(reopened.list().notices.length, 0);
+  apps[0].targetVersion = '1.2.0';
+  await reopened.index(catalog, null);
+  assert.deepEqual(reopened.list().notices.map(item => item.targetVersion), ['1.2.0']);
+  assert.deepEqual(events.filter(item => item.prompt).map(item => item.prompt.length), [2, 1]);
+  assert.deepEqual(errors, []);
+});
 
 test('independent Hosts reuse the lock, recover after a crash and expire after last use', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'hostd-'));

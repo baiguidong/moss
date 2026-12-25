@@ -1,10 +1,10 @@
 import type { AppNotification } from './app-notifications';
-import type { AskUserQuestionRequest, SessionSummary } from '../types';
+import type { AskUserQuestionRequest, MarketNotice, SessionSummary } from '../types';
 import { operationDraftNeedsAction, operationDraftStateLabel, type OperationDraft } from './operation-drafts';
 import { sessionFilterStatus } from './session-status-filter';
 
 export type PendingWorkState = 'attention' | 'review' | 'progress' | 'done';
-export type PendingWorkSource = 'question' | 'approval' | 'result' | 'failure' | 'stopped' | 'operation' | 'update';
+export type PendingWorkSource = 'question' | 'approval' | 'result' | 'failure' | 'stopped' | 'operation' | 'update' | 'marketplace';
 
 export type PendingWorkItem = {
   id: string;
@@ -18,6 +18,7 @@ export type PendingWorkItem = {
   actionRef?: string;
   notificationId?: string;
   operation?: OperationDraft;
+  marketNotice?: MarketNotice;
   olderOperation?: boolean;
 };
 
@@ -26,6 +27,7 @@ export type PendingWorkInput = {
   notifications?: AppNotification[];
   sessions?: SessionSummary[];
   operationDrafts?: OperationDraft[];
+  marketNotices?: MarketNotice[];
   desktopUpdate?: { ready?: boolean; version: string; detectedAt: number };
   agentMailEnabled?: boolean;
   now?: number;
@@ -69,6 +71,7 @@ export function buildPendingWorkItems({
   notifications = [],
   sessions = [],
   operationDrafts = [],
+  marketNotices = [],
   desktopUpdate,
   agentMailEnabled = true,
   now = Date.now(),
@@ -78,6 +81,15 @@ export function buildPendingWorkItems({
   const addItem = (item: PendingWorkItem) => {
     if (!items.has(item.id)) items.set(item.id, item);
   };
+  for (const notice of marketNotices) {
+    const update = notice.kind === 'update';
+    addItem({
+      id: 'market:' + notice.eventId, source: 'marketplace', state: 'review', marketNotice: notice,
+      title: notice.displayName + (update ? ' 有新版本' : ' 新上架'),
+      summary: update ? notice.currentVersion + ' → ' + notice.targetVersion + (notice.localModification ? ' · 当前版本有本地修改' : '') : notice.summary,
+      context: '应用市场', createdAt: notice.detectedAt,
+    });
+  }
   if (desktopUpdate) {
     addItem({
       id: `update:${desktopUpdate.version}`, source: 'update', state: 'review',
