@@ -686,6 +686,8 @@ function outputLimitError(
   }
 }
 
+const sessionEffortLimits = new WeakMap<object, { key: string; level: string }>()
+
 export type Options = {
   plainConversation?: boolean
   /** Host-owned allowance for one logical request and its protocol recovery. */
@@ -709,6 +711,8 @@ export type Options = {
   skipCacheWrite?: boolean
   temperatureOverride?: number
   effortValue?: EffortValue
+  effortScope?: object
+  onEffortReduced?: (requested: string, applied: string) => void
   mcpTools: Tools
   hasPendingMcpServers?: boolean
   queryTracking?: QueryChainTracking
@@ -827,6 +831,7 @@ export async function* executeNonStreamingRequest(
     fallbackModel?: string
     thinkingConfig: ThinkingConfig
     thinkingFallback?: ThinkingFallbackState
+    effortFallback?: { level: string }
     retryBudget?: RetryBudget
     fastMode?: boolean
     signal: AbortSignal
@@ -902,6 +907,7 @@ export async function* executeNonStreamingRequest(
       fallbackModel: retryOptions.fallbackModel,
       thinkingConfig: retryOptions.thinkingConfig,
       thinkingFallback: retryOptions.thinkingFallback,
+      effortFallback: retryOptions.effortFallback,
       retryBudget: retryOptions.retryBudget,
       ...(isFastModeEnabled() && { fastMode: retryOptions.fastMode }),
       signal: retryOptions.signal,
@@ -1414,6 +1420,15 @@ async function* queryModelAttempt(
   }
 
   const effort = resolveAppliedEffort(options.model, options.effortValue)
+  const effortKey = JSON.stringify([getSessionId(), options.model, effort])
+  const savedLimit = options.effortScope && sessionEffortLimits.get(options.effortScope)
+  const initialEffort = savedLimit?.key === effortKey ? savedLimit.level : effort
+  // Explicit extra-body values take precedence in configureEffortParams.
+  const outputOverride = getExtraBodyParams().output_config
+  const effortFallback = typeof initialEffort === 'string' && modelSupportsEffort(options.model) &&
+      !(outputOverride && typeof outputOverride === 'object' && 'effort' in outputOverride)
+    ? { level: initialEffort }
+    : undefined
 
   if (feature('PROMPT_CACHE_BREAK_DETECTION')) {
     // Capture everything that could affect the server-side cache key.
@@ -1534,7 +1549,7 @@ async function* queryModelAttempt(
     }
 
     configureEffortParams(
-      effort,
+      (effortFallback?.level as EffortValue | undefined) ?? effort,
       outputConfig,
       extraBodyParams,
       betasParams,
@@ -1715,6 +1730,12 @@ async function* queryModelAttempt(
     captureAPIRequest(params, options.querySource)
   }
   function recordAssistantResponse(message: AssistantMessage) {
+    if (newMessages.length === 0 && effortFallback && effortFallback.level !== initialEffort) {
+      if (options.effortScope) {
+        sessionEffortLimits.set(options.effortScope, { key: effortKey, level: effortFallback.level })
+      }
+      options.onEffortReduced?.(String(effort), effortFallback.level)
+    }
     if (thinkingFallback.historyStripped && newMessages.length === 0) {
       message.resetThinkingHistory = true
     }
@@ -1807,6 +1828,7 @@ async function* queryModelAttempt(
         fallbackModel: options.fallbackModel,
         thinkingConfig,
         thinkingFallback,
+        effortFallback,
         retryBudget,
         ...(isFastModeEnabled() ? { fastMode: isFastMode } : false),
         signal,
@@ -2522,6 +2544,7 @@ async function* queryModelAttempt(
           fallbackModel: options.fallbackModel,
           thinkingConfig,
           thinkingFallback,
+          effortFallback,
           retryBudget,
           ...(isFastModeEnabled() && { fastMode: isFastMode }),
           signal,
@@ -2626,6 +2649,7 @@ async function* queryModelAttempt(
             fallbackModel: options.fallbackModel,
             thinkingConfig,
             thinkingFallback,
+            effortFallback,
             retryBudget,
             ...(isFastModeEnabled() && { fastMode: isFastMode }),
             signal,

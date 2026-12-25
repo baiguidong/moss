@@ -634,6 +634,7 @@ async function* queryLoop(
         attemptWithFallback = false
         try {
           let streamingFallbackOccured = false
+          let effortNotice: string | undefined
           queryCheckpoint('query_api_streaming_start')
           params.onModelWait?.(true)
           for await (const message of withTraceRequestMetadata({
@@ -678,6 +679,10 @@ async function* queryLoop(
               ),
               queryTracking,
               effortValue: appState.effortValue,
+              effortScope: toolUseContext.getAppState,
+              onEffortReduced: (requested: string, applied: string) => {
+                effortNotice = `Using '${applied}' effort for ${renderModelName(currentModel)} because the service rejected '${requested}'. Your effort setting is unchanged.`
+              },
               advisorModel: appState.advisorModel,
               skipCacheWrite,
               agentId: toolUseContext.agentId,
@@ -692,6 +697,10 @@ async function* queryLoop(
               }),
             },
           }))) {
+            if (effortNotice) {
+              yield { ...createSystemMessage(effortNotice, 'info'), effortReduced: true }
+              effortNotice = undefined
+            }
             // Once a tool starts, yield only after its receipt and any compaction.
             if ((message.type === 'assistant' && message.message.content.some(block => block.type === 'tool_use')) ||
               (message.type === 'stream_event' && message.event.type === 'content_block_start' && message.event.content_block.type === 'tool_use')) {

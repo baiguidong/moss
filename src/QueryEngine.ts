@@ -1229,6 +1229,16 @@ export class QueryEngine {
           // Don't yield stream request start messages
           break
         case 'system': {
+          if (message.subtype === 'informational' && message.effortReduced) {
+            yield {
+              type: 'system',
+              subtype: 'informational',
+              content: message.content,
+              session_id: getSessionId(),
+              uuid: message.uuid,
+            }
+            break
+          }
           this.mutableMessages.push(message)
           // Yield compact boundary messages to SDK
           if (

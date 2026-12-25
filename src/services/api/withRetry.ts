@@ -124,6 +124,7 @@ interface RetryOptions {
   fallbackModel?: string
   thinkingConfig: ThinkingConfig
   thinkingFallback?: ThinkingFallbackState
+  effortFallback?: { level: string }
   fastMode?: boolean
   signal?: AbortSignal
   querySource?: QuerySource
@@ -240,6 +241,19 @@ export async function* withRetry<T>(
         `API error (attempt ${attempt}/${maxAttempts}): ${error instanceof APIError ? `${error.status} ${error.message}` : errorMessage(error)}`,
         { level: 'error' },
       )
+
+      const effort = options.effortFallback
+      if (effort && error instanceof APIError && error.status === 400) {
+        const body = error.error as { error?: { message?: string } } | undefined
+        if (body?.error?.message === 'Invalid effort level') {
+          const levels = ['low', 'medium', 'high', 'max']
+          const lower = levels[levels.indexOf(effort.level) - 1]
+          if (!lower) throw new CannotRetryError(error, retryContext)
+          effort.level = lower
+          maxAttempts++
+          continue
+        }
+      }
 
       // One immediate compatibility retry, only for an explicit rejection of
       // thinking. Keep ordinary error handling and retry budgets unchanged.

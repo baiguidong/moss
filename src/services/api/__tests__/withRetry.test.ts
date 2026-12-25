@@ -16,6 +16,31 @@ function rejection(message = 'thinking is not supported for this model'): APIErr
 }
 
 describe('withRetry', () => {
+  it('steps down only for an exact effort rejection and stops at low', async () => {
+    for (const [message, expected] of [
+      ['Invalid effort level', ['max', 'high', 'medium', 'low']],
+      ['Invalid effort level for a tool', ['max']],
+      ['Invalid format', ['max']],
+    ] as const) {
+      const effortFallback = { level: 'max' }
+      const attempts: string[] = []
+      const error = rejection(message)
+      const result = returnValue(withRetry(
+        async () => ({}) as Anthropic,
+        async () => {
+          attempts.push(effortFallback.level)
+          throw error
+        },
+        {
+          maxRetries: 0, model: 'claude-opus-4-6', effortFallback,
+          thinkingConfig: { type: 'adaptive' },
+        },
+      ))
+      await expect(result).rejects.toMatchObject({ originalError: error })
+      expect(attempts).toEqual([...expected])
+    }
+  })
+
   it('retries rejected thinking history only once without changing the thinking mode', async () => {
     const state: ThinkingFallbackState = { stripRejectedHistory: () => true }
     const error = rejection('messages.1.content.0: Invalid `data` in `redacted_thinking` block')
