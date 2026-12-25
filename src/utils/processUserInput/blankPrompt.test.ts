@@ -15,6 +15,25 @@ test('non-interactive whitespace gets a local warning before attachments and pro
   expect(result.messages[0]).toMatchObject({ type: 'system', content: result.resultText })
 })
 
+test('local command failures return their error text to non-interactive callers', async () => {
+  const { default: compact } = await import('../../commands/compact/index.js')
+  const context = {
+    options: { isNonInteractiveSession: true, commands: [compact] },
+    messages: [],
+    abortController: new AbortController(),
+    getAppState: () => ({ sessionHooks: new Map(), toolPermissionContext: { mode: 'default' } }),
+  } as unknown as ProcessUserInputContext
+  const result = await processUserInput({
+    input: '/compact', mode: 'prompt', context, setToolJSX: () => {}, skipAttachments: true,
+  })
+  expect(result.shouldQuery).toBe(false)
+  expect(result.resultText).toBe('Error: No messages to compact')
+  expect(result.messages.at(-1)).toMatchObject({
+    type: 'system',
+    content: '<local-command-stderr>Error: No messages to compact</local-command-stderr>',
+  })
+})
+
 test('SDK image failures leave the surrounding prompt and valid images in place', async () => {
   const context = {
     options: { isNonInteractiveSession: true },

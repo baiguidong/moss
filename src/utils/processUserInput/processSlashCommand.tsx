@@ -597,6 +597,7 @@ void command.load().then(mod => mod.call(onDone, {
                 void resolve({
                   messages: [userMessage, createCommandInputMessage(`<local-command-stderr>${String(e)}</local-command-stderr>`)],
                   shouldQuery: false,
+                  resultText: String(e),
                   command
                 })
               })
@@ -760,6 +761,7 @@ void command.load().then(mod => mod.call(onDone, {
             return {
               messages: [userMessage, createCommandInputMessage(`<local-command-stderr>${String(e)}</local-command-stderr>`)],
               shouldQuery: false,
+              resultText: String(e),
               command
             };
           }
