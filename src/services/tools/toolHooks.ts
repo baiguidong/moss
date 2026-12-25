@@ -412,6 +412,7 @@ export async function resolveHookPermissionDecision(
   toolUseID: string,
 ): Promise<{ decision: PermissionDecision; input: Record<string, unknown> }> {
   if (hookPermissionResult?.behavior === 'deny') return { decision: hookPermissionResult, input }
+  const preview = tool.name === 'ExitPlanMode' ? input.plan : undefined
   if (hookPermissionResult && 'updatedInput' in hookPermissionResult && hookPermissionResult.updatedInput !== undefined) {
     input = await validateRewrittenInput(tool, hookPermissionResult.updatedInput, toolUseContext, 'hook')
     hookPermissionResult = { ...hookPermissionResult, updatedInput: input }
@@ -420,6 +421,13 @@ export async function resolveHookPermissionDecision(
   const before = structuredClone(input)
   const resolved = await resolveHookPermissionDecisionUnchecked(hookPermissionResult, tool, input, toolUseContext, canUseTool, assistantMessage, toolUseID)
   if (resolved.decision.behavior !== 'allow') return resolved
+  // An echoed preview is not a user edit. Let ExitPlanMode reread the file
+  // in case it changed while the approval was pending.
+  function approvedInput(value: Record<string, unknown>) {
+    if (typeof preview !== 'string' || value.plan !== preview) return value
+    const { plan: _preview, ...rest } = value
+    return rest
+  }
   let final = resolved.decision.updatedInput ?? resolved.input
   if (!isDeepStrictEqual(final, before)) {
     final = await validateRewrittenInput(tool, final, toolUseContext,
@@ -431,18 +439,20 @@ export async function resolveHookPermissionDecision(
     const rule = await checkRuleBasedPermissions(tool, ruleInput, toolUseContext)
     if (rule?.behavior === 'deny') return { decision: rule, input: final }
     if (rule?.behavior === 'ask') {
-      const approvedInput = structuredClone(final)
+      const confirmed = structuredClone(final)
       const decision = await canUseTool(tool, final, toolUseContext, assistantMessage, toolUseID, rule)
       if (decision.behavior !== 'allow') return { decision, input: final }
       const checked = await validateRewrittenInput(tool, decision.updatedInput ?? final, toolUseContext,
         decision.decisionReason?.type === 'hook' ? 'hook' : 'permissionUI')
-      if (!isDeepStrictEqual(checked, approvedInput)) {
+      if (!isDeepStrictEqual(checked, confirmed)) {
         return { decision: { behavior: 'deny', decisionReason: { type: 'other', reason: 'Parameters changed after final approval' }, message: 'Tool parameters changed again during approval. Submit a new tool call with the final parameters.' }, input: checked }
       }
-      return { decision: { ...decision, updatedInput: checked }, input: checked }
+      const approved = approvedInput(checked)
+      return { decision: { ...decision, updatedInput: approved }, input: approved }
     }
   }
   toolUseContext.abortController.signal.throwIfAborted()
+  final = approvedInput(final)
   return { decision: { ...resolved.decision, updatedInput: final }, input: final }
 }
 

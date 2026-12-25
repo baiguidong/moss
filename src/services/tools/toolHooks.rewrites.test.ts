@@ -20,6 +20,24 @@ function fixture(rule: (input: any) => any = () => null) {
     validateInput: async (input: any) => ({ result: input.path !== '/invalid', message: 'invalid path' }) }
   return { tool, context, run: (hook: any, permission: any, input = { path: '/original' }) => scope.resolve(hook, tool, input, context, permission, {}, 'id') }
 }
+test('plan approval echoes are not edits and real edits stay validated', async () => {
+  const f = fixture()
+  f.tool.name = 'ExitPlanMode'
+  f.tool.inputSchema = z.strictObject({}).passthrough()
+  const shown = { plan: 'preview', planFilePath: '/fixture/plan.md' }
+  const approve = (updatedInput: unknown) => f.run(undefined,
+    async () => ({ behavior: 'allow', updatedInput }), shown as never)
+  for (const response of [undefined, {}, shown, { ...shown }]) {
+    const result = await approve(response)
+    expect(result.decision.updatedInput.plan).toBeUndefined()
+    expect(result.input.plan).toBeUndefined()
+  }
+  expect((await approve({ ...shown, plan: 'edited' })).input.plan).toBe('edited')
+  expect(shown.plan).toBe('preview')
+  await expect(approve({ ...shown, plan: 1 })).rejects.toThrow()
+  await expect(approve({ ...shown, extra: true })).rejects.toThrow()
+})
+
 test('hook rewrites are checked before permission approval, including value constraints', async () => {
   for (const input of [{ path: 5, extra: 1 }, { path: '/invalid' }]) {
     const f = fixture(); let approvals = 0

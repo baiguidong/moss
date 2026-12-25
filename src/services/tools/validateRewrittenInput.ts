@@ -21,7 +21,10 @@ export async function validateRewrittenInput(
     const { _simulatedSedEdit, ...rest } = input
     candidate = rest
   }
-  const schema = tool.inputSchema
+  // Only the plan approval UI receives the injected preview fields.
+  const schema = source === 'permissionUI' && tool.name === 'ExitPlanMode'
+    ? z.strictObject({ plan: z.string().optional(), planFilePath: z.string().optional() })
+    : tool.inputSchema
   const parser = source !== 'hook' && 'strict' in schema && typeof schema.strict === 'function'
     ? schema.strict()
     : schema
