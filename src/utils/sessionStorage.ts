@@ -2959,12 +2959,12 @@ export async function loadFullLog(log: LogOption): Promise<LogOption> {
       return log
     }
 
-    // Find the most recent user/assistant leaf message from the transcript
+    // Include terminal turn markers when restoring a conversation.
     const mostRecentLeaf = preferredLeaf ?? findLatestMessage(
       messages.values(),
       msg =>
         leafUuids.has(msg.uuid) &&
-        (msg.type === 'user' || msg.type === 'assistant'),
+        isConversationLeaf(msg),
     )
     if (!mostRecentLeaf) {
       return log
@@ -3754,7 +3754,7 @@ export async function loadTranscriptFile(
     // (these are mid-conversation nodes, not dead ends)
     const hasUserAssistantChild = new Set<UUID>()
     for (const msg of allMessages) {
-      if (msg.parentUuid && (msg.type === 'user' || msg.type === 'assistant')) {
+      if (msg.parentUuid && isConversationLeaf(msg)) {
         hasUserAssistantChild.add(msg.parentUuid)
       }
     }
@@ -3772,7 +3772,7 @@ export async function loadTranscriptFile(
           break
         }
         seen.add(current.uuid)
-        if (current.type === 'user' || current.type === 'assistant') {
+        if (isConversationLeaf(current)) {
           if (!hasUserAssistantChild.has(current.uuid)) {
             leafUuids.add(current.uuid)
           }
@@ -3795,7 +3795,7 @@ export async function loadTranscriptFile(
           break
         }
         seen.add(current.uuid)
-        if (current.type === 'user' || current.type === 'assistant') {
+        if (isConversationLeaf(current)) {
           leafUuids.add(current.uuid)
           break
         }
@@ -3813,9 +3813,9 @@ export async function loadTranscriptFile(
   // Plain Moss transcripts carry no explicit resume checkpoint. Keep branch
   // listings, compaction and checkpointed histories on their existing paths.
   let preferredLeaf: TranscriptMessage | undefined
-  if (usePlainTail && tail && (tail.type === 'user' || tail.type === 'assistant')) {
+  if (usePlainTail && tail && isConversationLeaf(tail)) {
     const latest = newest && newest !== tail ? newestDescendant(messages, tail) : tail
-    if (latest.type === 'user' || latest.type === 'assistant') preferredLeaf = latest
+    if (isConversationLeaf(latest)) preferredLeaf = latest
   }
 
   return {
@@ -3894,6 +3894,13 @@ export async function doesMessageExistInSession(
   return messageSet.has(messageUuid)
 }
 
+// A turn limit is a final outcome. Walking past it to the last tool receipt
+// would make a finished turn look interrupted and cause it to run again.
+function isConversationLeaf(message: TranscriptMessage): boolean {
+  return message.type === 'user' || message.type === 'assistant' ||
+    (message.type === 'attachment' && message.attachment?.type === 'max_turns_reached')
+}
+
 export async function getLastSessionLog(
   sessionId: UUID,
 ): Promise<LogOption | null> {
@@ -3927,7 +3934,7 @@ export async function getLastSessionLog(
   // Use a conversation leaf even if its clock is damaged. A later snapshot
   // can have a valid timestamp without belonging to the conversation chain.
   let lastMessage = preferredLeaf ?? findLatestMessage(messages.values(), m =>
-    leafUuids.has(m.uuid) && !m.isSidechain && (m.type === 'user' || m.type === 'assistant'),
+    leafUuids.has(m.uuid) && !m.isSidechain && isConversationLeaf(m),
   )
   if (!lastMessage && leafUuids.size === 0) {
     lastMessage = findLatestMessage(messages.values(),
@@ -4389,6 +4396,7 @@ export function isLoggableMessage(m: Message): boolean {
     // Restore the original announcements and @-mentions in place.
     const { attachment } = m
     if (
+      attachment.type === 'max_turns_reached' ||
       attachment.type === 'deferred_tools_delta' ||
       attachment.type === 'mcp_instructions_delta' ||
       (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||

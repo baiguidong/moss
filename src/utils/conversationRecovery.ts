@@ -348,6 +348,8 @@ function detectTurnInterruption(
   }
 
   if (lastMessage.type === 'attachment') {
+    // Reaching the configured turn limit ends the turn, even after a tool.
+    if (lastMessage.attachment.type === 'max_turns_reached') return { kind: 'none' }
     // Attachments are part of the user turn — the user provided context but
     // the assistant never responded.
     return { kind: 'interrupted_turn' }

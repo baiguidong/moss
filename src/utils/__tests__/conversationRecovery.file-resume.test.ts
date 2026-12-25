@@ -9,6 +9,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
   const sessionId = randomUUID()
   const userId = randomUUID()
   const brokenId = randomUUID()
+  const answerId = randomUUID()
   const engineDir = join(root, 'desktop-session', 'engine')
   const transcript = join(engineDir, `${sessionId}.jsonl`)
   try {
@@ -18,8 +19,10 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         cwd: root, timestamp: '2026-09-28T00:00:00Z', message: { role: 'user', content: 'Desktop history' } },
       { type: 'attachment', uuid: brokenId, parentUuid: userId, sessionId, isSidechain: false,
         cwd: root, timestamp: '2026-09-28T00:00:00Z' },
-      { type: 'assistant', uuid: randomUUID(), parentUuid: brokenId, sessionId, isSidechain: false,
+      { type: 'assistant', uuid: answerId, parentUuid: brokenId, sessionId, isSidechain: false,
         cwd: root, timestamp: '2026-09-28T00:00:01Z', message: { role: 'assistant', content: [{ type: 'text', text: 'Saved reply' }] } },
+      { type: 'attachment', uuid: randomUUID(), parentUuid: answerId, sessionId, isSidechain: false,
+        cwd: root, timestamp: '2026-09-28T00:00:02Z', attachment: { type: 'max_turns_reached', maxTurns: 1, turnCount: 2 } },
       { type: 'custom-title', sessionId, customTitle: 'Desktop session' },
     ].map(entry => JSON.stringify(entry)).join('\n') + '\n')
     const source = await readFile(transcript, 'utf8')
@@ -29,7 +32,18 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }));
       const { enableConfigs } = await import('./src/utils/config.ts');
       enableConfigs();
-      const { loadConversationForResume, deserializeMessages } = await import('./src/utils/conversationRecovery.ts');
+      const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
+      const { cleanMessagesForLogging } = await import('./src/utils/sessionStorage.ts');
+      const { createAttachmentMessage } = await import('./src/utils/attachments.ts');
+      const { createUserMessage } = await import('./src/utils/messages.ts');
+      const limit = createAttachmentMessage({ type: 'max_turns_reached', maxTurns: 1, turnCount: 2 })
+      const capped = cleanMessagesForLogging([createUserMessage({ content: 'read the file' }), limit])
+      if (capped.at(-1)?.uuid !== limit.uuid) throw Error('missing turn limit marker')
+      if (deserializeMessagesWithInterruptDetection(capped).turnInterruptionState.kind !== 'none')
+        throw Error('a capped turn is already finished')
+      const later = [...capped, createUserMessage({ content: 'next question' })]
+      if (deserializeMessagesWithInterruptDetection(later).turnInterruptionState.kind !== 'interrupted_prompt')
+        throw Error('the limit must not hide a later interrupted question')
       const deltas = [
         { type: 'agent_listing_delta', addedTypes: null, addedLines: ['agent', 3], isInitial: true },
         { type: 'deferred_tools_delta', addedNames: 'invalid', removedNames: ['old'] },
@@ -50,6 +64,8 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         { type: 'user', message: { role: 'user', content: blocks } },
       ]).find(m => m.type === 'user')
       const result = await loadConversationForResume(undefined, process.env.TEST_TRANSCRIPT_PATH);
+      if (!result.messages.some(m => m.attachment?.type === 'max_turns_reached'))
+        throw Error('missing turn limit when reopening transcript')
       console.log(JSON.stringify({ attachments, deltas, original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
         customTitle: result?.customTitle, messages: result?.messages.map(m => m.message?.content) }));
     `], {
