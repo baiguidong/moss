@@ -1632,6 +1632,16 @@ export function normalizeMessagesForAPI(
   messages: Message[],
   tools: Tools = [],
 ): (UserMessage | AssistantMessage)[] {
+  // Only history predating a successful recovery had rejected signatures.
+  for (let reset = messages.length - 1; reset > 0; reset--) {
+    const message = messages[reset]
+    if (message?.type !== 'assistant' || message.resetThinkingHistory !== true) continue
+    messages = [
+      ...stripSignatureBlocks(messages.slice(0, reset)),
+      ...messages.slice(reset),
+    ]
+    break
+  }
   // First, reorder attachments to bubble up until they hit a tool result or assistant message
   // Then strip virtual messages — they're display-only (e.g. REPL inner tool
   // calls) and must never reach the API.

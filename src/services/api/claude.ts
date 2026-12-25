@@ -72,6 +72,7 @@ import {
   normalizeContentFromAPI,
   normalizeMessagesForAPI,
   stripAdvisorBlocks,
+  stripSignatureBlocks,
 } from '../../utils/messages.js'
 import {
   getDefaultOpusModel,
@@ -1478,7 +1479,18 @@ async function* queryModelAttempt(
   // inside it would cause the first call to steal edits from subsequent calls.
   const consumedCacheEdits = cachedMCEnabled ? consumePendingCacheEdits() : null
   const consumedPinnedEdits = cachedMCEnabled ? getPinnedCacheEdits() : []
-  const thinkingFallback: ThinkingFallbackState = {}
+  const thinkingFallback: ThinkingFallbackState = {
+    stripRejectedHistory(type) {
+      if (options.plainConversation || !messagesForAPI.some(m =>
+        m.type === 'assistant' && Array.isArray(m.message.content) &&
+        m.message.content.some((block: BetaContentBlock) => block.type === type),
+      )) return false
+      messagesForAPI = stripSignatureBlocks(messagesForAPI).filter(m =>
+        m.type !== 'assistant' || m.message.content.length > 0,
+      )
+      return true
+    },
+  }
   const retryBudget = options.retryBudget ?? createRequestRetryBudget()
   const dropUnexpectedThinkingBlocks =
     thinkingConfig.type === 'disabled' ||
@@ -1703,6 +1715,9 @@ async function* queryModelAttempt(
     captureAPIRequest(params, options.querySource)
   }
   function recordAssistantResponse(message: AssistantMessage) {
+    if (thinkingFallback.historyStripped && newMessages.length === 0) {
+      message.resetThinkingHistory = true
+    }
     recordOmittedToolSchemas(message, missingSchemas)
     newMessages.push(message)
   }

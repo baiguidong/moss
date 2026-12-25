@@ -44,6 +44,27 @@ test('malformed tool names get an unavailable name without changing sibling call
   ])
 })
 
+test('a thinking history reset preserves new signatures and old text across resume', () => {
+  const old = assistant([
+    { type: 'redacted_thinking', data: 'stale' },
+    { type: 'thinking', thinking: 'before', signature: 'old' },
+    { type: 'text', text: 'kept' },
+  ], 'old')
+  const fresh = { type: 'thinking', thinking: 'after', signature: 'new' }
+  const messages = [
+    createUserMessage({ content: 'first' }), old, createUserMessage({ content: 'retry' }),
+    { ...assistant([fresh], 'next'), resetThinkingHistory: true },
+    assistant([{ type: 'text', text: 'answer' }], 'next'),
+    createUserMessage({ content: 'continue' }),
+  ]
+  const result = normalizeMessagesForAPI(JSON.parse(JSON.stringify(messages)))
+  expect(result.filter(m => m.type === 'assistant').map(m => m.message.content)).toEqual([
+    [{ type: 'text', text: 'kept' }],
+    [fresh, { type: 'text', text: 'answer' }],
+  ])
+  expect(old.message.content).toHaveLength(3)
+})
+
 function assistant(content: unknown[], id: unknown) {
   const message = createAssistantMessage({ content: content as never })
   // Compatible gateways and older transcripts can omit the response ID.

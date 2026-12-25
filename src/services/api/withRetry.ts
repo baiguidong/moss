@@ -33,6 +33,7 @@ import { REPEATED_529_ERROR_MESSAGE } from './errors.js'
 import { extractConnectionErrorDetails } from './errorUtils.js'
 import {
   getThinkingFallbackMode,
+  rejectedThinkingBlock,
   type ThinkingFallbackState,
 } from './thinkingFallback.js'
 import {
@@ -244,6 +245,16 @@ export async function* withRetry<T>(
       // thinking. Keep ordinary error handling and retry budgets unchanged.
       const thinkingFallback = options.thinkingFallback
       if (thinkingFallback) {
+        const rejectedBlock = rejectedThinkingBlock(error)
+        if (rejectedBlock) {
+          if (thinkingFallback.historyStripped ||
+              !thinkingFallback.stripRejectedHistory?.(rejectedBlock)) {
+            throw new CannotRetryError(error, retryContext)
+          }
+          thinkingFallback.historyStripped = true
+          maxAttempts++
+          continue
+        }
         const mode = getThinkingFallbackMode(error)
         // Do not loop on the same incompatibility even if a proxy marks its
         // validation errors as retryable with x-should-retry.

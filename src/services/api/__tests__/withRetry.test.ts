@@ -16,6 +16,27 @@ function rejection(message = 'thinking is not supported for this model'): APIErr
 }
 
 describe('withRetry', () => {
+  it('retries rejected thinking history only once without changing the thinking mode', async () => {
+    const state: ThinkingFallbackState = { stripRejectedHistory: () => true }
+    const error = rejection('messages.1.content.0: Invalid `data` in `redacted_thinking` block')
+    const attempts: RetryContext[] = []
+    const result = returnValue(withRetry(
+      async () => ({}) as Anthropic,
+      async (_client, _attempt, context) => {
+        attempts.push({ ...context })
+        throw error
+      },
+      {
+        maxRetries: 0, model: 'custom-model',
+        thinkingConfig: { type: 'adaptive' }, thinkingFallback: state,
+      },
+    ))
+    await expect(result).rejects.toMatchObject({ originalError: error })
+    expect(attempts.map(a => a.thinkingConfig.type)).toEqual(['adaptive', 'adaptive'])
+    expect(state.mode).toBeUndefined()
+    expect(state.pendingCacheWrite).toBeUndefined()
+  })
+
   it('fails immediately for an invalid local Undici request', async () => {
     const cause = Object.assign(new Error('invalid onRequestStart method'), {
       code: 'UND_ERR_INVALID_ARG',

@@ -10,10 +10,23 @@ export type ThinkingFallbackMode = 'disabled' | 'omit'
 // Shared by attempts for one query, including its non-streaming fallback.
 // Only confirmed successful fallbacks become cached parameter compatibility.
 export interface ThinkingFallbackState {
+  stripRejectedHistory?: (type: 'thinking' | 'redacted_thinking') => boolean
+  historyStripped?: boolean
   mode?: ThinkingFallbackMode
   cacheEntry?: ThinkingCacheEntry
   cacheChecked?: boolean
   pendingCacheWrite?: boolean
+}
+
+export function rejectedThinkingBlock(error: unknown) {
+  if (!(error instanceof APIError) || error.status !== 400) return
+  const message = formatAPIError(error)
+  if (/\binvalid `?data`? in `?redacted_thinking`? block\b/i.test(message)) {
+    return 'redacted_thinking'
+  }
+  if (/\binvalid `?signature`? in `?thinking`? block\b/i.test(message)) {
+    return 'thinking'
+  }
 }
 
 export async function confirmThinkingFallback(
