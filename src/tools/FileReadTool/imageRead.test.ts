@@ -31,6 +31,25 @@ test('image reads always pass a hard input cap, even when callers request a larg
   } finally { setFsImplementation(original) }
 })
 
+test('a misleading image extension or incomplete header never produces an image block', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-invalid-image-'))
+  try {
+    const file = join(root, 'download.jpg')
+    for (const bytes of [
+      '<html>login</html>', 'text', '<svg width="12" height="12"></svg>',
+      Buffer.from([0, 255, 1, 2]), Buffer.from('89504e470d0a1a0a', 'hex'), 'GIF8', 'RIFF1234WEBP',
+    ]) {
+      await writeFile(file, bytes)
+      await expect(readImageWithTokenBudget(file, 2000)).rejects.toThrow(/image/i)
+    }
+    for (const format of ['png', 'jpeg', 'gif', 'webp'] as const) {
+      const image = sharp({ create: { width: 3, height: 3, channels: 3, background: 'blue' } })
+      await writeFile(file, await image.toFormat(format).toBuffer())
+      expect((await readImageWithTokenBudget(file, 2000)).file.type).toBe(`image/${format}`)
+    }
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
 test('normal PNG reads still work; oversized input, empty images and cancellation fail explicitly', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-image-read-'))
   try {

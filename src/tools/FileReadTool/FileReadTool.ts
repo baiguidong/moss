@@ -41,10 +41,10 @@ import { getFsImplementation, safeResolvePath } from '../../utils/fsOperations.j
 import {
   compressImageBufferWithTokenLimit,
   createImageMetadataText,
-  detectImageFormatFromBuffer,
   type ImageDimensions,
   ImageResizeError,
   maybeResizeAndDownsampleImageBuffer,
+  sniffImageFormat,
 } from '../../utils/imageResizer.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { logError } from '../../utils/log.js'
@@ -1155,28 +1155,25 @@ export async function readImageWithTokenBudget(
     throw new Error(`Image file is empty: ${filePath}`)
   }
 
-  const detectedMediaType = detectImageFormatFromBuffer(imageBuffer)
-  const detectedFormat = detectedMediaType.split('/')[1] || 'png'
-
-  // Try standard resize
-  let result: ImageResult
-  try {
-    const resized = await maybeResizeAndDownsampleImageBuffer(
-      imageBuffer,
-      originalSize,
-      detectedFormat,
+  const detectedMediaType = sniffImageFormat(imageBuffer)
+  const resized = await maybeResizeAndDownsampleImageBuffer(
+    imageBuffer,
+    originalSize,
+    detectedMediaType?.slice(6) ?? 'png',
+  )
+  // The resizer can fall back to the original bytes after a decoder failure.
+  // Replaying those bytes as an image would invalidate every subsequent turn.
+  if (!detectedMediaType || !resized.dimensions) {
+    throw new ImageResizeError(
+      'Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.',
     )
-    result = createImageResponse(
-      resized.buffer,
-      resized.mediaType,
-      originalSize,
-      resized.dimensions,
-    )
-  } catch (e) {
-    if (e instanceof ImageResizeError) throw e
-    logError(e)
-    result = createImageResponse(imageBuffer, detectedFormat, originalSize)
   }
+  const result = createImageResponse(
+    resized.buffer,
+    resized.mediaType,
+    originalSize,
+    resized.dimensions,
+  )
 
   // Check if it fits in token budget
   const estimatedTokens = Math.ceil(result.file.base64.length * 0.125)
@@ -1219,7 +1216,7 @@ export async function readImageWithTokenBudget(
         return createImageResponse(fallbackBuffer, 'jpeg', originalSize)
       } catch (error) {
         logError(error)
-        return createImageResponse(imageBuffer, detectedFormat, originalSize)
+        return createImageResponse(imageBuffer, detectedMediaType.slice(6), originalSize)
       }
     }
   }
