@@ -935,6 +935,12 @@ export class QueryEngine {
     const taskInbox = getSessionRuntimeContext()?.taskInbox
     let inlineReceipt: ReturnType<typeof nextTaskNotification>
     processUserInputContext = { ...processUserInputContext,
+      options: {
+        ...processUserInputContext.options,
+        // query() checks this only after every tool in the batch has returned.
+        shouldFinishAfterTools: () => this.finishAfterTools ||
+          (jsonSchema !== undefined && structuredOutputFromTool !== undefined),
+      },
       queuedHandoffSignal: options?.queuedHandoffSignal,
       takePendingUserMessages: closeIfEmpty => {
         const receipt = nextTaskNotification(taskInbox, this.mutableMessages)
@@ -1309,7 +1315,7 @@ export class QueryEngine {
       }
 
       // Check if structured output retry limit exceeded (only on user messages)
-      if (message.type === 'user' && jsonSchema) {
+      if (message.type === 'user' && jsonSchema && structuredOutputFromTool === undefined) {
         const currentCalls = countToolCalls(
           this.mutableMessages,
           SYNTHETIC_OUTPUT_TOOL_NAME,
@@ -1440,7 +1446,9 @@ export class QueryEngine {
     let textResult = ''
     let isApiError = false
 
-    if (result.type === 'assistant') {
+    if (jsonSchema && structuredOutputFromTool !== undefined) {
+      textResult = JSON.stringify(structuredOutputFromTool)
+    } else if (result.type === 'assistant') {
       const lastContent = last(result.message.content)
       if (
         lastContent?.type === 'text' &&

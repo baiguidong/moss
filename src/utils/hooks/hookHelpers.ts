@@ -7,8 +7,8 @@ import {
 import { substituteArguments } from '../argumentSubstitution.js'
 import { lazySchema } from '../lazySchema.js'
 import type { SetAppState } from '../messageQueueManager.js'
-import { hasSuccessfulToolCall } from '../messages.js'
-import { addFunctionHook } from './sessionHooks.js'
+import { hasSuccessfulToolCall, isToolUseResultMessage } from '../messages.js'
+import { addFunctionHook, removeFunctionHook } from './sessionHooks.js'
 
 /**
  * Schema for hook responses (shared by prompt and agent hooks)
@@ -71,13 +71,25 @@ export function registerStructuredOutputEnforcement(
   setAppState: SetAppState,
   sessionId: string,
 ): void {
+  // The same session may submit many schema turns. Keep a single reminder.
+  const id = 'structured-output-enforcement'
+  removeFunctionHook(setAppState, sessionId, 'Stop', id)
   addFunctionHook(
     setAppState,
     sessionId,
     'Stop',
     '', // No matcher - applies to all stops
-    messages => hasSuccessfulToolCall(messages, SYNTHETIC_OUTPUT_TOOL_NAME),
+    messages => {
+      // A prior turn's output cannot satisfy the current request.
+      let start = messages.length
+      while (start > 0) {
+        const m = messages[start - 1]!
+        if (m.type === 'user' && !m.isMeta && !isToolUseResultMessage(m)) break
+        start--
+      }
+      return hasSuccessfulToolCall(messages.slice(start), SYNTHETIC_OUTPUT_TOOL_NAME)
+    },
     `You MUST call the ${SYNTHETIC_OUTPUT_TOOL_NAME} tool to complete this request. Call this tool now.`,
-    { timeout: 5000 },
+    { timeout: 5000, id },
   )
 }
