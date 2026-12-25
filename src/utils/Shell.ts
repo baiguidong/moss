@@ -1,12 +1,14 @@
 import { execFileSync, spawn } from 'child_process'
 import type { SandboxRuntimeConfig } from '@anthropic-ai/sandbox-runtime'
 import { constants as fsConstants, readFileSync, unlinkSync } from 'fs'
-import { type FileHandle, mkdir, open, realpath } from 'fs/promises'
+import { type FileHandle, mkdir, mkdtemp, open, realpath, rmdir } from 'fs/promises'
+import { homedir } from 'os'
 import memoize from 'lodash-es/memoize.js'
 import { isAbsolute, resolve } from 'path'
 import { join as posixJoin } from 'path/posix'
 import { logEvent } from 'src/services/analytics/index.js'
-import { setCwdState } from '../bootstrap/state.js'
+import { getSessionId, setCwdState } from '../bootstrap/state.js'
+import { registerCleanup } from './cleanupRegistry.js'
 import { generateTaskId } from '../Task.js'
 import { getSessionOriginalCwd, pwd, setCurrentCwdOverride } from './cwd.js'
 import { logForDebugging } from './debug.js'
@@ -39,6 +41,29 @@ import { subprocessEnv } from './subprocessEnv.js'
 import { posixPathToWindowsPath } from './windowsPaths.js'
 
 const DEFAULT_TIMEOUT = 30 * 60 * 1000 // 30 minutes
+
+// Keep shell recovery separate from the project root and permission scope.
+const recoveredShellDirs = new Map<string, string>()
+
+function shellDirectoryKey(): string {
+  return getSessionId() + '\0' + getSessionOriginalCwd()
+}
+
+export function getShellResetCwd(): string {
+  return recoveredShellDirs.get(shellDirectoryKey()) ?? getSessionOriginalCwd()
+}
+
+async function recoverShellDirectory(): Promise<string> {
+  const key = shellDirectoryKey()
+  const dir = await mkdtemp(resolve(homedir(), '.moss-empty-'))
+  recoveredShellDirs.set(key, dir)
+  registerCleanup(async () => {
+    if (recoveredShellDirs.get(key) === dir) recoveredShellDirs.delete(key)
+    // A subsequent command may have written files here. Never remove them.
+    await rmdir(dir).catch(() => {})
+  })
+  return dir
+}
 
 export type ShellConfig = {
   provider: ShellProvider
@@ -220,8 +245,8 @@ export async function exec(
   // This can happen when a command deletes its own CWD (e.g., temp dir cleanup).
   try {
     await realpath(cwd)
-  } catch {
-    const fallback = getSessionOriginalCwd()
+  } catch (cwdError) {
+    const fallback = getShellResetCwd()
     logForDebugging(
       `Shell CWD "${cwd}" no longer exists, recovering to "${fallback}"`,
     )
@@ -231,9 +256,21 @@ export async function exec(
         setCwdState(fallback)
       }
       cwd = fallback
-    } catch {
+    } catch (fallbackError) {
+      if (isENOENT(cwdError) && isENOENT(fallbackError) && !abortSignal.aborted) {
+        try {
+          const recovered = await recoverShellDirectory()
+          if (!setCurrentCwdOverride(recovered)) setCwdState(recovered)
+          invalidateSessionEnvCache()
+          return createFailedCommand(
+            `Working directory "${cwd}" no longer exists, so this command was not run. Shell cwd recovered to "${recovered}". Check the directory before retrying.`,
+          )
+        } catch (error) {
+          logForDebugging(`Cannot create shell recovery directory: ${errorMessage(error)}`)
+        }
+      }
       return createFailedCommand(
-        `Working directory "${cwd}" no longer exists. Please restart Claude from an existing directory.`,
+        `Working directory "${cwd}" is unavailable. Please restart Moss from an existing directory.`,
       )
     }
   }

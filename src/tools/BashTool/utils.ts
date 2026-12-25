@@ -6,9 +6,9 @@ import type {
 import { readFile, stat } from 'fs/promises'
 import { logEvent } from 'src/services/analytics/index.js'
 import type { ToolPermissionContext } from 'src/Tool.js'
-import { getCwd, getSessionOriginalCwd } from 'src/utils/cwd.js'
+import { getCwd } from 'src/utils/cwd.js'
 import { pathInAllowedWorkingPath } from 'src/utils/permissions/filesystem.js'
-import { setCwd } from 'src/utils/Shell.js'
+import { getShellResetCwd, setCwd } from 'src/utils/Shell.js'
 import { shouldMaintainProjectWorkingDir } from '../../utils/envUtils.js'
 import { maybeResizeAndDownsampleImageBuffer } from '../../utils/imageResizer.js'
 import { getMaxOutputLength } from '../../utils/shell/outputLimits.js'
@@ -164,13 +164,13 @@ export function formatOutput(content: string): {
 }
 
 export const stdErrAppendShellResetMessage = (stderr: string): string =>
-  `${stderr.trim()}\nShell cwd was reset to ${getSessionOriginalCwd()}`
+  `${stderr.trim()}\nShell cwd was reset to ${getShellResetCwd()}`
 
 export function resetCwdIfOutsideProject(
   toolPermissionContext: ToolPermissionContext,
 ): boolean {
   const cwd = getCwd()
-  const originalCwd = getSessionOriginalCwd()
+  const originalCwd = getShellResetCwd()
   const shouldMaintain = shouldMaintainProjectWorkingDir()
   if (
     shouldMaintain ||

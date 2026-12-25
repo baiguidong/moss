@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { mkdtemp, readFile, realpath, rm, unlink, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, realpath, rm, rmdir, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { asSessionId } from '../../types/ids.js'
@@ -9,6 +9,42 @@ import { runWithSessionIdContext } from '../sessionIdContext.js'
 import { createBashShellProvider } from './bashProvider.js'
 
 const zsh = Bun.which('zsh')
+
+test.skipIf(process.platform === 'win32')('Bash recovers a missing launch directory without replaying the command or moving another session', async () => {
+  const { exec } = await import('../Shell.js')
+  const { getCwd, getSessionOriginalCwd, runWithCwdOverride } = await import('../cwd.js')
+  const { resetCwdIfOutsideProject } = await import('../../tools/BashTool/utils.js')
+  const { getEmptyToolPermissionContext } = await import('../../Tool.js')
+  const root = await mkdtemp(join(tmpdir(), 'moss-shell-recovery-'))
+  const launch = join(root, 'missing')
+  const cleanup = new Set<string>()
+  try {
+    const locations = await Promise.all([0, 1].map(() =>
+      runWithSessionIdContext(asSessionId(randomUUID()), root, () =>
+        runWithCwdOverride(launch, async () => {
+          const run = async (command: string) =>
+            (await exec(command, new AbortController().signal, 'bash')).result
+          const first = await run('echo SHOULD_NOT_RUN')
+          expect(first.preSpawnError).toContain('not run')
+          expect(first.stdout).not.toContain('SHOULD_NOT_RUN')
+          resetCwdIfOutsideProject(getEmptyToolPermissionContext())
+          const recovered = getCwd()
+          cleanup.add(recovered)
+          expect(getSessionOriginalCwd()).toBe(launch)
+          expect(first.preSpawnError).toContain(recovered)
+          const next = await run('pwd')
+          expect(next.code).toBe(0)
+          expect(next.stdout.trim()).toBe(await realpath(recovered))
+          return recovered
+        }),
+      ),
+    ))
+    expect(locations[0]).not.toBe(locations[1])
+  } finally {
+    for (const dir of cleanup) await rmdir(dir)
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 for (const shell of ['bash', 'zsh']) {
   const executable = Bun.which(shell)
