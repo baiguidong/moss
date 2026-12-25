@@ -1,0 +1,4894 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "6ac878b1f",
+    "83c5a6453",
+    "a60a14619"
+  ],
+  "picUp246": {
+    "evidence_id": "ev_a121a70f7e0ad20ac6aa570657e6cd714175f874b5e20c4120a3f6147f55151d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "html",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: HTML document (starts with \\\"<html>BODY246</html>\\\"). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: HTML document (starts with \\\"<html>BODY246</html>\\\"). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 42 4f 44 59 32 34 36). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 42 4f 44 59 32 34 36). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 4f 4e 45 32 34 36 0a 42). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 4f 4e 45 32 34 36 0a 42). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "binary",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 00 ff 01 02 00 05 0c). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 00 ff 01 02 00 05 0c). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "png",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "jpg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "picOld246": {
+    "evidence_id": "ev_4c796c1f68e458057be16d242478e97eee7284a0dd0968585646fe53f73d186c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "html",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"PGh0bWw+Qk9EWTI0NjwvaHRtbD4=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"PGh0bWw+Qk9EWTI0NjwvaHRtbD4=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"Qk9EWTI0Ng==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"Qk9EWTI0Ng==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"T05FMjQ2CkJPRFkyNDYKTEFTVDI0Ngo=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"T05FMjQ2CkJPRFkyNDYKTEFTVDI0Ngo=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "binary",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"AP8BAgAFDA==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"AP8BAgAFDA==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "png",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "jpg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "picFinal246": {
+    "evidence_id": "ev_85046e7c11d7fdda6507a107e854814fa4bc2576fd2a27aff3157f058458266c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "html",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "text",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "binary",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Image file is empty: <tmp>/cwd/pic.png\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "png",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "jpg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "picPlusUp246": {
+    "evidence_id": "ev_77738c04aaed9b395ab8e851b368d80e59e0d39549b62b0fc4b22abde76b3dc8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "short",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "gif",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 47 49 46 38). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: unrecognized bytes (hex: 47 49 46 38). This usually means a download saved an error/login page instead of the image. [path omitted]"
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "webp",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "svg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: XML/SVG document (starts with \\\"<svg width=\\\"12\\\" height=\\\"\\\"). This usually means a download saved an error/login page instead of the image. Use `file"
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"File has an image extension but its content is not a valid PNG/JPEG/GIF/WebP. Detected: XML/SVG document (starts with \\\"<svg width=\\\"12\\\" height=\\\"\\\"). This usually means a download saved an error/login page instead of the image. Use `file"
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "at",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "atpng",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "picPlusRetryOld246": {
+    "evidence_id": "ev_d89fad1ed2aad708b5483de3edcbe1b04ef00bc2d976fecabc015805912a3470",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw==\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "short",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgo=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"iVBORw0KGgo=\",\"media_type\":\"image/png\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "gif",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"R0lGOA==\",\"media_type\":\"image/gif\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"R0lGOA==\",\"media_type\":\"image/gif\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "webp",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"UklGRjEyMzRXRUJQ\",\"media_type\":\"image/webp\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"UklGRjEyMzRXRUJQ\",\"media_type\":\"image/webp\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "svg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiPjwvc3ZnPg==\",\"media_type\":\"image/svg\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                false,
+                "[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"data\":\"PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiPjwvc3ZnPg==\",\"media_type\":\"image/svg\"}}]"
+              ]
+            ],
+            "invalid": true,
+            "image": true,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "at",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": true,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 Could not process image",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "atpng",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "picPlusFinal246": {
+    "evidence_id": "ev_642933a6615edc91d891a5a20397dee695206a6a2601233c35bffec82010f8d0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "short",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "gif",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "webp",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "svg",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image.\""
+              ]
+            ],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "at",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "atpng",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false,
+            "image": true,
+            "html": false
+          },
+          {
+            "phase": 1,
+            "result": [],
+            "invalid": false,
+            "image": false,
+            "html": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "partial",
+      "events": [
+        {
+          "step": 1,
+          "badImage": false,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image."
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image."
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Unable to read image. Check that the file contains a valid PNG, JPEG, GIF or WebP image."
+            ],
+            [
+              "toolu221_2",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nHELLO\nb\r\nc\n",
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ],
+  "pdfUp246": {
+    "evidence_id": "ev_54ef77cf6c1c9645c6d51e2ff923c132ad792658a75e84cfb7918e789c6d4a44",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "pass",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/invalid/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "name",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/normal/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "encrypted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "corrupt",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "damaged",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Could not write image\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Requested page 3 is outside the document (PDF has 2 pages). Use a range within 1-2, maximum 20 pages per request (e.g. pages: \\\"1-2\\\").\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "pdfOld246": {
+    "evidence_id": "ev_ec5c552c6dc7f6482ec446f3261389d888a4f989941055b46ca3a0ebdce7fd95",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "pass",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "name",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Couldn't open file '<tmp>/cwd/normal/caf<c3><a9>-<e6><8a><a5><e5><91><8a>.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "encrypted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "corrupt",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "damaged",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Could not write image\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Requested page selection 3 is outside the document (PDF has 2 pages).\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "pdfNew246": {
+    "evidence_id": "ev_348a921b3e3530835568be9b01a6403995dbb46eb749808f73aebf5178d22849",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "pass",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/invalid/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "name",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/normal/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "encrypted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "corrupt",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "damaged",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Could not write image\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "range",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"Requested page selection 3 is outside the document (PDF has 2 pages).\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "morePdfUp246": {
+    "evidence_id": "ev_c0ab65ac25634fcc292d9fa6df600e7f11be5fcd175909977986b36ae1e9238a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "unquoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "misc",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "octal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: <c3><a9> <C3><A9> <ff> <41> <0a>\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "orig",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "auth",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "morePdfOld246": {
+    "evidence_id": "ev_ac67cdcb4a59852e89aa1c91b86edb5b971554544f4ef76c0936529da8645abc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "unquoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "misc",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "octal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: <c3><a9> <C3><A9> <ff> <41> <0a>\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "orig",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "auth",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "morePdfNew246": {
+    "evidence_id": "ev_003727c32d60cc903e3b26b01fb7fff42cee3539d8d527d768ca6a18f9a63737",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "unquoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "misc",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF file is corrupted or invalid.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "octal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: <c3><a9> <C3><A9> <ff> <41> <0a>\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "orig",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "auth",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "realPdfUp246": {
+    "evidence_id": "ev_f1eb6f352cdeb7c51dd36cf01081c4c7a439d42acd9183a886841c660a618c38",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "raw",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "direct",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: <tmp>/cwd/password/café-报告.pdf: Permission denied\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "neutral",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: <tmp>/cwd/normal/café-报告.pdf: No such file\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "genuine",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Could not write image '<tmp>/cwd/password/café-报告.pdf'\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "realPdfOld246": {
+    "evidence_id": "ev_91e05f16d2e52bbdd040e012000a1dd9a98374377ef09e58381c8365efbcb765",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "raw",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "direct",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "neutral",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: <tmp>/cwd/normal/café-报告.pdf: No such file\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "genuine",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "realPdfNew246": {
+    "evidence_id": "ev_6746102e2ecfc926cfff62747c68ba70ccb9253ac68e8e91acf0e07bca37a1ff",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "raw",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "direct",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: <tmp>/cwd/password/café-报告.pdf: Permission denied\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "neutral",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: <tmp>/cwd/normal/café-报告.pdf: No such file\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "genuine",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"PDF is password-protected. Please provide an unprotected version.\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "quoted",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed: I/O Error: Could not write image '<tmp>/cwd/password/café-报告.pdf'\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "cancelUp246": {
+    "evidence_id": "ev_498f228bf1c38325c366f41540928e684ec201bcb5f21082404e6a1a8dc32f46",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cancel",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 1,
+            "signal": null,
+            "error": [
+              "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+            ]
+          }
+        ],
+        "disk": [
+          "start TERM",
+          "start TERM"
+        ],
+        "elapsed": 28
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed:\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "start done",
+          "start done"
+        ],
+        "elapsed": 3025
+      }
+    ]
+  },
+  "cancelOld246": {
+    "evidence_id": "ev_7d9aaa03baffaf5b1917ad812dc5de8bf47f9d8461caa0bd6e6ab9400e65d8fa",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cancel",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": [
+              "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+            ]
+          }
+        ],
+        "disk": [
+          "start done",
+          "start done"
+        ],
+        "elapsed": 3005
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed:\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "start done",
+          "start done"
+        ],
+        "elapsed": 3023
+      }
+    ]
+  },
+  "cancelNew246": {
+    "evidence_id": "ev_7c3326ee45eabf214af4c07f926856fa72eae9184cc6710b657b9e696da78cf6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cancel",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "error": [
+              "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+            ]
+          }
+        ],
+        "disk": [
+          "start TERM",
+          "start TERM"
+        ],
+        "elapsed": 14
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "result": [],
+            "invalid": false
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"pdftoppm failed:\""
+              ]
+            ],
+            "invalid": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "start done",
+          "start done"
+        ],
+        "elapsed": 3006
+      }
+    ]
+  },
+  "desktopPDF": [
+    {
+      "key": "pass",
+      "events": [
+        {
+          "step": 1,
+          "badImage": false,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied."
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied."
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "Could not render PDF: I/O Error: Couldn't open file '<tmp>/cwd/password/café-报告.pdf': Permission denied."
+            ],
+            [
+              "toolu221_2",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nHELLO\nb\r\nc\n",
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ],
+  "desktopCancel": [
+    {
+      "key": "pass",
+      "events": [
+        {
+          "step": 1,
+          "badImage": false,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "badImage": false,
+          "receipts": [
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu_bad",
+              true,
+              "This operation was aborted"
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "start TERM"
+      ]
+    }
+  ]
+}
