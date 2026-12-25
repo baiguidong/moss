@@ -20,6 +20,15 @@ async function main(): Promise<void> {
     return;
   }
 
+  // Runtime imports resolve the working directory during initialization.
+  try {
+    process.cwd();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    process.stderr.write('The current directory no longer exists. Start Moss from an existing directory.\n');
+    process.exit(1);
+  }
+
   // For all other paths, load the startup profiler
   const {
     profileCheckpoint
