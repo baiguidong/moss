@@ -1,0 +1,2198 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "base": "ecffc1764",
+  "bigUp248": {
+    "evidence_id": "ev_a082b1f3a74fd4241f89cf38b8fb68a10ade4bb47de54d1f83d9c49a1ef9bb92",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "1",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a7c48ada2e40"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "length": 10091,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO"
+            ],
+            "unchangedPrefix": null,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "worker",
+            "length": 1058846,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "unchangedPrefix": false,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a7c48ada2e40",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a7c48ada2e4039f80\\\",\\\"pin\\\":{\\\"id\\\":\\\"a7c48ada2e4039f80\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"8c4186\\\"}}\"}]"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a7c48ada2e40",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a7c48ada2e4039f80\\\",\\\"pin\\\":{\\\"id\\\":\\\"a7c48ada2e4039f80\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"8c4186\\\"}}\"}]"
+            ]
+          }
+        ],
+        "saved": {
+          "size": 1215982,
+          "hasAnswer": true
+        },
+        "code": 0,
+        "signal": null,
+        "version": "2.1.346",
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      },
+      {
+        "key": "6",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a9687a0cac43"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "length": 10091,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO"
+            ],
+            "unchangedPrefix": null,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a9687a0cac43",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a9687a0cac43fefcf\\\",\\\"pin\\\":{\\\"id\\\":\\\"a9687a0cac43fefcf\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"efe38c\\\"}}\"}]"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "worker",
+            "length": 6301726,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "unchangedPrefix": false,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a9687a0cac43",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a9687a0cac43fefcf\\\",\\\"pin\\\":{\\\"id\\\":\\\"a9687a0cac43fefcf\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"efe38c\\\"}}\"}]"
+            ]
+          }
+        ],
+        "saved": {
+          "size": 6458862,
+          "hasAnswer": true
+        },
+        "code": 0,
+        "signal": null,
+        "version": "2.1.346",
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      }
+    ]
+  },
+  "bigOld248": {
+    "evidence_id": "ev_b33e76d986b64c3fda8c74228908a10b6d0c9d9409c2e134bd6d65efeb64e1f1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "1",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ae758d8bd2f1b1277 (internal task ID - do not mention to user.)\\n"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "length": 2236,
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ae758d8bd2f1b1277 (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "length": 1050882,
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "unchangedPrefix": false,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ae758d8bd2f1b1277 (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 5,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ae758d8bd2f1b1277 (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          }
+        ],
+        "saved": {
+          "size": 1055781,
+          "hasAnswer": true
+        },
+        "code": 0,
+        "signal": null,
+        "version": "0.1.75",
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      },
+      {
+        "key": "6",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a95a1b592084729ab (internal task ID - do not mention to user.)\\n"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "length": 2236,
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a95a1b592084729ab (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "length": 6293762,
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "unchangedPrefix": false,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a95a1b592084729ab (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 5,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a95a1b592084729ab (internal task ID - do not mention to user.)\\n",
+              "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. "
+            ]
+          }
+        ],
+        "saved": {
+          "size": 6298661,
+          "hasAnswer": true
+        },
+        "code": 0,
+        "signal": null,
+        "version": "0.1.75",
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      }
+    ]
+  },
+  "teamUp248": {
+    "evidence_id": "ev_aaecae0a67e1b8230b7ee49a71d272afd966a77ed09be0af5190c2dd72849d7e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "id",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                true,
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": "Error: Session ID c608d36e-9ac3-4940-ac2b-0b9f346d17a3 is already in use.\n"
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      }
+    ]
+  },
+  "teamOld248": {
+    "evidence_id": "ev_4b8ed7623eb5cb65ebf605c4a279062f676074b50138a02c3008b7a9eed702f3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 5,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"No tasks found\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/.agent-team-terminals/5b045535-e814-4b42-b5b5-e5acf489d969.json"
+          ],
+          [
+            "tasks/.agent-team-terminals/5b045535-e814-4b42-b5b5-e5acf489d969.json"
+          ]
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 5,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"No tasks found\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/.agent-team-terminals/da29e60b-dfd9-4457-8066-a123ba2104ce.json"
+          ],
+          [
+            "tasks/.agent-team-terminals/da29e60b-dfd9-4457-8066-a123ba2104ce.json"
+          ]
+        ]
+      },
+      {
+        "key": "id",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 4,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 5,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "[{\"type\":\"text\",\"text\":\"{\\\"team_name\\\":\\\"team248\\\",\\\"team_file_path\\\":\\\"<tmp>/config/teams/team248/config.json\\\",\\\"lead_agent_id\\\":\\\"te"
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_3",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": "Error: Session ID 609e8dfc-db7e-4f00-883e-09f536db7236 is already in use.\n"
+          }
+        ],
+        "disk": [
+          [
+            "tasks/.agent-team-terminals/b62ee510-67f8-46da-bf93-40af64f210eb.json"
+          ],
+          [
+            "tasks/.agent-team-terminals/b62ee510-67f8-46da-bf93-40af64f210eb.json"
+          ]
+        ]
+      }
+    ]
+  },
+  "tasksUp248": {
+    "evidence_id": "ev_0d23d32bdf99052076f14c8b336a7f3681f46d10bc015b141c8db113b90ae9d1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "id",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": "Error: Session ID cc389fa7-3db9-475f-92c5-4192e8c38edb is already in use.\n"
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      }
+    ]
+  },
+  "tasksOld248": {
+    "evidence_id": "ev_3d02002f9c4566e5bc6dc0378a2ea9538456ad3dba670b2a5f4fb8201b5af06c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ],
+              [
+                "toolu221_1_1",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      },
+      {
+        "key": "id",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"#1 [pending] TASK248\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 1,
+            "signal": null,
+            "error": "Error: Session ID db25f8ad-3565-457f-b611-35574f99b8a9 is already in use.\n"
+          }
+        ],
+        "disk": [
+          [
+            "tasks/ID/1.json"
+          ],
+          [
+            "tasks/ID/1.json"
+          ]
+        ]
+      }
+    ]
+  }
+}
