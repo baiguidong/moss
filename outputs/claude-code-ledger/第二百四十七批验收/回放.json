@@ -1,0 +1,1054 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "c30c25a99",
+  "priorUp247": {
+    "evidence_id": "ev_d4df7fa98ff14480830cc33f0eac789c2e8bfd31a3b18fbcdb97512ca27fb012",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "prior",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "only",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "next",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "valid",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "priorOld247": {
+    "evidence_id": "ev_8962d8f1cbb38fd4b09609d0ac3cde55bef295a06b07482e17fc9a8259e10e8b",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "prior",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                ["thinking",null]
+              ]
+            ],
+            "rejected": true
+          },
+          {
+            "phase": 2,
+            "hist": [],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "API Error: 400 thinking blocks cannot be modified",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "only",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "next",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "valid",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "priorNew247": {
+    "evidence_id": "ev_8b5fc4a69a3c974ce96e2bc561dff29ae5517d79ed3714eb847de36ce85f6969",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "prior",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "only",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "next",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": false
+          },
+          {
+            "phase": 2,
+            "original": false
+          }
+        ]
+      },
+      {
+        "key": "valid",
+        "events": [
+          {
+            "phase": 0,
+            "hist": [],
+            "rejected": false
+          },
+          {
+            "phase": 1,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ]
+            ],
+            "rejected": false
+          },
+          {
+            "phase": 2,
+            "hist": [
+              [
+                ["thinking",null],
+                [
+                  "text",
+                  "ORIGINAL231"
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL231",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          },
+          {
+            "phase": 2,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED231",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "original": true
+          },
+          {
+            "phase": 1,
+            "original": true
+          },
+          {
+            "phase": 2,
+            "original": true
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "prior",
+      "events": [
+        {
+          "phase": 0,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 0,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO"
+          ]
+        },
+        {
+          "phase": 1,
+          "invalid": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "mutated": "prior"
+        }
+      ]
+    }
+  ]
+}
