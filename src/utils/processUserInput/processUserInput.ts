@@ -457,17 +457,21 @@ async function processUserInputBase(
 
   const effectiveSkipSlash = skipSlashCommands
 
+  // Image-ending SDK prompts still need automatic context, but earlier text
+  // blocks are not the trailing prompt used to resolve explicit mentions.
+  const attachmentInput = inputString ??
+    (Array.isArray(normalizedInput) && normalizedInput.at(-1)?.type === 'image' ? '' : null)
   // For slash commands, attachments will be extracted within getMessagesForSlashCommand
   const shouldExtractAttachments =
     !skipAttachments &&
-    inputString !== null &&
-    (mode !== 'prompt' || effectiveSkipSlash || !inputString.startsWith('/'))
+    attachmentInput !== null &&
+    (mode !== 'prompt' || effectiveSkipSlash || !attachmentInput.startsWith('/'))
 
   queryCheckpoint('query_attachment_loading_start')
   const attachmentMessages = shouldExtractAttachments
     ? await toArray(
         getAttachmentMessages(
-          inputString,
+          attachmentInput,
           context,
           ideSelection ?? null,
           [], // queuedCommands - handled by query.ts for mid-turn attachments

@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
+import * as attachments from '../attachments.js'
 import { processUserInput, type ProcessUserInputContext } from './processUserInput.js'
 
 test('non-interactive whitespace gets a local warning before attachments and prompt hooks', async () => {
@@ -32,6 +33,29 @@ test('local command failures return their error text to non-interactive callers'
     type: 'system',
     content: '<local-command-stderr>Error: No messages to compact</local-command-stderr>',
   })
+})
+
+test('SDK prompts ending in an image load automatic context without replaying earlier mentions', async () => {
+  const seen: unknown[] = []
+  using mock = spyOn(attachments, 'getAttachmentMessages').mockImplementation(async function* (input: unknown) {
+    seen.push(input)
+  })
+  const context = {
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+    getAppState: () => ({ sessionHooks: new Map(), toolPermissionContext: { mode: 'default' } }),
+  } as unknown as ProcessUserInputContext
+  for (const skipAttachments of [false, true]) {
+    const result = await processUserInput({
+      input: [{ type: 'text', text: '@note.txt' }, { type: 'image', source: {
+        type: 'base64', media_type: 'image/png',
+        data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+      } }],
+      mode: 'prompt', context, setToolJSX: () => {}, skipAttachments,
+    })
+    expect(result.messages[0]).toMatchObject({ message: { content: [{ type: 'text' }, { type: 'image' }] } })
+  }
+  expect(seen).toEqual([''])
 })
 
 test('SDK image failures leave the surrounding prompt and valid images in place', async () => {
