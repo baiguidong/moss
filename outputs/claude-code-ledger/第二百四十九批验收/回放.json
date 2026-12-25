@@ -1,0 +1,387 @@
+{
+  "version": "2.1.346",
+  "platform": "macOS arm64",
+  "commit": "d5b285127",
+  "desktop": [
+    {
+      "key": "hash",
+      "events": [
+        {
+          "step": 1,
+          "lengths": [],
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "lengths": [
+            5
+          ],
+          "receipts": [
+            [
+              "toolu_write",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "lengths": [
+            5
+          ],
+          "receipts": [
+            [
+              "toolu_write",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n",
+        "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+      ]
+    }
+  ],
+  "memUp249": {
+    "evidence_id": "ev_a36713a37112b36048a5e4aea16754d65f1f504fbe51a56610cbd4ab8a9a3cd1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "hash",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: 8b830b6b-e7e4-4144-97b8-62b4143ab705\n  modified: 2026-12-25T22:42:23.589Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "quoted",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: 2d786d75-5a93-4f77-abd7-a33298d99687\n  modified: 2026-12-25T22:42:23.749Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "plain",
+        "disk": [
+          "---\nname: issue\ndescription: Issue 42 summary\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: 2a34d189-e944-45ad-92fa-35050024b4d8\n  modified: 2026-12-25T22:42:23.909Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "outside",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  },
+  "memOld249": {
+    "evidence_id": "ev_af75e66585e0f05cdc78f6a880e611e03cd9ff238bd6e928bc3c0463f5fccd3c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "hash",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "quoted",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "plain",
+        "disk": [
+          "---\nname: issue\ndescription: Issue 42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "outside",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  },
+  "memNew249": {
+    "evidence_id": "ev_7ab42d4c45e10fea078776a8901be6fa7af3a6f06de4ca29b3894bd1182dca3e",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "hash",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "quoted",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "plain",
+        "disk": [
+          "---\nname: issue\ndescription: Issue 42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "outside",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  },
+  "fieldsUp249": {
+    "evidence_id": "ev_58ac5fdcf98d3f090360333c25e9d160663f0d2e0e01834816b1f44d02e6503d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "fields",
+        "disk": [
+          "---\nname: issue-1-title\ndescription: \"Issue #42 summary\"\nmetadata:\n  node_type: memory\n  x: \"abc #tag\"\n  type: project\n  originSessionId: 53da6c89-bd1c-4212-9311-d5dcd5347a75\n  modified: 2026-12-25T22:57:09.211Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "title",
+        "disk": [
+          "---\nname: issue\ndescription: \"#42 summary\"\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: dcd52cfa-d1ea-42ff-87a2-3fe08b23bfb3\n  modified: 2026-12-25T22:57:09.371Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "skip",
+        "disk": [
+          "---\nname: issue\ndescription: \"abc#def\"\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: 1f80101c-e20d-401c-99e7-a68e5d10e08c\n  modified: 2026-12-25T22:57:09.522Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "noType",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\nmetadata:\n  node_type: memory\n  originSessionId: bab78d3f-134e-44f8-aec4-22245c1bb7f3\n  modified: 2026-12-25T22:57:09.695Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "index",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\nmetadata:\n  node_type: memory\n  type: project\n  originSessionId: b4a82d59-65e4-45ec-ae0d-a2914209278c\n  modified: 2026-12-25T22:57:09.851Z\n---\n\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "other",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  },
+  "fieldsOld249": {
+    "evidence_id": "ev_d2d31aa906da6548adc0f260de09c10349488af3866acd20428f37cfa0f60dd9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "fields",
+        "disk": [
+          "---\nname: issue #1 title\nx: abc #tag\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "title",
+        "disk": [
+          "---\nname: issue\ndescription: #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "skip",
+        "disk": [
+          "---\nname: issue\ndescription: abc#def\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "noType",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "index",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "other",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  },
+  "fieldsNew249": {
+    "evidence_id": "ev_08332b8b24b19c9402bd67d86959b44578931a4f8f0f180de75c75a774268e2d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "fields",
+        "disk": [
+          "---\nname: issue #1 title\nx: abc #tag\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "title",
+        "disk": [
+          "---\nname: issue\ndescription: \"#42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "skip",
+        "disk": [
+          "---\nname: issue\ndescription: \"abc#def\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "noType",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "index",
+        "disk": [
+          "---\nname: issue\ndescription: \"Issue #42 summary\"\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      },
+      {
+        "key": "other",
+        "disk": [
+          "---\nname: issue\ndescription: Issue #42 summary\ntype: project\n---\nBody #42\n"
+        ],
+        "cli": [
+          0
+        ]
+      }
+    ]
+  }
+}
