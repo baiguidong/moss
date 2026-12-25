@@ -1,4 +1,4 @@
-import { type StructuredPatchHunk, structuredPatch } from 'diff'
+import { type StructuredPatchHunk, diffLines, structuredPatch } from 'diff'
 import { logError } from 'src/utils/log.js'
 import { expandPath } from 'src/utils/path.js'
 import { countCharInString } from 'src/utils/stringUtils.js'
@@ -225,6 +225,28 @@ export function applyEditToFile(
   return stripTrailingNewline
     ? f(originalContent, oldString + '\n', newString)
     : f(originalContent, oldString, newString)
+}
+
+// Compare normalized text, but copy unchanged lines from the original bytes.
+// The display patch cannot be used here because it expands leading tabs.
+export function preserveMixedLineEndings(raw: string, before: string, after: string): string {
+  const changes = diffLines(before, after, { timeout: DIFF_TIMEOUT_MS })
+  if (!changes) throw new Error('Timed out preserving mixed line endings. Try a smaller edit.')
+  let offset = 0
+  const chunks: string[] = []
+  for (const change of changes) {
+    if (change.added) {
+      chunks.push(change.value)
+      continue
+    }
+    const start = offset
+    for (let i = 0; i < change.count; i++) {
+      const end = raw.indexOf('\n', offset)
+      offset = end === -1 ? raw.length : end + 1
+    }
+    if (!change.removed) chunks.push(raw.slice(start, offset))
+  }
+  return chunks.join('')
 }
 
 export function getAmbiguousMatchMessage(

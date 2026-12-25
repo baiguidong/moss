@@ -54,6 +54,7 @@ export function detectLineEndingsForString(content: string): LineEndingType {
  */
 export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'write', maxBytes?: number): {
   content: string
+  mixedLineSource?: string
   encoding: BufferEncoding
   lineEndings: LineEndingType
 } {
@@ -87,6 +88,9 @@ export function readFileSyncWithMetadata(filePath: string, intent?: 'edit' | 'wr
   const lineEndings = detectLineEndingsForString(raw.slice(0, 4096))
   return {
     content: raw.replaceAll('\r\n', '\n'),
+    ...(intent === 'edit' && raw.includes('\r\n') && /(?<!\r)\n/.test(raw)
+      ? { mixedLineSource: raw }
+      : {}),
     encoding,
     lineEndings,
   }

@@ -45,6 +45,39 @@ test('Edit rechecks file contents and notebook type when it applies the edit', a
   }
 })
 
+test('Edit preserves untouched line endings in mixed files', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-edit-mixed-'))
+  const ctx = {
+    readFileState: createFileStateCacheWithSizeLimit(10),
+    getAppState: () => ({ toolPermissionContext: getEmptyToolPermissionContext() }),
+  } as ToolUseContext
+  try {
+    for (const [raw, old, replacement, expected] of [
+      ['a\r\nold\nb\r\nc\n', 'old', 'new', 'a\r\nnew\nb\r\nc\n'],
+      ['a\nold\r\nb\nc\r\n', 'old', 'new', 'a\nnew\nb\nc\r\n'],
+      ['old\r\nx\r\nold\ny\n', 'old', 'new', 'new\nx\r\nnew\ny\n'],
+      ['a\r\nold\nb', 'old', 'one\ntwo', 'a\r\none\ntwo\nb'],
+      ['a\nold\r\nb\r\nc\n', 'old', '', 'a\nb\r\nc\n'],
+      ['a\nold\r\nb\r\nc\n', 'old\nb', 'new', 'a\nnew\nc\n'],
+      ['a\r\nold\r\nb\r\n', 'old', 'new', 'a\r\nnew\r\nb\r\n'],
+    ] as const) {
+      const file = join(root, 'mixed.txt')
+      await writeFile(file, raw)
+      ctx.readFileState.set(file, {
+        content: raw.replaceAll('\r\n', '\n'), timestamp: Date.now(), offset: 1, limit: undefined,
+      })
+      await FileEditTool.call(
+        { file_path: file, old_string: old, new_string: replacement, replace_all: true },
+        ctx, hasPermissionsToUseTool, createAssistantMessage({ content: 'edit' }),
+      )
+      expect(await readFile(file, 'utf8')).toBe(expected)
+      expect(ctx.readFileState.get(file)?.content).toBe(expected.replaceAll('\r\n', '\n'))
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('Edit rechecks the current text at write time and preserves unrelated external lines', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-stale-edit-'))
   const file = join(root, 'example.txt')

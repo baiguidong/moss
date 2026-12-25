@@ -70,6 +70,7 @@ import {
   findActualString,
   getAmbiguousMatchMessage,
   getPatchForEdit,
+  preserveMixedLineEndings,
   preserveQuoteStyle,
 } from './utils.js'
 
@@ -422,6 +423,7 @@ export const FileEditTool = buildTool({
         fileExists,
         encoding,
         lineEndings: endings,
+        mixedLineSource,
       } = readFileForEdit(absoluteFilePath)
 
       const match = findActualString(originalFileContents, old_string)
@@ -465,8 +467,11 @@ export const FileEditTool = buildTool({
       }
 
       // 5. Write to disk
+      const diskContent = mixedLineSource
+        ? preserveMixedLineEndings(mixedLineSource, originalFileContents, updatedFile)
+        : updatedFile
       await writeWithFileHistory(updateFileHistoryState, absoluteFilePath, parentMessage.uuid, old_string === '', () => {
-        const timestamp = writeTextContent(absoluteFilePath, updatedFile, encoding, endings)
+        const timestamp = writeTextContent(absoluteFilePath, diskContent, encoding, mixedLineSource ? 'LF' : endings)
         readFileState.set(absoluteFilePath, {
           content: updatedFile,
           ...(contentNotInModelContext && { contentNotInModelContext }),
@@ -573,6 +578,7 @@ export const FileEditTool = buildTool({
 
 function readFileForEdit(absoluteFilePath: string): {
   content: string
+  mixedLineSource?: string
   fileExists: boolean
   encoding: BufferEncoding
   lineEndings: LineEndingType
@@ -582,6 +588,7 @@ function readFileForEdit(absoluteFilePath: string): {
     const meta = readFileSyncWithMetadata(absoluteFilePath, 'edit')
     return {
       content: meta.content,
+      mixedLineSource: meta.mixedLineSource,
       fileExists: true,
       encoding: meta.encoding,
       lineEndings: meta.lineEndings,
