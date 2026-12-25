@@ -1901,7 +1901,11 @@ export function normalizeMessagesForAPI(
     filterTrailingThinkingFromLastAssistant(withFilteredOrphans)
   const withFilteredWhitespace =
     filterWhitespaceOnlyAssistantMessages(withFilteredThinking)
-  const withNonEmpty = ensureNonEmptyAssistantContent(withFilteredWhitespace)
+  const cleaned = ensureNonEmptyAssistantContent(withFilteredWhitespace)
+  // Removing empty text can leave only a thinking block in old transcripts.
+  const withNonEmpty = cleaned === withFilteredWhitespace
+    ? cleaned
+    : filterOrphanedThinkingOnlyMessages(cleaned)
 
   // filterOrphanedThinkingOnlyMessages doesn't merge adjacent users (whitespace
   // filter does, but only when IT fires). Merge here so smoosh can fold the

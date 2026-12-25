@@ -107,6 +107,18 @@ test('wrap non-object tool inputs only in API history and bound the preview', ()
   }
 })
 
+test('empty text cannot turn an orphaned thinking block into a standalone reply', () => {
+  const empty = { type: 'text', text: '' }
+  const thinking = { type: 'thinking', thinking: 'reason', signature: 'signature' }
+  const text = { type: 'text', text: 'answer' }
+  const prior = assistant([empty, thinking], 'split')
+  const next = createUserMessage({ content: 'next' })
+  expect(normalizeMessagesForAPI([prior, next])).toEqual([next])
+  const merged = normalizeMessagesForAPI([prior, assistant([text], 'split'), next])
+  expect(merged[0]!.message.content).toEqual([thinking, text])
+  expect(prior.message.content).toEqual([empty, thinking])
+})
+
 test('remove only empty text beside valid assistant blocks without rewriting history', () => {
   const text = (text: string) => ({ type: 'text', text, citations: null })
   const thinking = { type: 'thinking', thinking: 'reason', signature: 'sig' }
