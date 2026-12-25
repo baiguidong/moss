@@ -492,10 +492,8 @@ export type DeferredToolsDeltaScanContext = {
  * header prepend (the attachment does not fire).
  */
 export function isDeferredToolsDeltaEnabled(): boolean {
-  return (
-    false ||
-    getFeatureValue_CACHED_MAY_BE_STALE('tengu_glacier_2xr', false)
-  )
+  // Auto mode decides whether to defer only when building the request.
+  return getFeatureValue_CACHED_MAY_BE_STALE('tengu_glacier_2xr', getToolSearchMode() === 'tst')
 }
 
 /**

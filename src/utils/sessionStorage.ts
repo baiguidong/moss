@@ -4386,9 +4386,11 @@ export function isLoggableMessage(m: Message): boolean {
   // When enabled, we allow hook_additional_context through since it contains
   // user-configured hook output that is useful for session context on resume.
   if (m.type === 'attachment' && getUserType() !== 'ant') {
-    // Restore the original skill announcement or @-mention in place.
+    // Restore the original announcements and @-mentions in place.
     const { attachment } = m
     if (
+      attachment.type === 'deferred_tools_delta' ||
+      attachment.type === 'mcp_instructions_delta' ||
       (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||
       attachment.type === 'directory' ||
       (attachment.type === 'file' &&

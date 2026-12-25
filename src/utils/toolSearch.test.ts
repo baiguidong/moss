@@ -37,6 +37,37 @@ afterEach(() => {
 })
 
 describe('generic ToolSearch', () => {
+  test('keeps MCP announcements in history and appends only connection changes', async () => {
+    const { createAttachmentMessage, getDeferredToolsDeltaAttachment, getMcpInstructionsDeltaAttachment } =
+      await import('./attachments.js')
+    const { cleanMessagesForLogging } = await import('./sessionStorage.js')
+    process.env.ENABLE_TOOL_SEARCH = 'true'
+    const tools = [ToolSearchTool, { name: 'mcp__demo__read', isMcp: true }] as never
+    const clients = [{ type: 'connected', name: 'demo', instructions: 'example' }] as never
+    const first = [
+      ...getDeferredToolsDeltaAttachment(tools, 'sonnet', []),
+      ...getMcpInstructionsDeltaAttachment(clients, tools, 'sonnet', []),
+    ].map(a => createAttachmentMessage(a))
+    const history = cleanMessagesForLogging(first)
+    expect(history).toHaveLength(2)
+    expect(getDeferredToolsDeltaAttachment(tools, 'sonnet', history)).toEqual([])
+    expect(getMcpInstructionsDeltaAttachment(clients, tools, 'sonnet', history)).toEqual([])
+    const removed = [
+      ...getDeferredToolsDeltaAttachment([ToolSearchTool], 'sonnet', history),
+      ...getMcpInstructionsDeltaAttachment([], [], 'sonnet', history),
+    ]
+    expect(removed).toMatchObject([
+      { removedNames: ['mcp__demo__read'], addedNames: [] },
+      { removedNames: ['demo'], addedNames: [] },
+    ])
+    const resumed = [...history, ...removed.map(a => createAttachmentMessage(a))]
+    expect(getMcpInstructionsDeltaAttachment([], [], 'sonnet', resumed)).toEqual([])
+    expect(getMcpInstructionsDeltaAttachment(clients, tools, 'sonnet', resumed)).toHaveLength(1)
+    process.env.ENABLE_TOOL_SEARCH = 'false'
+    expect(getDeferredToolsDeltaAttachment(tools, 'sonnet', [])).toEqual([])
+    expect(getMcpInstructionsDeltaAttachment(clients, tools, 'sonnet', [])).toHaveLength(1)
+  })
+
   test('is enabled by default independently of experimental API betas', () => {
     delete process.env.ENABLE_TOOL_SEARCH
     process.env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = '1'

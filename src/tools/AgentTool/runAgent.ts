@@ -793,9 +793,14 @@ export async function* runAgent({
         continue
       }
 
-      // Skill announcements are part of the model's historical tool result.
+      // Tool and skill announcements are part of the model's historical tool result.
       // Record them in order so resume doesn't rebuild a different prefix.
-      if (message.type === 'attachment' && message.attachment.type !== 'skill_listing') {
+      if (
+        message.type === 'attachment' &&
+        message.attachment.type !== 'skill_listing' &&
+        message.attachment.type !== 'deferred_tools_delta' &&
+        message.attachment.type !== 'mcp_instructions_delta'
+      ) {
         // Handle max turns reached signal from query.ts
         if (message.attachment.type === 'max_turns_reached') {
           logForDebugging(
