@@ -89,6 +89,24 @@ const result = (id: string) => createUserMessage({
   content: [{ type: 'tool_result', tool_use_id: id, content: 'Filesystem ...' }],
 })
 
+test('wrap non-object tool inputs only in API history and bound the preview', () => {
+  const good = call('ok')
+  const tools = [{ name: 'Bash' }]
+  for (const input of [[1], false, 4, 'x'.repeat(3000), null]) {
+    const bad = { ...call('bad'), input }
+    const raw = JSON.stringify(input)
+    const wrapped = { __unparsedToolInput: { raw: raw.slice(0, 2048), len: raw.length } }
+    const original = assistant([bad, good], 'parallel')
+    const history = [original, result('bad'), result('ok')]
+    for (const available of [tools, []]) {
+      const wire = normalizeMessagesForAPI(history, available as never)
+      expect(wire[0]!.message.content).toEqual([{ ...bad, input: wrapped }, good])
+      expect(normalizeMessagesForAPI(wire, available as never)).toEqual(wire)
+    }
+    expect(original.message.content[0]).toEqual(bad)
+  }
+})
+
 test('remove only empty text beside valid assistant blocks without rewriting history', () => {
   const text = (text: string) => ({ type: 'text', text, citations: null })
   const thinking = { type: 'thinking', thinking: 'reason', signature: 'sig' }

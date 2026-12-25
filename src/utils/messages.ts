@@ -1809,7 +1809,7 @@ export function normalizeMessagesForAPI(
                     type: 'tool_use' as const,
                     id: block.id,
                     name: canonicalName,
-                    input: normalizedInput,
+                    input: toolInputForHistory(normalizedInput),
                   }
                 }
                 return block
@@ -2174,6 +2174,16 @@ export function mergeUserContentBlocks(
 
   const smooshed = smooshIntoToolResult(lastBlock, toSmoosh)
   return [...a.slice(0, -1), smooshed, ...toolResults]
+}
+
+// A failed call can have a scalar or array input. Keep it for local validation,
+// but the API requires every tool_use in the replayed history to have an object.
+function toolInputForHistory(input: unknown): Record<string, unknown> {
+  if (input !== null && typeof input === 'object' && !Array.isArray(input)) {
+    return input as Record<string, unknown>
+  }
+  const raw = jsonStringify(input ?? null)
+  return { __unparsedToolInput: { raw: raw.slice(0, 2048), len: raw.length } }
 }
 
 function boundedToolName(name: string): string {
