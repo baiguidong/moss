@@ -4268,13 +4268,24 @@ function ensureNonEmptyAssistantContent(
       return message
     }
 
+    // Mixed responses can survive the whole-message whitespace filter.
+    // Strip only zero-length text, preserving spacing and signed blocks.
+    const content = message.message.content
+    if (Array.isArray(content) && content.length > 1 &&
+        content.some(block => block.type === 'text' && block.text === '')) {
+      const kept = content.filter(block => block.type !== 'text' || block.text !== '')
+      if (kept.length > 0) {
+        hasChanges = true
+        return { ...message, message: { ...message.message, content: kept } }
+      }
+    }
+
     // Skip the final message (allowed to be empty for prefill)
     if (index === messages.length - 1) {
       return message
     }
 
     // Check if content is empty
-    const content = message.message.content
     if (Array.isArray(content) && content.length === 0) {
       hasChanges = true
       logEvent('tengu_fixed_empty_assistant_content', {

@@ -39,6 +39,17 @@ const result = (id: string) => createUserMessage({
   content: [{ type: 'tool_result', tool_use_id: id, content: 'Filesystem ...' }],
 })
 
+test('remove only empty text beside valid assistant blocks without rewriting history', () => {
+  const text = (text: string) => ({ type: 'text', text, citations: null })
+  const thinking = { type: 'thinking', thinking: 'reason', signature: 'sig' }
+  const content = [text(''), thinking, text(' '), text(''), text('answer'), call('one'), text('')]
+  const input = assistant(content, 'response')
+  const normalized = normalizeMessagesForAPI([input, result('one')])
+  expect(normalized[0]!.message.content).toEqual([thinking, text(' '), text('answer'), call('one')])
+  expect(input.message.content).toHaveLength(7)
+  expect(normalizeMessagesForAPI(normalized)).toEqual(normalized)
+})
+
 test('send error images with a failure notice without changing the transcript', () => {
   const image = {
     type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'AAAA' },
