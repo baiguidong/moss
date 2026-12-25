@@ -90,7 +90,22 @@ export async function readMailbox(
 
   try {
     const content = await readFile(inboxPath, 'utf-8')
-    const messages = jsonParse(content) as TeammateMessage[]
+    const entries: unknown = jsonParse(content)
+    if (!Array.isArray(entries)) return []
+    // Polling and marking by index must see the same valid entries.
+    const messages: TeammateMessage[] = []
+    for (const entry of entries) {
+      if (
+        !entry ||
+        typeof entry.from !== 'string' ||
+        typeof entry.text !== 'string' ||
+        typeof entry.timestamp !== 'string' ||
+        (entry.read !== undefined && typeof entry.read !== 'boolean') ||
+        (entry.color !== undefined && typeof entry.color !== 'string') ||
+        (entry.summary !== undefined && typeof entry.summary !== 'string')
+      ) continue
+      messages.push(entry.read === undefined ? { ...entry, read: false } : entry)
+    }
     logForDebugging(
       `[TeammateMailbox] readMailbox: read ${messages.length} message(s)`,
     )

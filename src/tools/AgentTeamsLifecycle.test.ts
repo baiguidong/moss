@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
-import { access, mkdtemp, readFile, rm, stat } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import type { ToolUseContext } from '../Tool.js'
 import { getSessionCreatedTeams } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
@@ -14,7 +14,14 @@ import {
   writeTeamFileAsync,
 } from '../utils/swarm/teamHelpers.js'
 import { approveIdleInProcessShutdown } from '../utils/swarm/inProcessRunner.js'
-import { isShutdownApproved, readUnreadMessages } from '../utils/teammateMailbox.js'
+import {
+  getInboxPath,
+  isShutdownApproved,
+  markMessageAsReadByIndex,
+  readMailbox,
+  readUnreadMessages,
+  writeToMailbox,
+} from '../utils/teammateMailbox.js'
 import {
   createTask,
   ensureTeamMemberTask,
@@ -25,6 +32,45 @@ import { TeamCreateTool } from './TeamCreateTool/TeamCreateTool.js'
 import { TeamDeleteTool } from './TeamDeleteTool/TeamDeleteTool.js'
 
 describe('Agent Teams lifecycle', () => {
+  test('polls past malformed messages and marks the intended valid message', async () => {
+    const configDir = await mkdtemp(join(tmpdir(), 'moss-mailbox-'))
+    try {
+      await runWithSessionIdContext(
+        asSessionId('mailbox-session'),
+        null,
+        async () => {
+          const path = getInboxPath('peer', 'demo')
+          await mkdir(dirname(path), { recursive: true })
+          const first = { from: 'lead', text: 'one', timestamp: 'old', extra: 1 }
+          const last = { ...first, text: 'two', read: false }
+          const data = JSON.stringify([
+            null, {}, first, { ...first, from: 5 }, { ...first, text: [] },
+            { ...first, timestamp: null }, { ...first, read: 'false' },
+            { ...first, color: null }, { ...first, summary: 0 }, last,
+          ])
+          await writeFile(path, data)
+          for (let i = 0; i < 2; i++) {
+            expect(await readUnreadMessages('peer', 'demo')).toEqual([
+              { ...first, read: false }, last,
+            ])
+          }
+          expect(await readFile(path, 'utf8')).toBe(data)
+          await markMessageAsReadByIndex('peer', 'demo', 1)
+          expect(await readMailbox('peer', 'demo')).toEqual([
+            { ...first, read: false }, { ...last, read: true },
+          ])
+          await writeFile(path, '{}')
+          await writeToMailbox('peer', first, 'demo')
+          expect(await readMailbox('peer', 'demo')).toEqual([{ ...first, read: false }])
+        },
+        undefined,
+        { MOSS_CONFIG_DIR: configDir },
+      )
+    } finally {
+      await rm(configDir, { recursive: true, force: true })
+    }
+  })
+
   test('binds team polling to the current embedded session store', async () => {
     const source = await readFile(join(import.meta.dir, '..', 'electron-direct.ts'), 'utf8')
     const sendStart = source.indexOf('async *send(')
