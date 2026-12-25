@@ -1122,9 +1122,16 @@ async function run(): Promise<CommanderCommand> {
     if (isSyntheticOutputToolEnabled({
       isNonInteractiveSession
     }) && options.jsonSchema) {
-      jsonSchema = jsonParse(options.jsonSchema) as ToolInputJSONSchema;
-    }
-    if (jsonSchema) {
+      try {
+        jsonSchema = jsonParse(options.jsonSchema) as ToolInputJSONSchema;
+      } catch (error) {
+        process.stderr.write(`Error: --json-schema is not valid JSON: ${errorMessage(error)}\n`);
+        process.exit(1);
+      }
+      if (!jsonSchema || typeof jsonSchema !== 'object' || Array.isArray(jsonSchema)) {
+        process.stderr.write('Error: --json-schema must be a JSON object\n');
+        process.exit(1);
+      }
       const syntheticOutputResult = createSyntheticOutputTool(jsonSchema);
       if ('tool' in syntheticOutputResult) {
         // Add SyntheticOutputTool to the tools array AFTER getTools() filtering.
@@ -1139,6 +1146,8 @@ async function run(): Promise<CommanderCommand> {
         logEvent('tengu_structured_output_failure', {
           error: 'Invalid JSON schema' as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS
         });
+        process.stderr.write(`Error: --json-schema is not a valid JSON Schema: ${syntheticOutputResult.error}\n`);
+        process.exit(1);
       }
     }
 

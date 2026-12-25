@@ -114,6 +114,9 @@ const toolCache = new WeakMap<object, CreateResult>()
 export function createSyntheticOutputTool(
   jsonSchema: Record<string, unknown>,
 ): CreateResult {
+  if (!jsonSchema || typeof jsonSchema !== 'object' || Array.isArray(jsonSchema)) {
+    return { error: 'Expected a JSON object' }
+  }
   const cached = toolCache.get(jsonSchema)
   if (cached) return cached
 
@@ -126,7 +129,8 @@ function buildSyntheticOutputTool(
   jsonSchema: Record<string, unknown>,
 ): CreateResult {
   try {
-    const ajv = new Ajv({ allErrors: true })
+    // Keep format annotations in the model schema without requiring format plugins.
+    const ajv = new Ajv({ allErrors: true, validateFormats: false })
     const isValidSchema = ajv.validateSchema(jsonSchema)
     if (!isValidSchema) {
       return { error: ajv.errorsText(ajv.errors) }
