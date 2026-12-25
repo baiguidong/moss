@@ -43,7 +43,7 @@ function getCommandDescription(cmd: Command): string {
     : desc
 }
 
-function formatCommandDescription(cmd: Command): string {
+export function formatCommandDescription(cmd: Command): string {
   return `- ${cmd.name}: ${getCommandDescription(cmd)}`
 }
 

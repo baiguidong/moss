@@ -55,7 +55,7 @@ import {
   getImagePasteIds,
   isValidImagePaste,
 } from 'src/types/textInputTypes.js'
-import { randomUUID, type UUID } from 'crypto'
+import { createHash, randomUUID, type UUID } from 'crypto'
 import { getSettings_DEPRECATED } from './settings/settings.js'
 import { getSnippetForTwoFileDiff } from 'src/tools/FileEditTool/utils.js'
 import type {
@@ -77,7 +77,7 @@ import { getSkillToolCommands, getMcpSkillCommands } from '../commands.js'
 import type { Command } from '../types/command.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import { getProjectRoot } from '../bootstrap/state.js'
-import { formatCommandsWithinBudget } from '../tools/SkillTool/prompt.js'
+import { formatCommandDescription, formatCommandsWithinBudget } from '../tools/SkillTool/prompt.js'
 import { getContextWindowForModel } from './context.js'
 import type { DiscoverySignal } from '../services/skillSearch/signals.js'
 // Conditional require for DCE. All skill-search string literals that would
@@ -458,6 +458,8 @@ export type Attachment =
       content: string
       skillCount: number
       isInitial: boolean
+      names?: string[]
+      digests?: string[]
     }
   | {
       type: 'skill_discovery'
@@ -782,7 +784,9 @@ export async function getAttachments(
     maybe('changed_files', () => getChangedFiles(context)),
     maybe('nested_memory', () => getNestedMemoryAttachments(context)),
     maybe('dynamic_skill', () => getDynamicSkillAttachments(context)),
-    maybe('skill_listing', () => getSkillListingAttachments(context)),
+    maybe('skill_listing', () =>
+      getSkillListingAttachments(context, messages ?? context.messages),
+    ),
     // Inter-turn skill discovery now runs via startSkillDiscoveryPrefetch
     // (query.ts, concurrent with the main turn). The blocking call that
     // previously lived here was the assistant_turn signal — 97% of those
@@ -2044,40 +2048,60 @@ async function getDynamicSkillAttachments(
   return attachments
 }
 
-// Track which skills have been sent to avoid re-sending. Keyed by agentId
-// (empty string = main thread) so subagents get their own turn-0 listing —
-// without per-agent scoping, the main thread populating this Set would cause
-// every subagent's filterToBundledAndMcp result to dedup to empty.
-const sentSkillNames = new Map<string, Set<string>>()
-
-// Called when the skill set genuinely changes (plugin reload, skill file
-// change on disk) so new skills get announced. NOT called on compact —
-// post-compact re-injection costs ~4K tokens/event for marginal benefit.
-export function resetSentSkillNames(): void {
-  sentSkillNames.clear()
-  suppressNext = false
+// Only deduplicate against announcements still present in the active context.
+function getSkillListingDigests(messages: readonly Message[]): Map<string, string> {
+  const sent = new Map<string, string>()
+  for (const message of messages) {
+    if (message.type === 'system' && message.subtype === 'compact_boundary') {
+      sent.clear()
+      continue
+    }
+    if (message.type !== 'attachment' || message.attachment.type !== 'skill_listing') continue
+    const { names, digests, content } = message.attachment
+    if (Array.isArray(names)) {
+      for (const [i, name] of names.entries()) {
+        sent.set(name, digests?.[i] ?? '')
+      }
+    } else if (typeof content === 'string') {
+      // Older sidechains only have the formatted, possibly truncated lines.
+      for (const match of content.matchAll(/^- (.+?)(?=: |$)/gm)) {
+        sent.set(match[1]!, '')
+      }
+    }
+  }
+  return sent
 }
 
-/**
- * Suppress the next skill-listing injection. Called by conversationRecovery
- * on --resume when a skill_listing attachment already exists in the
- * transcript.
- *
- * `sentSkillNames` is module-scope — process-local. Each `claude -p` spawn
- * starts with an empty Map, so without this every resume re-injects the
- * full ~600-token listing even though it's already in the conversation from
- * the prior process. Shows up on every --resume; particularly loud for
- * daemons that respawn frequently.
- *
- * Trade-off: skills added between sessions won't be announced until the
- * next non-resume session. Acceptable — skill_listing was never meant to
- * cover cross-process deltas, and the agent can still call them (they're
- * in the Skill tool's runtime registry regardless).
- */
-export function suppressNextSkillListing(): void {
-  suppressNext = true
+export function buildSkillListing(
+  commands: Command[],
+  messages: readonly Message[],
+  contextWindowTokens: number,
+): Extract<Attachment, { type: 'skill_listing' }> | undefined {
+  const sent = getSkillListingDigests(messages)
+  const changed: Command[] = []
+  const digests: string[] = []
+  for (const cmd of commands) {
+    const previous = sent.get(cmd.name)
+    if (previous === '') continue
+    // Compare each entry before applying the budget for this particular batch.
+    const digest = createHash('sha256')
+      .update(formatCommandDescription(cmd))
+      .digest('hex')
+      .slice(0, 16)
+    if (previous === digest) continue
+    changed.push(cmd)
+    digests.push(digest)
+  }
+  if (!changed.length) return undefined
+  return {
+    type: 'skill_listing',
+    content: formatCommandsWithinBudget(changed, contextWindowTokens),
+    skillCount: changed.length,
+    isInitial: sent.size === 0,
+    names: changed.map(cmd => cmd.name),
+    digests,
+  }
 }
-let suppressNext = false
 
 // When skill-search is enabled and the filtered (bundled + MCP) listing exceeds
 // this count, fall back to bundled-only. Protects MCP-heavy users (100+ servers)
@@ -2104,6 +2128,7 @@ export function filterToBundledAndMcp(commands: Command[]): Command[] {
 
 async function getSkillListingAttachments(
   toolUseContext: ToolUseContext,
+  messages: readonly Message[] = [],
 ): Promise<Attachment[]> {
   if (getSessionRuntimeContext()?.appToolPolicy?.isolatedAppId) return []
   if (process.env.NODE_ENV === 'test') {
@@ -2141,70 +2166,25 @@ async function getSkillListingAttachments(
     allCommands = filterToBundledAndMcp(allCommands)
   }
 
-  const agentKey = toolUseContext.agentId ?? ''
-  let sent = sentSkillNames.get(agentKey)
-  if (!sent) {
-    sent = new Set()
-    sentSkillNames.set(agentKey, sent)
-  }
+  const listing = buildSkillListing(
+    allCommands,
+    messages,
+    getContextWindowForModel(toolUseContext.options.mainLoopModel, getSdkBetas()),
+  )
+  if (!listing) return []
 
-  // Resume path: prior process already injected a listing; it's in the
-  // transcript. Mark everything current as sent so only post-resume deltas
-  // (skills loaded later in the session) get announced.
-  if (suppressNext) {
-    suppressNext = false
-    for (const cmd of allCommands) {
-      sent.add(cmd.name)
-    }
-    return []
-  }
-
-  // Find skills we haven't sent yet
-  const newSkills = allCommands.filter(cmd => !sent.has(cmd.name))
-
-  if (newSkills.length === 0) {
-    return []
-  }
-
-  // If no skills have been sent yet, this is the initial batch
-  const isInitial = sent.size === 0
-
-  // Mark as sent
-  for (const cmd of newSkills) {
-    sent.add(cmd.name)
-  }
-
+  const { skillCount, isInitial, names, content } = listing
   logForDebugging(
-    `Sending ${newSkills.length} skills via attachment (${isInitial ? 'initial' : 'dynamic'}, ${sent.size} total sent)`,
+    `Sending ${skillCount} skills via attachment (${isInitial ? 'initial' : 'dynamic'})`,
   )
-
-  // Format within budget using existing logic
-  const contextWindowTokens = getContextWindowForModel(
-    toolUseContext.options.mainLoopModel,
-    getSdkBetas(),
-  )
-  const content = formatCommandsWithinBudget(newSkills, contextWindowTokens)
-
-  // Emits the exact skill listing injected into the model on this turn so a new
-  // session can be diagnosed from ~/.moss/logs/moss.log. Gated on the toggle
-  // (not isDebugMode) so it captures the first turn without a startup flag. Grep
-  // `skill-listing` and filter by `session=` to see what skills were advertised.
   if (getAdvancedSetting('moss_session_debug_logging')) {
     appendMossLog(
       'debug',
       'skill-listing',
-      `session=${getSessionId()} agent=${agentKey || 'main'} ${isInitial ? 'initial' : 'dynamic'} count=${newSkills.length} names=[${newSkills.map(s => s.name).join(', ')}]\n${content}`,
+      `session=${getSessionId()} agent=${toolUseContext.agentId || 'main'} ${isInitial ? 'initial' : 'dynamic'} count=${skillCount} names=[${names?.join(', ')}]\n${content}`,
     )
   }
-
-  return [
-    {
-      type: 'skill_listing',
-      content,
-      skillCount: newSkills.length,
-      isInitial,
-    },
-  ]
+  return [listing]
 }
 
 // getSkillDiscoveryAttachment moved to skillSearch/prefetch.ts as

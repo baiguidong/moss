@@ -4386,10 +4386,10 @@ export function isLoggableMessage(m: Message): boolean {
   // When enabled, we allow hook_additional_context through since it contains
   // user-configured hook output that is useful for session context on resume.
   if (m.type === 'attachment' && getUserType() !== 'ant') {
-    // Restore the original @-mention without re-reading a changed file or
-    // directory. Other attachments still follow the normal logging policy.
+    // Restore the original skill announcement or @-mention in place.
     const { attachment } = m
     if (
+      (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||
       attachment.type === 'directory' ||
       (attachment.type === 'file' &&
         attachment.source === 'at-mention' &&

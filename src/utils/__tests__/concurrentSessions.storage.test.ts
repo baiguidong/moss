@@ -20,6 +20,7 @@ import { runWithSessionIdContext } from '../sessionIdContext.js'
 import { asAgentId, asSessionId } from '../../types/ids.js'
 import type { TranscriptMessage } from '../../types/logs.js'
 import type { Message } from '../../types/message.js'
+import type { Command } from '../../types/command.js'
 
 const {
   adoptResumedSessionFile,
@@ -73,15 +74,63 @@ afterAll(() => {
   rmSync(baseDir, { recursive: true, force: true })
 })
 
-it('retains skill listings only in the receiving agent transcript', async () => {
+function skill(name: string, description = 'original'): Command {
+  return { type: 'prompt', name, description } as Command
+}
+
+it('retains a large skill listing in the main transcript and resumes without resending', async () => {
+  const { buildSkillListing, createAttachmentMessage } = await import('../attachments.js')
+  const commands = Array.from({ length: 4100 }, (_, i) => skill('example' + i))
+  const first = buildSkillListing(commands, [], 200_000)!
+  expect(first.skillCount).toBe(4100)
+  expect(first.digests).toHaveLength(4100)
+  expect(first.content).not.toContain('original')
+  const saved = cleanMessagesForLogging([createAttachmentMessage(first)])
+  expect(saved).toHaveLength(1)
+  const history = JSON.parse(JSON.stringify(saved))
+  expect(buildSkillListing(commands, history, 200_000)).toBeUndefined()
+  commands[4099]!.description = 'updated'
+  expect(buildSkillListing(commands, history, 200_000)?.names).toEqual(['example4099'])
+})
+
+it('announces only changed descriptions in the receiving history, including after compaction', async () => {
+  const { buildSkillListing, createAttachmentMessage } = await import('../attachments.js')
+  const { createCompactBoundaryMessage } = await import('../messages.js')
+  const a = skill('a')
+  const b = skill('b')
+  const first = buildSkillListing([a, b], [], 200_000)!
+  const history = [createAttachmentMessage(first)]
+  expect(buildSkillListing([b], history, 200_000)).toBeUndefined()
+  expect(buildSkillListing([a, b], [], 200_000)?.isInitial).toBe(true)
+  a.description = 'updated'
+  const delta = buildSkillListing([a, b], history, 200_000)!
+  expect(delta.names).toEqual(['a'])
+  expect(delta.isInitial).toBe(false)
+  expect(delta.content).toBe('- a: updated')
+  history.push(createAttachmentMessage(delta))
+  expect(buildSkillListing([a, b], history, 200_000)).toBeUndefined()
+  const boundary = createCompactBoundaryMessage('auto', 80_000)
+  const refreshed = buildSkillListing([a, b], [...history, boundary], 200_000)!
+  expect(refreshed.names).toEqual(['a', 'b'])
+  const compacted = [boundary, createAttachmentMessage(refreshed)]
+  expect(buildSkillListing([a, b], compacted, 200_000)).toBeUndefined()
+  expect(buildSkillListing([a, b, skill('c')], compacted, 200_000)?.names).toEqual(['c'])
+  a.description = 'original'
+  expect(buildSkillListing([a, b], compacted, 200_000)?.names).toEqual(['a'])
+  expect(buildSkillListing([a, b], history.slice(0, 1), 200_000)).toBeUndefined()
+})
+
+it('preserves legacy listings only in the receiving agent transcript', async () => {
   const { createAttachmentMessage } = await import('../attachments.js')
   const listing = createAttachmentMessage({
-    type: 'skill_listing', content: 'sample219', skillCount: 1, isInitial: true,
+    type: 'skill_listing', content: '- sample219: original', skillCount: 1, isInitial: true,
   })
   const other = createAttachmentMessage({
     type: 'dynamic_skill', skillDir: 'other', skillNames: ['other'], displayPath: 'other',
   })
   expect(cleanMessagesForLogging([listing, other])).toEqual([])
+  const { buildSkillListing } = await import('../attachments.js')
+  expect(buildSkillListing([skill('sample219'), skill('new')], [listing], 200_000)?.names).toEqual(['new'])
   await runWithSessionIdContext(asSessionId(randomUUID()), projectDirA, async () => {
     const id = asAgentId('a1234567890abcdef')
     const before = userMessage('before')
