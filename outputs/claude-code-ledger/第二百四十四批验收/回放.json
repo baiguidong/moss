@@ -1,0 +1,922 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "ff4f532c9",
+  "earlyUp": {
+    "evidence_id": "ev_1d19495553b114b55fa43d2cf0481dc7f42292c640b1cbcfa119d00b617fb404",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "resumedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continuedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 17,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "environment",
+              "model",
+              "skill_listing",
+              "session_context",
+              "date",
+              "remote_session_change",
+              "prompt_snapshot",
+              "api-request-blob",
+              "api-request-blob",
+              "assistant",
+              "user",
+              "prompt_snapshot",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      }
+    ]
+  },
+  "earlyOld": {
+    "evidence_id": "ev_db8d01d4f11ba1455474119265858488351222cae01c7971112e626ce8653f42",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "error_during_execution"
+            ],
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resumedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continuedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      }
+    ]
+  },
+  "earlyNew": {
+    "evidence_id": "ev_2b445209af6ff35660378c02e479965d8d502a220be50fa52e7b438ca74ddd0f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "resume",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "resumedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continue",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      },
+      {
+        "key": "continuedelay",
+        "events": [
+          {
+            "phase": 0,
+            "continuation": false,
+            "new": false,
+            "result": false
+          },
+          {
+            "phase": 1,
+            "continuation": false,
+            "new": true,
+            "result": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "results": [
+              "error_max_turns"
+            ],
+            "skills": 12,
+            "code": null,
+            "signal": "SIGKILL",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "results": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached"
+            ],
+            "continuation": false
+          },
+          {
+            "phase": 1,
+            "types": [
+              "user",
+              "skill_listing",
+              "assistant",
+              "user",
+              "max_turns_reached",
+              "user",
+              "assistant"
+            ],
+            "continuation": false
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "limit",
+      "events": [
+        {
+          "phase": 0,
+          "continuation": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]]
+          ],
+          "markers": [
+            "START221"
+          ]
+        },
+        {
+          "phase": 1,
+          "continuation": false,
+          "model": "gateway-local-221",
+          "tools": [
+            "Bash",
+            "Read"
+          ],
+          "blocks": [
+            ["text",["note.txt"]],
+            ["text",["SNAPSHOT_222"]],
+            ["text",["skills are available"]],
+            ["text",null],
+            ["text",["note.txt"]],
+            ["thinking",null],
+            ["text",null],
+            ["tool_use",null],
+            ["tool_result",["one.txt"]],
+            ["text",null]
+          ],
+          "markers": [
+            "START221",
+            "T221",
+            "SIGN221",
+            "HELLO",
+            "NEXT221"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "capped": true
+        }
+      ],
+      "firstVisible": true,
+      "limitVisible": null
+    }
+  ]
+}
