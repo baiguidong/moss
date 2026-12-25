@@ -1,0 +1,3075 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "f5dc82d9f",
+    "5bc6053ff"
+  ],
+  "cwdUp": {
+    "evidence_id": "ev_ce40ea237427aef3fc56fdbc3ec8d91d46662ff00ae03b57599060e7d513d501",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cd",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>/rules\\nCHILD229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "fail",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "back",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "cwdOld": {
+    "evidence_id": "ev_9e845ac3be9191a0f7c0b8041c05afee75abcd42145ded71ad6342183638b90d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cd",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "fail",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "back",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "cwdNew": {
+    "evidence_id": "ev_e01a527352c44d39d373a21519affb01d1454bef86cbd81e086e8fc875029c67",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "cd",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>/rules\\nCHILD229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "fail",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: does-not-exist229\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      },
+      {
+        "key": "back",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "goneUp": {
+    "evidence_id": "ev_ab8cfcaf44c3cd0ad11e00042216855b84e7e1b1c213e9cd53dc748ddafd16f6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "removed",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "goneOld": {
+    "evidence_id": "ev_c0a1ffaaaf7a458fa6c5cf6da6deb248c24280e31c086afb994e97e27d2800d3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "removed",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "goneNew": {
+    "evidence_id": "ev_a4b56d7b69fba44535439eeb5860d2e73feaed62da49fe517e4e5d6e667b329f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "removed",
+        "events": [
+          {
+            "turn": 1,
+            "hit": 1,
+            "results": []
+          },
+          {
+            "turn": 1,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 1,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ]
+            ]
+          },
+          {
+            "turn": 2,
+            "hit": 2,
+            "results": [
+              [
+                false,
+                "\"<cwd>/rules\""
+              ],
+              [
+                false,
+                "\"<cwd>\\nROOT229\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "DONE221",
+            "turns": 2,
+            "stop": "end_turn"
+          }
+        ]
+      }
+    ]
+  },
+  "cancelUp": {
+    "evidence_id": "ev_8b05283cb846c9648732762e93095577a19f5d1945f6a52da6b71eef7dbc5d70",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "immediate",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "double",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "next",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 1,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ],
+          [
+            "user",
+            "\"NEXT221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      },
+      {
+        "key": "live",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "idle",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      }
+    ]
+  },
+  "cancelOld": {
+    "evidence_id": "ev_396f12b8721f704c5bfbaf4b04a34a8186d3b97ab6e76c518036d04192230691",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "immediate",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "double",
+        "events": [],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "next",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 1,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 0,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ],
+          [
+            "user",
+            "\"NEXT221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      },
+      {
+        "key": "live",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "error_during_execution",
+            "fail": true,
+            "code": 1,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "user",
+            "[{\"type\":\"text\",\"text\":\"[Request interrupted by user]\"}]"
+          ],
+          [
+            "error_during_execution",
+            true,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "key": "idle",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "ack",
+            "success"
+          ],
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "hit": 1,
+            "start": true,
+            "next": 0,
+            "tool": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": "success",
+            "fail": false,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          [
+            "user",
+            "\"START221\""
+          ],
+          [
+            "assistant",
+            "[{\"type\":\"text\",\"text\":\"DONE221\"}]"
+          ],
+          [
+            "success",
+            false,
+            "DONE221",
+            "end_turn"
+          ]
+        ]
+      }
+    ]
+  },
+  "answerUp": {
+    "evidence_id": "ev_92fb4e776a9a29ca29a26eb8623c98110553b8a75cb808a4d5e75660505b0b4d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "MORE229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "error",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "API Error: FAILED229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "stream": false,
+            "hit": 2
+          },
+          {
+            "stream": true,
+            "hit": 3
+          },
+          {
+            "stream": false,
+            "hit": 4
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "Execution error",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multiErr",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "API Error: FAILED229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "partial",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "stream": false,
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "tool",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "stream": true,
+            "hit": 2
+          },
+          {
+            "stream": false,
+            "hit": 3
+          },
+          {
+            "stream": true,
+            "hit": 4
+          },
+          {
+            "stream": false,
+            "hit": 5
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "Execution error",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": [
+              [
+                "result",
+                true,
+                "API Error: FAILED229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": [
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "ANSWER229"
+                  }
+                ]
+              ],
+              [
+                "assistant",
+                "unknown",
+                [
+                  {
+                    "type": "text",
+                    "text": "API Error: FAILED229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                true,
+                "API Error: FAILED229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "answerOld": {
+    "evidence_id": "ev_3eedd84650ce82d4dc643453c70da6358ebfec397f3b1e03612f5994151e9ca3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "MORE229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "error",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          },
+          {
+            "stream": true,
+            "hit": 3
+          },
+          {
+            "hit": 4
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "Execution error",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multiErr",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "MORE229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "partial",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "tool",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "stream": true,
+            "hit": 2
+          },
+          {
+            "hit": 3
+          },
+          {
+            "stream": true,
+            "hit": 4
+          },
+          {
+            "hit": 5
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "Execution error",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "result",
+                false,
+                "ANSWER229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          },
+          {
+            "hit": 2
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "ANSWER229"
+                  }
+                ]
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "ANSWER229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "ANSWER229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "answerNew": {
+    "evidence_id": "ev_41756c8dafb2fe8abd08f81ac4920ebe14eb1f7d9fc1a63f5ac5216b881e381f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "ANSWER229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "stream": true,
+            "hit": 1
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "MORE229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "bgUp": {
+    "evidence_id": "ev_ae5ed9ae859c6aefc7e9a98f2310149bcf60e6141dfcbac178551d4667c9d5f0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n\nLAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            3,
+            "\nLAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "tool_use",
+                    "name": "Bash",
+                    "id": "bg229",
+                    "input": {
+                      "command": "sleep 2 && echo FINISHED229",
+                      "run_in_background": true
+                    }
+                  }
+                ]
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "FIRST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "FIRST229",
+                "success"
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "LAST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "bgOld": {
+    "evidence_id": "ev_25198f6fbca85cb670aee4e00fc196e6e69f9d0a947bc4be18a13300cf9c6fd4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "LAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            3,
+            "LAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "tool_use",
+                    "name": "Bash",
+                    "id": "bg229",
+                    "input": {
+                      "command": "sleep 2 && echo FINISHED229",
+                      "run_in_background": true
+                    }
+                  }
+                ]
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "FIRST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "FIRST229",
+                "success"
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "LAST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "bgFinal": {
+    "evidence_id": "ev_32df64ab7995cc2fbd5d75aeda28ac63990dbca43573dbe93560ee9883585473",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n\nLAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            3,
+            "\nLAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "stream",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": [
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "tool_use",
+                    "name": "Bash",
+                    "id": "bg229",
+                    "input": {
+                      "command": "sleep 2 && echo FINISHED229",
+                      "run_in_background": true
+                    }
+                  }
+                ]
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "FIRST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "FIRST229",
+                "success"
+              ],
+              [
+                "assistant",
+                null,
+                [
+                  {
+                    "type": "text",
+                    "text": "LAST229"
+                  }
+                ]
+              ],
+              [
+                "result",
+                false,
+                "LAST229",
+                "success"
+              ]
+            ],
+            "stderr": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "bgErrUp": {
+    "evidence_id": "ev_73ae3473530cabc7f791bcacfedd21629ac48a036f7278acd063faecfb3a2278",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "failure",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 4,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n\nLAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            4,
+            "\nLAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "newline",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n\nLAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            3,
+            "\nLAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Error: Reached max turns (1)\n\nFIRST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            1,
+            "Error: Reached max turns (1)"
+          ],
+          [
+            2,
+            "\n\nFIRST229\n"
+          ]
+        ]
+      }
+    ]
+  },
+  "bgErrOld": {
+    "evidence_id": "ev_3fd8861ce9d52559ac163398f7d82e1e724ccd1a07ac44b3576944c96c0426ef",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "failure",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "API Error: 400 ERROR229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            3,
+            "API Error: 400 ERROR229\n"
+          ]
+        ]
+      },
+      {
+        "key": "newline",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "LAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            3,
+            "LAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ]
+        ]
+      }
+    ]
+  },
+  "bgErrFinal": {
+    "evidence_id": "ev_a4d64b957f6b33ce087677537c3d86ce840f481528e4c9d78da2d4e3555f673d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "failure",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 1,
+            "signal": null,
+            "stdout": "FIRST229\n\nAPI Error: 400 ERROR229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            3,
+            "\nAPI Error: 400 ERROR229\n"
+          ]
+        ]
+      },
+      {
+        "key": "newline",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": false,
+            "results": [
+              false
+            ]
+          },
+          {
+            "hit": 3,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "FIRST229\n\nLAST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            2,
+            "FIRST229\n"
+          ],
+          [
+            3,
+            "\nLAST229\n"
+          ]
+        ]
+      },
+      {
+        "key": "limit",
+        "events": [
+          {
+            "hit": 1,
+            "notification": false,
+            "results": []
+          },
+          {
+            "hit": 2,
+            "notification": true,
+            "results": [
+              false
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "code": 0,
+            "signal": null,
+            "stdout": "Error: Reached max turns (1)\n\nFIRST229\n",
+            "stderr": ""
+          }
+        ],
+        "disk": [
+          [
+            1,
+            "Error: Reached max turns (1)"
+          ],
+          [
+            2,
+            "\n\nFIRST229\n"
+          ]
+        ]
+      }
+    ]
+  }
+}
