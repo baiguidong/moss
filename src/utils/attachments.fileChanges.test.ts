@@ -9,7 +9,8 @@ import { getEmptyToolPermissionContext, type ToolUseContext } from '../Tool.js'
 import { FileReadTool, registerFileReadListener } from '../tools/FileReadTool/FileReadTool.js'
 import { FileWriteTool } from '../tools/FileWriteTool/FileWriteTool.js'
 import * as tokenEstimation from '../services/tokenEstimation.js'
-import { generateFileAttachment, getChangedFiles } from './attachments.js'
+import { createAttachmentMessage, generateFileAttachment, getChangedFiles } from './attachments.js'
+import { cleanMessagesForLogging } from './sessionStorage.js'
 import { getFileModificationTime } from './file.js'
 import { createFileStateCacheWithSizeLimit } from './fileStateCache.js'
 import { getFsImplementation, setFsImplementation } from './fsOperations.js'
@@ -62,6 +63,28 @@ afterEach(async () => {
   if (!originalMacro) Reflect.deleteProperty(globalThis, 'MACRO')
   if (originalSimple === undefined) delete process.env.CLAUDE_CODE_SIMPLE
   else process.env.CLAUDE_CODE_SIMPLE = originalSimple
+})
+
+test('history retains only the text selected by the user, not automatic compact reads', async () => {
+  const selected = await mention(2, 1)
+  if (selected?.type !== 'file') throw new Error('Missing text mention')
+  const snapshot = createAttachmentMessage(selected)
+  const history = cleanMessagesForLogging([snapshot])
+  expect(history).toEqual([snapshot])
+  expect(JSON.stringify(history)).toContain('two')
+  expect(JSON.stringify(history)).not.toContain('old owner')
+  context.readFileState.clear()
+  const compact = await generateFileAttachment(file, context, 'read', 'error', 'compact')
+  if (compact?.type !== 'file') throw new Error('Missing compact read')
+  expect(cleanMessagesForLogging([createAttachmentMessage(compact)])).toEqual([])
+})
+
+test('history retains the directory listing without consulting the directory again', async () => {
+  const listing = createAttachmentMessage({
+    type: 'directory', path: directory, displayPath: '.', content: 'draft.txt',
+  })
+  await rm(file)
+  expect(cleanMessagesForLogging([listing])).toEqual([listing])
 })
 
 test('ranged mentions and successive external saves each deliver the selected lines and one change reminder', async () => {

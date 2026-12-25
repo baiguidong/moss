@@ -4386,6 +4386,17 @@ export function isLoggableMessage(m: Message): boolean {
   // When enabled, we allow hook_additional_context through since it contains
   // user-configured hook output that is useful for session context on resume.
   if (m.type === 'attachment' && getUserType() !== 'ant') {
+    // Restore the original @-mention without re-reading a changed file or
+    // directory. Other attachments still follow the normal logging policy.
+    const { attachment } = m
+    if (
+      attachment.type === 'directory' ||
+      (attachment.type === 'file' &&
+        attachment.source === 'at-mention' &&
+        attachment.content.type === 'text')
+    ) {
+      return true
+    }
     if (
       m.attachment.type === 'hook_additional_context' &&
       isEnvTruthy(process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT)

@@ -218,6 +218,8 @@ export const VERIFY_PLAN_REMINDER_CONFIG = {
 
 export type FileAttachment = {
   type: 'file'
+  /** Distinguish user-selected snapshots from post-compaction reads. */
+  source?: 'at-mention'
   filename: string
   content: FileReadToolOutput
   /**
@@ -2631,6 +2633,7 @@ export async function generateFileAttachment(
 
         return {
           type: 'file' as const,
+          ...(mode === 'at-mention' && { source: mode }),
           filename,
           content: result.data,
           truncated: true,
@@ -2662,6 +2665,7 @@ export async function generateFileAttachment(
       logEvent(successEventName, {})
       return {
         type: 'file',
+        ...(mode === 'at-mention' && { source: mode }),
         filename,
         content: result.data,
         displayPath: relative(getCwd(), filename),
