@@ -1,0 +1,1543 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "fd2f0f314",
+    "a22436741"
+  ],
+  "logsUp": {
+    "evidence_id": "ev_7d540f557ed973065b4e68fa6a1b40451a9ed07217a88502fcb6d5365d77cda2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"<persisted-output>\\nOutput too large (371.1KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/bfe9zw5yq.txt\\n\\nPreview (first 2KB):\\nSTA"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "blocked",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"START236\\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ]
+      }
+    ]
+  },
+  "logsOld": {
+    "evidence_id": "ev_cb34606278fb79b3c5691f2607b1b75e517c4f637452ed585aac0f7f10bfc266",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"<persisted-output>\\nOutput too large (371.1KB). Full output saved to: <tmp>/config/projects/<cwd>/<sid>/tool-results/bk7uqxrxb.txt\\n\\nPreview (first 2KB):\\nSTA"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ]
+      },
+      {
+        "key": "blocked",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"START236\\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "copy",
+            "size": 7,
+            "head": false,
+            "tail": false
+          },
+          {
+            "kind": "log",
+            "size": 380017,
+            "head": true,
+            "tail": true
+          }
+        ]
+      }
+    ]
+  },
+  "fgUp": {
+    "evidence_id": "ev_36a3488121c0cf37d0a2ee263ae70f03458a1cc501aff0d7175b1743ce61b4d7",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "code",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 42\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "message",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nTEST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"FIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\\nFIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "fgOld": {
+    "evidence_id": "ev_553ef65f06b0e97a1cc1a5c1162af51a25ffd3459a1827d4286c73c4c24dccad",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "code",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 42\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "message",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nTEST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"FIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nFIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "fgNew": {
+    "evidence_id": "ev_3e988ebd73d15c5a6cff2cc2e27d6f8f26f56f0717ffbc0f9027a608b020d572",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "code",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 42\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "message",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nTEST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"FIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\\nFIRST236\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "sleepUp": {
+    "evidence_id": "ev_86c8a3af1499067478731d02f509e15f550c04f7e196eafbd76b6cf71c3268e1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "chain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"FIRST236\\nCommand did not complete within its 1s timeout and was moved to the background (ID: bt9y2kj53). Output is bei"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"FIRST236\\nCommand did not complete within its 1s timeout and was moved to the background (ID: bt9y2kj53). Output is bei"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 31,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "log",
+            "size": 9,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"Command did not complete within its 1s timeout and was moved to the background (ID: blrnzy5gp). Output is being written"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"Command did not complete within its 1s timeout and was moved to the background (ID: blrnzy5gp). Output is being written"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 22,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": []
+      },
+      {
+        "key": "explicit",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 10,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": []
+      }
+    ]
+  },
+  "sleepOld": {
+    "evidence_id": "ev_f720692d48fdf6629829b53456357f95431183bccae4de534473f054fe70524f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "chain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 4,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 9,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "log",
+            "size": 9,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "explicit",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "sleepNew": {
+    "evidence_id": "ev_da22f3eaf53ca263a755fa1d57cb71451ea9cd76f8ace69cde516569c27a9472",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "timeout",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "chain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                true,
+                "\"Exit code 143\\nCommand timed out after 100ms\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "delayed",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "kind": "log",
+            "size": 9,
+            "head": false,
+            "tail": false
+          }
+        ],
+        "beforeExit": [
+          {
+            "kind": "log",
+            "size": 9,
+            "head": false,
+            "tail": false
+          }
+        ]
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "explicit",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_bash",
+                false,
+                "\"BACKGROUND"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "foreground",
+      "events": [
+        {
+          "step": 1,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "receipts": [
+            [
+              "toolu221_1",
+              true,
+              "\"Exit code 143\""
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "receipts": [
+            [
+              "toolu221_1",
+              true,
+              "\"Exit code 143\""
+            ],
+            [
+              "toolu221_2",
+              true,
+              "\"Exit code 143\\nCommand timed out after 100ms\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ]
+}
