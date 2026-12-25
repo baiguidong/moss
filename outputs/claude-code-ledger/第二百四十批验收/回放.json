@@ -1,0 +1,1832 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "14e5b9d32",
+  "nameUp240": {
+    "evidence_id": "ev_9739ef7379831756fa1544e6996e88df03bb4c0d478a8106131919b63234d804",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "200",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "500",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "nameOld240": {
+    "evidence_id": "ev_b87cb3d289fa4c18a99cba66a26c2bd1c1026f95c8b89bf8360cea87cc29d940",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "200",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                201,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                201,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "500",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                500,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                500,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "nameNew240": {
+    "evidence_id": "ev_c3291b5e6216154f78fc326c6359ec2e1183e812d1d45a8b3b52c326300a1b43",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "200",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      },
+      {
+        "key": "500",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "a\nHELLO\nb\nc\n",
+          "a\nHELLO\nb\nc\n"
+        ]
+      }
+    ]
+  },
+  "storedUp240": {
+    "evidence_id": "ev_3baef3c676779d82ca64766b2d7002010c443ddfdb7dc0196bbd1bf53444b611",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              200,
+              4
+            ],
+            "records": [
+              200,
+              4,
+              200,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              200,
+              4,
+              200,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "storedOld240": {
+    "evidence_id": "ev_4e513c152aa630206b10ae124e00059b3f599ad73216fd761181b12f8d08e3bb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                201,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                201,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              201,
+              4
+            ],
+            "records": [
+              201,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              201,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "storedNew240": {
+    "evidence_id": "ev_56e0c9d5186f88619b569481779af66b1852c9796344637c4547db7d91393f7c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "201",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              200,
+              4
+            ],
+            "records": [
+              200,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              200,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "legacyUp240": {
+    "evidence_id": "ev_2e62710386a39d988c66bca6733e8d6b7905d78414a3d4fea4624b5c85ed2b59",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              199,
+              4
+            ],
+            "records": [
+              199,
+              4,
+              199,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              350,
+              4,
+              350,
+              4,
+              200,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "legacyOld240": {
+    "evidence_id": "ev_ce31b22e65a079e08cc2b0aae577070d6e85cc1e9c15ff24275d841fceb35807",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                350,
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 1,
+            "signal": null,
+            "done": "s.1.content.0.tool_use.name: String should have at most 200 characters",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              199,
+              4
+            ],
+            "records": [
+              199,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              350,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "legacyNew240": {
+    "evidence_id": "ev_aafa2763a9129858d50645fdc5338dc22dd89bde5e9fcf420e161340bcfa50b2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "199",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                199,
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                200,
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+                "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+              ],
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "result": [
+              [
+                "toolu221_bad",
+                true,
+                "\"<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ],
+              [
+                "toolu221_read",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "stream": [
+              199,
+              4
+            ],
+            "records": [
+              199,
+              4
+            ]
+          },
+          {
+            "stream": [],
+            "records": [
+              350,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "partial",
+      "events": [
+        {
+          "step": 1,
+          "lengths": [],
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "lengths": [
+            200,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              true,
+              "<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "lengths": [
+            200,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              true,
+              "<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "lengths": [
+            200,
+            4,
+            4
+          ],
+          "receipts": [
+            [
+              "toolu_long",
+              true,
+              "<tool_use_error>Error: No such tool available: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            ],
+            [
+              "toolu221_1",
+              false,
+              null
+            ],
+            [
+              "toolu221_2",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        "a\r\nHELLO\nb\r\nc\n",
+        "a\r\nCHANGED\nb\r\nc\n"
+      ]
+    }
+  ]
+}
