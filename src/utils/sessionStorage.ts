@@ -4,7 +4,7 @@ import type { Dirent } from 'fs'
 // Sync fs primitives for readFileTailSync — separate from fs/promises
 // imports above. Named imports avoid collisions with the async aliases.
 // with the async-suffixed names.
-import { closeSync, fstatSync, openSync, readSync } from 'fs'
+import { closeSync, constants, fstatSync, openSync, readSync, writeSync } from 'fs'
 import {
   appendFile as fsAppendFile,
   open as fsOpen,
@@ -819,6 +819,7 @@ class Project {
     skipTitleRefresh = false,
     forSessionId?: string,
     opening = false,
+    append: (path: string, entry: Record<string, unknown>) => void = appendEntryToFile,
   ): void {
     const sessionId = (forSessionId ?? getSessionId()) as UUID
     if (!sessionId) return
@@ -874,7 +875,7 @@ class Project {
     // user was most recently doing. Written first so customTitle/tag/etc
     // land closer to EOF (they're the more critical fields for tail reads).
     if (rec.lastPrompt) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'last-prompt',
         lastPrompt: rec.lastPrompt,
         sessionId,
@@ -883,49 +884,49 @@ class Project {
     // Unconditional: cache was refreshed from tail above; re-append keeps
     // the entry at EOF so compaction-pushed content doesn't evict it.
     if (rec.title) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'custom-title',
         customTitle: rec.title,
         sessionId,
       })
     }
     if (rec.tag) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'tag',
         tag: rec.tag,
         sessionId,
       })
     }
     if (rec.agentName) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'agent-name',
         agentName: rec.agentName,
         sessionId,
       })
     }
     if (rec.agentColor) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'agent-color',
         agentColor: rec.agentColor,
         sessionId,
       })
     }
     if (rec.agentSetting) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'agent-setting',
         agentSetting: rec.agentSetting,
         sessionId,
       })
     }
     if (rec.mode) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'mode',
         mode: rec.mode,
         sessionId,
       })
     }
     if (rec.worktree !== undefined) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'worktree-state',
         worktreeSession: rec.worktree,
         sessionId,
@@ -936,7 +937,7 @@ class Project {
       rec.prUrl &&
       rec.prRepository
     ) {
-      appendEntryToFile(sessionFile, {
+      append(sessionFile, {
         type: 'pr-link',
         sessionId,
         prNumber: rec.prNumber,
@@ -965,10 +966,18 @@ class Project {
    */
   reAppendAllSessionMetadata(): void {
     for (const [sessionId, record] of this.sessionRecords) {
+      if (!record.sessionFile) continue
       try {
-        this.reAppendSessionMetadata(false, sessionId)
-        if (record.sessionFile && record.costSnapshot) {
-          appendEntryToFile(record.sessionFile, record.costSnapshot)
+        // Never recreate a deleted transcript with its cached last prompt.
+        // Keep one append-only descriptor even if the path changes during exit.
+        const fd = openSync(record.sessionFile, constants.O_WRONLY | constants.O_APPEND)
+        try {
+          const append = (path: string, entry: Record<string, unknown>) =>
+            appendEntryToFile(path, entry, fd)
+          this.reAppendSessionMetadata(false, sessionId, false, append)
+          if (record.costSnapshot) append(record.sessionFile, record.costSnapshot)
+        } finally {
+          closeSync(fd)
         }
       } catch {
         // Best-effort per session
@@ -2545,11 +2554,17 @@ export async function fetchLogs(limit?: number): Promise<LogOption[]> {
 function appendEntryToFile(
   fullPath: string,
   entry: Record<string, unknown>,
+  existingFd?: number,
 ): void {
   if (appendDesktopTranscript(fullPath, entry)) return
   const fs = getFsImplementation()
   const seal = project?.tornTails.has(fullPath)
   const line = (seal ? '\n' : '') + jsonStringify(entry) + '\n'
+  if (existingFd !== undefined) {
+    writeSync(existingFd, line)
+    if (seal) project?.tornTails.delete(fullPath)
+    return
+  }
   try {
     fs.appendFileSync(fullPath, line, { mode: 0o600 })
   } catch {

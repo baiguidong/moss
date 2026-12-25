@@ -24,6 +24,7 @@ import type { Command } from '../../types/command.js'
 
 const {
   adoptResumedSessionFile,
+  cacheSessionCost,
   buildConversationChain,
   flushSessionStorage,
   getAgentTranscript,
@@ -140,6 +141,26 @@ it('preserves legacy listings only in the receiving agent transcript', async () 
     const saved = await getAgentTranscript(id)
     expect(saved?.messages.map(m => m.uuid)).toEqual([before.uuid, listing.uuid, after.uuid])
   })
+})
+
+it('exit metadata does not recreate a deleted transcript or skip other sessions', async () => {
+  const { runCleanupFunctions } = await import('../cleanupRegistry.js')
+  const files = []
+  for (const dir of [projectDirA, projectDirB]) {
+    const id = asSessionId(randomUUID())
+    const file = join(dir, id + '.jsonl')
+    files.push(file)
+    await runWithSessionIdContext(id, dir, async () => {
+      setSessionFileForTesting(file)
+      await recordTranscript([userMessage('exit prompt')])
+      cacheSessionCost({ type: 'cost-state', sessionId: id })
+      await flushSessionStorage()
+    })
+  }
+  rmSync(files[0]!)
+  await runCleanupFunctions()
+  expect(existsSync(files[0]!)).toBe(false)
+  expect(readEntries(files[1]!).map(entry => entry.type)).toEqual(['user', 'last-prompt', 'cost-state'])
 })
 
 it('continues draining other sessions when one transcript cannot be appended', async () => {
