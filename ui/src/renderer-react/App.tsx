@@ -23,6 +23,7 @@ import { HostConfirmations } from '@/components/host-confirmations';
 import { ComputerUseControl } from '@/components/computer-use';
 import { AppSidebar, PendingWorkButton, type MainView } from '@/components/app-sidebar';
 import { AppsPanel, type AppListPosition } from '@/components/apps-panel';
+import { getAppKind } from '@/lib/app-discovery';
 import { authorizeAppConnector } from '@/lib/connector-auth-flow';
 import { appPageUnavailableReason, getAppPrimaryEntry, getAppSettingsEntries, isAppSharedSettingsRoute } from '@/lib/app-navigation';
 import { CronView } from '@/components/cron-view';
@@ -1487,7 +1488,9 @@ export default function App() {
   }, []);
 
   React.useEffect(() => {
-    if (appsLoaded && activeView === 'app-info' && !apps.some(app => app.name === appInfoName)) setActiveView('apps');
+    if (appsLoaded && activeView === 'app-info' && !apps.some(app => app.name === appInfoName)) {
+      setActiveView(appDetailsReturnView.current === 'connectors' ? 'connectors' : 'apps');
+    }
   }, [appsLoaded, apps, activeView, appInfoName]);
 
   React.useEffect(() => {
@@ -3100,7 +3103,7 @@ export default function App() {
       if (!app) throw new Error('App 未安装');
       const entry = getAppPrimaryEntry(app);
       if (!options?.settings || !options.route || isAppSharedSettingsRoute(options.route) || entry?.location === 'info') {
-        if (['common', 'skills', 'experts', 'apps'].includes(activeView)) appDetailsReturnView.current = activeView;
+        if (['common', 'skills', 'experts', 'apps', 'connectors'].includes(activeView)) appDetailsReturnView.current = activeView;
         setAppInfoName(name);
         setAppInfoSettings(Boolean(options?.settings));
         setActiveView('app-info');
@@ -3321,12 +3324,18 @@ export default function App() {
   }, [showPermissionNotice]);
 
   const handleDeleteApp = React.useCallback(async (name: string, options: { deleteData?: boolean; deleteCredentials?: boolean } = {}) => {
+    const app = apps.find(item => item.name === name);
     const result = await window.agentDesktop.deleteApp({ name, ...options });
     if (!result?.ok) throw new Error(`App 卸载失败：${cleanIpcErrorMessage(result?.error || '未知错误')}`);
+    if (getAppKind(app) === 'tool') {
+      setConnectorTab('installed');
+      setActiveView('connectors');
+    } else {
+      setAppHubTab('installed');
+      setActiveView('apps');
+    }
     await refreshApps();
-    setAppHubTab('installed');
-    setActiveView('apps');
-  }, [refreshApps]);
+  }, [apps, refreshApps, setActiveView]);
 
   const handleRollbackApp = React.useCallback(async (name: string, versionId: string) => {
     const result = await window.agentDesktop.rollbackApp({ name, versionId });

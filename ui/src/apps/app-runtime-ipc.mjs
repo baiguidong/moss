@@ -285,23 +285,37 @@ export function registerAppRuntimeIpc(options) {
     return changed('tool-scope', appId, result)
   })
   ipcMain.handle('app:tool-call-policies', async (_event, { appId, identity, mode } = {}) => {
-    const host = runtime(), owner = host.currentOwner().key;
-    await host.getActivePackage(appId);
-    if (host.currentOwner().key !== owner) throw new Error('账号已变化，请重试。')
+    const host = runtime();
+    const owner = host.currentOwner().key;
+    const installation = host.getInstallation(appId);
+    // The catalog can still contain an App while its Runtime is being removed.
+    if (!installation?.activeVersion) return null;
     const key = host.storageAppId(appId);
-    if (mode !== undefined) {
-      toolCallPolicyKey(identity);
+    if (mode === undefined) return host.toolCallPolicies.list(key);
+    const currentInstallation = () => {
+      if (host.currentOwner().key !== owner) throw new Error('账号已变化，请重试。');
+      return host.getInstallation(appId);
+    };
+    toolCallPolicyKey(identity);
+    let exists;
+    try {
       if (identity.kind === 'app') {
         const { tools } = await host.listContributions({ appId, kinds: ['tools'], includeUnavailable: true });
-        if (!tools.some(tool => tool.id === identity.contributionId && tool.appId === appId)) throw new Error('App 工具不存在。');
+        exists = tools.some(tool => tool.id === identity.contributionId && tool.appId === appId);
       } else {
+        await host.getActivePackage(appId);
         const service = options.getMcpHost?.()?.toolCatalog(appId).find(s => s.instanceId === identity.instanceId && s.name === identity.server && (!identity.serviceId || s.serviceId === identity.serviceId));
-        if (!service?.tools.some(tool => tool.name === identity.toolName)) throw new Error('MCP 工具不存在，请刷新工具目录。');
+        exists = service?.tools.some(tool => tool.name === identity.toolName);
       }
-      if (host.currentOwner().key !== owner) throw new Error('账号已变化，请重试。');
-      return host.toolCallPolicies.set(key, identity, mode);
+    } catch (error) {
+      if (!currentInstallation()?.activeVersion) return null;
+      throw error;
     }
-    return host.toolCallPolicies.list(key);
+    const current = currentInstallation();
+    if (!current?.activeVersion) return null;
+    if (current.activeVersion !== installation.activeVersion || current.incarnationId !== installation.incarnationId) throw new Error('App 已更新，请重试。');
+    if (!exists) throw new Error(identity.kind === 'app' ? 'App 工具不存在。' : 'MCP 工具不存在，请刷新工具目录。');
+    return host.toolCallPolicies.set(key, identity, mode);
   })
   ipcMain.handle('app:inspect-mcp-tools', (_event, input) => {
     const host = options.getMcpHost?.()

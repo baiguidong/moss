@@ -13,21 +13,30 @@ export function AppDetailsTools({ app, mcpTools = [], focusTool }: { app: Stored
   const [query, setQuery] = React.useState('');
   const appId = app.id || app.name;
   const [policies, setPolicies] = React.useState<Record<string, 'draft'>>({});
-  const [ready, setReady] = React.useState(false);
+  const [policyStatus, setPolicyStatus] = React.useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const ready = policyStatus === 'ready';
   const [saving, setSaving] = React.useState<string | null>(null);
   const [error, setError] = React.useState('');
   const [onlyConfigured, setOnlyConfigured] = React.useState(false);
   const [retry, setRetry] = React.useState(0);
   const generation = React.useRef(0);
   const target = React.useRef<HTMLElement>(null);
+  const hasTools = Boolean(app.agentTools?.length || mcpTools.length);
   React.useEffect(() => {
     const id = ++generation.current;
-    setReady(false); setError(''); setPolicies({}); setSaving(null);
+    setPolicyStatus('loading'); setError(''); setPolicies({}); setSaving(null);
+    if (!hasTools) return;
     void window.agentDesktop.appToolCallPolicies({ appId }).then(value => {
-      if (generation.current === id) { setPolicies(value); setReady(true); }
+      if (generation.current !== id) return;
+      if (value === null) {
+        setPolicyStatus('unavailable');
+        return;
+      }
+      setPolicies(value);
+      setPolicyStatus('ready');
     }).catch(cause => { if (generation.current === id) setError(String(cause?.message || cause)); });
     return () => { generation.current++; };
-  }, [appId, retry]);
+  }, [appId, app.currentVersion, app.enabled, hasTools, retry]);
   React.useEffect(() => {
     if (focusTool && ready && target.current) {
       target.current.scrollIntoView({ block: 'center' });
@@ -39,7 +48,9 @@ export function AppDetailsTools({ app, mcpTools = [], focusTool }: { app: Stored
     setSaving(toolCallPolicyKey(identity)); setError('');
     try {
       const value = await window.agentDesktop.appToolCallPolicies({ appId, identity, mode });
-      if (generation.current === id) setPolicies(value);
+      if (generation.current !== id) return;
+      if (value === null) setPolicyStatus('unavailable');
+      else setPolicies(value);
     } catch (cause) {
       if (generation.current === id) setError(cause instanceof Error ? cause.message : String(cause));
     } finally { if (generation.current === id) setSaving(null); }
@@ -68,7 +79,7 @@ export function AppDetailsTools({ app, mcpTools = [], focusTool }: { app: Stored
   const matches = tools.filter(tool => (!onlyConfigured || tool.configured) && `${tool.name} ${tool.title} ${tool.description} ${tool.source}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   return <AppDetailsSection title="工具" count={tools.length}>
     {error && <p role="alert" className="mt-2 text-xs text-destructive">{error} <button className="underline" onClick={() => setRetry(value => value + 1)}>重新读取</button></p>}
-    {focusTool && ready && !tools.some(tool => tool.policyKey === focusTool) && <p role="status" className="mt-2 text-xs text-muted-foreground">当前列表中未找到该工具</p>}
+    {focusTool && (!hasTools || ready) && !tools.some(tool => tool.policyKey === focusTool) && <p role="status" className="mt-2 text-xs text-muted-foreground">当前列表中未找到该工具</p>}
     <div className="my-4 flex flex-wrap items-center gap-3">
     <label className="min-w-36 flex flex-1 items-center gap-2 rounded-md border bg-background px-3 py-2">
       <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -95,7 +106,7 @@ export function AppDetailsTools({ app, mcpTools = [], focusTool }: { app: Stored
             disabled={!ready || saving !== null || !tool.policyKey}
             value={!ready || !tool.policyKey ? '' : tool.configured ? 'draft' : 'normal'}
             onChange={event => void change(tool.identity, event.target.value as 'normal' | 'draft')}>
-            {(!ready || !tool.policyKey) && <option value="">{!tool.policyKey ? '服务信息不完整' : error ? '读取失败' : '读取中…'}</option>}
+            {(!ready || !tool.policyKey) && <option value="">{!tool.policyKey ? '服务信息不完整' : error ? '读取失败' : policyStatus === 'unavailable' ? '调用方式暂不可用' : '读取中…'}</option>}
             <option value="normal">正常调用</option><option value="draft">执行前确认</option>
           </select>
         </div>

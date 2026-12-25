@@ -1,6 +1,39 @@
 import { describe, expect, it } from 'bun:test'
 import { registerAppRuntimeIpc } from '../src/apps/app-runtime-ipc.mjs'
 
+describe('App tool call policy IPC', () => {
+  it('handles a stale connector detail without reading or saving policies for the removed installation', async () => {
+    const handlers = new Map<string, (...args: any[]) => any>()
+    const appId = 'moss.tapd'
+    const contributionId = `${appId}/query`
+    let installed = true
+    const policyReads: string[] = []
+    const policyWrites: string[] = []
+    const stored = { policy: 'draft' }
+    const runtime = {
+      currentOwner: () => ({ key: 'test-owner' }),
+      getInstallation: () => installed ? { activeVersion: '1.0.0' } : null,
+      storageAppId: (id: string) => `test-owner/${id}`,
+      listContributions: async () => {
+        installed = false
+        return { tools: [{ id: contributionId, appId }] }
+      },
+      toolCallPolicies: {
+        list: (key: string) => { policyReads.push(key); return stored },
+        set: (key: string) => { policyWrites.push(key); return stored },
+      },
+    }
+    registerAppRuntimeIpc({ ipcMain: { handle: (name: string, handler: (...args: any[]) => any) => handlers.set(name, handler) }, getRuntime: () => runtime })
+    const policies = handlers.get('app:tool-call-policies')!
+
+    expect(await policies({}, { appId })).toEqual(stored)
+    expect(await policies({}, { appId, identity: { kind: 'app', contributionId }, mode: 'draft' })).toBeNull()
+    expect(await policies({}, { appId })).toBeNull()
+    expect(policyReads).toEqual([`test-owner/${appId}`])
+    expect(policyWrites).toEqual([])
+  })
+})
+
 function createFixture({ response = 1, currentGrants = [] as string[], activationError = '', permissions = ['platform:files', 'agent:turns:write'], tools = [] as any[], appCapabilities = undefined as any, previousManifest = null as any, installedVersion = '' } = {}) {
   const handlers = new Map<string, (...args: any[]) => any>()
   const registrations: Array<{ appId: string; version: string; options: { grants: string[] } }> = []
