@@ -61,8 +61,10 @@ function hasUsableAttachment(message: Message): boolean {
   if (!payload || typeof payload !== 'object' || typeof payload.type !== 'string') {
     return false
   }
-  // Diagnostics describe an earlier editor state. Only replay live reports.
-  if (payload.type === 'diagnostics') return false
+  // The editor and MCP connections provide fresh reports for this session.
+  if (payload.type === 'diagnostics' || payload.type === 'mcp_dropped_tools_delta') {
+    return false
+  }
   if (payload.type === 'file') {
     return typeof payload.filename === 'string' && typeof payload.content?.type === 'string'
   }
