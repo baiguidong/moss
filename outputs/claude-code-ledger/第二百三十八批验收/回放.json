@@ -1,0 +1,317 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": "134e0da13",
+  "reference289": {
+    "evidence_id": "ev_8a8adf5a243a1b8386615a1fb058bb2a524e523ab348fb117b082061d9cafff9",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "data",
+        "pos": 185981647,
+        "events": [
+          "data"
+        ],
+        "result": {
+          "failure": "fixture decode failure"
+        },
+        "closed": true
+      },
+      {
+        "key": "end",
+        "pos": 185981647,
+        "events": [
+          "data",
+          "end"
+        ],
+        "result": {
+          "failure": "fixture decode failure"
+        },
+        "closed": true
+      }
+    ]
+  },
+  "decodeUp": {
+    "evidence_id": "ev_5d91b75c1a0ec03105a4e24ec27dc660ad9276b8243df2c4356b9dfa7a5dbac8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"2\\tAFTER235\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      }
+    ]
+  },
+  "decodeOld": {
+    "evidence_id": "ev_135956a8fb84053da425c7fea4dff90353c1aa1df58e585ac9801781fd4576b0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"2\\tAFTER235\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      },
+      {
+        "key": "data",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "error": [
+              "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+            ]
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      },
+      {
+        "key": "end",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "error": [
+              "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+            ]
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      }
+    ]
+  },
+  "decodeNew": {
+    "evidence_id": "ev_2d1a3958782d912367cf611176a04ebe2f32c0eeb240c17598619e60b5aa1219",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"2\\tAFTER235\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      },
+      {
+        "key": "data",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                true,
+                "\"fixture decode failure\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      },
+      {
+        "key": "end",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                true,
+                "\"fixture decode failure\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          12288
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "data",
+      "events": [
+        {
+          "step": 1,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "receipts": [
+            [
+              "toolu221_1",
+              true,
+              "\"fixture decode failure\""
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "receipts": [
+            [
+              "toolu221_1",
+              true,
+              "\"fixture decode failure\""
+            ],
+            [
+              "toolu221_2",
+              false,
+              "\"2\\tSHORT235\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be cons"
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ]
+}
