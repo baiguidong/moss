@@ -5,7 +5,29 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues } from './print.js'
+import * as sessionRestore from '../utils/sessionRestore.js'
+import * as storage from '../utils/sessionStorage.js'
+import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+
+test('print restores a saved worktree only when continuing the original session', () => {
+  const worktreeSession = { worktreePath: '/fixture/side' } as never
+  const meta = { worktreeSession, tag: 'saved' }
+  const restore = spyOn(sessionRestore, 'restoreWorktreeForResume').mockImplementation(() => {})
+  const metadata = spyOn(storage, 'restoreSessionMetadata').mockImplementation(() => {})
+  try {
+    restorePrintSessionMetadata(meta, false)
+    expect(restore).toHaveBeenCalledWith(worktreeSession)
+    expect(metadata).toHaveBeenCalledWith(meta)
+    restorePrintSessionMetadata(meta, true)
+    expect(restore).toHaveBeenCalledTimes(1)
+    expect(metadata).toHaveBeenLastCalledWith({ tag: 'saved', worktreeSession: undefined })
+    restorePrintSessionMetadata({ worktreeSession: null }, false)
+    expect(metadata).toHaveBeenLastCalledWith({ worktreeSession: null })
+  } finally {
+    restore.mockRestore()
+    metadata.mockRestore()
+  }
+})
 
 test('only an unanswered prompt can be retried once with its stored UUID', () => {
   const received = new Set<string>()

@@ -295,6 +295,7 @@ import {
 import {
   restoreAgentFromSession,
   restoreSessionStateFromLog,
+  restoreWorktreeForResume,
 } from 'src/utils/sessionRestore.js'
 import { SandboxManager } from 'src/utils/sandbox/sandbox-adapter.js'
 import {
@@ -4162,6 +4163,15 @@ async function claimDeferredPermissions(
   return claimed
 }
 
+export function restorePrintSessionMetadata(
+  result: Parameters<typeof restoreSessionMetadata>[0],
+  forkSession?: boolean,
+): void {
+  restoreSessionMetadata(forkSession ? { ...result, worktreeSession: undefined } : result)
+  // Restore after metadata so a missing worktree can clear its saved path.
+  if (!forkSession) restoreWorktreeForResume(result.worktreeSession)
+}
+
 async function loadInitialMessages(
   setAppState: (f: (prev: AppState) => AppState) => void,
   options: {
@@ -4237,12 +4247,7 @@ async function loadInitialMessages(
         }
         restoreSessionStateFromLog(result, setAppState)
 
-        // Restore session metadata so it's re-appended on exit via reAppendSessionMetadata
-        restoreSessionMetadata(
-          options.forkSession
-            ? { ...result, worktreeSession: undefined }
-            : result,
-        )
+        restorePrintSessionMetadata(result, options.forkSession)
 
         // Write mode entry for the resumed session
         if (feature('COORDINATOR_MODE') && coordinatorModeModule) {
@@ -4400,12 +4405,7 @@ async function loadInitialMessages(
       }
       restoreSessionStateFromLog(result, setAppState)
 
-      // Restore session metadata so it's re-appended on exit via reAppendSessionMetadata
-      restoreSessionMetadata(
-        options.forkSession
-          ? { ...result, worktreeSession: undefined }
-          : result,
-      )
+      restorePrintSessionMetadata(result, options.forkSession)
 
       // Write mode entry for the resumed session
       if (feature('COORDINATOR_MODE') && coordinatorModeModule) {
