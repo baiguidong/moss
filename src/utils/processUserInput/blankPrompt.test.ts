@@ -14,3 +14,49 @@ test('non-interactive whitespace gets a local warning before attachments and pro
   expect(result.messages).toHaveLength(1)
   expect(result.messages[0]).toMatchObject({ type: 'system', content: result.resultText })
 })
+
+test('SDK image failures leave the surrounding prompt and valid images in place', async () => {
+  const context = {
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+    getAppState: () => ({ sessionHooks: new Map(), toolPermissionContext: { mode: 'default' } }),
+  } as unknown as ProcessUserInputContext
+  const source = {
+    type: 'base64',
+    media_type: 'image/png',
+    data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+  }
+  const start = { type: 'text', text: 'Check this' }
+  const end = { type: 'text', text: 'and this' }
+  const invalid = [
+    { type: 'image' },
+    { type: 'image', source: null },
+    { type: 'image', source: { type: 'base64' } },
+    { type: 'image', source: { ...source, data: 12345 } },
+    { type: 'image', source: { ...source, data: [1, 2] } },
+    { type: 'image', source: { ...source, media_type: 42 } },
+    { type: 'image', source: { ...source, data: '' } },
+  ]
+  const input = [start, ...invalid, { type: 'image', source }, end]
+  const original = structuredClone(input)
+  const result = await processUserInput({
+    input: input as Parameters<typeof processUserInput>[0]['input'],
+    mode: 'prompt', context, setToolJSX: () => {}, skipAttachments: true,
+  })
+  expect(result.shouldQuery).toBe(true)
+  expect(result.messages[0]).toMatchObject({
+    type: 'user',
+    message: {
+      content: [
+        start,
+        ...invalid.map(() => ({
+          type: 'text',
+          text: expect.stringMatching(/^\[Image could not be processed: [^\n]+\]$/),
+        })),
+        { type: 'image', source: { type: 'base64', media_type: 'image/png' } },
+        end,
+      ],
+    },
+  })
+  expect(input).toEqual(original)
+})

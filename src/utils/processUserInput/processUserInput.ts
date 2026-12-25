@@ -42,6 +42,7 @@ import {
 } from '../hooks.js'
 import {
   createImageMetadataText,
+  ImageResizeError,
   maybeResizeAndDownsampleImageBlock,
 } from '../imageResizer.js'
 import { storeImages } from '../imageStore.js'
@@ -330,7 +331,30 @@ async function processUserInputBase(
     const processedBlocks: ContentBlockParam[] = []
     for (const block of input) {
       if (block.type === 'image') {
-        const resized = await maybeResizeAndDownsampleImageBlock(block)
+        // SDK input arrives as JSON and may not satisfy ImageBlockParam.
+        let resized
+        try {
+          const { source } = block
+          if (!source || typeof source !== 'object') {
+            throw new ImageResizeError('image block has no source object')
+          }
+          if (source.type === 'base64') {
+            if (typeof source.data !== 'string') {
+              throw new ImageResizeError('base64 image data must be a string')
+            }
+            if (source.media_type != null && typeof source.media_type !== 'string') {
+              throw new ImageResizeError('base64 image media_type must be a string')
+            }
+          }
+          resized = await maybeResizeAndDownsampleImageBlock(block)
+        } catch (error) {
+          if (!(error instanceof ImageResizeError)) throw error
+          processedBlocks.push({
+            type: 'text',
+            text: `[Image could not be processed: ${error.message}]`,
+          })
+          continue
+        }
         // Collect image metadata for isMeta message
         if (resized.dimensions) {
           const metadataText = createImageMetadataText(resized.dimensions)
