@@ -337,6 +337,28 @@ function restoreChain(messages: TranscriptMessage[], leaf: TranscriptMessage) {
   return { chain, incomplete }
 }
 
+it('restores persisted parallel hook context once and only for the matching tool turn', () => {
+  const call = { ...transcriptEntry(1), type: 'assistant', message: { id: 'round', content: [
+    { type: 'tool_use', id: 'a' }, { type: 'tool_use', id: 'b' },
+  ] } } as TranscriptMessage
+  const result = (id: string) => ({ ...transcriptEntry(3, call.uuid), type: 'user',
+    message: { content: [{ type: 'tool_result', tool_use_id: id }] },
+  } as TranscriptMessage)
+  const hook = (id: string, parent: TranscriptMessage) => ({
+    ...transcriptEntry(2, parent.uuid), type: 'attachment',
+    attachment: { type: 'hook_additional_context', hookEvent: 'PreToolUse', toolUseID: id, content: [id] },
+  } as TranscriptMessage)
+  const a = result('a')
+  const b = result('b')
+  const first = hook('a', call)
+  const second = hook('b', a)
+  const last = hook('b', b)
+  const branch = transcriptEntry(5)
+  const entries = [call, first, a, second, b, last, hook('c', a), branch, hook('a', branch)]
+  const { chain } = restoreChain(entries, last)
+  expect(chain.filter(m => m.type === 'attachment').map(m => m.uuid)).toEqual([first.uuid, second.uuid, last.uuid])
+})
+
 it('recovers a missing parent within five seconds on the same side of the transcript', () => {
   const root = transcriptEntry(0)
   const equalTime = transcriptEntry(0)

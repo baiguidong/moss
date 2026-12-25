@@ -2063,7 +2063,48 @@ export function buildConversationChain(
     currentMsg = parent
   }
   transcript.reverse()
-  return recoverOrphanedParallelToolResults(messages, transcript, seen)
+  const chain = recoverOrphanedParallelToolResults(messages, transcript, seen)
+  return recoverPersistedToolContext(messages, chain, seen)
+}
+
+// A result points directly to its assistant, bypassing hooks written between
+// parallel calls. Only restore saved context belonging to that same response.
+function recoverPersistedToolContext(
+  messages: Map<UUID, TranscriptMessage>,
+  chain: TranscriptMessage[],
+  seen: Set<UUID>,
+): TranscriptMessage[] {
+  if (messages.size === seen.size) return chain
+  const results = new Map<string, Map<string, UUID>>()
+  for (const entry of chain) {
+    if (entry.type !== 'user' || !entry.parentUuid || !Array.isArray(entry.message.content)) continue
+    const parent = messages.get(entry.parentUuid)
+    if (parent?.type !== 'assistant' || !parent.message.id) continue
+    for (const block of entry.message.content) {
+      if (block.type !== 'tool_result') continue
+      let group = results.get(parent.message.id)
+      if (!group) results.set(parent.message.id, group = new Map())
+      group.set(block.tool_use_id, entry.uuid)
+    }
+  }
+  const inserts = new Map<UUID, TranscriptMessage[]>()
+  for (const entry of messages.values()) {
+    if (entry.type !== 'attachment' || seen.has(entry.uuid) || !entry.parentUuid ||
+        entry.attachment.type !== 'hook_additional_context') continue
+    const { hookEvent, toolUseID } = entry.attachment
+    if (hookEvent !== 'PreToolUse' && hookEvent !== 'PostToolUse') continue
+    const parent = messages.get(entry.parentUuid)
+    if (!parent || !seen.has(parent.uuid) || parent.isSidechain !== entry.isSidechain) continue
+    const assistant = parent.type === 'user' && parent.parentUuid ? messages.get(parent.parentUuid) : parent
+    if (assistant?.type !== 'assistant') continue
+    const target = results.get(assistant.message.id)?.get(toolUseID)
+    if (!target) continue
+    const list = inserts.get(target)
+    if (list) list.push(entry)
+    else inserts.set(target, [entry])
+  }
+  if (!inserts.size) return chain
+  return chain.flatMap(entry => [entry, ...(inserts.get(entry.uuid) ?? [])])
 }
 
 /**
