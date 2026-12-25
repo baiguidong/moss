@@ -411,6 +411,22 @@ it('resumes the active main branch while leaving all branches available for list
   expect((await loadTranscriptFile(file)).preferredLeaf?.uuid).toBe(live.uuid)
 })
 
+it('breaks timestamp ties after compaction using transcript order', async () => {
+  const sessionId = randomUUID()
+  const file = join(baseDir, sessionId + '.jsonl')
+  const before = transcriptEntry(100)
+  const boundary = { ...transcriptEntry(100), type: 'system', subtype: 'compact_boundary' }
+  const summary = { ...transcriptEntry(100, boundary.uuid), isCompactSummary: true }
+  for (const time of [99, 100, 101]) {
+    const after = transcriptEntry(time, summary.uuid)
+    const side = transcriptEntry(102, null, true)
+    const rows = [before, boundary, summary, after, side]
+    writeFileSync(file, rows.map(r => JSON.stringify({ ...r, sessionId })).join('\n') + '\n')
+    const log = await loadTranscriptFromFile(file)
+    expect(log.leafUuid).toBe(time < 100 ? before.uuid : after.uuid)
+  }
+})
+
 it('retains the last matching leaf when no leaf has a readable timestamp', async () => {
   const sessionId = randomUUID()
   const file = join(baseDir, sessionId + '.jsonl')

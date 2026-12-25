@@ -1924,8 +1924,9 @@ function findLatestMessage<T extends { timestamp: string }>(
     if (!predicate(m)) continue
     const parsed = typeof m.timestamp === 'string' ? Date.parse(m.timestamp) : NaN
     const time = Number.isNaN(parsed) ? -Infinity : parsed
-    // With no usable clock, retain the last matching row in file order.
-    if (time > maxTime || maxTime === -Infinity) {
+    // Break ties in file order, including writes within the same millisecond
+    // and transcripts without a usable clock.
+    if (time >= maxTime) {
       maxTime = time
       latest = m
     }
