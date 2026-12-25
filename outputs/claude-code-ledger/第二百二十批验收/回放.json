@@ -1,0 +1,1287 @@
+{
+  "platform": "macOS arm64",
+  "node": "22.22.2",
+  "commit": "09722957",
+  "desktop": [
+    {
+      "key": "explicit",
+      "meta": [
+        {
+          "model": "haiku",
+          "status": "completed"
+        }
+      ],
+      "visible": true,
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "worker": {
+        "model": "claude-sonnet-4-6",
+        "send": false,
+        "step": 3,
+        "role": "worker",
+        "history": [
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "thinking",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "tool_use",
+            false
+          ],
+          [
+            "tool_result",
+            true
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ]
+        ],
+        "markers": [
+          "TASK219",
+          "FIRST219",
+          "SIGN219",
+          "HELLO",
+          "PING219",
+          "FINISH219",
+          "AGAIN219"
+        ],
+        "differences": [],
+        "prefixLength": 7,
+        "first": true
+      }
+    },
+    {
+      "key": "quick",
+      "meta": [
+        {
+          "model": "claude-sonnet-4-6",
+          "modelNotNamed": true,
+          "status": "completed"
+        }
+      ],
+      "visible": true,
+      "models": [
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6"
+      ],
+      "worker": {
+        "model": "claude-sonnet-4-6",
+        "send": false,
+        "step": 3,
+        "role": "worker",
+        "history": [
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "thinking",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "tool_use",
+            false
+          ],
+          [
+            "tool_result",
+            true
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ],
+          [
+            "text",
+            false
+          ]
+        ],
+        "markers": [
+          "TASK219",
+          "FIRST219",
+          "SIGN219",
+          "HELLO",
+          "PING219",
+          "FINISH219",
+          "AGAIN219"
+        ],
+        "differences": [],
+        "prefixLength": 7,
+        "first": true
+      }
+    }
+  ],
+  "skillUp": {
+    "evidence_id": "ev_181a06111fd712560c521ca2343b2569d265dff9b7cfa00c53183f850f3136e8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                true
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                true
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                true
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [],
+            "prefixLength": 8
+          }
+        ],
+        "transcript": [
+          [
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "attachment",
+              "environment",
+              false
+            ],
+            [
+              "attachment",
+              "model",
+              false
+            ],
+            [
+              "attachment",
+              "skill_listing",
+              true
+            ],
+            [
+              "attachment",
+              "session_context",
+              false
+            ],
+            [
+              "attachment",
+              "date",
+              false
+            ],
+            [
+              "attachment",
+              "remote_session_change",
+              false
+            ],
+            [
+              "attachment",
+              "prompt_snapshot",
+              false
+            ],
+            [
+              "api-request-shape",
+              null,
+              false
+            ],
+            [
+              "api-request-blob",
+              null,
+              false
+            ],
+            [
+              "api-request-blob",
+              null,
+              true
+            ],
+            [
+              "api-request",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "attachment",
+              "prompt_snapshot",
+              false
+            ],
+            [
+              "attachment",
+              "agent_listing_delta",
+              false
+            ],
+            [
+              "attachment",
+              "queued_command",
+              false
+            ],
+            [
+              "attachment",
+              "total_tokens_reminder",
+              false
+            ],
+            [
+              "api-request-blob",
+              null,
+              false
+            ],
+            [
+              "api-request",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "api-request",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ]
+          ]
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  },
+  "skillMoss": {
+    "evidence_id": "ev_f4ed87bb3ffa445c7793e0de1202e0427d88afb43057db47851b5cf111c491cd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                true
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [
+              [
+                5,
+                "tool_result",
+                "tool_result",
+                [
+                  "content"
+                ]
+              ]
+            ],
+            "prefixLength": 7
+          }
+        ],
+        "transcript": [
+          [
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ]
+          ]
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  },
+  "skillNew": {
+    "evidence_id": "ev_2e8ae1a240a1fcf45e43c2a69c56906049dfd8bb0c336d7f4801f546a34e0d08",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                true
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                true
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [],
+            "prefixLength": 7
+          }
+        ],
+        "transcript": [
+          [
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "attachment",
+              "skill_listing",
+              true
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ]
+          ]
+        ],
+        "queued": true,
+        "resumed": true
+      },
+      {
+        "key": "quick",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                true
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "thinking",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "tool_use",
+                false
+              ],
+              [
+                "tool_result",
+                true
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [],
+            "prefixLength": 7
+          }
+        ],
+        "transcript": [
+          [
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "attachment",
+              "skill_listing",
+              true
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ],
+            [
+              "user",
+              null,
+              false
+            ],
+            [
+              "assistant",
+              null,
+              false
+            ]
+          ]
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  },
+  "receiptUp": {
+    "evidence_id": "ev_9c8b8c90f69c07a358bee77b6e97c7bf3c1ab9e60b6e23fee2529ab5e249408d",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [],
+            "prefixLength": 8,
+            "receiptLengths": [
+              24,
+              24
+            ]
+          }
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  },
+  "receiptOld": {
+    "evidence_id": "ev_73c3403563e237a45533885b5b115b17f754d001dc36a3c363803a6eff50b2f4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [
+              [
+                5,
+                "tool_result",
+                "tool_result",
+                [
+                  "content"
+                ]
+              ]
+            ],
+            "prefixLength": 7,
+            "receiptLengths": [
+              1482,
+              364
+            ]
+          }
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  },
+  "receiptNew": {
+    "evidence_id": "ev_444690e655f3f5358e662f0584000d0f784079704fdc21d9da0eff161180fb90",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "explicit",
+        "code": 0,
+        "done": "END219",
+        "worker": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219"
+            ]
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 3,
+            "role": "worker",
+            "history": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FIRST219",
+              "SIGN219",
+              "HELLO",
+              "PING219",
+              "FINISH219",
+              "AGAIN219"
+            ],
+            "differences": [],
+            "prefixLength": 7,
+            "receiptLengths": [
+              1482,
+              1482
+            ]
+          }
+        ],
+        "queued": true,
+        "resumed": true
+      }
+    ]
+  }
+}
