@@ -1,0 +1,1006 @@
+{
+  "platform": "macOS arm64",
+  "moss": "09722957",
+  "desktop": {
+    "key": "alias",
+    "events": [
+      {
+        "phase": 0,
+        "model": "gateway-local-221",
+        "tools": [
+          "Bash",
+          "Read"
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "text"
+        ],
+        "markers": [
+          "START221"
+        ]
+      },
+      {
+        "phase": 0,
+        "model": "gateway-local-221",
+        "tools": [
+          "Bash",
+          "Read"
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "text",
+          "thinking",
+          "text",
+          "tool_use",
+          "tool_result"
+        ],
+        "markers": [
+          "START221",
+          "T221",
+          "SIGN221",
+          "HELLO"
+        ]
+      },
+      {
+        "phase": 1,
+        "model": "gateway-local-221",
+        "tools": [
+          "Bash",
+          "Read"
+        ],
+        "blocks": [
+          "text",
+          "text",
+          "thinking",
+          "text",
+          "tool_use",
+          "tool_result",
+          "text",
+          "text",
+          "text"
+        ],
+        "markers": [
+          "START221",
+          "T221",
+          "SIGN221",
+          "HELLO",
+          "DONE221",
+          "NEXT221"
+        ]
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ]
+  },
+  "gwUp": {
+    "evidence_id": "ev_1d0df58fca550f89c5ad8e24fa02c1679ec792210159b59d4adada0201ebcf03",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alias",
+        "events": [
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": "[claude-code:unrecognized_model] {\"model\":\"gateway-local-221\",\"query_source\":\"sdk\"}\n"
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": "[claude-code:unrecognized_model] {\"model\":\"gateway-local-221\",\"query_source\":\"sdk\"}\n"
+          }
+        ]
+      },
+      {
+        "key": "regular",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      },
+      {
+        "key": "reduce",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      }
+    ]
+  },
+  "gwMoss": {
+    "evidence_id": "ev_c82a7afd86cbeeb929d6497ec87e7ff3052243e6a7841f35a94fc0f7671783cb",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alias",
+        "events": [
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      },
+      {
+        "key": "regular",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      },
+      {
+        "key": "reduce",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      }
+    ]
+  },
+  "contUp": {
+    "evidence_id": "ev_92cc9968e38ab2c4c8da3b23e3bfc805c7494e4bd2f6558f159d4fa77a2b7efc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alias",
+        "events": [
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": "[claude-code:unrecognized_model] {\"model\":\"gateway-local-221\",\"query_source\":\"sdk\"}\n"
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": "[claude-code:unrecognized_model] {\"model\":\"gateway-local-221\",\"query_source\":\"sdk\"}\n"
+          }
+        ]
+      },
+      {
+        "key": "reduce",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-5-5",
+            "tools": [
+              "Bash"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      }
+    ]
+  },
+  "contMoss": {
+    "evidence_id": "ev_e33cdd80332e5276ff4497a4a62daaadde1f3e89d37213204d1dd8a13876af9f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "alias",
+        "events": [
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "gateway-local-221",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      },
+      {
+        "key": "reduce",
+        "events": [
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221"
+            ]
+          },
+          {
+            "phase": 0,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash",
+              "Read"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO"
+            ]
+          },
+          {
+            "phase": 1,
+            "model": "claude-sonnet-4-6",
+            "tools": [
+              "Bash"
+            ],
+            "thinking": "adaptive",
+            "blocks": [
+              "text",
+              "text",
+              "thinking",
+              "text",
+              "tool_use",
+              "tool_result",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "START221",
+              "T221",
+              "SIGN221",
+              "HELLO",
+              "DONE221",
+              "NEXT221"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ]
+      }
+    ]
+  }
+}
