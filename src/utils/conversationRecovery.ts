@@ -53,6 +53,21 @@ function deltaStrings(value: unknown): string[] {
     : []
 }
 
+// Filter after following parent UUIDs so a broken attachment cannot sever the
+// conversation. Unknown but well-formed types may belong to a newer client.
+function hasUsableAttachment(message: Message): boolean {
+  if (message.type !== 'attachment') return true
+  const payload = message.attachment
+  if (!payload || typeof payload !== 'object' || typeof payload.type !== 'string') {
+    return false
+  }
+  if (payload.type === 'file') {
+    return typeof payload.filename === 'string' && typeof payload.content?.type === 'string'
+  }
+  if (payload.type === 'invoked_skills') return Array.isArray(payload.skills)
+  return true
+}
+
 function migrateLegacyMessage(message: Message): Message {
   if (message.type === 'user' && Array.isArray(message.message.content)) {
     // Older tools and hooks could persist arbitrary JSON as tool_result.content.
@@ -182,7 +197,7 @@ export function deserializeMessagesWithInterruptDetection(
   serializedMessages: Message[],
 ): DeserializeResult {
   try {
-    const migratedMessages = serializedMessages.map(migrateLegacyMessage)
+    const migratedMessages = serializedMessages.filter(hasUsableAttachment).map(migrateLegacyMessage)
 
     // Strip invalid permissionMode values from deserialized user messages.
     // The field is unvalidated JSON from disk and may contain modes from a different build.
@@ -346,12 +361,12 @@ function detectTurnInterruption(
  */
 export function restoreSkillStateFromMessages(messages: Message[]): void {
   for (const message of messages) {
-    if (message.type !== 'attachment') {
+    if (message.type !== 'attachment' || !hasUsableAttachment(message)) {
       continue
     }
     if (message.attachment.type === 'invoked_skills') {
       for (const skill of message.attachment.skills) {
-        if (skill.name && skill.path && skill.content) {
+        if (skill?.name && skill.path && skill.content) {
           // Resume only happens for the main session, so agentId is null
           addInvokedSkill(skill.name, skill.path, skill.content, null)
         }
