@@ -238,13 +238,14 @@ export async function exec(
 
   let commandString = builtCommand
 
-  let cwd = pwd()
+  const cwd = pwd()
 
   // Recover if the current working directory no longer exists on disk.
   // This can happen when a command deletes its own CWD (e.g., temp dir cleanup).
   try {
     await realpath(cwd)
   } catch (cwdError) {
+    if (abortSignal.aborted) return createAbortedCommand()
     const fallback = getShellResetCwd()
     logForDebugging(
       `Shell CWD "${cwd}" no longer exists, recovering to "${fallback}"`,
@@ -254,7 +255,11 @@ export async function exec(
       if (!setCurrentCwdOverride(fallback)) {
         setCwdState(fallback)
       }
-      cwd = fallback
+      // The command was approved for the lost directory, never the fallback.
+      invalidateSessionEnvCache()
+      return createFailedCommand(
+        `Working directory "${cwd}" is unavailable, so this command was not run. Shell cwd recovered to "${fallback}". Check the directory before retrying.`,
+      )
     } catch (fallbackError) {
       if (isENOENT(cwdError) && isENOENT(fallbackError) && !abortSignal.aborted) {
         try {

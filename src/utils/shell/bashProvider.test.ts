@@ -10,6 +10,26 @@ import { createBashShellProvider } from './bashProvider.js'
 
 const zsh = Bun.which('zsh')
 
+test.skipIf(process.platform === 'win32')('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
+  const { exec } = await import('../Shell.js')
+  const { runWithCwdOverride, setCurrentCwdOverride } = await import('../cwd.js')
+  const launch = await realpath(await mkdtemp(join(tmpdir(), 'moss-shell-cwd-')))
+  try {
+    await runWithCwdOverride(launch, async () => {
+      setCurrentCwdOverride(join(launch, 'gone'))
+      const run = async (command: string) =>
+        (await exec(command, new AbortController().signal, 'bash')).result
+      const failed = await run('echo unexpected > marker')
+      expect(await readFile(join(launch, 'marker'), 'utf8').catch(error => error.code)).toBe('ENOENT')
+      expect(failed.preSpawnError).toContain('not run')
+      expect(failed.preSpawnError).toContain(launch)
+      expect((await run('pwd')).stdout.trim()).toBe(launch)
+    })
+  } finally {
+    await rm(launch, { recursive: true, force: true })
+  }
+})
+
 test.skipIf(process.platform === 'win32')('Bash recovers a missing launch directory without replaying the command or moving another session', async () => {
   const { exec } = await import('../Shell.js')
   const { getCwd, getSessionOriginalCwd, runWithCwdOverride } = await import('../cwd.js')
