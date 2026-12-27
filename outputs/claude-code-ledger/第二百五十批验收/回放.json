@@ -1,0 +1,2841 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "0207d1e63",
+    "086d62518",
+    "286bce544"
+  ],
+  "desktopCount": [
+    {
+      "key": "wait",
+      "events": [
+        {
+          "step": 1,
+          "read": false,
+          "result": []
+        },
+        {
+          "step": 2,
+          "read": true,
+          "result": [
+            false
+          ]
+        },
+        {
+          "step": 3,
+          "read": true,
+          "result": [
+            false
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        24020,
+        24004
+      ]
+    }
+  ],
+  "desktopCompact": [
+    {
+      "key": "inside",
+      "events": [
+        {
+          "step": 1,
+          "phase": 0,
+          "history": [
+            "START221"
+          ],
+          "results": []
+        },
+        {
+          "step": 2,
+          "phase": 0,
+          "history": [
+            "START221"
+          ],
+          "results": [
+            [
+              "toolu250_read",
+              false
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "phase": 0,
+          "history": [
+            "START221",
+            "DONE221"
+          ],
+          "results": [
+            [
+              "toolu250_read",
+              false
+            ]
+          ]
+        },
+        {
+          "step": 4,
+          "phase": 0,
+          "history": [
+            "START221",
+            "DONE221"
+          ],
+          "results": [
+            [
+              "toolu250_read",
+              false
+            ]
+          ]
+        },
+        {
+          "step": 5,
+          "phase": 1,
+          "history": [
+            "SUMMARY245",
+            "NEXT221"
+          ],
+          "results": []
+        },
+        {
+          "step": 6,
+          "phase": 1,
+          "history": [
+            "SUMMARY245",
+            "NEXT221"
+          ],
+          "results": [
+            [
+              "toolu250_edit",
+              false
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        },
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "compactVisible": true
+        },
+        "A\nAFTER250\nZ\n"
+      ]
+    }
+  ],
+  "writtenUp250b": {
+    "evidence_id": "ev_c21a88260596390a9c36e549a5fcf7a3a754b627aa938648e9f079b60679c986",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "insert",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": [
+              "\\trow-49\\n52\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 52
+      },
+      {
+        "key": "delete",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": [
+              "\\trow-49\\n48\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 48
+      },
+      {
+        "key": "same",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": [
+              "\\trow-49\\n50\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 50
+      }
+    ]
+  },
+  "writtenOld250b": {
+    "evidence_id": "ev_8e68fdaec06a5291e1356d33d04633ce1cba4858858fe2cccb2e435658b05f84",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "insert",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n50\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 52
+      },
+      {
+        "key": "delete",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n50\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 48
+      },
+      {
+        "key": "same",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n50\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 50
+      }
+    ]
+  },
+  "writtenNew250": {
+    "evidence_id": "ev_af1894bf698b3f5756d7e31f27eef8e2a58db082474f9bc1f58683667f4e7230",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "insert",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 52,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n52\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 52
+      },
+      {
+        "key": "delete",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 48,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n48\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 48
+      },
+      {
+        "key": "same",
+        "events": [
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": false,
+            "received": []
+          },
+          {
+            "phase": 0,
+            "expected": 50,
+            "modified": true,
+            "received": [
+              "\\trow-49\\n50\\tTARGET250"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 2,
+            "stop": "end_turn"
+          },
+          {
+            "subtype": "success",
+            "fail": false,
+            "done": "ANSWER",
+            "turns": 1,
+            "stop": "end_turn"
+          }
+        ],
+        "line": 50
+      }
+    ]
+  },
+  "tokenUp250": {
+    "evidence_id": "ev_2e3d9f84293be00b201310cac7acd5dc24b47171bc4328ef9d76a960b0b72747",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          },
+          {
+            "phase": 0,
+            "tools": [
+              [
+                false,
+                90210,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 1575,
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 0
+          }
+        ]
+      },
+      {
+        "key": "wait",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 26012,
+            "phase": 0,
+            "skills": 17,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 24002
+          },
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 1415
+          }
+        ]
+      }
+    ]
+  },
+  "tokenOld250": {
+    "evidence_id": "ev_41d306b7b522a5c74745ce243553f2b02e3f3ee768f4ab1478d6a56020e52106",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          },
+          {
+            "phase": 0,
+            "tools": [
+              [
+                false,
+                91111,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 725,
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 1
+          }
+        ]
+      },
+      {
+        "key": "wait",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 26014,
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 25410
+          }
+        ]
+      }
+    ]
+  },
+  "waitUp250": {
+    "evidence_id": "ev_90a2de4b2b99a611839d0ff24f2160e42d3caadb02847b89c9e3c38c76aac1f4",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "waitingMs": 12001,
+        "requests": 1
+      },
+      {
+        "waitingMs": 24002,
+        "requests": 1
+      },
+      {
+        "waitingMs": 36003,
+        "requests": 2
+      },
+      {
+        "waitingMs": 48005,
+        "requests": 2
+      },
+      {
+        "key": "wait",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          },
+          {
+            "phase": 0,
+            "tools": [
+              [
+                false,
+                90210,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 50416,
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 24001
+          },
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 24001
+          }
+        ]
+      }
+    ]
+  },
+  "waitOld250": {
+    "evidence_id": "ev_297230d4e6337ace95d010536ecdc483c973b357af90784b5b0ddda448843eb0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "waitingMs": 12001,
+        "requests": 1
+      },
+      {
+        "waitingMs": 24002,
+        "requests": 1
+      },
+      {
+        "waitingMs": 36003,
+        "requests": 1
+      },
+      {
+        "waitingMs": 48005,
+        "requests": 1
+      },
+      {
+        "waitingMs": 60004,
+        "requests": 1
+      },
+      {
+        "key": "wait",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 67016,
+            "phase": 0,
+            "skills": 12,
+            "code": 143,
+            "signal": null,
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 66342
+          }
+        ]
+      }
+    ]
+  },
+  "waitNew250": {
+    "evidence_id": "ev_8863b61f9be8c23b40c98f7a18de9a9a1c4c9e8493abf13f88f73803992374d3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          },
+          {
+            "phase": 0,
+            "tools": [
+              [
+                false,
+                91111,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 772,
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 0
+          }
+        ]
+      },
+      {
+        "waitingMs": 12000,
+        "requests": 1
+      },
+      {
+        "waitingMs": 24001,
+        "requests": 1
+      },
+      {
+        "waitingMs": 36003,
+        "requests": 2
+      },
+      {
+        "waitingMs": 48004,
+        "requests": 2
+      },
+      {
+        "key": "wait",
+        "events": [
+          {
+            "phase": 0,
+            "tools": []
+          },
+          {
+            "phase": 0,
+            "tools": [
+              [
+                false,
+                91111,
+                true,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "elapsed": 49193,
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 24001
+          },
+          {
+            "size": 160979,
+            "match": true,
+            "closed": 23999
+          }
+        ]
+      }
+    ]
+  },
+  "postUp250": {
+    "evidence_id": "ev_f04a940e2623752f1085614b83db7c2cb32ae4340ecb103e3b912335ea300881",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "inside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "outside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "new\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["ORIGINAL245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      }
+    ]
+  },
+  "postOld250": {
+    "evidence_id": "ev_61df1aa13f69f8bd9408319d50499f86c1cd7968cf5950ec02475b7607badd7f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "inside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nBEFORE250\nZ\n"
+        ]
+      },
+      {
+        "key": "outside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nBEFORE250\nZ\n"
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "new\nBEFORE250\nZ\n"
+        ]
+      },
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nBEFORE250\nZ\n"
+        ]
+      }
+    ]
+  },
+  "postNew250": {
+    "evidence_id": "ev_a46305ea4efed13ee50701488d3444bbad8dfffc3c1fad5d11944ba31613fd7f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "inside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "outside",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "changed",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["BEFORE250"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["BEFORE250"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "new\nAFTER250\nZ\n"
+        ]
+      },
+      {
+        "key": "partial",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["START221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                4,
+                "Read",
+                "Read"
+              ]
+            ],
+            "hooks": 1,
+            "order": [
+              ["text",["START221"]],
+              ["tool_result",["BEFORE250"]],
+              ["text",["ORIGINAL245"]]
+            ],
+            "result": [
+              [
+                "toolu250_read",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "names": [],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]]
+            ],
+            "result": []
+          },
+          {
+            "phase": 1,
+            "names": [
+              [
+                4,
+                "Edit",
+                "Edit"
+              ]
+            ],
+            "hooks": 0,
+            "order": [
+              ["text",["SUMMARY245"]],
+              ["text",["NEXT221"]],
+              ["tool_use",["BEFORE250"]]
+            ],
+            "result": [
+              [
+                "toolu250_edit",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "subtype": [
+              "success",
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ORIGINAL245",
+            "error": ""
+          },
+          {
+            "phase": 1,
+            "subtype": [
+              "success"
+            ],
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "RESUMED245",
+            "error": ""
+          }
+        ],
+        "disk": [
+          "A\nBEFORE250\nZ\n",
+          "A\nAFTER250\nZ\n"
+        ]
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "insert",
+      "events": [
+        {
+          "step": 1,
+          "received": []
+        },
+        {
+          "step": 2,
+          "received": []
+        },
+        {
+          "step": 3,
+          "received": [
+            "\\trow-49\\n52\\tTARGET250"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        52
+      ]
+    },
+    {
+      "key": "delete",
+      "events": [
+        {
+          "step": 1,
+          "received": []
+        },
+        {
+          "step": 2,
+          "received": []
+        },
+        {
+          "step": 3,
+          "received": [
+            "\\trow-49\\n48\\tTARGET250"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 1,
+          "visible": true
+        }
+      ],
+      "disk": [
+        48
+      ]
+    }
+  ]
+}
