@@ -7,11 +7,13 @@ import { ToolSearchTool } from '../../../tools/ToolSearchTool/ToolSearchTool.js'
 import { FileReadTool } from '../../../tools/FileReadTool/FileReadTool.js'
 import { createAssistantMessage, createUserMessage } from '../../../utils/messages.js'
 import { queryModelWithStreaming } from '../claude.js'
+import { getAnthropicClient } from '../client.js'
 import { RetryBudget } from '../retryBudget.js'
 import { normalizeMessages } from '../../../utils/messages.js'
 import type { AdvancedSettings } from '../../../../packages/direct-connect-protocol/src/index.js'
 
 const envKeys = [
+  'API_TIMEOUT_MS',
   'ENABLE_TOOL_SEARCH',
   'MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK', 'MOSS_MODEL_AUTH_TOKEN',
@@ -37,6 +39,15 @@ beforeEach(async () => {
   process.env.MOSS_FEATURE_FLAG_OVERRIDES = '{}'
   delete process.env.CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK
   testGlobal.MACRO = { VERSION: 'test' }
+})
+
+test('token counting bounds each attempt without extending a shorter timeout or limiting chat', async () => {
+  const client = (source: string) => getAnthropicClient({ maxRetries: 1, model: 'sonnet', source })
+  delete process.env.API_TIMEOUT_MS
+  expect((await client('count_tokens')).timeout).toBe(24_000)
+  expect((await client('sdk')).timeout).toBe(600_000)
+  process.env.API_TIMEOUT_MS = '1200'
+  expect((await client('count_tokens')).timeout).toBe(1200)
 })
 
 afterEach(async () => {

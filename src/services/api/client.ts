@@ -136,7 +136,11 @@ export async function getAnthropicClient({
   )
 
   const resolvedFetch = buildFetch(fetchOverride, source)
-  const timeout = parseInt(process.env.API_TIMEOUT_MS || String(600 * 1000), 10)
+  const configuredTimeout = parseInt(process.env.API_TIMEOUT_MS || String(600 * 1000), 10)
+  // Counts can fall back to estimates. Don't hold a tool read for the full chat timeout.
+  const timeout = source === 'count_tokens'
+    ? Math.min(configuredTimeout, 24_000)
+    : configuredTimeout
 
   const ARGS = {
     defaultHeaders,
