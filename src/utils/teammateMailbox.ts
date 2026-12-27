@@ -297,74 +297,76 @@ export async function markMessageAsReadByIndex(
   }
 }
 
-/**
- * Mark all messages in a teammate's inbox as read
- * Uses file locking to prevent race conditions
- * @param agentName - The agent name to mark messages as read for
- * @param teamName - Optional team name
- */
-export async function markMessagesAsRead(
+// Keep failed acknowledgements local to the consumer. An unread message on
+// disk must not start another turn just because the previous write failed.
+export class TeammateInbox {
+  private path?: string
+  private pending = new Map<number, TeammateMessage>()
+
+  async poll(agentName: string, teamName?: string) {
+    const path = getInboxPath(agentName, teamName)
+    if (this.path !== path) {
+      this.path = path
+      this.pending = new Map()
+    }
+    const pending = this.pending
+    const messages = await readMailbox(agentName, teamName)
+    const unread = messages.filter((message, index) =>
+      !message.read && !matchesDelivery(pending.get(index), message),
+    )
+    const markRead = async (only?: TeammateMessage) => {
+      for (const [index, message] of messages.entries()) {
+        if (!message.read && (!only || message === only)) pending.set(index, message)
+      }
+      if (pending.size === 0) return
+      const snapshot = new Map(pending)
+      if (await markDeliveredMessages(agentName, teamName, snapshot)) {
+        for (const [index, message] of snapshot) {
+          if (pending.get(index) === message) pending.delete(index)
+        }
+      }
+    }
+    if (unread.length === 0 && pending.size > 0) await markRead()
+    return { unread, markRead }
+  }
+}
+
+function matchesDelivery(delivered: TeammateMessage | undefined, message: TeammateMessage) {
+  return delivered !== undefined &&
+    delivered.from === message.from && delivered.timestamp === message.timestamp &&
+    delivered.text === message.text && delivered.color === message.color &&
+    delivered.summary === message.summary
+}
+
+async function markDeliveredMessages(
   agentName: string,
-  teamName?: string,
-): Promise<void> {
+  teamName: string | undefined,
+  delivered: ReadonlyMap<number, TeammateMessage>,
+): Promise<boolean> {
   const inboxPath = getInboxPath(agentName, teamName)
-  logForDebugging(
-    `[TeammateMailbox] markMessagesAsRead called: agentName=${agentName}, teamName=${teamName}, path=${inboxPath}`,
-  )
-
-  const lockFilePath = `${inboxPath}.lock`
-
   let release: (() => Promise<void>) | undefined
   try {
-    logForDebugging(`[TeammateMailbox] markMessagesAsRead: acquiring lock...`)
     release = await lockfile.lock(inboxPath, {
-      lockfilePath: lockFilePath,
+      lockfilePath: `${inboxPath}.lock`,
       ...LOCK_OPTIONS,
     })
-    logForDebugging(`[TeammateMailbox] markMessagesAsRead: lock acquired`)
-
-    // Re-read messages after acquiring lock to get the latest state
-    const messages = await readMailbox(agentName, teamName)
-    logForDebugging(
-      `[TeammateMailbox] markMessagesAsRead: read ${messages.length} messages after lock`,
-    )
-
-    if (messages.length === 0) {
-      logForDebugging(
-        `[TeammateMailbox] markMessagesAsRead: no messages to mark`,
-      )
-      return
+    // A writer may have appended more mail between delivery and this lock.
+    const messages = await readMailbox(agentName, teamName, { forUpdate: true })
+    let changed = false
+    for (const [index, message] of messages.entries()) {
+      if (!message.read && matchesDelivery(delivered.get(index), message)) {
+        message.read = true
+        changed = true
+      }
     }
-
-    const unreadCount = count(messages, m => !m.read)
-    logForDebugging(
-      `[TeammateMailbox] markMessagesAsRead: ${unreadCount} unread of ${messages.length} total`,
-    )
-
-    // messages comes from jsonParse — fresh, unshared objects safe to mutate
-    for (const m of messages) m.read = true
-
-    await writeFile(inboxPath, jsonStringify(messages, null, 2), 'utf-8')
-    logForDebugging(
-      `[TeammateMailbox] markMessagesAsRead: WROTE ${unreadCount} message(s) as read to ${inboxPath}`,
-    )
+    if (changed) await writeFile(inboxPath, jsonStringify(messages, null, 2), 'utf-8')
+    return true
   } catch (error) {
-    const code = getErrnoCode(error)
-    if (code === 'ENOENT') {
-      logForDebugging(
-        `[TeammateMailbox] markMessagesAsRead: file does not exist at ${inboxPath}`,
-      )
-      return
-    }
-    logForDebugging(
-      `[TeammateMailbox] markMessagesAsRead FAILED for ${agentName}: ${error}`,
-    )
+    if (getErrnoCode(error) === 'ENOENT') return true
     logError(error)
+    return false
   } finally {
-    if (release) {
-      await release()
-      logForDebugging(`[TeammateMailbox] markMessagesAsRead: lock released`)
-    }
+    if (release) await release().catch(logError)
   }
 }
 
@@ -1121,7 +1123,7 @@ export function isStructuredProtocolMessage(messageText: string): boolean {
 
 /**
  * Marks only messages matching a predicate as read, leaving others unread.
- * Uses the same file-locking mechanism as markMessagesAsRead.
+ * Uses the same file-locking mechanism as markDeliveredMessages.
  */
 export async function markMessagesAsReadByPredicate(
   agentName: string,

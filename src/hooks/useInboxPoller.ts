@@ -59,8 +59,7 @@ import {
   isShutdownApproved,
   isShutdownRequest,
   isTeamPermissionUpdate,
-  markMessagesAsRead,
-  readUnreadMessages,
+  TeammateInbox,
   type TeammateMessage,
   writeToMailbox,
 } from '../utils/teammateMailbox.js'
@@ -135,6 +134,7 @@ export function useInboxPoller({
   const setAppState = useSetAppState()
   const inboxMessageCount = useAppState(s => s.inbox.messages.length)
   const terminal = useTerminalNotification()
+  const inbox = useRef<TeammateInbox | null>(null)
 
   const poll = useCallback(async () => {
     if (!enabled) return
@@ -144,7 +144,8 @@ export function useInboxPoller({
     const agentName = getAgentNameToPoll(currentAppState)
     if (!agentName) return
 
-    const unread = await readUnreadMessages(
+    inbox.current ??= new TeammateInbox()
+    const { unread, markRead } = await inbox.current.poll(
       agentName,
       currentAppState.teamContext?.teamName,
     )
@@ -193,12 +194,6 @@ export function useInboxPoller({
           )
         }
       }
-    }
-
-    // Helper to mark messages as read in the inbox file.
-    // Called after messages are successfully delivered or reliably queued.
-    const markRead = () => {
-      void markMessagesAsRead(agentName, currentAppState.teamContext?.teamName)
     }
 
     // Separate permission messages from regular teammate messages
@@ -800,7 +795,7 @@ export function useInboxPoller({
     if (regularMessages.length === 0) {
       // No regular messages, but we may have processed non-regular messages
       // (permissions, shutdown requests, etc.) above — mark those as read.
-      markRead()
+      await markRead()
       return
     }
 
@@ -858,7 +853,7 @@ export function useInboxPoller({
     // or reliably queued in AppState. This prevents permanent message loss
     // when the session is busy — if we crash before this point, the messages
     // will be re-read on the next poll cycle instead of being silently dropped.
-    markRead()
+    await markRead()
   }, [
     enabled,
     isLoading,

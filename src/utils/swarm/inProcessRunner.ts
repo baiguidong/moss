@@ -97,6 +97,7 @@ import {
   isPermissionResponse,
   isShutdownRequest,
   markMessageAsReadByIndex,
+  TeammateInbox,
   readMailbox,
   writeToMailbox,
 } from '../teammateMailbox.js'
@@ -728,6 +729,7 @@ type WaitResult =
  */
 async function waitForNextPromptOrShutdown(
   identity: TeammateIdentity,
+  inbox: TeammateInbox,
   abortController: AbortController,
   taskId: string,
   getAppState: () => AppState,
@@ -800,7 +802,7 @@ async function waitForNextPromptOrShutdown(
       // Read all messages and scan unread for shutdown requests first.
       // Shutdown requests are prioritized over regular messages to prevent
       // starvation when peer-to-peer messages flood the queue.
-      const allMessages = await readMailbox(
+      const { unread: allMessages, markRead } = await inbox.poll(
         identity.agentName,
         identity.teamName,
       )
@@ -831,11 +833,7 @@ async function waitForNextPromptOrShutdown(
         logForDebugging(
           `[inProcessRunner] ${identity.agentName} received shutdown request from ${shutdownParsed?.from} (prioritized over ${skippedUnread} unread messages)`,
         )
-        await markMessageAsReadByIndex(
-          identity.agentName,
-          identity.teamName,
-          shutdownIndex,
-        )
+        await markRead(msg)
         return {
           type: 'shutdown_request',
           request: shutdownParsed!,
@@ -869,11 +867,7 @@ async function waitForNextPromptOrShutdown(
           logForDebugging(
             `[inProcessRunner] ${identity.agentName} received new message from ${msg.from} (index ${selectedIndex})`,
           )
-          await markMessageAsReadByIndex(
-            identity.agentName,
-            identity.teamName,
-            selectedIndex,
-          )
+          await markRead(msg)
           return {
             type: 'new_message',
             message: msg.text,
@@ -945,6 +939,7 @@ export async function runInProcessTeammate(
     invokingRequestId,
   } = config
   const { setAppState } = toolUseContext
+  const inbox = new TeammateInbox()
 
   logForDebugging(
     `[inProcessRunner] Starting agent loop for ${identity.agentId}`,
@@ -1410,6 +1405,7 @@ export async function runInProcessTeammate(
       // Wait for next message or shutdown
       const waitResult = await waitForNextPromptOrShutdown(
         identity,
+        inbox,
         abortController,
         taskId,
         toolUseContext.getAppState,

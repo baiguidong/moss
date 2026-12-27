@@ -322,8 +322,7 @@ import {
   waitForTeammatesToBecomeIdle,
 } from '../utils/teammate.js'
 import {
-  readUnreadMessages,
-  markMessagesAsRead,
+  TeammateInbox,
   isShutdownApproved,
 } from '../utils/teammateMailbox.js'
 import { removeTeammateFromTeamFile } from '../utils/swarm/teamHelpers.js'
@@ -1723,6 +1722,7 @@ function runHeadlessStreaming(
     }
   })
 
+  const teamInbox = new TeammateInbox()
   const run = async () => {
     if (running) {
       return
@@ -2307,7 +2307,7 @@ function runHeadlessStreaming(
             break
           }
 
-          const unread = await readUnreadMessages(
+          const { unread, markRead } = await teamInbox.poll(
             agentName,
             refreshedState.teamContext?.teamName,
           )
@@ -2318,10 +2318,7 @@ function runHeadlessStreaming(
             )
 
             // Mark as read immediately to avoid duplicate processing
-            await markMessagesAsRead(
-              agentName,
-              refreshedState.teamContext?.teamName,
-            )
+            await markRead()
 
             // Process shutdown_approved messages - remove teammates from team file
             // This mirrors what useInboxPoller does in interactive mode (lines 546-606)

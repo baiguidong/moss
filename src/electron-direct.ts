@@ -154,8 +154,7 @@ import { isAgentSwarmsEnabled } from './utils/agentSwarmsEnabled.js'
 import { isTeamLead } from './utils/teammate.js'
 import {
   isShutdownApproved,
-  markMessagesAsRead,
-  readUnreadMessages,
+  TeammateInbox,
 } from './utils/teammateMailbox.js'
 import { probeNativeWebSearch } from './tools/WebSearchTool/nativeProbe.js'
 import { probeModelRequest } from './services/api/modelProbe.js'
@@ -839,6 +838,7 @@ export class ClaudeSession {
 
   #engine: QueryEngine | null = null
   #store: ReturnType<typeof createStore> | null = null
+  #teamInbox = new TeammateInbox()
   #unsubscribeCatalog?: () => void
   #pendingListeners: Array<() => void> = []
   #opts: ResolvedClaudeSessionOptions
@@ -1575,13 +1575,13 @@ export class ClaudeSession {
         const teamContext = state.teamContext
         if (!teamContext || !isTeamLead(teamContext)) return undefined
 
-        const unread = await readUnreadMessages(
+        const { unread, markRead } = await this.#teamInbox.poll(
           TEAM_LEAD_NAME,
           teamContext.teamName,
         )
         if (unread.length === 0) return undefined
 
-        await markMessagesAsRead(TEAM_LEAD_NAME, teamContext.teamName)
+        await markRead()
         for (const message of unread) {
           const approval = isShutdownApproved(message.text)
           if (!approval?.from) continue

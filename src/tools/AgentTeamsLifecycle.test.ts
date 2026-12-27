@@ -19,6 +19,7 @@ import {
   getInboxPath,
   isShutdownApproved,
   markMessageAsReadByIndex,
+  TeammateInbox,
   readMailbox,
   readUnreadMessages,
   writeToMailbox,
@@ -33,6 +34,44 @@ import { TeamCreateTool } from './TeamCreateTool/TeamCreateTool.js'
 import { TeamDeleteTool } from './TeamDeleteTool/TeamDeleteTool.js'
 
 describe('Agent Teams lifecycle', () => {
+  test('retries failed read marks without repeating a turn or swallowing new mail', async () => {
+    const configDir = await mkdtemp(join(tmpdir(), 'moss-inbox-'))
+    try {
+      await runWithSessionIdContext(asSessionId('poll-session'), null, async () => {
+        const inbox = new TeammateInbox()
+        const path = getInboxPath('peer', 'demo')
+        await mkdir(dirname(path), { recursive: true })
+        const message = { from: 'lead', text: 'one', timestamp: 'now', read: false }
+        await writeFile(path, JSON.stringify([message]))
+        const poll = () => inbox.poll('peer', 'demo')
+        const first = await poll()
+        expect(first.unread).toEqual([message])
+        expect(await writeToMailbox('peer', message, 'demo')).toBe(true)
+        await first.markRead()
+        const second = await poll()
+        expect(second.unread).toEqual([message])
+        if (process.platform !== 'win32' && process.getuid?.() !== 0) {
+          await chmod(path, 0o400)
+          try {
+            await second.markRead()
+            expect(await readUnreadMessages('peer', 'demo')).toEqual([message])
+            expect((await poll()).unread).toEqual([])
+          } finally {
+            await chmod(path, 0o600)
+          }
+          expect((await poll()).unread).toEqual([])
+          expect(await readUnreadMessages('peer', 'demo')).toEqual([])
+        }
+        await writeFile(path, JSON.stringify([message, message]))
+        const pair = await poll()
+        await pair.markRead(pair.unread[1]!)
+        expect(await readMailbox('peer', 'demo')).toEqual([message, { ...message, read: true }])
+      }, undefined, { MOSS_CONFIG_DIR: configDir })
+    } finally {
+      await rm(configDir, { recursive: true, force: true })
+    }
+  })
+
   test('polls past malformed messages and marks the intended valid message', async () => {
     const configDir = await mkdtemp(join(tmpdir(), 'moss-mailbox-'))
     try {
