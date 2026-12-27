@@ -1,5 +1,5 @@
 import type { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
-import { extname } from 'node:path'
+import { extname, isAbsolute } from 'node:path'
 import last from 'lodash-es/last.js'
 import { toolSourceMetadata } from '../../shared/tool-source.mjs'
 import {
@@ -508,8 +508,16 @@ export function extractReadFilesFromMessages(
     { filePath: string; content: string }
   >() // toolUseId -> { filePath, content }
   const fileEditToolUseIds = new Map<string, string>() // toolUseId -> filePath
+  let boundary: Message | undefined
+  let summaryId: string | undefined
 
   for (const message of messages) {
+    if (message.type === 'system' && message.subtype === 'compact_boundary') {
+      boundary = message
+      summaryId = undefined
+    } else if (message.type === 'user' && message.isCompactSummary) {
+      summaryId = message.uuid
+    }
     if (
       message.type === 'assistant' &&
       Array.isArray(message.message.content)
@@ -568,6 +576,30 @@ export function extractReadFilesFromMessages(
 
   // Second pass: find corresponding tool results and extract content
   for (const message of messages) {
+    if (message === boundary && message.type === 'system' && message.subtype === 'compact_boundary') {
+      const context = message.compactMetadata?.context
+      const timestamp = Date.parse(message.timestamp)
+      if (context?.version !== 1 || !Array.isArray(context.entries) || !Number.isFinite(timestamp)) continue
+      if (!summaryId || !context.entries.some((entry: { kind?: string; id?: string }) =>
+        entry?.kind === 'summary' && entry.id === summaryId)) continue
+      // Compaction retains a snapshot but sends only a file reference on resume.
+      // A reference alone or an incomplete preview cannot establish a full read.
+      for (const entry of context.entries) {
+        if (entry?.kind !== 'attachment' || entry.content?.type !== 'file') continue
+        const { filename, content } = entry.content
+        const file = content?.file
+        if (typeof filename !== 'string' || !isAbsolute(filename) ||
+            content?.type !== 'text' || file?.filePath !== filename ||
+            typeof file.content !== 'string' || file.truncatedByTokenCap ||
+            file.startLine !== 1 || !Number.isInteger(file.numLines) ||
+            file.numLines < 0 || file.numLines !== file.totalLines) continue
+        cache.set(filename, {
+          content: file.content, timestamp, offset: undefined, limit: undefined,
+          contentNotInModelContext: true,
+        })
+      }
+      continue
+    }
     if (message.type === 'user' && Array.isArray(message.message.content)) {
       for (const content of message.message.content) {
         if (content.type === 'tool_result' && content.tool_use_id) {

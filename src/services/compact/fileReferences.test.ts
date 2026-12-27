@@ -1,5 +1,29 @@
 import { expect, test } from 'bun:test'
 import { createUserMessage, normalizeMessagesForAPI } from '../../utils/messages.js'
+import { extractReadFilesFromMessages } from '../../utils/queryHelpers.js'
+
+test('restore only complete compact snapshots paired with the current summary', () => {
+  const { boundary, summary } = fixture()
+  const filename = '/outside/file.txt'
+  const file = { filePath: filename, startLine: 1, numLines: 2, totalLines: 2, content: 'one\ntwo' }
+  const restore = (overrides = {}, tail: unknown[] = [summary], prefix: unknown[] = []) => {
+    const entries = [boundary.compactMetadata.context.entries[0], {
+      id: 'file', kind: 'attachment', content: {
+        type: 'file', filename, content: { type: 'text', file: { ...file, ...overrides } },
+      },
+    }]
+    const current = { ...boundary, timestamp: new Date(1234).toISOString(), compactMetadata: { context: { version: 1, entries } } }
+    return extractReadFilesFromMessages([...prefix, current, ...tail] as Parameters<typeof extractReadFilesFromMessages>[0],
+      '/workspace', 10, { confirmedReadsOnly: true }).get(filename)
+  }
+  expect(restore()).toMatchObject({ content: file.content, timestamp: 1234, contentNotInModelContext: true })
+  for (const overrides of [{ startLine: 2 }, { numLines: 1 }, { truncatedByTokenCap: true }, { filePath: '/other' }]) {
+    expect(restore(overrides)).toBeUndefined()
+  }
+  expect(restore({}, [fixture().summary])).toBeUndefined()
+  expect(restore({}, [], [summary])).toBeUndefined()
+  expect(restore({}, [summary, fixture().boundary])).toBeUndefined()
+})
 
 function fixture() {
   const summary = createUserMessage({ content: 'summary', isCompactSummary: true })
