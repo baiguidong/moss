@@ -465,7 +465,7 @@ export async function getURLMarkdownContent(
 
   let markdownContent: string
   let contentBytes: number
-  if (contentType.includes('text/html')) {
+  if (contentType.toLowerCase().includes('text/html')) {
     const converter = await getTurndownService()
     markdownContent = converter.turndown(htmlContent.slice(0, MAX_HTML_CONVERSION_LENGTH))
     if (htmlContent.length > MAX_HTML_CONVERSION_LENGTH) {

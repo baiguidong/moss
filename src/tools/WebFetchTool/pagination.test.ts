@@ -242,6 +242,16 @@ test('offsets address converted HTML text using the original URL cache key', asy
   expect('fromCache' in cached && cached.fromCache).toBe(true)
 })
 
+test('HTML conversion accepts mixed-case MIME types without rewriting the header', async () => {
+  const contentType = 'Text/Html; Charset=UTF-8'
+  axios.defaults.adapter = async config => ({
+    config, status: 200, statusText: 'OK', headers: { 'content-type': contentType },
+    data: Buffer.from('<p>Check <b>this</b></p>'),
+  })
+  const response = await getURLMarkdownContent(input.url, new AbortController())
+  expect(response).toMatchObject({ contentType, content: 'Check **this**' })
+})
+
 test('HTML conversion omits style, script, noscript and iframe content before pagination', async () => {
   axios.defaults.adapter = async config => ({
     config, status: 200, statusText: 'OK', headers: { 'content-type': 'text/html' },
