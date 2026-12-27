@@ -2,6 +2,12 @@ import { expect, test } from 'bun:test'
 import { extractAgentMentions, extractAtMentionedFiles, extractMcpResourceMentions } from '../attachments.js'
 import { findMidInputSlashCommand, findSlashCommandPositions } from './commandSuggestions.js'
 
+test('agent mentions ignore trailing punctuation while preserving scoped names', () => {
+  expect(extractAgentMentions(
+    '@agent-check. @agent-check @agent-dev:review.v2... @agent-notes.: @"name. (agent)"',
+  )).toEqual(['name.', 'agent-check', 'agent-dev:review.v2', 'agent-notes'])
+})
+
 test('CJK sentence punctuation delimits slash completions and model attachments', () => {
   for (const boundary of ['。', '、', '？', '！', ' ']) {
     const prefix = '请看' + boundary

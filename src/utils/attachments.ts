@@ -2272,7 +2272,8 @@ export function extractAgentMentions(content: string): string[] {
   }
 
   // Match unquoted format: @agent-<type>
-  const unquotedAgentRegex = /(^|[\s。、？！])@(agent-[\w:.@-]+)/g
+  // Dots and colons can be internal to a name, but also end a sentence.
+  const unquotedAgentRegex = /(^|[\s。、？！])@(agent-[\w:.@-]*[\w@-])/g
   const unquotedMatches = content.match(unquotedAgentRegex) || []
   for (const m of unquotedMatches) {
     results.push(m.slice(m.indexOf('@') + 1))
