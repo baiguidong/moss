@@ -83,7 +83,7 @@ const YAML_SPECIAL_CHARS = /[{}[\]*&#!|>%@`]|: /
  * This allows glob patterns like **\/*.{ts,tsx} to be parsed correctly.
  */
 function quoteProblematicValues(frontmatterText: string): string {
-  const lines = frontmatterText.split('\n')
+  const lines = frontmatterText.split(/\r?\n/)
   const result: string[] = []
 
   for (const line of lines) {
