@@ -34,6 +34,7 @@ import {
 import { getHkcuSettings, getMdmSettings } from './mdm/settings.js'
 import {
   getCachedParsedFile,
+  type ParsedSettings,
   getCachedSettingsForSource,
   getPluginSettingsBase,
   getSessionSettingsCache,
@@ -177,10 +178,7 @@ function handleFileSystemError(error: unknown, path: string): void {
  * @param source Only managed reads apply restrictive fallbacks to malformed locks.
  * @returns Parsed settings data and validation errors
  */
-export function parseSettingsFile(path: string, source?: 'policySettings'): {
-  settings: SettingsJson | null
-  errors: ValidationError[]
-} {
+export function parseSettingsFile(path: string, source?: 'policySettings'): ParsedSettings {
   // A managed file can also be read as ordinary settings via --settings.
   const cacheKey = source ? `${source}\0${path}` : path
   const cached = getCachedParsedFile(cacheKey)
@@ -188,8 +186,8 @@ export function parseSettingsFile(path: string, source?: 'policySettings'): {
     // Clone so callers (e.g. mergeWith in getSettingsForSourceUncached,
     // updateSettingsForSource) can't mutate the cached entry.
     return {
+      ...cached,
       settings: cached.settings ? clone(cached.settings) : null,
-      errors: cached.errors,
     }
   }
   const result = parseSettingsFileUncached(path, source)
@@ -197,21 +195,42 @@ export function parseSettingsFile(path: string, source?: 'policySettings'): {
   // Clone the first return too — the caller may mutate before
   // another caller reads the same cache entry.
   return {
+    ...result,
     settings: result.settings ? clone(result.settings) : null,
-    errors: result.errors,
   }
 }
 
 export const MAX_SETTINGS_FILE_BYTES = 2 * 1024 * 1024
 
+// Validation discards the whole object. Keep the sandbox requirement from
+// that same read so it cannot silently disappear from the merged settings.
+function rejectedSandbox(data: unknown, field: string): ParsedSettings['rejectedSandbox'] {
+  if (!data || typeof data !== 'object' || !('sandbox' in data)) return
+  const sandbox = data.sandbox
+  if (sandbox == null || sandbox === false) return
+  if (typeof sandbox !== 'object' || Array.isArray(sandbox)) {
+    return { required: true, field }
+  }
+  if (!('enabled' in sandbox) || sandbox.enabled == null || sandbox.enabled === false) return
+  return { required: !('failIfUnavailable' in sandbox && sandbox.failIfUnavailable === false), field }
+}
+
+export function getRejectedSandboxSettings(
+  path = getFlagSettingsPath(),
+  inline = getFlagSettingsInline(),
+): ParsedSettings['rejectedSandbox'] {
+  const file = path ? parseSettingsFile(path).rejectedSandbox : undefined
+  if (!inline || file?.required) return file
+  const result = SettingsSchema().safeParse(inline)
+  if (result.success) return file
+  return rejectedSandbox(inline, result.error.issues[0]?.path.join('.') || 'sandbox') ?? file
+}
+
 function parseSettingsFileUncached(
   path: string,
   source?: 'policySettings',
   emptyFallback?: SettingsJson | null,
-): {
-  settings: SettingsJson | null
-  errors: ValidationError[]
-} {
+): ParsedSettings {
   try {
     const { resolvedPath } = safeResolvePath(getFsImplementation(), path)
     const content = readFileSync(resolvedPath, MAX_SETTINGS_FILE_BYTES)
@@ -231,7 +250,11 @@ function parseSettingsFileUncached(
     if (!result.success) {
       const errors = formatZodError(result.error, path)
       for (const error of errors) error.fileRejected = true
-      return { settings: null, errors: [...warnings, ...errors] }
+      return {
+        settings: null,
+        errors: [...warnings, ...errors],
+        rejectedSandbox: rejectedSandbox(data, errors[0]?.path || 'sandbox'),
+      }
     }
 
     return { settings: result.data, errors: warnings }

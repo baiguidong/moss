@@ -154,6 +154,7 @@ import {
 } from 'src/constants/outputStyles.js'
 import { TEAMMATE_MESSAGE_TAG, TICK_TAG } from 'src/constants/xml.js'
 import {
+  getRejectedSandboxSettings,
   getSettings_DEPRECATED,
   getSettingsWithSources,
 } from 'src/utils/settings/settings.js'
@@ -603,6 +604,17 @@ export async function runHeadless(
   // structuredIO.write below.
   if (options.outputFormat === 'stream-json') {
     installStreamJsonStdoutGuard()
+  }
+
+  const rejected = getRejectedSandboxSettings()
+  if (rejected) {
+    const reason = `Settings from --settings or the SDK failed validation at ${rejected.field}. The requested sandbox settings were not applied.`
+    if (rejected.required) {
+      emitLoadError(`Sandbox required but unavailable. ${reason} Fix the settings and start again.`, options.outputFormat)
+      gracefulShutdownSync(1)
+      return
+    }
+    process.stderr.write(`Warning: ${reason}\n`)
   }
 
   // #34044: if user explicitly set sandbox.enabled=true but deps are missing,

@@ -70,9 +70,10 @@ export function setCachedSettingsForSource(
  * loadSettingsFromDisk call parseSettingsFile on the same paths during
  * startup — this dedupes the disk read + zod parse.
  */
-type ParsedSettings = {
+export type ParsedSettings = {
   settings: SettingsJson | null
   errors: ValidationError[]
+  rejectedSandbox?: { required: boolean; field: string }
 }
 
 export function getCachedParsedFile(path: string): ParsedSettings | undefined {

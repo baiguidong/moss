@@ -1,5 +1,31 @@
 import { expect, test } from 'bun:test'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { getRejectedSandboxSettings, parseSettingsFile } from './settings.js'
 import { formatPrintSettingsErrors } from './printSettingsErrors.js'
+
+test('a rejected settings file retains explicit sandbox intent across cached reads', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-sandbox-settings-'))
+  try {
+    const file = join(dir, 'settings.json')
+    await writeFile(file, JSON.stringify({ sandbox: { enabled: true }, permissions: { allow: 2 } }))
+    expect(parseSettingsFile(file).settings).toBeNull()
+    expect(getRejectedSandboxSettings(file, null)).toEqual({ required: true, field: 'permissions.allow' })
+    const inline = (sandbox: unknown) =>
+      getRejectedSandboxSettings(undefined, { sandbox, permissions: { allow: 2 } })
+    expect(inline({ enabled: true, failIfUnavailable: false })?.required).toBe(false)
+    expect(inline({ enabled: true, failIfUnavailable: 'false' })?.required).toBe(true)
+    expect(inline({ enabled: 'true' })?.required).toBe(true)
+    expect(inline({ enabled: false })).toBeUndefined()
+    expect(inline({ enabled: null })).toBeUndefined()
+    expect(inline({})).toBeUndefined()
+    expect(inline([])?.required).toBe(true)
+    expect(getRejectedSandboxSettings(undefined, { sandbox: { enabled: true } })).toBeUndefined()
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test('print mode distinguishes skipped entries from rejected files', () => {
   const issue = { file: 'a.json', path: 'permissions.allow', message: 'Skipped entry' }
