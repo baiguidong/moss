@@ -1,0 +1,5992 @@
+{
+  "rea": {
+    "agentsNew254": {
+      "evidence_id": "ev_00a270b51dd289782ef3bd481d00c8060a16163a5f3b9f969d12e06c9f4b3b47",
+      "exit": 0,
+      "results": [
+        {
+          "key": "plain",
+          "events": [
+            {
+              "mentions": [
+                "aa254",
+                "bb254",
+                "cc254",
+                "dd254",
+                "ee254",
+                "ff254.x",
+                "gg254",
+                "hh254",
+                "ii254"
+              ],
+              "agent": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    },
+    "agentsOld254": {
+      "evidence_id": "ev_2e76847f451326160a108c7735f4a42c73c27816749164d14d16102ccc1cf0b0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "plain",
+          "events": [
+            {
+              "mentions": [
+                "aa254",
+                "cc254",
+                "ii254"
+              ],
+              "agent": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    },
+    "agentsUp254": {
+      "evidence_id": "ev_1e495e87344c92f667c3fab263178fb01b6acb368e9e1cdc463e48d913067091",
+      "exit": 0,
+      "results": [
+        {
+          "key": "plain",
+          "events": [
+            {
+              "mentions": [
+                "aa254",
+                "bb254",
+                "cc254",
+                "dd254",
+                "ee254",
+                "ff254.x",
+                "gg254",
+                "hh254",
+                "ii254"
+              ],
+              "agent": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                "aa254",
+                "bb254",
+                "cc254",
+                "dd254",
+                "ee254",
+                "ff254.x",
+                "gg254",
+                "hh254",
+                "ii254"
+              ],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    },
+    "copyNew254": {
+      "evidence_id": "ev_04e6ea3a8c00771b5d8a57ec17384a583f049415eb9ca0d8832afc85013c69c2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "default",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "入门.txt",
+            "config/本地.txt",
+            "资源/目录.txt",
+            "plain.txt",
+            "test file.txt"
+          ]
+        },
+        {
+          "key": "unquoted",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "入门.txt",
+            "config/本地.txt",
+            "资源/目录.txt",
+            "plain.txt",
+            "test file.txt"
+          ]
+        }
+      ]
+    },
+    "copyOld254": {
+      "evidence_id": "ev_e0a2b39b851bff7fa5b5aa05523fa294a43d2032a92b7fd591fed5c715198395",
+      "exit": 0,
+      "results": [
+        {
+          "key": "default",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "plain.txt",
+            "test file.txt"
+          ]
+        },
+        {
+          "key": "unquoted",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "入门.txt",
+            "config/本地.txt",
+            "资源/目录.txt",
+            "plain.txt",
+            "test file.txt"
+          ]
+        }
+      ]
+    },
+    "copyUp254": {
+      "evidence_id": "ev_a6ca94635cfc1a057d7a1befd44f0f82c988e9b82ba52a8788d53423d5c51524",
+      "exit": 0,
+      "results": [
+        {
+          "key": "default",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at “<tmp>/cwd/.claude/worktrees/fixture254” on branch “worktree-fixture254”. The session is now working in the worktree. Use ExitWorktree"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "入门.txt",
+            "config/本地.txt",
+            "资源/目录.txt",
+            "plain.txt",
+            "test file.txt"
+          ]
+        },
+        {
+          "key": "unquoted",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                [
+                  false,
+                  "\"Created worktree at “<tmp>/cwd/.claude/worktrees/fixture254” on branch “worktree-fixture254”. The session is now working in the worktree. Use ExitWorktree"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "distinct": true,
+          "copied": [
+            "入门.txt",
+            "config/本地.txt",
+            "资源/目录.txt",
+            "plain.txt",
+            "test file.txt"
+          ]
+        }
+      ]
+    },
+    "debugNew254": {
+      "evidence_id": "ev_518b04f08b6de6816821b5496360169df412f82b1a6a4425fcd058dc3c666df0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "separated",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        }
+      ]
+    },
+    "debugOld254": {
+      "evidence_id": "ev_5e6f648cbc88228c54aa4a2e6d8404d7b58b0d1a4b710be3bb8df2996d7196d6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": false,
+            "literal": true
+          }
+        },
+        {
+          "key": "separated",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": false,
+            "literal": true
+          }
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        }
+      ]
+    },
+    "debugUp254": {
+      "evidence_id": "ev_fbc020b6605d65a6f2f38c3d8c10087b6200eda009facde8afbff7be7a8db837",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "separated",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "home": true,
+            "literal": false
+          }
+        }
+      ]
+    },
+    "edgeNew254": {
+      "evidence_id": "ev_5637d8babc3e2823c1c24ecb8f40d2626b3bd63fc217c4118d27ea9cf047fe4b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Enchanting esctointerrupt高强度/effort Bash(sort -onew.txtexample.txt) Running Enchanting esctointerrupt高强度/effort Enchanting (No output)Enchanting "
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "START221 Envisioning esctointerrupt高强度/effort Bash(find rules-nameone.txt-delete) Running Envisioning esctointerrupt高强度/effort (No output)Envisioning "
+        },
+        {
+          "key": "sortshort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Hatching esctointerrupt高强度/effort Bash(sort -onew.txtexample.txt) Running Hatching esctointerrupt高强度/effort Hatching (No output)Hatching "
+        },
+        {
+          "key": "sortlong",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Ebbing esctointerrupt高强度/effort Bash(sort--output=new.txtexample.txt) Running Ebbing esctointerrupt高强度/effort Ebbing (No output)Ebbing "
+        },
+        {
+          "key": "fexec",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Skedaddling esctointerrupt高强度/effort Searching for1pattern(ctrl+o to expand) Skedaddling esctointerrupt高强度/effort Skedaddling Skedaddling Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "std",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Percolating esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt 2>&1 Percolating esctointerrupt高强度/effort Percolating Percolating Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "errfile",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Swirling esctointerrupt高强度/effort Bash(cat example.txt2>new.txt) Running Swirling esctointerrupt高强度/effort Swirling HELLO rules/one.txtSwirling "
+        }
+      ]
+    },
+    "edgeOld254": {
+      "evidence_id": "ev_08be7547d387c62198a36b0136d33c966b56d0583bb6d9c7a5fc195812c65c5e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Topsy-turvying esctointerrupt高强度/effort Reading 1 file (ctrl+o to expand) $ sort -o new.txt example.txt Topsy-turvying esctointerrupt高强度/effort Topsy-turvying Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "START221 Choreographing esctointerrupt高强度/effort Searching for 1 pattern(ctrl+o to expand) Choreographing esctointerrupt高强度/effort Choreographing Choreographing Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "sortshort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Booping esctointerrupt高强度/effort Reading 1file(ctrl+o to expand) $ sort -onew.txt example.txt Booping esctointerrupt高强度/effort Booping Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "sortlong",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Transmuting esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ sort --output=new.txt example.txt Transmuting esctointerrupt高强度/effort Transmuting Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "fexec",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Brewing esctointerrupt高强度/effort Searchingfor1pattern(ctrl+o to expand) Brewing esctointerrupt高强度/effort Brewing Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "std",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Canoodling esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt 2>&1 Canoodling esctointerrupt高强度/effort Canoodling Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "errfile",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Working esctointerrupt高强度/effort Reading 1file(ctrl+o to expand) $ cat example.txt 2>new.txt Working esctointerrupt高强度/effort Working Read 1 file (ctrl+o to expand) "
+        }
+      ]
+    },
+    "edgeUp254": {
+      "evidence_id": "ev_5344e3eb6b9eec77617376119d3618523531826280fee85d94fb9c5438562938",
+      "exit": 0,
+      "results": [
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Noodling medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsRunningsort-onew.txtexample.txt $ sort -o new.txt example.txtNoodling Ran 1 shell command "
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "START221 Shimmying medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsRunningfindrules-nameone.txt-delete $ find rules -name one.txt -deleteShimmying Ran 1 shell command "
+        },
+        {
+          "key": "sortshort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Hatching medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsRunningsort-onew.txtexample.txt $ sort -onew.txt example.txtHatching Ran 1 shell command "
+        },
+        {
+          "key": "sortlong",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Bloviating medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agents Running1shellcommand $ sort --output=new.txt example.txtBloviatingsort --output=new.txtexample.txtBloviating(0s 2 tokens) Ran 1 shell command "
+        },
+        {
+          "key": "fexec",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Deliberating medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsRunningfindrules-nameone.txt-exececho{}\\;Deliberating(0s 2 tokens) Searched for 1 pattern "
+        },
+        {
+          "key": "std",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Orbiting medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsReadingexample.txt $ cat example.txt 2>&1Orbiting(0s 2 tokens) Read 1 file "
+        },
+        {
+          "key": "errfile",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Infusing medium /effort manual mode on ? for shortcuts for agentsesc to interrupt for agentsRunningcatexample.txt2>new.txt $ cat example.txt 2>new.txtInfusing Ran 1 shell command "
+        }
+      ]
+    },
+    "importsFixedNew254": {
+      "evidence_id": "ev_8897d4c54f0ae9b3bc4f6c041c801a91a4ae264a0805f8df0288de8982fa334f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dot",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "semi",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "question",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "paren",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chinese",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "importsFixedOld254": {
+      "evidence_id": "ev_f776b4ff0b2449b9635de8d4f23d4129fc5574c612d633bd7f2665d2f0cbdb2e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dot",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "semi",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "question",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "paren",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chinese",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "importsOld254": {
+      "evidence_id": "ev_c55ac6743516757271d1031c9d12de386e1901e6998d672588d6d6db97bbddf1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dot",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "semi",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "question",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "paren",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chinese",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "root": false,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "importsUp254": {
+      "evidence_id": "ev_6457a644ef165adda4d518402c28a7ad7c1efc96f8105633de830da8a63ca77f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dot",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "semi",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "question",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "paren",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chinese",
+          "events": [
+            {
+              "root": true,
+              "included": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "root": true,
+              "included": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "latestNew254": {
+      "evidence_id": "ev_bd71fd26c831aad888c44ebd978ed1cf4eb22cd691eb70b3ef384cbead377207",
+      "exit": 0,
+      "results": [
+        {
+          "key": "file",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": null,
+            "file": true,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "link",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "filedefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": null,
+            "file": true,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "linkdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/logs/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missingdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/logs/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        }
+      ]
+    },
+    "latestOld254": {
+      "evidence_id": "ev_8308441f51c20c0ce05c95b9273c14ac1f8d5f281c00b76683edc1b4e35b7b08",
+      "exit": 0,
+      "results": [
+        {
+          "key": "file",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "link",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "filedefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/logs/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "linkdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/logs/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missingdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/logs/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        }
+      ]
+    },
+    "latestUp254": {
+      "evidence_id": "ev_df0f02c6e51e459ced8145704e0100634df29325b394a3f6af6e734a38750927",
+      "exit": 0,
+      "results": [
+        {
+          "key": "file",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": null,
+            "file": true,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "link",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/home/flag.json",
+            "file": false,
+            "files": [
+              "flag.json",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "filedefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": null,
+            "file": true,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "linkdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        },
+        {
+          "key": "missingdefault",
+          "events": [
+            {
+              "read": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "link": "<tmp>/config/debug/<id>.txt",
+            "file": false,
+            "files": [
+              "<id>.txt",
+              "latest"
+            ]
+          }
+        }
+      ]
+    },
+    "markNew254": {
+      "evidence_id": "ev_c34d21d481e25638164f70bf67eb95962cee9e450fbdcf0c4226dcd515326bc9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "punct",
+          "events": [
+            {
+              "root": true,
+              "included": [
+                "md.",
+                "md,",
+                "md:",
+                "md;",
+                "md!",
+                "md?",
+                "md)",
+                "md]",
+                "md}",
+                "md..",
+                "md...,",
+                "md/",
+                "md...!!!!",
+                "md",
+                "md#heading."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ext",
+          "events": [
+            {
+              "root": true,
+              "included": [
+                "md,",
+                "MD,"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "markOld254": {
+      "evidence_id": "ev_f01da2d3678171de0128d285597029fe574ff103dfb18f812b9680f0e8e057a1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "punct",
+          "events": [
+            {
+              "root": true,
+              "included": [
+                "md/",
+                "md",
+                "md#heading."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ext",
+          "events": [
+            {
+              "root": true,
+              "included": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "markUp254": {
+      "evidence_id": "ev_edef91af8548a1492203feac17111019f07bd25f4b3380425df7655b26351040",
+      "exit": 0,
+      "results": [
+        {
+          "key": "punct",
+          "events": [
+            {
+              "root": true,
+              "included": [
+                "md.",
+                "md,",
+                "md:",
+                "md;",
+                "md!",
+                "md?",
+                "md)",
+                "md]",
+                "md}",
+                "md..",
+                "md...,",
+                "md/",
+                "md...!!!!",
+                "md",
+                "md#heading."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ext",
+          "events": [
+            {
+              "root": true,
+              "included": [
+                "md,",
+                "MD,"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mentionOld254": {
+      "evidence_id": "ev_fcf5ded7ed8c449aa783e5dbeef108a86c5c3f28be6c1c6c3f7e969e32c04e36",
+      "exit": 0,
+      "results": [
+        {
+          "key": "plain",
+          "events": [
+            {
+              "mentions": [
+                "<system-reminder>\nThe user has expressed a desire to invoke the agent \"aa254\". Please invoke the agent appropriately, passing in the required context to it. \n</system-reminder>",
+                "<system-reminder>\nThe user has expressed a desire to invoke the agent \"cc254\". Please invoke the agent appropriately, passing in the required context to it. \n</system-reminder>",
+                "<system-reminder>\nThe user has expressed a desire to invoke the agent \"ii254\". Please invoke the agent appropriately, passing in the required context to it. \n</system-reminder>"
+              ],
+              "agent": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    },
+    "mentionUp254": {
+      "evidence_id": "ev_c3b5130b774bafed3bc8a0b876d2dc9eb6ea90ab447925c92ed05eb605d5cab4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "plain",
+          "events": [
+            {
+              "mentions": [
+                "The user has expressed a desire to invoke the agent \"aa254\". Please invoke the agent appropriately, passing in the required context to it. \n\nThe user has expressed a desire to invo"
+              ],
+              "agent": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                "aa254",
+                "bb254",
+                "cc254",
+                "dd254",
+                "ee254",
+                "ff254.x",
+                "gg254",
+                "hh254",
+                "ii254"
+              ],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    },
+    "rulesOld254": {
+      "evidence_id": "ev_3a7bb57fed56c9b6b13e815b6775cab367c049f2b0738fd5b10f0c3315903406",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "cycle",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rulesUp254": {
+      "evidence_id": "ev_cde55df1553a55d78ba9587ff07b1562c276644f3aaa80ae616de426f0eabc46",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "cycle",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "prior": true,
+              "after": true,
+              "denied": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "screenNew254": {
+      "evidence_id": "ev_59a792155105bacd7763c3b7e843f58210b42f97e13f79824c71663afb7599a9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Wandering esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt Wandering esctointerrupt高强度/effort Wandering Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "redirect",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Incubating esctointerrupt高强度/effort Bash(cat example.txt>new.txt) Running Incubating esctointerrupt高强度/effort Incubating (No output)Incubating "
+        },
+        {
+          "key": "append",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Crafting esctointerrupt高强度/effort Bash(cat example.txt>>new.txt) Running Crafting esctointerrupt高强度/effort Crafting (No output)Crafting "
+        },
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Galloping esctointerrupt高强度/effort Bash(sort -onew.txtexample.txt) Running Galloping esctointerrupt高强度/effort (No output)Galloping "
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "START221 Bootstrapping esctointerrupt高强度/effort Bash(find rules-nameone.txt-delete) Running Bootstrapping esctointerrupt高强度/effort (No output)Bootstrapping "
+        },
+        {
+          "key": "search",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Befuddling esctointerrupt高强度/effort Searching for1pattern(ctrl+o to expand) Befuddling esctointerrupt高强度/effort Befuddling Befuddling Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Twisting esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt > /dev/null Twisting esctointerrupt高强度/effort Twisting Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "err",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Flibbertigibbeting esctointerrupt高强度/effort Reading 1 file (ctrl+o to expand) $ cat example.txt 2>/dev/null Flibbertigibbeting esctointerrupt高强度/effort Flibbertigibbeting Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "sortread",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Working esctointerrupt高强度/effort Reading 1file(ctrl+o to expand) $ sort example.txt Working esctointerrupt高强度/effort Working Read 1 file (ctrl+o to expand) "
+        }
+      ]
+    },
+    "screenOld254": {
+      "evidence_id": "ev_df531f5928d10aff3b82f8cd88f8dcd3080af74ae06b615305191f5a04595ce6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Moonwalking esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt Moonwalking esctointerrupt高强度/effort Moonwalking Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "redirect",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Working esctointerrupt高强度/effort Reading 1file(ctrl+o to expand) $ cat example.txt > new.txt Working esctointerrupt高强度/effort Working Working Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "append",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Processing esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt >> new.txt Processing esctointerrupt高强度/effort Processing Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Enchanting esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ sort -o new.txt example.txt Enchanting esctointerrupt高强度/effort Enchanting Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "START221 Brewing esctointerrupt高强度/effort Searchingfor1pattern(ctrl+o to expand) Brewing esctointerrupt高强度/effort Brewing Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "search",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Roosting esctointerrupt高强度/effort Searching for1pattern(ctrl+o to expand) Roosting esctointerrupt高强度/effort Roosting Searched for 1 pattern (ctrl+o to expand) "
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Fermenting esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt > /dev/null Fermenting esctointerrupt高强度/effort Fermenting Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "err",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Cogitating esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt 2>/dev/null Cogitating esctointerrupt高强度/effort Cogitating Read 1 file (ctrl+o to expand) "
+        },
+        {
+          "key": "sortread",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Unfurling esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ sort example.txt Unfurling esctointerrupt高强度/effort Unfurling Read 1 file (ctrl+o to expand) "
+        }
+      ]
+    },
+    "screenUp254": {
+      "evidence_id": "ev_4c2aeb03dcbe114861624dfdd38f3e752a380214ab6e8d05b001ef1a2e99c185",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Tinkering medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsReadingexample.txt $ cat example.txtTinkering Read 1 file "
+        },
+        {
+          "key": "redirect",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Thinking medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningcatexample.txt>new.txt $ cat example.txt > new.txtThinking (0s 2 tokens) Ran 1 shell command "
+        },
+        {
+          "key": "append",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "START221 Transfiguring medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningcatexample.txt>>new.txt $ cat example.txt >> new.txtTransfiguring(0s 2 tokens) Ran 1 shell command "
+        },
+        {
+          "key": "sort",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Onioning medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningsort-onew.txtexample.txt $ sort -o new.txt example.txtAuto mode can't check actions in this sessionAutomode'ssafetycheckrunsontheserver.Yourrequestsgothrough127.0.0.1:60623,andthecheckisn'tgettingthrough.Youcanstayinautomodeandapproveeachactionthatneedsthecheckyourself.Oryoucanleaveforaccepteditsmode,whichhasnosafetycheck,andau"
+        },
+        {
+          "key": "del",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Frolicking medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningfindrules-nameone.txt-delete $ find rules -name one.txt -deleteAuto mode can't check actions in this sessionAutomode'ssafetycheckrunsontheserver.Yourrequestsgothrough127.0.0.1:60640,andthecheckisn'tgettingthrough.Youcanstayinautomodeandapproveeachactionthatneedsthecheckyourself.Oryoucanleaveforaccepteditsmode,whichhasnosafety"
+        },
+        {
+          "key": "search",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Composing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningfindrules-nameone.txtComposing (0s 2 tokens) Searched for 1 pattern "
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Topsy-turvying medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningcatexample.txt>/dev/null $ cat example.txt > /dev/nullTopsy-turvying (0s 2 tokens) Read 1 file "
+        },
+        {
+          "key": "err",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Deliberating medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsReadingexample.txt $ cat example.txt 2>/dev/nullDeliberating(0s 2 tokens) Read 1 file "
+        },
+        {
+          "key": "sortread",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Puzzling medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningsortexample.txt $ sort example.txtPuzzling(0s 2 tokens) Read 1 file "
+        }
+      ]
+    },
+    "summOld254": {
+      "evidence_id": "ev_d6df3cb3c42415c273ee7830add201def4d4a624d86d3f5633f3cfe729b4fbc1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "强度/effort START221 Hatching esctointerrupt高强度/effort Reading 1 file(ctrl+o to expand) $ cat example.txt Hatching esctointerrupt高强度/effort Hatching Read 1 file (ctrl+o to expand) DONE221 ? for shortcuts 高强度 /effort [<u Resume this session with: claude --resume <id> Total cost: $0.0016 Total duration (API): 0s Total duration (wall): 2s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) claude-sonnet-4-6: 300 input, 36 output, 0 cache read, 0 cache write ($0.0014) "
+        },
+        {
+          "key": "redirect",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "强度/effort START221 Photosynthesizing esctointerrupt高强度/effort Reading 1 file (ctrl+o to expand) $ cat example.txt > new.txt Photosynthesizing esctointerrupt高强度/effort Photosynthesizing Read 1 file (ctrl+o to expand) DONE221 ? for shortcuts 高强度 /effort [<u Resume this session with: claude --resume <id> Total cost: $0.0016 Total duration (API): 0s Total duration (wall): 2s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) claude-sonnet-4-6: 300 input, 36 output, 0 cache read, 0 cache write ($0.0014) "
+        }
+      ]
+    },
+    "summUp254": {
+      "evidence_id": "ev_926da8986deabeb3c943d0c318b3c4b10d296f4853767d9fb2a309bf174c1891",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ion-modes START221 Crunching medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agents Readingexample.txt $ cat example.txtCrunching~~(0s 2 tokens) Read 1 file DONE221Baked for 0s done 7:37 AM for agents [<u[<u(B78 Resume this session with: claude --allowedTools Bash --model sonnet --tools Bash --resume <id> "
+        },
+        {
+          "key": "redirect",
+          "events": [
+            {
+              "step": 1,
+              "errors": []
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": true,
+            "deleted": false
+          },
+          "screen": "ion-modes START221 Orbiting medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsRunningcatexample.txt>new.txt $ cat example.txt > new.txtOrbiting Ran 1 shell command DONE221Sauted for 0s done 7:37 AM for agents ~~ [<u[<u(B78 Resume this session with: claude --allowedTools Bash --model sonnet --tools Bash --resume <id> "
+        }
+      ]
+    },
+    "tildeNew254": {
+      "evidence_id": "ev_fb9dfb67f3c25f3efec6f0dd58167df49ec89e11f48f24ec62cff408b22ae45f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "separated",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "tildeOld254": {
+      "evidence_id": "ev_85727bd3e7e13a8c50313f35449271e25d8b1235d9b1e628f33c7250f9ba7d10",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Error: Settings file not found: ~/flag.json\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "separated",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Error: Settings file not found: ~/flag.json\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "tildeUp254": {
+      "evidence_id": "ev_b6b4ecdd9d5e6a9d7b582e9d7ba610b81362d15a0be5917195a320b7484cc050",
+      "exit": 0,
+      "results": [
+        {
+          "key": "equal",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": []
+            }
+          ]
+        },
+        {
+          "key": "separated",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": []
+            }
+          ]
+        },
+        {
+          "key": "absequal",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": []
+            }
+          ]
+        },
+        {
+          "key": "abssep",
+          "events": [
+            {
+              "read": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "254a": [
+      {
+        "key": "read",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"sample\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "written": false,
+          "deleted": false
+        },
+        "screen": " @note.txt\nBashcat example.txt\nsample\n204ms\n\n"
+      },
+      {
+        "key": "redirect",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "written": true,
+          "deleted": false
+        },
+        "screen": " @note.txt\nBashcat example.txt > new.txt\n7 行输出\n186ms\n\n"
+      },
+      {
+        "key": "sort",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "written": true,
+          "deleted": false
+        },
+        "screen": " @note.txt\nBashsort -o new.txt example.txt\n7 行输出\n193ms\n\n"
+      },
+      {
+        "key": "del",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "written": false,
+          "deleted": true
+        },
+        "screen": " @note.txt\nBashfind rules -name one.txt -delete\n7 行输出\n189ms\n\n"
+      }
+    ],
+    "254b": [
+      {
+        "key": "default",
+        "events": [
+          {
+            "step": 1,
+            "errors": []
+          },
+          {
+            "step": 2,
+            "errors": [
+              [
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "distinct": true,
+        "copied": [
+          "入门.txt",
+          "config/本地.txt",
+          "资源/目录.txt",
+          "plain.txt",
+          "test file.txt"
+        ]
+      },
+      {
+        "key": "unquoted",
+        "events": [
+          {
+            "step": 1,
+            "errors": []
+          },
+          {
+            "step": 2,
+            "errors": [
+              [
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/fixture254 on branch worktree-fixture254. The session is now working in the worktree. Use ExitWorktree to le"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "distinct": true,
+        "copied": [
+          "入门.txt",
+          "config/本地.txt",
+          "资源/目录.txt",
+          "plain.txt",
+          "test file.txt"
+        ]
+      }
+    ],
+    "254e": [
+      {
+        "key": "punct",
+        "events": [
+          {
+            "root": true,
+            "included": [
+              "md.",
+              "md,",
+              "md:",
+              "md;",
+              "md!",
+              "md?",
+              "md)",
+              "md]",
+              "md}",
+              "md..",
+              "md...,",
+              "md/",
+              "md...!!!!",
+              "md",
+              "md#heading."
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "ext",
+        "events": [
+          {
+            "root": true,
+            "included": [
+              "md,",
+              "MD,"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ],
+    "254f": [
+      {
+        "key": "plain",
+        "events": [
+          {
+            "mentions": [
+              "aa254",
+              "bb254",
+              "cc254",
+              "dd254",
+              "ee254",
+              "ff254.x",
+              "gg254",
+              "hh254",
+              "ii254"
+            ],
+            "agent": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
