@@ -1,6 +1,21 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('file writes and deletes do not collapse into read or search summaries', async () => {
+  const { isSearchOrReadBashCommand: classify } = await import('./BashTool.js')
+  for (const command of [
+    'cat a > b', 'cat a >> b', 'cat a 2>errors', 'ls > files',
+    'sort -o b a', 'sort -ob a', 'sort --output=b a', 'sort --output b a',
+    'find . -name a -delete', 'cat a | sort -o b', 'find . | grep a > b',
+  ]) {
+    expect(classify(command)).toEqual({ isRead: false, isSearch: false, isList: false })
+  }
+  for (const command of ['cat a', 'cat a 2>&1', 'cat a 2>/dev/null', 'cat a > /dev/null', 'sort a', 'sort -- -old']) {
+    expect(classify(command).isRead).toBe(true)
+  }
+  expect(classify('find . -name a').isSearch).toBe(true)
+})
+
 test('sleep with arguments stays in the foreground only when it leads the command', async () => {
   const { isAutobackgroundingAllowed } = await import('./BashTool.js')
   for (const command of ['sleep 3', 'sleep 3 && echo done', '  sleep\t2']) {

@@ -114,22 +114,31 @@ export function isSearchOrReadBashCommand(command: string): {
   let hasRead = false;
   let hasList = false;
   let hasNonNeutralCommand = false;
-  let skipNextAsRedirectTarget = false;
-  for (const part of partsWithOperators) {
-    if (skipNextAsRedirectTarget) {
-      skipNextAsRedirectTarget = false;
-      continue;
-    }
+  const notCollapsible = { isSearch: false, isRead: false, isList: false };
+  for (let index = 0; index < partsWithOperators.length; index++) {
+    const part = partsWithOperators[index]!;
     if (part === '>' || part === '>>' || part === '>&') {
-      skipNextAsRedirectTarget = true;
+      const target = partsWithOperators[++index];
+      if (target !== '/dev/null' && !(part === '>&' && target && /^\d+$/.test(target))) {
+        return notCollapsible;
+      }
       continue;
     }
     if (part === '||' || part === '&&' || part === '|' || part === ';') {
       continue;
     }
-    const baseCommand = part.trim().split(/\s+/)[0];
+    const [baseCommand, ...args] = part.trim().split(/\s+/);
     if (!baseCommand) {
       continue;
+    }
+    if (baseCommand === 'find' && args.includes('-delete')) return notCollapsible;
+    if (baseCommand === 'sort') {
+      for (const arg of args) {
+        if (arg === '--') break;
+        if (arg.startsWith('-o') || arg === '--output' || arg.startsWith('--output=')) {
+          return notCollapsible;
+        }
+      }
     }
     if (BASH_SEMANTIC_NEUTRAL_COMMANDS.has(baseCommand)) {
       continue;
