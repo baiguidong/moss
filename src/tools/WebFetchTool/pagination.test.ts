@@ -242,6 +242,14 @@ test('offsets address converted HTML text using the original URL cache key', asy
   expect('fromCache' in cached && cached.fromCache).toBe(true)
 })
 
+test('keeps connection failures from all addresses when Axios wraps an empty aggregate', async () => {
+  const failures = [new Error('connect ECONNREFUSED ::1'), new Error('connect ECONNREFUSED 127.0.0.1')]
+  const error = new Error('', { cause: new AggregateError(failures) })
+  axios.defaults.adapter = async () => { throw error }
+  await expect(getURLMarkdownContent(input.url, new AbortController()))
+    .rejects.toThrow('connect ECONNREFUSED ::1; connect ECONNREFUSED 127.0.0.1')
+})
+
 test('HTML conversion accepts mixed-case MIME types without rewriting the header', async () => {
   const contentType = 'Text/Html; Charset=UTF-8'
   axios.defaults.adapter = async config => ({

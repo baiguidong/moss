@@ -356,6 +356,16 @@ async function fetchFollowingRedirects(
       throw new EgressBlockedError(hostname)
     }
 
+    // Axios can wrap Node's multi-address connection failure with an empty message.
+    if (error instanceof Error && !error.message) {
+      const aggregate = error instanceof AggregateError ? error : error.cause
+      if (aggregate instanceof AggregateError) {
+        error.message = aggregate.errors
+          .filter((entry): entry is Error => entry instanceof Error && !!entry.message)
+          .map(entry => entry.message)
+          .join('; ')
+      }
+    }
     throw error
   }
 }
