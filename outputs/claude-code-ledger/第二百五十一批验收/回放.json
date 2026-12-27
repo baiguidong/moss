@@ -1,0 +1,4709 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "a05c55dde",
+    "100e7a610",
+    "09fcbc7be"
+  ],
+  "desktopBash": [
+    {
+      "key": "limit1",
+      "events": [
+        {
+          "step": 1,
+          "receipts": []
+        },
+        {
+          "step": 2,
+          "receipts": [
+            [
+              "toolu221_0",
+              false,
+              "\"(Bash completed with no output)\""
+            ],
+            [
+              "toolu221_2",
+              false,
+              "\"(Bash completed with no output)\""
+            ],
+            [
+              "toolu221_1",
+              false,
+              "\"<tmp>/cwd\""
+            ],
+            [
+              "toolu221_3",
+              false,
+              "\"<tmp>/cwd\""
+            ]
+          ]
+        },
+        {
+          "step": 3,
+          "receipts": [
+            [
+              "toolu221_0",
+              false,
+              "\"(Bash completed with no output)\""
+            ],
+            [
+              "toolu221_1",
+              false,
+              "\"<tmp>/cwd\""
+            ],
+            [
+              "toolu221_2",
+              false,
+              "\"(Bash completed with no output)\""
+            ],
+            [
+              "toolu221_3",
+              false,
+              "\"<tmp>/cwd\""
+            ],
+            [
+              "toolu221_later",
+              false,
+              "\"<tmp>/cwd/rules\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "desktopPoll": [
+    {
+      "key": "normal",
+      "events": [
+        {
+          "step": 1,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 2,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 3,
+          "available": true,
+          "received": true
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "active": true
+        },
+        {
+          "read": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "key": "read",
+      "events": [
+        {
+          "step": 1,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 2,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 3,
+          "available": true,
+          "received": true
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "active": true
+        },
+        {
+          "read": false,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "mailUp251": {
+    "evidence_id": "ev_84648d28be268ece0633d5b1cf18af94b90bea3d25065adc5beec7d14ee78118",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "write",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox — nothing was sent. Try again, or message the lead.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox. If fixture is busy, it will not see this message until its current turn"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "mailOld251": {
+    "evidence_id": "ev_e5b08816f91864f266fc99880bc44bf535f3a77251707c8cf21090b124293a8a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "write",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox. No message was sent.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "mailNew251": {
+    "evidence_id": "ev_0de02d370a995b457ca489026877b6220bee89765272323437e807f2da923182",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "write",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox. No message was sent.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Failed to write to fixture's inbox. No message was sent.\\\"}\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "available": true,
+            "result": []
+          },
+          {
+            "available": true,
+            "result": [
+              [
+                null,
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Message sent to fixture's inbox\\\",\\\"routing\\\":{\\\"sender\\\":\\\"self\\\",\\\"target\\\":\\\"@fixture\\\",\\\"summary\\\":\\"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "ANSWER",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "added": true,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "inboxUp251": {
+    "evidence_id": "ev_70cfe9d135d1c085b88463a03c56e6891a87c422b13764d37038a5dbae037803",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "read",
+        "events": [
+          {
+            "inbox": 0
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "inbox": 0
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "inboxOld251": {
+    "evidence_id": "ev_417dbebc1ba04fe4cb8d6f0c19f66791802451744a0ebc4407c4a80cb37197b3",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "read",
+        "events": [
+          {
+            "inbox": 0
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "inbox": 0
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "pollUp251": {
+    "evidence_id": "ev_06b48caaaaad10e22676c3cebf37d5a801d91ab76ee3b36131440155dea23b97",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "inbox": 1,
+            "prompt": false,
+            "actions": 13
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 13
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "inbox": 1,
+            "prompt": false,
+            "actions": 13
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 13
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "inbox": 1,
+            "prompt": false,
+            "actions": 13
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 13
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 0,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "pollOld251": {
+    "evidence_id": "ev_ab12df4ef096127fb6f1680e856d2178b081b7e38165e298eeca443e410c8f63",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 2,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 3,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 4,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 5,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 2,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 3,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 4,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 5,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "pollNew251": {
+    "evidence_id": "ev_1e54ec8714204151c35e0fa5e3dcca22cf6ad96686bb9a55548b60c573dbc45c",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": true,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "read",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "inbox": 0,
+            "prompt": true,
+            "actions": 32
+          },
+          {
+            "inbox": 1,
+            "prompt": true,
+            "actions": 32
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": 129,
+            "signal": 0,
+            "answered": true,
+            "errors": 0
+          }
+        ],
+        "disk": [
+          {
+            "past": true,
+            "read": false,
+            "corrupt": false
+          }
+        ]
+      }
+    ]
+  },
+  "bashUp251": {
+    "evidence_id": "ev_fac97b9891eecb0e2be0d0ce1a2c6f64b7a8e063cde40d39502f34d90a353317",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "slow",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "two",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashOld251": {
+    "evidence_id": "ev_8d67afda2a5065472b67f02fb40dc33315d8cfcf688fc93139b793968bf65163",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "slow",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "two",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashNew251": {
+    "evidence_id": "ev_c31d95f7a8dc50aa5b2a4b176dd5041b1d0690fc554253fed2f2dc4b9c7184ed",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "slow",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "two",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"Shell cwd was reset to <tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashGapUp251": {
+    "evidence_id": "ev_3a2b2a4cdb03cc2699ecf85cbfbece69eba93c9c9aa234031150828cd2868115",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"HELLO\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"HELLO\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashGapOld251": {
+    "evidence_id": "ev_cf2afb27596a0bc532648425b58517d7a6e08bd17214cfe80329a5973bf6adac",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashOneUp251": {
+    "evidence_id": "ev_84b8902aeb68fbce2c17621a2ed185931010e7634e032d2f71158415a7698651",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashOneOld251": {
+    "evidence_id": "ev_d2ea9eae8e9d9602f0b14fde746e831c908be386bfbd9453c60622f86a240a80",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"HELLO\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"HELLO\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                true,
+                "\"Exit code 1\\n(eval):cd:1: no such file or directory: rules\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "bashOneNew251": {
+    "evidence_id": "ev_dd4f89bb4a4c24a3ab79a9e593ec85758d8f5df1adb3099fdc1c4811da415394",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "first",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                true,
+                "\"Exit code 1\\ncat: one.txt: No such file or directory\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "last",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      },
+      {
+        "key": "sibling",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_0",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ],
+              [
+                "toolu221_later",
+                false,
+                "\"<tmp>/cwd/rules\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "beforeExit": []
+      }
+    ]
+  },
+  "writeUp251": {
+    "evidence_id": "ev_c4aaa7c40735302873ca31bb8d62d92cea5a652c77062b583e8d9d1d54a67c8a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "deny",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                true,
+                "\"EACCES: permission denied, open '<tmp>/cwd/example.txt'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "priordeny",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\""
+              ],
+              [
+                "toolu221_write",
+                true,
+                "\"EACCES: permission denied, open '<tmp>/cwd/example.txt'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "priorok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\""
+              ],
+              [
+                "toolu221_write",
+                false,
+                "\"The file <tmp>/cwd/example.txt has been updated successfully. (file state is current in your context — no need to Read it back)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "NEW251",
+        "beforeExit": []
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                true,
+                "\"<tool_use_error><tmp>/cwd/rules is a directory, not a file. To create a file inside it, include the file name in file_path.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                false,
+                "\"The file <tmp>/cwd/example.txt has been updated successfully. (file state is current in your context — no need to Read it back)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "NEW251",
+        "beforeExit": []
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                false,
+                "\"File created successfully at: <tmp>/cwd/example.txt (file state is current in your context — no need to Read it back)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "NEW251",
+        "beforeExit": []
+      }
+    ]
+  },
+  "writeOld251": {
+    "evidence_id": "ev_ce8ef1ebe6cebeb46f7433421aa821c49b27a74723a0efd01c11dcd7af8e92f0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "deny",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "priordeny",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD "
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD "
+              ],
+              [
+                "toolu221_write",
+                true,
+                "\"EACCES: permission denied, open '<tmp>/cwd/example.txt'\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "priorok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD "
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_read",
+                false,
+                "\"1\\ta\\n2\\tHELLO\\n3\\tb\\n4\\tc\\n5\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD "
+              ],
+              [
+                "toolu221_write",
+                false,
+                "\"The file <tmp>/cwd/example.txt has been updated successfully.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "NEW251",
+        "beforeExit": []
+      },
+      {
+        "key": "dir",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                true,
+                "\"<tool_use_error><tmp>/cwd/rules is a directory, not a file. To create a file inside it, include the file name in file_path.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "ok",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                true,
+                "\"<tool_use_error>File has not been read yet. Read it first before writing to it.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "a\nHELLO\nb\nc\n",
+        "beforeExit": []
+      },
+      {
+        "key": "none",
+        "events": [
+          {
+            "phase": 0,
+            "result": []
+          },
+          {
+            "phase": 0,
+            "result": [
+              [
+                "toolu221_write",
+                false,
+                "\"File created successfully at: <tmp>/cwd/example.txt\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": "NEW251",
+        "beforeExit": []
+      }
+    ]
+  },
+  "desktop": [
+    {
+      "key": "write",
+      "events": [
+        {
+          "step": 1,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 2,
+          "available": true,
+          "received": false
+        },
+        {
+          "step": 3,
+          "available": true,
+          "received": false
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "active": true
+        },
+        {
+          "failure": true,
+          "past": true,
+          "added": false
+        }
+      ]
+    }
+  ]
+}
