@@ -75,6 +75,22 @@ const loadRules = (includeExternal: boolean) => processMdRules({
   includeExternal,
 })
 
+test('only strips sentence punctuation after Markdown include names', async () => {
+  const main = join(workspace, 'AGENTS.md')
+  for (const name of ['one.md', 'two notes.MD', 'three.txt', 'skip.md']) {
+    await writeFile(join(workspace, name), name)
+  }
+  await writeFile(main, [
+    'See @one.md, @./two\\ notes.MD). and @one.md.',
+    'Skip @three.txt, @skip.md。 @skip.md.bak and `@skip.md.`',
+  ].join('\n'))
+  expect((await project(main)).map(f => f.path)).toEqual([
+    main,
+    join(workspace, 'one.md'),
+    join(workspace, 'two notes.MD'),
+  ])
+})
+
 test('checks approved rule links, directory links and includes before opening a file', async () => {
   const linked = await link('rule.md', rules)
   await mkdir(join(outside, 'sub'))
@@ -85,7 +101,7 @@ test('checks approved rule links, directory links and includes before opening a 
   expect((await loadRules(false)).map(f => f.content)).toEqual(['local'])
   expect((await loadRules(true)).map(f => f.content).sort()).toEqual(['local', 'nested', 'rule.md'])
   const main = join(workspace, 'CLAUDE.md')
-  await writeFile(main, '@./piece.md')
+  await writeFile(main, '@./piece.md, @./piece.md')
   await link('piece.md')
   expect(await project(main)).toHaveLength(1)
   const approved = await processMemoryFile(main, 'Project', new Set(), true)

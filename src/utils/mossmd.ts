@@ -582,8 +582,8 @@ function extractIncludePathsFromTokens(
       }
       if (!path) continue
 
-      // Unescape the spaces in the path
-      path = path.replace(/\\ /g, ' ')
+      // Sentence punctuation belongs to the surrounding prose, not the .md file.
+      path = path.replace(/(\.md)[.,:;!?)\]}]+$/i, '$1').replace(/\\ /g, ' ')
 
       // Accept @path, @./path, @~/path, or @/path
       if (path) {
