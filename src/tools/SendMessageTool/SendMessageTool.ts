@@ -34,6 +34,7 @@ import {
   createShutdownApprovedMessage,
   createShutdownRejectedMessage,
   createShutdownRequestMessage,
+  teammateMessageSummary,
   writeToMailbox,
 } from '../../utils/teammateMailbox.js'
 import { resumeAgentBackground } from '../AgentTool/resumeAgent.js'
@@ -73,7 +74,7 @@ const inputSchema = lazySchema(() =>
       .string()
       .optional()
       .describe(
-        'A 5-10 word summary shown as a preview in the UI (required when message is a string)',
+        'A 5-10 word preview. Defaults to the first line of a text message.',
       ),
     message: z.union([
       z.string().describe('Plain text message content'),
@@ -572,6 +573,12 @@ export const SendMessageTool: Tool<InputSchema, SendMessageToolOutput> =
     backfillObservableInput(input) {
       if ('type' in input) return
       if (typeof input.to !== 'string') return
+      if (typeof input.message === 'string') {
+        input.summary = teammateMessageSummary(
+          input.message,
+          typeof input.summary === 'string' ? input.summary : undefined,
+        )
+      }
 
       if (input.to === '*') {
         input.type = 'broadcast'
@@ -619,10 +626,10 @@ export const SendMessageTool: Tool<InputSchema, SendMessageToolOutput> =
         }
       }
       if (typeof input.message === 'string') {
-        if (!input.summary || input.summary.trim().length === 0) {
+        if (!input.message.trim()) {
           return {
             result: false,
-            message: 'summary is required when message is a string',
+            message: 'message must not be empty',
             errorCode: 9,
           }
         }
@@ -767,10 +774,11 @@ export const SendMessageTool: Tool<InputSchema, SendMessageToolOutput> =
       }
 
       if (typeof input.message === 'string') {
+        const summary = teammateMessageSummary(input.message, input.summary)
         if (input.to === '*') {
-          return handleBroadcast(input.message, input.summary, context)
+          return handleBroadcast(input.message, summary, context)
         }
-        return handleMessage(input.to, input.message, input.summary, context)
+        return handleMessage(input.to, input.message, summary, context)
       }
 
       if (input.to === '*') {

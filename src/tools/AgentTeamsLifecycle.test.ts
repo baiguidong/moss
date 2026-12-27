@@ -31,9 +31,29 @@ import {
   listTasks,
 } from '../utils/tasks.js'
 import { TeamCreateTool } from './TeamCreateTool/TeamCreateTool.js'
+import { SendMessageTool } from './SendMessageTool/SendMessageTool.js'
 import { TeamDeleteTool } from './TeamDeleteTool/TeamDeleteTool.js'
 
 describe('Agent Teams lifecycle', () => {
+  test('delivers text without an explicit summary and bounds the preview', async () => {
+    const context = {} as ToolUseContext
+    const validate = (message: string, summary?: string) =>
+      SendMessageTool.validateInput!({ to: 'peer', message, summary }, context)
+    expect((await validate('hello')).result).toBe(true)
+    expect((await validate('hello', ' ')).result).toBe(true)
+    expect((await validate('  ', 'preview')).result).toBe(false)
+    const preview = (message: string, summary?: string) => {
+      const input = { to: 'peer', message, summary }
+      SendMessageTool.backfillObservableInput!(input)
+      expect(input.message).toBe(message)
+      return input.summary
+    }
+    expect(preview('  first\nsecond', ' ')).toBe('first')
+    expect(preview('hello', 'x'.repeat(200))).toBe('x'.repeat(200))
+    expect(preview('hello', 'x'.repeat(201))).toBe('x'.repeat(199) + '…')
+    expect(preview('hello', '😀'.repeat(120))).toBe('😀'.repeat(99) + '…')
+  })
+
   test('retries failed read marks without repeating a turn or swallowing new mail', async () => {
     const configDir = await mkdtemp(join(tmpdir(), 'moss-inbox-'))
     try {

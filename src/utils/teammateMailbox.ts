@@ -1168,6 +1168,13 @@ export async function markMessagesAsReadByPredicate(
   }
 }
 
+export function teammateMessageSummary(message: string, summary?: string): string {
+  const preview = summary?.trim() ? summary : message.trim().split(/\r?\n/, 1)[0]!.trim()
+  if (preview.length <= 200) return preview
+  // Reserve one code unit for the ellipsis without splitting a surrogate pair.
+  return preview.slice(0, 199).replace(/[\uD800-\uDBFF]$/, '') + '…'
+}
+
 /**
  * Extracts a "[to {name}] {summary}" string from the last assistant message
  * if it ended with a SendMessage tool_use targeting a peer (not the team lead).
@@ -1198,10 +1205,12 @@ export function getLastPeerDmSummary(messages: Message[]): string | undefined {
         typeof block.input.message === 'string'
       ) {
         const to = block.input.to
-        const summary =
+        const summary = teammateMessageSummary(
+          block.input.message,
           'summary' in block.input && typeof block.input.summary === 'string'
             ? block.input.summary
-            : block.input.message.slice(0, 80)
+            : undefined,
+        )
         return `[to ${to}] ${summary}`
       }
     }
