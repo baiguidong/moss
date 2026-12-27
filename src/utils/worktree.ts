@@ -458,14 +458,15 @@ export async function copyWorktreeIncludeFiles(
   // In a large repo this cuts ~500k entries/~7s down to ~hundreds of entries/~100ms.
   const gitignored = await execFileNoThrowWithCwd(
     gitExe(),
-    ['ls-files', '--others', '--ignored', '--exclude-standard', '--directory'],
+    ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'],
     { cwd: repoRoot },
   )
-  if (gitignored.code !== 0 || !gitignored.stdout.trim()) {
+  if (gitignored.code !== 0 || !gitignored.stdout) {
     return []
   }
 
-  const entries = gitignored.stdout.trim().split('\n').filter(Boolean)
+  // NUL-delimited output preserves literal paths regardless of core.quotePath.
+  const entries = gitignored.stdout.split('\0').filter(Boolean)
   const matcher = ignore().add(includeContent)
 
   // --directory emits collapsed dirs with a trailing slash; everything else is
@@ -507,6 +508,7 @@ export async function copyWorktreeIncludeFiles(
       gitExe(),
       [
         'ls-files',
+        '-z',
         '--others',
         '--ignored',
         '--exclude-standard',
@@ -515,8 +517,8 @@ export async function copyWorktreeIncludeFiles(
       ],
       { cwd: repoRoot },
     )
-    if (expanded.code === 0 && expanded.stdout.trim()) {
-      for (const f of expanded.stdout.trim().split('\n').filter(Boolean)) {
+    if (expanded.code === 0 && expanded.stdout) {
+      for (const f of expanded.stdout.split('\0').filter(Boolean)) {
         if (matcher.ignores(f)) {
           files.push(f)
         }

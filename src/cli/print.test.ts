@@ -1,14 +1,33 @@
 import { expect, spyOn, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import * as permissions from '../utils/permissions/permissions.js'
-import { mkdtemp, realpath, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
+import { copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
 import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+
+test('worktree includes keep unquoted names in the root and ignored directories', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-worktree-include-'))
+  const repo = join(root, 'repo')
+  const side = join(root, 'side')
+  try {
+    await mkdir(join(repo, '资源'), { recursive: true })
+    expect(spawnSync('git', ['init'], { cwd: repo }).status).toBe(0)
+    expect(spawnSync('git', ['config', 'core.quotePath', 'true'], { cwd: repo }).status).toBe(0)
+    const names = ['入门.txt', '资源/目录.txt', 'space name.txt']
+    await writeFile(join(repo, '.gitignore'), '*.txt\n资源/\n')
+    await writeFile(join(repo, '.worktreeinclude'), names.join('\n'))
+    for (const name of [...names, 'other.txt']) await writeFile(join(repo, name), name)
+    expect((await copyWorktreeIncludeFiles(repo, side)).sort()).toEqual(names.sort())
+    for (const name of names) expect(await readFile(join(side, name), 'utf8')).toBe(name)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('keeping a restored worktree exits even when its original directory is gone', async () => {
   const side = await realpath(await mkdtemp(join(tmpdir(), 'moss-keep-')))
