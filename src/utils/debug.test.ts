@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { lstat, mkdtemp, readFile, readlink, rm, writeFile } from 'fs/promises'
+import { tmpdir } from 'os'
+import { join } from 'path'
+import { updateLatestDebugLogSymlink } from './debug.js'
+
+test('debug logging preserves a regular file named latest', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-debug-'))
+  try {
+    const latest = join(dir, 'latest')
+    await writeFile(latest, 'keep')
+    await updateLatestDebugLogSymlink(join(dir, 'session.txt'))
+    await updateLatestDebugLogSymlink(latest)
+    assert.equal((await lstat(latest)).isFile(), true)
+    assert.equal(await readFile(latest, 'utf8'), 'keep')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('debug logging creates and refreshes latest links', { skip: process.platform === 'win32' }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-debug-'))
+  try {
+    const latest = join(dir, 'latest')
+    const first = join(dir, 'first.txt')
+    const second = join(dir, 'second.txt')
+    await updateLatestDebugLogSymlink(first)
+    assert.equal(await readlink(latest), first)
+    await updateLatestDebugLogSymlink(second)
+    assert.equal(await readlink(latest), second)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})

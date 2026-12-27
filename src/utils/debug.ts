@@ -1,6 +1,6 @@
-import { appendFile, mkdir, symlink, unlink } from 'fs/promises'
+import { appendFile, lstat, mkdir, symlink, unlink } from 'fs/promises'
 import memoize from 'lodash-es/memoize.js'
-import { dirname, join } from 'path'
+import { dirname, join, resolve } from 'path'
 import { getSessionEngineDir, getSessionId } from 'src/bootstrap/state.js'
 
 import { type BufferedWriter, createBufferedWriter } from './bufferedWriter.js'
@@ -145,7 +145,7 @@ async function appendAsync(
     await mkdir(dir, { recursive: true }).catch(() => {})
   }
   await appendFile(path, content)
-  void updateLatestDebugLogSymlink()
+  void updateLatestDebugLogSymlink(path)
 }
 
 function noop(): void {}
@@ -170,7 +170,7 @@ function getDebugWriter(): BufferedWriter {
             }
           }
           getFsImplementation().appendFileSync(path, content)
-          void updateLatestDebugLogSymlink()
+          void updateLatestDebugLogSymlink(path)
           return
         }
         // Buffered path (ants without --debug): flushes ~1/sec so chain
@@ -241,18 +241,24 @@ export function getDebugLogPath(): string {
  * Updates the latest debug log symlink to point to the current debug log file.
  * Creates or updates a symlink at ~/.moss/logs/debug/latest
  */
-const updateLatestDebugLogSymlink = memoize(
-  async (): Promise<void> => {
+export const updateLatestDebugLogSymlink = memoize(
+  async (debugLogPath: string): Promise<void> => {
     try {
-      const debugLogPath = getDebugLogPath()
-      const debugLogsDir = dirname(debugLogPath)
-      const latestSymlinkPath = join(debugLogsDir, 'latest')
+      const target = resolve(debugLogPath)
+      const latest = join(dirname(target), 'latest')
+      if (target === latest) return
 
-      await unlink(latestSymlinkPath).catch(() => {})
-      await symlink(debugLogPath, latestSymlinkPath)
+      try {
+        await symlink(target, latest)
+      } catch (error) {
+        // Custom log directories may contain an unrelated file named latest.
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') return
+        if (!(await lstat(latest)).isSymbolicLink()) return
+        await unlink(latest)
+        await symlink(target, latest)
+      }
     } catch {
       // Silently fail if symlink creation fails
     }
   },
-  () => getDebugLogPath(),
 )
