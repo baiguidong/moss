@@ -3,11 +3,54 @@ import { getEventListeners } from 'node:events'
 import type { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
 import type { ToolUseContext } from '../../Tool.js'
+import { getOriginalCwd, getProjectRoot } from '../../bootstrap/state.js'
+import { pwd, runWithCwdOverride, setCurrentCwdOverride } from '../../utils/cwd.js'
+import { getAdditionalDirectoriesOverride } from '../../utils/cwdContext.js'
+import { runTools } from './toolOrchestration.js'
 import { createAbortController } from '../../utils/abortController.js'
 import { StreamingToolExecutor } from './StreamingToolExecutor.js'
 import { BashTool } from '../../tools/BashTool/BashTool.js'
 import { createAssistantMessage, createUserMessage } from '../../utils/messages.js'
 import * as execution from './toolExecution.js'
+
+test('queued Bash siblings keep the batch cwd while the next group sees the change', async () => {
+  const prior = process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY
+  const blocks = ['cd rules', 'pwd', 'cat one.txt'].map((command, index) => ({
+    type: 'tool_use', id: 'bash' + index, name: 'Bash', input: { command },
+  } as ToolUseBlock))
+  const starts: string[] = []
+  const runner = spyOn(execution, 'runToolUse').mockImplementation(async function* (block: ToolUseBlock) {
+    starts.push(pwd())
+    expect(getOriginalCwd()).toBe('/start')
+    expect(getProjectRoot()).toBe('/project')
+    expect(getAdditionalDirectoriesOverride()).toEqual(['/extra'])
+    if (block.id === 'bash0') setCurrentCwdOverride('/start/sub/rules')
+    yield {}
+  })
+  const context = {
+    options: { tools: [BashTool] },
+    abortController: new AbortController(),
+    setInProgressToolUseIDs: () => {},
+  } as unknown as ToolUseContext
+  try {
+    process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY = '1'
+    await runWithCwdOverride('/start', async () => {
+      setCurrentCwdOverride('/start/sub')
+      for (const group of [blocks, blocks.slice(1, 2)]) {
+        const assistant = createAssistantMessage({ content: group })
+        for await (const _ of runTools(group, [assistant], async () => ({
+          behavior: 'allow' as const, updatedInput: {},
+        }), context)) {}
+      }
+      expect(starts).toEqual(['/start/sub', '/start/sub', '/start/sub', '/start/sub/rules'])
+      expect(pwd()).toBe('/start/sub/rules')
+    }, { projectRoot: '/project', additionalDirectories: ['/extra'] })
+  } finally {
+    runner.mockRestore()
+    if (prior === undefined) delete process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY
+    else process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY = prior
+  }
+})
 
 function createExecutor(parent: AbortController) {
   return new StreamingToolExecutor(

@@ -1,7 +1,9 @@
 import type { ToolUseBlock } from '@anthropic-ai/sdk/resources/index.mjs'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
 import { findToolByName, type ToolUseContext } from '../../Tool.js'
+import { BASH_TOOL_NAME } from '../../tools/BashTool/toolName.js'
 import type { AssistantMessage, Message } from '../../types/message.js'
+import { pwd, runWithBatchCwd } from '../../utils/cwd.js'
 import { all } from '../../utils/generators.js'
 import { type MessageUpdateLazy, runToolUse } from './toolExecution.js'
 
@@ -161,12 +163,17 @@ async function* runToolsConcurrently(
   runBlock: RunBlock,
   toolUseContext: ToolUseContext,
 ): AsyncGenerator<MessageUpdateLazy, void> {
+  const batchCwd = pwd()
   yield* all(
     toolUseMessages.map(async function* (toolUse) {
       toolUseContext.setInProgressToolUseIDs(prev =>
         new Set(prev).add(toolUse.id),
       )
-      yield* runBlock(toolUse, toolUseContext)
+      if (toolUseMessages.length > 1 && toolUse.name === BASH_TOOL_NAME) {
+        yield* runWithBatchCwd(batchCwd, () => runBlock(toolUse, toolUseContext))
+      } else {
+        yield* runBlock(toolUse, toolUseContext)
+      }
       markToolUseAsComplete(toolUseContext, toolUse.id)
     }),
     getMaxToolUseConcurrency(),

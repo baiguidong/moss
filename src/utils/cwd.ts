@@ -1,4 +1,4 @@
-import { getCwdState, getOriginalCwd } from '../bootstrap/state.js'
+import { getCwdState, getOriginalCwd, setCwdState } from '../bootstrap/state.js'
 import {
   type CwdOverrideContext,
   cwdOverrideStorage,
@@ -76,6 +76,29 @@ export async function* runWithCwdOverrideGenerator<T, TReturn = void>(
     projectRoot,
     additionalDirectories,
   }
+  return yield* runInCwdContext(context, fn)
+}
+
+// Sibling shells start in the same directory even when a concurrency limit
+// delays one of them. Only a shell that changed directories updates the session.
+export async function* runWithBatchCwd<T>(
+  cwd: string,
+  fn: () => AsyncGenerator<T, void, unknown>,
+): AsyncGenerator<T, void, unknown> {
+  const context = { ...cwdOverrideStorage.getStore(), originalCwd: getOriginalCwd(), cwd }
+  try {
+    yield* runInCwdContext(context, fn)
+  } finally {
+    if (context.cwd !== cwd && !setCurrentCwdOverride(context.cwd)) {
+      setCwdState(context.cwd)
+    }
+  }
+}
+
+async function* runInCwdContext<T, TReturn>(
+  context: CwdOverrideContext,
+  fn: () => AsyncGenerator<T, TReturn, unknown>,
+): AsyncGenerator<T, TReturn, unknown> {
   const iterator = runWithExistingCwdOverride(context, fn)
 
   try {
