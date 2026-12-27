@@ -1,0 +1,5468 @@
+{
+  "platform": "macOS arm64",
+  "version": "2.1.346",
+  "commit": [
+    "298be9073",
+    "126481dd6",
+    "72eb4647b",
+    "1698b3bf0"
+  ],
+  "desktopHeader": [
+    {
+      "key": "crlfcolon",
+      "events": [
+        {
+          "step": 1,
+          "match": [
+            "aaa223",
+            "FIND253"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "crlfglob",
+      "events": [
+        {
+          "step": 1,
+          "match": [
+            "aaa223",
+            "**/*.ts"
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "desktopWeb": [
+    {
+      "key": "upper",
+      "events": [
+        {
+          "step": 1,
+          "result": []
+        },
+        {
+          "summary": true,
+          "html": false,
+          "body": true,
+          "bold": true
+        },
+        {
+          "step": 2,
+          "result": [
+            [
+              false,
+              "\"SUMMARY253\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "hits": 1
+    },
+    {
+      "key": "mixed",
+      "events": [
+        {
+          "step": 1,
+          "result": []
+        },
+        {
+          "summary": true,
+          "html": false,
+          "body": true,
+          "bold": true
+        },
+        {
+          "step": 2,
+          "result": [
+            [
+              false,
+              "\"SUMMARY253\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "hits": 1
+    },
+    {
+      "key": "plain",
+      "events": [
+        {
+          "step": 1,
+          "result": []
+        },
+        {
+          "summary": true,
+          "html": true,
+          "body": true,
+          "bold": false
+        },
+        {
+          "step": 2,
+          "result": [
+            [
+              false,
+              "\"SUMMARY253\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "hits": 1
+    }
+  ],
+  "desktopWebErrors": [
+    {
+      "key": "multi",
+      "events": [
+        {
+          "step": 1,
+          "result": []
+        },
+        {
+          "step": 2,
+          "result": [
+            [
+              true,
+              "\"connect ECONNREFUSED ::1:59979; connect ECONNREFUSED 127.0.0.1:59979\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "single",
+      "events": [
+        {
+          "step": 1,
+          "result": []
+        },
+        {
+          "step": 2,
+          "result": [
+            [
+              true,
+              "\"connect ECONNREFUSED 127.0.0.1:60021\""
+            ]
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "desktopTask": [
+    {
+      "key": "both",
+      "events": [
+        {
+          "main": 1,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": []
+        },
+        {
+          "main": 2,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": [
+            false
+          ]
+        },
+        {
+          "main": 3,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": [
+            false,
+            false
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "assigned": [
+            [
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          ],
+          "hook": [
+            "SUBJECT253",
+            "DETAIL253"
+          ],
+          "state": [
+            "completed",
+            "SUBJECT253",
+            "DETAIL253"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "block",
+      "events": [
+        {
+          "main": 1,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": []
+        },
+        {
+          "main": 2,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": [
+            false
+          ]
+        },
+        {
+          "main": 3,
+          "tools": [
+            "TaskCreate",
+            "TaskUpdate"
+          ],
+          "errors": [
+            false,
+            false
+          ]
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [
+        {
+          "assigned": [],
+          "hook": [
+            "SUBJECT253",
+            "DETAIL253"
+          ],
+          "state": [
+            "pending",
+            "TASK248",
+            "local sample"
+          ]
+        }
+      ]
+    }
+  ],
+  "desktopMention": [
+    {
+      "key": "same",
+      "events": [
+        {
+          "step": 1,
+          "home": false,
+          "other": false,
+          "pwd": false
+        },
+        {
+          "step": 2,
+          "home": false,
+          "other": false,
+          "pwd": true
+        },
+        {
+          "step": 3,
+          "home": true,
+          "other": false,
+          "pwd": true
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    },
+    {
+      "key": "only",
+      "events": [
+        {
+          "step": 1,
+          "home": false,
+          "other": false,
+          "pwd": false
+        },
+        {
+          "step": 2,
+          "home": false,
+          "other": false,
+          "pwd": true
+        },
+        {
+          "step": 3,
+          "home": true,
+          "other": false,
+          "pwd": true
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": []
+    }
+  ],
+  "stdoutUp253": {
+    "evidence_id": "ev_7cf6b4906d9db9ab9145515050336d1fc95de2f532d7a6577bdedf7d6852d122",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 3,
+          "text": "END219\n\nEND219",
+          "valid": false
+        },
+        "code": 0,
+        "signal": null,
+        "err": ""
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "result": "END219",
+          "valid": true
+        },
+        "code": 0,
+        "signal": null,
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      }
+    ]
+  },
+  "stdoutOld253": {
+    "evidence_id": "ev_40dd4514871b019ebd20a320017490f676cef67680b3d2399d85b066de2eea85",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "text",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "text": "END219",
+          "valid": false
+        },
+        "code": 0,
+        "signal": null,
+        "err": ""
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "result": "END219",
+          "valid": true
+        },
+        "code": 0,
+        "signal": null,
+        "denials": [],
+        "done": "END219",
+        "err": ""
+      }
+    ]
+  },
+  "usageUp253": {
+    "evidence_id": "ev_ff7566ada364b88be34acd89cb985d6da7eb152ac6144e6e3bd073120cbd4225",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "-500",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": true,
+                "resumed": true
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": true,
+                "resumed": true
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "length": 8247,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FINISH219",
+              "PING219"
+            ],
+            "unchangedPrefix": null,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 5,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": true,
+                "resumed": true
+              }
+            ]
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "version": "2.1.346",
+        "denials": [],
+        "done": "END219",
+        "err": "",
+        "files": [
+          [
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            },
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            }
+          ]
+        ]
+      },
+      {
+        "key": "300",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "model",
+              "effort",
+              "run_in_background",
+              "name",
+              "team_name",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "length": 8070,
+            "history": [
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "worker",
+            "length": 8247,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FINISH219",
+              "PING219"
+            ],
+            "unchangedPrefix": null,
+            "first": false
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": false,
+                "resumed": true
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": false,
+                "resumed": true
+              }
+            ]
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "version": "2.1.346",
+        "denials": [],
+        "done": "END219",
+        "err": "",
+        "files": [
+          [
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            },
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "usageOld253": {
+    "evidence_id": "ev_0f369eef9668d223dbd061359ed2e678d9c9d2d54ed4bfcbe90e27219f59422a",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "-500",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": true,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "length": 627,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FINISH219",
+              "PING219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": true,
+                "resumed": false
+              }
+            ]
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "version": "0.1.75",
+        "denials": [],
+        "done": "END219",
+        "err": "",
+        "files": [
+          [
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            },
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            }
+          ]
+        ]
+      },
+      {
+        "key": "300",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": [],
+            "args": [
+              "description",
+              "prompt",
+              "subagent_type",
+              "connector_ids",
+              "skill_ids",
+              "app_ids",
+              "expert_id",
+              "model",
+              "run_in_background",
+              "name",
+              "team_name",
+              "task_id",
+              "mode",
+              "isolation"
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 1,
+            "role": "worker",
+            "length": 411,
+            "history": [
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": false,
+                "resumed": true
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": false,
+            "step": 2,
+            "role": "worker",
+            "length": 479,
+            "history": [
+              "text",
+              "text",
+              "text",
+              "text"
+            ],
+            "markers": [
+              "TASK219",
+              "FINISH219",
+              "PING219"
+            ],
+            "unchangedPrefix": null,
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": false,
+                "resumed": true
+              }
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "thinking": "adaptive",
+            "send": true,
+            "step": 5,
+            "role": "parent",
+            "receipts": [
+              {
+                "id": "toolu219_1",
+                "error": false,
+                "queued": false,
+                "resumed": false
+              },
+              {
+                "id": "toolu219_2",
+                "error": false,
+                "queued": false,
+                "resumed": true
+              }
+            ]
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "version": "0.1.75",
+        "denials": [],
+        "done": "END219",
+        "err": "",
+        "files": [
+          [
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            },
+            {
+              "stop": "end_turn",
+              "tokens": 12
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "mentionUp253": {
+    "evidence_id": "ev_b352234cf23c4b7db9ab1b52bb645621e7f49e37d690111b0f567722fcf2b2ce",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "same",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": false,
+            "other": true,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "only",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "absolute",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": true,
+            "other": false,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "mentionOld253": {
+    "evidence_id": "ev_9fdaeee356e850293b00078cdbc6cdf5168eb0bae198a302684a6018ad2025e1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "same",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": false,
+            "other": true,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "only",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "absolute",
+        "events": [
+          {
+            "step": 1,
+            "home": false,
+            "other": false,
+            "pwd": false,
+            "next": false
+          },
+          {
+            "step": 2,
+            "home": false,
+            "other": false,
+            "pwd": true,
+            "next": false
+          },
+          {
+            "step": 3,
+            "home": true,
+            "other": false,
+            "pwd": true,
+            "next": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "headerUp253": {
+    "evidence_id": "ev_0406633b43e96c0d194da328497827dadec17dd7085c1fef8448bb3af17f5302",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "crlfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6255
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6255
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "**/*.ts"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6248
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "**/*.ts"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6248
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfquoted",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6256
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfplain",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "named253",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                14,
+                6254
+              ]
+            ],
+            "snapshot": [
+              "attachment",
+              "api-request-blob"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "headerOld253": {
+    "evidence_id": "ev_8c14353a48cf2f62090ee090dc822817e5173931b98b525135402076e18b27f1",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "crlfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "BODY253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1033
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1040
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "BODY253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1033
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "**/*.ts"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1033
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfquoted",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1041
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfplain",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "headerNew253": {
+    "evidence_id": "ev_5de94df6a6f3a91c485d1bd8024f7c21f03919a4049913f9c5683e865e2f2198",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "crlfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1040
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfcolon",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1040
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "**/*.ts"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1033
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lfglob",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "**/*.ts"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1033
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfquoted",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1041
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "crlfplain",
+        "events": [
+          {
+            "phase": 0,
+            "match": [
+              "aaa223",
+              "FIND253"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": [
+              "aaa223"
+            ],
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "attachments": [
+              [
+                "skill_listing",
+                8,
+                1039
+              ]
+            ],
+            "snapshot": [
+              "attachment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "webUp253": {
+    "evidence_id": "ev_4b6810bda4152dee423cb41dbcc864911650c1a35068974923b2143add6057d2",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "lower",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "upper",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": true,
+            "body": true,
+            "bold": false
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      }
+    ]
+  },
+  "webOld253": {
+    "evidence_id": "ev_0ec0de60c1ee140cb8cc0173b8293a49950e0e5efb97386c10e50a6724a70525",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "lower",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "upper",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": true,
+            "body": true,
+            "bold": false
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": true,
+            "body": true,
+            "bold": false
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": true,
+            "body": true,
+            "bold": false
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      }
+    ]
+  },
+  "webNew253": {
+    "evidence_id": "ev_f64615fa8e8b69ab19022b561ca309fba098ac1aa18374008239d8297ebe21e8",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "lower",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "upper",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": true,
+            "body": true,
+            "bold": false
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "summary": true,
+            "html": false,
+            "body": true,
+            "bold": true
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                false,
+                "\"SUMMARY253\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [],
+        "hits": 1
+      }
+    ]
+  },
+  "webErrUp253": {
+    "evidence_id": "ev_3fed99e9047adc546f4fd33bf19f077bb9a4e8add580bfcd2b8f6c8e32016624",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "multi",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"connect ECONNREFUSED ::1:59909; connect ECONNREFUSED 127.0.0.1:<port>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"connect ECONNREFUSED 127.0.0.1:<port>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "webErrOld253": {
+    "evidence_id": "ev_abcecaabed5b2cb6e8500f60994a0a76b03374157f3b3af4d33cfa2a8887c1a6",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "multi",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"Command failed with no output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"connect ECONNREFUSED 127.0.0.1:<port>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "webErrNew253": {
+    "evidence_id": "ev_3a8ee0115af31b06d4b860b4538c47e4f062294c01859c428d98f0c69c4f5775",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "multi",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"connect ECONNREFUSED ::1:59986; connect ECONNREFUSED 127.0.0.1:<port>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "single",
+        "events": [
+          {
+            "step": 1,
+            "result": []
+          },
+          {
+            "step": 2,
+            "result": [
+              [
+                true,
+                "\"connect ECONNREFUSED 127.0.0.1:<port>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": []
+      }
+    ]
+  },
+  "taskUp253": {
+    "evidence_id": "ev_8ed007f6f071472b11ba70f4f09eead787ea80c691a131c0085622aa792803ab",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "taskOld253": {
+    "evidence_id": "ev_5ceb9218e7e28d9642c8db447e06eac86b39fbb055f8fbe81ce1d15e0ee952bc",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "taskNew253": {
+    "evidence_id": "ev_c9b1195db23fe76c3dbfd5d579201d4c20ed7199b63504c322deb3100f9163dd",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assignmentUp253": {
+    "evidence_id": "ev_c9a324da2001545a2ba32fca7eb746bf40251df4cd7801c9cf121dce5841e06f",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "SUBJECT253",
+                "DETAIL253"
+              ]
+            ],
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "SUBJECT253",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "SUBJECT253",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "DETAIL253"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 17,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [],
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assignmentOld253": {
+    "evidence_id": "ev_9c2ef263e2e735560e1a9a59934adf55bf3bee829d81d327216f65ee74d357f0",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assignmentNew253": {
+    "evidence_id": "ev_c5eb1fb35eb99de78b494209dea921dcca6f24d884947bdaa47b51b853a14890",
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "rows": [
+      {
+        "key": "both",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "SUBJECT253",
+                "DETAIL253"
+              ]
+            ],
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "subject",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 subject, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "SUBJECT253",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "SUBJECT253",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "SUBJECT253",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "desc",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 description, owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "DETAIL253"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "DETAIL253"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "DETAIL253"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "nochange",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"Updated task #1 owner, status\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [
+              [
+                "TASK248",
+                "local sample"
+              ]
+            ],
+            "hook": [
+              "TASK248",
+              "local sample"
+            ],
+            "state": [
+              "completed",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "block",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ]
+            ]
+          },
+          {
+            "phase": 0,
+            "main": 3,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Task #1 created successfully: TASK248\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"TaskCompleted hook feedback:\\n[cat > \\\"<tmp>/receipt.txt\\\" && exit 2]: No stderr output\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "skills": 12,
+            "code": 0,
+            "signal": null,
+            "done": "DONE221",
+            "error": ""
+          }
+        ],
+        "disk": [
+          {
+            "assigned": [],
+            "hook": [
+              "SUBJECT253",
+              "DETAIL253"
+            ],
+            "state": [
+              "pending",
+              "TASK248",
+              "local sample"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
