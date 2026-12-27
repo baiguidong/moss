@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { access, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { access, chmod, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { ToolUseContext } from '../Tool.js'
@@ -56,6 +56,17 @@ describe('Agent Teams lifecycle', () => {
             ])
           }
           expect(await readFile(path, 'utf8')).toBe(data)
+          if (process.platform !== 'win32' && process.getuid?.() !== 0) {
+            await chmod(path, 0o200)
+            try {
+              expect(await readMailbox('peer', 'demo')).toEqual([])
+              await expect(readMailbox('peer', 'demo', { forUpdate: true })).rejects.toThrow()
+              expect(await writeToMailbox('peer', first, 'demo')).toBe(false)
+            } finally {
+              await chmod(path, 0o600)
+            }
+            expect(await readFile(path, 'utf8')).toBe(data)
+          }
           await markMessageAsReadByIndex('peer', 'demo', 1)
           expect(await readMailbox('peer', 'demo')).toEqual([
             { ...first, read: false }, { ...last, read: true },

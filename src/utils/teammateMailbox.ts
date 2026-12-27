@@ -84,6 +84,7 @@ async function ensureInboxDir(teamName?: string): Promise<void> {
 export async function readMailbox(
   agentName: string,
   teamName?: string,
+  options?: { forUpdate: boolean },
 ): Promise<TeammateMessage[]> {
   const inboxPath = getInboxPath(agentName, teamName)
   logForDebugging(`[TeammateMailbox] readMailbox: path=${inboxPath}`)
@@ -112,6 +113,9 @@ export async function readMailbox(
     return messages
   } catch (error) {
     const code = getErrnoCode(error)
+    // Polling can skip an unreadable inbox. A writer must never replace it
+    // with an empty list after a failed read.
+    if (options?.forUpdate && !(error instanceof SyntaxError)) throw error
     if (code === 'ENOENT') {
       logForDebugging(`[TeammateMailbox] readMailbox: file does not exist`)
       return []
@@ -188,7 +192,7 @@ export async function writeToMailbox(
     })
 
     // Re-read messages after acquiring lock to get the latest state
-    const messages = await readMailbox(recipientName, teamName)
+    const messages = await readMailbox(recipientName, teamName, { forUpdate: true })
 
     const newMessage: TeammateMessage = {
       ...message,
