@@ -1,9 +1,29 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { lstat, mkdtemp, readFile, readlink, rm, writeFile } from 'fs/promises'
-import { tmpdir } from 'os'
+import { homedir, tmpdir } from 'os'
 import { join } from 'path'
-import { updateLatestDebugLogSymlink } from './debug.js'
+import { getDebugFilePath, updateLatestDebugLogSymlink } from './debug.js'
+
+test('both debug-file forms expand only a leading home directory', () => {
+  const argv = process.argv
+  try {
+    for (const [value, expected] of [
+      ['~/my log', join(homedir().normalize('NFC'), 'my log')],
+      ['~user/log', '~user/log'],
+      ['./~/log', './~/log'],
+    ] as const) {
+      for (const args of [['--debug-file', value], ['--debug-file=' + value]]) {
+        process.argv = [...argv.slice(0, 2), ...args]
+        getDebugFilePath.cache.clear?.()
+        assert.equal(getDebugFilePath(), expected)
+      }
+    }
+  } finally {
+    process.argv = argv
+    getDebugFilePath.cache.clear?.()
+  }
+})
 
 test('debug logging preserves a regular file named latest', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-debug-'))

@@ -309,6 +309,14 @@ export function resolveDeepestExistingAncestorSync(
   return undefined
 }
 
+export function expandHomeDirectory(path: string): string {
+  if (path === '~') return homedir().normalize('NFC')
+  if (path.startsWith('~/')) {
+    return nodePath.join(homedir().normalize('NFC'), path.slice(2))
+  }
+  return path
+}
+
 /**
  * Gets all paths that should be checked for permissions.
  * This includes the original path, all intermediate symlink targets in the chain,
@@ -328,12 +336,7 @@ export function resolveDeepestExistingAncestorSync(
 export function getPathsForPermissionCheck(inputPath: string): string[] {
   // Expand tilde notation defensively - tools should do this in getPath(),
   // but we normalize here as defense in depth for permission checking
-  let path = inputPath
-  if (path === '~') {
-    path = homedir().normalize('NFC')
-  } else if (path.startsWith('~/')) {
-    path = nodePath.join(homedir().normalize('NFC'), path.slice(2))
-  }
+  const path = expandHomeDirectory(inputPath)
 
   const pathSet = new Set<string>()
   const fsImpl = getFsImplementation()

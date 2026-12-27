@@ -110,7 +110,7 @@ import { countConcurrentSessions, registerSession, updateSessionName } from 'src
 import { getCwd } from 'src/utils/cwd.js';
 import { logForDebugging, setHasFormattedOutput } from 'src/utils/debug.js';
 import { errorMessage, getErrnoCode, isENOENT, toError } from 'src/utils/errors.js';
-import { getFsImplementation, safeResolvePath } from 'src/utils/fsOperations.js';
+import { expandHomeDirectory, getFsImplementation, safeResolvePath } from 'src/utils/fsOperations.js';
 import { gracefulShutdown, gracefulShutdownSync } from 'src/utils/gracefulShutdown.js';
 import { setAllHookEventsEnabled } from 'src/utils/hooks/hookEvents.js';
 import { readPipedPrompt, writeToStderr } from 'src/utils/process.js';
@@ -305,7 +305,7 @@ function loadSettingsFromFlag(settingsFile: string): void {
       // It's a file path - resolve and validate by attempting to read
       const {
         resolvedPath: resolvedSettingsPath
-      } = safeResolvePath(getFsImplementation(), settingsFile);
+      } = safeResolvePath(getFsImplementation(), expandHomeDirectory(settingsFile));
       try {
         getFsImplementation().readFileBytesSync(resolvedSettingsPath, { regularFileOnly: true, maxBytes: MAX_SETTINGS_FILE_BYTES });
       } catch (e) {
@@ -315,11 +315,11 @@ function loadSettingsFromFlag(settingsFile: string): void {
         }
         const code = getErrnoCode(e);
         if (code === 'ERR_FILE_TOO_LARGE') {
-          process.stderr.write(chalk.red(`Error: Settings file exceeds the 2MiB limit: ${resolve(settingsFile)}\n`));
+          process.stderr.write(chalk.red(`Error: Settings file exceeds the 2MiB limit: ${resolve(resolvedSettingsPath)}\n`));
           process.exit(1);
         }
         if (code === 'ERR_NOT_REGULAR_FILE' || code === 'EISDIR') {
-          process.stderr.write(chalk.red(`Error: Cannot use settings file (${errorMessage(e)}): ${resolve(settingsFile)}\n`));
+          process.stderr.write(chalk.red(`Error: Cannot use settings file (${errorMessage(e)}): ${resolve(resolvedSettingsPath)}\n`));
           process.exit(1);
         }
         throw e;

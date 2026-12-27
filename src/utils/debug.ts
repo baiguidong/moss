@@ -11,7 +11,7 @@ import {
   shouldShowDebugMessage,
 } from './debugFilter.js'
 import { getMossConfigHomeDir, isEnvTruthy } from './envUtils.js'
-import { getFsImplementation } from './fsOperations.js'
+import { expandHomeDirectory, getFsImplementation } from './fsOperations.js'
 import { writeToStderr } from './process.js'
 import { jsonStringify } from './slowOperations.js'
 
@@ -92,10 +92,10 @@ export const getDebugFilePath = memoize((): string | null => {
   for (let i = 0; i < process.argv.length; i++) {
     const arg = process.argv[i]!
     if (arg.startsWith('--debug-file=')) {
-      return arg.substring('--debug-file='.length)
+      return expandHomeDirectory(arg.substring('--debug-file='.length))
     }
     if (arg === '--debug-file' && i + 1 < process.argv.length) {
-      return process.argv[i + 1]!
+      return expandHomeDirectory(process.argv[i + 1]!)
     }
   }
   return null
