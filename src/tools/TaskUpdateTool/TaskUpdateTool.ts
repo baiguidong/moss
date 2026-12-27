@@ -243,8 +243,8 @@ export const TaskUpdateTool = buildTool({
 
           const generator = executeTaskCompletedHooks(
             taskId,
-            existingTask.subject,
-            existingTask.description,
+            updates.subject ?? existingTask.subject,
+            updates.description ?? existingTask.description,
             getAgentName(),
             getTeamName(),
             undefined,
@@ -278,6 +278,7 @@ export const TaskUpdateTool = buildTool({
       }
     }
 
+    let savedTask = existingTask
     if (Object.keys(updates).length > 0) {
       const checkBinding = updates.status !== undefined || updates.backgroundTaskId !== undefined
       const updated = await updateTask(taskListId, taskId, updates, checkBinding
@@ -286,6 +287,7 @@ export const TaskUpdateTool = buildTool({
       if (!updated) {
         return { data: { success: false, taskId, updatedFields: [], error: 'Task was changed or removed. Read its current state before retrying.' } }
       }
+      savedTask = updated
     }
 
     // Notify new owner via mailbox when ownership changes
@@ -295,8 +297,8 @@ export const TaskUpdateTool = buildTool({
       const assignmentMessage = JSON.stringify({
         type: 'task_assignment',
         taskId,
-        subject: existingTask.subject,
-        description: existingTask.description,
+        subject: savedTask.subject,
+        description: savedTask.description,
         assignedBy: senderName,
         timestamp: new Date().toISOString(),
       })
