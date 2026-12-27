@@ -419,7 +419,7 @@ export function getSnippetForTwoFileDiff(
 
   const full = patch.hunks
     .map(_ => ({
-      startLine: _.oldStart,
+      startLine: _.newStart,
       content: _.lines
         // Filter out deleted lines AND diff metadata lines
         .filter(_ => !_.startsWith('-') && !_.startsWith('\\'))

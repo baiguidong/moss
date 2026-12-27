@@ -7,6 +7,18 @@ import { createFileStateCacheWithSizeLimit } from '../../utils/fileStateCache.js
 import { createAssistantMessage } from '../../utils/messages.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
 import { FileEditTool } from './FileEditTool.js'
+import { getSnippetForTwoFileDiff } from './utils.js'
+
+test('external changes number later hunks using the current file', () => {
+  const original = Array.from({ length: 64 }, (_, i) => 'row-' + (i + 1))
+  for (const [removed, added, expected] of [[0, 2, 52], [2, 0, 48], [1, 1, 50]] as const) {
+    const changed = [...original]
+    changed[49] = 'target'
+    changed.splice(3, removed, ...Array<string>(added).fill('added'))
+    const snippet = getSnippetForTwoFileDiff(original.join('\n'), changed.join('\n'))
+    expect(snippet.split('\n')).toContain(`${expected}\ttarget`)
+  }
+})
 
 test('Edit rechecks file contents and notebook type when it applies the edit', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-edit-guards-'))
