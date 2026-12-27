@@ -240,7 +240,7 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
 
     // Capture before keepWorktree/cleanupWorktree null out currentWorktreeSession.
     const {
-      originalCwd,
+      originalCwd: previousCwd,
       worktreePath,
       worktreeBranch,
       tmuxSessionName,
@@ -264,8 +264,12 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
       originalHeadCommit,
     )) ?? { changedFiles: 0, commits: 0 }
 
+    const location = (cwd: string) => cwd === previousCwd
+      ? `Session is now back in ${cwd}.`
+      : `The original directory ${previousCwd} no longer exists, so the session is now in ${cwd}.`
+
     if (input.action === 'keep') {
-      await keepWorktree()
+      const originalCwd = await keepWorktree()
       restoreSessionToOriginalCwd(originalCwd, projectRootIsWorktree)
 
       logEvent('tengu_worktree_kept', {
@@ -284,7 +288,7 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
           worktreePath,
           worktreeBranch,
           tmuxSessionName,
-          message: `Exited worktree. Your work is preserved at ${worktreePath}${worktreeBranch ? ` on branch ${worktreeBranch}` : ''}. Session is now back in ${originalCwd}.${tmuxNote}`,
+          message: `Exited worktree. Your work is preserved at ${worktreePath}${worktreeBranch ? ` on branch ${worktreeBranch}` : ''}. ${location(originalCwd)}${tmuxNote}`,
         },
       }
     }
@@ -293,7 +297,7 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
     if (tmuxSessionName) {
       await killTmuxSession(tmuxSessionName)
     }
-    await cleanupWorktree()
+    const originalCwd = await cleanupWorktree()
     restoreSessionToOriginalCwd(originalCwd, projectRootIsWorktree)
 
     logEvent('tengu_worktree_removed', {
@@ -321,7 +325,7 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
         worktreeBranch,
         discardedFiles: changedFiles,
         discardedCommits: commits,
-        message: `Exited and removed worktree at ${worktreePath}.${discardNote} Session is now back in ${originalCwd}.`,
+        message: `Exited and removed worktree at ${worktreePath}.${discardNote} ${location(originalCwd)}`,
       },
     }
   },

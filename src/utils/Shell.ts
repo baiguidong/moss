@@ -53,12 +53,11 @@ export function getShellResetCwd(): string {
   return recoveredShellDirs.get(shellDirectoryKey()) ?? getSessionOriginalCwd()
 }
 
-async function recoverShellDirectory(): Promise<string> {
-  const key = shellDirectoryKey()
+export async function createEmptyShellDirectory(key?: string): Promise<string> {
   const dir = await mkdtemp(resolve(homedir(), '.moss-empty-'))
-  recoveredShellDirs.set(key, dir)
+  if (key) recoveredShellDirs.set(key, dir)
   registerCleanup(async () => {
-    if (recoveredShellDirs.get(key) === dir) recoveredShellDirs.delete(key)
+    if (key && recoveredShellDirs.get(key) === dir) recoveredShellDirs.delete(key)
     // A subsequent command may have written files here. Never remove them.
     await rmdir(dir).catch(() => {})
   })
@@ -259,7 +258,7 @@ export async function exec(
     } catch (fallbackError) {
       if (isENOENT(cwdError) && isENOENT(fallbackError) && !abortSignal.aborted) {
         try {
-          const recovered = await recoverShellDirectory()
+          const recovered = await createEmptyShellDirectory(shellDirectoryKey())
           if (!setCurrentCwdOverride(recovered)) setCwdState(recovered)
           invalidateSessionEnvCache()
           return createFailedCommand(

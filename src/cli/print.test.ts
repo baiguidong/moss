@@ -5,9 +5,30 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
+import { getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
 import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+
+test('keeping a restored worktree exits even when its original directory is gone', async () => {
+  const side = await realpath(await mkdtemp(join(tmpdir(), 'moss-keep-')))
+  const previous = getCurrentWorktreeSession()
+  const processCwd = process.cwd()
+  try {
+    await runWithCwdOverride(side, async () => {
+      restoreWorktreeSession({
+        sessionId: 'test', worktreeName: 'side', worktreePath: side,
+        originalCwd: join(side, 'deleted'),
+      })
+      expect(await keepWorktree()).toBe(side)
+      expect(getCurrentWorktreeSession()).toBeNull()
+      expect(process.cwd()).toBe(processCwd)
+    })
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(side, { recursive: true, force: true })
+  }
+})
 
 test('print restores a saved worktree only when continuing the original session', () => {
   const worktreeSession = { worktreePath: '/fixture/side' } as never

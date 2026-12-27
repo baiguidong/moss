@@ -56,9 +56,8 @@ export function WorktreeExitDialog({
         // If no changes and no commits, clean up silently
         if (changeLines.length === 0 && count === 0) {
           setStatus('removing');
-          void cleanupWorktree().then(() => {
-            process.chdir(worktreeSession.originalCwd);
-            setCwd(worktreeSession.originalCwd);
+          void cleanupWorktree().then(exitCwd => {
+            setCwd(exitCwd);
             recordWorktreeExit();
             getPlansDirectory.cache.clear?.();
             setResultMessage('Worktree removed (no changes)');
@@ -94,7 +93,14 @@ export function WorktreeExitDialog({
   if (status === 'loading' || status === 'done') {
     return null;
   }
-  async function handleSelect(value: string) {
+  function handleSelect(value: string) {
+    void exitWorktree(value).catch(error => {
+      logForDebugging(`Failed to exit worktree: ${error}`, { level: 'error' });
+      setResultMessage('Worktree exit failed. Check the worktree before retrying.');
+      setStatus('done');
+    });
+  }
+  async function exitWorktree(value: string) {
     if (!worktreeSession) return;
     const hasTmux = Boolean(worktreeSession.tmuxSessionName);
     if (value === 'keep' || value === 'keep-with-tmux') {
@@ -103,9 +109,7 @@ export function WorktreeExitDialog({
         commits: commitCount,
         changed_files: changes.length
       });
-      await keepWorktree();
-      process.chdir(worktreeSession.originalCwd);
-      setCwd(worktreeSession.originalCwd);
+      setCwd(await keepWorktree());
       recordWorktreeExit();
       getPlansDirectory.cache.clear?.();
       if (hasTmux) {
@@ -123,9 +127,7 @@ export function WorktreeExitDialog({
       if (worktreeSession.tmuxSessionName) {
         await killTmuxSession(worktreeSession.tmuxSessionName);
       }
-      await keepWorktree();
-      process.chdir(worktreeSession.originalCwd);
-      setCwd(worktreeSession.originalCwd);
+      setCwd(await keepWorktree());
       recordWorktreeExit();
       getPlansDirectory.cache.clear?.();
       setResultMessage(`Worktree kept at ${worktreeSession.worktreePath} on branch ${worktreeSession.worktreeBranch}. Tmux session terminated.`);
@@ -140,9 +142,7 @@ export function WorktreeExitDialog({
         await killTmuxSession(worktreeSession.tmuxSessionName);
       }
       try {
-        await cleanupWorktree();
-        process.chdir(worktreeSession.originalCwd);
-        setCwd(worktreeSession.originalCwd);
+        setCwd(await cleanupWorktree());
         recordWorktreeExit();
         getPlansDirectory.cache.clear?.();
       } catch (error) {

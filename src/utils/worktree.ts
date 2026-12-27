@@ -828,20 +828,21 @@ export async function createWorktreeForSession(
   return created
 }
 
-export async function keepWorktree(): Promise<void> {
+export async function keepWorktree(): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
-    return
+    throw new Error('Not in a worktree session')
   }
 
   try {
-    const { worktreePath, originalCwd, worktreeBranch } = worktreeSession
+    const { worktreePath, worktreeBranch } = worktreeSession
+    const exitCwd = await worktreeExitDirectory(worktreeSession, 'keep')
 
     // Change back to original directory first. In the embedded multi-session
     // runtime (ALS context present) the process cwd is shared by concurrent
     // sessions — the caller (ExitWorktreeTool) restores the ALS cwd instead.
     if (!hasCwdOverrideContext()) {
-      process.chdir(originalCwd)
+      process.chdir(exitCwd)
     }
 
     // Clear the session but keep the worktree intact
@@ -859,27 +860,52 @@ export async function keepWorktree(): Promise<void> {
     logForDebugging(
       `You can continue working there by running: cd ${worktreePath}`,
     )
+    return exitCwd
   } catch (error) {
     logForDebugging(`Error keeping worktree: ${error}`, {
       level: 'error',
     })
+    throw error
   }
 }
 
-export async function cleanupWorktree(): Promise<void> {
+async function worktreeExitDirectory(
+  session: WorktreeSession,
+  action: 'keep' | 'remove',
+): Promise<string> {
+  try {
+    await stat(session.originalCwd)
+    return session.originalCwd
+  } catch (error) {
+    if (getErrnoCode(error) !== 'ENOENT') throw error
+  }
+  if (action === 'keep') return session.worktreePath
+  // Never run the next command in an arbitrary parent of a removed directory.
+  const { createEmptyShellDirectory } = await import('./Shell.js')
+  return createEmptyShellDirectory()
+}
+
+export async function cleanupWorktree(): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
-    return
+    throw new Error('Not in a worktree session')
   }
 
   try {
     const { worktreePath, originalCwd, worktreeBranch, hookBased } =
       worktreeSession
+    const exitCwd = await worktreeExitDirectory(worktreeSession, 'remove')
+    const gitCwd = exitCwd === originalCwd || hookBased
+      ? originalCwd
+      : findCanonicalGitRoot(worktreePath)
+    if (!gitCwd || gitCwd === worktreePath) {
+      throw new Error('Cannot locate the original repository for worktree cleanup')
+    }
 
     // Change back to original directory first (see keepWorktree for why the
     // process-wide chdir is skipped inside an ALS session context).
     if (!hasCwdOverrideContext()) {
-      process.chdir(originalCwd)
+      process.chdir(exitCwd)
     }
 
     if (hookBased) {
@@ -902,13 +928,11 @@ export async function cleanupWorktree(): Promise<void> {
         await execFileNoThrowWithCwd(
           gitExe(),
           ['worktree', 'remove', '--force', worktreePath],
-          { cwd: originalCwd },
+          { cwd: gitCwd },
         )
 
       if (removeCode !== 0) {
-        logForDebugging(`Failed to remove linked worktree: ${removeError}`, {
-          level: 'error',
-        })
+        throw new Error(`Failed to remove linked worktree: ${removeError}`)
       } else {
         logForDebugging(`Removed linked worktree at: ${worktreePath}`)
       }
@@ -932,7 +956,7 @@ export async function cleanupWorktree(): Promise<void> {
         await execFileNoThrowWithCwd(
           gitExe(),
           ['branch', '-D', worktreeBranch],
-          { cwd: originalCwd },
+          { cwd: gitCwd },
         )
 
       if (deleteBranchCode !== 0) {
@@ -946,10 +970,12 @@ export async function cleanupWorktree(): Promise<void> {
     }
 
     logForDebugging('Linked worktree cleaned up completely')
+    return exitCwd
   } catch (error) {
     logForDebugging(`Error cleaning up worktree: ${error}`, {
       level: 'error',
     })
+    throw error
   }
 }
 
