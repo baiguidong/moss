@@ -288,16 +288,20 @@ async function getOrCreateWorktree(
   const worktreePath = worktreePathFor(repoRoot, slug)
   const worktreeBranch = worktreeBranchName(slug)
 
-  // Fast resume path: if the worktree already exists skip fetch and creation.
-  // Read the .git pointer file directly (no subprocess, no upward walk) — a
-  // subprocess `rev-parse HEAD` burns ~15ms on spawn overhead even for a 2ms
-  // task, and the await yield lets background spawnSyncs pile on (seen at 55ms).
+  // Resume without fetching. The linked HEAD may already contain unpushed
+  // commits, so comparing against itself would make them safe to discard.
   const existingHead = await readWorktreeHeadSha(worktreePath)
   if (existingHead) {
+    const base = await execFileNoThrowWithCwd(
+      gitExe(), ['rev-parse', '--verify', 'HEAD'], { cwd: repoRoot },
+    )
+    if (base.code !== 0 || !base.stdout.trim()) {
+      throw new Error('Cannot verify the original repository HEAD. The existing worktree was left intact.')
+    }
     return {
       worktreePath,
       worktreeBranch,
-      headCommit: existingHead,
+      headCommit: base.stdout.trim(),
       existed: true,
     }
   }

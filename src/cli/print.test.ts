@@ -29,6 +29,35 @@ test('worktree includes keep unquoted names in the root and ignored directories'
   }
 })
 
+test('reentering a named worktree counts its existing unpushed commits', async () => {
+  const { createWorktreeForSession, inspectWorktreeChanges } = await import('../utils/worktree.js')
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-resume-tree-')))
+  const previous = getCurrentWorktreeSession()
+  const tree = join(root, '.moss', 'worktrees', 'side')
+  const git = (...args: string[]) => {
+    const result = spawnSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', ...args], {
+      cwd: root, env: { HOME: root, PATH: process.env.PATH }, encoding: 'utf8',
+    })
+    expect(result.status).toBe(0)
+    return result.stdout.trim()
+  }
+  try {
+    git('init', '-b', 'main')
+    git('commit', '--allow-empty', '-m', 'base')
+    git('worktree', 'add', '-b', 'worktree-side', tree)
+    git('-C', tree, 'commit', '--allow-empty', '-m', 'local only')
+    await runWithCwdOverride(root, async () => {
+      const session = await createWorktreeForSession('owner', 'side')
+      expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
+      await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
+      expect(git('log', '-1', '--format=%s', 'worktree-side')).toBe('local only')
+    })
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('even explicit discard protects another live session in the worktree', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-live-tree-')))
   const original = process.env.MOSS_CONFIG_DIR
