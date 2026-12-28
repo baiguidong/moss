@@ -1,0 +1,1111 @@
+{
+  "rea": {
+    "orphanOld336": {
+      "evidence_id": "ev_f068dc400d20123aa2ecc04cae31b2bb40e71fad994810c36069133359fa4e2a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "orphan",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 messages.4.content.0: unexpected `tool_use_id` found in `tool_result` block"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "ck must have a corresponding `tool_use` block in the previous message.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4.content.0: unexpected "
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4.content.0: unexpected "
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 due to tool use concurrency issues."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 due to tool use concurrency issues.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 due to tool use concurrency issue"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 due to tool use concurrency issue"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "duplicate",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 messages.4: tool_use ids must be unique"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 messages.4: tool_use ids must be unique",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4: tool_use ids must be "
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4: tool_use ids must be "
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 bad request"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 bad request",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 bad request\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 bad request\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "orphanUp336": {
+      "evidence_id": "ev_63cec03768e4a134eb60b81c58ce086b89f29930fceb863b81a6eec5988286b7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "orphan",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 orphaned tool_result in conversation history."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 orphaned tool_result in conversation history.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 orphaned tool_result in conversat"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 orphaned tool_result in conversat"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 due to tool use concurrency issues."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 due to tool use concurrency issues.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 due to tool use concurrency issue"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 due to tool use concurrency issue"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "duplicate",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 messages.4: tool_use ids must be unique"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 messages.4: tool_use ids must be unique",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4: tool_use ids must be "
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 messages.4: tool_use ids must be "
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "API Error: 400 bad request"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 bad request",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 bad request\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 bad request\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
