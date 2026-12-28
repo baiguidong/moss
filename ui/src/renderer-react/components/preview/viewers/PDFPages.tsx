@@ -116,7 +116,7 @@ export default function PDFPages({ filePath, fileVersion, title, presentation = 
   }, [stateKey]);
   React.useEffect(() => {
     let active = true; setError(''); setLinkError(''); setPdf(undefined); setSizes([]); ready.current = false; restored.current = false;
-    const assets = new URL(import.meta.env.DEV ? '/pdfjs-assets/' : './pdfjs-assets/', document.baseURI).href;
+    const assets = new URL(import.meta.env.DEV ? '/pdfjs-assets/' : '../pdfjs-assets/', import.meta.url).href;
     const url = new URL(createOfflinePreviewUrl(filePath), document.baseURI);
     if (fileVersion !== undefined) url.searchParams.set('v', String(fileVersion));
     const task = getDocument({ cMapUrl: assets + 'cmaps/', cMapPacked: true, standardFontDataUrl: assets + 'standard_fonts/', wasmUrl: assets + 'wasm/', url: url.href, isEvalSupported: false });

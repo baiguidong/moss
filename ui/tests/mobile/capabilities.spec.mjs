@@ -148,6 +148,41 @@ test('触摸打开工作区 WAV，实际解码且播放时间前进', async ({ m
   await expect.poll(() => audio.evaluate(element => element.currentTime)).toBeGreaterThan(0.1);
 });
 
+test('从手机工作区打开 PDF，加载字体并渲染页面', async ({ mobile: page, host }) => {
+  const workspace = await mkdtemp(path.join(host.home, 'PDF '));
+  const name = '工作区 PDF #1.pdf';
+  const title = 'Mobile PDF preview';
+  const content = `BT /F1 24 Tf 18 150 Td (${title}) Tj /F2 24 Tf 0 -30 Td (a) Tj ET\n`;
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 280 180] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>',
+    `<< /Length ${content.length} >>\nstream\n${content}endstream`,
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets = ['0000000000 65535 f \n'];
+  for (const [index, object] of objects.entries()) {
+    offsets.push(`${String(pdf.length).padStart(10, '0')} 00000 n \n`);
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  }
+  pdf += `xref\n0 ${offsets.length}\n${offsets.join('')}trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${pdf.length}\n%%EOF\n`;
+  await writeFile(path.join(workspace, name), pdf);
+  await page.goto(host.origin + '/m/');
+  await expect(button(page, '新会话')).toBeVisible();
+  await openSession(page, workspace);
+  await workspacePanel(page);
+  const font = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/FoxitSymbol.pfb'));
+  await page.getByText(name, { exact: true }).tap();
+  const preview = page.locator('[data-pdf-preview]');
+  await expect(preview.locator('[data-pdf-page="1"] canvas[data-painted="true"]')).toBeVisible();
+  await expect(preview.locator('.textLayer').getByText(title, { exact: true })).toBeAttached();
+  const fontResponse = await font;
+  expect(new URL(fontResponse.url()).pathname).toBe('/pdfjs-assets/standard_fonts/FoxitSymbol.pfb');
+  expect(fontResponse.ok()).toBe(true);
+});
+
 test('附件上传失败可重试，刷新并重新打开会话后草稿和附件仍在', async ({ mobile: page, host }) => {
   const workspace = await mkdtemp(path.join(host.home, '重试 '));
   const session = await openSession(page, workspace);
