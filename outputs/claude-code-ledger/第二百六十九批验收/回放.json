@@ -1,0 +1,3691 @@
+{
+  "rea": {
+    "ephemeralNew269": {
+      "evidence_id": "ev_8d2e2c707efc24f6ce215e57b874393f384687c3da25ff9f8357774de58e1584",
+      "exit": 0,
+      "results": [
+        {
+          "key": "saved",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a47646c6a2333d257 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a47646c6a2333d257 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a47646c6a2333d257 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a47646c6a2333d257 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a47646c6a2333d257</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>31</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "nosave",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a223d81a36bfa5043 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a223d81a36bfa5043 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a223d81a36bfa5043 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a223d81a36bfa5043 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a223d81a36bfa5043</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>36</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "noid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ad1dceac0671633fb (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ad1dceac0671633fb (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ad1dceac0671633fb (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: ad1dceac0671633fb (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"ad1dceac0671633fb\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>ad1dceac0671633fb</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "ephemeralOld269": {
+      "evidence_id": "ev_b26519807cd720fa1a0e7a8b7a0275befe71f5ef2a366c8e8b53707972f0ffa5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "saved",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a04dce68d5c12b14d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a04dce68d5c12b14d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a04dce68d5c12b14d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a04dce68d5c12b14d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a04dce68d5c12b14d</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>21</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "nosave",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a5d655c36ff7f2afa (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a5d655c36ff7f2afa (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a5d655c36ff7f2afa\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a5d655c36ff7f2afa\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a5d655c36ff7f2afa (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a5d655c36ff7f2afa\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a5d655c36ff7f2afa\\\"}\"}]}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "noid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a6147fe932292c643 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a6147fe932292c643 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"a6147fe932292c643\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a6147fe932292c643\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"a6147fe932292c643\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a6147fe932292c643\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a6147fe932292c643 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"a6147fe932292c643\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a6147fe932292c643\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"Agent \\\\\\\"a6147fe932292c643\\\\\\\" is stopped (completed) and could not be resumed: No transcript found for agent ID: a6147fe932292c643\\\"}\"}]}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "ephemeralUp269": {
+      "evidence_id": "ev_59eef201e57b391bc053bc7f61c1b1328e5421e3ef79bdd566e695921fba8237",
+      "exit": 0,
+      "results": [
+        {
+          "key": "saved",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a61a424a25d930964 (internal ID - do not mention to user. Use SendMessage with to: 'a61a424a25d930964', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a61a424a25d930964 (internal ID - do not mention to user. Use SendMessage with to: 'a61a424a25d930964', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a61a424a25d930964\\\",\\\"pin\\\":{\\\"id\\\":\\\"a61a424a25d930964\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f9ea10\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a61a424a25d930964\\\",\\\"pin\\\":{\\\"id\\\":\\\"a61a424a25d930964\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f9ea10\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>a61a424a25d930964</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>45</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a61a424a25d930964 (internal ID - do not mention to user. Use SendMessage with to: 'a61a424a25d930964', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a61a424a25d930964\\\",\\\"pin\\\":{\\\"id\\\":\\\"a61a424a25d930964\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f9ea10\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a61a424a25d930964\\\",\\\"pin\\\":{\\\"id\\\":\\\"a61a424a25d930964\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f9ea10\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a61a424a25d930964</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>45</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>a61a424a25d930964</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1605</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "nosave",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ad2068a8c2e2cfe96 (internal ID - do not mention to user. Use SendMessage with to: 'ad2068a8c2e2cfe96', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ad2068a8c2e2cfe96 (internal ID - do not mention to user. Use SendMessage with to: 'ad2068a8c2e2cfe96', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"pin\\\":{\\\"id\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f8a861\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"pin\\\":{\\\"id\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f8a861\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>ad2068a8c2e2cfe96</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ad2068a8c2e2cfe96 (internal ID - do not mention to user. Use SendMessage with to: 'ad2068a8c2e2cfe96', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"pin\\\":{\\\"id\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f8a861\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"pin\\\":{\\\"id\\\":\\\"ad2068a8c2e2cfe96\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"f8a861\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>ad2068a8c2e2cfe96</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>ad2068a8c2e2cfe96</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1577</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "noid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a0488ccb5a1c86909 (internal ID - do not mention to user. Use SendMessage with to: 'a0488ccb5a1c86909', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a0488ccb5a1c86909 (internal ID - do not mention to user. Use SendMessage with to: 'a0488ccb5a1c86909', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent a0488cc\\\",\\\"resumedAgentId\\\":\\\"a0488ccb5a1c86909\\\",\\\"pin\\\":{\\\"id\\\":\\\"a0488ccb5a1c86909\\\",\\\"name\\\":\\\"a0488ccb5a1c86909\\\",\\\"ref\\\":\\\"7c09b3\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent a0488cc\\\",\\\"resumedAgentId\\\":\\\"a0488ccb5a1c86909\\\",\\\"pin\\\":{\\\"id\\\":\\\"a0488ccb5a1c86909\\\",\\\"name\\\":\\\"a0488ccb5a1c86909\\\",\\\"ref\\\":\\\"7c09b3\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>a0488ccb5a1c86909</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>21</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a0488ccb5a1c86909 (internal ID - do not mention to user. Use SendMessage with to: 'a0488ccb5a1c86909', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent a0488cc\\\",\\\"resumedAgentId\\\":\\\"a0488ccb5a1c86909\\\",\\\"pin\\\":{\\\"id\\\":\\\"a0488ccb5a1c86909\\\",\\\"name\\\":\\\"a0488ccb5a1c86909\\\",\\\"ref\\\":\\\"7c09b3\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent a0488cc\\\",\\\"resumedAgentId\\\":\\\"a0488ccb5a1c86909\\\",\\\"pin\\\":{\\\"id\\\":\\\"a0488ccb5a1c86909\\\",\\\"name\\\":\\\"a0488ccb5a1c86909\\\",\\\"ref\\\":\\\"7c09b3\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a0488ccb5a1c86909</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>21</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>a0488ccb5a1c86909</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1577</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "repeatNew269": {
+      "evidence_id": "ev_bb7e96d8b2c5b5a2c18e29a2a124d469f1e38b976963ca1f15fc2ac58c66b4c7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "saved",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 3,
+              "role": "worker",
+              "length": 549,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 6,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>aca3ce0bc0bb53370</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>75</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 7,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: aca3ce0bc0bb53370 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>aca3ce0bc0bb53370</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>75</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>aca3ce0bc0bb53370</task-id>\\n<tool-use-id>toolu219_4</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>36</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "nosave",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 3,
+              "role": "worker",
+              "length": 549,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 6,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a739379e<pid>ecd0d</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>15</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 7,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a739379e<pid>ecd0d (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp><pid>ecd0d.output\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"lab219\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a739379e<pid>ecd0d</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>15</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a739379e<pid>ecd0d</task-id>\\n<tool-use-id>toolu219_4</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>26</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "noid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "connector_ids",
+                "skill_ids",
+                "app_ids",
+                "expert_id",
+                "model",
+                "run_in_background",
+                "name",
+                "team_name",
+                "task_id",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo"
+              ],
+              "notices": [],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 2,
+              "role": "worker",
+              "length": 480,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}],\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 3,
+              "role": "worker",
+              "length": 549,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 6,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a4fbf076028a76927</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>17</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 7,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nworker name: lab219 (use SendMessage with to: 'lab219' to continue this worker).\\nagentId: a4fbf076028a76927 (internal task ID - do not mention to user.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avo",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <tmp>\\\"}\"}]"
+              ],
+              "notices": [
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"tool_use_id\":\"toolu219_4\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Agent \\\\\\\"a4fbf076028a76927\\\\\\\" resumed in the background with your message. You'll be notified when it finishes. Output: <output>\\\"}\"}]}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a4fbf076028a76927</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>17</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"type\":\"text\",\"text\":\"<task-notification>\\n<task-id>a4fbf076028a76927</task-id>\\n<tool-use-id>toolu219_4</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" completed</summary>\\n<result>RESUMED219</result>\\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>50</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "name": "lab219",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "repeatUp269": {
+      "evidence_id": "ev_482ba3f829b94b9811c8015d21d21758ce7fb24fa562eaa4665363661a0c8cd9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "saved",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a47ead27edfef52d5 (internal ID - do not mention to user. Use SendMessage with to: 'a47ead27edfef52d5', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a47ead27edfef52d5 (internal ID - do not mention to user. Use SendMessage with to: 'a47ead27edfef52d5', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>63</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 8426,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a47ead27edfef52d5 (internal ID - do not mention to user. Use SendMessage with to: 'a47ead27edfef52d5', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>63</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]}",
+                "sk-notification>\\n<task-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1638</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a47ead27edfef52d5 (internal ID - do not mention to user. Use SendMessage with to: 'a47ead27edfef52d5', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>63</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a47ead27edfef52d5\\\",\\\"pin\\\":{\\\"id\\\":\\\"a47ead27edfef52d5\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"7b0c89\\\"}}\"}]}",
+                "reated as approval or consent.\\n\\n<task-notification>\\n<task-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1638</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>a47ead27edfef52d5</task-id>\\n<tool-use-id>toolu219_5</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>3205</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "nosave",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a64834a7e6bb7da33 (internal ID - do not mention to user. Use SendMessage with to: 'a64834a7e6bb7da33', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a64834a7e6bb7da33 (internal ID - do not mention to user. Use SendMessage with to: 'a64834a7e6bb7da33', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>38</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 8426,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a64834a7e6bb7da33 (internal ID - do not mention to user. Use SendMessage with to: 'a64834a7e6bb7da33', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>38</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]}",
+                "sk-notification>\\n<task-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1579</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a64834a7e6bb7da33 (internal ID - do not mention to user. Use SendMessage with to: 'a64834a7e6bb7da33', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>38</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent lab219\\\",\\\"resumedAgentId\\\":\\\"a64834a7e6bb7da33\\\",\\\"pin\\\":{\\\"id\\\":\\\"a64834a7e6bb7da33\\\",\\\"name\\\":\\\"lab219\\\",\\\"ref\\\":\\\"97e701\\\"}}\"}]}",
+                "reated as approval or consent.\\n\\n<task-notification>\\n<task-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1579</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>a64834a7e6bb7da33</task-id>\\n<tool-use-id>toolu219_5</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>3153</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "noid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "args": [
+                "description",
+                "prompt",
+                "subagent_type",
+                "model",
+                "effort",
+                "run_in_background",
+                "name",
+                "team_name",
+                "mode",
+                "isolation"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aed48939a1e0bcff6 (internal ID - do not mention to user. Use SendMessage with to: 'aed48939a1e0bcff6', summary: '<5-10 word recap>' to continue thi"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8248,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219"
+              ],
+              "unchangedPrefix": null,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aed48939a1e0bcff6 (internal ID - do not mention to user. Use SendMessage with to: 'aed48939a1e0bcff6', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]}",
+                "<task-notification>\\n<task-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>45</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "idFound": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 8426,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "AGAIN219",
+                "RESUMED219",
+                "PING219"
+              ],
+              "unchangedPrefix": false,
+              "first": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aed48939a1e0bcff6 (internal ID - do not mention to user. Use SendMessage with to: 'aed48939a1e0bcff6', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>45</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]}",
+                "sk-notification>\\n<task-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1587</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": true
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aed48939a1e0bcff6 (internal ID - do not mention to user. Use SendMessage with to: 'aed48939a1e0bcff6', summary: '<5-10 word recap>' to continue thi",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]",
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]"
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}",
+                "{\"tool_use_id\":\"toolu219_2\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]}",
+                "e treated as approval or consent.\\n\\n<task-notification>\\n<task-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>FINISH219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>45</duration_ms></usage>\\n</task-notification>\"}",
+                "{\"tool_use_id\":\"toolu219_5\",\"type\":\"tool_result\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Resuming agent aed4893\\\",\\\"resumedAgentId\\\":\\\"aed48939a1e0bcff6\\\",\\\"pin\\\":{\\\"id\\\":\\\"aed48939a1e0bcff6\\\",\\\"name\\\":\\\"aed48939a1e0bcff6\\\",\\\"ref\\\":\\\"46a3fc\\\"}}\"}]}",
+                "reated as approval or consent.\\n\\n<task-notification>\\n<task-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_2</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>1587</duration_ms></usage>\\n</task-notification>\"}",
+                "ask-id>aed48939a1e0bcff6</task-id>\\n<tool-use-id>toolu219_5</tool-use-id>\\n<output-file><output></output-file>\\n<status>completed</status>\\n<summary>Agent \\\"local check\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>RESUMED219</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>3198</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
