@@ -2041,6 +2041,7 @@ function runHeadlessStreaming(
               canUseTool,
               deferredPermissions: deferredForTurn,
               userSpecifiedModel: activeUserSpecifiedModel,
+              getUserSpecifiedModel: () => activeUserSpecifiedModel,
               fallbackModel: options.fallbackModel,
               jsonSchema: getInitJsonSchema() ?? options.jsonSchema,
               mutableMessages,

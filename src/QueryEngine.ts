@@ -371,6 +371,7 @@ export class QueryEngine {
       onInputRecorded?: () => void
       precedingInputs?: { text: string; uuid: string }[]
       onModelWait?: (waiting: boolean) => void
+      getUserSpecifiedModel?: () => string | undefined
       queuedHandoffSignal?: AbortSignal
     },
   ): AsyncGenerator<SDKMessage, void, unknown> {
@@ -973,6 +974,7 @@ export class QueryEngine {
       this.totalUsage = accumulateUsage(this.totalUsage, usage)
     }
     // Use the same streaming client and transcript lifecycle for text conversations.
+    let lastSelection = userSpecifiedModel
     // A single sampling request does not need the agent tool/hook loop.
     const response = plainConversation ? queryModelWithStreaming({
       messages, systemPrompt, thinkingConfig: initialThinkingConfig, tools: [],
@@ -986,6 +988,12 @@ export class QueryEngine {
       },
     }) : query({
       onModelWait: options?.onModelWait,
+      takeModelChange: () => {
+        const next = options?.getUserSpecifiedModel?.()
+        if (!next || next === lastSelection) return undefined
+        lastSelection = next
+        return parseUserSpecifiedModel(next)
+      },
       onNonStreamingUsage,
       // Recovery prompts stay out of the transcript, so the user-message
       // counter below cannot see these additional model turns.
@@ -1586,6 +1594,7 @@ export async function* ask({
   taskBudget,
   canUseTool,
   mutableMessages = [],
+  getUserSpecifiedModel,
   getReadFileCache,
   setReadFileCache,
   customSystemPrompt,
@@ -1621,6 +1630,7 @@ export async function* ask({
   taskBudget?: { total: number }
   canUseTool: CanUseToolFn
   mutableMessages?: Message[]
+  getUserSpecifiedModel?: () => string | undefined
   customSystemPrompt?: string
   appendSystemPrompt?: string
   userSpecifiedModel?: string
@@ -1676,6 +1686,7 @@ export async function* ask({
     yield* engine.submitMessage(prompt, {
       uuid: promptUuid,
       uuidFromClient: promptUuidFromClient,
+      getUserSpecifiedModel,
       isMeta,
     })
   } finally {

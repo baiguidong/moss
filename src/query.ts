@@ -206,6 +206,7 @@ function isWithheldMaxOutputTokens(
 
 export type QueryParams = {
   onModelWait?: (waiting: boolean) => void
+  takeModelChange?: () => string | undefined
   onNonStreamingUsage?: (usage: NonNullableUsage) => void
   onMissingToolRetry?: () => void
   messages: Message[]
@@ -353,6 +354,16 @@ async function* queryLoop(
     // is reassigned within an iteration (queryTracking, messages updates);
     // the rest are read-only between continue sites.
     let { toolUseContext } = state
+    // A validated SDK switch can arrive while a tool is running. Apply it
+    // once, leaving a later fallback in effect until another switch.
+    const nextModel = params.takeModelChange?.()
+    if (nextModel && nextModel !== toolUseContext.options.mainLoopModel) {
+      toolUseContext.options.mainLoopModel = nextModel
+      await deps.loadModelCapabilities?.(
+        resolveSessionMossModel(nextModel, toolUseContext.options.modelRole),
+        toolUseContext.abortController.signal,
+      )
+    }
     const {
       messages,
       autoCompactTracking,

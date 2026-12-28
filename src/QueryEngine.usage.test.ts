@@ -111,6 +111,30 @@ function toolResponseStream(id: number, plain = false) {
     { headers: { 'content-type': 'text/event-stream' } })
 }
 
+test('a validated SDK model switch reaches the next request of the same turn', async () => {
+  const models: string[] = []
+  let selected = 'fixture-first'
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [] })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    models.push(JSON.parse(String(init?.body)).model)
+    selected = 'fixture-second'
+    return toolResponseStream(models.length, models.length > 1)
+  })
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+      canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: selected, customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    for await (const _ of engine.submitMessage('switch fixture', { getUserSpecifiedModel: () => selected })) {
+      // Consume the tool turn and its follow-up.
+    }
+    expect(models).toEqual(['fixture-first', 'fixture-second'])
+  })
+})
+
 test('an existing session can answer after its working directory disappears', async () => {
   const cwd = await realpath(await mkdtemp(join(root, 'workspace-')))
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
