@@ -1,12 +1,21 @@
 import { expect, test } from 'bun:test'
 import type { Tool } from '@modelcontextprotocol/sdk/types.js'
-import { normalizeToolSchema, schemaRejection } from './normalizeToolSchema.js'
+import { normalizeToolSchema, schemaRejection, toolRejection } from './normalizeToolSchema.js'
 
 const a = { properties: { x: { type: 'number' }, a: {} }, required: ['x', 'a'] }
 const b = { properties: { x: { type: 'string' }, b: {} }, required: ['x', 'b'] }
 function normalize(inputSchema: Tool['inputSchema']) {
   return normalizeToolSchema({ inputSchema, description: 'fixture' })
 }
+
+test('enforces the tool name limit after applying the server prefix', () => {
+  const prefix = 'mcp__sample__'
+  const name = 'x'.repeat(128 - prefix.length)
+  const schema = { type: 'object' as const, properties: {} }
+  expect(toolRejection(prefix + name, schema)).toBeUndefined()
+  expect(toolRejection(prefix + name + 'x', schema)).toContain('128')
+  expect(toolRejection(name + 'x', schema)).toBeUndefined()
+})
 
 test('reject only invalid top-level keys and meta-schema violations', () => {
   expect(schemaRejection({ type: 'object', properties: { 'bad key': {} } })).toContain('property key')

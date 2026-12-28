@@ -1,5 +1,5 @@
 import { validateFormContent } from './desktopForm.js'
-import { normalizeToolSchema, schemaRejection } from './normalizeToolSchema.js'
+import { normalizeToolSchema, toolRejection } from './normalizeToolSchema.js'
 import { AsyncResource } from 'node:async_hooks'
 import { LiveToolCatalog, catalogRevision } from './liveToolCatalog.js'
 import { listChangeHandler } from './listChangeHandler.js'
@@ -1649,9 +1649,9 @@ export const fetchToolsForClient = memoizeWithLRU(
         .map(tool => normalizeToolSchema(tool))
         .filter(tool => tool !== undefined)
         .filter(tool => {
-          const reason = schemaRejection(tool.inputSchema)
-          if (!reason) return true
           const name = skipPrefix && !appId ? tool.name : buildMcpToolName(client.name, tool.name, appId)
+          const reason = toolRejection(name, tool.inputSchema)
+          if (!reason) return true
           dropped.push(JSON.stringify({ name, reason }))
           return false
         })

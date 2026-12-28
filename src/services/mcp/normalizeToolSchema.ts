@@ -19,6 +19,11 @@ export const validPropertyName = /^[a-zA-Z0-9_.-]{1,64}$/
 const draft = 'https://json-schema.org/draft/2020-12/schema'
 let validator: ReturnType<Ajv2020['getSchema']> | null
 
+export function toolRejection(name: string, schema: Tool['inputSchema']): string | undefined {
+  if (name.length > 128) return 'tool name exceeds the 128 character limit'
+  return schemaRejection(schema)
+}
+
 export function schemaRejection(schema: Tool['inputSchema']): string | undefined {
   for (const key of Object.keys(schema.properties ?? {})) {
     if (!validPropertyName.test(key)) {
