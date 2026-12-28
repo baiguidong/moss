@@ -881,6 +881,9 @@ export async function* executeNonStreamingRequest(
         MAX_NON_STREAMING_TOKENS,
       )
 
+      // The SDK clears its fetch timeout at headers, before parsing the body.
+      const deadline = new AbortController()
+      const timer = setTimeout(() => deadline.abort(), fallbackTimeoutMs)
       try {
         // biome-ignore lint/plugin: non-streaming API call
         return await anthropic.beta.messages.create(
@@ -889,11 +892,14 @@ export async function* executeNonStreamingRequest(
             model: normalizeModelStringForAPI(adjustedParams.model),
           },
           {
-            signal: retryOptions.signal,
+            signal: AbortSignal.any([retryOptions.signal, deadline.signal]),
             timeout: fallbackTimeoutMs,
           },
         )
       } catch (err) {
+        if (deadline.signal.aborted && !retryOptions.signal.aborted) {
+          throw new APIConnectionTimeoutError({ message: 'Request timed out' })
+        }
         // User aborts are not errors — re-throw immediately without logging
         if (err instanceof APIUserAbortError) throw err
         // JSON parser errors can include fragments of a gateway's response.
@@ -921,6 +927,8 @@ export async function* executeNonStreamingRequest(
             'unknown') as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
         })
         throw err
+      } finally {
+        clearTimeout(timer)
       }
     },
     {

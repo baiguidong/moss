@@ -190,7 +190,7 @@ test('a parameter error is not evidence of unsupported native search', async () 
 async function runQuery(
   settings: Partial<AdvancedSettings>,
   firstResponse = sse([]),
-  fallbackResponse = new Response(JSON.stringify(responseMessage), {
+  fallbackResponse: Response | ((signal: AbortSignal) => Response) = new Response(JSON.stringify(responseMessage), {
     headers: { 'content-type': 'application/json' },
   }),
   retryBudget?: RetryBudget,
@@ -207,7 +207,8 @@ async function runQuery(
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
     requests.push(JSON.parse(String(init?.body)))
     if (requests.length === 1) return firstResponse
-    if (requests.length === 2) return fallbackResponse
+    if (requests.length === 2) return typeof fallbackResponse === 'function'
+      ? fallbackResponse(init!.signal!) : fallbackResponse
     throw new Error('Unexpected extra recovery request')
   })
   let fallbacks = 0
@@ -244,6 +245,29 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test('the fallback timeout includes reading the response body', async () => {
+    process.env.API_TIMEOUT_MS = '120'
+    process.env.CLAUDE_CODE_MAX_RETRIES = '0'
+    let cancelled = false
+    const result = await runQuery({}, sse([]), signal => new Response(new ReadableStream({
+      start(controller) {
+        const json = new TextEncoder().encode(JSON.stringify(responseMessage))
+        controller.enqueue(json.slice(0, 8))
+        const timer = setTimeout(() => {
+          controller.enqueue(json.slice(8))
+          controller.close()
+        }, 600)
+        signal.addEventListener('abort', () => {
+          clearTimeout(timer)
+          cancelled = true
+          controller.error(new DOMException('Aborted', 'AbortError'))
+        }, { once: true })
+      },
+    }), { headers: { 'content-type': 'application/json' } }))
+    expect(cancelled).toBe(true)
+    expect(result.assistants.at(-1)).toMatchObject({ isApiErrorMessage: true })
+  })
+
   test('a failed non-streaming fallback uses only the retries left after streaming', async () => {
     process.env.CLAUDE_CODE_MAX_RETRIES = '1'
     const error = Response.json({ type: 'error', error: { type: 'api_error', message: 'outage' } },
