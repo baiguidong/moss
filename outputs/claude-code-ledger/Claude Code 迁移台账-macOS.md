@@ -114,7 +114,7 @@
 | CC-323-f326cbe5e8 B6765 | 待核对 | 共享 | 2.1.323 · 2993 | `` Fixed a case where part of a saved session could be lost on NFS or FUSE file systems when Claude Code discarded a reply `` | 数据丢失 |  |
 | CC-317-81b0c57f87 B6288 | 待核对 | 共享 | 2.1.317 · 3589 | `` Fixed very long conversations losing their earlier summary when compaction had to shorten its own request `` | 数据丢失 |  |
 | CC-317-e38c2d7675 B6266 | 待核对 | 共享 | 2.1.317 · 3567 | `` Fixed session titles being lost in cloud and SDK sessions when a new message or Stop arrived while the title was generating `` | 数据丢失 |  |
-| CC-314-4244eddc1b B6160 | 待核对 | 共享 | 2.1.314 · 3757 | `` Fixed a rare case where a deleted session could reappear in the resume list as an almost empty entry `` | 数据丢失 |  |
+| CC-314-4244eddc1b B6160 | 待核对 | 共享 | 2.1.314 · 3757 | `` Fixed a rare case where a deleted session could reappear in the resume list as an almost empty entry `` | 数据丢失 | macOS · 仅元数据的读取一致，删除后重建待验 · [验收](macOS验收/CC-314-4244eddc1b/验收记录.md) |
 | CC-300-a3d9bc27b9 B5627 | 待核对 | 共享 | 2.1.300 · 4407 | `` Fixed resuming a headless or Agent SDK session losing its compaction summary or bringing back pre-compaction history, when the compaction followed a retried or unfinished reply in the same turn `` | 数据丢失 |  |
 | CC-299-162551646d B5477 | 待核对 | 共享 | 2.1.299 · 4524 | `` Fixed long conversations losing newly attached images on every turn after one oversized image was refused by the API `` | 数据丢失 |  |
 | CC-295-347e4a7bd1 B5307 | 待核对 | 共享 | 2.1.295 · 4828 | `` Fixed the prompt sent after a `/rewind` being lost, and the removed turns coming back, when the session was moved to the background or resumed after being killed `` | 数据丢失 |  |
@@ -904,7 +904,7 @@
 | CC-246-c7d0368f04 B2856 | 待核对 | 共享 | 2.1.246 · 7551 | `` Fixed a severe transcript slowdown when a diff contained a very long single line (e.g. a base64 string); such lines now render truncated with a marker `` | 功能与兼容 |  |
 | CC-239-31b0f977ff B2771 | 待核对 | 共享 | 2.1.239 · 7725 | `` Fixed sessions whose title starts with `/` being unaddressable by `SendMessage` and shown as "(untitled)" in `ListAgents` `` | 功能与兼容 |  |
 | CC-239-82fd2f2802 B2749 | 待核对 | 共享 | 2.1.239 · 7703 | `` Fixed `/resume` and the agents view showing a session as recently changed (and reordering it) when only its file was touched or it was merely reopened `` | 功能与兼容 |  |
-| CC-239-aee30b7dd3 B2747 | 待核对 | 共享 | 2.1.239 · 7701 | `` Fixed custom session titles disappearing from `/resume` after more than ~64 KB of conversation was written following the rename `` | 功能与兼容 |  |
+| CC-239-aee30b7dd3 B2747 | 待核对 | 共享 | 2.1.239 · 7701 | `` Fixed custom session titles disappearing from `/resume` after more than ~64 KB of conversation was written following the rename `` | 功能与兼容 | macOS · 标题位于中间时双方均漏读，需核对写入路径 · [验收](macOS验收/CC-239-aee30b7dd3/验收记录.md) |
 | CC-239-723af4fd70 B2742 | 待核对 | 共享 | 2.1.239 · 7696 | `` Fixed a race where pressing Esc with a prompt queued could let the next turn finish early, leaving the session idle while Claude was still working and letting a later resubmit repeat actions `` | 功能与兼容 |  |
 | CC-238-f2fcd4c2bf B2712 | 待核对 | 共享 | 2.1.238 · 7767 | `` Fixed remote sessions exiting when a client delivered a user message without a valid role `` | 功能与兼容 |  |
 | CC-237-628840fcd5 B2691 | 待核对 | 共享 | 2.1.237 · 7790 | `` Fixed prompt caching for sessions using an LLM gateway or custom base URL `` | 功能与兼容 |  |
