@@ -1,0 +1,582 @@
+{
+  "rea": {
+    "boundaryNew278": {
+      "evidence_id": "ev_52f0fe9140f80caa8713471c8e7d883163d0fb42851e7eaeaf3249bc939223c7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "setting",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "agent",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.\n"
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "boundaryOld278": {
+      "evidence_id": "ev_7e5428ffbf6ef1a22ea32a542edc03b5fdf183d93a15441b37636aa07b8fc937",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "setting",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "agent",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "boundaryUp278": {
+      "evidence_id": "ev_82cc54793ef96626ae7f478765201a27e752ba1df0de433a80ad53c5d35f743b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-opus-5-5 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-opus-5-5 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "setting",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-opus-5-5 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "agent",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-opus-5-5 instead.\n"
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "policyNew278": {
+      "evidence_id": "ev_4bcf88c4390c9214c61767a0abbf06d86907a19f45fe5176b7aff8fac2894c17",
+      "exit": 0,
+      "results": [
+        {
+          "key": "text",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "ials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"<id>\"}]",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "stream",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "out": "nials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"<id>\"}",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "allowed",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "default",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "policyOld278": {
+      "evidence_id": "ev_194b1b4ecd195c4b050381ee719443ab18a7eea0bd3eefeecd77ec8c58416afe",
+      "exit": 0,
+      "results": [
+        {
+          "key": "text",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "ials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"<id>\"}]",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "stream",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "out": "nials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"<id>\"}",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "allowed",
+          "events": [
+            {
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "default",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "policyUp278": {
+      "evidence_id": "ev_1a2741f3338d26123d3d4e9794c6e93a50537578401f285add351e1bf31c2010",
+      "exit": 0,
+      "results": [
+        {
+          "key": "text",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": "Model \"haiku\" is restricted by your organization's settings. Using claude-opus-5-5 instead.\n"
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "uest_ms\":39,\"first_content_frame_ms\":41,\"queued_turn_count\":0,\"result_index\":0}]",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "stream",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "out": "ider\":\"firstParty\",\"costBasis\":\"list\"}},\"written_at\":\"2026-12-28T03:28:59.457Z\"}",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "allowed",
+          "events": [
+            {
+              "model": "claude-haiku-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "default",
+          "events": [
+            {
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

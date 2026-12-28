@@ -1,0 +1,2044 @@
+{
+  "rea": {
+    "asyncNew277": {
+      "evidence_id": "ev_e8f32a5c27cb4e4ad5ba12c36dbc84e3d10efaf111e3fd137ad1d2f5c9394b5f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "single",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "logmulti",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ack",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "acksingle",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "asyncOld277": {
+      "evidence_id": "ev_d2aee54ddac186d55c08382e3b35fc311484db9b86d74dba145cf8778c00e4c2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "single",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "logmulti",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ack",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "acksingle",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "asyncUp277": {
+      "evidence_id": "ev_f0f775a345ef0648888f84425b3e125782c0044d506575d96c1e62322894bf82",
+      "exit": 0,
+      "results": [
+        {
+          "key": "single",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "logmulti",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "ack",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "acksingle",
+          "events": [
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222"
+              ]
+            },
+            {
+              "markers": [
+                "SNAPSHOT_222",
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exitNew277": {
+      "evidence_id": "ev_2bf24971b3ed2fc046409c1d70c73a087a05178a7bff13ce20c9793dfd395307",
+      "exit": 0,
+      "results": [
+        {
+          "key": "err",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                ":\"(Bash completed with no output)\\n\\n<system-reminder>\\nPreToolUse:Read hook exited with code 2 in the background. It did not block the operation. Stderr: STDERR277\\n</system-reminder>\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "STDERR277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                ":\"(Bash completed with no output)\\n\\n<system-reminder>\\nPreToolUse:Read hook exited with code 2 in the background. It did not block the operation. Stderr: STDERR277\\n</system-reminder>\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "STDERR277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                "277\\nPreToolUse:Read hook exited with code 2 in the background. It did not block the operation. Stderr: STDERR277\\n</system-reminder>\\n\\n<system-reminder>\\nEXTRA277\\n</system-reminder>\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "SYSTEM277",
+                "STDERR277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exitOld277": {
+      "evidence_id": "ev_13823c33a1348c8232daa3c68fe46f2c0529c595f0acb275c23ba73b892cd2f2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "err",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": [
+                "SYSTEM277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exitUp277": {
+      "evidence_id": "ev_b20c528bbc18116fdffa8301ac4fdd97d6139f9727e2bfb97183bb6348299c45",
+      "exit": 0,
+      "results": [
+        {
+          "key": "err",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                "{\"type\":\"text\",\"text\":\"PreToolUse:Read hook ran in the background and exited with code 2, so it didn't block anything. Its stderr: STDERR277\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "STDERR277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                "{\"type\":\"text\",\"text\":\"PreToolUse:Read hook ran in the background and exited with code 2, so it didn't block anything. Its stderr: STDERR277\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "STDERR277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "json",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [
+                "{\"type\":\"text\",\"text\":\"SYSTEM277\\nPreToolUse:Read hook ran in the background and exited with code 2, so it didn't block anything. Its stderr: STDERR277\\nEXTRA277\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": [
+                "SYSTEM277",
+                "STDERR277",
+                "EXTRA277"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            },
+            {
+              "content": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "277a": [
+      {
+        "key": "single",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "SYSTEM277",
+              "EXTRA277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "multi",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "SYSTEM277",
+              "EXTRA277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "logmulti",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": null
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "ack",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "SYSTEM277",
+              "EXTRA277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "acksingle",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "SYSTEM277",
+              "EXTRA277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ],
+    "277b": [
+      {
+        "key": "err",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "STDERR277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "out",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": null
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "both",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "STDERR277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": null
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "json",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": [
+              "SYSTEM277",
+              "STDERR277",
+              "EXTRA277"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "one",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": null
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "zero",
+        "events": [
+          {
+            "step": 1,
+            "markers": null
+          },
+          {
+            "step": 2,
+            "markers": null
+          },
+          {
+            "step": 3,
+            "markers": null
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
