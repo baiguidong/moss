@@ -117,6 +117,47 @@ test('startup accepts a blank global config only when there is no backup to reco
   expect(recoverable.stderr).toContain('moss.json.backup.200')
 })
 
+test('a failed config re-read skips the save and allows a later retry', () => {
+  const source = '{"numStartups":17,"projects":{"keep":{}}}'
+  writeFileSync(file, source)
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    import { readFileSync, writeFileSync, mkdirSync, rmdirSync } from 'node:fs'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { getFsImplementation } = await import('./src/utils/fsOperations.ts')
+    const { enableConfigs, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
+    enableConfigs()
+    const file = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const source = readFileSync(file, 'utf8')
+    const fs = getFsImplementation()
+    const read = fs.readFileSync
+    const update = config => ({ ...config, numStartups: 77 })
+    fs.readFileSync = (path, options) => {
+      if (path === file) throw Object.assign(new Error('read timed out'), { code: 'ETIMEDOUT' })
+      return read(path, options)
+    }
+    for (const save of [saveGlobalConfig, saveCurrentProjectConfig]) {
+      save(update)
+      assert.equal(readFileSync(file, 'utf8'), source)
+      assert.throws(() => save(update, { requireLock: true }), /read timed out/)
+      mkdirSync(file + '.lock')
+      save(update)
+      rmdirSync(file + '.lock')
+      assert.equal(readFileSync(file, 'utf8'), source)
+    }
+    fs.readFileSync = read
+    writeFileSync(file, '{"partial":')
+    saveGlobalConfig(update)
+    assert.equal(readFileSync(file, 'utf8'), '{"partial":')
+    writeFileSync(file, source)
+    saveGlobalConfig(update, { requireLock: true })
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, encoding: 'utf8' })
+  expect(child.stderr).toBe('')
+  expect(child.status).toBe(0)
+  expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ numStartups: 77, projects: { keep: {} } })
+})
+
 test('a startup I/O error protects the config even after the disk recovers', () => {
   const source = '{"numStartups":17,"projects":{"keep":{}}}'
   writeFileSync(file, source)

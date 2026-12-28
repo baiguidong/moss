@@ -610,14 +610,11 @@ export function saveGlobalConfig(
       level: 'error',
     })
     if (options?.requireLock) throw error
-    // Fall back to non-locked version on error. This fallback is a race
-    // window: if another process is mid-write (or the file got truncated),
-    // getConfig returns defaults. Refuse to write those over a good cached
-    // config to avoid wiping auth. See GH #3117.
-    const currentConfig = getConfig(
+    const currentConfig = readConfigForUpdate(
       getGlobalMossFile(),
       createDefaultGlobalConfig,
     )
+    if (!currentConfig) return
     if (wouldLoseAuthState(currentConfig)) {
       logForDebugging(
         'saveGlobalConfig fallback: re-read config is missing auth that cache has; refusing to write. See GH #3117.',
@@ -932,10 +929,8 @@ function saveConfigWithLock<A extends object>(
       }
     }
 
-    // Re-read the current config to get latest state. If the file is
-    // momentarily corrupted (concurrent writes, kill-during-write), this
-    // returns defaults -- we must not write those back over good config.
-    const currentConfig = getConfig(file, createDefault)
+    const currentConfig = readConfigForUpdate(file, createDefault, lockBeforeCreation)
+    if (!currentConfig) return false
     if (file === getGlobalMossFile() && wouldLoseAuthState(currentConfig)) {
       logForDebugging(
         'saveConfigWithLock: re-read config is missing auth that cache has; refusing to write to avoid wiping ~/.moss/moss.json. See GH #3117.',
@@ -1071,7 +1066,7 @@ export function enableConfigs(): void {
   getConfig(
     getGlobalMossFile(),
     createDefaultGlobalConfig,
-    true /* throw on invalid */,
+    'startup',
   )
 
   logForDiagnosticsNoPII('info', 'enable_configs_completed', {
@@ -1146,10 +1141,26 @@ function configRestoreAdvice(file: string, backup: string): string {
     `You can manually restore it by running: ${quote(['cp', '-f', backup, file])}\n\n`
 }
 
+// A failed read is not an empty config. Background saves can try again
+// later, while explicit edits need the original error to report failure.
+function readConfigForUpdate<A extends object>(
+  file: string,
+  createDefault: () => A,
+  requireLock = false,
+): A | undefined {
+  try {
+    return getConfig(file, createDefault, 'update')
+  } catch (error) {
+    if (requireLock) throw error
+    logForDebugging(`Skipping config save after failed read: ${getErrnoCode(error) ?? 'invalid config'}`, { level: 'error' })
+    return undefined
+  }
+}
+
 function getConfig<A>(
   file: string,
   createDefault: () => A,
-  throwOnInvalid?: boolean,
+  purpose: 'read' | 'startup' | 'update' = 'read',
 ): A {
   // Log a warning if config is accessed before it's allowed
   if (!configReadingAllowed && process.env.NODE_ENV !== 'test') {
@@ -1163,7 +1174,7 @@ function getConfig<A>(
       encoding: 'utf-8',
     })
     if (blankConfigContent.test(fileContent) && findConfigBackup(file, getConfigBackupDir()) === null) {
-      if (throwOnInvalid) {
+      if (purpose === 'startup') {
         process.stderr.write(`Moss configuration file at ${file} was empty and no backup holds anything: starting with defaults.\n`)
       }
       return createDefault()
@@ -1195,14 +1206,15 @@ function getConfig<A>(
       return createDefault()
     }
 
-    // Re-throw ConfigParseError if throwOnInvalid is true
-    if (error instanceof ConfigParseError && throwOnInvalid) {
+    if (purpose === 'update') throw error
+
+    if (error instanceof ConfigParseError && purpose === 'startup') {
       error.backupPath = findConfigBackup(file, getConfigBackupDir())
       if (error.backupPath) process.stderr.write(configRestoreAdvice(file, error.backupPath))
       throw error
     }
 
-    if (throwOnInvalid) {
+    if (purpose === 'startup') {
       protectedConfigFile = file
       const advice = errCode === 'EACCES' || errCode === 'EPERM'
         ? 'Check the file permissions and restart Moss.'
@@ -1355,9 +1367,8 @@ export function saveCurrentProjectConfig(
       level: 'error',
     })
 
-    // Same race window as saveGlobalConfig's fallback -- refuse to write
-    // defaults over good cached config. See GH #3117.
-    const config = getConfig(getGlobalMossFile(), createDefaultGlobalConfig)
+    const config = readConfigForUpdate(getGlobalMossFile(), createDefaultGlobalConfig)
+    if (!config) return
     if (wouldLoseAuthState(config)) {
       logForDebugging(
         'saveCurrentProjectConfig fallback: re-read config is missing auth that cache has; refusing to write. See GH #3117.',
