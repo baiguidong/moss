@@ -117,6 +117,32 @@ test('startup accepts a blank global config only when there is no backup to reco
   expect(recoverable.stderr).toContain('moss.json.backup.200')
 })
 
+test('background config writes respect another process holding the lock, including first creation', () => {
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    import { existsSync, readFileSync, writeFileSync, mkdirSync, rmdirSync } from 'node:fs'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { enableConfigs, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
+    enableConfigs()
+    const file = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const update = config => ({ ...config, numStartups: 77 })
+    mkdirSync(file + '.lock')
+    saveGlobalConfig(update)
+    assert.equal(existsSync(file), false)
+    const source = '{"projects":{"keep":{}}}'
+    writeFileSync(file, source)
+    saveCurrentProjectConfig(update)
+    saveGlobalConfig(update)
+    assert.equal(readFileSync(file, 'utf8'), source)
+    rmdirSync(file + '.lock')
+    saveGlobalConfig(update)
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, encoding: 'utf8' })
+  expect(child.stderr).toBe('')
+  expect(child.status).toBe(0)
+  expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ numStartups: 77, projects: { keep: {} } })
+})
+
 test('a failed config re-read skips the save and allows a later retry', () => {
   const source = '{"numStartups":17,"projects":{"keep":{}}}'
   writeFileSync(file, source)

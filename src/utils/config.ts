@@ -610,6 +610,8 @@ export function saveGlobalConfig(
       level: 'error',
     })
     if (options?.requireLock) throw error
+    // A concurrent writer owns the current state. Never race it via the fallback.
+    if (getErrnoCode(error) === 'ELOCKED') return
     const currentConfig = readConfigForUpdate(
       getGlobalMossFile(),
       createDefaultGlobalConfig,
@@ -870,7 +872,7 @@ function saveConfigWithLock<A extends object>(
   file: string,
   createDefault: () => A,
   mergeFn: (current: A) => A,
-  lockBeforeCreation = false,
+  requireLock = false,
 ): boolean {
   const defaultConfig = createDefault()
   const dir = dirname(file)
@@ -885,8 +887,8 @@ function saveConfigWithLock<A extends object>(
     const startTime = Date.now()
     release = lockfile.lockSync(file, {
       lockfilePath: lockFilePath,
-      // The first save also needs a lock, before the config file exists.
-      ...(lockBeforeCreation && { realpath: false }),
+      // Resolve the lock independently of the file, including its first creation.
+      realpath: false,
       onCompromised: err => {
         // Default onCompromised throws from a setTimeout callback, which
         // becomes an unhandled exception. Log instead -- the lock being
@@ -929,7 +931,7 @@ function saveConfigWithLock<A extends object>(
       }
     }
 
-    const currentConfig = readConfigForUpdate(file, createDefault, lockBeforeCreation)
+    const currentConfig = readConfigForUpdate(file, createDefault, requireLock)
     if (!currentConfig) return false
     if (file === getGlobalMossFile() && wouldLoseAuthState(currentConfig)) {
       logForDebugging(
@@ -1367,6 +1369,7 @@ export function saveCurrentProjectConfig(
       level: 'error',
     })
 
+    if (getErrnoCode(error) === 'ELOCKED') return
     const config = readConfigForUpdate(getGlobalMossFile(), createDefaultGlobalConfig)
     if (!config) return
     if (wouldLoseAuthState(config)) {
