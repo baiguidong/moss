@@ -1,0 +1,33 @@
+{
+  "id": "CC-214-3a54491c45",
+  "evidence_id": "ev_d7a8379ff47a97ad808153f4307824843a1ddf058ba614be3d7463be64ada25e",
+  "rea": "7.2.0 HAR",
+  "cliExit": [
+    0,
+    null,
+    0
+  ],
+  "up": [
+    "EOF362 0",
+    "EOF362 5 ff8020410a",
+    "EOF362 8 746578743336320a"
+  ],
+  "before": [
+    "background timeout",
+    "EOF362 5 ff8020410a",
+    "EOF362 8 746578743336320a"
+  ],
+  "after": [
+    "EOF362 0",
+    "EOF362 5 ff8020410a",
+    "EOF362 8 746578743336320a"
+  ],
+  "cdp": {
+    "exit": 0,
+    "output": [
+      "EOF362 0",
+      "EOF362 5 ff8020410a",
+      "EOF362 8 746578743336320a"
+    ]
+  }
+}

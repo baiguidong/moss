@@ -1,0 +1,65 @@
+{
+  "id": "CC-345-9e8e15b2c9",
+  "platform": "Windows x64, Windows PowerShell 5.1",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "before",
+    "after"
+  ],
+  "encoding": {
+    "evidence_id": "ev_d7a8379ff47a97ad808153f4307824843a1ddf058ba614be3d7463be64ada25e",
+    "cliExit": [
+      0,
+      0,
+      0
+    ],
+    "console": [
+      "utf-8",
+      "gb2312",
+      "utf-8"
+    ],
+    "text": [
+      "中文 日本語 한글",
+      "警告 注意 경고"
+    ],
+    "intact": [
+      true,
+      false,
+      true
+    ]
+  },
+  "progress": {
+    "evidence_id": "ev_7100aa5311dcf08cbe1a407ce14a314e341add0d2fa1d36e89e86d8881e3515c",
+    "cliExit": [
+      0,
+      0,
+      0
+    ],
+    "default": [
+      "SilentlyContinue",
+      "Continue",
+      "SilentlyContinue"
+    ],
+    "explicit": "Continue",
+    "downloadBytes": 1048576,
+    "downloadMs": [
+      157,
+      5443,
+      1094
+    ],
+    "zipRoundTrip": [
+      true,
+      true,
+      true
+    ]
+  },
+  "cdp": {
+    "exit": 0,
+    "textIntact": true,
+    "progress": "SilentlyContinue",
+    "unpackedBytes": 1048576,
+    "identical": true,
+    "override": "Continue"
+  }
+}

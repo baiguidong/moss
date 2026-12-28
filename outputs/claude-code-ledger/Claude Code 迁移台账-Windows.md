@@ -108,8 +108,8 @@
 | CC-229-40f0af04d9 B2496 | 待核对 | Win | 2.1.229 · 7994 | `` Fixed a crash on Windows when a tool call or message referenced a file by an extended-length (`\\?\`) or UNC path `` | 主流程阻塞 |  |
 | CC-214-0503a8a54c B2209 | 待核对 | 共享 | 2.1.214 · 8368 | `` Fixed `claude update` and `claude doctor` hanging silently, and the `/status` System diagnostics section going blank, when a shell-config path is a directory `` | 主流程阻塞 |  |
 | CC-214-b9f63ae40a B2196 | 部分覆盖 | Win | 2.1.214 · 8355 | `` Fixed Python scripts run via the PowerShell tool crashing with UnicodeEncodeError on non-ASCII output, and PowerShell 7 error messages containing raw ANSI escape sequences (Windows) `` | 主流程阻塞 | Codex（Windows） 32468e1b 修复 Python 非 ASCII 输出，CLI 及桌面 CDP 通过。PowerShell 7 ANSI 待验。[验收](Windows验收/CC-214-b9f63ae40a/验收记录.md) |
-| CC-214-dfe982ae43 B2195 | 待核对 | Win | 2.1.214 · 8354 | `` Fixed Python scripts under the PowerShell tool crashing with UnicodeDecodeError when reading non-UTF-8 data from standard input (Windows) `` | 主流程阻塞 |  |
-| CC-214-3a54491c45 B2194 | 待核对 | Win | 2.1.214 · 8353 | `` Fixed PowerShell tool commands hanging until timeout when a child process waited on standard input (Windows) `` | 主流程阻塞 |  |
+| CC-214-dfe982ae43 B2195 | 样本一致 | Win | 2.1.214 · 8354 | `` Fixed Python scripts under the PowerShell tool crashing with UnicodeDecodeError when reading non-UTF-8 data from standard input (Windows) `` | 主流程阻塞 | Codex（Windows） 非 UTF-8 原始字节均保留，已有 32468e1b 相关缺省设置，CLI 和桌面已验。[验收](Windows验收/CC-214-dfe982ae43/验收记录.md) |
+| CC-214-3a54491c45 B2194 | 已迁移 | Win | 2.1.214 · 8353 | `` Fixed PowerShell tool commands hanging until timeout when a child process waited on standard input (Windows) `` | 主流程阻塞 | Codex（Windows） f6fe0f84 修复无输入时子进程挂起，CLI、文件和流模式、桌面通过。[验收](Windows验收/CC-214-3a54491c45/验收记录.md) |
 | CC-166-a06245a41c B1479 | 待核对 | Win | 2.1.166 · 9197 | `` Fixed PowerShell command validation occasionally hanging far past its time budget on Windows when a killed process's children held its output pipes `` | 主流程阻塞 |  |
 | CC-163-396274b9f3 B1452 | 待核对 | 共享 | 2.1.163 · 9220 | `` Fixed `claude -p` hanging forever after its final result when a backgrounded command never exits — background shells are now stopped ~5s after the result once stdin closes `` | 主流程阻塞 |  |
 | CC-140-7745cc91d7 B969 | 待核对 | Win | 2.1.140 · 9780 | `` Fixed a recurring event-loop stall on Windows when a missing executable (e.g. `gh`) triggered synchronous `where.exe` re-spawns on every check `` | 主流程阻塞 |  |
@@ -529,7 +529,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| CC-345-9e8e15b2c9 B9468 | 待核对 | Win | 2.1.345 · 141 | `` Windows: Fixed garbled command output in Japanese, Chinese and Korean, and slow downloads and zip commands in PowerShell `` | 功能与兼容 |  |
+| CC-345-9e8e15b2c9 B9468 | 已迁移 | Win | 2.1.345 · 141 | `` Windows: Fixed garbled command output in Japanese, Chinese and Korean, and slow downloads and zip commands in PowerShell `` | 功能与兼容 | Codex（Windows） f7932180、3739a961 修复中日韩输出和默认进度，CLI、CDP 下载及压缩回读均通过。[验收](Windows验收/CC-345-9e8e15b2c9/验收记录.md) |
 | CC-345-ae25488469 B9453 | 待核对 | Win | 2.1.345 · 126 | `` Fixed auto mode blocking ordinary work as if it were a way around tools that Claude Code itself had turned off, such as PowerShell on Windows `` | 功能与兼容 |  |
 | CC-339-e806142304 B9194 | 待核对 | 共享 | 2.1.339 · 397 | `` Fixed `/add-dir`, `/cd` and `/export` not accepting a quoted or dragged-in path `` | 功能与兼容 |  |
 | CC-337-1ec86f213a B9114 | 待核对 | 共享 | 2.1.337 · 563 | `` Fixed clicking a file path in a reply showing "File could not be read" after Claude had changed folder `` | 功能与兼容 |  |
