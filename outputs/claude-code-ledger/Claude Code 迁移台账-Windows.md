@@ -567,7 +567,7 @@
 | CC-323-d5c7e00454 B6718 | 待核对 | 共享 | 2.1.323 · 2946 | `` Fixed a case where the Bash sandbox could switch off during a session `` | 功能与兼容 |  |
 | CC-323-3374f0bc91 B6710 | 待核对 | 共享 | 2.1.323 · 2938 | `` Fixed Bash permission prompts offering "don't ask again" for commands that write to sensitive paths such as `.git` or `.claude`, where the saved rule did not stop the next prompt `` | 功能与兼容 |  |
 | CC-323-400b693c1c B6692 | 待核对 | 共享 | 2.1.323 · 2920 | `` Fixed `ps` processes piling up when the process listing Claude Code runs before stopping a command takes too long `` | 功能与兼容 |  |
-| CC-321-53078f3815 B6558 | 待核对 | Win | 2.1.321 · 3206 | `` Windows: Fixed `FileChanged` hooks stopping for paths set through `watchPaths` after the first shell command, when the session's working directory had a lowercase drive letter `` | 功能与兼容 |  |
+| CC-321-53078f3815 B6558 | 已迁移 | Win | 2.1.321 · 3206 | `` Windows: Fixed `FileChanged` hooks stopping for paths set through `watchPaths` after the first shell command, when the session's working directory had a lowercase drive letter `` | 功能与兼容 | Codex（Windows） 276c0386 保留仅盘符大小写变化时的监听，4a6559f0 初始化桌面会话监听。原生 CLI 和 CDP 通过。[验收](Windows验收/CC-321-53078f3815/验收记录.md) |
 | CC-321-cfab6e329f B6549 | 待核对 | 共享 | 2.1.321 · 3197 | `` Fixed a case where a read-only Bash command ran outside the sandbox without a permission prompt `` | 功能与兼容 |  |
 | CC-319-73eeca6a1f B6449 | 待核对 | 共享 | 2.1.319 · 3358 | `` Fixed the Bash tool's diff of changed files missing a file that the command wrote just before it ended `` | 功能与兼容 |  |
 | CC-319-6a0fdb0652 B6438 | 待核对 | 共享 | 2.1.319 · 3347 | `` Fixed a case where Bash deny and ask rules missed commands written with quoted words `` | 功能与兼容 |  |
