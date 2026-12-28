@@ -1,0 +1,256 @@
+{
+  "rea": {
+    "queueFinal323": {
+      "evidence_id": "ev_4edcd4c5ba1f1a145383c5b55d3e2c7dd5ede227092427dac2fb28d9c96fd0e8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323A",
+                "QUEUE323B"
+              ],
+              "fault": false,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Scurrying esctointerrupt高强度/effort S c u Sr cr uy rrin yg i QUEUE323A n g QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort QUEUE323B QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort S c u Sr cr uy ri rn yg i ng [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4s Total code changes: 0 lines "
+        },
+        {
+          "key": "fault",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323A",
+                "QUEUE323B"
+              ],
+              "fault": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Precipitating esctointerrupt高强度/effort P r e Pc ri ep ci it pa it ti an tg QUEUE323A i n g QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort QUEUE323B QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort P r e Pc ri ep ci it pa it ti an tg i n g [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4"
+        }
+      ]
+    },
+    "queueNew323": {
+      "evidence_id": "ev_71c5552268fed02790c0b434e43b7c3246734f7c99e9cd4ab89bc57881381333",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323A",
+                "QUEUE323B"
+              ],
+              "fault": false,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Gusting esctointerrupt高强度/effort G u s Gt ui sn tg i QUEUE323A n g QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort QUEUE323B QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort G u s Gt ui sn tg i n g [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4s Total code changes: 0 lines added, 0 lin"
+        },
+        {
+          "key": "fault",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323A",
+                "QUEUE323B"
+              ],
+              "fault": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Canoodling esctointerrupt高强度/effort C a n Caoo nd QUEUE323A ol oi dn lg QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort i n g QUEUE323B QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort C a n Co ao nd ol oi dn lg i n g [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4s Total code changes: "
+        }
+      ]
+    },
+    "queueOld323": {
+      "evidence_id": "ev_1db26b513174710f76a4bf4688d4f233a0025124c410a0342099ecd63e626a31",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323A",
+                "QUEUE323B"
+              ],
+              "fault": false,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Grooving esctointerrupt高强度/effort G r o Go rv QUEUE323A oi on vg i QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort ng QUEUE323B QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort G r o Grov oi on vg i n g [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4s Total code changes: 0 lines added, "
+        },
+        {
+          "key": "fault",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": [
+                "QUEUE323B"
+              ],
+              "fault": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Undulating esctointerrupt高强度/effort U n d Uu nl QUEUE323A da ut li QUEUE323A Press up to edit queued messages esctointerrupt高强度/effort an tg i n QUEUE323B g QUEUE323B Press up to edit queued messages esctointerrupt高强度/effort U n d Uu nl da ut li atng i n g [<u Resume this session with: claude --resume <id> Total cost: $0.0002 Total duration (API): 0s Total duration (wall): 4s Total code changes: "
+        }
+      ]
+    },
+    "queueUp323": {
+      "evidence_id": "ev_ccc7c50b2073d89bb496a448c00f63e98b6e228b435a601d9bd480a4ae994cb6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "history": null,
+              "fault": false,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Onioning high /effort manual mode on ? for shortcuts for agentsesc to interrupt for agents QUEUE323A QUEUE323A Queued ctrl+x ctrl+s to send nowPress up to edit queued messages esc to interrupt for agentsQUEUE323B QUEUE323B Queued ctrl+x ctrl+s to send nowPress up to edit queued messages esc to interrupt for agentsgni ? for shortcuts for agents Interrupted What should Claude do instead?ctrl+g to edit in VimQUEUE323A QUEUE323B [<"
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
