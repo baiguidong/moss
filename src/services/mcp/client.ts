@@ -658,6 +658,19 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
     let directoryLaunch: Awaited<ReturnType<typeof prepareMcpDirectoryLaunch>> = null
     let localEnvironment: NodeJS.ProcessEnv | undefined
     let retained = false, transportClose: Promise<void> | undefined
+    // OAuth discovery can replace the initial 401 with a metadata error.
+    // Only the configured endpoint can set or clear this challenge.
+    let authChallenge = false
+    const fetchRemote: FetchLike = async (url, init) => {
+      const response = await fetch(url, init)
+      if (
+        (serverRef.type === 'http' || serverRef.type === 'sse') &&
+        new URL(url).href === new URL(serverRef.url).href
+      ) {
+        authChallenge = response.status === 401
+      }
+      return response
+    }
     const closeTransport = () => !transport && !client ? Promise.resolve() : transportClose ??= (async () => {
       if (transport instanceof StdioClientTransport) await terminateMcpProcessTree(transport.pid)
       await transport?.close().catch(() => {})
@@ -689,7 +702,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           // Step-up detection wraps innermost so the 403 is seen before the
           // SDK's handler calls auth() → tokens().
           fetch: wrapFetchWithTimeout(
-            wrapFetchWithStepUpDetection(createFetchWithInit(), authProvider),
+            wrapFetchWithStepUpDetection(createFetchWithInit(fetchRemote), authProvider),
           ),
           requestInit: {
             headers: {
@@ -715,7 +728,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
             const proxyOptions = getProxyFetchOptions()
             // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
-            return fetch(url, {
+            return fetchRemote(url, {
               ...init,
               ...proxyOptions,
               headers: {
@@ -883,7 +896,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           // Step-up detection wraps innermost so the 403 is seen before the
           // SDK's handler calls auth() → tokens().
           fetch: wrapFetchWithTimeout(
-            wrapFetchWithStepUpDetection(createFetchWithInit(), authProvider),
+            wrapFetchWithStepUpDetection(createFetchWithInit(fetchRemote), authProvider),
           ),
           requestInit: {
             ...proxyOptions,
@@ -1104,6 +1117,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
           if (
             error instanceof UnauthorizedError ||
+            (authChallenge && !controls.signal.aborted) ||
             (error instanceof SseError && error.code === 403)
           ) {
             return handleRemoteAuthFailure(name, serverRef, 'sse')
@@ -1123,6 +1137,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
           if (
             error instanceof UnauthorizedError ||
+            (authChallenge && !controls.signal.aborted) ||
             (error instanceof StreamableHTTPError && error.code === 403)
           ) {
             return handleRemoteAuthFailure(name, serverRef, 'http')
