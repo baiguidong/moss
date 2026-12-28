@@ -1,0 +1,102 @@
+{
+  "official": [
+    [
+      "shortimage",
+      1,
+      23,
+      6022,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "shortpdf",
+      1,
+      9,
+      6149,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ],
+    [
+      "image",
+      2,
+      790,
+      6245,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "pdf",
+      2,
+      797,
+      6373,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ],
+    [
+      "lastimage",
+      2,
+      824,
+      6245,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "lastpdf",
+      2,
+      841,
+      6373,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ]
+  ],
+  "moss": [
+    [
+      "shortimage",
+      1,
+      54,
+      2995,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "shortpdf",
+      1,
+      54,
+      3093,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ],
+    [
+      "image",
+      1,
+      193,
+      2996,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "pdf",
+      1,
+      167,
+      3094,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ],
+    [
+      "lastimage",
+      1,
+      172,
+      2996,
+      "Image was too large. Try resizing the image or using a ",
+      1
+    ],
+    [
+      "lastpdf",
+      1,
+      181,
+      3094,
+      "PDF too large (max 100 pages, 20MB). Try reading the fi",
+      1
+    ]
+  ]
+}
