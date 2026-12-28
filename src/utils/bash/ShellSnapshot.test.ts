@@ -4,11 +4,13 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { findGitBashPath } from '../windowsPaths.js'
 import { getUserSnapshotContent } from './ShellSnapshot.js'
 
 function restoreInFreshBash(setup: string, inspect: string) {
   const home = mkdtempSync(join(tmpdir(), 'moss-bash-snapshot-'))
-  const bash = (command: string) => execFileSync('/bin/bash', [
+  const shell = process.platform === 'win32' ? findGitBashPath() : '/bin/bash'
+  const bash = (command: string) => execFileSync(shell, [
     '--noprofile', '--norc', '-c', command,
   ], {
     env: { HOME: home, PATH: '/bin:/usr/bin', SNAPSHOT_FILE: join(home, 'snapshot.sh') },
@@ -23,6 +25,20 @@ function restoreInFreshBash(setup: string, inspect: string) {
 }
 
 const bashTest = process.platform === 'win32' ? test.skip : test
+
+test('Git Bash keeps functions when strict mode filters every alias', {
+  skip: process.platform !== 'win32',
+}, () => {
+  for (const aliases of ['', "alias term='winpty term.exe'", "alias term='winpty term.exe'\nalias normal='echo ok'"]) {
+    const setup = `set -eo pipefail
+probe() { echo restored; }
+${aliases}`
+    const inspect = 'probe\nif alias term 2>/dev/null; then exit 1; fi\n' +
+      (aliases.includes('normal') ? 'normal' : '')
+    assert.equal(restoreInFreshBash(setup, inspect),
+      aliases.includes('normal') ? 'restored\nok\n' : 'restored\n')
+  }
+})
 
 bashTest('Bash snapshot preserves complete alias definitions', () => {
   const setup = `alias multi='echo first

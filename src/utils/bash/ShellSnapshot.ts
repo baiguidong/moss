@@ -254,7 +254,8 @@ export function getUserSnapshotContent(configFile: string): string {
       # Git Bash automatically creates aliases like "alias node='winpty node.exe'" for
       # programs that need Win32 Console in mintty, but winpty fails when there's no TTY
       if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
-        alias | grep -v "='winpty " | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+        # An empty result is normal. grep -v would fail under set -eo pipefail.
+        alias | sed -e "/='winpty /d" -e 's/^alias //' -e 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
       elif [[ -n "\${BASH_VERSION:-}" ]]; then
         # A single alias definition may span several lines. Limit names, not lines.
         while IFS= read -r name; do
