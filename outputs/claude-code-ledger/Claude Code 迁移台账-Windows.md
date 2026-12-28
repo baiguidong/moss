@@ -61,7 +61,7 @@
 | CC-323-51328cff53 B6696 | 待核对 | 共享 | 2.1.323 · 2924 | `` Fixed a session on an API key, auth token or workload identity from its shell (not a setup token) moving to another sign-in in the background; it now stops and says so `` | 权限与隐私 |  |
 | CC-321-1139b66e07 B6550 | 待核对 | 共享 | 2.1.321 · 3198 | `` Fixed a case where Bash permission checks judged a file write from the wrong folder and didn't prompt `` | 权限与隐私 |  |
 | CC-319-32d2f2d425 B6485 | 待核对 | 共享 | 2.1.319 · 3394 | `` Fixed a Bash permission bypass where a crafted environment prefix could hide part of a command from permission checks `` | 权限与隐私 |  |
-| CC-309-04e40e1de9 B5944 | 待核对 | Win | 2.1.309 · 4027 | `` Windows: Fixed PowerShell permission checks auto-approving some `Set-Location` or `cd` commands that target the current directory and carry extra arguments; these now prompt for approval `` | 权限与隐私 |  |
+| CC-309-04e40e1de9 B5944 | 样本一致 | Win | 2.1.309 · 4027 | `` Windows: Fixed PowerShell permission checks auto-approving some `Set-Location` or `cd` commands that target the current directory and carry extra arguments; these now prompt for approval `` | 权限与隐私 | Codex（Windows） 默认权限 8 条单命令及 4 条组合命令判断一致，路径输出差异另查。[验收](Windows验收/CC-309-04e40e1de9/验收记录.md) |
 | CC-309-4d11284479 B5909 | 待核对 | 共享 | 2.1.309 · 3992 | `` Fixed Bash permission checks not prompting for some compound commands that change directory before running git when the `cd` is wrapped or prefixed, as they do for a plain `cd` `` | 权限与隐私 |  |
 | CC-309-ee197d80b9 B5908 | 待核对 | 共享 | 2.1.309 · 3991 | `` Fixed the Bash permission check trusting a variable set by a command whose redirect can fail to open `` | 权限与隐私 |  |
 | CC-296-8bcc15290a B5392 | 待核对 | Win | 2.1.296 · 4701 | `` Windows: Fixed `rm -rf /c/Users/<name>` in Git Bash not asking in bypass permissions mode `` | 权限与隐私 |  |
@@ -660,7 +660,7 @@
 | CC-148-c934cb7ce0 B1194 | 待核对 | 共享 | 2.1.148 · 9528 | `` Fixed the Bash tool returning exit code 127 on every command for some users (a regression introduced in 2.1.147) `` | 功能与兼容 |  |
 | CC-147-89245d2c7f B1175 | 待核对 | Win | 2.1.147 · 9546 | `` Fixed PowerShell tool failing on Windows with exit code 1 when `pwsh` is installed via winget or the Microsoft Store `` | 功能与兼容 |  |
 | CC-147-3e3ba97560 B1174 | 待核对 | Win | 2.1.147 · 9545 | `` Fixed: on Windows, "Yes, and don't ask again" for a PowerShell script invocation now writes a rule that actually matches on subsequent runs `` | 功能与兼容 |  |
-| CC-147-09655dbf8a B1173 | 待核对 | Win | 2.1.147 · 9544 | `` Fixed PowerShell tool dropping output for commands that rely on the default formatter `` | 功能与兼容 |  |
+| CC-147-09655dbf8a B1173 | 已迁移 | Win | 2.1.147 · 9544 | `` Fixed PowerShell tool dropping output for commands that rely on the default formatter `` | 功能与兼容 | Codex（Windows） 153b63da 恢复 Windows PowerShell 默认表格，保留错误码，CLI 和 CDP 通过。[验收](Windows验收/CC-147-09655dbf8a/验收记录.md) |
 | CC-147-9b899df507 B1172 | 待核对 | Win | 2.1.147 · 9543 | `` Fixed hook `if` conditions like `PowerShell(git push*)` never matching — only `PowerShell(*)` worked `` | 功能与兼容 |  |
 | CC-147-abaf9c02d4 B1170 | 样本一致 | 共享 | 2.1.147 · 9541 | `` Fixed shell snapshot dropping user functions whose names start with a single underscore, which broke aliases referencing them `` | 功能与兼容 | Codex（Windows） Windows 官方 2.1.346 与 Moss 同样排除单下划线函数，双下划线正常。[验收](Windows验收/CC-147-abaf9c02d4/验收记录.md) |
 | CC-139-25d421d9b6 B939 | 待核对 | 共享 | 2.1.139 · 9816 | `` Fixed Bash-mode up-arrow history repeating the first entry and clobbering the in-progress draft `` | 功能与兼容 |  |

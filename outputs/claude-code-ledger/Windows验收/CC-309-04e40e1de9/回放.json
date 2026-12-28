@@ -1,0 +1,29 @@
+{
+  "id": "CC-309-04e40e1de9",
+  "cli": "default",
+  "cases": [
+    {
+      "evidence_id": "ev_8299b48f2e0e7a8f241739235317902cb035745a38543aa2c1bbdafaf254221d",
+      "cliExit": [
+        0,
+        0
+      ],
+      "allowed": 8,
+      "parameterErrors": 2,
+      "missingFormattedPathOnMoss": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "evidence_id": "ev_d6870dfb577089237dcbab88a366f3fdb65af508e7ba78290dd8fefb1fefbbee",
+      "cliExit": [
+        0,
+        0
+      ],
+      "approvalRequired": 4,
+      "outputMarkers": 0
+    }
+  ]
+}
