@@ -1,90 +1,134 @@
 diff --git a/dist/cjs/client/stdio.js b/dist/cjs/client/stdio.js
 --- a/dist/cjs/client/stdio.js
 +++ b/dist/cjs/client/stdio.js
-@@ -95,8 +95,39 @@
+@@ -89,15 +89,56 @@
+             });
+-            this._process.on('close', _code => {
++            this._process.on('close', async _code => {
++                await drained;
+                 this._process = undefined;
+                 this.onclose?.();
+             });
+             this._process.stdin?.on('error', error => {
                  this.onerror?.(error);
              });
-+            // Bound each JSON-RPC line (including LF) before buffering it. Grow
-+            // geometrically so a fragmented line does not cause quadratic copying.
-+            const maxLine = 16 * 1024 * 1024;
-+            let pending;
-+            let used = 0;
-             this._process.stdout?.on('data', chunk => {
+-            this._process.stdout?.on('data', chunk => {
 -                this._readBuffer.append(chunk);
 -                this.processReadBuffer();
-+                for (let start = 0; start < chunk.length;) {
-+                    const lf = chunk.indexOf(10, start);
-+                    const end = lf === -1 ? chunk.length : lf + 1;
-+                    const size = used + end - start;
-+                    if (size > maxLine) {
-+                        pending = undefined;
-+                        this._process?.stdout?.destroy();
-+                        void this.close();
-+                        this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
-+                        return;
-+                    }
-+                    if (pending || lf === -1) {
-+                        if (!pending || pending.length < size) {
-+                            const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
-+                            pending?.copy(next, 0, 0, used);
-+                            pending = next;
+-            });
+-            this._process.stdout?.on('error', error => {
+-                this.onerror?.(error);
++            const child = this._process;
++            const drained = (async () => {
++                // Bound each line (including LF) and grow geometrically.
++                const maxLine = 16 * 1024 * 1024;
++                let pending;
++                let used = 0;
++                let lines = 0;
++                for await (const chunk of child.stdout) {
++                    for (let start = 0; start < chunk.length;) {
++                        // Yield to cancellation and backpressure the child during bursts.
++                        if (lines === 128) {
++                            lines = 0;
++                            await new Promise(resolve => setImmediate(resolve));
 +                        }
-+                        chunk.copy(pending, used, start, end);
-+                        used = size;
-+                        if (lf === -1) return;
++                        if (this._process !== child) return;
++                        const lf = chunk.indexOf(10, start);
++                        const end = lf === -1 ? chunk.length : lf + 1;
++                        const size = used + end - start;
++                        if (size > maxLine) {
++                            pending = undefined;
++                            child.stdout.destroy();
++                            void this.close();
++                            this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
++                            return;
++                        }
++                        if (pending || lf === -1) {
++                            if (!pending || pending.length < size) {
++                                const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
++                                pending?.copy(next, 0, 0, used);
++                                pending = next;
++                            }
++                            chunk.copy(pending, used, start, end);
++                            used = size;
++                            if (lf === -1) break;
++                        }
++                        this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
++                        pending = undefined;
++                        used = 0;
++                        this.processReadBuffer();
++                        this._readBuffer.clear();
++                        lines++;
++                        start = end;
 +                    }
-+                    this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
-+                    pending = undefined;
-+                    used = 0;
-+                    this.processReadBuffer();
-+                    this._readBuffer.clear();
-+                    start = end;
 +                }
++            })().catch(error => {
++                if (this._process === child) this.onerror?.(error);
              });
-             this._process.stdout?.on('error', error => {
-                 this.onerror?.(error);
 diff --git a/dist/esm/client/stdio.js b/dist/esm/client/stdio.js
 --- a/dist/esm/client/stdio.js
 +++ b/dist/esm/client/stdio.js
-@@ -88,8 +88,39 @@
+@@ -82,15 +82,56 @@
+             });
+-            this._process.on('close', _code => {
++            this._process.on('close', async _code => {
++                await drained;
+                 this._process = undefined;
+                 this.onclose?.();
+             });
+             this._process.stdin?.on('error', error => {
                  this.onerror?.(error);
              });
-+            // Bound each JSON-RPC line (including LF) before buffering it. Grow
-+            // geometrically so a fragmented line does not cause quadratic copying.
-+            const maxLine = 16 * 1024 * 1024;
-+            let pending;
-+            let used = 0;
-             this._process.stdout?.on('data', chunk => {
+-            this._process.stdout?.on('data', chunk => {
 -                this._readBuffer.append(chunk);
 -                this.processReadBuffer();
-+                for (let start = 0; start < chunk.length;) {
-+                    const lf = chunk.indexOf(10, start);
-+                    const end = lf === -1 ? chunk.length : lf + 1;
-+                    const size = used + end - start;
-+                    if (size > maxLine) {
-+                        pending = undefined;
-+                        this._process?.stdout?.destroy();
-+                        void this.close();
-+                        this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
-+                        return;
-+                    }
-+                    if (pending || lf === -1) {
-+                        if (!pending || pending.length < size) {
-+                            const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
-+                            pending?.copy(next, 0, 0, used);
-+                            pending = next;
+-            });
+-            this._process.stdout?.on('error', error => {
+-                this.onerror?.(error);
++            const child = this._process;
++            const drained = (async () => {
++                // Bound each line (including LF) and grow geometrically.
++                const maxLine = 16 * 1024 * 1024;
++                let pending;
++                let used = 0;
++                let lines = 0;
++                for await (const chunk of child.stdout) {
++                    for (let start = 0; start < chunk.length;) {
++                        // Yield to cancellation and backpressure the child during bursts.
++                        if (lines === 128) {
++                            lines = 0;
++                            await new Promise(resolve => setImmediate(resolve));
 +                        }
-+                        chunk.copy(pending, used, start, end);
-+                        used = size;
-+                        if (lf === -1) return;
++                        if (this._process !== child) return;
++                        const lf = chunk.indexOf(10, start);
++                        const end = lf === -1 ? chunk.length : lf + 1;
++                        const size = used + end - start;
++                        if (size > maxLine) {
++                            pending = undefined;
++                            child.stdout.destroy();
++                            void this.close();
++                            this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
++                            return;
++                        }
++                        if (pending || lf === -1) {
++                            if (!pending || pending.length < size) {
++                                const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
++                                pending?.copy(next, 0, 0, used);
++                                pending = next;
++                            }
++                            chunk.copy(pending, used, start, end);
++                            used = size;
++                            if (lf === -1) break;
++                        }
++                        this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
++                        pending = undefined;
++                        used = 0;
++                        this.processReadBuffer();
++                        this._readBuffer.clear();
++                        lines++;
++                        start = end;
 +                    }
-+                    this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
-+                    pending = undefined;
-+                    used = 0;
-+                    this.processReadBuffer();
-+                    this._readBuffer.clear();
-+                    start = end;
 +                }
++            })().catch(error => {
++                if (this._process === child) this.onerror?.(error);
              });
-             this._process.stdout?.on('error', error => {
-                 this.onerror?.(error);

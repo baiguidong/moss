@@ -11,6 +11,32 @@ for (const [format, Transport] of [
   ['esm', StdioClientTransport],
   ['cjs', cjs.StdioClientTransport],
 ] as const) {
+  test(`${format} stdio yields between bursts without losing or reordering messages`, async () => {
+    const transport = new Transport({
+      command: 'node',
+      args: ['-e', `
+        process.stdout.write(Array.from({ length: 4096 }, (_, id) =>
+          JSON.stringify({ jsonrpc: '2.0', id, result: {} }) + '\\n'
+        ).join(''))
+      `],
+    })
+    const ids: unknown[] = []
+    let countAtYield = 0
+    transport.onmessage = message => {
+      if ('id' in message) ids.push(message.id)
+      if (ids.length === 1) setImmediate(() => { countAtYield = ids.length })
+    }
+    const closed = new Promise<void>(resolve => { transport.onclose = resolve })
+    try {
+      await transport.start()
+      await Promise.race([closed, new Promise(resolve => setTimeout(resolve, 3000).unref())])
+      assert.deepEqual(ids, Array.from({ length: 4096 }, (_, i) => i))
+      assert.ok(countAtYield > 0 && countAtYield < ids.length)
+    } finally {
+      await transport.close()
+    }
+  })
+
   test(`${format} stdio counts bytes per line and closes on unterminated oversized output`, async () => {
     const transport = new Transport({
       command: 'node',
