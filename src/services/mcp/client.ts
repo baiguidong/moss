@@ -645,6 +645,21 @@ export function connectToServer(name: string, serverRef: ScopedMcpServerConfig, 
   return pending
 }
 
+function connectionErrorMessage(error: unknown, config: ScopedMcpServerConfig): string {
+  const origin = getLoggingSafeMcpBaseUrl(config)
+  // The transport SDK includes untrusted response bodies in its error text.
+  if (error instanceof StreamableHTTPError || error instanceof SseError) {
+    const status = error.code && error.code >= 100 && error.code <= 599
+      ? `HTTP ${error.code}`
+      : 'Transport error'
+    return origin ? `${status} from ${origin}` : status
+  }
+  const message = errorMessage(error)
+  return 'url' in config && config.url
+    ? message.replaceAll(config.url, origin ?? '[REDACTED]')
+    : message
+}
+
 async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig, controls: ConnectionControls, serverStats?: {
   totalServers: number; stdioCount: number; sseCount: number; httpCount: number; sseIdeCount: number; wsIdeCount: number
 }): Promise<MCPServerConnection> {
@@ -1088,45 +1103,15 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         )
       } catch (error) {
         const elapsed = Date.now() - connectStartTime
-        // SSE-specific error logging
-        if (serverRef.type === 'sse' && error instanceof Error) {
-          logMCPDebug(
-            name,
-            `SSE Connection failed after ${elapsed}ms: ${jsonStringify({
-              url: serverOrigin,
-              error: error.message,
-              errorType: error.constructor.name,
-              stack: error.stack,
-            })}`,
-          )
-          logMCPError(name, error)
-
+        if (serverRef.type === 'http' || serverRef.type === 'sse') {
+          const detail = connectionErrorMessage(error, serverRef)
+          logMCPDebug(name, `${serverRef.type.toUpperCase()} connection failed after ${elapsed}ms: ${detail}`)
           if (
             error instanceof UnauthorizedError ||
             (authChallenge && !controls.signal.aborted) ||
-            (error instanceof SseError && error.code === 403)
+            ((error instanceof SseError || error instanceof StreamableHTTPError) && error.code === 403)
           ) {
-            return handleRemoteAuthFailure(name, serverRef, 'sse')
-          }
-        } else if (serverRef.type === 'http' && error instanceof Error) {
-          const errorObj = error as Error & {
-            cause?: unknown
-            code?: string
-            errno?: string | number
-            syscall?: string
-          }
-          logMCPDebug(
-            name,
-            `HTTP Connection failed after ${elapsed}ms: ${error.message} (code: ${errorObj.code || 'none'}, errno: ${errorObj.errno || 'none'})`,
-          )
-          logMCPError(name, error)
-
-          if (
-            error instanceof UnauthorizedError ||
-            (authChallenge && !controls.signal.aborted) ||
-            (error instanceof StreamableHTTPError && error.code === 403)
-          ) {
-            return handleRemoteAuthFailure(name, serverRef, 'http')
+            return handleRemoteAuthFailure(name, serverRef, serverRef.type)
           }
         } else if (
           serverRef.type === 'sse-ide' ||
@@ -1488,11 +1473,9 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           'stdio') as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
         ...mcpBaseUrlAnalytics(serverRef),
       })
-      logMCPDebug(
-        name,
-        `Connection failed after ${connectionDurationMs}ms: ${errorMessage(error)}`,
-      )
-      logMCPError(name, `Connection failed: ${errorMessage(error)}`)
+      const detail = connectionErrorMessage(error, serverRef)
+      logMCPDebug(name, `Connection failed after ${connectionDurationMs}ms: ${detail}`)
+      logMCPError(name, `Connection failed: ${detail}`)
 
       if (inProcessServer) {
         inProcessServer.close().catch(() => {})
@@ -1501,7 +1484,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         name,
         type: 'failed' as const,
         config: serverRef,
-        error: errorMessage(error),
+        error: detail,
       }
     } finally {
       if (!retained) {

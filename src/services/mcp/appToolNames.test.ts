@@ -102,7 +102,11 @@ test('only builtin Apps omit prefixes; ordinary MCP and Host authentication rema
   const auth = inApp(appId, serverName, () => createMcpAuthTool(serverName, {
     type: 'http', url: 'https://user:private@example.invalid:9876/private?code=private#private', scope: 'dynamic',
   }))
-  for (const text of [await auth.description({} as never), await auth.prompt({} as never)]) {
+  const toolPermissionContext = getEmptyToolPermissionContext()
+  for (const text of [
+    await auth.description({}, { isNonInteractiveSession: true, toolPermissionContext, tools: [] }),
+    await auth.prompt({ getToolPermissionContext: async () => toolPermissionContext, tools: [], agents: [] }),
+  ]) {
     expect(text).toContain('https://example.invalid:9876')
     expect(text).not.toContain('private')
   }

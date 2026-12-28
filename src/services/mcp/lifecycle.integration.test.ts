@@ -39,7 +39,7 @@ test('remote connections distinguish forbidden responses from server failures', 
   const server = createServer((req, res) => {
     const status = req.url === '/forbidden' ? 403 : req.url === '/unauthorized' ? 401 :
       req.url === '/error' ? 500 : 404
-    res.writeHead(status).end('fixture')
+    res.writeHead(status).end('Bearer api_key=private-value Basic password=private-value')
   })
   try {
     process.env.MOSS_CONFIG_DIR = root
@@ -56,6 +56,10 @@ test('remote connections distinguish forbidden responses from server failures', 
             type, url: `http://127.0.0.1:${address.port}/${route}`, scope: 'dynamic',
           })
           expect(client.type).toBe(expected)
+          if (client.type === 'failed') {
+            expect(client.error).toContain('HTTP 500')
+            expect(client.error).not.toContain('private-value')
+          }
         }
       }
       await waitFor(async () => {
