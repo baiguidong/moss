@@ -461,16 +461,20 @@ export async function maybeResizeAndDownsampleImageBlock(
 
   // Decode base64 to buffer
   const imageBuffer = Buffer.from(imageBlock.source.data, 'base64')
-  const originalSize = imageBuffer.length
+  return resizeImageBlockFromBuffer(imageBuffer, imageBlock.source.media_type, options)
+}
 
-  // Extract extension from media type
-  const mediaType = imageBlock.source.media_type
+export async function resizeImageBlockFromBuffer(
+  imageBuffer: Buffer,
+  mediaType: string | undefined,
+  options?: { validateFallback?: boolean },
+): Promise<ImageBlockWithDimensions> {
   const ext = mediaType?.split('/')[1] || 'png'
 
   // Resize if needed
   const resized = await maybeResizeAndDownsampleImageBuffer(
     imageBuffer,
-    originalSize,
+    imageBuffer.length,
     ext,
   )
   if (options?.validateFallback && !resized.dimensions) {

@@ -14,7 +14,6 @@ import { installMcpPathBindings, mcpLocalEnvironment } from '../../../packages/a
 import { getSessionRoots } from './sessionRoots.js'
 import { trackSessionRoots } from './rootChanges.js'
 import type {
-  Base64ImageSource,
   ContentBlockParam,
   ImageBlockParam,
   MessageParam,
@@ -82,7 +81,7 @@ import {
 } from '../../utils/errors.js'
 import { getMCPUserAgent } from '../../utils/http.js'
 import { maybeNotifyIDEConnected } from '../../utils/ide.js'
-import { maybeResizeAndDownsampleImageBuffer, sniffImageFormat } from '../../utils/imageResizer.js'
+import { ImageResizeError, resizeImageBlockFromBuffer, sniffImageFormat } from '../../utils/imageResizer.js'
 import { logMCPDebug, logMCPError } from '../../utils/log.js'
 import {
   getBinaryBlobSavedMessage,
@@ -2391,6 +2390,16 @@ export function prefetchAllMcpResources(
   })
 }
 
+async function transformImage(buffer: Buffer, mediaType: string | undefined): Promise<ContentBlockParam> {
+  try {
+    const { block } = await resizeImageBlockFromBuffer(buffer, mediaType, { validateFallback: true })
+    return block
+  } catch (error) {
+    if (!(error instanceof ImageResizeError)) throw error
+    return { type: 'text', text: `[Image could not be processed: ${error.message}]` }
+  }
+}
+
 function formatResourceLink(link: ResourceLink): string {
   const label = `[Resource link: ${link.name}] ${link.uri}`
   return link.description ? `${label} (${link.description})` : label
@@ -2438,23 +2447,7 @@ export async function transformResultContent(
           text: '[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]',
         }]
       }
-      const ext = format.split('/')[1]!
-      const resized = await maybeResizeAndDownsampleImageBuffer(
-        imageBuffer,
-        imageBuffer.length,
-        ext,
-      )
-      return [
-        {
-          type: 'image',
-          source: {
-            data: resized.buffer.toString('base64'),
-            media_type:
-              `image/${resized.mediaType}` as Base64ImageSource['media_type'],
-            type: 'base64',
-          },
-        },
-      ]
+      return [await transformImage(imageBuffer, format)]
     }
     case 'resource': {
       const resource = resultContent.resource
@@ -2473,30 +2466,10 @@ export async function transformResultContent(
         const isImage = IMAGE_MIME_TYPES.has(mimeType ?? '')
 
         if (isImage) {
-          // Resize and compress image blob, enforcing API dimension limits
-          const ext = mimeType?.split('/')[1] || 'png'
-          const resized = await maybeResizeAndDownsampleImageBuffer(
-            imageBuffer,
-            imageBuffer.length,
-            ext,
-          )
-          const content: MessageParam['content'] = []
-          if (prefix) {
-            content.push({
-              type: 'text',
-              text: prefix,
-            })
-          }
-          content.push({
-            type: 'image',
-            source: {
-              data: resized.buffer.toString('base64'),
-              media_type:
-                `image/${resized.mediaType}` as Base64ImageSource['media_type'],
-              type: 'base64',
-            },
-          })
-          return content
+          return [
+            { type: 'text', text: prefix },
+            await transformImage(imageBuffer, mimeType),
+          ]
         } else {
           return await persistBlobToTextBlock(
             imageBuffer,
