@@ -7,6 +7,7 @@ import * as cwd from './cwd.js'
 import type { ToolUseContext } from '../Tool.js'
 import { executePreToolHooks, executePostToolHooks, executeUserPromptSubmitHooks } from './hooks.js'
 import * as agents from './hooks/execAgentHook.js'
+import { checkForAsyncHookResponses } from './hooks/AsyncHookRegistry.js'
 import * as config from './hooks/hooksConfigSnapshot.js'
 
 async function preTool(stdout: string, status: number, extra: string[] = [], tool = 'Read', matcher = tool) {
@@ -133,6 +134,39 @@ test('agent hooks run for tool and prompt events without a transcript', async ()
     expect(result.blockingError).toBeUndefined()
   }
   expect(agent).toHaveBeenCalledTimes(3)
+})
+
+test('async hooks deliver single and multiline responses once, including after an async header', async () => {
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  const response = {
+    systemMessage: 'notice',
+    hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: 'detail' },
+  }
+  for (const output of [
+    JSON.stringify(response), JSON.stringify(response, null, 2),
+    '{"async":true}\n' + JSON.stringify(response, null, 2),
+  ]) {
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command: `echo '${output}'` }] }],
+    })
+    for await (const _ of executePreToolHooks('Read', 'call', {}, context)) { /* drain */ }
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const [result] = await checkForAsyncHookResponses()
+      if (result) {
+        expect(result.response).toEqual(response)
+        break
+      }
+      if (attempt === 99) throw Error('missing async response')
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    expect(await checkForAsyncHookResponses()).toHaveLength(0)
+  }
 })
 
 test('exit 2 blocks even with an allow, additional context or invalid JSON', async () => {

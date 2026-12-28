@@ -300,7 +300,7 @@ function executeInBackground({
   }
 
   // TaskOutput on the ShellCommand accumulates data — no stream listeners needed
-  if (!shellCommand.background(processId)) {
+  if (!shellCommand.background(processId, { preservePipeOutput: true })) {
     return false
   }
 

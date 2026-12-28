@@ -6,7 +6,7 @@ import type {
 import { logForDebugging } from '../debug.js'
 import type { ShellCommand } from '../ShellCommand.js'
 import { invalidateSessionEnvCache } from '../sessionEnvironment.js'
-import { jsonParse, jsonStringify } from '../slowOperations.js'
+import { jsonParse } from '../slowOperations.js'
 import { emitHookResponse, startHookProgressInterval } from './hookEvents.js'
 
 export type PendingAsyncHook = {
@@ -110,6 +110,30 @@ async function finalizeHook(
   })
 }
 
+function parseHookOutput(stdout: string): SyncHookJSONOutput {
+  const parseObject = (text: string) => {
+    if (!text.startsWith('{')) return undefined
+    try {
+      return jsonParse(text)
+    } catch {
+      return undefined
+    }
+  }
+  const text = stdout.trim()
+  const newline = text.indexOf('\n')
+  const first = newline < 0 ? undefined : parseObject(text.slice(0, newline))
+  const body = first?.async === true ? text.slice(newline + 1).trim() : text
+  const parsed = parseObject(body)
+  if (parsed && !('async' in parsed)) return parsed
+
+  // Preserve support for one-line responses interleaved with log messages.
+  for (const [line] of body.matchAll(/^[ \t]*\{[^\n]*/gm)) {
+    const value = parseObject(line.trim())
+    if (value && !('async' in value)) return value
+  }
+  return {}
+}
+
 export async function checkForAsyncHookResponses(): Promise<
   Array<{
     processId: string
@@ -180,36 +204,9 @@ export async function checkForAsyncHookResponses(): Promise<
         return { type: 'remove' as const, processId: hook.processId }
       }
 
-      const lines = stdout.split('\n')
-      logForDebugging(
-        `Hooks: Processing ${lines.length} lines of stdout for ${hook.processId}`,
-      )
-
       const execResult = await hook.shellCommand.result
       const exitCode = execResult.code
-
-      let response: SyncHookJSONOutput = {}
-      for (const line of lines) {
-        if (line.trim().startsWith('{')) {
-          logForDebugging(
-            `Hooks: Found JSON line: ${line.trim().substring(0, 100)}...`,
-          )
-          try {
-            const parsed = jsonParse(line.trim())
-            if (!('async' in parsed)) {
-              logForDebugging(
-                `Hooks: Found sync response from ${hook.processId}: ${jsonStringify(parsed)}`,
-              )
-              response = parsed
-              break
-            }
-          } catch {
-            logForDebugging(
-              `Hooks: Failed to parse JSON from ${hook.processId}: ${line.trim()}`,
-            )
-          }
-        }
-      }
+      const response = parseHookOutput(stdout)
 
       hook.responseAttachmentSent = true
       await finalizeHook(hook, exitCode, exitCode === 0 ? 'success' : 'error')

@@ -30,7 +30,7 @@ export type ExecResult = {
 }
 
 export type ShellCommand = {
-  background: (backgroundTaskId: string) => boolean
+  background: (backgroundTaskId: string, options?: { preservePipeOutput?: boolean }) => boolean
   result: Promise<ExecResult>
   stopForShutdown?: () => Promise<boolean>
   kill: () => void
@@ -411,7 +411,7 @@ class ShellCommandImpl implements ShellCommand {
     throw new Error(`后台进程 ${pid} 未确认退出`)
   }
 
-  background(taskId: string): boolean {
+  background(taskId: string, { preservePipeOutput = false } = {}): boolean {
     if (this.#status === 'running') {
       this.#backgroundTaskId = taskId
       this.#status = 'backgrounded'
@@ -421,8 +421,8 @@ class ShellCommandImpl implements ShellCommand {
         // The foreground timeout is gone, so watch file size to prevent
         // a stuck append loop from filling the disk (768GB incident).
         this.#startSizeWatchdog()
-      } else {
-        // Pipe mode: spill the in-memory buffer so readers can find it on disk.
+      } else if (!preservePipeOutput) {
+        // A hook needs the full bounded stdout, not the recent lines from disk.
         this.taskOutput.spillToDisk()
       }
       return true
