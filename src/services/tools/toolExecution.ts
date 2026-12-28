@@ -634,6 +634,27 @@ async function checkPermissionsAndCallTool(
     progress: ToolProgress<ToolProgressData> | ProgressMessage<HookProgress>,
   ) => void,
 ): Promise<MessageUpdateLazy[]> {
+  const invalid: unknown = input?.__unparsedToolInput
+  if (invalid && typeof invalid === 'object' &&
+      'raw' in invalid && typeof invalid.raw === 'string' &&
+      'len' in invalid && typeof invalid.len === 'number') {
+    const preview = invalid.raw.slice(0, 200).replace(/[\uD800-\uDBFF]$/, '')
+    const reason = `InputValidationError: ${tool.name} was called with input that could not be parsed as JSON.\n` +
+      `You sent (first ${preview.length} of ${invalid.len} characters): ${preview}\n` +
+      'Check for unescaped backslashes in file paths, control characters, or truncated input. Retry with valid JSON.'
+    return [{
+      message: createUserMessage({
+        content: [{
+          type: 'tool_result',
+          content: `<tool_use_error>${reason}</tool_use_error>`,
+          is_error: true,
+          tool_use_id: toolUseID,
+        }],
+        toolUseResult: reason,
+        sourceToolAssistantUUID: assistantMessage.uuid,
+      }),
+    }]
+  }
   // Validate input types with zod (surprisingly, the model is not great at generating valid input)
   let parsedInput = tool.inputSchema.safeParse(input)
   let inputRepairNote: string | undefined

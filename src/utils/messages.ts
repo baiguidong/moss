@@ -2262,15 +2262,20 @@ export function normalizeContentFromAPI(
         let normalizedInput: unknown
         if (typeof contentBlock.input === 'string') {
           const parsed = safeParseJSON(contentBlock.input)
-          if (parsed === null && contentBlock.input.length > 0) {
-            // TET/FC-v3 diagnostic: the streamed tool input JSON failed to
-            // parse. We fall back to {} which means downstream validation
-            // sees empty input. The raw prefix goes to debug log only — no
-            // PII-tagged proto column exists for it yet.
+          if (parsed === null && contentBlock.input.length > 0 &&
+              contentBlock.input.trim() !== 'null') {
+            // Preserve the parse failure: some tools accept {} and would
+            // otherwise execute the malformed call with default arguments.
             logEvent('tengu_tool_input_json_parse_fail', {
               toolName: sanitizeToolNameForAnalytics(name),
               inputLen: contentBlock.input.length,
             })
+            const raw = contentBlock.input.slice(0, 2048).replace(/[\uD800-\uDBFF]$/, '')
+            return [{
+              ...contentBlock,
+              name,
+              input: { __unparsedToolInput: { raw, len: contentBlock.input.length } },
+            }]
           }
           normalizedInput = parsed ?? {}
         } else {

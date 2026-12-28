@@ -60,6 +60,18 @@ test('tool history keeps the last parameter when repaired names collide', () => 
   }
 })
 
+test('invalid streamed parameters cannot turn into an empty tool call', () => {
+  const normalize = (input: string) => normalizeContentFromAPI([
+    { type: 'tool_use', name: 'Read', id: 'bad-input', input },
+  ] as never, [])
+  for (const input of ['{"file_path":"C:\\Users\\unicorn"}', '{"file_path":', 'x'.repeat(4096)]) {
+    expect(normalize(input)[0]).toMatchObject({
+      input: { __unparsedToolInput: { raw: input.slice(0, 2048), len: input.length } },
+    })
+  }
+  for (const input of ['', '{}', 'null']) expect(normalize(input)[0]).toMatchObject({ input: {} })
+})
+
 test('malformed tool names get an unavailable name without changing sibling calls', () => {
   const read = { type: 'tool_use', id: 'ok', name: 'Read', input: {} }
   for (const name of [null, undefined, 1, ['Read'], { name: 'Read' }]) {
