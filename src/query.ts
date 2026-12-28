@@ -565,7 +565,7 @@ async function* queryLoop(
     // loop-exit signal. If false after streaming, we're done (modulo stop-hook retry).
     const toolUseBlocks: ToolUseBlock[] = []
     let needsFollowUp = false
-    let incompleteStream: 'truncated' | 'malformed' | undefined
+    let incompleteStream: 'truncated' | 'malformed' | 'thinking_timeout' | undefined
     let streamStopReason: string | null = null
 
     queryCheckpoint('query_setup_start')
@@ -1093,6 +1093,21 @@ async function* queryLoop(
       }
       if (incompleteStream && !lastMessage?.isApiErrorMessage) {
         const attempt = (state.streamRecoveryCount ?? 0) + 1
+        if (incompleteStream === 'thinking_timeout') {
+          if (attempt > 1) {
+            const error = new Error('Request timed out')
+            yield createAssistantAPIErrorMessage({ content: `API Error: ${error.message}` })
+            return { reason: 'model_error', error }
+          }
+          // No visible text to continue. Retry the original input without
+          // replaying isolated thinking blocks or a continuation prompt.
+          state = {
+            ...state, messages: messagesForQuery, toolUseContext, autoCompactTracking: tracking,
+            streamRecoveryCount: attempt, pendingToolUseSummary: undefined,
+            transition: { reason: 'incomplete_stream', attempt },
+          }
+          continue
+        }
         if (attempt > MAX_STREAM_RECOVERIES) {
           const reason = incompleteStream === 'malformed'
             ? 'The response stream was malformed.'

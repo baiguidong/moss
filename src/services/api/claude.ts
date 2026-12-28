@@ -704,7 +704,7 @@ export type Options = {
   fallbackModel?: string
   onStreamingFallback?: () => void
   onNonStreamingUsage?: (usage: NonNullableUsage) => void
-  onIncompleteStream?: (reason: 'truncated' | 'malformed') => void
+  onIncompleteStream?: (reason: 'truncated' | 'malformed' | 'thinking_timeout') => void
   streamRecoveryExhausted?: boolean
   querySource: QuerySource
   agents: AgentDefinition[]
@@ -2620,6 +2620,9 @@ async function* queryModelAttempt(
       )
       const serverInterrupted = streamingError instanceof APIError &&
         (streamingError.type === 'api_error' || streamingError.type === 'overloaded_error')
+      const timedOut = streamingError instanceof APIConnectionTimeoutError ||
+        (streamingError instanceof APIError && (streamingError.type === 'timeout_error' ||
+          (streamingError.type === 'api_error' && /\btimed? ?out\b/i.test(streamingError.message))))
 
       // Keep the recovery opt-out independent of streaming tool execution,
       // matching the original agent policy. Disabling recovery prevents replay
@@ -2628,6 +2631,21 @@ async function* queryModelAttempt(
         isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK) ||
         getAdvancedSetting('moss_disable_nonstreaming_fallback') ||
         newMessages.some(message => message.message.content.some((block: { type: string }) => block.type === 'tool_use'))
+
+      if (timedOut && (options.isNonInteractiveSession || options.agentId) &&
+          !disableFallback && !signal.aborted && !stopReason && options.onIncompleteStream) {
+        if (hasPartialText) {
+          options.onIncompleteStream('truncated')
+          return
+        }
+        if (newMessages.length && newMessages.every(message =>
+          message.message.content.every((block: BetaContentBlock) =>
+            block.type === 'thinking' || block.type === 'redacted_thinking'),
+        )) {
+          options.onIncompleteStream('thinking_timeout')
+          return
+        }
+      }
 
       // Child agents can also continue after an explicit server error. The
       // query loop owns the continuation budget and retains completed blocks.

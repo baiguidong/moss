@@ -197,6 +197,7 @@ async function runQuery(
   signal = new AbortController().signal,
   agentId?: Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'],
   streamRecoveryExhausted = false,
+  thinkingConfig: Parameters<typeof queryModelWithStreaming>[0]['thinkingConfig'] = { type: 'disabled' },
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
   const requests: { stream?: boolean; tools?: { name: string; input_schema?: unknown }[] }[] = []
@@ -219,7 +220,7 @@ async function runQuery(
         type: 'tool_result', tool_use_id: 'previous-tool', content: 'PDFs generated.',
       }] }),
     ],
-    systemPrompt: [], thinkingConfig: { type: 'disabled' }, tools,
+    systemPrompt: [], thinkingConfig, tools,
     signal,
     options: {
       model: 'fixture-model', isNonInteractiveSession: true,
@@ -349,6 +350,31 @@ describe('independent stream recovery policy', () => {
 
   test('retain interrupted text for continuation', async () => {
     expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
+  })
+  for (const type of ['timeout_error', 'api_error']) {
+    test(`continue completed text after a mid-stream ${type} timeout`, async () => {
+      const timeout = { type: 'error', error: { type, message: 'Request timed out' } }
+      const result = await runQuery({}, sse([...text, timeout]))
+      expect(result.incomplete).toEqual(['truncated'])
+      expect(result.fallbacks).toBe(0)
+      expect(result.assistants).toHaveLength(1)
+      expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+      const tool = await runQuery({}, sse([messageStart, toolStart, toolInput, stop, timeout]),
+        undefined, undefined, [], undefined, 'Timeout after a completed tool')
+      expect(tool.incomplete).toEqual([])
+      expect(tool.requests).toHaveLength(1)
+    })
+  }
+  test('retry a thinking-only timeout without resuming the discarded thinking', async () => {
+    const result = await runQuery({}, sse([
+      messageStart,
+      { type: 'content_block_start', index: 0, content_block: { type: 'thinking', thinking: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'thinking_delta', thinking: 'thought' } },
+      stop, { type: 'error', error: { type: 'timeout_error', message: 'Request timed out' } },
+    ]), undefined, undefined, [], undefined, 'Timeout after thinking', undefined, undefined, false,
+    { type: 'adaptive' })
+    expect(result.incomplete).toEqual(['thinking_timeout'])
+    expect(result.fallbacks).toBe(0)
   })
   test('SDK cancellation preserves open text but never finalizes partial tool calls', async () => {
     for (const events of [text.slice(0, -1), [messageStart, toolStart, toolInput]]) {
