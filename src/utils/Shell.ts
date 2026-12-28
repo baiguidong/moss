@@ -368,6 +368,9 @@ export async function exec(
   }
 
   try {
+    // Windows PowerShell passes this handle to native children. An unwritten
+    // pipe would leave programs reading to EOF waiting for the whole session.
+    const stdin = process.platform === 'win32' && shellType === 'powershell' ? 'ignore' : 'pipe'
     const childProcess = spawn(spawnBinary, shellArgs, {
       env: {
         ...subprocessEnv(),
@@ -380,8 +383,8 @@ export async function exec(
       },
       cwd,
       stdio: usePipeMode
-        ? ['pipe', 'pipe', 'pipe']
-        : ['pipe', outputHandle?.fd, outputHandle?.fd],
+        ? [stdin, 'pipe', 'pipe']
+        : [stdin, outputHandle?.fd, outputHandle?.fd],
       // Don't pass the signal - we'll handle termination ourselves with tree-kill
       detached: process.platform !== 'win32' || provider.detached,
       // Prevent visible console window on Windows (no-op on other platforms)

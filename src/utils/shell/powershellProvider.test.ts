@@ -30,6 +30,25 @@ test.skipIf(process.platform !== 'win32')('PowerShell provides a default Python 
   }
 })
 
+test.skipIf(process.platform !== 'win32')('PowerShell children see EOF when the tool has no input', async () => {
+  const { exec } = await import('../Shell.js')
+  for (const stream of [false, true]) {
+    const command = "node -e 'setTimeout(()=>process.exit(9),2000);process.stdin.on(`end`,()=>{console.log(`EOF`);process.exit(0)}).resume()'"
+    let output = ''
+    const shell = await exec(command, new AbortController().signal, 'powershell', {
+      onStdout: stream ? chunk => { output += chunk } : undefined,
+      timeout: 10000,
+    })
+    try {
+      const result = await shell.result
+      expect(result.code).toBe(0)
+      expect((stream ? output : result.stdout).trim()).toBe('EOF')
+    } finally {
+      shell.cleanup()
+    }
+  }
+}, 30000)
+
 test('pwsh and hooks preserve the original command', async () => {
   const command = 'Write-Output ok'
   for (const path of ['pwsh.exe', '/usr/bin/pwsh']) {
