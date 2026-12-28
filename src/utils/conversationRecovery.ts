@@ -32,7 +32,7 @@ import {
   normalizeMessages,
 } from './messages.js'
 import { copyPlanForResume } from './plans.js'
-import { processSessionStartHooks } from './sessionStart.js'
+import { appendResumeHooks, processSessionStartHooks } from './sessionStart.js'
 import {
   buildConversationChain,
   checkResumeConsistency,
@@ -523,8 +523,7 @@ export async function loadConversationForResume(
       ? runResumeHooks(sessionId, log?.fullPath)
       : processSessionStartHooks('resume', { sessionId }))
 
-    // Append hook messages to the conversation
-    messages.push(...hookMessages)
+    appendResumeHooks(messages, hookMessages)
 
     return {
       messages,

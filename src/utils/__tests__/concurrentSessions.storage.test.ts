@@ -91,9 +91,50 @@ it('persists only the visible SessionStart output after clear', async () => {
   expect(cleanMessagesForLogging([
     message,
     createAttachmentMessage({ ...hook, content: '' }),
-    createAttachmentMessage({ ...hook, hookName: 'SessionStart:resume' }),
+    createAttachmentMessage({ ...hook, hookEvent: 'Stop', hookName: 'Stop' }),
   ])).toEqual([{ ...message, attachment: hook }])
   expect(message.attachment).toHaveProperty('stderr', 'private diagnostic')
+})
+
+it('deduplicates unchanged startup context only within the current history', async () => {
+  const { appendResumeHooks } = await import('../sessionStart.js')
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const start = (content: string) => createAttachmentMessage({
+    type: 'hook_success', hookEvent: 'SessionStart', hookName: 'SessionStart:resume',
+    toolUseID: randomUUID(), content,
+  })
+  const a = start('first')
+  const b = start('second')
+  const prompt = userMessage('fixture')
+  const messages = [a, prompt]
+  appendResumeHooks(messages, [start('first'), b])
+  expect(messages).toEqual([a, prompt, b])
+  messages.push(userMessage('next'))
+  const changed = start('first')
+  appendResumeHooks(messages, [changed])
+  expect(messages.at(-1)).toBe(changed)
+  messages.push({ type: 'system', subtype: 'compact_boundary' } as Message)
+  const compacted = start('first')
+  appendResumeHooks(messages, [compacted])
+  expect(messages.at(-1)).toBe(compacted)
+})
+
+it('respects explicit opt-out for prompt hook context', async () => {
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const context = createAttachmentMessage({
+    type: 'hook_additional_context', hookEvent: 'UserPromptSubmit', hookName: 'UserPromptSubmit',
+    toolUseID: randomUUID(), content: ['test context'],
+  })
+  const old = process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+  try {
+    delete process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+    expect(cleanMessagesForLogging([context])).toEqual([context])
+    process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT = '0'
+    expect(cleanMessagesForLogging([context])).toEqual([])
+  } finally {
+    if (old === undefined) delete process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT
+    else process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT = old
+  }
 })
 
 it('retains a large skill listing in the main transcript and resumes without resending', async () => {

@@ -1,5 +1,5 @@
 import { getMainThreadAgentType } from '../bootstrap/state.js'
-import type { HookResultMessage } from '../types/message.js'
+import type { HookResultMessage, Message } from '../types/message.js'
 import { createAttachmentMessage } from './attachments.js'
 import { isBareMode } from './envUtils.js'
 import { updateWatchPaths } from './hooks/fileChangedWatcher.js'
@@ -24,6 +24,35 @@ export function takeInitialUserMessage(): string | undefined {
   const v = pendingInitialUserMessage
   pendingInitialUserMessage = undefined
   return v
+}
+
+function startContext(message: Message): string | undefined {
+  if (message.type !== 'attachment') return
+  const a = message.attachment
+  if ((a.type === 'hook_success' || a.type === 'hook_additional_context') &&
+      a.hookEvent === 'SessionStart' && a.content.length) {
+    return JSON.stringify([a.type, a.content])
+  }
+}
+
+// Hooks still run on every resume. Only suppress context already present in
+// the latest SessionStart group, never output from an earlier compacted turn.
+export function appendResumeHooks(messages: Message[], hooks: HookResultMessage[]): void {
+  if (!hooks.length) return
+  const previous = new Map<string, number>()
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i]!
+    if (m.type === 'system' && m.subtype === 'compact_boundary') break
+    if (previous.size && (m.type === 'user' || m.type === 'assistant')) break
+    const key = startContext(m)
+    if (key) previous.set(key, (previous.get(key) ?? 0) + 1)
+  }
+  for (const hook of hooks) {
+    const key = startContext(hook)
+    const count = key ? previous.get(key) : 0
+    if (key && count) previous.set(key, count - 1)
+    else messages.push(hook)
+  }
 }
 
 // Note to CLAUDE: do not add ANY "warmup" logic. It is **CRITICAL** that you do not add extra work on startup.

@@ -73,7 +73,7 @@ import { updateSessionName } from './concurrentSessions.js'
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
 import { logForDiagnosticsNoPII } from './diagLogs.js'
-import { getMossConfigHomeDir, isEnvTruthy } from './envUtils.js'
+import { getMossConfigHomeDir, isEnvDefinedFalsy, isEnvTruthy } from './envUtils.js'
 import { isFsInaccessible } from './errors.js'
 import type { FileHistorySnapshot } from './fileHistory.js'
 import { formatFileSize } from './format.js'
@@ -4507,11 +4507,13 @@ export function isLoggableMessage(m: Message): boolean {
     // Restore the original announcements and @-mentions in place.
     const { attachment } = m
     if (
+      (attachment.type === 'hook_success' || attachment.type === 'hook_additional_context') &&
+      (attachment.hookEvent === 'SessionStart' || attachment.hookEvent === 'UserPromptSubmit') &&
+      attachment.content.length > 0 &&
+      !isEnvDefinedFalsy(process.env.CLAUDE_CODE_SAVE_HOOK_ADDITIONAL_CONTEXT)
+    ) return true
+    if (
       attachment.type === 'max_turns_reached' ||
-      (attachment.type === 'hook_success' &&
-        attachment.hookEvent === 'SessionStart' &&
-        attachment.hookName === 'SessionStart:clear' &&
-        !!attachment.content) ||
       attachment.type === 'deferred_tools_delta' ||
       attachment.type === 'mcp_instructions_delta' ||
       (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||
