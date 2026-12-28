@@ -466,6 +466,11 @@ export function createTextResultWriter(
   }
 }
 
+export function isSdkModelSwitch(current: string | undefined, next: string): boolean {
+  const previous = current ? parseUserSpecifiedModel(current) : getMainLoopModel()
+  return parseUserSpecifiedModel(next) !== previous
+}
+
 // Each headless prompt creates a new engine. Preserve a foreground Bash cd
 // without changing the process directory or the workspace root.
 export async function getPrintTurnCwd(): Promise<string> {
@@ -2771,10 +2776,13 @@ function runHeadlessStreaming(
             requestedModel === 'default'
               ? getDefaultMainLoopModel()
               : requestedModel
+          const changed = isSdkModelSwitch(activeUserSpecifiedModel, model)
           activeUserSpecifiedModel = model
           setMainLoopModelOverride(model)
-          notifySessionMetadataChanged({ model })
-          injectModelSwitchBreadcrumbs(requestedModel, model)
+          if (changed) {
+            notifySessionMetadataChanged({ model })
+            injectModelSwitchBreadcrumbs(requestedModel, model)
+          }
 
           sendControlResponseSuccess(message)
         } else if (message.request.subtype === 'set_max_thinking_tokens') {

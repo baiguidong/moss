@@ -8,7 +8,15 @@ import { runWithCwdOverride } from '../utils/cwd.js'
 import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
-import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+
+test('SDK model switches notify only when the resolved model changes', () => {
+  expect(isSdkModelSwitch('sonnet', 'sonnet')).toBe(false)
+  expect(isSdkModelSwitch('sonnet', 'local-probe363')).toBe(true)
+  expect(isSdkModelSwitch('local-probe363', 'local-probe363')).toBe(false)
+  expect(isSdkModelSwitch('local-probe363', 'sonnet')).toBe(true)
+  expect(isSdkModelSwitch('local-probe363', ' local-probe363 ')).toBe(false)
+})
 
 test('worktree includes keep unquoted names in the root and ignored directories', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-worktree-include-'))
