@@ -17,6 +17,7 @@ const envKeys = [
   'API_TIMEOUT_MS',
   'ENABLE_TOOL_SEARCH',
   'CLAUDE_CODE_ALWAYS_ENABLE_EFFORT', 'CLAUDE_CODE_EFFORT_LEVEL', 'CLAUDE_CODE_EXTRA_BODY',
+  'CLAUDE_CODE_MAX_RETRIES',
   'MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK', 'MOSS_MODEL_AUTH_TOKEN',
   'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD',
@@ -243,6 +244,22 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test('a failed non-streaming fallback uses only the retries left after streaming', async () => {
+    process.env.CLAUDE_CODE_MAX_RETRIES = '1'
+    const error = Response.json({ type: 'error', error: { type: 'api_error', message: 'outage' } },
+      { status: 500 })
+    const result = await runQuery({}, sse([]), error)
+    expect(result.fallbacks).toBe(1)
+    expect(result.requests.map(request => !!request.stream)).toEqual([true, false])
+  })
+
+  test('zero retries still allows the first non-streaming fallback', async () => {
+    process.env.CLAUDE_CODE_MAX_RETRIES = '0'
+    const result = await runQuery({}, sse([]))
+    expect(result.requests.map(request => !!request.stream)).toEqual([true, false])
+    expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
+
   for (const reason of ['This model does not support the effort parameter',
     'output_config.effort: Extra inputs are not permitted', 'Unsupported output_config.format']) {
     test(`retry once without effort only for explicit rejections: ${reason}`, async () => {

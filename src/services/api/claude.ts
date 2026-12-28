@@ -241,6 +241,7 @@ import { parseNonStreamingReply } from './nonStreamingReply.js'
 import {
   CannotRetryError,
   createRequestRetryBudget,
+  getDefaultMaxRetries,
   FallbackTriggeredError,
   is529Error,
   type RetryContext,
@@ -929,6 +930,11 @@ export async function* executeNonStreamingRequest(
       thinkingFallback: retryOptions.thinkingFallback,
       effortFallback: retryOptions.effortFallback,
       retryBudget: retryOptions.retryBudget,
+      // Allow the fallback itself, but don't grant it a fresh retry count.
+      maxRetries: Math.max(
+        0,
+        getDefaultMaxRetries() - (retryOptions.retryBudget?.snapshot().attempts ?? 0),
+      ),
       ...(isFastModeEnabled() && { fastMode: retryOptions.fastMode }),
       signal: retryOptions.signal,
       initialConsecutive529Errors: retryOptions.initialConsecutive529Errors,
