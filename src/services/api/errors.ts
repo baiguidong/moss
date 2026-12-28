@@ -487,17 +487,20 @@ export function getAssistantMessageFromError(
     })
   }
 
-  // Check for many-image dimension errors (API enforces stricter 2000px limit for many-image requests)
+  // The dimension limit varies by endpoint and model.
   if (
     error instanceof APIError &&
     error.status === 400 &&
     error.message.includes('image dimensions exceed') &&
     error.message.includes('many-image')
   ) {
+    const pixels = /many-image requests:\s*([1-9]\d{0,5}) pixels\b/i.exec(error.message)?.[1]
+    const limit = pixels ? ` (${pixels}px)` : ''
+    const advice = getIsNonInteractiveSession()
+      ? 'Start a new session with fewer images.'
+      : 'Run /compact to remove old images from context, or start a new session.'
     return createAssistantAPIErrorMessage({
-      content: getIsNonInteractiveSession()
-        ? 'An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.'
-        : 'An image in the conversation exceeds the dimension limit for many-image requests (2000px). Run /compact to remove old images from context, or start a new session.',
+      content: `An image in the conversation exceeds the dimension limit for many-image requests${limit}. ${advice}`,
       error: 'invalid_request',
       errorDetails: error.message,
     })

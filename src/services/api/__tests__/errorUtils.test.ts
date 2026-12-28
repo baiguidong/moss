@@ -23,6 +23,17 @@ function assistantText(message: ReturnType<typeof getAssistantMessageFromError>)
 }
 
 describe('model API error formatting', () => {
+  test('shows only a reported many-image pixel limit', () => {
+    const show = (suffix: string) => assistantText(getAssistantMessageFromError(
+      providerError(400, 'messages.3: image dimensions exceed max allowed size for many-image requests' + suffix),
+      'configured-model',
+    ))
+    expect(show(': 1568 pixels')).toContain('(1568px)')
+    expect(show(': 2000 pixels')).toContain('(2000px)')
+    expect(show('')).not.toContain('px')
+    expect(show(': 2600 > 2048')).not.toContain('px')
+  })
+
   test('shows the underlying transport reason for connection errors', () => {
     const cause = Object.assign(new Error('invalid request path'), {
       code: 'UND_ERR_INVALID_ARG',
