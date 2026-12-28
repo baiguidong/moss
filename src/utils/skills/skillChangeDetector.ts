@@ -109,36 +109,45 @@ export async function initialize(): Promise<void> {
     `Watching for changes in skill/command directories: ${paths.join(', ')}...`,
   )
 
-  watcher = chokidar.watch(paths, {
+  watcher = watchSkillDirectories(paths)
+  watcher.on('add', handleChange)
+  watcher.on('change', handleChange)
+  watcher.on('unlink', handleChange)
+
+  unregisterCleanup = registerCleanup(async () => {
+    await dispose()
+  })
+}
+
+export function watchSkillDirectories(
+  paths: string[],
+  timing = testOverrides,
+): FSWatcher {
+  // Watch the parent so moving a root away and back does not lose its watcher.
+  const parents = new Set(paths.map(path => platformPath.dirname(path)))
+  return chokidar.watch([...parents], {
     persistent: true,
     ignoreInitial: true,
-    depth: 2, // Skills use skill-name/SKILL.md format
+    depth: 3, // parent/skills/skill-name/SKILL.md
     awaitWriteFinish: {
       stabilityThreshold:
-        testOverrides?.stabilityThreshold ?? FILE_STABILITY_THRESHOLD_MS,
+        timing?.stabilityThreshold ?? FILE_STABILITY_THRESHOLD_MS,
       pollInterval:
-        testOverrides?.pollInterval ?? FILE_STABILITY_POLL_INTERVAL_MS,
+        timing?.pollInterval ?? FILE_STABILITY_POLL_INTERVAL_MS,
     },
     // Ignore special file types (sockets, FIFOs, devices) - they cannot be watched
     // and will error with EOPNOTSUPP on macOS. Only allow regular files and directories.
     ignored: (path, stats) => {
       if (stats && !stats.isFile() && !stats.isDirectory()) return true
-      // Ignore .git directories
-      return path.split(platformPath.sep).some(dir => dir === '.git')
+      if (path.split(platformPath.sep).includes('.git')) return true
+      return !parents.has(path) && !paths.some(root =>
+        path === root || path.startsWith(root + platformPath.sep),
+      )
     },
     ignorePermissionErrors: true,
     usePolling: USE_POLLING,
-    interval: testOverrides?.chokidarInterval ?? POLLING_INTERVAL_MS,
+    interval: timing?.chokidarInterval ?? POLLING_INTERVAL_MS,
     atomic: true,
-  })
-
-  watcher.on('add', handleChange)
-  watcher.on('change', handleChange)
-  watcher.on('unlink', handleChange)
-
-  // Register cleanup to properly dispose of the file watcher during graceful shutdown
-  unregisterCleanup = registerCleanup(async () => {
-    await dispose()
   })
 }
 
