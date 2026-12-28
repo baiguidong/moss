@@ -1,0 +1,63 @@
+{
+  "Up": [
+    {
+      "idleMs": 345000,
+      "delayMs": 309000,
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 146
+        }
+      ],
+      "bodySentAt": 309153,
+      "result": "END353",
+      "code": 0
+    }
+  ],
+  "Old": [
+    {
+      "idleMs": 345000,
+      "delayMs": 309000,
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 585
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 302121
+        }
+      ],
+      "bodySentAt": null,
+      "result": "END353",
+      "code": 0
+    }
+  ],
+  "New": [
+    {
+      "idleMs": 345000,
+      "delayMs": 309000,
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 586
+        }
+      ],
+      "bodySentAt": 309592,
+      "result": "END353",
+      "code": 0
+    }
+  ]
+}

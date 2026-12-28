@@ -1,0 +1,361 @@
+{
+  "Up": [
+    {
+      "key": "http403",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          403
+        ],
+        [
+          "POST",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "sse403",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "http401",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "POST",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "sse401",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "http500",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          500
+        ],
+        [
+          "POST",
+          "mcp",
+          500
+        ]
+      ]
+    },
+    {
+      "key": "sse500",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          500
+        ]
+      ]
+    }
+  ],
+  "Old": [
+    {
+      "key": "http403",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "sse403",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "http401",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "sse401",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "http500",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          500
+        ]
+      ]
+    },
+    {
+      "key": "sse500",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          500
+        ]
+      ]
+    }
+  ],
+  "New": [
+    {
+      "key": "http403",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "sse403",
+      "status": "needs-auth",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          403
+        ]
+      ]
+    },
+    {
+      "key": "http401",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "sse401",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          401
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ],
+        [
+          "GET",
+          "metadata",
+          404
+        ]
+      ]
+    },
+    {
+      "key": "http500",
+      "status": "failed",
+      "requests": [
+        [
+          "POST",
+          "mcp",
+          500
+        ]
+      ]
+    },
+    {
+      "key": "sse500",
+      "status": "failed",
+      "requests": [
+        [
+          "GET",
+          "mcp",
+          500
+        ]
+      ]
+    }
+  ]
+}

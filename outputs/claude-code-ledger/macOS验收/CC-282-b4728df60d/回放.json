@@ -1,0 +1,226 @@
+{
+  "variants": {
+    "a": "web_search_tool_result: Could not decrypt encrypted_content",
+    "b": "Unable to decrypt encrypted_content in web_search_result",
+    "c": "Could not decrypt web search result",
+    "d": "Failed to decrypt web search result",
+    "e": "messages.1.content.1.web_search_tool_result.content.0.encrypted_content: Invalid encrypted content",
+    "f": "messages.1.content.1.web_search_tool_result.content.0.encrypted_content: Unable to decrypt encrypted content",
+    "g": "messages.1.content.1.web_search_tool_result.content.0.encrypted_content: Invalid encrypted_content in web_search_result block",
+    "h": "Decryption failed for web_search_tool_result",
+    "i": "Invalid encrypted_content in web_search_result block",
+    "j": "Could not decrypt web_search_tool_result",
+    "k": "Invalid encrypted_content for web search result",
+    "l": "Invalid encrypted content in web search tool result"
+  },
+  "hbUp": [
+    {
+      "key": "normal",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "key": "a",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "b",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "c",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "d",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "e",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "f",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "g",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "h",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "i",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "j",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "k",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "l",
+      "hasPriorResult": [
+        true,
+        true,
+        true
+      ],
+      "recovered": false
+    }
+  ],
+  "hbOld": [
+    {
+      "key": "normal",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "key": "a",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "b",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "c",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "d",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "e",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "f",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "g",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "h",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "i",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "j",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "k",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "key": "l",
+      "hasPriorResult": [
+        true
+      ],
+      "recovered": false
+    }
+  ]
+}
