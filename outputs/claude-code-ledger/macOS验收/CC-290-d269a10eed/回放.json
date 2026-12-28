@@ -1,0 +1,173 @@
+{
+  "largeUp": [
+    {
+      "key": "no15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no17",
+      "calls": 1,
+      "toolResult": [
+        [
+          true,
+          "\"The connection to MCP server \\\"sample261\\\" was closed because a message from the server was too large or could not be parsed, so "
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nopair",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson17",
+      "calls": 1,
+      "toolResult": [
+        [
+          true,
+          "\"The response from MCP server \\\"sample261\\\" for tool \\\"count\\\" was larger than 16MB, so it was not read. The tool may have run: ch"
+        ]
+      ],
+      "exit": 0
+    }
+  ],
+  "largeOld": [
+    {
+      "key": "no15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no17",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nopair",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson17",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    }
+  ],
+  "largeFinal": [
+    {
+      "key": "no15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no17",
+      "calls": 1,
+      "toolResult": [
+        [
+          true,
+          "\"MCP error -32603: MCP response exceeded 16 MB. The tool may have run. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nopair",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson15",
+      "calls": 1,
+      "toolResult": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "nojson17",
+      "calls": 1,
+      "toolResult": [
+        [
+          true,
+          "\"MCP error -32603: MCP response exceeded 16 MB. The tool may have run. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    }
+  ]
+}
