@@ -56,6 +56,7 @@ import {
   mergeAndFilterTools,
 } from './utils/toolPool.js'
 import { getCommands } from './commands.js'
+import { watchProjectSkills } from './utils/skills/skillChangeDetector.js'
 import { extractReadFilesFromMessages } from './utils/queryHelpers.js'
 import { getGlobalConfig } from './utils/config.js'
 import { getAccountInformation, getAnthropicApiKeyWithSource, getAuthTokenSource } from './utils/auth.js'
@@ -1309,16 +1310,26 @@ export class ClaudeSession {
     })
 
     // 斜线命令（加载失败时降级为空列表）
-    let commands: Awaited<ReturnType<typeof getCommands>> = []
+    const commands: Awaited<ReturnType<typeof getCommands>> = []
     const commandsStart = Date.now()
     if (!plainConversation) {
-      try { commands = await getCommands(cwd) } catch {}
-      const names = new Set(commands.map(command => command.name))
-      commands = [...commands]
-      for (const command of mcp.commands) {
-        if (command.type !== 'prompt' || !command.isMcp || names.has(command.name)) continue
-        names.add(command.name)
-        commands.push(command)
+      const refreshCommands = async () => {
+        const next: typeof commands = await getCommands(cwd).catch(() => [])
+        const names = new Set(next.map(command => command.name))
+        for (const command of mcp.commands) {
+          if (command.type !== 'prompt' || !command.isMcp || names.has(command.name)) continue
+          names.add(command.name)
+          next.push(command)
+        }
+        commands.splice(0, commands.length, ...next)
+      }
+      await refreshCommands()
+      if (!this.#opts.runtime.appToolPolicy?.isolatedAppId) {
+        try {
+          watchProjectSkills(cwd, this.#mcpLifetime.controller.signal, refreshCommands)
+        } catch {
+          logForDiagnosticsNoPII('warn', 'local_agent_skill_watcher_failed')
+        }
       }
     }
     this.#mcpLifetime.controller.signal.throwIfAborted()

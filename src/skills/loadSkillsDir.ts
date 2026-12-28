@@ -53,6 +53,7 @@ import {
   extractDescriptionFromMarkdown,
   getProjectDirsUpToHome,
   loadMarkdownFilesForSubdir,
+  invalidateMarkdownFiles,
   type MarkdownFile,
   parseSlashCommandToolsFromFrontmatter,
 } from '../utils/markdownConfigLoader.js'
@@ -81,7 +82,7 @@ export function managedSkillSources(): string[] | null {
 }
 
 export function skillCatalogCacheKey(cwd: string): string {
-  return JSON.stringify([cwd, managedSkillSources()])
+  return JSON.stringify([cwd, managedSkillSources(), getAdditionalDirectoriesForMossMd()])
 }
 
 export type LoadedFrom =
@@ -870,9 +871,13 @@ export const getSkillDirCommands = memoize(
 
     return unconditionalSkills
   },
-  (cwd: string) =>
-    `${skillCatalogCacheKey(cwd)}:${getAdditionalDirectoriesForMossMd().join('\0')}`,
+  skillCatalogCacheKey,
 )
+
+export function invalidateProjectSkills(cwd: string) {
+  getSkillDirCommands.cache.delete(skillCatalogCacheKey(cwd))
+  invalidateMarkdownFiles('commands', cwd)
+}
 
 export function clearSkillCaches() {
   getSkillDirCommands.cache?.clear?.()

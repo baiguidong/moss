@@ -1,9 +1,11 @@
 import chokidar, { type FSWatcher } from 'chokidar'
+import { AsyncResource } from 'node:async_hooks'
 import * as platformPath from 'path'
 import { getAdditionalDirectoriesForMossMd } from '../../bootstrap/state.js'
 import {
   clearCommandMemoizationCaches,
   clearCommandsCache,
+  invalidateProjectCommands,
 } from '../../commands.js'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
@@ -12,12 +14,15 @@ import {
 import {
   clearSkillCaches,
   getSkillsPath,
+  managedSkillSources,
   onDynamicSkillsLoaded,
 } from '../../skills/loadSkillsDir.js'
 import { registerCleanup } from '../cleanupRegistry.js'
 import { logForDebugging } from '../debug.js'
 import { getFsImplementation } from '../fsOperations.js'
 import { executeConfigChangeHooks, hasBlockingResult } from '../hooks.js'
+import { getProjectDirsUpToHome } from '../markdownConfigLoader.js'
+import { isSettingSourceEnabled } from '../settings/constants.js'
 import { createSignal } from '../signal.js'
 import {
   MOSS_SKILLS_DIR,
@@ -149,6 +154,43 @@ export function watchSkillDirectories(
     interval: timing?.chokidarInterval ?? POLLING_INTERVAL_MS,
     atomic: true,
   })
+}
+
+// Embedded sessions share a process, but each has its own project and hook context.
+export function watchProjectSkills(
+  cwd: string,
+  signal: AbortSignal,
+  onReload: () => void | Promise<void>,
+  timing = testOverrides,
+): FSWatcher | undefined {
+  if (signal.aborted || managedSkillSources() || !isSettingSourceEnabled('projectSettings')) return
+  const roots = [
+    ...getProjectDirsUpToHome('skills', cwd),
+    ...getProjectDirsUpToHome('commands', cwd),
+  ]
+  if (!roots.length) return
+  const localWatcher = watchSkillDirectories(roots, timing)
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const reload = async (path: string) => {
+    const results = await executeConfigChangeHooks('skills', path)
+    if (signal.aborted || hasBlockingResult(results)) return
+    invalidateProjectCommands(cwd)
+    await onReload()
+  }
+  const schedule = AsyncResource.bind((path: string) => {
+    if (signal.aborted) return
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      void reload(path).catch(error => logForDebugging(`Skill reload failed: ${error}`))
+    }, timing?.reloadDebounce ?? RELOAD_DEBOUNCE_MS)
+  })
+  localWatcher.on('add', schedule).on('change', schedule).on('unlink', schedule)
+  localWatcher.on('error', error => logForDebugging(`Skill watcher failed: ${error}`))
+  signal.addEventListener('abort', () => {
+    clearTimeout(timer)
+    void localWatcher.close()
+  }, { once: true })
+  return localWatcher
 }
 
 /**

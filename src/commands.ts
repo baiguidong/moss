@@ -53,6 +53,7 @@ import { toError } from './utils/errors.js'
 import { logForDebugging } from './utils/debug.js'
 import {
   getSkillDirCommands,
+  invalidateProjectSkills,
   clearSkillCaches,
   getDynamicSkills,
   managedSkillSources,
@@ -279,6 +280,15 @@ export function clearCommandMemoizationCaches(): void {
 export function clearCommandsCache(): void {
   clearCommandMemoizationCaches()
   clearSkillCaches()
+}
+
+export function invalidateProjectCommands(cwd: string): void {
+  const key = skillCatalogCacheKey(cwd)
+  loadAllCommands.cache.delete(key)
+  getSkillToolCommands.cache.delete(key)
+  getSlashCommandToolSkills.cache.delete(key)
+  invalidateProjectSkills(cwd)
+  clearSkillIndexCache?.()
 }
 
 /**

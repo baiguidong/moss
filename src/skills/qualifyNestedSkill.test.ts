@@ -3,10 +3,47 @@ import { once } from 'node:events'
 import { mkdir, mkdtemp, realpath, rename, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import type { Command } from '../types/command.js'
 import { qualifyNestedSkills } from './qualifyNestedSkill.js'
 
 const root = process.cwd()
+
+test('desktop skill reload evicts only the changed project and stops on disposal', async () => {
+  const { watchProjectSkills } = await import('../utils/skills/skillChangeDetector.js')
+  const { getCommands } = await import('../commands.js')
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-skill-desktop-')))
+  const controller = new AbortController()
+  const other = join(dir, 'other')
+  const project = join(dir, 'project')
+  const file = (path: string) => join(path, '.moss', 'commands', 'reload292.md')
+  const find = async (path: string) =>
+    (await getCommands(path)).find(command => command.name === 'reload292')
+  try {
+    for (const path of [project, other]) {
+      await mkdir(join(path, '.moss', 'commands'), { recursive: true })
+      await writeFile(file(path), 'first')
+    }
+    const before = await find(other)
+    expect(before).toBeDefined()
+    expect(await find(project)).toBeDefined()
+    let changes = 0
+    const watcher = watchProjectSkills(project, controller.signal, () => {
+      changes++
+    }, { reloadDebounce: 20, chokidarInterval: 30 })
+    await once(watcher!, 'ready')
+    await rm(file(project))
+    for (let i = 0; i < 80 && !changes; i++) await delay(25)
+    expect(changes).toBe(1)
+    expect(await find(project)).toBeUndefined()
+    expect(await find(other)).toBe(before)
+    controller.abort()
+    expect(watcher!.closed).toBe(true)
+  } finally {
+    controller.abort()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test('skill watchers follow restored directories without monitoring their siblings', async () => {
   const { watchSkillDirectories } = await import('../utils/skills/skillChangeDetector.js')

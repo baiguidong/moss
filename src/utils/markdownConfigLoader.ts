@@ -439,9 +439,16 @@ export const loadMarkdownFilesForSubdir = memoize(
 
     return deduplicatedFiles
   },
-  (subdir: MossConfigDirectory, cwd: string) =>
-    `${subdir}:${cwd}:${getAdditionalDirectoriesForMossMd().join('\0')}`,
+  markdownCacheKey,
 )
+
+function markdownCacheKey(subdir: MossConfigDirectory, cwd: string): string {
+  return `${subdir}:${cwd}:${getAdditionalDirectoriesForMossMd().join('\0')}`
+}
+
+export function invalidateMarkdownFiles(subdir: MossConfigDirectory, cwd: string) {
+  loadMarkdownFilesForSubdir.cache.delete(markdownCacheKey(subdir, cwd))
+}
 
 /**
  * Native implementation to find markdown files using Node.js fs APIs
