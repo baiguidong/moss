@@ -233,7 +233,10 @@ function toolMatchesRule(
     const legacyName = getMcpPrefix(tool.mcpInfo.serverName, tool.mcpInfo.appId) + tool.mcpInfo.toolName.replace(/[^a-zA-Z0-9_-]/g, '_')
     if (tool.mcpInfo.appId && rule.ruleValue.toolName === legacyName) return true
     const server = getMcpPrefix(tool.mcpInfo.serverName, tool.mcpInfo.appId).slice(0, -2)
-    return rule.ruleValue.toolName === server || rule.ruleValue.toolName === `${server}__*`
+    if (pattern === server || pattern === `${server}__*`) return true
+    // With a double underscore in a server name, restrictions also apply
+    // to the short server name parsed from the wire format. Grants do not.
+    if (rule.ruleBehavior === 'allow' || !server.startsWith('mcp__')) return false
   }
 
   // MCP server-level permission: rule "mcp__server1" matches tool "mcp__server1__tool1"

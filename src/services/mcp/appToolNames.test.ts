@@ -156,6 +156,22 @@ test('QQ Mail SendMessage coexists with Core, uses isolated permissions and disp
   expect(calls).toMatchObject([{ name: 'SendMessage', arguments: { subject: 'fixture' } }])
 })
 
+test('MCP server restrictions also cover names normalized to double underscores', () => {
+  const rules = { session: ['mcp__alpha'] }
+  const permission = {
+    ...getEmptyToolPermissionContext(),
+    alwaysAllowRules: rules, alwaysDenyRules: rules, alwaysAskRules: rules,
+  }
+  for (const serverName of ['alpha__Beta', 'alpha..Beta', 'alpha__Beta__Gamma']) {
+    const tool = { name: 'count', mcpInfo: { serverName, toolName: 'count' } }
+    expect(getDenyRuleForTool(permission, tool)).not.toBeNull()
+    expect(getAskRuleForTool(permission, tool)).not.toBeNull()
+    expect(toolAlwaysAllowedRule(permission, tool)).toBeNull()
+  }
+  const near = { name: 'count', mcpInfo: { serverName: 'alphaPlus', toolName: 'count' } }
+  expect(getDenyRuleForTool(permission, near)).toBeNull()
+})
+
 test('plugin MCP wildcard restrictions ignore case without widening grants', () => {
   const rules = { session: ['mcp__plugin_*_sample__COUN*'] }
   const permission = {
