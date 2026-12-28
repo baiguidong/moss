@@ -29,6 +29,7 @@ import type { ToolInputJSONSchema } from './Tool.js';
 import { createSyntheticOutputTool, isSyntheticOutputToolEnabled } from './tools/SyntheticOutputTool/SyntheticOutputTool.js';
 import { getAllBaseTools, getTools } from './tools.js';
 import { detectListPrompt } from './cli/listOptionPrompt.js';
+import { interactiveInputError } from './cli/interactiveInput.js';
 import { canUserConfigureAdvisor, getInitialAdvisorSetting, isAdvisorEnabled, isValidAdvisorModel, modelSupportsAdvisor } from './utils/advisor.js';
 import { isAgentSwarmsEnabled } from './utils/agentSwarmsEnabled.js';
 import { count, uniq } from './utils/array.js';
@@ -812,6 +813,11 @@ async function run(): Promise<CommanderCommand> {
 
     // Get isNonInteractiveSession from state (was set before init())
     const isNonInteractiveSession = getIsNonInteractiveSession();
+    const inputError = interactiveInputError(process.platform, !isNonInteractiveSession, process.stdin.isTTY);
+    if (inputError) {
+      process.stderr.write(inputError);
+      process.exit(1);
+    }
 
     // Validate that fallback model is different from main model
     if (fallbackModel && options.model && fallbackModel === options.model) {
