@@ -1863,6 +1863,27 @@ async function* queryModelAttempt(
   let responseHeaders: globalThis.Headers | undefined = undefined
   let isFastModeRequest = isFastMode // Keep separate state as it may change if falling back
   let isAdvisorInProgress = false
+  const streamWatchdogEnabled = isEnvTruthy(process.env.CLAUDE_ENABLE_STREAM_WATCHDOG)
+  let onStreamActivity: (() => void) | undefined
+  // The SDK consumes SSE pings and comments without yielding model events.
+  // Observe the same byte stream, without cloning or buffering a second copy.
+  const streamFetch: Options['fetchOverride'] = streamWatchdogEnabled
+    ? async (input, init) => {
+        const response = await (options.fetchOverride ?? globalThis.fetch)(input, init)
+        if (!response.ok || !response.body) return response
+        const body = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+          transform(chunk, controller) {
+            if (chunk.byteLength) onStreamActivity?.()
+            controller.enqueue(chunk)
+          },
+        }))
+        const observed = new Response(body, response)
+        for (const key of ['url', 'redirected', 'type'] as const) {
+          Object.defineProperty(observed, key, { value: response[key] })
+        }
+        return observed
+      }
+    : options.fetchOverride
 
   try {
     queryCheckpoint('query_client_creation_start')
@@ -1871,7 +1892,7 @@ async function* queryModelAttempt(
         getAnthropicClient({
           maxRetries: 0, // Disabled auto-retry in favor of manual implementation
           model: options.model,
-          fetchOverride: options.fetchOverride,
+          fetchOverride: streamFetch,
           source: options.querySource,
         }),
       async (anthropic, attempt, context) => {
@@ -1970,9 +1991,6 @@ async function* queryModelAttempt(
     // kill hung streams. Without this, a silently dropped connection can hang
     // the session indefinitely since the SDK's request timeout only covers the
     // initial fetch(), not the streaming body.
-    const streamWatchdogEnabled = isEnvTruthy(
-      process.env.CLAUDE_ENABLE_STREAM_WATCHDOG,
-    )
     const STREAM_IDLE_TIMEOUT_MS =
       parseInt(process.env.CLAUDE_STREAM_IDLE_TIMEOUT_MS || '', 10) || 90_000
     const STREAM_IDLE_WARNING_MS = STREAM_IDLE_TIMEOUT_MS / 2
@@ -2025,6 +2043,7 @@ async function* queryModelAttempt(
         releaseStreamResources()
       }, STREAM_IDLE_TIMEOUT_MS)
     }
+    onStreamActivity = resetStreamIdleTimer
     resetStreamIdleTimer()
 
     // Track only events exposed to the SDK. Closing a partial block must not
@@ -2420,6 +2439,7 @@ async function* queryModelAttempt(
         }
       }
       // Clear the idle timeout watchdog now that the stream loop has exited
+      onStreamActivity = undefined
       clearStreamIdleTimers()
       yield* closeSdkStream()
       if (signal.aborted && options.querySource === 'sdk') return
@@ -2533,6 +2553,7 @@ async function* queryModelAttempt(
       }
     } catch (streamingError) {
       // Clear the idle timeout watchdog on error path too
+      onStreamActivity = undefined
       clearStreamIdleTimers()
       yield* closeSdkStream()
       if (signal.aborted && options.querySource === 'sdk') return
@@ -2758,6 +2779,7 @@ async function* queryModelAttempt(
       const limitError = fallbackLimitError(result, maxOutputTokens)
       if (limitError) yield limitError
     } finally {
+      onStreamActivity = undefined
       clearStreamIdleTimers()
     }
   } catch (errorFromRetry) {

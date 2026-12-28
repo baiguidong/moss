@@ -20,7 +20,8 @@ const { deriveContextUsage } = await import('../ui/src/renderer-react/lib/contex
 const envKeys = ['MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'MOSS_MODEL_AUTH_TOKEN', 'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY',
   'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD', 'TEST_ENABLE_SESSION_PERSISTENCE',
-  'CLAUDE_CODE_EAGER_FLUSH', 'MAX_STRUCTURED_OUTPUT_RETRIES']
+  'CLAUDE_CODE_EAGER_FLUSH', 'MAX_STRUCTURED_OUTPUT_RETRIES',
+  'CLAUDE_ENABLE_STREAM_WATCHDOG', 'CLAUDE_STREAM_IDLE_TIMEOUT_MS']
 let previousEnv: Record<string, string | undefined>
 let root: string
 let previousMacro: unknown
@@ -268,6 +269,48 @@ test('replay acknowledges a client prompt even when pasted text contains command
 })
 
 describe('SDK final usage end-to-end', () => {
+  test('SSE pings and comments keep the gateway stream alive before the next model event', async () => {
+    process.env.CLAUDE_ENABLE_STREAM_WATCHDOG = '1'
+    process.env.CLAUDE_STREAM_IDLE_TIMEOUT_MS = '200'
+    let requests = 0
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+      if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+      if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+      if (++requests > 1) return new Response(null, { status: 204 })
+      const reply = toolResponseStream(1, true)
+      const frames = (await reply.text()).split('\n\n')
+      const encoder = new TextEncoder()
+      return new Response(new ReadableStream({
+        async start(controller) {
+          controller.enqueue(encoder.encode(frames.shift() + '\n\n'))
+          for (const heartbeat of [': keep-alive\n\n', 'event: ping\ndata: {"type":"ping"}\n\n']) {
+            for (let i = 0; i < 5; i++) {
+              await new Promise(resolve => setTimeout(resolve, 50))
+              controller.enqueue(encoder.encode(heartbeat))
+            }
+          }
+          controller.enqueue(encoder.encode(frames.join('\n\n')))
+          controller.close()
+        },
+      }), { headers: reply.headers })
+    })
+    await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+      const store = createStore(getDefaultAppState())
+      const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+        canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+        getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+        userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt',
+        thinkingConfig: { type: 'disabled' } })
+      let result
+      for await (const message of engine.submitMessage('keep alive')) {
+        if (message.type === 'result') result = message
+      }
+      expect(requests).toBe(1)
+      expect(result).toMatchObject({ is_error: false, result: 'ordinary text' })
+    })
+  })
+
   test('malformed fallback JSON reports a gateway problem without exposing the body', async () => {
     let requests = 0
     fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
