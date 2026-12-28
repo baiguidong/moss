@@ -1,0 +1,794 @@
+{
+  "rea": {
+    "goneNew271": {
+      "evidence_id": "ev_df91c6d4a4dcb6738fe44fc35b87840d4e34e83bb7d8cfbbcadd7c9ffc6466d1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "control",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 1148,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 1285,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"RULE270\""
+              ],
+              "notices": [],
+              "markers": [
+                "RULE270",
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "current"
+            ]
+          ],
+          "elapsed": 1312,
+          "saved": 1
+        },
+        {
+          "key": "moved",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 797,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 879,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"RULE270\""
+              ],
+              "notices": [],
+              "markers": [
+                "RULE270",
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "home"
+            ]
+          ],
+          "elapsed": 899,
+          "saved": 1
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 954,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 1099,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"RULE270\""
+              ],
+              "notices": [],
+              "markers": [
+                "RULE270",
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "home"
+            ]
+          ],
+          "elapsed": 1139,
+          "saved": 1
+        }
+      ]
+    },
+    "goneOld271": {
+      "evidence_id": "ev_075ed5f4221cea1f9c4ee01fa5aa54d5582507acba3e358ccd4a9e69ced90d00",
+      "exit": 0,
+      "results": [
+        {
+          "key": "control",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 739,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 814,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"RULE270\""
+              ],
+              "notices": [],
+              "markers": [
+                "RULE270",
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "current"
+            ]
+          ],
+          "elapsed": 835,
+          "saved": 1
+        },
+        {
+          "key": "moved",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 709,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 779,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"1\\tHELLO\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-re"
+              ],
+              "notices": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [],
+          "elapsed": 807,
+          "saved": 1
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 769,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 818,
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"1\\tHELLO\\n2\\t\\n\\n<system-reminder>\\nWhenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-re"
+              ],
+              "notices": [],
+              "markers": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [],
+          "elapsed": 854,
+          "saved": 1
+        }
+      ]
+    },
+    "goneUp271": {
+      "evidence_id": "ev_b83fb00aa5ab426c378887e2613bcd287fce30854a77f615dcf7da2f1e9abe16",
+      "exit": 0,
+      "results": [
+        {
+          "key": "control",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 1598,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 1681,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"PreToolUse:Read hook error: RULE270\""
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "markers": [
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "current"
+            ]
+          ],
+          "elapsed": 1708,
+          "saved": 1
+        },
+        {
+          "key": "moved",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 152,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 214,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"PreToolUse:Read hook error: RULE270\""
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "markers": [
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "home"
+            ]
+          ],
+          "elapsed": 234,
+          "saved": 1
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "monitor": true,
+              "elapsed": 162,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "notices": [
+                "therwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}"
+              ],
+              "markers": null
+            },
+            {
+              "monitor": true,
+              "elapsed": 232,
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"PreToolUse:Read hook error: RULE270\""
+              ],
+              "notices": [
+                "t already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).\\n- plugin-authoring: Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"}"
+              ],
+              "markers": [
+                "RULE270"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "hooks": [
+            [
+              "PreToolUse",
+              "Read",
+              "home"
+            ]
+          ],
+          "elapsed": 256,
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "271a": [
+      {
+        "key": "control",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                139,
+                true,
+                true,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "moved",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                139,
+                true,
+                true,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "file",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                139,
+                true,
+                true,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
