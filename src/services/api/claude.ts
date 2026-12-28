@@ -704,6 +704,7 @@ export type Options = {
   fallbackModel?: string
   onStreamingFallback?: () => void
   onIncompleteStream?: (reason: 'truncated' | 'malformed') => void
+  streamRecoveryExhausted?: boolean
   querySource: QuerySource
   agents: AgentDefinition[]
   allowedAgentTypes?: string[]
@@ -2539,10 +2540,13 @@ async function* queryModelAttempt(
 
       // Child agents can also continue after an explicit server error. The
       // query loop owns the continuation budget and retains completed blocks.
-      if (hasPartialText && !disableFallback && !signal.aborted && !stopReason &&
+      const childBeforeFirstBlock = options.agentId && !options.streamRecoveryExhausted &&
+        partialMessage && !newMessages.length &&
+        (openBlock === undefined || contentBlocks[openBlock]?.type === 'text')
+      if ((hasPartialText || childBeforeFirstBlock) && !disableFallback && !signal.aborted && !stopReason &&
           options.onIncompleteStream) {
         const code = extractConnectionErrorDetails(streamingError)?.code
-        if ((options.agentId && serverInterrupted) ||
+        if ((options.agentId && hasPartialText && serverInterrupted) ||
             code === 'UND_ERR_SOCKET' || code === 'ECONNRESET' || code === 'EPIPE') {
           options.onIncompleteStream('truncated')
           return

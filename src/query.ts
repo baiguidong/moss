@@ -170,6 +170,7 @@ function* yieldMissingToolResultBlocks(
  * rules, ye will be punished with an entire day of debugging and hair pulling.
  */
 const MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3
+const MAX_STREAM_RECOVERIES = 3
 
 function sanitizeStackForDiagnostics(stack: string | undefined): string | undefined {
   if (!stack) {
@@ -667,6 +668,7 @@ async function* queryLoop(
               isNonInteractiveSession:
                 toolUseContext.options.isNonInteractiveSession,
               fallbackModel,
+              streamRecoveryExhausted: (state.streamRecoveryCount ?? 0) >= MAX_STREAM_RECOVERIES,
               onIncompleteStream: reason => {
                 incompleteStream = reason
               },
@@ -1088,7 +1090,7 @@ async function* queryLoop(
       }
       if (incompleteStream && !lastMessage?.isApiErrorMessage) {
         const attempt = (state.streamRecoveryCount ?? 0) + 1
-        if (attempt > 3) {
+        if (attempt > MAX_STREAM_RECOVERIES) {
           const reason = incompleteStream === 'malformed'
             ? 'The response stream was malformed.'
             : 'Connection lost mid-response.'

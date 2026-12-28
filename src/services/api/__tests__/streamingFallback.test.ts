@@ -196,6 +196,7 @@ async function runQuery(
   prompt = 'Generate the two PDFs.',
   signal = new AbortController().signal,
   agentId?: Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'],
+  streamRecoveryExhausted = false,
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
   const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
@@ -226,7 +227,7 @@ async function runQuery(
       getToolPermissionContext: async () => getEmptyToolPermissionContext(),
       onStreamingFallback: () => { fallbacks++ },
       onIncompleteStream: reason => { incomplete.push(reason) },
-      retryBudget, effortScope, agentId,
+      retryBudget, effortScope, agentId, streamRecoveryExhausted,
     },
   })) output.push(message)
   if (requests.length === 0) {
@@ -355,8 +356,8 @@ describe('independent stream recovery policy', () => {
       }
     }
   })
-  test('continues completed text after a socket reset instead of replaying the prompt', async () => {
-    const bytes = new Uint8Array(await sse(text).arrayBuffer())
+  async function resetStream(events: Parameters<typeof sse>[0]) {
+    const bytes = new Uint8Array(await sse(events).arrayBuffer())
     let sent = false
     const body = new ReadableStream({
       pull(controller) {
@@ -370,14 +371,38 @@ describe('independent stream recovery policy', () => {
         }
       },
     })
-    const result = await runQuery({}, new Response(body, {
+    return new Response(body, {
       headers: { 'content-type': 'text/event-stream' },
-    }))
+    })
+  }
+  test('child stream resets before the first complete text block stay streaming', async () => {
+    for (const events of [[messageStart], text.slice(0, -1)]) {
+      const result = await runQuery({}, await resetStream(events),
+        undefined, undefined, [], undefined, 'Stream interrupted at ' + events.length, undefined,
+        'atest339' as Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'],
+      )
+      expect(result.incomplete).toEqual(['truncated'])
+      expect(result.requests).toHaveLength(1)
+      expect(result.fallbacks).toBe(0)
+      expect(result.assistants).toHaveLength(0)
+    }
+  })
+  test('continues completed text after a socket reset instead of replaying the prompt', async () => {
+    const result = await runQuery({}, await resetStream(text))
     expect(result.requests).toHaveLength(1)
     expect(result.fallbacks).toBe(0)
     expect(result.incomplete).toEqual(['truncated'])
     expect(result.assistants).toHaveLength(1)
     expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+  })
+  test('a child with no completed blocks can still fall back after exhausting streaming retries', async () => {
+    const result = await runQuery({}, await resetStream([messageStart]),
+      undefined, undefined, [], undefined, 'Repeated child stream resets', undefined,
+      'atest339' as Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'], true,
+    )
+    expect(result.requests.map(request => Boolean(request.stream))).toEqual([true, false])
+    expect(result.incomplete).toEqual([])
+    expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
   })
   test.each(['api_error', 'overloaded_error'])(
     'keeps completed text and reports a mid-stream %s without replay',
