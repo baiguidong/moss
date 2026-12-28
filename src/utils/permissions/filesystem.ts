@@ -768,7 +768,7 @@ export function allWorkingDirectories(
   return new Set([
     getOriginalCwd(),
     ...getCurrentSessionWorkspaceDirectories(),
-    ...context.additionalWorkingDirectories.keys(),
+    ...(context.additionalWorkingDirectories?.keys() ?? []),
   ])
 }
 
@@ -1116,7 +1116,20 @@ function getFilePatternGroups(
     }
     if (!absoluteRules.has(physical)) absoluteRules.set(physical, rule)
   }
-  return Array.from(sources.values()).flatMap(byRoot => Array.from(byRoot.entries()))
+  const groups: Array<[string | null, Map<string, PermissionRule>]> = []
+  for (const byRoot of sources.values()) {
+    for (const [root, patterns] of byRoot) {
+      if (root !== null || behavior === 'allow') {
+        groups.push([root, patterns])
+        continue
+      }
+      // A cd must not drop restrictions on the original or added workspaces.
+      for (const dir of new Set([getCwd(), ...allWorkingDirectories(toolPermissionContext)])) {
+        groups.push([dir, patterns])
+      }
+    }
+  }
+  return groups
 }
 
 export function matchingRuleForInput(

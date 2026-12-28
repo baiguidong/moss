@@ -13,6 +13,24 @@ function match(path: string, behavior: 'allow' | 'deny' | 'ask') {
   } as Parameters<typeof matchingRuleForInput>[1], 'edit', behavior)
 }
 
+test('relative restrictions also cover additional roots without extending allows', () => {
+  const extra = join(tmpdir(), 'extra-rules')
+  const rules = { userSettings: ['Read(./sample.txt)', 'Edit(./sample.txt)'] }
+  const context = {
+    alwaysDenyRules: rules,
+    alwaysAskRules: rules,
+    alwaysAllowRules: rules,
+    additionalWorkingDirectories: new Map([[extra, { path: extra, source: 'cliArg' }]]),
+  } as Parameters<typeof matchingRuleForInput>[1]
+  for (const tool of ['edit', 'read'] as const) {
+    const file = join(extra, 'sample.txt')
+    expect(matchingRuleForInput(file, context, tool, 'deny')).not.toBeNull()
+    expect(matchingRuleForInput(file, context, tool, 'ask')).not.toBeNull()
+    expect(matchingRuleForInput(file, context, tool, 'allow')).toBeNull()
+    expect(matchingRuleForInput(join(extra, 'other.txt'), context, tool, 'deny')).toBeNull()
+  }
+})
+
 test('a broken pattern only guards its literal path and cannot grant access', () => {
   for (const behavior of ['deny', 'ask'] as const) {
     expect(match('bad[/safe.txt', behavior)).not.toBeNull()
