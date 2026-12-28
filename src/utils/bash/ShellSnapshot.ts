@@ -214,6 +214,20 @@ export function getUserSnapshotContent(configFile: string): string {
         typeset -f "$func" >> "$SNAPSHOT_FILE"
       done
     `
+  } else if (getPlatform() === 'windows') {
+    // Forking base64 per function can exhaust the snapshot deadline in Git Bash.
+    content += `
+      echo "# Functions" >> "$SNAPSHOT_FILE"
+      encoded_func=$(
+        while IFS= read -r func; do
+          [[ "$func" == _[!_]* ]] && continue
+          builtin declare -f -- "$func"
+        done < <(compgen -A function) | base64
+      )
+      if [[ -n "$encoded_func" ]]; then
+        echo "eval -- ${LITERAL_BACKSLASH}"${LITERAL_BACKSLASH}$(echo '$encoded_func' | base64 -d)${LITERAL_BACKSLASH}" > /dev/null 2>&1" >> "$SNAPSHOT_FILE"
+      fi
+    `
   } else {
     content += `
       echo "# Functions" >> "$SNAPSHOT_FILE"

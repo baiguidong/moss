@@ -26,6 +26,19 @@ function restoreInFreshBash(setup: string, inspect: string) {
 
 const bashTest = process.platform === 'win32' ? test.skip : test
 
+test('Git Bash batches function encoding and restores complete definitions', {
+  skip: process.platform !== 'win32',
+}, () => {
+  const setup = `base64() { echo call >> "$SNAPSHOT_FILE.calls"; command base64 "$@"; }
+function -first { echo 'one $two'; }
+function __last { echo "three $1"; }
+function _completion { echo skip; }
+function middle { echo middle; }`
+  const restored = restoreInFreshBash(setup,
+    '-first\nmiddle\n__last four\nif type _completion >/dev/null 2>&1; then exit 1; fi\ncat "$SNAPSHOT_FILE.calls"')
+  assert.equal(restored, 'one $two\nmiddle\nthree four\ncall\n')
+})
+
 test('Git Bash keeps functions when strict mode filters every alias', {
   skip: process.platform !== 'win32',
 }, () => {
