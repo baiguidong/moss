@@ -7,7 +7,27 @@ import { tmpdir } from 'os'
 import { getSessionEngineDir, getSessionId } from '../bootstrap/state.js'
 import { asSessionId } from '../types/ids.js'
 import { SessionStartHookInputSchema } from '../entrypoints/sdk/coreSchemas.js'
-import { withPrintResumeSession } from './printResume.js'
+import { endedInPlanMode, withPrintResumeSession } from './printResume.js'
+
+test('plan recovery follows successful transitions and the latest recorded user mode', () => {
+  const mode = (permissionMode: string) => ({
+    type: 'user', permissionMode, message: { content: 'task' },
+  })
+  const call = (name: string) => ({
+    type: 'assistant', message: { content: [{ type: 'tool_use', name, id: 'mode' }] },
+  })
+  const result = (is_error: boolean) => ({
+    type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'mode', is_error }] },
+  })
+  const check = (...messages: Parameters<typeof endedInPlanMode>[0]) => endedInPlanMode(messages)
+  expect(check(mode('plan'))).toBe(true)
+  expect(check(mode('plan'), mode('default'))).toBe(false)
+  expect(check(mode('plan'), call('ExitPlanMode'), result(false))).toBe(false)
+  expect(check(mode('plan'), call('ExitPlanMode'), result(true))).toBe(true)
+  expect(check(mode('plan'), call('Read'), result(false))).toBe(true)
+  expect(check(mode('default'), call('EnterPlanMode'))).toBe(false)
+  expect(check(mode('default'), call('EnterPlanMode'), result(false))).toBe(true)
+})
 
 test('SessionStart accepts fork as a distinct source and rejects unknown sources', () => {
   const input = {

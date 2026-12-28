@@ -1759,6 +1759,7 @@ async function run(): Promise<CommanderCommand> {
         mcpServerErrors,
         jsonSchema,
         permissionPromptToolName: options.permissionPromptTool,
+        explicitPermissionMode: permissionModeCli !== undefined || !!dangerouslySkipPermissions,
         allowedTools,
         thinkingConfig,
         maxTurns: options.maxTurns ?? getInitialSettings().maxTurns,

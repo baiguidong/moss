@@ -192,7 +192,7 @@ import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/Synthet
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import { captureSessionCost, restoreSessionSnapshot } from './sessionCostState.js'
 import { isModelAllowed } from '../utils/model/modelAllowlist.js'
-import { withPrintResumeSession } from './printResume.js'
+import { endedInPlanMode, withPrintResumeSession } from './printResume.js'
 import { resumeAgentNotices } from './resumeAgentNotices.js'
 import {
   cacheSessionCost,
@@ -515,6 +515,7 @@ export async function runHeadless(
     mcpServerErrors?: Array<{ name: string; type: string; message: string }>
     jsonSchema: Record<string, unknown> | undefined
     permissionPromptToolName: string | undefined
+    explicitPermissionMode?: boolean
     allowedTools: string[] | undefined
     thinkingConfig: ThinkingConfig | undefined
     maxTurns: number | undefined
@@ -717,6 +718,21 @@ export async function runHeadless(
     outputFormat: options.outputFormat,
     sessionStartHooksPromise: options.sessionStartHooksPromise,
   })
+
+  if ((options.resume || options.continue) && options.permissionPromptToolName &&
+      !options.explicitPermissionMode && endedInPlanMode(initialMessages)) {
+    setAppState(prev => {
+      const context = prev.toolPermissionContext
+      if (context.mode !== 'default') return prev
+      return {
+        ...prev,
+        toolPermissionContext: {
+          ...transitionPermissionMode(context.mode, 'plan', context),
+          mode: 'plan',
+        },
+      }
+    })
+  }
 
   // A gateway may report a backend ID that it will not accept on the next request.
   if (requestedModel && process.env.ANTHROPIC_BASE_URL &&
