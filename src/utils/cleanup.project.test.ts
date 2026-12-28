@@ -1,10 +1,46 @@
 import { expect, test, spyOn } from 'bun:test'
 import * as settings from './settings/settings.js'
 import { SettingsSchema } from './settings/types.js'
-import { mkdtemp, mkdir, writeFile, readdir, rm, utimes, symlink } from 'node:fs/promises'
+import { mkdtemp, mkdir, writeFile, readdir, rm, utimes, symlink, lstat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { cleanupProjectSessions, isProjectStorageEntry } from './cleanup'
+import { cleanupOldFileHistoryBackups, cleanupOldSessionEnvDirs, cleanupProjectSessions, isProjectStorageEntry } from './cleanup'
+import { getMossConfigHomeDir } from './envUtils.js'
+import { cleanupOldImageCaches } from './imageStore.js'
+
+test('cleanup expires old entries without unlinking relocated storage roots', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-relocated-expiry-'))
+  const config = join(root, 'config')
+  const previous = process.env.MOSS_CONFIG_DIR
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ cleanupPeriodDays: 1 })
+  try {
+    await mkdir(config)
+    process.env.MOSS_CONFIG_DIR = config
+    expect(getMossConfigHomeDir()).toBe(config)
+    const names = ['image-cache', 'session-env', 'file-history']
+    for (const name of names) {
+      const target = join(root, name)
+      const old = join(target, 'old')
+      await mkdir(old, { recursive: true })
+      await utimes(old, 1, 1)
+      if (name === 'file-history') await writeFile(join(target, 'fresh.txt'), 'keep')
+      const junction = process.platform === 'win32' && name !== 'image-cache'
+      await symlink(target, join(config, name), junction ? 'junction' : 'dir')
+    }
+    await cleanupOldImageCaches()
+    await cleanupOldSessionEnvDirs()
+    await cleanupOldFileHistoryBackups()
+    for (const name of names) {
+      expect(await readdir(join(root, name))).toEqual(name === 'file-history' ? ['fresh.txt'] : [])
+      expect((await lstat(join(config, name))).isSymbolicLink()).toBe(true)
+    }
+  } finally {
+    read.mockRestore()
+    if (previous === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = previous
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('history retention can be omitted or configured in whole positive days', () => {
   const schema = SettingsSchema().shape.cleanupPeriodDays
