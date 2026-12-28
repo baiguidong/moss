@@ -182,10 +182,15 @@ export function createCronScheduler(
             ',',
           ) as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
       })
-      if (onMissed) {
-        onMissed(missed)
-      } else {
-        onFire(buildMissedTaskNotification(missed))
+      try {
+        if (onMissed) {
+          onMissed(missed)
+        } else {
+          onFire(buildMissedTaskNotification(missed))
+        }
+      } catch {
+        logForDebugging('[ScheduledTasks] missed task notification failed, keeping tasks for a later session', { level: 'error' })
+        return
       }
       void removeCronTasks(
         missed.map(t => t.id),
@@ -261,10 +266,20 @@ export function createCronScheduler(
         taskId:
           t.id as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
       })
-      if (onFireTask) {
-        onFireTask(t)
-      } else {
-        onFire(t.prompt)
+      try {
+        if (onFireTask) {
+          onFireTask(t)
+        } else {
+          onFire(t.prompt)
+        }
+      } catch {
+        // The exception may include user text. Only report the delivery outcome.
+        if (!isSession && !t.recurring) {
+          nextFireAt.set(t.id, Infinity)
+          logForDebugging('[ScheduledTasks] one-shot delivery failed, keeping task for a later session', { level: 'error' })
+          return
+        }
+        logForDebugging('[ScheduledTasks] delivery failed, skipping this occurrence', { level: 'error' })
       }
 
       // Aged-out recurring tasks fall through to the one-shot delete paths

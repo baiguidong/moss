@@ -38,35 +38,73 @@ async function setup() {
   return { root, file, scope }
 }
 
-test('one-shot jobs do not repeat if the watcher misses their removal', async () => {
+for (const fails of [false, true]) {
+  test(`one-shot jobs do not repeat when delivery ${fails ? 'throws' : 'succeeds'} and the watcher stays silent`, async () => {
+    const { root } = await setup()
+    await mkdir(join(root, '.moss'))
+    const task = { id: 'once', cron: '0 9 * * *', prompt: 'reminder', createdAt: Date.now() }
+    const fired: string[] = []
+    const scheduler = createCronScheduler({
+      dir: root, lockIdentity: 'cron-test', isLoading: () => false,
+      onFire: prompt => {
+        fired.push(prompt)
+        if (fails && prompt === task.prompt) throw new Error('private prompt')
+      },
+    })
+    const timers = spyOn(globalThis, 'setInterval')
+    const read = spyOn(cronTasks, 'readCronTasks').mockResolvedValue([
+      task, { ...task, id: 'second', prompt: 'next' },
+    ])
+    const due = spyOn(cronTasks, 'oneShotJitteredNextCronRunMs').mockReturnValue(1)
+    const removed = spyOn(cronTasks, 'removeCronTasks').mockResolvedValue(undefined)
+    try {
+      scheduler.start()
+      for (let i = 0; !read.mock.calls.length && i < 200; i++) {
+        await new Promise(resolve => setTimeout(resolve, 5))
+      }
+      const tick = timers.mock.calls.find(([fn]: [Function]) => fn.name === 'check')?.[0]
+      expect(tick).toBeFunction()
+      tick()
+      await new Promise(resolve => setImmediate(resolve))
+      tick()
+      expect(fired).toEqual(['reminder', 'next'])
+      expect(removed.mock.calls.map(([ids]: [string[]]) => ids)).toEqual(
+        fails ? [['second']] : [['once'], ['second']],
+      )
+      expect(scheduler.getNextFireTime()).toBeNull()
+    } finally {
+      scheduler.stop()
+      for (const spy of [timers, read, due, removed]) spy.mockRestore()
+    }
+  })
+}
+
+test('failed startup notification leaves missed jobs on disk', async () => {
   const { root } = await setup()
   await mkdir(join(root, '.moss'))
-  const task = { id: 'once', cron: '0 9 * * *', prompt: 'reminder', createdAt: Date.now() }
-  const fired: string[] = []
+  const task = { id: 'past', cron: '* * * * *', prompt: 'reminder', createdAt: Date.now() - 600_000 }
+  const file = getCronFilePath(root)
+  const body = JSON.stringify({ tasks: [task] })
+  await writeFile(file, body)
+  const notices: string[] = []
   const scheduler = createCronScheduler({
-    dir: root, lockIdentity: 'cron-test', isLoading: () => false,
-    onFire: prompt => fired.push(prompt),
+    dir: root, lockIdentity: 'missed-test', isLoading: () => false,
+    onFire: prompt => notices.push(prompt),
+    onMissed: tasks => {
+      notices.push(...tasks.map(t => t.id))
+      throw new Error('delivery unavailable')
+    },
   })
-  const timers = spyOn(globalThis, 'setInterval')
-  const read = spyOn(cronTasks, 'readCronTasks').mockResolvedValue([task])
-  const due = spyOn(cronTasks, 'oneShotJitteredNextCronRunMs').mockReturnValue(1)
-  const removed = spyOn(cronTasks, 'removeCronTasks').mockResolvedValue(undefined)
   try {
     scheduler.start()
-    for (let i = 0; !read.mock.calls.length && i < 200; i++) {
+    for (let i = 0; !notices.length && i < 200; i++) {
       await new Promise(resolve => setTimeout(resolve, 5))
     }
-    const tick = timers.mock.calls.find(([fn]: [Function]) => fn.name === 'check')?.[0]
-    expect(tick).toBeFunction()
-    tick()
-    await new Promise(resolve => setImmediate(resolve))
-    tick()
-    expect(fired).toEqual(['reminder'])
-    expect(removed).toHaveBeenCalledTimes(1)
+    expect(notices).toEqual(['past'])
     expect(scheduler.getNextFireTime()).toBeNull()
+    expect(await readFile(file, 'utf8')).toBe(body)
   } finally {
     scheduler.stop()
-    for (const spy of [timers, read, due, removed]) spy.mockRestore()
   }
 })
 
