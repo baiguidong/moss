@@ -1308,6 +1308,14 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           }
         }
 
+        // A new EventSource endpoint cannot answer RPCs sent to the old
+        // session. Reject them and let the next call negotiate a new session.
+        if (transportType === 'sse' && error instanceof SseError) {
+          closeTransportAndRejectPending('SSE event stream disconnected')
+          originalOnerror?.(error)
+          return
+        }
+
         // For HTTP transports, detect session expiry (404 + JSON-RPC -32001)
         // and close the transport so pending tool calls reject and the next
         // call reconnects with a fresh session ID.

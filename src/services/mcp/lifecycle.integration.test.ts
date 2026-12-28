@@ -1,5 +1,5 @@
 import { test, expect, afterAll } from 'bun:test'
-import { createServer } from 'node:http'
+import { createServer, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
 import { mkdtemp, rm, readFile, writeFile, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -91,6 +91,58 @@ test('remote connections distinguish forbidden responses from server failures', 
     await owner.dispose()
     if (previous === undefined) delete process.env.MOSS_CONFIG_DIR
     else process.env.MOSS_CONFIG_DIR = previous
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('SSE disconnect rejects the pending call and negotiates a fresh endpoint on next use', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-sse-'))
+  const owner = session(root)
+  const targets: string[] = []
+  let stream: ServerResponse
+  let connections = 0
+  const server = createServer(async (req, res) => {
+    if (req.method === 'GET') {
+      stream = res
+      res.writeHead(200, { 'Content-Type': 'text/event-stream' })
+      res.write(`event: endpoint\ndata: /post${++connections}\n\n`)
+      return
+    }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, method, params } = JSON.parse(raw)
+    res.writeHead(202).end()
+    if (id == null) return
+    let result: object = {}
+    if (method === 'initialize') result = {
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'fixture', version: '1' }, capabilities: { tools: {} },
+    }
+    if (method === 'tools/list') result = { tools: [{ name: 'count', inputSchema: { type: 'object' } }] }
+    if (method === 'tools/call') {
+      targets.push(req.url!)
+      if (targets.length === 1) { stream.end(); return }
+      result = { content: [{ type: 'text', text: '2' }] }
+    }
+    stream.write(`event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id, result })}\n\n`)
+  })
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('Expected local TCP server')
+    await owner.run(async () => {
+      const client = await connectToServer('fixture', {
+        type: 'sse', url: `http://127.0.0.1:${address.port}/sse`, scope: 'dynamic',
+      })
+      if (client.type !== 'connected') throw new Error('Expected SSE connection')
+      await expect(call(client, 'count')).rejects.toThrow('Connection closed')
+      expect(await call(client, 'count')).toBe(2)
+      expect(targets).toEqual(['/post1', '/post2'])
+    })
+  } finally {
+    await owner.dispose()
+    server.closeAllConnections()
+    server.close()
     await rm(root, { recursive: true, force: true })
   }
 })
