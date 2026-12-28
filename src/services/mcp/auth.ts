@@ -366,6 +366,22 @@ export class AuthenticationCancelledError extends Error {
   }
 }
 
+function tokenTiming(expiresIn?: number) {
+  const now = Date.now()
+  const lifetime = (expiresIn || 3600) * 1000
+  return {
+    expiresAt: now + lifetime,
+    // Explicitly clear any previous short lifetime when merging a new token.
+    receivedAt: lifetime < 600_000 ? now : undefined,
+  }
+}
+
+function refreshDue({ expiresAt, receivedAt }: { expiresAt: number; receivedAt?: number }) {
+  const lifetime = receivedAt === undefined ? Infinity : expiresAt - receivedAt
+  const lead = lifetime > 0 ? Math.min(300_000, lifetime / 2) : 300_000
+  return expiresAt - Date.now() <= lead
+}
+
 /**
  * Generates a unique key for server credentials based on both name and config hash
  * This prevents credentials from being reused across different servers
@@ -921,7 +937,7 @@ async function performMCPXaaAuth(
           accessToken: tokens.access_token,
           // AS may omit refresh_token on jwt-bearer — preserve any existing one
           refreshToken: tokens.refresh_token ?? prev?.refreshToken,
-          expiresAt: Date.now() + (tokens.expires_in || 3600) * 1000,
+          ...tokenTiming(tokens.expires_in),
           scope: tokens.scope,
           clientId,
           clientSecret,
@@ -1810,8 +1826,7 @@ export class McpAuthProvider implements OAuthClientProvider {
       isXaaEnabled() &&
       this.serverConfig.oauth?.xaa &&
       !tokenData?.refreshToken &&
-      (!tokenData?.accessToken ||
-        (tokenData.expiresAt - Date.now()) / 1000 <= 300)
+      (!tokenData?.accessToken || refreshDue(tokenData))
     ) {
       if (!this._refreshInProgress) {
         logMCPDebug(
@@ -1866,12 +1881,12 @@ export class McpAuthProvider implements OAuthClientProvider {
       return undefined
     }
 
-    // If token is expired or about to expire (within 5 minutes) and we have a refresh token, refresh it proactively.
+    // Refresh up to five minutes early, but not before half the token lifetime.
     // This proactive refresh is a UX improvement - it avoids the latency of a failed request followed by token refresh.
     // While MCP servers should return 401 for expired tokens (which triggers SDK-level refresh), proactively refreshing
     // before expiry provides a smoother user experience.
     // Skip when step-up is pending — refreshing can't elevate scope (RFC 6749 §6).
-    if (expiresIn <= 300 && tokenData.refreshToken && !needsStepUp) {
+    if (refreshDue(tokenData) && tokenData.refreshToken && !needsStepUp) {
       // Reuse existing refresh promise if one is in progress to prevent concurrent refreshes
       if (!this._refreshInProgress) {
         logMCPDebug(
@@ -1945,7 +1960,7 @@ export class McpAuthProvider implements OAuthClientProvider {
           serverUrl: this.serverConfig.url,
           accessToken: tokens.access_token,
           refreshToken: tokens.refresh_token,
-          expiresAt: Date.now() + (tokens.expires_in || 3600) * 1000,
+          ...tokenTiming(tokens.expires_in),
           scope: tokens.scope,
         },
       },
@@ -2044,7 +2059,7 @@ export class McpAuthProvider implements OAuthClientProvider {
             serverUrl: this.serverConfig.url,
             accessToken: tokens.access_token,
             refreshToken: tokens.refresh_token ?? prev?.refreshToken,
-            expiresAt: Date.now() + (tokens.expires_in || 3600) * 1000,
+            ...tokenTiming(tokens.expires_in),
             scope: tokens.scope,
             clientId,
             clientSecret: clientConfig.clientSecret,
@@ -2380,7 +2395,7 @@ export class McpAuthProvider implements OAuthClientProvider {
       const tokenData = data?.mcpOAuth?.[serverKey]
       if (tokenData) {
         const expiresIn = (tokenData.expiresAt - Date.now()) / 1000
-        if (expiresIn > 300) {
+        if (!refreshDue(tokenData)) {
           logMCPDebug(
             this.serverName,
             `Another process already refreshed tokens (expires in ${Math.floor(expiresIn)}s)`,
@@ -2535,7 +2550,7 @@ export class McpAuthProvider implements OAuthClientProvider {
           const tokenData = data?.mcpOAuth?.[serverKey]
           if (tokenData) {
             const expiresIn = (tokenData.expiresAt - Date.now()) / 1000
-            if (expiresIn > 300) {
+            if (!refreshDue(tokenData)) {
               logMCPDebug(
                 this.serverName,
                 `Another process refreshed tokens, using those`,
