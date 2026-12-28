@@ -79,6 +79,23 @@ function skill(name: string, description = 'original'): Command {
   return { type: 'prompt', name, description } as Command
 }
 
+it('persists only the visible SessionStart output after clear', async () => {
+  const { createAttachmentMessage } = await import('../attachments.js')
+  const hook = {
+    type: 'hook_success', hookEvent: 'SessionStart', hookName: 'SessionStart:clear',
+    toolUseID: randomUUID(), content: 'project context',
+  } as const
+  const message = createAttachmentMessage({
+    ...hook, command: 'private command', stderr: 'private diagnostic', stdout: 'raw output',
+  })
+  expect(cleanMessagesForLogging([
+    message,
+    createAttachmentMessage({ ...hook, content: '' }),
+    createAttachmentMessage({ ...hook, hookName: 'SessionStart:resume' }),
+  ])).toEqual([{ ...message, attachment: hook }])
+  expect(message.attachment).toHaveProperty('stderr', 'private diagnostic')
+})
+
 it('retains a large skill listing in the main transcript and resumes without resending', async () => {
   const { buildSkillListing, createAttachmentMessage } = await import('../attachments.js')
   const commands = Array.from({ length: 4100 }, (_, i) => skill('example' + i))

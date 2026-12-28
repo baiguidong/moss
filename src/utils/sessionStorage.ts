@@ -4508,6 +4508,10 @@ export function isLoggableMessage(m: Message): boolean {
     const { attachment } = m
     if (
       attachment.type === 'max_turns_reached' ||
+      (attachment.type === 'hook_success' &&
+        attachment.hookEvent === 'SessionStart' &&
+        attachment.hookName === 'SessionStart:clear' &&
+        !!attachment.content) ||
       attachment.type === 'deferred_tools_delta' ||
       attachment.type === 'mcp_instructions_delta' ||
       (attachment.type === 'skill_listing' && !!attachment.names && !!attachment.digests) ||
@@ -4571,6 +4575,11 @@ function transformMessagesForExternalTranscript(
   replIds: Set<string>,
 ): Transcript {
   return messages.flatMap(m => {
+    if (m.type === 'attachment' && m.attachment.type === 'hook_success') {
+      // Keep the prompt context without the command or raw process streams.
+      const { type, hookEvent, hookName, toolUseID, content } = m.attachment
+      return [{ ...m, attachment: { type, hookEvent, hookName, toolUseID, content } }]
+    }
     if (m.type === 'assistant' && Array.isArray(m.message.content)) {
       const content = m.message.content
       const hasRepl = content.some(
