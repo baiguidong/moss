@@ -1,0 +1,3203 @@
+{
+  "rea": {
+    "httpFirstNew261": {
+      "evidence_id": "ev_f946e52d1a406134b91a231a990ec2885c4a86c9095048a1ecb35e171490877c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "unknown",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "write",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "read",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "idem",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writeexpired",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readexpired",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writesocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readsocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Unexpected token 'i', \\\"invalid-json\\\" is not valid JSON\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "httpNew261": {
+      "evidence_id": "ev_0977333e41f76e9254215315ebd58fa0904b90b010e553828265a232dd0831e4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "unknown",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "write",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "read",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "idem",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writeexpired",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readexpired",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writesocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readsocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Unexpected token 'i', \\\"invalid-json\\\" is not valid JSON\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "httpOld261": {
+      "evidence_id": "ev_04e0ddf8b444d7fc69bacd414ee3e2cb731ca584a23080945fa84f105b4495fa",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "unknown",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "write",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "read",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "idem",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writeexpired",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readexpired",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writesocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readsocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"fetch failed\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Unexpected token 'i', \\\"invalid-json\\\" is not valid JSON\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "httpUp261": {
+      "evidence_id": "ev_33d23771ac2dbfc1cc161c05b310952f32ea0628d6d2129a7cbae417f98a6d8f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "unknown",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed before the tool call was answered. The tool may have run: check whether it did before "
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "write",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" connection closed before the tool call was answered. The tool may have run: check whether it did before "
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "read",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "idem",
+          "calls": 2,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writeexpired",
+          "calls": 2,
+          "starts": 3,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readexpired",
+          "calls": 2,
+          "starts": 3,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writesocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to f"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readsocket",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to f"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"The connection to MCP server \\\"sample261\\\" was closed because a message from the server was too large or could not be parsed, so "
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "hugeNew261": {
+      "evidence_id": "ev_9b427c61c745ece370a2602d9378ad1bd91d667aa16f6e368bec4cfaa33f24ff",
+      "exit": 0,
+      "results": [
+        {
+          "key": "writehuge",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "\"<persisted-output>\\nOutput too large (17MB). Full output saved to: <tmp>"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readhuge",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "\"<persisted-output>\\nOutput too large (17MB). Full output saved to: <tmp>"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Unexpected token 'i', \\\"invalid-json\\\" is not valid JSON\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readjson",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Unexpected token 'i', \\\"invalid-json\\\" is not valid JSON\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "hugeUp261": {
+      "evidence_id": "ev_4c19b1cc0d6e26f5dbf0d37245b459bf9c8b8f8e491d293846e1d386ee7b8508",
+      "exit": 0,
+      "results": [
+        {
+          "key": "writehuge",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"The response from MCP server \\\"sample261\\\" for tool \\\"count\\\" was larger than 16MB, so it was not read. The tool may have run: ch"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readhuge",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"The response from MCP server \\\"sample261\\\" for tool \\\"count\\\" was larger than 16MB, so it was not read. The tool may have run: ch"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "writejson",
+          "calls": 1,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"The connection to MCP server \\\"sample261\\\" was closed because a message from the server was too large or could not be parsed, so "
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "readjson",
+          "calls": 1,
+          "starts": 2,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"The connection to MCP server \\\"sample261\\\" was closed because a message from the server was too large or could not be parsed, so "
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "keyNew261": {
+      "evidence_id": "ev_b673850ccddb8ea05c07825cbecb6dac06efa21875b98a1197f423c397d18ebb",
+      "exit": 0,
+      "results": [
+        {
+          "key": "first",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "selected": "test",
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "last",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "selected": "old",
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "keyUp261": {
+      "evidence_id": "ev_d8e73e54522182308c785f3e10ea15688ee648ab3595ec6177e3667e87976d6c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "first",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "selected": "test",
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "last",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "selected": "old",
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "unicodeNew261": {
+      "evidence_id": "ev_1f634768986b1c3ef022c62e94d48c1079a24f869b78fabfd3e072b17dad36ae",
+      "exit": 0,
+      "results": [
+        {
+          "key": "good",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  128512
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "high",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  111,
+                  116,
+                  104,
+                  101,
+                  114
+                ],
+                [
+                  48
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "unicodeOld261": {
+      "evidence_id": "ev_78dfc02445c07c083a619a2f66d55f3ccbb7373274f24f20ef594f47f2ac6836",
+      "exit": 0,
+      "results": [
+        {
+          "key": "good",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  128512
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "high",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  55357
+                ]
+              ],
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "turns": 2,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  56320
+                ]
+              ],
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "turns": 2,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  111,
+                  116,
+                  104,
+                  101,
+                  114
+                ],
+                [
+                  48
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  55357
+                ]
+              ],
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 invalid unicode in parameter",
+              "turns": 2,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "unicodeUp261": {
+      "evidence_id": "ev_0883a29e9958064e089e93eec4901bc2dae521d3d3d888655f411f04fa46e6a8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "good",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  128512
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "high",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "low",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "events": [
+            {
+              "phase": 0,
+              "names": [],
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "names": [
+                [
+                  102,
+                  105,
+                  108,
+                  101,
+                  95,
+                  112,
+                  97,
+                  116,
+                  104
+                ],
+                [
+                  111,
+                  116,
+                  104,
+                  101,
+                  114
+                ],
+                [
+                  48
+                ],
+                [
+                  110,
+                  97,
+                  109,
+                  101,
+                  65533
+                ]
+              ],
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "261a": [
+      {
+        "key": "good",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "rejected": false
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                102,
+                105,
+                108,
+                101,
+                95,
+                112,
+                97,
+                116,
+                104
+              ],
+              [
+                110,
+                97,
+                109,
+                101,
+                128512
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "high",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "rejected": false
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                102,
+                105,
+                108,
+                101,
+                95,
+                112,
+                97,
+                116,
+                104
+              ],
+              [
+                110,
+                97,
+                109,
+                101,
+                65533
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "low",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "rejected": false
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                102,
+                105,
+                108,
+                101,
+                95,
+                112,
+                97,
+                116,
+                104
+              ],
+              [
+                110,
+                97,
+                109,
+                101,
+                65533
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "nested",
+        "events": [
+          {
+            "phase": 0,
+            "names": [],
+            "rejected": false
+          },
+          {
+            "phase": 0,
+            "names": [
+              [
+                102,
+                105,
+                108,
+                101,
+                95,
+                112,
+                97,
+                116,
+                104
+              ],
+              [
+                111,
+                116,
+                104,
+                101,
+                114
+              ],
+              [
+                48
+              ],
+              [
+                110,
+                97,
+                109,
+                101,
+                65533
+              ]
+            ],
+            "rejected": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ],
+    "261c": [
+      {
+        "key": "write",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                true,
+                "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "unknown",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                true,
+                "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "read",
+        "calls": 2,
+        "starts": 3,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "idem",
+        "calls": 2,
+        "starts": 3,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "writeexpired",
+        "calls": 2,
+        "starts": 3,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
