@@ -107,7 +107,7 @@
 | CC-236-8e1dc556f8 B2667 | 待核对 | Win | 2.1.236 · 7802 | `` Fixed unhandled promise rejections when a subprocess fails to start, for example `powershell.exe` on WSL with Windows interop disabled (regression in 2.1.234) `` | 主流程阻塞 |  |
 | CC-229-40f0af04d9 B2496 | 待核对 | Win | 2.1.229 · 7994 | `` Fixed a crash on Windows when a tool call or message referenced a file by an extended-length (`\\?\`) or UNC path `` | 主流程阻塞 |  |
 | CC-214-0503a8a54c B2209 | 待核对 | 共享 | 2.1.214 · 8368 | `` Fixed `claude update` and `claude doctor` hanging silently, and the `/status` System diagnostics section going blank, when a shell-config path is a directory `` | 主流程阻塞 |  |
-| CC-214-b9f63ae40a B2196 | 待核对 | Win | 2.1.214 · 8355 | `` Fixed Python scripts run via the PowerShell tool crashing with UnicodeEncodeError on non-ASCII output, and PowerShell 7 error messages containing raw ANSI escape sequences (Windows) `` | 主流程阻塞 |  |
+| CC-214-b9f63ae40a B2196 | 部分覆盖 | Win | 2.1.214 · 8355 | `` Fixed Python scripts run via the PowerShell tool crashing with UnicodeEncodeError on non-ASCII output, and PowerShell 7 error messages containing raw ANSI escape sequences (Windows) `` | 主流程阻塞 | Codex（Windows） 32468e1b 修复 Python 非 ASCII 输出，CLI 及桌面 CDP 通过。PowerShell 7 ANSI 待验。[验收](Windows验收/CC-214-b9f63ae40a/验收记录.md) |
 | CC-214-dfe982ae43 B2195 | 待核对 | Win | 2.1.214 · 8354 | `` Fixed Python scripts under the PowerShell tool crashing with UnicodeDecodeError when reading non-UTF-8 data from standard input (Windows) `` | 主流程阻塞 |  |
 | CC-214-3a54491c45 B2194 | 待核对 | Win | 2.1.214 · 8353 | `` Fixed PowerShell tool commands hanging until timeout when a child process waited on standard input (Windows) `` | 主流程阻塞 |  |
 | CC-166-a06245a41c B1479 | 待核对 | Win | 2.1.166 · 9197 | `` Fixed PowerShell command validation occasionally hanging far past its time budget on Windows when a killed process's children held its output pipes `` | 主流程阻塞 |  |
@@ -662,7 +662,7 @@
 | CC-147-3e3ba97560 B1174 | 待核对 | Win | 2.1.147 · 9545 | `` Fixed: on Windows, "Yes, and don't ask again" for a PowerShell script invocation now writes a rule that actually matches on subsequent runs `` | 功能与兼容 |  |
 | CC-147-09655dbf8a B1173 | 待核对 | Win | 2.1.147 · 9544 | `` Fixed PowerShell tool dropping output for commands that rely on the default formatter `` | 功能与兼容 |  |
 | CC-147-9b899df507 B1172 | 待核对 | Win | 2.1.147 · 9543 | `` Fixed hook `if` conditions like `PowerShell(git push*)` never matching — only `PowerShell(*)` worked `` | 功能与兼容 |  |
-| CC-147-abaf9c02d4 B1170 | 待核对 | 共享 | 2.1.147 · 9541 | `` Fixed shell snapshot dropping user functions whose names start with a single underscore, which broke aliases referencing them `` | 功能与兼容 |  |
+| CC-147-abaf9c02d4 B1170 | 样本一致 | 共享 | 2.1.147 · 9541 | `` Fixed shell snapshot dropping user functions whose names start with a single underscore, which broke aliases referencing them `` | 功能与兼容 | Codex（Windows） Windows 官方 2.1.346 与 Moss 同样排除单下划线函数，双下划线正常。[验收](Windows验收/CC-147-abaf9c02d4/验收记录.md) |
 | CC-139-25d421d9b6 B939 | 待核对 | 共享 | 2.1.139 · 9816 | `` Fixed Bash-mode up-arrow history repeating the first entry and clobbering the in-progress draft `` | 功能与兼容 |  |
 | CC-136-de76fb53c2 B888 | 待核对 | 共享 | 2.1.136 · 9880 | `` Fixed Bash permission prompts showing an internal parser diagnostic instead of a user-readable explanation `` | 功能与兼容 |  |
 | CC-136-8aa40c0a91 B879 | 待核对 | 共享 | 2.1.136 · 9871 | `` Fixed IDE shell-integration lock files not respecting `CLAUDE_CONFIG_DIR` `` | 功能与兼容 |  |
