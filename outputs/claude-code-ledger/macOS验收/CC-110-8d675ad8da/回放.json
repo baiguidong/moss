@@ -1,0 +1,199 @@
+{
+  "postUp": [
+    {
+      "key": "ok",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no405",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP server \\\"sample261\\\" never answered tool \\\"count\\\". The outcome is unknown: the call may have finished, may still be running,"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no404",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP server \\\"sample261\\\" never answered tool \\\"count\\\". The outcome is unknown: the call may have finished, may still be running,"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "get500",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP server \\\"sample261\\\" never answered tool \\\"count\\\". The outcome is unknown: the call may have finished, may still be running,"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "drop",
+      "gets": 1,
+      "calls": 1,
+      "reported": null,
+      "exit": 143
+    },
+    {
+      "key": "late",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    }
+  ],
+  "postOld": [
+    {
+      "key": "ok",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no405",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no404",
+      "gets": 1,
+      "calls": 1,
+      "reported": null,
+      "exit": 143
+    },
+    {
+      "key": "get500",
+      "gets": 1,
+      "calls": 1,
+      "reported": null,
+      "exit": 143
+    },
+    {
+      "key": "drop",
+      "gets": 1,
+      "calls": 1,
+      "reported": null,
+      "exit": 143
+    },
+    {
+      "key": "late",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    }
+  ],
+  "postNew": [
+    {
+      "key": "ok",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no405",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "no404",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "get500",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          true,
+          "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "drop",
+      "gets": 1,
+      "calls": 1,
+      "reported": null,
+      "exit": 143
+    },
+    {
+      "key": "late",
+      "gets": 1,
+      "calls": 1,
+      "reported": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0
+    }
+  ]
+}
