@@ -125,3 +125,19 @@ it('moss_present follows collapsed/expanded/merged preferences including its sta
   result.content = JSON.stringify({ ok: false, schema: 'moss.presentation-result/v1', request_id: 'present', presentation: { state: 'unavailable' } });
   expect(render('collapsed')).toContain('内容不可用');
 });
+
+it('applies shared display grouping to plan transitions and other ordinary tools', () => {
+  for (const toolName of ['EnterPlanMode', 'ExitPlanMode', 'ProjectMemory']) {
+    const tool: any = {
+      id: toolName,
+      toolUseId: toolName,
+      type: 'tool_use',
+      role: 'assistant',
+      timestamp: new Date(0),
+      toolName,
+      displayName: toolName,
+      status: 'success',
+    };
+    expect(isMergeableActivityTool(tool)).toBe(true);
+  }
+});

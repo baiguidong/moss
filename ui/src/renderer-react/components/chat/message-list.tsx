@@ -249,13 +249,13 @@ function useMessageListModel(
 
 export function isMergeableActivityTool(toolCall: ToolUseRenderMessage) {
   const normalized = toolCall.toolName.toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Keep interactive question, image artifact, and nested Agent cards
+  // standalone. Other ordinary tool calls, including plan transitions and
+  // project memory, follow the shared expanded/collapsed/merged setting.
   if (getToolKind(toolCall.toolName, toolCall.input) === "agent") return false;
   return !normalized.includes("askuserquestion")
-    && !normalized.includes("enterplanmode")
-    && !normalized.includes("exitplanmode")
     && !normalized.includes("imagegen")
-    && !normalized.includes("generateimage")
-    && !normalized.includes("memory");
+    && !normalized.includes("generateimage");
 }
 
 function BashCommandBlock({

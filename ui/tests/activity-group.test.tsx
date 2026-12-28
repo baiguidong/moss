@@ -12,7 +12,7 @@ import { ToolCallGroup } from '../src/renderer-react/components/chat/tool-call-g
 import { normalizeToolHeaderSubject } from '../src/renderer-react/components/chat/tool-call-block';
 import { ToolDisplaySettingsProvider } from '../src/renderer-react/components/chat/tool-display-settings';
 import { thinkingPreview } from '../src/renderer-react/components/chat/thinking-block';
-import { buildRenderModel } from '../src/renderer-react/components/chat/message-list';
+import { buildRenderModel, isMergeableActivityTool } from '../src/renderer-react/components/chat/message-list';
 import { buildMainChatRenderMessagesFromHistory } from '../src/renderer-react/lib/agent-transcript';
 import type { ThinkingRenderMessage, ToolUseRenderMessage } from '../src/renderer-react/lib/agent-transcript';
 
@@ -37,6 +37,38 @@ function tool(id: string, toolName: string, input: unknown = {}): ToolUseRenderM
 }
 
 describe('merged activity group', () => {
+  it('uses the shared merged row for plan mode transitions', () => {
+    for (const toolName of ['EnterPlanMode', 'ExitPlanMode']) {
+      const call = tool(toolName, toolName);
+      const result = {
+        id: `${toolName}-result`,
+        toolUseId: call.toolUseId,
+        timestamp,
+        type: 'tool_result' as const,
+        role: 'assistant' as const,
+        toolName,
+        content: 'done',
+      };
+      const render = (toolDisplayMode: 'expanded' | 'collapsed' | 'merged') => renderToStaticMarkup(
+        <ToolDisplaySettingsProvider toolDisplayMode={toolDisplayMode}>
+          <ActivityGroup
+            steps={[{ kind: 'tool', toolCall: call }]}
+            toolCalls={[call]}
+            mergeable={isMergeableActivityTool(call)}
+            resultMap={new Map([[call.toolUseId, result]])}
+            childToolCallsByParent={new Map()}
+          />
+        </ToolDisplaySettingsProvider>,
+      );
+
+      const merged = render('merged');
+      expect(merged).toContain('data-tool-call-chrome="row"');
+      expect(merged).toContain('aria-expanded="false"');
+      expect(render('collapsed')).toContain('aria-expanded="false"');
+      expect(render('expanded')).toContain('aria-expanded="true"');
+    }
+  });
+
   it('counts interleaved streamed calls once and exposes failed results without highlighting', () => {
     const completed = (id: string) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'Read', input: { file_path: `/repo/${id}.md` } }] } });
     const receipt = (id: string, isError: boolean) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, content: isError ? 'Invalid pages' : 'contents', is_error: isError }] } });
