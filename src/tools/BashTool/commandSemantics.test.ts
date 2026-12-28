@@ -1,6 +1,18 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('cat with inline input does not count as reading a file', async () => {
+  const { isSearchOrReadBashCommand: classify } = await import('./BashTool.js')
+  for (const command of [
+    'cat <<EOF\nhello\nEOF',
+    "cat > new.txt <<'EOF'\nhello\nEOF",
+    'cat >> new.txt <<EOF\nhello\nEOF',
+  ]) {
+    expect(classify(command).isRead).toBe(false)
+  }
+  expect(classify("cat 'notes<<1'").isRead).toBe(true)
+})
+
 test('file writes and deletes do not collapse into read or search summaries', async () => {
   const { isSearchOrReadBashCommand: classify } = await import('./BashTool.js')
   for (const command of [

@@ -14,6 +14,7 @@ import type { AgentId } from '../../types/ids.js';
 import type { AssistantMessage } from '../../types/message.js';
 import { prepareBashHookMatcher } from '../../utils/hooks/bashCondition.js';
 import { splitCommand_DEPRECATED, splitCommandWithOperators } from '../../utils/bash/commands.js';
+import { extractHeredocs } from '../../utils/bash/heredoc.js';
 import { detectCodeIndexingFromCommand } from '../../utils/codeIndexing.js';
 import { isEnvTruthy } from '../../utils/envUtils.js';
 import { isENOENT, ShellError } from '../../utils/errors.js';
@@ -93,6 +94,9 @@ export function isSearchOrReadBashCommand(command: string): {
 } {
   let partsWithOperators: string[];
   try {
+    if (command.includes('<<') && extractHeredocs(command).heredocs.size > 0) {
+      return { isSearch: false, isRead: false, isList: false };
+    }
     partsWithOperators = splitCommandWithOperators(command);
   } catch {
     // If we can't parse the command due to malformed syntax,
