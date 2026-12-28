@@ -1716,6 +1716,18 @@ async function* queryModelAttempt(
       delete extraBodyParams.thinking
     }
 
+    // Search can disable thinking independently of the parent conversation.
+    if (options.querySource === 'web_search_tool') {
+      const searchThinking = (extraBodyParams.thinking ?? thinking) as typeof thinking
+      const level: string | null | undefined = outputConfig.effort
+      if (
+        (!searchThinking || searchThinking.type === 'disabled') &&
+        (level === 'max' || level === 'xhigh')
+      ) {
+        outputConfig.effort = 'high'
+      }
+    }
+
     // Get API context management strategies if enabled
     const contextManagement = getAPIContextManagement({
       hasThinking,

@@ -326,6 +326,33 @@ describe('independent stream recovery policy', () => {
     })
   }
 
+  test('cap high search effort only when the search request has no thinking', async () => {
+    const requests = captureHelperRequests('ok')
+    for (const [querySource, type, effort] of [
+      ['web_search_tool', 'disabled', 'max'],
+      ['web_search_tool', 'disabled', 'xhigh'],
+      ['web_search_tool', 'disabled', 'medium'],
+      ['web_search_tool', 'auto', 'max'],
+      ['sdk', 'disabled', 'max'],
+    ] as const) {
+      process.env.CLAUDE_CODE_EXTRA_BODY = JSON.stringify({
+        output_config: { effort, sibling: 1 },
+        thinking: { type: type === 'auto' ? 'adaptive' : 'disabled' },
+      })
+      for await (const _ of queryModelWithStreaming({
+        messages: [createUserMessage({ content: [querySource, type, effort].join(' ') })],
+        systemPrompt: asSystemPrompt([]), thinkingConfig: { type }, tools: [],
+        signal: new AbortController().signal,
+        options: { model: 'claude-opus-4-6', isNonInteractiveSession: true, querySource,
+          agents: [], mcpTools: [], hasAppendSystemPrompt: false,
+          getToolPermissionContext: async () => getEmptyToolPermissionContext() },
+      })) { /* consume response */ }
+    }
+    expect(requests.map(request => request.output_config)).toEqual(
+      ['high', 'high', 'medium', 'max', 'max'].map(effort => ({ effort, sibling: 1 })),
+    )
+  })
+
   for (const source of ['forced', 'extra']) {
     test(`omit ${source} effort only on known incompatible models`, async () => {
       process.env.CLAUDE_CODE_EFFORT_LEVEL = 'high'
