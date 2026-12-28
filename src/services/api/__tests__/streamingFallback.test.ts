@@ -219,6 +219,21 @@ test('native search leaves room for reasoning and requires actual search results
   expect(requests[0]).toHaveProperty('output_config.effort', 'low')
 })
 
+test('a slow first model check can succeed after the overload retry window', async () => {
+  const model = 'validation-slow-first'
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: [model] })
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: RequestInfo | URL, init?: RequestInit) => {
+    await new Promise(resolve => setTimeout(resolve, 2800))
+    init?.signal?.throwIfAborted()
+    return Response.json(responseMessage)
+  }, { preconnect: () => {} }))
+  try {
+    expect(await validateModel(model)).toEqual({ valid: true })
+  } finally {
+    read.mockRestore()
+  }
+})
+
 for (const scenario of ['once', 'busy', 'missing']) {
   test(`model validation retries overload within a bounded window: ${scenario}`, async () => {
     let calls = 0

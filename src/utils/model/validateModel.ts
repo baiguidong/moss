@@ -51,14 +51,16 @@ export async function validateModel(
     return { valid: true }
   }
 
-  const deadline = AbortSignal.timeout(2500)
+  // A slow first response is allowed 15s. Only overload retries share
+  // the shorter window measured from the start of validation.
+  const retryDeadline = AbortSignal.timeout(2500)
   for (let attempt = 0; ; attempt++) {
     try {
       await sideQuery({
         model: normalizedModel,
         max_tokens: 1,
         maxRetries: 0,
-        signal: deadline,
+        signal: attempt === 0 ? AbortSignal.timeout(15_000) : retryDeadline,
         querySource: 'model_validation',
         messages: [
           {
@@ -82,8 +84,8 @@ export async function validateModel(
       if (!(error instanceof APIError) || error.status !== 529 || attempt >= 2) {
         return handleValidationError(error, normalizedModel)
       }
-      await delay(500 * (attempt + 1), undefined, { signal: deadline }).catch(() => {})
-      if (deadline.aborted) return handleValidationError(error, normalizedModel)
+      await delay(500 * (attempt + 1), undefined, { signal: retryDeadline }).catch(() => {})
+      if (retryDeadline.aborted) return handleValidationError(error, normalizedModel)
     }
   }
 }
