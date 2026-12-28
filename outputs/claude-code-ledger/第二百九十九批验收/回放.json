@@ -1,0 +1,897 @@
+{
+  "rea": {
+    "mixedFinal299": {
+      "evidence_id": "ev_20aa4cbff883bce72d99e08c62a86bd54a6ac5e527d1213521f8d24450b47cee",
+      "exit": 0,
+      "results": [
+        {
+          "key": "printFirst",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "ttyFirst",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": ""
+        }
+      ]
+    },
+    "mixedUp299": {
+      "evidence_id": "ev_c7159128c34293f81a6db8fb24c44a84cffc9dbbc0cb94e2b576eb06df041e0f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "printFirst",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "ttyFirst",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "[claude-code:unrecognized_model] {\"model\":\"route-299\",\"query_source\":\"sdk\"} "
+        }
+      ]
+    },
+    "ttyFinal299": {
+      "evidence_id": "ev_c5d198aef1671b50699000058aa9094b1ba0222f3d02be45f5b3edd4935a24a1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "override",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        }
+      ]
+    },
+    "ttyNew299": {
+      "evidence_id": "ev_fb2790a0cbec9e097157d8276d141f27f3693746fd1e1df869255ba8b0f815bd",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "override",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        }
+      ]
+    },
+    "ttyOld299": {
+      "evidence_id": "ev_7ed17c3f3858d82e68623b9613813a35db274a3ee28d46b6b5eb89a80b0519e0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "override",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        }
+      ]
+    },
+    "ttyUp299": {
+      "evidence_id": "ev_c4e289153c4d17d70061edd4819c2b9e9c5bfe717f6ae10412638961f0df0786",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        },
+        {
+          "key": "override",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "explicit-299",
+              "phase": 1,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 "
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
