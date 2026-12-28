@@ -1,0 +1,43 @@
+{
+  "id": "CC-339-86bc7ce0b1",
+  "platform": "win32-x64",
+  "order": [
+    "@anthropic-ai/claude-code-win32-x64@2.1.346",
+    "Moss c2a1533d"
+  ],
+  "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
+  "cases": {
+    "locked": {
+      "fileShare": "Write, Delete",
+      "cliExit": [
+        0,
+        0
+      ],
+      "sameBytes": [
+        true,
+        true
+      ],
+      "modelRequests": [
+        1,
+        1
+      ],
+      "mossError": "EBUSY",
+      "evidence_id": "ev_184a3ee9f97976f067bb9dbf26ebfbb7f785def88d3335534f5da02e964513bc"
+    },
+    "normal": {
+      "cliExit": [
+        0,
+        0
+      ],
+      "sameBytes": [
+        false,
+        false
+      ],
+      "markerRetained": [
+        true,
+        true
+      ],
+      "evidence_id": "ev_943f63bc2f3c8d697e7e66075d959dfc84a054b67e168946fb4e274b38ee11d7"
+    }
+  }
+}

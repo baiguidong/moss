@@ -1,0 +1,33 @@
+{
+  "id": "CC-340-6230685843",
+  "platform": "win32-x64",
+  "order": [
+    "@anthropic-ai/claude-code-win32-x64@2.1.346",
+    "Moss c2a1533d"
+  ],
+  "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
+  "cases": {
+    "git": {
+      "python": "3.13.15",
+      "command": "git --version",
+      "tool": "mcp__local__gitcheck",
+      "cliExit": [
+        0,
+        0
+      ],
+      "gitExit": [
+        0,
+        0
+      ],
+      "modelRequests": [
+        2,
+        2
+      ],
+      "returned": [
+        "2.54.0.windows.1",
+        "2.54.0.windows.1"
+      ],
+      "evidence_id": "ev_b88d7520f23a8abf2adf92b418ff23e956e583c7a732fdc50dec430788e6447f"
+    }
+  }
+}

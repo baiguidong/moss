@@ -50,7 +50,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9555"></a>CC-346-b6e3a10898 B9555 | 待核对 | Win | 2.1.346 · 52 | `` Windows: Fixed scripts that Claude pipes to another program in Windows PowerShell 5.1 losing their first command, and mouse hover in fullscreen in older versions of Windows Terminal `` | 数据丢失 |  |
+| <a id="b9555"></a>CC-346-b6e3a10898 B9555 | 部分覆盖 | Win | 2.1.346 · 52 | `` Windows: Fixed scripts that Claude pipes to another program in Windows PowerShell 5.1 losing their first command, and mouse hover in fullscreen in older versions of Windows Terminal `` | 数据丢失 | Codex（Windows） 16e9cd5 修复 5.1 管道首行中文路径和 BOM，CLI、桌面 CDP 通过。旧终端悬停待验。[验收](Windows验收/CC-346-b6e3a10898/验收记录.md) |
 | CC-316-855f1c576c B6237 | 待核对 | Win | 2.1.316 · 3674 | `` Windows: Fixed the Bash tool losing your aliases and functions in Git Bash when the rc file sets errexit and pipefail and only winpty aliases, or none, are defined `` | 数据丢失 |  |
 | CC-290-199e0a3cf0 B5001 | 待核对 | 共享 | 2.1.290 · 5136 | `` Fixed the Bash tool occasionally losing shell aliases, functions and plugin PATH entries for a whole session when its first command ran seconds after startup on a new config directory `` | 数据丢失 |  |
 | CC-287-9c79aadafb B4713 | 待核对 | 共享 | 2.1.287 · 5375 | `` Fixed a dangerous `rm` (such as one on `/` or the home directory) losing its always-ask safeguard when the same command also redirected output to a `~` or wildcard path `` | 数据丢失 |  |
@@ -168,7 +168,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9207"></a>CC-339-86bc7ce0b1 B9207 | 待核对 | Win | 2.1.339 · 410 | `` Windows: Fixed `.claude.json` being replaced with default settings when it was online-only in a cloud drive and could not be read `` | 数据丢失 |  |
+| <a id="b9207"></a>CC-339-86bc7ce0b1 B9207 | 样本一致 | Win | 2.1.339 · 410 | `` Windows: Fixed `.claude.json` being replaced with default settings when it was online-only in a cloud drive and could not be read `` | 数据丢失 | Codex（Windows） EBUSY 期间保留原文，无锁时正常更新。未验真实云盘占位文件。[验收](Windows验收/CC-339-86bc7ce0b1/验收记录.md) |
 | CC-309-7565b4ab13 B5914 | 待核对 | 共享 | 2.1.309 · 3997 | `` Fixed profile store write protection not applying when the config directory is reached through a symlink `` | 权限与隐私 |  |
 | CC-239-80985d0a73 B2769 | 待核对 | 共享 | 2.1.239 · 7723 | `` Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target `` | 权限与隐私 |  |
 | CC-207-deb7516509 B1992 | 待核对 | 共享 | 2.1.207 · 8567 | `` Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher `` | 权限与隐私 |  |
@@ -372,7 +372,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9313"></a>CC-340-6230685843 B9313 | 待核对 | Win | 2.1.340 · 328 | `` Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git `` | 主流程阻塞 |  |
+| <a id="b9313"></a>CC-340-6230685843 B9313 | 样本一致 | Win | 2.1.340 · 328 | `` Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git `` | 主流程阻塞 | Codex（Windows） Python 3.13.15 调 Git 返回正常，未验继承管道和长驻子进程。[验收](Windows验收/CC-340-6230685843/验收记录.md) |
 
 <a id="priority-1"></a>
 ### 会话与历史（2）
@@ -991,7 +991,7 @@
 |---|---|---|---|---|---|---|
 | CC-346-bad1cf4534 B9539 | 待核对 | 共享 | 2.1.346 · 36 | `` Fixed `cp` and `sed` asking for permission to edit files in skill, agent, command and `--plugin-dir` folders when they only read them `` | 功能与兼容 |  |
 | CC-346-54eb1aa3eb B9525 | 待核对 | 共享 | 2.1.346 · 22 | `` Fixed picking a built-in command such as `/login` in the `/` menu running a skill of the same name `` | 功能与兼容 |  |
-| <a id="b9452"></a>CC-345-e4cbe48076 B9452 | 待核对 | 共享 | 2.1.345 · 125 | `` Fixed "Unknown skill" errors when Claude calls a skill it just saved with Write or Edit in an existing skills folder `` | 功能与兼容 |  |
+| <a id="b9452"></a>CC-345-e4cbe48076 B9452 | 待核对 | 共享 | 2.1.345 · 125 | `` Fixed "Unknown skill" errors when Claude calls a skill it just saved with Write or Edit in an existing skills folder `` | 功能与兼容 | Codex（Windows） 官方立即调用仍报未知技能，Moss 写入未获准。待 SDK 单文件授权复测。[验收](Windows验收/CC-345-e4cbe48076/验收记录.md) |
 | CC-336-2d57fefec3 B8949 | 待核对 | 共享 | 2.1.336 · 697 | `` Fixed skills with `disable-model-invocation: true` being refused in the terminal when you ask for them in a message sent while Claude is working `` | 功能与兼容 |  |
 | CC-336-376e3e9986 B8926 | 待核对 | 共享 | 2.1.336 · 673 | `` Fixed Stop not ending a turn while Claude was still loading some built-in skills `` | 功能与兼容 |  |
 | CC-335-6d83431786 B8795 | 待核对 | 共享 | 2.1.335 · 851 | `` Fixed `/rewind` leaving out the row of a stopped `context: fork` skill when a message was queued as you pressed Esc, so its edits counted under the prompt before `` | 功能与兼容 |  |
