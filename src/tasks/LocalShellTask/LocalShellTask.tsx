@@ -160,6 +160,25 @@ export const LocalShellTask: Task = {
     killTask(taskId, setAppState);
   }
 };
+function registerShellCleanup(shellCommand: ShellCommand, setAppState: SetAppState) {
+  const taskId = shellCommand.taskOutput.taskId;
+  const unregister = registerCleanup(async () => {
+    if (shellCommand.status !== 'running' && shellCommand.status !== 'backgrounded') return;
+    // Shutdown awaits a snapshot of cleanup handlers. A tree kill registered
+    // during cleanup can still be pending when the CLI exits.
+    if (process.platform !== 'win32' && shellCommand.stopForShutdown) {
+      try {
+        if (await shellCommand.stopForShutdown()) return;
+      } catch (error) {
+        logError(error);
+      }
+    }
+    killTask(taskId, setAppState);
+  });
+  void shellCommand.result.then(unregister, unregister);
+  return unregister;
+}
+
 export async function spawnShellTask(input: LocalShellSpawnInput & {
   queuedHandoff?: boolean;
   shellCommand: ShellCommand;
@@ -180,9 +199,7 @@ export async function spawnShellTask(input: LocalShellSpawnInput & {
     taskOutput
   } = shellCommand;
   const taskId = taskOutput.taskId;
-  const unregisterCleanup = registerCleanup(async () => {
-    killTask(taskId, setAppState);
-  });
+  const unregisterCleanup = registerShellCleanup(shellCommand, setAppState);
   const taskState: LocalShellTaskState = {
     ...createTaskStateBase(taskId, 'local_bash', description, toolUseId),
     type: 'local_bash',
@@ -250,9 +267,7 @@ export function registerForeground(input: LocalShellSpawnInput & {
     agentId
   } = input;
   const taskId = shellCommand.taskOutput.taskId;
-  const unregisterCleanup = registerCleanup(async () => {
-    killTask(taskId, setAppState);
-  });
+  const unregisterCleanup = registerShellCleanup(shellCommand, setAppState);
   const taskState: LocalShellTaskState = {
     ...createTaskStateBase(taskId, 'local_bash', description, toolUseId),
     type: 'local_bash',
