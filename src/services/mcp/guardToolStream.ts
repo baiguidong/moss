@@ -26,20 +26,36 @@ export function guardToolStream(response: Response, body: unknown): Response {
       }
     },
   })
-  const stream = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
-    transform(chunk, controller) {
-      if (!answered) parser.feed(decoder.decode(chunk, { stream: true }))
-      controller.enqueue(chunk)
-    },
-    flush(controller) {
-      if (answered) return
-      const error = {
-        code: -32603,
-        message: 'The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.',
+  const reader = response.body.getReader()
+  let cancelled = false
+  const stream = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      let part
+      try {
+        part = await reader.read()
+      } catch (error) {
+        if (answered || (error instanceof Error && error.name === 'AbortError')) throw error
       }
-      const reply = JSON.stringify({ jsonrpc: '2.0', id, error })
-      controller.enqueue(new TextEncoder().encode('\n\ndata: ' + reply + '\n\n'))
+      if (cancelled) return
+      if (part && !part.done) {
+        if (!answered) parser.feed(decoder.decode(part.value, { stream: true }))
+        controller.enqueue(part.value)
+        return
+      }
+      if (!answered) {
+        const error = {
+          code: -32603,
+          message: 'The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.',
+        }
+        const reply = JSON.stringify({ jsonrpc: '2.0', id, error })
+        controller.enqueue(new TextEncoder().encode('\n\ndata: ' + reply + '\n\n'))
+      }
+      controller.close()
     },
-  }))
+    cancel(reason) {
+      cancelled = true
+      return reader.cancel(reason)
+    },
+  })
   return new Response(stream, response)
 }

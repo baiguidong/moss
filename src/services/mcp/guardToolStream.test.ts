@@ -31,6 +31,14 @@ test('progress and other responses cannot resolve an unanswered tool request', a
   }
 })
 
+test('a socket reset reports uncertainty while cancellation propagates', async () => {
+  const failed = (error: Error) => guardToolStream(new Response(new ReadableStream({
+    start(controller) { controller.error(error) },
+  }), { headers: { 'content-type': 'text/event-stream' } }), call).text()
+  assert.match(await failed(new TypeError('terminated')), /outcome is unknown/)
+  await assert.rejects(failed(new DOMException('cancelled', 'AbortError')), { name: 'AbortError' })
+})
+
 test('only tool calls with event streams are guarded', () => {
   const stream = events('')
   for (const request of ['{', undefined, '{"method":"tools/list","id":1}']) {
