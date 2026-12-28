@@ -231,6 +231,8 @@ export type ToolUseContext = {
     notificationType: string
   }) => void
   nestedMemoryAttachmentTriggers?: Set<string>
+  /** Skills executing in this branch of the forked agent tree. */
+  forkedSkillNames?: readonly string[]
   /**
    * Instruction file paths already injected as nested_memory attachments this
    * session. Dedup for memoryFilesToAttachments — readFileState is an LRU

@@ -184,6 +184,7 @@ async function executeForkedSkill(
       promptMessages,
       toolUseContext: {
         ...context,
+        forkedSkillNames: [...(context.forkedSkillNames ?? []), command.name],
         getAppState: modifiedGetAppState,
       },
       canUseTool,
@@ -354,6 +355,14 @@ export const SkillTool: Tool<InputSchema, Output, Progress> = buildTool({
           ? `Unknown skill: ${normalizedCommandName}. Directory-scoped variants exist: ${variants.join(', ')}. Choose the directory containing the files you are working on.`
           : `Unknown skill: ${normalizedCommandName}${suggestion ? `. Did you mean ${suggestion}?` : ''}`,
         errorCode: 2,
+      }
+    }
+
+    if (context.forkedSkillNames?.includes(foundCommand.name)) {
+      return {
+        result: false,
+        message: `Skill ${foundCommand.name} is already executing in this forked context. Follow the skill instructions directly instead of invoking it again.`,
+        errorCode: 6,
       }
     }
 

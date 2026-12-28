@@ -386,6 +386,7 @@ export function createSubagentContext(
       overrides?.readFileState ?? parentContext.readFileState,
     ),
     nestedMemoryAttachmentTriggers: new Set<string>(),
+    forkedSkillNames: parentContext.forkedSkillNames,
     loadedNestedMemoryPaths: new Set<string>(),
     dynamicSkillDirTriggers: new Set<string>(),
     // Per-subagent: tracks skills surfaced by discovery for was_discovered telemetry (SkillTool.ts:116)

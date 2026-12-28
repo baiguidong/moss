@@ -254,6 +254,7 @@ async function executeForkedSlashCommand(command: CommandBase & PromptCommand, a
       promptMessages,
       toolUseContext: {
         ...context,
+        forkedSkillNames: [...(context.forkedSkillNames ?? []), command.name],
         getAppState: modifiedGetAppState
       },
       canUseTool,

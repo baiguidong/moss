@@ -29,6 +29,20 @@ test('a forked skill that exhausted its turn budget has no final report', () => 
   expect(fallback).toContain('2-turn limit')
 })
 
+test('a forked skill cannot start itself again in the same context', async () => {
+  const command = { name: 'current', type: 'prompt', context: 'fork', loadedFrom: 'mcp' }
+  const validate = SkillTool.validateInput!
+  const context = {
+    forkedSkillNames: ['current'],
+    getAppState: () => ({ mcp: { commands: [command, { ...command, name: 'other' }] } }),
+  } as unknown as Parameters<typeof validate>[1]
+  for (const skill of ['current', '/current']) {
+    expect(await validate({ skill }, context)).toMatchObject({ result: false, errorCode: 6 })
+  }
+  expect(await validate({ skill: 'other' }, context)).toMatchObject({ result: true })
+  expect(await validate({ skill: 'current' }, { ...context, forkedSkillNames: [] })).toMatchObject({ result: true })
+})
+
 test('manual-only skills direct the model to ask the user to run the command', async () => {
   const command = {
     name: 'manual-only-fixture',
