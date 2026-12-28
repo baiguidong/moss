@@ -9,13 +9,11 @@ import { clearSystemPromptSections } from '../../constants/systemPromptSections.
 import { logEvent } from '../../services/analytics/index.js'
 import type { Tool } from '../../Tool.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
-import { count } from '../../utils/array.js'
 import { clearMemoryFileCaches } from '../../utils/mossmd.js'
 import {
   setCurrentOriginalCwdOverride,
   setCurrentProjectRootOverride,
 } from '../../utils/cwdContext.js'
-import { execFileNoThrow } from '../../utils/execFileNoThrow.js'
 import { updateHooksConfigSnapshot } from '../../utils/hooks/hooksConfigSnapshot.js'
 import { lazySchema } from '../../utils/lazySchema.js'
 import { getPlansDirectory } from '../../utils/plans.js'
@@ -24,6 +22,7 @@ import { saveWorktreeState } from '../../utils/sessionStorage.js'
 import {
   cleanupWorktree,
   getCurrentWorktreeSession,
+  inspectWorktreeChanges,
   keepWorktree,
   killTmuxSession,
 } from '../../utils/worktree.js'
@@ -62,59 +61,6 @@ const outputSchema = lazySchema(() =>
 )
 type OutputSchema = ReturnType<typeof outputSchema>
 export type Output = z.infer<OutputSchema>
-
-type ChangeSummary = {
-  changedFiles: number
-  commits: number
-}
-
-/**
- * Returns null when state cannot be reliably determined — callers that use
- * this as a safety gate must treat null as "unknown, assume unsafe"
- * (fail-closed). A silent 0/0 would let cleanupWorktree destroy real work.
- *
- * Null is returned when:
- * - git status or rev-list exit non-zero (lock file, corrupt index, bad ref)
- * - originalHeadCommit is undefined but git status succeeded — this is the
- *   hook-based-worktree-wrapping-git case (worktree.ts:525-532 doesn't set
- *   originalHeadCommit). We can see the working tree is git, but cannot count
- *   commits without a baseline, so we cannot prove the branch is clean.
- */
-async function countWorktreeChanges(
-  worktreePath: string,
-  originalHeadCommit: string | undefined,
-): Promise<ChangeSummary | null> {
-  const status = await execFileNoThrow('git', [
-    '-C',
-    worktreePath,
-    'status',
-    '--porcelain',
-  ])
-  if (status.code !== 0) {
-    return null
-  }
-  const changedFiles = count(status.stdout.split('\n'), l => l.trim() !== '')
-
-  if (!originalHeadCommit) {
-    // git status succeeded → this is a git repo, but without a baseline
-    // commit we cannot count commits. Fail-closed rather than claim 0.
-    return null
-  }
-
-  const revList = await execFileNoThrow('git', [
-    '-C',
-    worktreePath,
-    'rev-list',
-    '--count',
-    `${originalHeadCommit}..HEAD`,
-  ])
-  if (revList.code !== 0) {
-    return null
-  }
-  const commits = parseInt(revList.stdout.trim(), 10) || 0
-
-  return { changedFiles, commits }
-}
 
 /**
  * Restore session state to reflect the original directory.
@@ -194,10 +140,7 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
     }
 
     if (input.action === 'remove' && !input.discard_changes) {
-      const summary = await countWorktreeChanges(
-        session.worktreePath,
-        session.originalHeadCommit,
-      )
+      const summary = await inspectWorktreeChanges(session)
       if (summary === null) {
         return {
           result: false,
@@ -244,7 +187,6 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
       worktreePath,
       worktreeBranch,
       tmuxSessionName,
-      originalHeadCommit,
     } = session
 
     // --worktree startup calls setOriginalCwd(getCwd()) and
@@ -255,14 +197,12 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
     // cd. Can't use session.worktreePath — it's join()'d, not realpath'd.)
     const projectRootIsWorktree = getProjectRoot() === getOriginalCwd()
 
-    // Re-count at execution time for accurate analytics and output — the
-    // worktree state at validateInput time may not match now. Null (git
-    // failure) falls back to 0/0; safety gating already happened in
-    // validateInput, so this only affects analytics + messaging.
-    const { changedFiles, commits } = (await countWorktreeChanges(
-      worktreePath,
-      originalHeadCommit,
-    )) ?? { changedFiles: 0, commits: 0 }
+    const summary = await inspectWorktreeChanges(session)
+    const { changedFiles, commits } = summary ?? { changedFiles: 0, commits: 0 }
+    if (input.action === 'remove' && !input.discard_changes &&
+        (!summary || changedFiles || commits)) {
+      throw new Error('Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.')
+    }
 
     const location = (cwd: string) => cwd === previousCwd
       ? `Session is now back in ${cwd}.`
@@ -297,7 +237,10 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
     if (tmuxSessionName) {
       await killTmuxSession(tmuxSessionName)
     }
-    const originalCwd = await cleanupWorktree()
+    const originalCwd = await cleanupWorktree({
+      discardChanges: input.discard_changes,
+      expectedSession: session,
+    })
     restoreSessionToOriginalCwd(originalCwd, projectRootIsWorktree)
 
     logEvent('tengu_worktree_removed', {

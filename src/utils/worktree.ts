@@ -887,10 +887,34 @@ async function worktreeExitDirectory(
   return createEmptyShellDirectory()
 }
 
-export async function cleanupWorktree(): Promise<string> {
+/** A missing baseline or failed inspection cannot establish that removal is safe. */
+export async function inspectWorktreeChanges(session: WorktreeSession) {
+  if (!session.originalHeadCommit) return null
+  const options = { cwd: session.worktreePath }
+  const status = await execFileNoThrowWithCwd(
+    gitExe(), ['status', '--porcelain', '--untracked-files=all'], options,
+  )
+  if (status.code !== 0) return null
+  const revs = await execFileNoThrowWithCwd(
+    gitExe(), ['rev-list', '--count', `${session.originalHeadCommit}..HEAD`], options,
+  )
+  if (revs.code !== 0 || !/^\d+$/.test(revs.stdout.trim())) return null
+  return {
+    changedFiles: status.stdout.split('\n').filter(line => line.trim()).length,
+    commits: Number(revs.stdout.trim()),
+  }
+}
+
+export async function cleanupWorktree({
+  discardChanges = false,
+  expectedSession,
+}: { discardChanges?: boolean; expectedSession?: WorktreeSession } = {}): Promise<string> {
   const worktreeSession = getWorktreeSlot()
   if (!worktreeSession) {
     throw new Error('Not in a worktree session')
+  }
+  if (expectedSession && expectedSession !== worktreeSession) {
+    throw new Error('Worktree not removed. The active worktree session changed.')
   }
 
   try {
@@ -902,6 +926,17 @@ export async function cleanupWorktree(): Promise<string> {
       : findCanonicalGitRoot(worktreePath)
     if (!gitCwd || gitCwd === worktreePath) {
       throw new Error('Cannot locate the original repository for worktree cleanup')
+    }
+
+    // Hooks and other writers may have changed the tree since validation.
+    if (!discardChanges) {
+      const changes = await inspectWorktreeChanges(worktreeSession)
+      if (!changes || changes.changedFiles || changes.commits) {
+        throw new Error('Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.')
+      }
+    }
+    if (getWorktreeSlot() !== worktreeSession) {
+      throw new Error('Worktree not removed. The active worktree session changed.')
     }
 
     // Change back to original directory first (see keepWorktree for why the
@@ -929,7 +964,7 @@ export async function cleanupWorktree(): Promise<string> {
       const { code: removeCode, stderr: removeError } =
         await execFileNoThrowWithCwd(
           gitExe(),
-          ['worktree', 'remove', '--force', worktreePath],
+          ['worktree', 'remove', ...(discardChanges ? ['--force'] : []), worktreePath],
           { cwd: gitCwd },
         )
 

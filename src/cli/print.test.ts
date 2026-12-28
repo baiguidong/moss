@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
+import { cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
 import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
@@ -28,6 +28,47 @@ test('worktree includes keep unquoted names in the root and ignored directories'
     await rm(root, { recursive: true, force: true })
   }
 })
+
+for (const change of ['file', 'commit', 'index']) {
+  test(`worktree cleanup rechecks a late ${change} before removing a session`, async () => {
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-exit-')))
+    const repo = join(root, 'repo')
+    const side = join(root, 'side')
+    const previous = getCurrentWorktreeSession()
+    const git = (cwd: string, ...args: string[]) => {
+      const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args], {
+        cwd, encoding: 'utf8', env: { HOME: root, PATH: process.env.PATH },
+      })
+      expect(result.status).toBe(0)
+      return result.stdout.trim()
+    }
+    try {
+      await mkdir(repo)
+      git(repo, 'init', '-b', 'main')
+      git(repo, 'commit', '--allow-empty', '-m', 'initial')
+      git(repo, 'worktree', 'add', '-b', 'side', side)
+      await runWithCwdOverride(side, async () => {
+        restoreWorktreeSession({
+          sessionId: 'test', worktreeName: 'side', worktreePath: side,
+          originalCwd: repo, originalHeadCommit: git(repo, 'rev-parse', 'HEAD'), worktreeBranch: 'side',
+        })
+        const stale = { ...getCurrentWorktreeSession()! }
+        await expect(cleanupWorktree({ discardChanges: true, expectedSession: stale }))
+          .rejects.toThrow(/active worktree session changed/)
+        if (change === 'file') await writeFile(join(side, 'new.txt'), 'saved')
+        if (change === 'commit') git(side, 'commit', '--allow-empty', '-m', 'new')
+        if (change === 'index') await writeFile(join(git(side, 'rev-parse', '--absolute-git-dir'), 'index'), 'invalid')
+        await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
+        expect(getCurrentWorktreeSession()?.worktreePath).toBe(side)
+        expect(git(side, 'branch', '--show-current')).toBe('side')
+        if (change === 'file') expect(await readFile(join(side, 'new.txt'), 'utf8')).toBe('saved')
+      })
+    } finally {
+      restoreWorktreeSession(previous)
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+}
 
 test('keeping a restored worktree exits even when its original directory is gone', async () => {
   const side = await realpath(await mkdtemp(join(tmpdir(), 'moss-keep-')))
