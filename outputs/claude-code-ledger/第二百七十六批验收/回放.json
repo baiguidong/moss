@@ -1,0 +1,689 @@
+{
+  "rea": {
+    "uuidNew276": {
+      "evidence_id": "ev_02ace7addb3497c1da58739cc57ed0bf9e1229490c45192527dfaf10f44d98f3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": true,
+          "valid": true
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        }
+      ]
+    },
+    "uuidOld276": {
+      "evidence_id": "ev_97c1d917723cbc56488056911e9219f687364a86dfdd2f1ef98a1b489447fcb2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": true,
+          "valid": true
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "code": 1,
+              "signal": null,
+              "error": [
+                "Failed to resume session: Invalid session ID in transcript"
+              ]
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "code": 1,
+              "signal": null,
+              "error": [
+                "Failed to resume session: Invalid session ID in transcript"
+              ]
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        }
+      ]
+    },
+    "uuidUp276": {
+      "evidence_id": "ev_7e29c9ab1afa16419293d4a041ce202f0942d6e5dac1c94d3962cafa759d240a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": true,
+          "valid": true
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "markers": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "markers": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "<id>.jsonl",
+            "<id>.jsonl"
+          ],
+          "original": "<id>",
+          "same": false,
+          "valid": true
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

@@ -1,0 +1,1630 @@
+{
+  "rea": {
+    "linkOld275": {
+      "evidence_id": "ev_dc750ee1cf47fca4c8ab33d33301f987bcf1d093a92a5f3b86647837a573bbe8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "before",
+          "events": [
+            {
+              "markers": [
+                "KEEP275",
+                "START275"
+              ]
+            },
+            {
+              "markers": [
+                "KEEP275",
+                "START275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "bracket",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homebefore",
+          "events": [
+            {
+              "markers": [
+                "KEEP275",
+                "START275"
+              ]
+            },
+            {
+              "markers": [
+                "KEEP275",
+                "START275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homemulti",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homebracket",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "linkUp275": {
+      "evidence_id": "ev_c2385a51843c9fbc97b7e4cb046ea741b95b66694a68fa01fad772ef56158308",
+      "exit": 0,
+      "results": [
+        {
+          "key": "before",
+          "events": [
+            {
+              "markers": [
+                "KEEP275",
+                "START275"
+              ]
+            },
+            {
+              "markers": [
+                "KEEP275",
+                "START275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "multi",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "bracket",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homebefore",
+          "events": [
+            {
+              "markers": [
+                "KEEP275",
+                "START275"
+              ]
+            },
+            {
+              "markers": [
+                "KEEP275",
+                "START275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homemulti",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "homebracket",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rulesNew275": {
+      "evidence_id": "ev_2458f41fc645ce70748e4bbb6afde566d6e1cce7149b84ccafb87395405e440b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "NESTED275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/c",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "NESTED275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/d",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "NESTED275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rulesOld275": {
+      "evidence_id": "ev_fb24971da5d30f9ccfaa4a6d56d9b4a55ababf5531d6628273841b2aa20394d9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/c",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "NESTED275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/d",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "FLAT275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rulesUp275": {
+      "evidence_id": "ev_5f72673f33c5b3e170015dd7c1419a36d0da8df8b9df1e146f30e6dc8aef029a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "FLAT275",
+                "NESTED275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/c",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "FLAT275",
+                "NESTED275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "b/d",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275",
+                "FLAT275",
+                "NESTED275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275"
+              ]
+            },
+            {
+              "markers": [
+                "START275",
+                "KEEP275",
+                "FINISH275",
+                "BODY275"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "teamOld275": {
+      "evidence_id": "ev_0f854e4cfcf37f3115d248310c364f74a2ce2fcdddbcf766761cc6e9fc3197c6",
+      "exit": null,
+      "results": []
+    },
+    "teamUp275": {
+      "evidence_id": "ev_544b730c912d4d95d1bb342bf9e4f0a6ce1fb7ed42a46a3f1e8031fd0a9d6a3d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 0,
+              "main": 2,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 0,
+              "main": 3,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 0,
+              "main": 4,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 2,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "tasks/ID/1.json"
+            ],
+            [
+              "tasks/ID/1.json"
+            ]
+          ],
+          "listing": [
+            "tasks/ID/1.json"
+          ]
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 0,
+              "main": 2,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 0,
+              "main": 3,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 0,
+              "main": 4,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "main": 2,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Task #1 created successfully: TASK248\""
+                ],
+                [
+                  "toolu221_0_3",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ],
+                [
+                  "toolu221_1_1",
+                  false,
+                  "\"#1 [pending] TASK248\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "tasks/ID/1.json"
+            ],
+            [
+              "tasks/ID/1.json"
+            ]
+          ],
+          "listing": [
+            "tasks/ID/1.json"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "275a": [
+      {
+        "key": "a",
+        "events": [
+          {
+            "step": 1,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275"
+            ]
+          },
+          {
+            "step": 2,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275",
+              "BODY275",
+              "NESTED275"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "b/c",
+        "events": [
+          {
+            "step": 1,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275"
+            ]
+          },
+          {
+            "step": 2,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275",
+              "BODY275",
+              "NESTED275"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "b/d",
+        "events": [
+          {
+            "step": 1,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275"
+            ]
+          },
+          {
+            "step": 2,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275",
+              "BODY275",
+              "NESTED275"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "other",
+        "events": [
+          {
+            "step": 1,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275"
+            ]
+          },
+          {
+            "step": 2,
+            "markers": [
+              "START275",
+              "KEEP275",
+              "FINISH275",
+              "BODY275"
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
