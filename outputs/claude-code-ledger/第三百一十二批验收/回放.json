@@ -1,0 +1,1601 @@
+{
+  "rea": {
+    "taskOld312": {
+      "evidence_id": "ev_4c09d8f5338f72f9603eae60bbc0240723d989353578b226387cfd35dcf5b82c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"No tasks found\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "taskUp312": {
+      "evidence_id": "ev_8bb6dc3c5b908cb3ae7c9610f1dd5873b3e4557de87b4060281e7a506610bf21",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"No tasks found\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "teamUp312": {
+      "evidence_id": "ev_34ee4e5720c2a9de008634f55066106b2d2882cfdf6073f32b250ffba1ee831f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"#1 [pending] ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>\"",
+                "\"Task #1 created successfully: ORIGINAL312\"",
+                "\"No tasks found\""
+              ],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "enabled": [
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "taskPaths": [
+                "parent"
+              ],
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
