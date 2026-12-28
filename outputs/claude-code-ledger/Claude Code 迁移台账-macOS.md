@@ -899,7 +899,7 @@
 | CC-247-3b2b5efadc B2926 | 待核对 | 共享 | 2.1.247 · 7524 | `` Fixed `/compact` and "Summarize from here" in sessions started with `--agent` summarizing under the default system prompt instead of the conversation's own `` | 功能与兼容 |  |
 | CC-247-6e1c843bd3 B2925 | 待核对 | 共享 | 2.1.247 · 7523 | `` Fixed `/rename` silently confirming when the session registry could not be updated; it now says other sessions may still show the old name `` | 功能与兼容 |  |
 | CC-247-80c9e5d144 B2919 | 待核对 | 共享 | 2.1.247 · 7517 | `` Fixed sub-agents dying on a first-call model 404: they now use the session's fallback model chain, and the error returned to the parent includes the error type, status, request id, and model `` | 功能与兼容 |  |
-| CC-246-113d092f00 B2885 | 待核对 | Win+Mac | 2.1.246 · 7580 | `` Windows/macOS: Fixed headless sessions not cleaning up stale entries in `~/.claude/sessions` left by sessions that exited uncleanly `` | 功能与兼容 |  |
+| CC-246-113d092f00 B2885 | 样本一致 | Win+Mac | 2.1.246 · 7580 | `` Windows/macOS: Fixed headless sessions not cleaning up stale entries in `~/.claude/sessions` left by sessions that exited uncleanly `` | 功能与兼容 | macOS · macOS 实际强退后重启会清理会话标记，保留存活标记及相似文件 · [验收](macOS验收/CC-246-113d092f00/验收记录.md) |
 | CC-246-7ef7551575 B2868 | 待核对 | 共享 | 2.1.246 · 7563 | `` Fixed auto mode tool calls being denied as "temporarily unavailable" on very large sessions by scaling the safety-check deadline with prompt size `` | 功能与兼容 |  |
 | CC-246-c7d0368f04 B2856 | 待核对 | 共享 | 2.1.246 · 7551 | `` Fixed a severe transcript slowdown when a diff contained a very long single line (e.g. a base64 string); such lines now render truncated with a marker `` | 功能与兼容 |  |
 | CC-239-31b0f977ff B2771 | 待核对 | 共享 | 2.1.239 · 7725 | `` Fixed sessions whose title starts with `/` being unaddressable by `SendMessage` and shown as "(untitled)" in `ListAgents` `` | 功能与兼容 |  |
@@ -1021,7 +1021,7 @@
 | CC-92-6e18d91e3c B165 | 待核对 | 共享 | 2.1.92 · 10709 | `` Fixed idle-return "/clear to save X tokens" hint showing cumulative session tokens instead of current context size `` | 交互呈现 |  |
 | CC-309-858676e050 B5943 | 待核对 | Linux | 2.1.309 · 4026 | `` Linux: Fixed sandbox write denies lifting when a background command outlived the session `` | 功能与兼容 |  |
 | CC-299-2f73edb9e1 B5501 | 待核对 | Linux | 2.1.299 · 4548 | `` Fixed Read failing on PDF page ranges in remote sessions on Linux that run without elevated privileges `` | 功能与兼容 |  |
-| CC-288-5b960bed80 B4837 | 待核对 | Linux | 2.1.288 · 5305 | `` Fixed headless (`-p` / SDK) sessions occasionally ignoring SIGTERM when a supervisor such as `timeout` or systemd sends SIGCONT alongside it `` | 功能与兼容 |  |
+| CC-288-5b960bed80 B4837 | 样本一致 | Linux | 2.1.288 · 5305 | `` Fixed headless (`-p` / SDK) sessions occasionally ignoring SIGTERM when a supervisor such as `timeout` or systemd sends SIGCONT alongside it `` | 功能与兼容 | macOS · 七组 SIGTERM 和 SIGCONT 组合均以 143 退出，无残留标记 · [验收](macOS验收/CC-288-5b960bed80/验收记录.md) |
 | CC-233-7279e43905 B2577 | 待核对 | Linux | 2.1.233 · 7914 | `` Fixed idle sessions on Linux sometimes keeping one CPU core at 100% when sandboxing is enabled `` | 功能与兼容 |  |
 
 <a id="pending-2"></a>

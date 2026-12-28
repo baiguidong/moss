@@ -1,0 +1,112 @@
+{
+  "term419Up": {
+    "evidence": "ev_116e4a130089e95e7eff285d5d8c4aebb75cb2e6e634fd5dd7826f25f5373c12",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "term",
+        "code": 143,
+        "at": 6,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "cont",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "again",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "stopped",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 5,
+        "left": 0,
+        "forced": false
+      }
+    ]
+  },
+  "term419Old": {
+    "evidence": "ev_3844a472a3277f75f9697703223fe15379ad165740877f4c442357b9a3c3e16b",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "term",
+        "code": 143,
+        "at": 32,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "cont",
+        "code": 143,
+        "at": 33,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 29,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "again",
+        "code": 143,
+        "at": 31,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "stopped",
+        "code": 143,
+        "at": 32,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 32,
+        "left": 0,
+        "forced": false
+      },
+      {
+        "key": "pair",
+        "code": 143,
+        "at": 30,
+        "left": 0,
+        "forced": false
+      }
+    ]
+  }
+}

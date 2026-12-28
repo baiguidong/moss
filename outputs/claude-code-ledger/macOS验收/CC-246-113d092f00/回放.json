@@ -1,0 +1,113 @@
+{
+  "stale418bUp": {
+    "evidence": "ev_9f7b7c9b6663e30b2172348a24ddf6cfd1172fad6229c1a52912b1f99b0d2012",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "normal",
+        "code": 0,
+        "abandoned": 2,
+        "remaining": 0,
+        "formats": [
+          ".key",
+          ".json"
+        ],
+        "presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      },
+      {
+        "key": "aged",
+        "code": 0,
+        "abandoned": 2,
+        "remaining": 0,
+        "formats": [
+          ".key",
+          ".json"
+        ],
+        "presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      },
+      {
+        "key": "nohistory",
+        "code": 0,
+        "abandoned": 2,
+        "remaining": 0,
+        "formats": [
+          ".key",
+          ".json"
+        ],
+        "presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      }
+    ]
+  },
+  "stale418bOld": {
+    "evidence": "ev_075c5a877a05666821a0eaa88e383db39bab71df17930be224a33520c14cb0f9",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "normal",
+        "code": 0,
+        "abandoned": 1,
+        "remaining": 0,
+        "formats": [
+          ".json"
+        ],
+        "presence": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      },
+      {
+        "key": "aged",
+        "code": 0,
+        "abandoned": 1,
+        "remaining": 0,
+        "formats": [
+          ".json"
+        ],
+        "presence": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      },
+      {
+        "key": "nohistory",
+        "code": 0,
+        "abandoned": 1,
+        "remaining": 0,
+        "formats": [
+          ".json"
+        ],
+        "presence": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "self": false
+      }
+    ]
+  }
+}
