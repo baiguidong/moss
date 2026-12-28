@@ -3938,6 +3938,8 @@ async function loadSessionFile(sessionId: UUID): Promise<{
   summaries: Map<UUID, string>
   customTitles: Map<UUID, string>
   tags: Map<UUID, string>
+  agentNames: Map<UUID, string>
+  agentColors: Map<UUID, string>
   agentSettings: Map<UUID, string>
   worktreeStates: Map<UUID, PersistedWorktreeSession | null>
   fileHistorySnapshots: Map<UUID, FileHistorySnapshotMessage>
@@ -4000,6 +4002,8 @@ export async function getLastSessionLog(
     summaries,
     customTitles,
     tags,
+    agentNames,
+    agentColors,
     agentSettings,
     worktreeStates,
     fileHistorySnapshots,
@@ -4053,6 +4057,8 @@ export async function getLastSessionLog(
       contentReplacements.get(sessionId) ?? [],
     ),
     ...(incompleteHistory && { incompleteHistory }),
+    agentName: agentNames.get(sessionId) ?? transcript[0]?.agentName,
+    agentColor: agentColors.get(sessionId),
     worktreeSession: worktreeStates.get(sessionId),
   }
 }

@@ -42,7 +42,29 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       const { enableConfigs } = await import('./src/utils/config.ts');
       enableConfigs();
       const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
-      const { cleanMessagesForLogging } = await import('./src/utils/sessionStorage.ts');
+      const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession } = await import('./src/utils/sessionStorage.ts');
+      const { mkdir, writeFile } = await import('node:fs/promises');
+      const { dirname } = await import('node:path');
+      const id = crypto.randomUUID();
+      const path = getTranscriptPathForSession(id);
+      await mkdir(dirname(path), { recursive: true });
+      const original = { type: 'user', uuid: crypto.randomUUID(), parentUuid: null,
+        sessionId: id, agentName: 'initial', isSidechain: false, timestamp: new Date().toISOString(),
+        message: { role: 'user', content: 'example' } };
+      await writeFile(path, JSON.stringify(original) + '\\n');
+      if ((await getLastSessionLog(id))?.agentName !== 'initial') throw Error('lost original name');
+      const other = crypto.randomUUID();
+      await writeFile(path, [
+        original,
+        { type: 'agent-name', sessionId: id, agentName: 'old' },
+        { type: 'agent-name', sessionId: id, agentName: 'renamed' },
+        { type: 'agent-color', sessionId: id, agentColor: 'green' },
+        { type: 'agent-name', sessionId: other, agentName: 'other' },
+        { type: 'agent-color', sessionId: other, agentColor: 'red' },
+      ].map(entry => JSON.stringify(entry)).join('\\n') + '\\n');
+      const named = await getLastSessionLog(id);
+      if (named?.agentName !== 'renamed' || named?.agentColor !== 'green')
+        throw Error('lost session name or color when resuming by ID');
       const { createAttachmentMessage } = await import('./src/utils/attachments.ts');
       const { createUserMessage } = await import('./src/utils/messages.ts');
       const limit = createAttachmentMessage({ type: 'max_turns_reached', maxTurns: 1, turnCount: 2 })
