@@ -565,8 +565,8 @@ export function saveGlobalConfig(
   updater: (currentConfig: GlobalConfig) => GlobalConfig,
   options?: { requireLock: boolean },
 ): void {
-  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) {
-    if (options?.requireLock) throw new Error('Cannot update an invalid config file')
+  if (protectedConfigFile !== undefined && protectedConfigFile === getGlobalMossFile()) {
+    if (options?.requireLock) throw new Error('Cannot update an invalid or unreadable config file')
     return
   }
   if (process.env.NODE_ENV === 'test') {
@@ -1052,8 +1052,8 @@ function saveConfigWithLock<A extends object>(
 
 // Flag to track if config reading is allowed
 let configReadingAllowed = false
-// Stop shutdown callbacks from overwriting a global config rejected at startup.
-let invalidConfigAtExit: string | undefined
+// Never write startup defaults over a config we couldn't read or parse.
+let protectedConfigFile: string | undefined
 
 export function enableConfigs(): void {
   if (configReadingAllowed) {
@@ -1130,7 +1130,7 @@ function reportCorruptConfigBackup(file: string): void {
 
 export function preserveInvalidConfigOnExit(error: ConfigParseError): string {
   if (error.filePath !== getGlobalMossFile()) return ''
-  invalidConfigAtExit = error.filePath
+  protectedConfigFile = error.filePath
   try {
     reportCorruptConfigBackup(error.filePath)
   } catch (backupError) {
@@ -1200,6 +1200,17 @@ function getConfig<A>(
       error.backupPath = findConfigBackup(file, getConfigBackupDir())
       if (error.backupPath) process.stderr.write(configRestoreAdvice(file, error.backupPath))
       throw error
+    }
+
+    if (throwOnInvalid) {
+      protectedConfigFile = file
+      const advice = errCode === 'EACCES' || errCode === 'EPERM'
+        ? 'Check the file permissions and restart Moss.'
+        : 'Check the file and restart Moss.'
+      process.stderr.write(
+        `Moss cannot read ${file} (${errCode ?? 'I/O error'}). Using defaults without saving changes to this file. ${advice}\n`,
+      )
+      return createDefault()
     }
 
     // Log config parse errors so users know what happened
@@ -1295,8 +1306,8 @@ export function saveCurrentProjectConfig(
   updater: (currentConfig: ProjectConfig) => ProjectConfig,
   options?: { requireLock: boolean },
 ): void {
-  if (invalidConfigAtExit !== undefined && invalidConfigAtExit === getGlobalMossFile()) {
-    if (options?.requireLock) throw new Error('Cannot update an invalid config file')
+  if (protectedConfigFile !== undefined && protectedConfigFile === getGlobalMossFile()) {
+    if (options?.requireLock) throw new Error('Cannot update an invalid or unreadable config file')
     return
   }
   if (process.env.NODE_ENV === 'test') {

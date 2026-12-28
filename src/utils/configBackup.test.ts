@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { findConfigBackup } from './configBackup.js'
@@ -114,6 +115,36 @@ test('startup accepts a blank global config only when there is no backup to reco
   const recoverable = await start()
   expect(recoverable.exit).not.toBe(0)
   expect(recoverable.stderr).toContain('moss.json.backup.200')
+})
+
+test('a startup I/O error protects the config even after the disk recovers', () => {
+  const source = '{"numStartups":17,"projects":{"keep":{}}}'
+  writeFileSync(file, source)
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { getFsImplementation } = await import('./src/utils/fsOperations.ts')
+    const { enableConfigs, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
+    const fs = getFsImplementation()
+    const read = fs.readFileSync
+    fs.readFileSync = (path, options) => {
+      if (path === process.env.MOSS_CONFIG_DIR + '/moss.json') {
+        throw Object.assign(new Error('disk unavailable'), { code: 'EIO' })
+      }
+      return read(path, options)
+    }
+    enableConfigs()
+    fs.readFileSync = read
+    for (const save of [saveGlobalConfig, saveCurrentProjectConfig]) {
+      const update = config => ({ ...config, numStartups: 77 })
+      save(update)
+      assert.throws(() => save(update, { requireLock: true }), /Cannot update/)
+    }
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, encoding: 'utf8' })
+  expect(readFileSync(file, 'utf8')).toBe(source)
+  expect(child.stderr).toContain('EIO')
+  expect(child.status).toBe(0)
 })
 
 test('shutdown after invalid startup configuration preserves the file through both kinds of config save', async () => {
