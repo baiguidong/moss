@@ -147,7 +147,10 @@ export async function getAnthropicClient({
     maxRetries,
     timeout,
     dangerouslyAllowBrowser: true,
-    fetchOptions: getModelFetchOptions(timeout) as ClientOptions['fetchOptions'],
+    fetchOptions: getModelFetchOptions(
+      timeout,
+      source === 'count_tokens' ? 0 : parseInt(process.env.CLAUDE_STREAM_IDLE_TIMEOUT_MS || '', 10),
+    ) as ClientOptions['fetchOptions'],
     ...(resolvedFetch && {
       fetch: resolvedFetch,
     }),

@@ -314,14 +314,23 @@ export function getProxyFetchOptions(): {
   return { ...base, ...getTLSFetchOptions() }
 }
 
+export function modelTransportTimeouts(requestTimeoutMs: number, streamIdleMs: number) {
+  // Undici applies independent five-minute limits before and after headers.
+  return {
+    ...(requestTimeoutMs > 300_000 && { headersTimeout: requestTimeoutMs }),
+    ...(Number.isSafeInteger(streamIdleMs) && streamIdleMs > 300_000 && {
+      bodyTimeout: streamIdleMs,
+    }),
+  }
+}
+
 /** Let slow model calls reach the SDK deadline while retaining the selected proxy and TLS settings. */
-export function getModelFetchOptions(requestTimeoutMs: number) {
+export function getModelFetchOptions(requestTimeoutMs: number, streamIdleMs = 0) {
   const options = getProxyFetchOptions()
   if (typeof Bun !== 'undefined') return { ...options, timeout: false as const }
-  if (!(requestTimeoutMs > 300_000)) return options
+  const timeouts = modelTransportTimeouts(requestTimeoutMs, streamIdleMs)
+  if (!Object.keys(timeouts).length) return options
 
-  // Node fetch has its own five-minute response-header timeout. Override it
-  // for this request only. Body reads keep their separate idle timeout.
   const undiciMod = require('undici') as typeof undici
   const dispatcher = options.dispatcher ?? makeUndiciDispatcherFetchCompatible(
     undiciMod, undiciMod.getGlobalDispatcher(),
@@ -329,7 +338,7 @@ export function getModelFetchOptions(requestTimeoutMs: number) {
   return {
     ...options,
     dispatcher: dispatcher.compose(dispatch => (request, handler) =>
-      dispatch({ ...request, headersTimeout: requestTimeoutMs }, handler),
+      dispatch({ ...request, ...timeouts }, handler),
     ),
   }
 }

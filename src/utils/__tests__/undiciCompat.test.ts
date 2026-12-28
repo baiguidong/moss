@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type * as undici from 'undici'
 import { makeUndiciDispatcherFetchCompatible } from '../mtls.js'
-import { getModelFetchOptions, getProxyFetchOptions, getProxyUrl } from '../proxy.js'
+import { getModelFetchOptions, getProxyFetchOptions, getProxyUrl, modelTransportTimeouts } from '../proxy.js'
 
 it('accepts bare HTTPS proxy hosts in non-terminal processes without changing other URLs', () => {
   for (const address of ['127.0.0.1:3128', '[::1]:8080', 'proxy.local:80']) {
@@ -16,6 +16,15 @@ it('accepts bare HTTPS proxy hosts in non-terminal processes without changing ot
 })
 
 describe('Undici dispatcher compatibility', () => {
+  it('extends the body idle deadline independently of the response header deadline', () => {
+    expect(modelTransportTimeouts(600_000, 345_000)).toEqual({
+      headersTimeout: 600_000, bodyTimeout: 345_000,
+    })
+    expect(modelTransportTimeouts(1200, 345_000)).toEqual({ bodyTimeout: 345_000 })
+    expect(modelTransportTimeouts(600_000, Number.NaN)).toEqual({ headersTimeout: 600_000 })
+    expect(modelTransportTimeouts(300_000, 300_000)).toEqual({})
+  })
+
   it('lets the SDK time model requests under Bun while retaining the ordinary fetch options', () => {
     const options = getProxyFetchOptions()
     expect(getModelFetchOptions(345_000)).toEqual({ ...options, timeout: false })
