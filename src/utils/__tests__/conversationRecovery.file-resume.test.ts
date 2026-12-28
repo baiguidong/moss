@@ -64,6 +64,14 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         throw Error('automatic continuation mixed projects');
       }
       if (await readFile(foreignPath, 'utf8') !== foreign) throw Error('foreign history was modified');
+      const { loadSameRepoMessageLogs, loadAllProjectsMessageLogsProgressive } =
+        await import('./src/utils/sessionStorage.ts');
+      const scoped = await loadSameRepoMessageLogs([process.cwd()]);
+      if (!scoped.some(entry => entry.sessionId === id) || scoped.some(entry => entry.sessionId === other)) {
+        throw Error('resume picker mixed projects');
+      }
+      const all = await loadAllProjectsMessageLogsProgressive();
+      if (!all.logs.some(entry => entry.sessionId === other)) throw Error('all projects lost a session');
       await writeFile(path, [
         original,
         { type: 'agent-name', sessionId: id, agentName: 'old' },

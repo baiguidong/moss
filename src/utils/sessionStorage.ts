@@ -4098,12 +4098,7 @@ export async function loadMessageLogs(limit?: number): Promise<LogOption[]> {
 
   // enrichLogs returns fresh unshared objects — mutate in place to avoid
   // re-spreading every 30-field LogOption just to renumber the index.
-  // Punctuation in project names can map distinct directories to the same
-  // transcript folder. Only the recorded cwd distinguishes their histories.
-  const cwd = getOriginalCwd()
-  const sorted = sortLogs(enriched.filter(log =>
-    log.projectPath && pathsEqual(log.projectPath, cwd),
-  ))
+  const sorted = sortLogs(enriched)
   sorted.forEach((log, i) => {
     log.value = i
   })
@@ -5232,6 +5227,15 @@ async function enrichLog(
   if (!log.isLite || !log.fullPath) return log
 
   const meta = await readLiteMetadata(log.fullPath, log.fileSize ?? 0, readBuf)
+
+  // Distinct project names can sanitize to the same transcript folder.
+  // All-project listings have no scope. Worktree scans also include child
+  // folders, where projectPath is a parent rather than the expected cwd.
+  if (
+    log.projectPath && meta.projectPath &&
+    !pathsEqual(log.projectPath, meta.projectPath) &&
+    pathsEqual(dirname(log.fullPath), getProjectDir(log.projectPath))
+  ) return null
 
   const enriched: LogOption = {
     ...log,
