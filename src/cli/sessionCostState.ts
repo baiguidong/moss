@@ -18,6 +18,7 @@ import { lazySchema } from '../utils/lazySchema.js'
 const costSchema = lazySchema(() => z.object({
   type: z.literal('cost-state'),
   sessionId: z.string(),
+  requestedModel: z.string().min(1).optional().catch(undefined),
   totalCostUSD: z.number().nonnegative(),
   totalAPIDuration: z.number().nonnegative(),
   totalAPIDurationWithoutRetries: z.number().nonnegative(),
@@ -29,11 +30,12 @@ const costSchema = lazySchema(() => z.object({
   modelUsage: z.record(z.string(), ModelUsageSchema()),
 }))
 
-export function captureSessionCost(sessionId: string) {
+export function captureSessionCost(sessionId: string, requestedModel?: string) {
   const totalDuration = getTotalDuration()
   return {
     type: 'cost-state' as const,
     sessionId,
+    requestedModel,
     totalCostUSD: getTotalCostUSD(),
     totalAPIDuration: getTotalAPIDuration(),
     totalAPIDurationWithoutRetries: getTotalAPIDurationWithoutRetries(),
@@ -48,6 +50,10 @@ export function captureSessionCost(sessionId: string) {
 }
 
 export function restoreSessionCost(sessionId: string, tail: string): boolean {
+  return restoreSessionSnapshot(sessionId, tail) !== undefined
+}
+
+export function restoreSessionSnapshot(sessionId: string, tail: string) {
   for (const line of tail.split('\n').reverse()) {
     if (!line.includes('"cost-state"')) continue
     let value: unknown
@@ -60,7 +66,7 @@ export function restoreSessionCost(sessionId: string, tail: string): boolean {
     if (!result.success || result.data.sessionId !== sessionId) continue
     setCostStateForRestore({ ...result.data, lastDuration: result.data.totalDuration })
     if (result.data.hasUnknownModelCost) setHasUnknownModelCost()
-    return true
+    return { requestedModel: result.data.requestedModel }
   }
-  return false
+  return undefined
 }

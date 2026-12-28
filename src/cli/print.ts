@@ -190,7 +190,8 @@ import {
 } from 'src/bootstrap/state.js'
 import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/SyntheticOutputTool.js'
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
-import { captureSessionCost, restoreSessionCost } from './sessionCostState.js'
+import { captureSessionCost, restoreSessionSnapshot } from './sessionCostState.js'
+import { isModelAllowed } from '../utils/model/modelAllowlist.js'
 import { withPrintResumeSession } from './printResume.js'
 import { resumeAgentNotices } from './resumeAgentNotices.js'
 import {
@@ -706,6 +707,7 @@ export async function runHeadless(
     messages: initialMessages,
     turnInterruptionState,
     agentSetting: resumedAgentSetting,
+    requestedModel,
     deferredPermissions,
   } = await loadInitialMessages(setAppState, {
     continue: options.continue,
@@ -715,6 +717,14 @@ export async function runHeadless(
     outputFormat: options.outputFormat,
     sessionStartHooksPromise: options.sessionStartHooksPromise,
   })
+
+  // A gateway may report a backend ID that it will not accept on the next request.
+  if (requestedModel && process.env.ANTHROPIC_BASE_URL &&
+      !options.userSpecifiedModel && !process.env.ANTHROPIC_MODEL &&
+      !options.resumeSessionAt && isModelAllowed(requestedModel)) {
+    options.userSpecifiedModel = requestedModel
+    setMainLoopModelOverride(requestedModel)
+  }
 
   if ((options.resume || options.continue) && !options.forkSession && !options.resumeSessionAt) {
     initialMessages.push(...await resumeAgentNotices(initialMessages))
@@ -2035,7 +2045,10 @@ function runHeadlessStreaming(
             })) {
               if (message.type === 'result') {
                 if (!isSessionPersistenceDisabled()) {
-                  cacheSessionCost(captureSessionCost(getSessionId()))
+                  cacheSessionCost(captureSessionCost(
+                    getSessionId(),
+                    process.env.ANTHROPIC_BASE_URL ? getMainLoopModel() : undefined,
+                  ))
                 }
                 // Flush pending SDK events so they appear before result on the stream.
                 for (const event of drainSdkEvents()) {
@@ -4136,6 +4149,7 @@ type LoadInitialMessagesResult = {
   messages: Message[]
   turnInterruptionState?: TurnInterruptionState
   agentSetting?: string
+  requestedModel?: string
   deferredPermissions?: DeferredPermissionResume[]
 }
 
@@ -4256,9 +4270,9 @@ async function loadInitialMessages(
             }
           }
         }
-        if (result.sessionId) {
-          restoreSessionCost(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
-        }
+        const snapshot = result.sessionId
+          ? restoreSessionSnapshot(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
+          : undefined
         restoreSessionStateFromLog(result, setAppState)
 
         restorePrintSessionMetadata(result, options.forkSession)
@@ -4276,6 +4290,7 @@ async function loadInitialMessages(
           messages: result.messages,
           turnInterruptionState: result.turnInterruptionState,
           agentSetting: result.agentSetting,
+          requestedModel: snapshot?.requestedModel,
           deferredPermissions: options.forkSession
             ? []
             : await claimDeferredPermissions(result.messages),
@@ -4414,9 +4429,9 @@ async function loadInitialMessages(
           await resetSessionFilePointer()
         }
       }
-      if (result.sessionId) {
-        restoreSessionCost(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
-      }
+      const snapshot = result.sessionId
+        ? restoreSessionSnapshot(result.sessionId, readSessionMetadataTail(result.sessionId, result.fullPath))
+        : undefined
       restoreSessionStateFromLog(result, setAppState)
 
       restorePrintSessionMetadata(result, options.forkSession)
@@ -4432,6 +4447,7 @@ async function loadInitialMessages(
         messages: result.messages,
         turnInterruptionState: result.turnInterruptionState,
         agentSetting: result.agentSetting,
+        requestedModel: snapshot?.requestedModel,
         deferredPermissions: options.forkSession
           ? []
           : await claimDeferredPermissions(result.messages),
