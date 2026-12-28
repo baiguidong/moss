@@ -1,5 +1,20 @@
 {
   "id": "CC-345-e4cbe48076",
+  "sdkRetest": {
+    "moss": "6efb5117",
+    "official": "2.1.346",
+    "delayMs": 5300,
+    "write": {
+      "evidence_id": "ev_34d1f9f86ca881e2357b2e10db38b5801e5fdd2b3624ff624d97ba26727f1219",
+      "cliExit": [0, 0],
+      "both": ["created", "Unknown skill", "BODY344"]
+    },
+    "edit": {
+      "evidence_id": "ev_69a8b8c5fafabe4039ca5da4a75c82fe393f3a579d641cc7669a58ecbb26cec4",
+      "cliExit": [0, 0],
+      "both": ["updated", "BEFORE355", "AFTER355"]
+    }
+  },
   "platform": "win32-x64",
   "order": [
     "@anthropic-ai/claude-code-win32-x64@2.1.346",
