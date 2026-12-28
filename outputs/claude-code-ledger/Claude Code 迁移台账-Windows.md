@@ -138,7 +138,7 @@
 | CC-311-8340311d4e B5993 | 待核对 | 共享 | 2.1.311 · 3868 | `` Fixed Write and Edit stalling for up to 5 seconds after they ran, and reporting 0 lines changed, when changing thousands of lines in a file `` | 主流程阻塞 |  |
 | CC-222-f17247c5e1 B2393 | 待核对 | 共享 | 2.1.222 · 8140 | `` Fixed rare crashes when a file watcher hit a filesystem error or during file-watcher teardown `` | 主流程阻塞 |  |
 | CC-205-9c0d4a5a91 B1949 | 待核对 | 共享 | 2.1.205 · 8631 | `` Fixed a crash when a file watcher was closed while a directory scan was still in flight `` | 主流程阻塞 |  |
-| CC-205-e9321450ba B1948 | 待核对 | Win | 2.1.205 · 8630 | `` Fixed a Windows crash when the directory Claude was launched from is deleted, locked, or unmounted while a command is running `` | 主流程阻塞 |  |
+| CC-205-e9321450ba B1948 | 部分覆盖 | Win | 2.1.205 · 8630 | `` Fixed a Windows crash when the directory Claude was launched from is deleted, locked, or unmounted while a command is running `` | 主流程阻塞 | Codex（Windows） 运行中移除启动目录联接点未崩溃，桌面阻止异地重放。未测目标目录删除、锁定或卸载。[验收](Windows验收/CC-205-e9321450ba/验收记录.md) |
 
 <a id="priority-7"></a>
 ### 权限与安全（17）

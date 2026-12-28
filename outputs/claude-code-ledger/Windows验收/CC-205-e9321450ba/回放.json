@@ -1,0 +1,22 @@
+{
+  "id": "CC-205-e9321450ba",
+  "rea": "ev_667e8028bddc426d0581282839f9f2250e414b493eb217355550323624fbf806",
+  "scenario": "unlink verified test junction after running384.txt appears",
+  "officialAndMossCli": {
+    "results": [
+      "COMPLETE384",
+      "NEXT384"
+    ],
+    "exit": 0,
+    "preserved": true
+  },
+  "cdp": {
+    "results": [
+      "COMPLETE384",
+      "working directory no longer exists, command not run"
+    ],
+    "visibleReply": true,
+    "exit": 0,
+    "preserved": true
+  }
+}
