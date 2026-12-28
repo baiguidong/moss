@@ -1,0 +1,860 @@
+{
+  "rea": {
+    "branchNew284": {
+      "evidence_id": "ev_4d5372355a63d4748c64f7ebb5987c6bd853ec240ec9883cc6f7ea736172683a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unique",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  true,
+                  "\"<tool_use_error>Worktree has 1 commit on worktree-side. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_e"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "fb0be1578fa804cfaf1db018e0bb450504eecb19",
+            "branches": "+ worktree-side",
+            "exists": true
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "ad4f04382ba56c948c12d8438d32b6dddd52576a",
+            "branches": "* main",
+            "exists": false
+          }
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  true,
+                  "\"<tool_use_error>Worktree has 1 commit on worktree-side. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_e"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "ac48cd96d926dadbf986a36928cbbdd685de95dc",
+            "branches": "other\n+ worktree-side",
+            "exists": true
+          }
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Discarded 1 commit. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "a14d2b2764832c3853e6dff0fa8ac7ad4fd26795",
+            "branches": "",
+            "exists": false
+          }
+        }
+      ]
+    },
+    "branchOld284": {
+      "evidence_id": "ev_d70b35845e4ce4aa80c4b689d88c3ee44c9a841ac8df2d852c5896b59055110c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unique",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "b5e380162711efcaa9f4a9a3ed1c7e4d05a990ee",
+            "branches": "",
+            "exists": false
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "0c435c97d80b6c421c4f2bccf71745e8eafbeeba",
+            "branches": "* main",
+            "exists": false
+          }
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "1a4e45e6b0ac0ecfbb1d2c2670d109cdf5d0aaa1",
+            "branches": "other",
+            "exists": false
+          }
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "a04f9abc6915cd967bf3df11d25ec64dace6c444",
+            "branches": "",
+            "exists": false
+          }
+        }
+      ]
+    },
+    "branchUp284": {
+      "evidence_id": "ev_45e4bc9b31cc317e6fc28832a24439613210cb241d670afc3fdd3547a50864c0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unique",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ],
+                [
+                  true,
+                  "\"<tool_use_error>Worktree has 1 commit on “worktree-side”. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "b5e380162711efcaa9f4a9a3ed1c7e4d05a990ee",
+            "branches": "+ worktree-side",
+            "exists": true
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at “<tmp>/cwd/.claude/worktrees/side”. Session is now back in “<tmp>/cwd”.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "d7dc3a44a5bc917ecec1626d2d0b5e0316613413",
+            "branches": "* main",
+            "exists": false
+          }
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ],
+                [
+                  true,
+                  "\"<tool_use_error>Worktree has 1 commit on “worktree-side”. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "260bf9b25115cf5c7b2f9d5c26af0e2ad40db1c0",
+            "branches": "other\n+ worktree-side",
+            "exists": true
+          }
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ]
+              ]
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Resumed worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. A worktree with this name already existed and was resumed as-is — it may carry an earlier session’s commits. Pass a different name if you wanted a "
+                ],
+                [
+                  null,
+                  "\"Exited and removed worktree at “<tmp>/cwd/.claude/worktrees/side”. Discarded 1 commit. Session is now back in “<tmp>/cwd”.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "before": "a38959f754cbbf9ce0d1e3cd48b4206d761035bc",
+            "branches": "",
+            "exists": false
+          }
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "284a": [
+      {
+        "key": "unique",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ],
+              [
+                "toolu221_1",
+                true,
+                "\"<tool_use_error>Worktree has 1 commit on worktree-side. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": false
+        }
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      },
+      {
+        "key": "discard",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ],
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/cwd/.moss/worktrees/side. Discarded 1 commit. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      }
+    ]
+  }
+}

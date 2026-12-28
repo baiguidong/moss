@@ -1,0 +1,912 @@
+{
+  "rea": {
+    "treeLinkNew285": {
+      "evidence_id": "ev_33e1e9c66cef44a85a241facbb81ac782c3b3232118443b632575bdfaffeb917",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tracked",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss/worktrees\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "loose",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss/worktrees\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "inside",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss/worktrees\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "parent",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "leaf",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss/worktrees/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        }
+      ]
+    },
+    "treeLinkOld285": {
+      "evidence_id": "ev_62242f6c1697744f0bf0e529e28c584dd2311255eaf5b3955133314bf4086206",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tracked",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt",
+              "side"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        },
+        {
+          "key": "loose",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt",
+              "side"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        },
+        {
+          "key": "inside",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt",
+              "side"
+            ],
+            "exists": true
+          }
+        },
+        {
+          "key": "parent",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt",
+              "worktrees"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        },
+        {
+          "key": "leaf",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Failed to create worktree: Preparing worktree (new branch 'worktree-side')\\nfatal: '<tmp>/cwd/.moss/worktrees/side' already exists\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "worktree-side",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        }
+      ]
+    },
+    "treeLinkUp285": {
+      "evidence_id": "ev_4fc4c17a4e4fc9d75eb7405e9cfab60040f1094ba83d482914f8374ea27cb653",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tracked",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create worktree: .claude/worktrees in the repository is a symlink. A repository-committed symlink at .claude, .claude/worktrees, or .claude/worktrees/<name> could redirect worktree creation outside the repository. Remove t"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "loose",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create worktree: .claude/worktrees in the repository is a symlink. A repository-committed symlink at .claude, .claude/worktrees, or .claude/worktrees/<name> could redirect worktree creation outside the repository. Remove t"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "inside",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create worktree: .claude/worktrees in the repository is a symlink. A repository-committed symlink at .claude, .claude/worktrees, or .claude/worktrees/<name> could redirect worktree creation outside the repository. Remove t"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "parent",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create worktree: .claude in the repository is a symlink. A repository-committed symlink at .claude, .claude/worktrees, or .claude/worktrees/<name> could redirect worktree creation outside the repository. Remove the symlink"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "leaf",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  true,
+                  "\"Cannot create worktree: .claude/worktrees/side in the repository is a symlink. A repository-committed symlink at .claude, .claude/worktrees, or .claude/worktrees/<name> could redirect worktree creation outside the repository. Rem"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": false
+          }
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": []
+            },
+            {
+              "tools": [
+                "EnterWorktree",
+                "ExitWorktree"
+              ],
+              "result": [
+                [
+                  null,
+                  "\"Created worktree at “<tmp>/cwd/.claude/worktrees/side” on branch “worktree-side”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "check": {
+            "branches": "+ worktree-side",
+            "outside": [
+              "one.txt"
+            ],
+            "inside": [
+              "one.txt"
+            ],
+            "exists": true
+          }
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "285a": [
+      {
+        "key": "link",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_enter",
+                true,
+                "\"Cannot create or resume worktree through a symlink: <tmp>/cwd/.moss/worktrees\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false,
+          "outside": [
+            "one.txt"
+          ]
+        }
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_enter",
+                false,
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/side on branch worktree-side. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": false,
+          "outside": [
+            "one.txt"
+          ]
+        }
+      }
+    ]
+  }
+}
