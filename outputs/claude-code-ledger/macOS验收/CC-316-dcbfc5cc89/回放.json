@@ -1,0 +1,583 @@
+{
+  "rea": {
+    "quickUp346": {
+      "evidence_id": "ev_660430976e6da93e4c1ba7f35a212c492b2adf68087b6d22b58e8fdbf73f1329",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              121,
+              true,
+              false,
+              []
+            ],
+            [
+              506,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            858,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3755,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        },
+        {
+          "key": "shellok",
+          "trace": [
+            [
+              114,
+              true,
+              false,
+              []
+            ],
+            [
+              495,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            847,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3752,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "quickOld346": {
+      "evidence_id": "ev_0b2d51d4e51abf7ab68969bf3c4678cc896a150cc5a565120dc508fe85f7a0de",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              590,
+              true,
+              false,
+              []
+            ],
+            [
+              991,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1342,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3725,
+            [
+              true
+            ]
+          ],
+          "alive": [
+            [
+              true
+            ],
+            [
+              true
+            ],
+            [
+              true
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        },
+        {
+          "key": "shellok",
+          "trace": [
+            [
+              571,
+              true,
+              false,
+              []
+            ],
+            [
+              973,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1324,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3718,
+            [
+              true
+            ]
+          ],
+          "alive": [
+            [
+              true
+            ],
+            [
+              true
+            ],
+            [
+              true
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "quickNew346": {
+      "evidence_id": "ev_4cc3982913e2df43d6f18a915e8f9f132379330147cb29f13bd09a7fe52aaf49",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              749,
+              true,
+              false,
+              []
+            ],
+            [
+              1166,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1518,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3789,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        },
+        {
+          "key": "shellok",
+          "trace": [
+            [
+              802,
+              true,
+              false,
+              []
+            ],
+            [
+              1229,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1581,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            3771,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "traceUp346": {
+      "evidence_id": "ev_be8529701657d2245d7fa37d013a2aeeb995faaa2709ec68e07df27ce102799f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              120,
+              true,
+              false,
+              []
+            ],
+            [
+              505,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            857,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            15060,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "traceOld346": {
+      "evidence_id": "ev_78158b6fdf10de149a09cd568b3420b4e4778fd98d38711b0fb8223feb2996cb",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              581,
+              true,
+              false,
+              []
+            ],
+            [
+              982,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1333,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            15021,
+            [
+              true
+            ]
+          ],
+          "alive": [
+            [
+              true
+            ],
+            [
+              true
+            ],
+            [
+              true
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "txtUp346": {
+      "evidence_id": "ev_3fd88eba869c426f9bb954948d02ce1fd2e6bd50d84d627199e93d36353fe7a5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              1190,
+              true,
+              false,
+              []
+            ],
+            [
+              1593,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1944,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            5160,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        },
+        {
+          "key": "shellok",
+          "trace": [
+            [
+              130,
+              true,
+              false,
+              []
+            ],
+            [
+              506,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            858,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            5156,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    },
+    "txtNew346": {
+      "evidence_id": "ev_38d13aff4734266a4a57ae96ae8a1b2c8de18e691ac5cfe22824712033928585",
+      "exit": 0,
+      "results": [
+        {
+          "key": "shellauth",
+          "trace": [
+            [
+              620,
+              true,
+              false,
+              []
+            ],
+            [
+              1028,
+              true,
+              true,
+              []
+            ],
+            [
+              5150,
+              true,
+              true,
+              [
+                false
+              ]
+            ]
+          ],
+          "atReply": [
+            5502,
+            [
+              false
+            ]
+          ],
+          "atExit": [
+            5173,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        },
+        {
+          "key": "shellok",
+          "trace": [
+            [
+              580,
+              true,
+              false,
+              []
+            ],
+            [
+              987,
+              true,
+              true,
+              []
+            ]
+          ],
+          "atReply": [
+            1338,
+            [
+              true
+            ]
+          ],
+          "atExit": [
+            5167,
+            [
+              false
+            ]
+          ],
+          "alive": [
+            [
+              false
+            ],
+            [
+              false
+            ],
+            [
+              false
+            ]
+          ],
+          "code": 143,
+          "sibling": true
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "key": "shellok",
+    "calls": 0,
+    "starts": 0,
+    "events": [
+      {
+        "search": false,
+        "mcp": 0
+      },
+      {
+        "search": false,
+        "mcp": 0
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      }
+    ],
+    "disk": [],
+    "counted": 1,
+    "before": true,
+    "after": false
+  }
+}
