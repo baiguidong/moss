@@ -302,11 +302,15 @@ describe('SDK final usage end-to-end', () => {
   for (const includePartialMessages of [true, false]) {
     test(`SDK, UI, transcript and ledger agree with partial messages ${includePartialMessages}`, async () => {
       delete process.env.CLAUDE_CODE_EAGER_FLUSH
+      let transcriptAtDispatch = ''
       fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
         const url = String(input instanceof Request ? input.url : input)
         const pathname = new URL(url).pathname
         if (pathname.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
-        if (pathname.endsWith('/messages')) return responseStream()
+        if (pathname.endsWith('/messages')) {
+          transcriptAtDispatch = await readFile(join(root, `${sessionId}.jsonl`), 'utf8').catch(() => '')
+          return responseStream()
+        }
         throw new Error(`Unexpected fixture network request: ${url}`)
       })
       const sessionId = asSessionId(randomUUID())
@@ -332,6 +336,10 @@ describe('SDK final usage end-to-end', () => {
               expect(entries.filter(entry => entry.type === 'assistant')).toHaveLength(2)
             }
           }
+          expect(transcriptAtDispatch.split('\n').filter(Boolean).map(line => JSON.parse(line)))
+            .toContainEqual(expect.objectContaining({
+              type: 'user', message: expect.objectContaining({ content: 'fixture request' }),
+            }))
           expect(emitted.filter(message => message.type === 'assistant')).toHaveLength(2)
           for (const assistant of history.filter(message => message.type === 'assistant')) {
             expect(assistant.message).toMatchObject({ stop_reason: 'end_turn', usage: {

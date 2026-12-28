@@ -56,7 +56,7 @@ import { createAbortController } from './utils/abortController.js'
 import type { AttributionState } from './utils/commitAttribution.js'
 import { getGlobalConfig } from './utils/config.js'
 import { getCwd } from './utils/cwd.js'
-import { isBareMode, isEnvTruthy } from './utils/envUtils.js'
+import { isBareMode } from './utils/envUtils.js'
 import { getFastModeState } from './utils/fastMode.js'
 import {
   type FileHistoryState,
@@ -693,13 +693,9 @@ export class QueryEngine {
         void transcriptPromise
       } else {
         await transcriptPromise
-        if (
-          options?.onInputRecorded ||
-          isEnvTruthy(process.env.CLAUDE_CODE_EAGER_FLUSH) ||
-          isEnvTruthy(process.env.CLAUDE_CODE_IS_COWORK)
-        ) {
-          await flushSessionStorage()
-        }
+        // recordTranscript only queues the write. The process can be killed
+        // as soon as the request reaches the gateway.
+        await flushSessionStorage()
       }
       logForDiagnosticsNoPII(
         'info',
