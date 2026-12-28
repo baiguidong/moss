@@ -1,0 +1,224 @@
+{
+  "markBUp": [
+    {
+      "key": "http403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "http500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379"
+      ],
+      "model": [],
+      "visible": []
+    }
+  ],
+  "markBOld": [
+    {
+      "key": "http403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379",
+        "BEARER379",
+        "BASIC379"
+      ],
+      "model": [
+        "PATH379",
+        "QUERY379"
+      ],
+      "visible": []
+    },
+    {
+      "key": "sse403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379",
+        "QUERY379"
+      ],
+      "model": [
+        "PATH379",
+        "QUERY379"
+      ],
+      "visible": []
+    },
+    {
+      "key": "http500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379",
+        "BEARER379",
+        "BASIC379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "PATH379",
+        "QUERY379"
+      ],
+      "model": [],
+      "visible": []
+    }
+  ],
+  "markBMid": [
+    {
+      "key": "http403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "BEARER379",
+        "BASIC379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "http500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [
+        "BEARER379",
+        "BASIC379"
+      ],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    }
+  ],
+  "markBNew": [
+    {
+      "key": "http403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse403",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "http500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    },
+    {
+      "key": "sse500",
+      "sent": [
+        "PATH379",
+        "QUERY379",
+        "HEADER379"
+      ],
+      "logged": [],
+      "model": [],
+      "visible": []
+    }
+  ]
+}
