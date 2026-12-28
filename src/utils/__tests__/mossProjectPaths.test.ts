@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { join, sep } from 'path'
+import { join, resolve, sep } from 'path'
 import {
   getOriginalCwd,
   getSessionId,
@@ -55,6 +55,8 @@ const originalMossConfigDir = process.env.MOSS_CONFIG_DIR
 const originalCwd = getOriginalCwd()
 const originalSessionId = getSessionId()
 const originalSessionEngineDir = getSessionEngineDir()
+const configRoot = resolve('/tmp/custom-moss')
+const unrelatedProject = resolve('/tmp/unrelated-project')
 
 afterEach(() => {
   discardSessionWorkspaceDirectories(getSessionId())
@@ -89,19 +91,20 @@ describe('Moss project paths', () => {
   })
 
   test('uses MOSS_CONFIG_DIR for global settings', () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
+    process.env.MOSS_CONFIG_DIR = configRoot
     expect(getSettingsFilePathForSource('userSettings')).toBe(
-      '/tmp/custom-moss/settings.json',
+      join(configRoot, 'settings.json'),
     )
   })
 
   test('uses AGENTS.md for primary instruction memory paths', () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
-    setOriginalCwd('/tmp/moss-project')
+    process.env.MOSS_CONFIG_DIR = configRoot
+    const project = resolve('/tmp/moss-project')
+    setOriginalCwd(project)
 
-    expect(getMemoryPath('User')).toBe('/tmp/custom-moss/AGENTS.md')
-    expect(getMemoryPath('Project')).toBe('/tmp/moss-project/AGENTS.md')
-    expect(getMemoryPath('Local')).toBe('/tmp/moss-project/AGENTS.local.md')
+    expect(getMemoryPath('User')).toBe(join(configRoot, 'AGENTS.md'))
+    expect(getMemoryPath('Project')).toBe(join(project, 'AGENTS.md'))
+    expect(getMemoryPath('Local')).toBe(join(project, 'AGENTS.local.md'))
   })
 
   test('recognizes supported project instruction files as memory files', () => {
@@ -111,10 +114,10 @@ describe('Moss project paths', () => {
       'AGENTS.local.md',
     ])
     expect(getProjectInstructionFilePaths('/tmp/project')).toEqual([
-      '/tmp/project/CLAUDE.md',
-      '/tmp/project/.moss/CLAUDE.md',
-      '/tmp/project/AGENTS.md',
-      '/tmp/project/.moss/AGENTS.md',
+      join('/tmp/project', 'CLAUDE.md'),
+      join('/tmp/project', '.moss', 'CLAUDE.md'),
+      join('/tmp/project', 'AGENTS.md'),
+      join('/tmp/project', '.moss', 'AGENTS.md'),
     ])
     expect(isInstructionFilename('AGENTS.md')).toBe(true)
     expect(isMemoryFilePath(join('/tmp/project', 'AGENTS.md'))).toBe(true)
@@ -151,10 +154,10 @@ describe('Moss project paths', () => {
   })
 
   test('allows explicitly registered session workspace files by session id', () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
-    const sessionDir = '/tmp/custom-moss/sessions/moss-session'
+    process.env.MOSS_CONFIG_DIR = configRoot
+    const sessionDir = join(configRoot, 'sessions', 'moss-session')
     const workspaceDir = join(sessionDir, 'workspace')
-    setOriginalCwd('/tmp/unrelated-project')
+    setOriginalCwd(unrelatedProject)
     switchSession(
       asSessionId('underlying-session'),
       join(sessionDir, 'runtime', 'engine'),
@@ -164,11 +167,11 @@ describe('Moss project paths', () => {
     const workspaceFile = join(workspaceDir, 'welcome.txt')
     const sessionMetadataFile = join(sessionDir, 'session.json')
     const otherSessionWorkspaceFile = join(
-      '/tmp/custom-moss/sessions/other-session/workspace',
+      configRoot, 'sessions', 'other-session', 'workspace',
       'welcome.txt',
     )
     const nestedSessionWorkspaceFile = join(
-      '/tmp/custom-moss/sessions/group/moss-session/workspace',
+      configRoot, 'sessions', 'group', 'moss-session', 'workspace',
       'welcome.txt',
     )
     const nestedProjectConfigFile = join(
@@ -221,14 +224,13 @@ describe('Moss project paths', () => {
   })
 
   test('allows both session and shared project workspaces for project sessions', async () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
-    const sessionWorkspace =
-      '/tmp/custom-moss/sessions/project-session/workspace'
-    const projectWorkspace =
-      '/tmp/custom-moss/projects/project-1/workspace'
+    process.env.MOSS_CONFIG_DIR = configRoot
+    const sessionDir = join(configRoot, 'sessions', 'project-session')
+    const sessionWorkspace = join(sessionDir, 'workspace')
+    const projectWorkspace = join(configRoot, 'projects', 'project-1', 'workspace')
     const sessionId = asSessionId('project-engine-session')
-    setOriginalCwd('/tmp/unrelated-project')
-    switchSession(sessionId, '/tmp/custom-moss/sessions/project-session/runtime/engine')
+    setOriginalCwd(unrelatedProject)
+    switchSession(sessionId, join(sessionDir, 'runtime', 'engine'))
     registerSessionWorkspaceDirectories(sessionId, [
       sessionWorkspace,
       projectWorkspace,
@@ -275,15 +277,16 @@ describe('Moss project paths', () => {
   })
 
   test('resolves workspace by the stable desktop session id', () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
+    process.env.MOSS_CONFIG_DIR = configRoot
     const desktopSessionId = 'desktop-session'
-    const workspace = '/tmp/custom-moss/sessions/desktop-session/workspace'
+    const sessionDir = join(configRoot, 'sessions', desktopSessionId)
+    const workspace = join(sessionDir, 'workspace')
     const workspaceFile = join(workspace, 'welcome.md')
     registerSessionWorkspaceDirectories(desktopSessionId, [workspace])
 
     const isAllowed = runWithSessionIdContext(
       asSessionId('underlying-session'),
-      '/tmp/custom-moss/sessions/desktop-session/runtime/engine',
+      join(sessionDir, 'runtime', 'engine'),
       () => pathInAllowedWorkingPath(
         workspaceFile,
         getEmptyToolPermissionContext(),
@@ -297,11 +300,11 @@ describe('Moss project paths', () => {
   })
 
   test('allows a user-selected workspace only for its registered session', async () => {
-    process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
-    const customWorkspace = '/tmp/custom-moss/workspace/user-selected'
+    process.env.MOSS_CONFIG_DIR = configRoot
+    const customWorkspace = join(configRoot, 'workspace', 'user-selected')
     const workspaceFile = join(customWorkspace, 'welcome.md')
     const sessionId = asSessionId('custom-workspace-session')
-    setOriginalCwd('/tmp/unrelated-project')
+    setOriginalCwd(unrelatedProject)
     switchSession(sessionId, '/tmp/transcripts/custom-workspace-session')
     registerSessionWorkspaceDirectories(sessionId, [customWorkspace])
 
@@ -335,7 +338,7 @@ describe('Moss project paths', () => {
     expect(
       validatePath(
         workspaceFile,
-        '/tmp/unrelated-project',
+        unrelatedProject,
         permissionContext,
         'write',
       ),

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { join } from 'node:path'
 import {
   getDangerousDirectories,
   getDefaultWritePaths,
@@ -27,6 +28,6 @@ describe('sandbox runtime Moss paths', () => {
   test('uses MOSS_CONFIG_DIR for sandbox debug output', () => {
     process.env.MOSS_CONFIG_DIR = '/tmp/custom-moss'
 
-    expect(getDefaultWritePaths()).toContain('/tmp/custom-moss/debug')
+    expect(getDefaultWritePaths()).toContain(join('/tmp/custom-moss', 'debug'))
   })
 })
