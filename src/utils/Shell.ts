@@ -192,6 +192,7 @@ export type ExecOptions = {
   shouldUseSandbox?: boolean
   sandboxConfig?: Partial<SandboxRuntimeConfig>
   shouldAutoBackground?: boolean
+  startInBackground?: boolean
   /** When provided, stdout is piped (not sent to file) and this callback fires on each data chunk. */
   onStdout?: (data: string) => void
 }
@@ -390,6 +391,10 @@ export async function exec(
       undefined,
       process.platform !== 'win32',
     )
+
+    // A short child can exit during close(). Claim its output before the
+    // foreground completion path can delete it as redundant.
+    if (options?.startInBackground) shellCommand.background(taskId)
 
     // Close our copy of the fd — the child has its own dup.
     // Must happen after wrapSpawn attaches 'error' listener, since the await

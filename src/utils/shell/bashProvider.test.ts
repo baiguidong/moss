@@ -14,6 +14,37 @@ const zsh = Bun.which('zsh')
 const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
 const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
 
+test.skipIf(!bash)('a fast background command retains output during delayed descriptor close', async () => {
+  const { exec } = await import('../Shell.js')
+  const open = files.open
+  const stub = spyOn(files, 'open').mockImplementation(async (...args: Parameters<typeof open>) => {
+    const handle = await open(...args)
+    if (String(args[0]).endsWith('.output')) {
+      const close = handle.close.bind(handle)
+      handle.close = async () => {
+        await close()
+        await new Promise(resolve => setTimeout(resolve, 350))
+      }
+    }
+    return handle
+  })
+  try {
+    const shell = await exec('echo FAST_BACKGROUND', new AbortController().signal, 'bash', {
+      startInBackground: true,
+    })
+    try {
+      const result = await shell.result
+      expect(result.backgroundTaskId).toBe(shell.taskOutput.taskId)
+      expect((await readFile(shell.taskOutput.path, 'utf8')).trim()).toBe('FAST_BACKGROUND')
+    } finally {
+      shell.cleanup()
+      await rm(shell.taskOutput.path, { force: true })
+    }
+  } finally {
+    stub.mockRestore()
+  }
+})
+
 for (const method of ['mkdir', 'open'] as const) {
   test.skipIf(!bash)(`Bash reports a full disk before running the command on ${method}`, async () => {
     const { exec } = await import('../Shell.js')
