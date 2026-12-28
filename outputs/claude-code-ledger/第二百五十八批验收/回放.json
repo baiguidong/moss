@@ -1,0 +1,6078 @@
+{
+  "rea": {
+    "boundaryNew258": {
+      "evidence_id": "ev_99bdb2d1bb4fc8310d385f985a5cac452346b93bbc1a3f9fe800758a8ecbaa1a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "under",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "under",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777226,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "exact",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "over",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 62,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "tail": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "first": false,
+                "blocked": false,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zh",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zh",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zhover",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zhover",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 62,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "tail": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "first": false,
+                "blocked": false,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": 1,
+            "files": [
+              {
+                "size": 22020107,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "boundaryOld258": {
+      "evidence_id": "ev_fc5ccc86053c049f17fff10dfc27babc4b2b9189a7b19b6ea1f0f2e0220ae8b1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "under",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "under",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777226,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "exact",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "over",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777228,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zh",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zh",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zhover",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zhover",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777228,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": 1,
+            "files": [
+              {
+                "size": 22020107,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "boundaryUp258": {
+      "evidence_id": "ev_23bf4bf6619f3e1c455b3ba1bcb9af3428133ae387fff40514a4137f32a6a7c5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "under",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "under",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777226,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "exact",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "over",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 62,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "tail": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "first": false,
+                "blocked": false,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zh",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zh",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 16777227,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "zhover",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "zhover",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 62,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "tail": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+                "first": false,
+                "blocked": false,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": 1,
+            "files": [
+              {
+                "size": 22020107,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "closedOld258": {
+      "evidence_id": "ev_4aee0914202435609a2afc585a0eacdaff9e0c450a8f55581439c39af89f1738",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": 1,
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "blocked",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "closedUp258": {
+      "evidence_id": "ev_56eb43190c0c252d0be681bc3de9da073951ee20fe7d3e47b7c941eb3c07a800",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": 1,
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "blocked",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "finalHistoryNew258": {
+      "evidence_id": "ev_8adc784ed56727bf8925e6f6db77b30e70ad00bba8edbd7ec9ae9cb5684e27da",
+      "exit": 0,
+      "results": [
+        {
+          "key": "100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "650",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 651595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 651659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101737,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "from where you left off.\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851737,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "from where you left off.\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "finalPtlNew258": {
+      "evidence_id": "ev_58a0e4666dbf27b40c5b4e3c4b87e627d1fa1e20cebab542afb94ce1ec3eb596",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 1605,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 1747,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 903760,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 903902,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 4111,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 4111,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "history",
+          "events": [
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 1597,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856615,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856275,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855475,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855135,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856650,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856310,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855510,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855170,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851737,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "historyNew258": {
+      "evidence_id": "ev_5319927543e180779e1949d25c6f7e67ffe8ed8f93e94d5831a05d5b018cdbdf",
+      "exit": 0,
+      "results": [
+        {
+          "key": "100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "650",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 651595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 651659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101737,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "from where you left off.\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "historyOld258": {
+      "evidence_id": "ev_6f8a00f7f0abc882e8b73e8feab1df8dc5cc24fc7960235521e013cdc4e047cf",
+      "exit": 0,
+      "results": [
+        {
+          "key": "100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "650",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 651595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 651659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856511,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856733,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 2455,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "last task as if the break never happened.\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 106511,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 106208,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101737,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "from where you left off.\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856511,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856208,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "historyUp258": {
+      "evidence_id": "ev_74f03dd5758d476b1280b56b62af3fa90f35c1ca0a425051b26f1e0622ac1697",
+      "exit": 0,
+      "results": [
+        {
+          "key": "100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 108096,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 108160,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "ent branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "650",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 658096,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 658160,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "ent branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 858096,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 858160,
+              "tools": 4,
+              "summ": false,
+              "rejected": false,
+              "tail": "ent branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 108096,
+              "tools": 4,
+              "summ": false,
+              "rejected": true,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 108131,
+              "tools": 4,
+              "summ": false,
+              "rejected": true,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " be compacted; reduce attached files/tools or start with less context.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 858096,
+              "tools": 4,
+              "summ": false,
+              "rejected": true,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 858131,
+              "tools": 4,
+              "summ": false,
+              "rejected": true,
+              "tail": "w: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "system"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " be compacted; start with less content (smaller files or pasted text).",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "limitNew258": {
+      "evidence_id": "ev_e4c6cd180bf728947ad6bf6c8131fcdc6fd8ed94aa21a370f8b8ac3477d0b366",
+      "exit": 0,
+      "results": [
+        {
+          "key": "4",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "4",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 13631549,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "12",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "12",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 5242992,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nBLOCK258\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": false,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "30",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "30",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 7340164,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nBLOCK258\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": false,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "limitOld258": {
+      "evidence_id": "ev_ce693e06fbab30e7165a9ce18c15a688c80fb37e7acc74b08e872641329400cb",
+      "exit": 0,
+      "results": [
+        {
+          "key": "4",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "4",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 13631549,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "12",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "12",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 22020237,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "30",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "30",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 40894785,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "limitUp258": {
+      "evidence_id": "ev_3e02e151cd6289ebdfec214438a3ef330725b301d92900518cac916a92306e79",
+      "exit": 0,
+      "results": [
+        {
+          "key": "4",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "4",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 13631549,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "12",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "12",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 5242992,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nBLOCK258\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": false,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "30",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "30",
+            "first": "EACCES",
+            "files": [
+              {
+                "size": 7340164,
+                "notice": [
+                  "[output omitted: it could not be written to disk]"
+                ],
+                "head": "\n[output omitted: it could not be written to disk]\nBLOCK258\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": false,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "ptlNew258": {
+      "evidence_id": "ev_e3b51cdbdf975b5ed39332da660654959ca64852da0cc2f5a5b542effba972ba",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 1605,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 1747,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6700,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6360,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 903760,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908855,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908515,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 4111,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 4111,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "history",
+          "events": [
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 1597,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856615,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856275,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855475,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855135,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856650,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856310,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855510,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855170,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856912,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "ptlOld258": {
+      "evidence_id": "ev_c7816b2868c900018cab0d7146f22d444f8055131a9eb655902018008309e13e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 1605,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 6521,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 6218,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 1747,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6700,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6360,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 908676,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 908373,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908855,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908515,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 4111,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 4111,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "history",
+          "events": [
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 1597,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856615,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856275,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855475,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855135,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856650,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856310,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855510,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855170,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856511,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856208,
+              "tools": 1,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856733,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 2450,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856511,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 856733,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 2450,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "ptlUp258": {
+      "evidence_id": "ev_39ab0a3773eabde17b414f626958b55d7458f3b87ab8ed449cf4795d90ef35b0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 8106,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 8141,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " be compacted; reduce attached files/tools or start with less context.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 910127,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 910162,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 4116,
+              "code": 1,
+              "signal": null,
+              "done": " be compacted; start with less content (smaller files or pasted text).",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 4116,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "history",
+          "events": [
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 8098,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 858163,
+              "tools": 4,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 13766,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 14162,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 859244,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 859279,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " the request is still about 210.4k tokens, over the 200k context limit",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 858096,
+              "tools": 4,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 858131,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " be compacted; start with less content (smaller files or pasted text).",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 858096,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 858160,
+              "tools": 4,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "retryHistoryNew258": {
+      "evidence_id": "ev_93ec7a86e9b49a6386a18498fb94ff609cb92c10ab8e7a658ef2ee11d8e93fdd",
+      "exit": 0,
+      "results": [
+        {
+          "key": "100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "650",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 651595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 651659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},{\"type\":\"text\",\"text\":\"OK258\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject100",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 101595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 101737,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "from where you left off.\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT258\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 106350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "reject850",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summ": false,
+              "rejected": true,
+              "tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summ": true,
+              "rejected": true,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856350,
+              "tools": 1,
+              "summ": true,
+              "rejected": true,
+              "tail": " with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "INDER: Do NOT call any tools. Respond with plain text only — a single <summary> block. Tool calls will be rejected and you will fail the task.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summ": true,
+              "rejected": false,
+              "tail": "s, including the latest one, as material to summarize. Do not answer them or carry out their requests. Keep the original summary instructions.\"}]",
+              "roles": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": false,
+              "prev": false,
+              "len": 2391,
+              "tools": 3,
+              "summ": false,
+              "rejected": false,
+              "tail": ", do not preface with \\\"I'll continue\\\" or similar. Pick up the last task as if the break never happened.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "roles": [
+                "user"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "retryPtlNew258": {
+      "evidence_id": "ev_ce755cdb2d09c615a1e600c4d587d0c9657f31e8c681a7159345bee0d8eeebd8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 1605,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 1747,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6700,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6360,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 903760,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908855,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 908515,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 4111,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 4111,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "history",
+          "events": [
+            {
+              "phase": 0,
+              "large": false,
+              "next": false,
+              "prev": true,
+              "len": 1597,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856615,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": true,
+              "len": 856275,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855475,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 855135,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856650,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": true,
+              "len": 856310,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855510,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 2,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 855170,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856912,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 851659,
+              "tools": 3,
+              "summary": false,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "NEXTOK258",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "savedNew258": {
+      "evidence_id": "ev_f13759efa5809c4d8344715ff7b1678c296d46c2a38131e39655549969a37d24",
+      "exit": 0,
+      "results": [
+        {
+          "key": "once",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 851595,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856690,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 856912,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"Prompt is too long\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"Prompt is too long\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"This session is being continued from a previous conversation that ran o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "tiny",
+          "events": [
+            {
+              "phase": 0,
+              "large": true,
+              "next": false,
+              "prev": false,
+              "len": 1605,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 1747,
+              "tools": 3,
+              "summary": false,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6700,
+              "tools": 3,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": true,
+              "next": true,
+              "prev": false,
+              "len": 6360,
+              "tools": 1,
+              "summary": true,
+              "rejected": true
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5491,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            },
+            {
+              "phase": 1,
+              "large": false,
+              "next": true,
+              "prev": false,
+              "len": 5713,
+              "tools": 3,
+              "summary": true,
+              "rejected": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"Prompt is too long\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"Prompt is too long\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"This session is being continued from a previous conversation that ran o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "spillOld258": {
+      "evidence_id": "ev_3d8a6170ae9b1d72b17c53f0d52c262e1b1c64d52b9b832bd804d784d1d4d6f4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": [
+              "<tmp>/<id>/tasks/hook_<pid>.output"
+            ],
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "blocked",
+            "first": [],
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    },
+    "spillUp258": {
+      "evidence_id": "ev_feb88f1059fcd813a8457b900913c2e14fea7e2f89f2451e992a3a8dc43c0c0d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "normal",
+            "first": [
+              "<tmp>/<id>/tasks/hook_<pid>.output"
+            ],
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": false,
+              "received": []
+            },
+            {
+              "phase": 0,
+              "expected": 50,
+              "original": true,
+              "received": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "ANSWER",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "seen": {
+            "key": "blocked",
+            "first": [
+              "<tmp>/<id>/tasks/hook_<pid>.output"
+            ],
+            "files": [
+              {
+                "size": 9633843,
+                "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+                "first": true,
+                "blocked": true,
+                "after": true
+              }
+            ]
+          },
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "258b": [
+      {
+        "key": "over",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                348,
+                false,
+                false,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "seen": {
+          "key": "over",
+          "first": "EACCES",
+          "files": [
+            {
+              "size": 62,
+              "notice": [
+                "[output omitted: it could not be written to disk]"
+              ],
+              "head": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+              "tail": "\n[output omitted: it could not be written to disk]\nRECOVER258\n",
+              "first": false,
+              "blocked": false,
+              "after": true
+            }
+          ]
+        }
+      },
+      {
+        "key": "exact",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                348,
+                false,
+                false,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "seen": {
+          "key": "exact",
+          "first": "EACCES",
+          "files": [
+            {
+              "size": 16777227,
+              "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+              "first": true,
+              "blocked": true,
+              "after": true
+            }
+          ]
+        }
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                348,
+                false,
+                false,
+                false,
+                false
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "seen": {
+          "key": "normal",
+          "first": 1,
+          "files": [
+            {
+              "size": 22020107,
+              "head": "FIRST258\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "tail": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nRECOVER258\n",
+              "first": true,
+              "blocked": true,
+              "after": true
+            }
+          ]
+        }
+      }
+    ],
+    "258e": [
+      {
+        "key": "850",
+        "events": [
+          {
+            "phase": 0,
+            "large": true,
+            "len": 851570,
+            "next": false,
+            "summary": false
+          },
+          {
+            "phase": 1,
+            "large": true,
+            "len": 851636,
+            "next": true,
+            "summary": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "sid": "<id>"
+      },
+      {
+        "key": "spill",
+        "events": [
+          {
+            "phase": 0,
+            "large": false,
+            "len": 2061,
+            "next": false,
+            "summary": false
+          },
+          {
+            "phase": 1,
+            "large": false,
+            "len": 2127,
+            "next": true,
+            "summary": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "phase": 0,
+            "full": true,
+            "len": 850202
+          },
+          {
+            "phase": 1,
+            "full": true,
+            "len": 850202
+          }
+        ],
+        "sid": "<id>"
+      },
+      {
+        "key": "100",
+        "events": [
+          {
+            "phase": 0,
+            "large": true,
+            "len": 101570,
+            "next": false,
+            "summary": false
+          },
+          {
+            "phase": 1,
+            "large": true,
+            "len": 101636,
+            "next": true,
+            "summary": false
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "sid": "<id>"
+      }
+    ]
+  }
+}
