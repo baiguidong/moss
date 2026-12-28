@@ -1,0 +1,2014 @@
+{
+  "rea": {
+    "envOld310": {
+      "evidence_id": "ev_b6c097e89722b85a2c7ee1a39ad461306ca20b3e0ee93ca9b34cb3f4d7083199",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        }
+      ]
+    },
+    "envUp310": {
+      "evidence_id": "ev_12af87ab4484c7edbe6811e0dc57714098afd294330145049e985184103d03e0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 Ran 1 shell command "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 Ran 1 shell command "
+        }
+      ]
+    },
+    "insideFinal310": {
+      "evidence_id": "ev_25f5c78876442ea8eb2e6cb932312204b01bfa8ff4ecdf6f69bd0ea4a61ce7af",
+      "exit": 0,
+      "results": [
+        {
+          "key": "switch",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 7,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 8,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 9,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Bash(echo\"VAR310=$CASE310\") VAR310=startup310 "
+        }
+      ]
+    },
+    "insideNew310": {
+      "evidence_id": "ev_e42333f0d237f60cca7c736a6f26b488ba4b8f0c00bc3de74c0b1d6fa0ce14d6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "switch",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 7,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 8,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 9,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Bash(echo\"VAR310=$CASE310\") VAR310=startup310 "
+        }
+      ]
+    },
+    "insideUp310": {
+      "evidence_id": "ev_9412182c010aaa2ab2dfad41a55dd9e69a923716a5f5b56f22c41e624e5da863",
+      "exit": 0,
+      "results": [
+        {
+          "key": "switch",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "START221 Ran 1 shell command "
+        }
+      ]
+    },
+    "stageNew310": {
+      "evidence_id": "ev_2350312bff05d34d6430bae13d9b4f9c8f0d5416b9410563609a8e960b8ddb88",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 Bash(echo\"VAR310=$CASE310\") VAR310=clear310 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 Bash(echo\"VAR310=$CASE310\") VAR310=clear310 "
+        }
+      ]
+    },
+    "stageOld310": {
+      "evidence_id": "ev_94e330c2efe8b48fcb60df5052ef5ff921c2e06fffc9b8f114a0b4822860d647",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "other",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 Bash(echo\"VAR310=$CASE310\") VAR310=clear310 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 5,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 6,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "DONE221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310="
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "other",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 Bash(echo\"VAR310=$CASE310\") VAR310=clear310 "
+        }
+      ]
+    },
+    "stageUp310": {
+      "evidence_id": "ev_d98ae0e1c3760336b6fb5e7eb382827699f08cac2db18a22ede6cf95bc47f39f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ],
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 Ran 1 shell command "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=startup310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 3,
+              "errors": [],
+              "value": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 4,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [
+                false
+              ],
+              "value": [
+                "VAR310=clear310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [
+                false,
+                false
+              ],
+              "value": [
+                "VAR310=resume310"
+              ],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "clear310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "loc": [
+                [
+                  "start",
+                  "session-env",
+                  [
+                    "startup310"
+                  ]
+                ],
+                [
+                  "cleared",
+                  "session-env",
+                  [
+                    "resume310"
+                  ]
+                ]
+              ],
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 Ran 1 shell command "
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
