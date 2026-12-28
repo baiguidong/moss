@@ -118,6 +118,14 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
       for (const [key, value] of getSessionEnvVars()) {
         env[key] = value
       }
+      // Python otherwise uses the Windows ANSI code page for redirected output.
+      if (
+        process.platform === 'win32' &&
+        process.env.PYTHONIOENCODING === undefined &&
+        !Object.keys(env).some(key => key.toUpperCase() === 'PYTHONIOENCODING')
+      ) {
+        env.PYTHONIOENCODING = 'utf-8:surrogateescape'
+      }
       if (currentSandboxTmpDir) {
         // PowerShell on Linux/macOS honors TMPDIR for [System.IO.Path]::GetTempPath()
         env.TMPDIR = currentSandboxTmpDir

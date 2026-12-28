@@ -2,7 +2,33 @@ import { expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { rmSync } from 'node:fs'
+import { deleteSessionEnvVar, getSessionEnvVars, setSessionEnvVar } from '../sessionEnvVars.js'
 import { buildPowerShellArgs, createPowerShellProvider } from './powershellProvider.js'
+
+test.skipIf(process.platform !== 'win32')('PowerShell provides a default Python pipe encoding only when unset', async () => {
+  const key = 'PYTHONIOENCODING'
+  const inherited = process.env[key]
+  const session = getSessionEnvVars().get(key)
+  const provider = createPowerShellProvider('powershell.exe')
+  const overrides = () => provider.getEnvironmentOverrides('python example.py')
+  try {
+    delete process.env[key]
+    deleteSessionEnvVar(key)
+    expect((await overrides())[key]).toBe('utf-8:surrogateescape')
+    expect(process.env[key]).toBeUndefined()
+    process.env[key] = 'utf-8:replace'
+    expect((await overrides())[key]).toBeUndefined()
+    setSessionEnvVar(key, 'ascii')
+    expect((await overrides())[key]).toBe('ascii')
+    delete process.env[key]
+    expect((await overrides())[key]).toBe('ascii')
+  } finally {
+    if (inherited === undefined) delete process.env[key]
+    else process.env[key] = inherited
+    if (session === undefined) deleteSessionEnvVar(key)
+    else setSessionEnvVar(key, session)
+  }
+})
 
 test('pwsh and hooks preserve the original command', async () => {
   const command = 'Write-Output ok'
