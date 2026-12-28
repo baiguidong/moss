@@ -1,0 +1,1457 @@
+{
+  "rea": {
+    "schemaFinal315": {
+      "evidence_id": "ev_85f59436572ba7ac0e3ea2f698eb9a61da0e5a8a58dfeb5c6a5d5cca9d157054",
+      "exit": 0,
+      "results": [
+        {
+          "key": "index",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "invalid",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "builtin",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "schemaNew315": {
+      "evidence_id": "ev_a0e99545ba6db4f8a2a5921890b0d513ac03d7ec4d2e441c1f0a1636ef316757",
+      "exit": 0,
+      "results": [
+        {
+          "key": "index",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "invalid",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "builtin",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "schemaOld315": {
+      "evidence_id": "ev_ead8f1d9ab2a32243d5ba1daeebd66cfff7fe945882df608b0e8c34c1e935aab",
+      "exit": 0,
+      "results": [
+        {
+          "key": "index",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "I Error: 400 tools.34.input_schema: Input should be a valid dictionary",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.34.input_schema: Input should be a vali",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "invalid",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "hema: JSON schema is invalid. It must match JSON Schema draft 2020-12.",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.34.input_schema: JSON schema is invalid",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 tools.34.input_schema: invalid schema",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.34.input_schema: invalid schema",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "I Error: 400 tools.34.input_schema.properties.query.type: Invalid type",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.34.input_schema.properties.query.type: ",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "builtin",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 34,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "schemaUp315": {
+      "evidence_id": "ev_09ea0eba07070e92835f8d9c056646bbbb47809f3ca9d1402a412cfa8bfa969a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "index",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "invalid",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "nested",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object"
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "builtin",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "idx": 22,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "lengths": [
+                21,
+                23
+              ],
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "API Error: 400 tools.0.input_schema: invalid schema",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "315": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "idx": 31,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            },
+            "has": true,
+            "result": []
+          },
+          {
+            "idx": 31,
+            "schema": {
+              "type": "object"
+            },
+            "has": true,
+            "result": []
+          },
+          {
+            "idx": 31,
+            "schema": {
+              "type": "object"
+            },
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
