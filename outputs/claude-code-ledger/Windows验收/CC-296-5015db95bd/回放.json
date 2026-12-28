@@ -1,0 +1,76 @@
+{
+  "id": "CC-296-5015db95bd",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "9c773152",
+    "278a15bb"
+  ],
+  "cases": [
+    {
+      "name": "env365plain",
+      "evidence_id": "ev_76ad33ce4aa650c68abeefce6b2e87beffe3e43a7b28f471c317b64a6b00d40b",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "scriptSideEffect": false,
+      "officialAndPatched": {
+        "TEST365": "plain",
+        "QUOTED365": "two words",
+        "SINGLE365": "literal value",
+        "LAST365": "two"
+      },
+      "before": {}
+    },
+    {
+      "name": "env365mixed",
+      "evidence_id": "ev_0aeafd875c1c1153864e1900531cdee976e9c08489bad927bd2f6bd4cbcd54f0",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "scriptSideEffect": false,
+      "officialAndPatched": {},
+      "before": {}
+    },
+    {
+      "name": "env365comment",
+      "evidence_id": "ev_45dab97f02bb8bd47c8fb21b25e0eec439aa85767aee495aba2d9c19a785884e",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "scriptSideEffect": false,
+      "officialAndPatched": {
+        "TEST365": "value",
+        "LAST365": "user=test"
+      },
+      "before": {}
+    },
+    {
+      "name": "env365expansion",
+      "evidence_id": "ev_438e8c06da7fc0e255c4e86014dd28651dd44d2771df6d47890bbcb44cf3b798",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "hookRan": true,
+      "scriptSideEffect": false,
+      "officialAndPatched": {},
+      "before": {}
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "ready": true,
+    "result": "plain/two words/two"
+  }
+}
