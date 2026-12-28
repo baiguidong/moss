@@ -4356,7 +4356,7 @@ export function filterWhitespaceOnlyAssistantMessages(
  * For non-final assistant messages with empty content, we insert a placeholder.
  * The final assistant message is left as-is since it's allowed to be empty (for prefill).
  *
- * Note: Whitespace-only text content is handled separately by filterWhitespaceOnlyAssistantMessages.
+ * filterWhitespaceOnlyAssistantMessages handles whole messages before this pass.
  */
 function ensureNonEmptyAssistantContent(
   messages: (UserMessage | AssistantMessage)[],
@@ -4365,6 +4365,8 @@ function ensureNonEmptyAssistantContent(
     return messages
   }
 
+  const isBlankText = (block: BetaContentBlock) =>
+    block.type === 'text' && typeof block.text === 'string' && !block.text.trim()
   let hasChanges = false
   const result = messages.map((message, index) => {
     // Skip non-assistant messages
@@ -4373,11 +4375,10 @@ function ensureNonEmptyAssistantContent(
     }
 
     // Mixed responses can survive the whole-message whitespace filter.
-    // Strip only zero-length text, preserving spacing and signed blocks.
+    // Drop blank blocks without trimming actual text or changing signed blocks.
     const content = message.message.content
-    if (Array.isArray(content) && content.length > 1 &&
-        content.some(block => block.type === 'text' && block.text === '')) {
-      const kept = content.filter(block => block.type !== 'text' || block.text !== '')
+    if (Array.isArray(content) && content.length > 1 && content.some(isBlankText)) {
+      const kept = content.filter(block => !isBlankText(block))
       if (kept.length > 0) {
         hasChanges = true
         return { ...message, message: { ...message.message, content: kept } }

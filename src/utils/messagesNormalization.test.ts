@@ -184,15 +184,33 @@ test('empty text cannot turn an orphaned thinking block into a standalone reply'
   expect(prior.message.content).toEqual([empty, thinking])
 })
 
-test('remove only empty text beside valid assistant blocks without rewriting history', () => {
+test('remove blank text beside valid assistant blocks without rewriting history', () => {
   const text = (text: string) => ({ type: 'text', text, citations: null })
   const thinking = { type: 'thinking', thinking: 'reason', signature: 'sig' }
   const content = [text(''), thinking, text(' '), text(''), text('answer'), call('one'), text('')]
   const input = assistant(content, 'response')
   const normalized = normalizeMessagesForAPI([input, result('one')])
-  expect(normalized[0]!.message.content).toEqual([thinking, text(' '), text('answer'), call('one')])
+  expect(normalized[0]!.message.content).toEqual([thinking, text('answer'), call('one')])
   expect(input.message.content).toHaveLength(7)
   expect(normalizeMessagesForAPI(normalized)).toEqual(normalized)
+})
+
+test('strip whitespace-only blocks across streamed fragments but keep signed thinking and padded text', () => {
+  const thinking = { type: 'thinking', thinking: 'reason', signature: 'sig' }
+  const blank = { type: 'text', text: '\n \t' }
+  const padded = { type: 'text', text: '  answer  \n' }
+  const literal = { type: 'text', text: '[Empty text removed]' }
+  const next = createUserMessage({ content: 'next' })
+  const fragments = [thinking, blank, padded, blank, literal, blank].map(block =>
+    assistant([block], 'split'),
+  )
+  const original = structuredClone(fragments)
+  const wire = normalizeMessagesForAPI([...fragments, next])
+  expect(wire[0]!.message.content).toEqual([thinking, padded, literal])
+  expect(wire[1]).toEqual(next)
+  expect(normalizeMessagesForAPI(wire)).toEqual(wire)
+  expect(fragments).toEqual(original)
+  expect(normalizeMessagesForAPI([assistant([blank, thinking], 'lone'), next])).toEqual([next])
 })
 
 test('send error images with a failure notice without changing the transcript', () => {
