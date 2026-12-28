@@ -1,0 +1,90 @@
+diff --git a/dist/cjs/client/stdio.js b/dist/cjs/client/stdio.js
+--- a/dist/cjs/client/stdio.js
++++ b/dist/cjs/client/stdio.js
+@@ -95,8 +95,39 @@
+                 this.onerror?.(error);
+             });
++            // Bound each JSON-RPC line (including LF) before buffering it. Grow
++            // geometrically so a fragmented line does not cause quadratic copying.
++            const maxLine = 16 * 1024 * 1024;
++            let pending;
++            let used = 0;
+             this._process.stdout?.on('data', chunk => {
+-                this._readBuffer.append(chunk);
+-                this.processReadBuffer();
++                for (let start = 0; start < chunk.length;) {
++                    const lf = chunk.indexOf(10, start);
++                    const end = lf === -1 ? chunk.length : lf + 1;
++                    const size = used + end - start;
++                    if (size > maxLine) {
++                        pending = undefined;
++                        this._process?.stdout?.destroy();
++                        void this.close();
++                        this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
++                        return;
++                    }
++                    if (pending || lf === -1) {
++                        if (!pending || pending.length < size) {
++                            const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
++                            pending?.copy(next, 0, 0, used);
++                            pending = next;
++                        }
++                        chunk.copy(pending, used, start, end);
++                        used = size;
++                        if (lf === -1) return;
++                    }
++                    this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
++                    pending = undefined;
++                    used = 0;
++                    this.processReadBuffer();
++                    this._readBuffer.clear();
++                    start = end;
++                }
+             });
+             this._process.stdout?.on('error', error => {
+                 this.onerror?.(error);
+diff --git a/dist/esm/client/stdio.js b/dist/esm/client/stdio.js
+--- a/dist/esm/client/stdio.js
++++ b/dist/esm/client/stdio.js
+@@ -88,8 +88,39 @@
+                 this.onerror?.(error);
+             });
++            // Bound each JSON-RPC line (including LF) before buffering it. Grow
++            // geometrically so a fragmented line does not cause quadratic copying.
++            const maxLine = 16 * 1024 * 1024;
++            let pending;
++            let used = 0;
+             this._process.stdout?.on('data', chunk => {
+-                this._readBuffer.append(chunk);
+-                this.processReadBuffer();
++                for (let start = 0; start < chunk.length;) {
++                    const lf = chunk.indexOf(10, start);
++                    const end = lf === -1 ? chunk.length : lf + 1;
++                    const size = used + end - start;
++                    if (size > maxLine) {
++                        pending = undefined;
++                        this._process?.stdout?.destroy();
++                        void this.close();
++                        this.onerror?.(new Error('MCP stdout line exceeded 16 MiB'));
++                        return;
++                    }
++                    if (pending || lf === -1) {
++                        if (!pending || pending.length < size) {
++                            const next = Buffer.allocUnsafe(Math.min(maxLine, Math.max(size, used * 2, 4096)));
++                            pending?.copy(next, 0, 0, used);
++                            pending = next;
++                        }
++                        chunk.copy(pending, used, start, end);
++                        used = size;
++                        if (lf === -1) return;
++                    }
++                    this._readBuffer.append(pending ? pending.subarray(0, used) : chunk.subarray(start, end));
++                    pending = undefined;
++                    used = 0;
++                    this.processReadBuffer();
++                    this._readBuffer.clear();
++                    start = end;
++                }
+             });
+             this._process.stdout?.on('error', error => {
+                 this.onerror?.(error);
