@@ -10,7 +10,7 @@ import {
   enhanceSystemPromptWithEnvDetails,
 } from '../../constants/prompts.js'
 import type { QuerySource } from '../../constants/querySource.js'
-import { getSystemContext, getUserContext } from '../../context.js'
+import { getAgentSystemContext, getUserContext } from '../../context.js'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
 import { query } from '../../query.js'
 import { cleanupAgentTracking } from '../../services/api/promptCacheBreakDetection.js'
@@ -395,9 +395,9 @@ export async function* runAgent({
       ? cloneFileStateCache(toolUseContext.readFileState)
       : createFileStateCacheWithSizeLimit(READ_FILE_STATE_CACHE_SIZE)
 
-  const [baseUserContext, baseSystemContext] = await Promise.all([
+  const [baseUserContext, resolvedSystemContext] = await Promise.all([
     override?.userContext ?? getUserContext(),
-    override?.systemContext ?? getSystemContext(),
+    getAgentSystemContext(agentDefinition.agentType, override?.systemContext),
   ])
 
   // Read-only agents (Explore, Plan) don't act on commit/PR/lint rules from
@@ -411,18 +411,6 @@ export async function* runAgent({
   const resolvedUserContext = shouldOmitMossMd
     ? userContextNoMossMd
     : baseUserContext
-
-  // Explore/Plan are read-only search agents — the parent-session-start
-  // gitStatus (up to 40KB, explicitly labeled stale) is dead weight. If they
-  // need git info they run `git status` themselves and get fresh data.
-  // Saves ~1-3 Gtok/week fleet-wide.
-  const { gitStatus: _omittedGitStatus, ...systemContextNoGit } =
-    baseSystemContext
-  const resolvedSystemContext =
-    agentDefinition.agentType === 'Explore' ||
-    agentDefinition.agentType === 'Plan'
-      ? systemContextNoGit
-      : baseSystemContext
 
   // For async agents, also set shouldAvoidPermissionPrompts since they can't show UI.
   const agentPermissionMode = agentDefinition.permissionMode

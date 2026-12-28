@@ -4,8 +4,28 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { getGitStatus } from './context.js'
+import { getAgentSystemContext, getGitStatus, getSystemContext } from './context.js'
 import { runWithCwdOverride } from './utils/cwd.js'
+
+test('read-only agents skip Git context without dropping other overrides', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'moss-agent-status-'))
+  const override = { gitStatus: 'snapshot', project: 'example' }
+  try {
+    await runWithCwdOverride(cwd, async () => {
+      for (const type of ['Explore', 'Plan']) {
+        assert.deepEqual(await getAgentSystemContext(type), {})
+        assert.deepEqual(await getAgentSystemContext(type, override), { project: 'example' })
+      }
+      assert.equal(getSystemContext.cache.has(cwd), false)
+      assert.equal(await getAgentSystemContext('general-purpose', override), override)
+      getSystemContext.cache.set(cwd, Promise.resolve(override))
+      assert.deepEqual(await getAgentSystemContext('general-purpose'), override)
+    })
+  } finally {
+    getSystemContext.cache.delete(cwd)
+    await rm(cwd, { recursive: true, force: true })
+  }
+})
 
 test('omit failed git snapshots instead of reporting a clean working tree', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'moss-startup-status-'))

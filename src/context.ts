@@ -147,6 +147,19 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
   // directories and must not share each other's git status.
 }, () => getCwd())
 
+export async function getAgentSystemContext(
+  agentType: string,
+  override?: Record<string, string>,
+): Promise<Record<string, string>> {
+  // The only default system context is a Git snapshot. Read-only agents
+  // discard it, so they should never wait for it to finish loading.
+  if (agentType === 'Explore' || agentType === 'Plan') {
+    const { gitStatus: _omitted, ...rest } = override ?? {}
+    return rest
+  }
+  return override ?? getSystemContext()
+}
+
 /**
  * This context is prepended to each conversation, and cached for the duration of the conversation.
  */
