@@ -962,6 +962,11 @@ export class QueryEngine {
     }
     this.sideQuestionContext = { systemPrompt, userContext, systemContext,
       toolUseContext: processUserInputContext, forkContextMessages: [] }
+    // Fallback replies have no message_stop. Count the response once, even
+    // when normalization emits a separate SDK message for each content block.
+    const onNonStreamingUsage = (usage: NonNullableUsage) => {
+      this.totalUsage = accumulateUsage(this.totalUsage, usage)
+    }
     // Use the same streaming client and transcript lifecycle for text conversations.
     // A single sampling request does not need the agent tool/hook loop.
     const response = plainConversation ? queryModelWithStreaming({
@@ -969,12 +974,14 @@ export class QueryEngine {
       signal: this.abortController.signal,
       options: {
         plainConversation: true, model: mainLoopModel, querySource: 'sdk',
+        onNonStreamingUsage,
         getToolPermissionContext: async () => getAppState().toolPermissionContext,
         isNonInteractiveSession: true, agents: [], mcpTools: [], hasAppendSystemPrompt: false,
         effortValue: getAppState().effortValue,
       },
     }) : query({
       onModelWait: options?.onModelWait,
+      onNonStreamingUsage,
       // Recovery prompts stay out of the transcript, so the user-message
       // counter below cannot see these additional model turns.
       onMissingToolRetry: () => { turnCount++ },

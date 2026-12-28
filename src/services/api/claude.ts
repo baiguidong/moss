@@ -703,6 +703,7 @@ export type Options = {
   maxOutputTokensOverride?: number
   fallbackModel?: string
   onStreamingFallback?: () => void
+  onNonStreamingUsage?: (usage: NonNullableUsage) => void
   onIncompleteStream?: (reason: 'truncated' | 'malformed') => void
   streamRecoveryExhausted?: boolean
   querySource: QuerySource
@@ -2977,6 +2978,7 @@ async function* queryModelAttempt(
     if (fallbackMessage) {
       const fallbackUsage = fallbackMessage.message.usage
       usage = updateUsage(EMPTY_USAGE, fallbackUsage)
+      options.onNonStreamingUsage?.(usage)
       stopReason = fallbackMessage.message.stop_reason
       const fallbackCost = calculateUSDCost(resolvedModel, fallbackUsage)
       costUSD += addToTotalSessionCost(

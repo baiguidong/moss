@@ -105,6 +105,7 @@ import { onlyGoalTools, stopHookBlockLimit } from './query/stopHookLimit.js'
 import { hookWakeState } from './query/hookWake.js'
 import { buildQueryConfig } from './query/config.js'
 import { productionDeps, type QueryDeps } from './query/deps.js'
+import type { NonNullableUsage } from './services/api/logging.js'
 import type { Terminal, Continue } from './query/transitions.js'
 import { feature } from 'bun:bundle'
 import {
@@ -205,6 +206,7 @@ function isWithheldMaxOutputTokens(
 
 export type QueryParams = {
   onModelWait?: (waiting: boolean) => void
+  onNonStreamingUsage?: (usage: NonNullableUsage) => void
   onMissingToolRetry?: () => void
   messages: Message[]
   systemPrompt: SystemPrompt
@@ -675,6 +677,7 @@ async function* queryLoop(
               onStreamingFallback: () => {
                 streamingFallbackOccured = true
               },
+              onNonStreamingUsage: params.onNonStreamingUsage,
               querySource,
               agents: toolUseContext.options.agentDefinitions.activeAgents,
               allowedAgentTypes:

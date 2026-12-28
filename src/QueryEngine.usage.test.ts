@@ -268,6 +268,44 @@ test('replay acknowledges a client prompt even when pasted text contains command
 })
 
 describe('SDK final usage end-to-end', () => {
+  for (const status of [204, 404]) {
+    test(`counts a multi-block non-streaming fallback once after HTTP ${status}`, async () => {
+      let requests = 0
+      fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+        const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+        if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+        if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+        if (++requests === 1) return new Response(null, { status })
+        if (requests === 2) return Response.json({
+          id: 'fallback', type: 'message', role: 'assistant', model: 'gpt-6-sol',
+          content: [{ type: 'text', text: 'first' }, { type: 'text', text: 'second' }],
+          stop_reason: 'end_turn', stop_sequence: null,
+          usage: { input_tokens: 82, output_tokens: 12, cache_creation_input_tokens: 69, cache_read_input_tokens: 600 },
+        })
+        return toolResponseStream(requests, true)
+      })
+      await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+        const store = createStore(getDefaultAppState())
+        const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+          canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+          getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+          userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt',
+          thinkingConfig: { type: 'disabled' }, plainConversation: status === 404, includePartialMessages: status === 204 })
+        for (const turn of [0, 1]) {
+          let result
+          for await (const event of engine.submitMessage('turn ' + turn)) {
+            if (event.type === 'result') result = event
+          }
+          expect(requests).toBe(2 + turn)
+          expect(result).toMatchObject({ subtype: 'success', usage: {
+            input_tokens: 82 + 12 * turn, output_tokens: 12 + 5 * turn,
+            cache_creation_input_tokens: 69, cache_read_input_tokens: 600,
+          } })
+        }
+      })
+    })
+  }
+
   test('each schema turn ends on its own validated result without another request', async () => {
     const { createSyntheticOutputTool } = await import('./tools/SyntheticOutputTool/SyntheticOutputTool.js')
     const jsonSchema = { type: 'object', properties: { value: { type: 'string' } }, required: ['value'] }
