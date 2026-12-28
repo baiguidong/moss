@@ -1,0 +1,626 @@
+{
+  "switch408Up": {
+    "evidence": "ev_d4cbf532be6ec89a360340404e31f71cd5a9a1d666c3735200b524d49cd63665",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "switch",
+        "calls": 1,
+        "control": "success",
+        "requests": [
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-haiku-5-5",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "retry",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-5-5",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "switch408Old": {
+    "evidence": "ev_cc4aa255a6d5533e328e9a17f22d04173a8b3e0d8291d0167d88fb88b445869b",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "switch",
+        "calls": 1,
+        "control": "success",
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "retry",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "switch408New": {
+    "evidence": "ev_4c5a78934b6ba6be4b9300fe217ecdff44934e5ba7453d4ae9e7b25e97752e61",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "switch",
+        "calls": 1,
+        "control": "success",
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-haiku-4-5-20251001",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "key": "retry",
+        "calls": 1,
+        "requests": [
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            0,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            1,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            2,
+            "claude-sonnet-4-6",
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "diskMarkers": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

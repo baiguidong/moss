@@ -1,0 +1,414 @@
+{
+  "usage410cUp": {
+    "evidence": "ev_b3f393eebdff6ba2fe317c11075aa7b6644b8a7b92483ebacd595e9b86661774",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "switch",
+        "events": [
+          {
+            "model": "claude-haiku-5-5",
+            "at": 1300
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "at": 1187
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1326
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 2695
+          }
+        ],
+        "count": 16,
+        "start": 1181,
+        "firstRelease": 1684,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "user",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "at": 101
+          }
+        ],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "at": 106
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 1595
+          }
+        ],
+        "count": 16,
+        "start": 83,
+        "firstRelease": 585,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "interrupt",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "at": 98
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 105
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 108
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 1613
+          }
+        ],
+        "count": 16,
+        "start": 103,
+        "firstRelease": 604,
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "eof",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 1596
+          }
+        ],
+        "count": 16,
+        "start": 83,
+        "firstRelease": 585,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twice",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 1593
+          },
+          {
+            "name": "second",
+            "status": "success",
+            "model": "claude-sonnet-5-5",
+            "at": 3106
+          }
+        ],
+        "count": 32,
+        "start": 82,
+        "firstRelease": 583,
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "usage410cOld": {
+    "evidence": "ev_9f5b0edc2b9e657559646f2b6d84b8fc374d44a886957018d7ab33d7255581de",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "switch",
+        "events": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "at": 1600
+          }
+        ],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1560
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1560
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1606
+          }
+        ],
+        "count": 17,
+        "start": 524,
+        "firstRelease": 1025,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "user",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "at": 1590
+          }
+        ],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1551
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1596
+          }
+        ],
+        "count": 17,
+        "start": 516,
+        "firstRelease": 1017,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "interrupt",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "at": 536
+          }
+        ],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1575
+          },
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 1598
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1600
+          }
+        ],
+        "count": 17,
+        "start": 551,
+        "firstRelease": 1053,
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "eof",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1537
+          }
+        ],
+        "count": 17,
+        "start": 502,
+        "firstRelease": 1003,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twice",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1549
+          },
+          {
+            "name": "second",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 2066
+          }
+        ],
+        "count": 30,
+        "start": 517,
+        "firstRelease": 1019,
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "usage410cNew": {
+    "evidence": "ev_1f8c51058868f1026ecc128457bbdd1ae81923ac881126bbb42ba035637e8d01",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "switch",
+        "events": [
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "at": 587
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 539
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 593
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1564
+          }
+        ],
+        "count": 17,
+        "start": 534,
+        "firstRelease": 1037,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "user",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "at": 560
+          }
+        ],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "at": 566
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1540
+          }
+        ],
+        "count": 17,
+        "start": 509,
+        "firstRelease": 1011,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "interrupt",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "at": 539
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 579
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 582
+          },
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1586
+          }
+        ],
+        "count": 17,
+        "start": 555,
+        "firstRelease": 1057,
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "eof",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1542
+          }
+        ],
+        "count": 17,
+        "start": 511,
+        "firstRelease": 1011,
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twice",
+        "events": [],
+        "cli": [
+          {
+            "name": "usage",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 1539
+          },
+          {
+            "name": "second",
+            "status": "success",
+            "model": "claude-sonnet-4-6",
+            "at": 2057
+          }
+        ],
+        "count": 30,
+        "start": 506,
+        "firstRelease": 1007,
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}

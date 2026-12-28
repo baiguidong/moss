@@ -1,0 +1,407 @@
+{
+  "slow409Up": {
+    "evidence": "ev_030503da25d613a5967861e3b6240af6e169395c39275323c35180a4535306cf",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkslowgood",
+        "control": [
+          "success"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1383
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 7115
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslowlimitgood",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 90
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 15112
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkonce",
+        "control": [
+          "success"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 93
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 667
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 682
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkalways",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 82
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 609
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1785
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1804
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdk404",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 85
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 108
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslow",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 84
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 5703
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "slow409Old": {
+    "evidence": "ev_5452ca54a00ac25e98490d4f02cc4c40a9989defbb1496817f6f1566ed507f9f",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkslowgood",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 549
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 3082
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslowlimitgood",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 514
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 3048
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkonce",
+        "control": [
+          "success"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 533
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1040
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1079
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkalways",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 522
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1031
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 2036
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2070
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdk404",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 529
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 571
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslow",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 508
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 3040
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "slow409New": {
+    "evidence": "ev_9d0374fb31d113244339c9bf7c9ff57b82bd1b99c4116206cff5c2402641dbae",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkslowgood",
+        "control": [
+          "success"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 567
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 6212
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslowlimitgood",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 511
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 15548
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkonce",
+        "control": [
+          "success"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 503
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1011
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1048
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkalways",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 501
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1009
+          },
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 2014
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2050
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdk404",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 501
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 544
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkslow",
+        "control": [
+          "error"
+        ],
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 502
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 6142
+          }
+        ],
+        "code": 0
+      }
+    ]
+  }
+}
