@@ -1,0 +1,862 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_fd539ff498abf18f17a489f1410dadd2fa2f1ea6c7ee2e525f385acb02880ac0",
+      "cases": [
+        {
+          "key": "haiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcehaiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcesonnet",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-5-20250929"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceopus",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-5-5"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-opus-5-5"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcemodern",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcealias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "gateway-alias"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_90dbb43ccc1c2eaecab487cd32dceadeba88b80613bfffa25a324ee979f51b25",
+      "cases": [
+        {
+          "key": "haiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcehaiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcesonnet",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-5-20250929"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceopus",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcemodern",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcealias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "gateway-alias"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_9ab27e71e45a077a5365f4c46a2867fb937dd5dbc909584ea3983a69d4302d26",
+      "cases": [
+        {
+          "key": "haiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcehaiku",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcesonnet",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-5-20250929"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceopus",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcemodern",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcealias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "gateway-alias"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Up",
+      "evidence_id": "ev_9a24fd282b82d7ccbc217086fd20b468d5b2c2a6d210d6c764696a90d2c2490c",
+      "cases": [
+        {
+          "key": "forcehaikualias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "custom-haiku-route"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force45",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-4-5-20251101"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceold",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-20250514"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcecustom",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "vendor/claude-haiku-4-5"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcenew",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-7"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force3",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-3-5-sonnet-20241022"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_e57cfc0eb244935394dd169aaf58ddbe8cb37061ebfb549647f4750c75db2ca4",
+      "cases": [
+        {
+          "key": "forcehaikualias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "custom-haiku-route"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force45",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-4-5-20251101"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceold",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-20250514"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcecustom",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "vendor/claude-haiku-4-5"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcenew",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-7"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force3",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-3-5-sonnet-20241022"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_5f14c114af8c6d44fdb55a854c97d82e6f2e57ab353243b70ed9f70980c425f0",
+      "cases": [
+        {
+          "key": "forcehaikualias",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "custom-haiku-route"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force45",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-opus-4-5-20251101"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceold",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-20250514"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcecustom",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "vendor/claude-haiku-4-5"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcenew",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-7"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "force3",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-3-5-sonnet-20241022"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "haiku",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "model": "claude-haiku-4-5-20251001",
+        "tag": "keep359",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "model": "claude-haiku-4-5-20251001",
+        "tag": "keep359",
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": []
+  }
+}
