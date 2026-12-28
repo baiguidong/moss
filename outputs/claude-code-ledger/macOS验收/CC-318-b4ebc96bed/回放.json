@@ -1,0 +1,1126 @@
+{
+  "queue411Up": {
+    "evidence": "ev_3bef1fb2d594eaed54b4639aeabf71d67c9156efaedfb34af5197215befa262b",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkstop",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 1664
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 1626
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 2525
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 2653
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "plainstop",
+        "events": [],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 78
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 98
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "sdkcancel",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 77
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 75
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 930
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plaincancel",
+        "events": [],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": false,
+            "at": 77
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkrewind",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 78
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 949
+          }
+        ],
+        "cli": [
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 76
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 931
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1346
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plainrewind",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 96
+          }
+        ],
+        "cli": [
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 76
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 482
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkfork",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 78
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 945
+          }
+        ],
+        "cli": [
+          {
+            "name": "fork",
+            "status": "error",
+            "err": "Unsupported control request subtype: fork_session",
+            "at": 77
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 932
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1331
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkok",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 88
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 957
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 942
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1343
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "queue411Old": {
+    "evidence": "ev_1747d71ffab73bdea58d2b17aee733536a0722a62047281fbbf59d4cc6733370",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkstop",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 545
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1403
+          },
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 1406
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1437
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "plainstop",
+        "events": [],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 477
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 510
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "sdkcancel",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 506
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1398
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1362
+          },
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": false,
+            "at": 1365
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1786
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plaincancel",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 540
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": false,
+            "at": 477
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 929
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkrewind",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 502
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1396
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1359
+          },
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 1362
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1785
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plainrewind",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 539
+          }
+        ],
+        "cli": [
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 476
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 928
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkfork",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 501
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1394
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1357
+          },
+          {
+            "name": "fork",
+            "status": "error",
+            "err": "Unsupported control request subtype: fork_session",
+            "at": 1360
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1783
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkok",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 504
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1394
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1361
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1783
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "queue411New": {
+    "evidence": "ev_972b334b17d68b4721f6d15f6c29262bb01735986f0210bd7eee6e49a72570be",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "sdkstop",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 531
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 527
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1390
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1421
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "plainstop",
+        "events": [],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 477
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 509
+          }
+        ],
+        "code": 1,
+        "signal": null
+      },
+      {
+        "key": "sdkcancel",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 503
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 500
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1359
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plaincancel",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 559
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": false,
+            "at": 493
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 949
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkrewind",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 502
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1394
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1359
+          },
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 1361
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1783
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plainrewind",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 536
+          }
+        ],
+        "cli": [
+          {
+            "name": "rewind",
+            "status": "success",
+            "can": false,
+            "at": 472
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 926
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkfork",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 494
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1383
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1350
+          },
+          {
+            "name": "fork",
+            "status": "error",
+            "err": "Unsupported control request subtype: fork_session",
+            "at": 1351
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1773
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "sdkok",
+        "events": [
+          {
+            "model": "local-probe363",
+            "check": true,
+            "at": 497
+          },
+          {
+            "model": "local-probe363",
+            "check": false,
+            "at": 1387
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1353
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1776
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "queue412Up": {
+    "evidence": "ev_a563b5af1dcd7ac91224232dea9124813b8599db3d32b92407478081035213a7",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "doublecancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 1384
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 1367
+          },
+          {
+            "name": "repeat",
+            "status": "success",
+            "cancel": false,
+            "at": 1367
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 2245
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "wrong",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 77
+          },
+          {
+            "first": true,
+            "second": false,
+            "model": "local-probe363",
+            "check": false,
+            "at": 1050
+          }
+        ],
+        "cli": [
+          {
+            "name": "wrong",
+            "status": "success",
+            "cancel": false,
+            "at": 75
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 930
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1445
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "failcancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 79
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 77
+          },
+          {
+            "name": "model",
+            "status": "error",
+            "err": "Model 'local-probe363' not found",
+            "at": 584
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "failok",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 78
+          },
+          {
+            "first": true,
+            "second": false,
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 596
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "error",
+            "err": "Model 'local-probe363' not found",
+            "at": 582
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 982
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "aftercancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 78
+          },
+          {
+            "first": false,
+            "second": true,
+            "model": "local-probe363",
+            "check": false,
+            "at": 946
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 76
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 932
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1332
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "afterstop",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 79
+          },
+          {
+            "first": true,
+            "second": true,
+            "model": "local-probe363",
+            "check": false,
+            "at": 968
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 77
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 935
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 955
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1354
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "queue412New": {
+    "evidence": "ev_5b55e25e7cf5a32d797b2273a540c685fca499eb9c796224b870fdd7a21bbba9",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "doublecancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 522
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 517
+          },
+          {
+            "name": "repeat",
+            "status": "success",
+            "cancel": false,
+            "at": 518
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1380
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "wrong",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 512
+          },
+          {
+            "first": true,
+            "second": false,
+            "model": "local-probe363",
+            "check": false,
+            "at": 1406
+          }
+        ],
+        "cli": [
+          {
+            "name": "wrong",
+            "status": "success",
+            "cancel": false,
+            "at": 509
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1369
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1796
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "failcancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 505
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 502
+          },
+          {
+            "name": "model",
+            "status": "error",
+            "err": "Model 'local-probe363' not found",
+            "at": 1011
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "failok",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 503
+          },
+          {
+            "first": true,
+            "second": false,
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 1045
+          }
+        ],
+        "cli": [
+          {
+            "name": "model",
+            "status": "error",
+            "err": "Model 'local-probe363' not found",
+            "at": 1009
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1435
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "aftercancel",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 500
+          },
+          {
+            "first": false,
+            "second": true,
+            "model": "local-probe363",
+            "check": false,
+            "at": 1392
+          }
+        ],
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 497
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1358
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1782
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "afterstop",
+        "events": [
+          {
+            "first": false,
+            "second": false,
+            "model": "local-probe363",
+            "check": true,
+            "at": 503
+          },
+          {
+            "first": true,
+            "second": true,
+            "model": "local-probe363",
+            "check": false,
+            "at": 1400
+          }
+        ],
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 500
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1361
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1391
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 1789
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}

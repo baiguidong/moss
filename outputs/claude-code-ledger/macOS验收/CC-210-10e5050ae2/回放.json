@@ -1,0 +1,1427 @@
+{
+  "sdk413Up": {
+    "evidence": "ev_0a1fd513f2f7e9a6b8a845dbd752699f46155db88d2d608fd11107cee8213b1b",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1920,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            1743
+          ],
+          [
+            "init",
+            "success",
+            1751
+          ],
+          [
+            "notifications/initialized",
+            1766
+          ],
+          [
+            "tools/list",
+            1770
+          ],
+          [
+            "result",
+            "success",
+            1944
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1860,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            79
+          ],
+          [
+            "init",
+            "success",
+            80
+          ],
+          [
+            "notifications/initialized",
+            82
+          ],
+          [
+            "tools/list",
+            82
+          ],
+          [
+            "tools/list",
+            335
+          ],
+          [
+            "tools/list",
+            838
+          ],
+          [
+            "tools/list",
+            1841
+          ],
+          [
+            "result",
+            "success",
+            1864
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "tail",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1859,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            80
+          ],
+          [
+            "init",
+            "success",
+            81
+          ],
+          [
+            "notifications/initialized",
+            83
+          ],
+          [
+            "tools/list",
+            84
+          ],
+          [
+            "tools/list",
+            336
+          ],
+          [
+            "tools/list",
+            839
+          ],
+          [
+            "tools/list",
+            1842
+          ],
+          [
+            "result",
+            "success",
+            1864
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nothing",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1858,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            82
+          ],
+          [
+            "init",
+            "success",
+            83
+          ],
+          [
+            "notifications/initialized",
+            84
+          ],
+          [
+            "tools/list",
+            85
+          ],
+          [
+            "tools/list",
+            337
+          ],
+          [
+            "tools/list",
+            840
+          ],
+          [
+            "tools/list",
+            1841
+          ],
+          [
+            "result",
+            "success",
+            1860
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1856,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            79
+          ],
+          [
+            "init",
+            "success",
+            80
+          ],
+          [
+            "notifications/initialized",
+            81
+          ],
+          [
+            "tools/list",
+            82
+          ],
+          [
+            "tools/list",
+            335
+          ],
+          [
+            "tools/list",
+            838
+          ],
+          [
+            "tools/list",
+            1840
+          ],
+          [
+            "result",
+            "success",
+            1861
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 105,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            82
+          ],
+          [
+            "init",
+            "success",
+            83
+          ],
+          [
+            "notifications/initialized",
+            85
+          ],
+          [
+            "tools/list",
+            85
+          ],
+          [
+            "result",
+            "success",
+            110
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "idle",
+        "events": [],
+        "cli": [
+          [
+            "initialize",
+            78
+          ],
+          [
+            "init",
+            "success",
+            79
+          ],
+          [
+            "notifications/initialized",
+            80
+          ],
+          [
+            "tools/list",
+            81
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "sdk413Old": {
+    "evidence": "ev_d953f20d7228b1892504eaa9f9438f3e9d04a44d2015d7af63e0e60b616924de",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 594,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            494
+          ],
+          [
+            "initialize",
+            499
+          ],
+          [
+            "notifications/initialized",
+            501
+          ],
+          [
+            "tools/list",
+            503
+          ],
+          [
+            "result",
+            "success",
+            601
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2305,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            476
+          ],
+          [
+            "initialize",
+            481
+          ],
+          [
+            "notifications/initialized",
+            484
+          ],
+          [
+            "tools/list",
+            485
+          ],
+          [
+            "tools/list",
+            739
+          ],
+          [
+            "tools/list",
+            1241
+          ],
+          [
+            "tools/list",
+            2244
+          ],
+          [
+            "result",
+            "success",
+            2312
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "tail",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2305,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            476
+          ],
+          [
+            "initialize",
+            481
+          ],
+          [
+            "notifications/initialized",
+            483
+          ],
+          [
+            "tools/list",
+            485
+          ],
+          [
+            "tools/list",
+            738
+          ],
+          [
+            "tools/list",
+            1242
+          ],
+          [
+            "tools/list",
+            2244
+          ],
+          [
+            "result",
+            "success",
+            2313
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nothing",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2294,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            471
+          ],
+          [
+            "initialize",
+            476
+          ],
+          [
+            "notifications/initialized",
+            478
+          ],
+          [
+            "tools/list",
+            480
+          ],
+          [
+            "tools/list",
+            733
+          ],
+          [
+            "tools/list",
+            1233
+          ],
+          [
+            "tools/list",
+            2235
+          ],
+          [
+            "result",
+            "success",
+            2299
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2305,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            475
+          ],
+          [
+            "initialize",
+            481
+          ],
+          [
+            "notifications/initialized",
+            483
+          ],
+          [
+            "tools/list",
+            485
+          ],
+          [
+            "tools/list",
+            739
+          ],
+          [
+            "tools/list",
+            1242
+          ],
+          [
+            "tools/list",
+            2244
+          ],
+          [
+            "result",
+            "success",
+            2311
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 550,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "init",
+            "success",
+            477
+          ],
+          [
+            "initialize",
+            482
+          ],
+          [
+            "notifications/initialized",
+            483
+          ],
+          [
+            "tools/list",
+            486
+          ],
+          [
+            "result",
+            "success",
+            559
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "idle",
+        "events": [],
+        "cli": [
+          [
+            "init",
+            "success",
+            474
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "sdk413New": {
+    "evidence": "ev_a4fff234228c242d3e59e1278fd45bc055bf1951204e7911aab39b3551ff0d92",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 602,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            507
+          ],
+          [
+            "init",
+            "success",
+            508
+          ],
+          [
+            "notifications/initialized",
+            511
+          ],
+          [
+            "tools/list",
+            514
+          ],
+          [
+            "result",
+            "success",
+            609
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "mixed",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2301,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            474
+          ],
+          [
+            "init",
+            "success",
+            475
+          ],
+          [
+            "notifications/initialized",
+            477
+          ],
+          [
+            "tools/list",
+            480
+          ],
+          [
+            "tools/list",
+            733
+          ],
+          [
+            "tools/list",
+            1236
+          ],
+          [
+            "tools/list",
+            2240
+          ],
+          [
+            "result",
+            "success",
+            2308
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "tail",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2307,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            482
+          ],
+          [
+            "init",
+            "success",
+            483
+          ],
+          [
+            "notifications/initialized",
+            485
+          ],
+          [
+            "tools/list",
+            487
+          ],
+          [
+            "tools/list",
+            742
+          ],
+          [
+            "tools/list",
+            1245
+          ],
+          [
+            "tools/list",
+            2247
+          ],
+          [
+            "result",
+            "success",
+            2313
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nothing",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2303,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            476
+          ],
+          [
+            "init",
+            "success",
+            477
+          ],
+          [
+            "notifications/initialized",
+            480
+          ],
+          [
+            "tools/list",
+            482
+          ],
+          [
+            "tools/list",
+            736
+          ],
+          [
+            "tools/list",
+            1238
+          ],
+          [
+            "tools/list",
+            2241
+          ],
+          [
+            "result",
+            "success",
+            2308
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 2308,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            481
+          ],
+          [
+            "init",
+            "success",
+            482
+          ],
+          [
+            "notifications/initialized",
+            486
+          ],
+          [
+            "tools/list",
+            488
+          ],
+          [
+            "tools/list",
+            742
+          ],
+          [
+            "tools/list",
+            1245
+          ],
+          [
+            "tools/list",
+            2248
+          ],
+          [
+            "result",
+            "success",
+            2314
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 541,
+            "tools": []
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            471
+          ],
+          [
+            "init",
+            "success",
+            473
+          ],
+          [
+            "notifications/initialized",
+            475
+          ],
+          [
+            "tools/list",
+            477
+          ],
+          [
+            "result",
+            "success",
+            549
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "idle",
+        "events": [],
+        "cli": [
+          [
+            "initialize",
+            475
+          ],
+          [
+            "init",
+            "success",
+            476
+          ],
+          [
+            "notifications/initialized",
+            478
+          ],
+          [
+            "tools/list",
+            480
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "sdk414Up": {
+    "evidence": "ev_445321164cb4eb90532644be96163635248686254ec75c9675202b3df11700e0",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "slow",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 1719,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            1036,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            1043
+          ],
+          [
+            "notifications/initialized",
+            1591,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1595,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1740
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "list",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 565,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            80,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            81
+          ],
+          [
+            "notifications/initialized",
+            82,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            84,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            571
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "two",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 102,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            77,
+            "probe413"
+          ],
+          [
+            "initialize",
+            77,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            79
+          ],
+          [
+            "notifications/initialized",
+            80,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            80,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            81,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            83,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            107
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twoslow",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 653,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            80,
+            "probe413"
+          ],
+          [
+            "initialize",
+            80,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            81
+          ],
+          [
+            "notifications/initialized",
+            632,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            632,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            634,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            634,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            658
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twolist",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 563,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            77,
+            "probe413"
+          ],
+          [
+            "initialize",
+            77,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            79
+          ],
+          [
+            "notifications/initialized",
+            80,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            80,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            82,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            82,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            567
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "sdk414New": {
+    "evidence": "ev_65ba47ccbd74221d46905dd8afb6b4cda44cb268bf06948dbb2f1eeba7c01735",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "slow",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 1136,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            497,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            498
+          ],
+          [
+            "notifications/initialized",
+            1051,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1054,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1144
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "list",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 1035,
+            "tools": [
+              "mcp__probe413__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            483,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            484
+          ],
+          [
+            "notifications/initialized",
+            488,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            491,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1044
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "two",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 569,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            476,
+            "probe413"
+          ],
+          [
+            "initialize",
+            476,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            477
+          ],
+          [
+            "notifications/initialized",
+            480,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            480,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            483,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            483,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            576
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twoslow",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 1110,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            475,
+            "probe413"
+          ],
+          [
+            "initialize",
+            475,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            476
+          ],
+          [
+            "notifications/initialized",
+            1028,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            1028,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            1031,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1031,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            1118
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "twolist",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 1026,
+            "tools": [
+              "mcp__probe413__check",
+              "mcp__probe413aux__check"
+            ]
+          }
+        ],
+        "cli": [
+          [
+            "initialize",
+            476,
+            "probe413"
+          ],
+          [
+            "initialize",
+            476,
+            "probe413aux"
+          ],
+          [
+            "init",
+            "success",
+            477
+          ],
+          [
+            "notifications/initialized",
+            480,
+            "probe413"
+          ],
+          [
+            "notifications/initialized",
+            480,
+            "probe413aux"
+          ],
+          [
+            "tools/list",
+            483,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            483,
+            "probe413aux"
+          ],
+          [
+            "result",
+            "success",
+            1033
+          ]
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}
