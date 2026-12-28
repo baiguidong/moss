@@ -4,7 +4,8 @@ import { CornerDownRight, RotateCcw, X } from 'lucide-react';
 import { SessionToolsContext } from '../session-tools';
 import { Button } from '@/components/ui/button';
 import { cleanIpcErrorMessage } from '@/lib/app-notifications';
-import { useRecapOnReturn } from './use-recap-on-return';
+import type { AgentEvent } from '@/types';
+import { latestAutomaticRecap } from '@/lib/session-tools';
 
 type Recap = {
   text: string;
@@ -15,69 +16,72 @@ type Recap = {
 };
 
 type RecapState = {
-  sessionId: string;
   key: string;
-  turnId?: string;
+  request?: string;
   result?: Recap;
 };
 
-export function useSessionRecap({ sessionId, model, turnId, automaticRecap, updatedAt, canAutoRecap, reveal }: {
+export function useSessionRecap({ sessionId, turnId, automaticRecap, history, reveal }: {
   sessionId?: string;
-  model?: string;
   turnId?: string;
-  automaticRecap?: { id: string; text: string; timestamp?: string };
-  updatedAt?: number;
-  canAutoRecap: boolean;
+  automaticRecap?: Recap & { id: string };
+  history?: readonly AgentEvent[];
   reveal: () => void;
 }) {
   const tools = React.useContext(SessionToolsContext);
-  const key = JSON.stringify([sessionId, model, turnId, automaticRecap?.id]);
+  const key = JSON.stringify([sessionId, turnId, automaticRecap?.id]);
   const [state, setState] = React.useState<RecapState>();
-  const active = React.useRef<string | null>(null);
-  const cancel = React.useCallback(() => {
-    const id = active.current;
-    active.current = null;
-    if (sessionId && id) void window.agentDesktop.sessionRecap({ sessionId, id, cancel: true }).catch(() => {});
-  }, [sessionId]);
-  React.useEffect(() => cancel, [key, cancel]);
-  React.useEffect(() => setState(undefined), [sessionId, model, automaticRecap?.id]);
-
-  // Keep the latest finished recap attached to its original turn as the chat continues.
-  const current = state?.key === key;
-  const previous = state && state.sessionId === sessionId && !state.result?.pending && state.result?.timestamp ? state : undefined;
-  const result: Recap | undefined = current ? state.result : automaticRecap ?? previous?.result;
-  const anchor = current || automaticRecap ? turnId : previous?.turnId;
-  const generate = (automatic = false, refresh = false) => {
-    if (!sessionId || active.current) return;
+  const current = state?.key === key ? state : undefined;
+  const result = current ? current.result : automaticRecap;
+  const generate = (refresh = false) => {
+    if (!sessionId || current?.request) return;
     const id = crypto.randomUUID();
-    active.current = id;
-    const show = (result?: Recap) => setState({ sessionId, key, turnId, result });
-    show({ pending: true, text: '正在生成…' });
+    // The host persists the reply even after navigation. Never overwrite a newer request.
+    const show = (result: Recap) => setState(previous => previous?.request === id ? { key, result } : previous);
+    setState({ key, request: id, result: { pending: true, text: '正在生成…' } });
     void window.agentDesktop.sessionRecap({ sessionId, id, refresh }).then(reply => {
-      if (active.current !== id) return;
       if (reply?.text) show({ ...reply, timestamp: new Date().toISOString() });
-      else show(automatic ? undefined : { text: '还没有可回顾的已完成对话。' });
+      else show({ text: '还没有可回顾的已完成对话。' });
     }).catch(error => {
-      if (active.current === id) show(automatic ? undefined : { text: cleanIpcErrorMessage(error) });
-    }).finally(() => {
-      if (active.current === id) active.current = null;
+      show({ text: cleanIpcErrorMessage(error) });
     });
   };
-  useRecapOnReturn(sessionId, updatedAt, () => {
-    if (canAutoRecap && !current && !automaticRecap) generate(true);
-  });
+  const dismiss = (id: string) => {
+    if (sessionId) void window.agentDesktop.sessionRecap({ sessionId, id, dismiss: true }).catch(() => {});
+  };
   const close = () => {
-    cancel();
-    if (sessionId) setState({ sessionId, key, turnId });
+    if (sessionId && current?.request) {
+      void window.agentDesktop.sessionRecap({ sessionId, id: current.request, cancel: true }).catch(() => {});
+      setState(undefined);
+      return;
+    }
+    if (automaticRecap) dismiss(automaticRecap.id);
+    setState({ key });
   };
   const open = sessionId ? () => {
     tools?.showConversation();
-    if (!result || anchor !== turnId) generate();
+    if (!result) generate();
     requestAnimationFrame(reveal);
   } : undefined;
-  const refresh = () => generate(false, true);
+  const refresh = () => generate(true);
   const inline = sessionId && result && <SessionRecap result={result} close={close}
-    refresh={anchor === turnId && !result.pending ? refresh : undefined} />;
+    refresh={!result.pending ? refresh : undefined} />;
+  const previousRecaps = React.useMemo(() => {
+    const saved = new Map<string, Recap & { id: string }>();
+    for (const event of history ?? []) {
+      if (!event.recapTurnId || event.recapTurnId === turnId) continue;
+      const recap = latestAutomaticRecap([event]);
+      if (recap) saved.set(event.recapTurnId, recap);
+    }
+    return saved;
+  }, [history, turnId]);
+  const afterTurn = new Map<string, React.ReactNode>();
+  if (sessionId) {
+    for (const [anchor, saved] of previousRecaps) {
+      afterTurn.set(anchor, <SessionRecap result={saved} close={() => dismiss(saved.id)} />);
+    }
+    if (turnId && inline) afterTurn.set(turnId, inline);
+  }
   // Older saved presentation layouts can still have the recap tab open.
   const panel = sessionId && tools?.target && tools.view === 'recap' && createPortal(
     <section aria-label="回顾详情" className="space-y-3 p-4 text-sm">
@@ -90,7 +94,7 @@ export function useSessionRecap({ sessionId, model, turnId, automaticRecap, upda
       </div>
       {result && <p className="whitespace-pre-wrap break-words leading-relaxed">{result.text}</p>}
     </section>, tools.target);
-  return { open, anchor, inline, panel };
+  return { open, afterTurn, footer: !turnId && inline, panel };
 }
 
 function SessionRecap({ result, close, refresh }: { result: Recap; close: () => void; refresh?: () => void }) {

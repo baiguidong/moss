@@ -3,6 +3,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { preserveVisualizationAnnotations } from './apps/visualization-annotations.mjs';
 import { preserveAppTaskHistory } from './apps/app-task-session.mjs';
+import { preserveSessionRecaps } from './session-recap.mjs';
 import { createLocalTranscriptSync, readTranscriptHistory } from './local-transcript-sync.mjs';
 import { normalizeSessionDirName } from './session-paths.mjs';
 import { applyRemoteSessionWorkspace } from './workspace-paths.mjs';
@@ -241,8 +242,8 @@ export function createSessionHistoryService({
 
   function syncSessionRecordHistory(sessionRecord, history, metadata = {}) {
     history = restoreChannelPrompts(sessionRecord, history, agentChannelStore);
-    const nextHistory = preserveClientMessageIds(sessionRecord.history,
-      preserveAppTaskHistory(sessionRecord.history, preserveVisualizationAnnotations(sessionRecord.history, history)));
+    const nextHistory = preserveSessionRecaps(sessionRecord.history, preserveClientMessageIds(sessionRecord.history,
+      preserveAppTaskHistory(sessionRecord.history, preserveVisualizationAnnotations(sessionRecord.history, history))));
     if (!metadata.allowReplacement && !shouldAdoptSessionHistory(sessionRecord.history, nextHistory)) {
       const current = restoreChannelPrompts(sessionRecord, sessionRecord.history, agentChannelStore);
       const enrichedHistory = backfillVisibleUserMessageIds(current, nextHistory);

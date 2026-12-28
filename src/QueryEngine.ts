@@ -205,6 +205,8 @@ export class QueryEngine {
   private sideQuestionContextPromise: Promise<CacheSafeParams> | null = null
 
   private recapBeforeTurn: Message[] | null = null
+  // Only live responses can arm a recap. Never infer cache age from restored messages.
+  recapCacheExpiresAt = 0
   private lastRecap?: { key: string; text: string }
   beginTurnInputs() {
     this.recapBeforeTurn = this.mutableMessages.slice()
@@ -909,6 +911,8 @@ export class QueryEngine {
 
     // Track current message usage (reset on each message_start)
     let currentMessageUsage: NonNullableUsage = EMPTY_USAGE
+    let responseStartedAt = 0
+    this.recapCacheExpiresAt = 0
     let currentResponseId: string | undefined
     let awaitingFinalUsage = false
     const emittedAssistants: Extract<SDKMessage, { type: 'assistant' }>[] = []
@@ -1088,6 +1092,8 @@ export class QueryEngine {
           break
         case 'stream_event':
           if (message.event.type === 'message_start') {
+            responseStartedAt = Date.now()
+            this.recapCacheExpiresAt = 0
             awaitingFinalUsage = true
             currentResponseId = message.event.message.id
             emittedAssistants.length = 0
@@ -1129,6 +1135,10 @@ export class QueryEngine {
             }
           }
           if (message.event.type === 'message_stop') {
+            const creation = currentMessageUsage.cache_creation
+            if (responseStartedAt && creation.ephemeral_1h_input_tokens > 0 && !creation.ephemeral_5m_input_tokens) {
+              this.recapCacheExpiresAt = responseStartedAt + 60 * 60_000
+            }
             awaitingFinalUsage = false
             if (persistSession) await recordTranscript(messages)
             if (!includePartialMessages) {

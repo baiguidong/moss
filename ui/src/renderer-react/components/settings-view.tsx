@@ -1526,7 +1526,7 @@ export function SettingsView({
                           compact={false}
                         />
                       </SettingsRow>
-                      <SettingsRow title="自动回顾会话" description="离开会话满 30 分钟后，回来时调用当前模型生成简短回顾。" inline>
+                      <SettingsRow title="自动回顾会话" description="会话空闲满 30 分钟后，在模型缓存仍有效时自动生成简短回顾。" inline>
                         <SettingsToggle checked={settingsDraft.automaticSessionRecap !== false} label="自动回顾会话"
                           onCheckedChange={enabled => updateSetting('automaticSessionRecap', enabled)} />
                       </SettingsRow>

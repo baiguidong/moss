@@ -53,7 +53,12 @@ export function latestAutomaticRecap(history: readonly AgentEvent[] = []) {
     (event.type === 'user' && !event.isMeta && !event.isCompactSummary) ||
     (event.type === 'system' && event.subtype === 'away_summary' && typeof event.content === 'string' && event.content.trim())
   ));
-  return item?.subtype === 'away_summary' ? { id: String(item.uuid || item.timestamp || item.content), text: String(item.content), ...(item.timestamp ? { timestamp: String(item.timestamp) } : {}) } : undefined;
+  return item?.subtype === 'away_summary' && !item.dismissed ? {
+    id: String(item.uuid || item.timestamp || item.content), text: String(item.content),
+    ...(item.timestamp ? { timestamp: String(item.timestamp) } : {}),
+    ...(item.turns ? { turns: Number(item.turns) } : {}),
+    ...(item.incomplete ? { incomplete: true } : {}),
+  } : undefined;
 }
 
 export function hasBoundPlugins(session: SessionDetail | null) {

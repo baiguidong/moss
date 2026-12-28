@@ -20,6 +20,10 @@ async function session(page, host, info) {
   await writeFile(join(workspace, 'revenue.ts'), 'export const revenue = 42');
   const id = await page.evaluate(async args => (await window.agentDesktop.createSession(args)).summary.id,
     { title, workspace, agentMode: 'local' });
+  const otherTitle = 'Other ' + title.slice(5);
+  if (info.title.startsWith('18e ')) {
+    await page.evaluate(args => window.agentDesktop.createSession(args), { title: otherTitle, workspace, agentMode: 'local' });
+  }
   if (info.title.startsWith('18d ')) {
     await page.getByRole('button', { name:'个人中心' }).click();
     await page.getByRole('menuitem', { name:'设置', exact:true }).click();
@@ -48,7 +52,7 @@ async function session(page, host, info) {
       window.agentDesktop.cancelAppAuthoringOperation = async (_,ref) => { window.canceledBuild = ref; };
     });
   }
-  if (/^(17|18[b-d]?) /.test(info.title)) {
+  if (/^(17|18[b-e]?) /.test(info.title)) {
     await page.waitForFunction(() => window.agentDesktop?.getSession != null);
     await page.evaluate(scenario => {
       const getSession = window.agentDesktop.getSession;
@@ -63,10 +67,10 @@ async function session(page, host, info) {
           { type:'user', uuid:'question-'+i, message:{role:'user', content:'统计口径第'+(i+1)+'轮'} },
           { type:'assistant', uuid:'response-'+i, message:{role:'assistant', content:[{type:'text',text:'示例回复'+i}]} },
         ]).flat();
-        if (scenario === '18b') return { ...detail, history };
+        if (scenario === '18b' || (scenario === '18e' && detail.title.startsWith('Other '))) return { ...detail, history };
         if (scenario === '18c' || scenario === '18d') return { ...detail, history, updatedAt: Date.now() - 31 * 60000 };
         return { ...detail, history:[...history, { type:'system', subtype:'away_summary', uuid:'auto-1',
-          timestamp:'2026-12-23T10:00:00Z', content:'已自动复核月度退款。' }] };
+          recapTurnId:'question-14', timestamp:'2026-12-23T10:00:00Z', content:'已自动复核月度退款。' }] };
       };
     }, info.title.split(' ')[0]);
   }
@@ -96,7 +100,7 @@ async function session(page, host, info) {
     await info.attach(name, { body: Buffer.from((await cdp.send('Page.captureScreenshot')).data, 'base64'), contentType: 'image/png' });
     if (mobile) await checkLayout(page, name);
   };
-  return { id, workspace, mobile, action, snapshot, capture, cdp };
+  return { id, title, otherTitle, workspace, mobile, action, snapshot, capture, cdp };
 }
 
 test('01 close selects last used content and hides the empty panel', async ({ page, host }, info) => {
@@ -707,8 +711,8 @@ test('18 show a recorded recap inline and regenerate without opening a panel', a
   await expect(recap).toHaveCount(0);
 });
 
-test('18b recap on return after 30 minutes and only once per turn', async ({ page, host }, info) => {
-  const { capture } = await session(page, host, info);
+test('18b returning after 30 minutes never requests a recap', async ({ page, host }, info) => {
+  await session(page, host, info);
   await expect(page.getByText('示例回复14', { exact:true })).toBeVisible();
   const recap = page.locator('[data-chat-transcript] [aria-label="会话回顾"]');
   const leaveFor = async minutes => {
@@ -724,16 +728,33 @@ test('18b recap on return after 30 minutes and only once per turn', async ({ pag
   await leaveFor(29);
   await expect(recap).toHaveCount(0);
   await leaveFor(30);
-  await expect(recap).toBeInViewport();
-  await capture('auto-recap');
   await leaveFor(31);
-  expect(await page.evaluate(() => window.recaps.length)).toBe(1);
+  await expect(recap).toHaveCount(0);
+  expect(await page.evaluate(() => window.recaps.length)).toBe(0);
 });
 
-test('18c reopening an old session generates an inline recap', async ({ page, host }, info) => {
+test('18c reopening an old session does not generate a recap', async ({ page, host }, info) => {
   await session(page, host, info);
-  await expect(page.locator('[data-chat-transcript] [aria-label="会话回顾"]')).toBeInViewport();
-  expect(await page.evaluate(() => window.recaps.length)).toBe(1);
+  await expect(page.getByText('示例回复14', { exact:true })).toBeVisible();
+  await page.waitForTimeout(350);
+  await expect(page.locator('[data-chat-transcript] [aria-label="会话回顾"]')).toHaveCount(0);
+  expect(await page.evaluate(() => window.recaps.length)).toBe(0);
+});
+
+test('18e switching sessions preserves the original recap without another request', async ({ page, host }, info) => {
+  const { title, otherTitle, mobile } = await session(page, host, info);
+  const recap = page.getByText('已自动复核月度退款。');
+  const select = async name => {
+    if (mobile) await page.getByRole('button', { name: '返回会话列表', exact: true }).tap();
+    await page.getByRole('button', { name: new RegExp(name) }).first().click({ timeout: 6000 });
+    await expect(page.getByText('示例回复14', { exact: true })).toBeVisible();
+  };
+  await expect(recap).toBeVisible();
+  await select(otherTitle);
+  await expect(recap).toHaveCount(0);
+  await select(title);
+  await expect(recap).toBeVisible();
+  expect(await page.evaluate(() => window.recaps)).toEqual([]);
 });
 
 test('18d disabling automatic recap survives reload and keeps manual recap available', async ({ page, host }, info) => {

@@ -1803,6 +1803,10 @@ export class ClaudeSession {
     return this.#readContext(signal, (engine, controller) => engine.askSideQuestion(question, controller))
   }
 
+  get recapCacheExpiresAt() {
+    return this.#engine?.recapCacheExpiresAt ?? 0
+  }
+
   async recap(signal?: AbortSignal, refresh = false) {
     return this.#readContext(signal, (engine, controller) => engine.recap(controller, refresh))
   }

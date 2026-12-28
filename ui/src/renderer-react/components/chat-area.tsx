@@ -2751,7 +2751,6 @@ export function ChatArea({
   waitingForServerModel = false,
   messages,
   history,
-  autoRecapUpdatedAt,
   projectCreationReview,
   onRetryReply,
   value,
@@ -2856,7 +2855,6 @@ export function ChatArea({
 }: {
   messages: TranscriptRenderMessage[];
   history?: AgentEvent[];
-  autoRecapUpdatedAt?: number;
   projectCreationReview?: React.ReactNode;
   onRetryReply?: (sessionId: string, replyId: string) => Promise<void>;
   waitingForServerModel?: boolean;
@@ -3005,12 +3003,9 @@ export function ChatArea({
   const recapHead = messages.findLast(message => message.type === 'user_text');
   const recap = useSessionRecap({
     sessionId: sessionAgentMode === 'local' && !onReturnToParentSession && !readOnlyReason ? sessionId : undefined,
-    model: currentModel,
     turnId: recapHead?.turnId || recapHead?.id,
     automaticRecap,
-    updatedAt: autoRecapUpdatedAt,
-    canAutoRecap: !loading && !waitingForServerModel && !pendingPlanApproval && !toolPermissionRequest && !questionRequest &&
-      Boolean(recapHead) && messages.some(message => message.type === 'assistant_text' && !message.streaming && !message.diagnostic),
+    history,
     reveal: () => {
       appWorkbench.close();
       virtualListRef.current?.scrollToBottom('auto');
@@ -3369,7 +3364,7 @@ export function ChatArea({
             } : undefined}
             className="flex-1"
             messages={messages}
-            afterTurn={recap.anchor && recap.inline ? { turnId: recap.anchor, content: recap.inline } : undefined}
+            afterTurn={recap.afterTurn}
             sessionId={sessionId}
             workspace={sessionWorkspace}
             agentMode={sessionAgentMode}
@@ -3381,7 +3376,7 @@ export function ChatArea({
             contentClassName={MAIN_CHAT_CONTENT_CLASS_NAME}
             latestMessageActions={(recoveryAction || onForkSession) && <>{recoveryAction}{onForkSession && <ForkSessionButton onFork={onForkSession} forking={forkingSession} disabledReason={forkDisabledReason} />}</>}
             sessionShareAction={!loading && onShareSession && <ShareSessionButton onShare={onShareSession} />}
-            footer={appWorkbench.open ? undefined : <>{!recap.anchor && recap.inline}{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
+            footer={appWorkbench.open ? undefined : <>{recap.footer}{conversationRequest}{projectCreationReview}<SessionToolCallDrafts drafts={toolCallDrafts} /></>}
           />
         </ToolDisplaySettingsProvider>
         </PendingToolDraftContext.Provider>

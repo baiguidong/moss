@@ -4228,6 +4228,7 @@ async function runSessionPromptObserved({
     sessionRecord.projectTaskError = '';
     sessionRecord.projectTaskCompletedAt = null;
   }
+  sessionRecap.interrupt(sessionRecord);
   beginSessionBusyTiming(sessionRecord);
   computerUseService.beginTurn(sessionRecord.id);
   sessionRecord.queuedHandoff = queueRequest;
@@ -4417,6 +4418,11 @@ async function runSessionPromptObserved({
         const error = new Error(failure);
         error.isRecordedRuntimeError = Boolean(run.apiErrorMessage);
         throw error;
+      }
+      if (activeVisibleUserEvent && run.succeeded && !failure && !controllerSignal?.aborted &&
+          !notificationsOnly && !agentMailTurn && !isAppScopedSession(sessionRecord) &&
+          (run.latestAssistantText || run.streamedAssistantText)) {
+        sessionRecap.schedule(sessionRecord);
       }
       return {
         latestAssistantText: run.latestAssistantText,
@@ -6561,6 +6567,7 @@ function disposeRuntime(sessionRecord, reason) {
   sessionRecord.pendingMcpRuntimeReload = false;
   closeSubAgentDirWatcher(sessionRecord);
   if (!sessionRecord.runtime) return;
+  sessionRecap.interrupt(sessionRecord);
   try {
     sessionRecord.backgroundTaskUnsubscribe?.();
   } catch {}
@@ -12570,7 +12577,20 @@ async function getContextRuntime(record) {
   }
   return record.runtime || ensureRuntime(record);
 }
-const sessionRecap = createSessionRecap({ getSessionRecord, getRuntime: getContextRuntime });
+const sessionRecap = createSessionRecap({
+  getSessionRecord, getRuntime: getContextRuntime,
+  enabled: () => desktopSettings.automaticSessionRecap !== false,
+  blocked: record => isSessionBusyForRenderer(record) || record.syncingLocalTranscript || record.deleting ||
+    record.resumeReadOnlyReason || record.retryTranscriptSave || sessionSendQueues.has(record.id) ||
+    hasActiveAgentTeam(record) || record.runtime?.getIdleRetirementBlocker?.() ||
+    (record.projectId && getProjectWorkerTasks(record).some(isActiveProjectWorker)) ||
+    [...pendingQuestionRequests.values()].some(request => request.sessionId === record.id) ||
+    desktopStateStore.findPendingDecision(record.id, 'host_confirmation'),
+  publish(record, index) {
+    schedulePersistSession(record, true, index);
+    emitSessionHistory(record, { replaceHistory: true });
+  },
+});
 ipcMain.handle('agent:session-recap', (_event, payload) => sessionRecap(payload));
 const sessionInteractions = createSessionInteractions({
   getSessionRecord, publish: pushSessionHistoryEvent, assertWorkAllowed: assertUpdateWorkAllowed,
