@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import { mkdtemp, rm, access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -11,6 +11,8 @@ import { CronCreateTool } from '../tools/ScheduleCronTool/CronCreateTool.js'
 import { CronDeleteTool } from '../tools/ScheduleCronTool/CronDeleteTool.js'
 import { runWithCwdOverride } from './cwd.js'
 import { cronToHuman } from './cron.js'
+import { createCronScheduler } from './cronScheduler.js'
+import * as cronTasks from './cronTasks.js'
 
 test('cron descriptions do not promise intervals longer than the field cycle', () => {
   for (const cron of ['*/61 * * * *', '0 */25 * * *', '17 */48 * * *']) {
@@ -35,6 +37,38 @@ async function setup() {
   )
   return { root, file, scope }
 }
+
+test('one-shot jobs do not repeat if the watcher misses their removal', async () => {
+  const { root } = await setup()
+  await mkdir(join(root, '.moss'))
+  const task = { id: 'once', cron: '0 9 * * *', prompt: 'reminder', createdAt: Date.now() }
+  const fired: string[] = []
+  const scheduler = createCronScheduler({
+    dir: root, lockIdentity: 'cron-test', isLoading: () => false,
+    onFire: prompt => fired.push(prompt),
+  })
+  const timers = spyOn(globalThis, 'setInterval')
+  const read = spyOn(cronTasks, 'readCronTasks').mockResolvedValue([task])
+  const due = spyOn(cronTasks, 'oneShotJitteredNextCronRunMs').mockReturnValue(1)
+  const removed = spyOn(cronTasks, 'removeCronTasks').mockResolvedValue(undefined)
+  try {
+    scheduler.start()
+    for (let i = 0; !read.mock.calls.length && i < 200; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5))
+    }
+    const tick = timers.mock.calls.find(([fn]: [Function]) => fn.name === 'check')?.[0]
+    expect(tick).toBeFunction()
+    tick()
+    await new Promise(resolve => setImmediate(resolve))
+    tick()
+    expect(fired).toEqual(['reminder'])
+    expect(removed).toHaveBeenCalledTimes(1)
+    expect(scheduler.getNextFireTime()).toBeNull()
+  } finally {
+    scheduler.stop()
+    for (const spy of [timers, read, due, removed]) spy.mockRestore()
+  }
+})
 
 test('disabled scheduling still permits cleanup of saved project tasks only', async () => {
   const f = await setup()

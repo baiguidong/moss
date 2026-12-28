@@ -301,8 +301,9 @@ export function createCronScheduler(
         nextFireAt.delete(t.id)
       } else {
         // One-shot (or aged-out recurring) file task: delete from disk.
-        // inFlight guards against double-fire during the async
-        // removeCronTasks + chokidar reload.
+        // A watcher event can lag behind the write or never arrive. Keep the
+        // task disarmed until it disappears from the loaded list.
+        nextFireAt.set(t.id, Infinity)
         inFlight.add(t.id)
         void removeCronTasks([t.id], dir)
           .catch(e =>
@@ -311,7 +312,6 @@ export function createCronScheduler(
             ),
           )
           .finally(() => inFlight.delete(t.id))
-        nextFireAt.delete(t.id)
       }
     }
 
