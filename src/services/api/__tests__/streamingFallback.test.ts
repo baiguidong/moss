@@ -120,9 +120,10 @@ test('image size recovery omits only the rejected user turn and preserves later 
   ] })
   const rejected = imageTurn('YmFk')
   const history = [imageTurn('b2xk'), createAssistantMessage({ content: 'ok' }), rejected]
-  const effortScope = {}
+  let effortScope = {}
+  let recovered: ReturnType<typeof createAssistantMessage> | undefined
   const run = async () => {
-    for await (const _ of queryModelWithStreaming({
+    for await (const reply of queryModelWithStreaming({
       messages: history, systemPrompt: asSystemPrompt([]), thinkingConfig: { type: 'disabled' }, tools: [],
       signal: new AbortController().signal,
       options: {
@@ -130,13 +131,19 @@ test('image size recovery omits only the rejected user turn and preserves later 
         agents: [], mcpTools: [], hasAppendSystemPrompt: false, effortScope,
         getToolPermissionContext: async () => getEmptyToolPermissionContext(),
       },
-    })) { /* drain */ }
+    })) {
+      if (reply.type === 'assistant') recovered = reply
+    }
   }
   await run()
-  history.push(createAssistantMessage({ content: 'done' }), imageTurn('bmV3'))
+  expect(recovered?.rejectedImageTurn).toBe(rejected.uuid)
+  history.push(structuredClone(recovered!), imageTurn('bmV3'))
+  await run()
+  effortScope = {}
+  history.push(createAssistantMessage({ content: 'ok' }), createUserMessage({ content: 'resume' }))
   await run()
   expect(requests.map(request => JSON.stringify(request.messages).match(/b2xk|YmFk|bmV3/g)))
-    .toEqual([['b2xk', 'YmFk'], ['b2xk'], ['b2xk', 'bmV3']])
+    .toEqual([['b2xk', 'YmFk'], ['b2xk'], ['b2xk', 'bmV3'], ['b2xk', 'bmV3']])
   expect(JSON.stringify(rejected.message)).toContain('YmFk')
 })
 

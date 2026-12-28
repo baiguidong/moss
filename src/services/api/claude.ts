@@ -1111,7 +1111,15 @@ async function* queryModel(
   void
 > {
   const scope = options.effortScope
-  const rejected = scope && rejectedImageTurns.get(scope)
+  let rejected = scope && rejectedImageTurns.get(scope)
+  // A resumed session has a fresh scope. Recover only IDs saved alongside
+  // actual model replies, without mutating the stored user attachments.
+  for (const message of messages) {
+    if (message.type === 'assistant' && typeof message.rejectedImageTurn === 'string') {
+      rejected ??= new Set<string>()
+      rejected.add(message.rejectedImageTurn)
+    }
+  }
   if (rejected?.size) {
     messages = messages.map(message => message.type === 'user' && rejected.has(message.uuid)
       ? withoutTurnImages(message)
@@ -1137,10 +1145,13 @@ async function* queryModel(
       turns.add(latest.uuid)
       rejectedImageTurns.set(scope, turns)
     }
-    yield* queryModelAttempt(
+    for await (const response of queryModelAttempt(
       messages.map(m => m === latest ? withoutTurnImages(m) : m),
       systemPrompt, thinkingConfig, tools, signal, options,
-    )
+    )) {
+      if (response.type === 'assistant') response.rejectedImageTurn = latest.uuid
+      yield response
+    }
   }
   if (result === 'retry_without_tool_search' && !signal.aborted) {
     // Rebuild from the original input so deferred tools get their schemas
