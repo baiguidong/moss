@@ -1,0 +1,104 @@
+{
+  "caps420Up": {
+    "evidence": "ev_2daa65148f98ec3fdd38a66543030e34e5dc9f86fee4731581b751c15c5822cf",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "lists": 0,
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "max": 128000
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "max": 128000
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "switch",
+        "lists": 0,
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "max": 128000
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "max": 128000
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "slow",
+        "lists": 0,
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "max": 128000
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "max": 128000
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "caps420Old": {
+    "evidence": "ev_938b15d815aaec4c38012dca70b97c303b20c322fd0851f0b064545384c09fab",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "ok",
+        "lists": 1,
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "max": 3520
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "max": 3520
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "switch",
+        "lists": 1,
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "max": 3520
+          },
+          {
+            "model": "claude-haiku-4-5-20251001",
+            "max": 2750
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "slow",
+        "lists": 1,
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "max": 3520
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "max": 3520
+          }
+        ],
+        "code": 0
+      }
+    ]
+  }
+}
