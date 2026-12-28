@@ -75,6 +75,23 @@ const loadRules = (includeExternal: boolean) => processMdRules({
   includeExternal,
 })
 
+test.skipIf(process.platform !== 'win32')('instruction exclusions ignore drive case but retain directory case', async () => {
+  const file = join(workspace, 'AGENTS.md')
+  await writeFile(file, 'fixture')
+  const opposite = file.replace(/^[a-z]/i, drive =>
+    drive === drive.toLowerCase() ? drive.toUpperCase() : drive.toLowerCase(),
+  )
+  const excluded = async (pattern: string) => {
+    await writeFile(join(root, 'config', 'settings.json'), JSON.stringify({ mossMdExcludes: [pattern] }))
+    resetCurrentSessionSettingsCache()
+    return project(file)
+  }
+  expect(await excluded(opposite)).toEqual([])
+  expect(await excluded(opposite.replaceAll('\\', '/').replace('AGENTS.md', '*.md'))).toEqual([])
+  expect(await excluded(file.replace('workspace', 'WORKSPACE'))).toHaveLength(1)
+  expect(await processMemoryFile(file, 'Managed', new Set(), true)).toHaveLength(1)
+})
+
 test('only strips sentence punctuation after Markdown include names', async () => {
   const main = join(workspace, 'AGENTS.md')
   for (const name of ['one.md', 'two notes.MD', 'three.txt', 'skip.md']) {

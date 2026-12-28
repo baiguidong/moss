@@ -649,6 +649,13 @@ function extractIncludePathsFromTokens(
 
 const MAX_INCLUDE_DEPTH = 5
 
+function normalizeExcludePath(path: string): string {
+  const normalized = path.replaceAll('\\', '/')
+  return process.platform === 'win32'
+    ? normalized.replace(/^[A-Z]:\//, drive => drive.toLowerCase())
+    : normalized
+}
+
 /**
  * Checks whether an instruction file path is excluded by mossMdExcludes.
  * Only applies to User, Project, and Local memory types.
@@ -668,7 +675,7 @@ function isMossMdExcluded(filePath: string, type: MemoryType): boolean {
   }
 
   const matchOpts = { dot: true }
-  const normalizedPath = filePath.replaceAll('\\', '/')
+  const normalizedPath = normalizeExcludePath(filePath)
 
   // Build an expanded pattern list that includes realpath-resolved versions of
   // absolute patterns. This handles symlinks like /tmp -> /private/tmp on macOS:
@@ -693,7 +700,7 @@ function isMossMdExcluded(filePath: string, type: MemoryType): boolean {
  */
 function resolveExcludePatterns(patterns: string[]): string[] {
   const fs = getFsImplementation()
-  const expanded: string[] = patterns.map(p => p.replaceAll('\\', '/'))
+  const expanded: string[] = patterns.map(normalizeExcludePath)
 
   for (const normalized of expanded) {
     // Only resolve absolute patterns — glob-only patterns like "**/*.md" don't have
@@ -710,7 +717,7 @@ function resolveExcludePatterns(patterns: string[]): string[] {
 
     try {
       // sync IO: called from sync context (isMossMdExcluded -> processMemoryFile -> getMemoryFiles)
-      const resolvedDir = fs.realpathSync(dirToResolve).replaceAll('\\', '/')
+      const resolvedDir = normalizeExcludePath(fs.realpathSync(dirToResolve))
       if (resolvedDir !== dirToResolve) {
         const resolvedPattern =
           resolvedDir + normalized.slice(dirToResolve.length)
