@@ -520,6 +520,7 @@ export function canBatchWith(
   return (
     next !== undefined &&
     next.mode === 'prompt' &&
+    next.interruptedBeforeStart === head.interruptedBeforeStart &&
     next.workload === head.workload &&
     next.isMeta === head.isMeta
   )
@@ -2008,6 +2009,7 @@ function runHeadlessStreaming(
           }
 
           abortController = createAbortController()
+          if (command.interruptedBeforeStart) abortController.abort()
           headlessProfilerCheckpoint('before_ask')
           startQueryProfile()
           // Per-iteration ALS context so bg agents spawned inside ask()
@@ -2649,6 +2651,8 @@ function runHeadlessStreaming(
     let initialized = false
     // Serialize token counts without blocking messages or interrupts.
     let contextChecks = Promise.resolve()
+    let modelSwitch: Promise<void> | undefined
+    const waitingForModel: QueuedCommand[] = []
     logForDiagnosticsNoPII('info', 'cli_message_loop_started')
     for await (const message of structuredIO.structuredInput) {
       // Non-user events are handled inline (no queue). started→completed in
@@ -2665,6 +2669,15 @@ function runHeadlessStreaming(
       }
 
       if (message.type === 'control_request') {
+        // Preserve control ordering except for commands that can cancel a
+        // prompt while its new model is still being validated.
+        if (modelSwitch && message.request.subtype !== 'cancel_async_message' &&
+            message.request.subtype !== 'interrupt' && message.request.subtype !== 'end_session') {
+          await modelSwitch
+        }
+        if (message.request.subtype === 'interrupt' || message.request.subtype === 'end_session') {
+          for (const prompt of waitingForModel) prompt.interruptedBeforeStart = true
+        }
         if (message.request.subtype === 'interrupt') {
           // Track escapes for attribution.
           if (feature('COMMIT_ATTRIBUTION')) {
@@ -2778,25 +2791,34 @@ function runHeadlessStreaming(
           const modelArg = requestedModel.trim()
           const model = modelArg === 'default' ? getDefaultMainLoopModel() : modelArg
           const changed = isSdkModelSwitch(activeUserSpecifiedModel, model)
-          if (modelArg !== 'default' && (changed || !modelArg)) {
-            const { validateModel } = await import('../utils/model/validateModel.js')
-            const validation = await validateModel(model)
-            if (!validation.valid) {
-              sendControlResponseError(message, validation.error ?? 'Invalid model', {
-                error_code: 'invalid_request',
-                model: getMainLoopModel(),
-              })
-              continue
+          const applyModel = async () => {
+            if (modelArg !== 'default' && (changed || !modelArg)) {
+              const { validateModel } = await import('../utils/model/validateModel.js')
+              const validation = await validateModel(model)
+              if (!validation.valid) {
+                sendControlResponseError(message, validation.error ?? 'Invalid model', {
+                  error_code: 'invalid_request',
+                  model: getMainLoopModel(),
+                })
+                return
+              }
             }
+            activeUserSpecifiedModel = model
+            setMainLoopModelOverride(model)
+            if (changed) {
+              notifySessionMetadataChanged({ model })
+              injectModelSwitchBreadcrumbs(requestedModel, model)
+            }
+            sendControlResponseSuccess(message)
           }
-          activeUserSpecifiedModel = model
-          setMainLoopModelOverride(model)
-          if (changed) {
-            notifySessionMetadataChanged({ model })
-            injectModelSwitchBreadcrumbs(requestedModel, model)
-          }
-
-          sendControlResponseSuccess(message)
+          modelSwitch = applyModel()
+            .catch(error => sendControlResponseError(message, errorMessage(error)))
+            .finally(() => {
+              modelSwitch = undefined
+              if (!waitingForModel.length) return
+              for (const prompt of waitingForModel.splice(0)) enqueue(prompt)
+              void run()
+            })
         } else if (message.request.subtype === 'set_max_thinking_tokens') {
           if (message.request.max_thinking_tokens === null) {
             options.thinkingConfig = undefined
@@ -2868,9 +2890,11 @@ function runHeadlessStreaming(
           }
         } else if (message.request.subtype === 'cancel_async_message') {
           const targetUuid = message.request.message_uuid
+          const waiting = waitingForModel.findIndex(prompt => prompt.uuid === targetUuid)
+          if (waiting >= 0) waitingForModel.splice(waiting, 1)
           const removed = dequeueAllMatching(cmd => cmd.uuid === targetUuid)
           sendControlResponseSuccess(message, {
-            cancelled: removed.length > 0,
+            cancelled: waiting >= 0 || removed.length > 0,
           })
         } else if (message.request.subtype === 'seed_read_state') {
           // Client observed a Read that was later removed from context, so
@@ -3625,14 +3649,16 @@ function runHeadlessStreaming(
       }
       retryableUuid = undefined
 
-      enqueue({
+      const prompt: QueuedCommand = {
         mode: 'prompt' as const,
         // file_attachments rides the protobuf catchall from the web composer.
         // Same-ref no-op when absent (no 'file_attachments' key).
         value: await resolveAndPrepend(message, message.message.content),
         uuid: message.uuid,
         priority: message.priority,
-      })
+      }
+      if (modelSwitch) waitingForModel.push(prompt)
+      else enqueue(prompt)
       // Increment prompt count for attribution tracking and save snapshot
       // The snapshot persists promptCount so it survives compaction
       if (feature('COMMIT_ATTRIBUTION')) {
@@ -3645,8 +3671,9 @@ function runHeadlessStreaming(
           }),
         }))
       }
-      void run()
+      if (!modelSwitch) void run()
     }
+    await modelSwitch
     await contextChecks
     inputClosed = true
     cronScheduler?.stop()

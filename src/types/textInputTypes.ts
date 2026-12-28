@@ -297,6 +297,8 @@ export type QueuePriority = 'now' | 'next' | 'later'
  * Queued command type
  */
 export type QueuedCommand = {
+  /** A headless client stopped this prompt before model validation finished. */
+  interruptedBeforeStart?: boolean
   /** Execution that produced this event. Other internal messages do not wake idle sessions. */
   backgroundTaskId?: string
   value: string | Array<ContentBlockParam>

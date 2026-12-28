@@ -8,7 +8,7 @@ import { runWithCwdOverride } from '../utils/cwd.js'
 import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
-import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, restorePrintSessionMetadata } from './print.js'
 
 test('SDK model switches notify only when the resolved model changes', () => {
   expect(isSdkModelSwitch('sonnet', 'sonnet')).toBe(false)
@@ -393,4 +393,12 @@ test('separate queued prompts at text boundaries without changing their input bl
 test('non-text boundaries do not gain text or separators', () => {
   const image = { type: 'image', source: { type: 'url', url: 'https://example.org/image' } } as const
   expect(joinPromptValues(['a', [image], 'b'])).toEqual([text('a'), image, text('b')])
+})
+
+test('a stopped prompt stays separate from new input after a pending model change', () => {
+  const next = { mode: 'prompt' as const, value: 'continue' }
+  const stopped = { ...next, value: 'stop', interruptedBeforeStart: true }
+  expect(canBatchWith(stopped, next)).toBe(false)
+  expect(canBatchWith(next, stopped)).toBe(false)
+  expect(canBatchWith(next, { ...next })).toBe(true)
 })
