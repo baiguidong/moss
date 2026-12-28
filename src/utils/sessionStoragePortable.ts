@@ -344,6 +344,35 @@ export async function canonicalizePath(dir: string): Promise<string> {
   }
 }
 
+export function sessionWorkingDirectory({ head, tail }: LiteSessionFile): string | undefined {
+  if (tail.includes('"relocatedCwd"')) {
+    for (const line of tail.split('\n').reverse()) {
+      if (!line.includes('"relocatedCwd"')) continue
+      try {
+        const record = JSON.parse(line)
+        if (record?.type === 'relocated' && typeof record.relocatedCwd === 'string') {
+          return record.relocatedCwd
+        }
+      } catch {
+        // The tail can start partway through a record.
+      }
+    }
+  }
+  return extractJsonStringField(head, 'cwd')
+}
+
+export async function containsProjectSession(folder: string, projectPath: string): Promise<boolean> {
+  const entries = await readdir(folder, { withFileTypes: true }).catch(() => [])
+  const normalize = (s: string) => process.platform === 'win32' ? s.toLowerCase() : s
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.jsonl')) continue
+    const lite = await readSessionLite(join(folder, entry.name))
+    const cwd = lite && sessionWorkingDirectory(lite)
+    if (cwd && normalize(cwd.normalize('NFC')) === normalize(projectPath)) return true
+  }
+  return false
+}
+
 /**
  * Finds the project directory for a given path, tolerating hash mismatches
  * for long paths (>200 chars). The CLI uses Bun.hash while the SDK under
@@ -369,10 +398,13 @@ export async function findProjectDir(
     const projectsDir = getProjectsDir()
     try {
       const dirents = await readdir(projectsDir, { withFileTypes: true })
-      const match = dirents.find(
-        d => d.isDirectory() && d.name.startsWith(prefix + '-'),
-      )
-      return match ? join(projectsDir, match.name) : undefined
+      // The first 200 characters can be identical for unrelated projects.
+      for (const entry of dirents) {
+        if (!entry.isDirectory() || !entry.name.startsWith(prefix + '-')) continue
+        const folder = join(projectsDir, entry.name)
+        if (await containsProjectSession(folder, projectPath)) return folder
+      }
+      return undefined
     } catch {
       return undefined
     }

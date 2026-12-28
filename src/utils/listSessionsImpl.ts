@@ -14,6 +14,7 @@ import { getWorktreePathsPortable } from './getWorktreePathsPortable.js'
 import type { LiteSessionFile } from './sessionStoragePortable.js'
 import {
   canonicalizePath,
+  containsProjectSession,
   extractFirstPromptFromHead,
   extractJsonStringField,
   extractLastJsonStringField,
@@ -22,6 +23,7 @@ import {
   MAX_SANITIZED_LENGTH,
   readSessionLite,
   sanitizePath,
+  sessionWorkingDirectory,
   validateUuid,
 } from './sessionStoragePortable.js'
 
@@ -124,8 +126,7 @@ export function parseSessionInfoFromLite(
     extractLastJsonStringField(tail, 'gitBranch') ||
     extractJsonStringField(head, 'gitBranch') ||
     undefined
-  const sessionCwd =
-    extractJsonStringField(head, 'cwd') || projectPath || undefined
+  const sessionCwd = sessionWorkingDirectory(lite) || projectPath || undefined
   // Type-scope tag extraction to the {"type":"tag"} JSONL line to avoid
   // collision with tool_use inputs containing a `tag` parameter (git tag,
   // Docker tags, cloud resource tags). Mirrors sessionStorage.ts:608.
@@ -376,13 +377,12 @@ async function gatherProjectCandidates(
     if (seenDirs.has(dirName)) continue
 
     for (const { path: wtPath, prefix } of indexed) {
-      // Only use startsWith for truncated paths (>MAX_SANITIZED_LENGTH) where
-      // a hash suffix follows. For short paths, require exact match to avoid
-      // /root/project matching /root/project-foo.
+      // Only truncated paths can have a different runtime's hash suffix.
       const isMatch =
         dirName === prefix ||
-        (prefix.length >= MAX_SANITIZED_LENGTH &&
-          dirName.startsWith(prefix + '-'))
+        (prefix.length > MAX_SANITIZED_LENGTH &&
+          dirName.startsWith(prefix.slice(0, MAX_SANITIZED_LENGTH) + '-') &&
+          await containsProjectSession(join(projectsDir, dirent.name), wtPath))
       if (isMatch) {
         seenDirs.add(dirName)
         all.push(
