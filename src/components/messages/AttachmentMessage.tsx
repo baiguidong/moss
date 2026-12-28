@@ -8,6 +8,7 @@ import { getDisplayPath } from 'src/utils/file.js';
 import { formatFileSize } from 'src/utils/format.js';
 import { displayLineCount } from '../../tools/FileReadTool/displayLineCount.js';
 import { MessageResponse } from '../MessageResponse.js';
+import { hookFailureText } from './hookFailure.js';
 import { basename, sep } from 'path';
 import { UserTextMessage } from './UserTextMessage.js';
 import { DiagnosticsDisplay } from '../DiagnosticsDisplay.js';
@@ -296,8 +297,8 @@ export function AttachmentMessage({
         if (attachment.hookEvent === 'Stop' || attachment.hookEvent === 'SubagentStop') {
           return null;
         }
-        // Full hook output is logged to debug log via hookEvents.ts
-        return <Line color="error">{attachment.hookName} hook error</Line>;
+        const detail = hookFailureText(attachment.stderr, verbose || isTranscriptMode);
+        return <Line color="error">{attachment.hookName} hook error{detail && `: ${detail}`}</Line>;
       }
     case 'hook_error_during_execution':
       // Stop hooks are rendered as a summary in SystemStopHookSummaryMessage
