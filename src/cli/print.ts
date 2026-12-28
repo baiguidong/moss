@@ -160,6 +160,7 @@ import {
   getSettings_DEPRECATED,
   getSettingsWithSources,
 } from 'src/utils/settings/settings.js'
+import { SettingsSchema } from 'src/utils/settings/types.js'
 import { settingsChangeDetector } from 'src/utils/settings/changeDetector.js'
 import { applySettingsChange } from 'src/utils/settings/applySettingsChange.js'
 import {
@@ -524,6 +525,27 @@ export function canBatchWith(
     next.workload === head.workload &&
     next.isMeta === head.isMeta
   )
+}
+
+export function mergeSdkFlagSettings(
+  existing: Record<string, unknown>,
+  incoming: Record<string, unknown>,
+): { settings: Record<string, unknown> } | { error: string } {
+  if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+    return { error: 'apply_flag_settings requires a settings object.' }
+  }
+  // Top-level null clears a key. Validate the entire result before changing
+  // the settings cache or the session's model override.
+  const settings = { ...existing, ...incoming }
+  for (const key of Object.keys(settings)) {
+    if (settings[key] === null) delete settings[key]
+  }
+  const result = SettingsSchema().safeParse(settings)
+  if (!result.success) {
+    const fields = uniq(result.error.issues.map(issue => issue.path.join('.') || 'settings'))
+    return { error: `Invalid apply_flag_settings fields (${fields.join(', ')}). Previous settings are unchanged.` }
+  }
+  return { settings }
 }
 
 export async function runHeadless(
@@ -3390,22 +3412,13 @@ function runHeadlessStreaming(
           // model switches so we can inject breadcrumbs and notify listeners.
           const prevModel = getMainLoopModel()
 
-          // Merge the provided settings into the in-memory flag settings
-          const existing = getFlagSettingsInline() ?? {}
           const incoming = message.request.settings
-          // Shallow-merge top-level keys; getSettingsForSource handles
-          // the deep merge with file-based flag settings via mergeWith.
-          // JSON serialization drops `undefined`, so callers use `null`
-          // to signal "clear this key". Convert nulls to deletions so
-          // SettingsSchema().safeParse() doesn't reject the whole object
-          // (z.string().optional() accepts string | undefined, not null).
-          const merged = { ...existing, ...incoming }
-          for (const key of Object.keys(merged)) {
-            if (merged[key as keyof typeof merged] === null) {
-              delete merged[key as keyof typeof merged]
-            }
+          const merged = mergeSdkFlagSettings(getFlagSettingsInline() ?? {}, incoming)
+          if ('error' in merged) {
+            sendControlResponseError(message, merged.error)
+            continue
           }
-          setFlagSettingsInline(merged)
+          setFlagSettingsInline(merged.settings)
           // Route through notifyChange so fanOut() resets the settings cache
           // before listeners run. The subscriber at :392 calls
           // applySettingsChange for us. Pre-#20625 this was a direct

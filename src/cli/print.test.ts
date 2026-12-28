@@ -8,7 +8,25 @@ import { runWithCwdOverride } from '../utils/cwd.js'
 import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
-import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, restorePrintSessionMetadata } from './print.js'
+import { canBatchWith, createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, isSdkModelSwitch, joinPromptValues, mergeSdkFlagSettings, restorePrintSessionMetadata } from './print.js'
+
+test('an invalid SDK settings patch cannot partially change the session model', () => {
+  const previous = { language: 'french', alwaysThinkingEnabled: false, model: 'haiku' }
+  const rejected = mergeSdkFlagSettings(previous, { model: 'sonnet', alwaysThinkingEnabled: 'invalid-value' })
+  expect(rejected).not.toHaveProperty('settings')
+  expect(rejected).toHaveProperty('error', expect.stringContaining('alwaysThinkingEnabled'))
+  expect(JSON.stringify(rejected)).not.toContain('invalid-value')
+  expect(mergeSdkFlagSettings(previous, { language: 'chinese' })).toEqual({
+    settings: { language: 'chinese', alwaysThinkingEnabled: false, model: 'haiku' },
+  })
+})
+
+test('SDK settings allow clearing one key and reject invalid nested values', () => {
+  const previous = { language: 'french', model: 'haiku' }
+  expect(mergeSdkFlagSettings(previous, { language: null })).toEqual({ settings: { model: 'haiku' } })
+  expect(mergeSdkFlagSettings(previous, { permissions: { allow: 42 } })).toHaveProperty('error')
+  expect(previous.language).toBe('french')
+})
 
 test('SDK model switches notify only when the resolved model changes', () => {
   expect(isSdkModelSwitch('sonnet', 'sonnet')).toBe(false)
