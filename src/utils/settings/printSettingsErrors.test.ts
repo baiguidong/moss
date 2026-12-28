@@ -1,12 +1,46 @@
 import { expect, spyOn, test } from 'bun:test'
 import * as settings from './settings.js'
 import { getMainLoopModelOverride, setMainLoopModelOverride } from '../../bootstrap/state.js'
-import { getStartupModel } from '../model/model.js'
+import { getMainLoopModel, getStartupModel } from '../model/model.js'
+import { isModelAllowed } from '../model/modelAllowlist.js'
+import { getModelStrings } from '../model/modelStrings.js'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { getRejectedSandboxSettings, parseSettingsFile } from './settings.js'
 import { formatPrintSettingsErrors, formatRestrictedModelWarning } from './printSettingsErrors.js'
+
+test('model aliases check the resolved deployment and fall back without the blocked override', () => {
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: ['haiku'] })
+  const previous = getMainLoopModelOverride()
+  const env = { ...process.env }
+  try {
+    process.env.ANTHROPIC_DEFAULT_HAIKU_MODEL = 'claude-sonnet-4-5'
+    setMainLoopModelOverride('haiku')
+    expect(isModelAllowed('haiku')).toBe(false)
+    expect(getStartupModel().override).toBe(getModelStrings().haiku45)
+    expect(getMainLoopModel()).toBe(getModelStrings().haiku45)
+    read.mockReturnValue({ availableModels: ['sonnet'] })
+    expect(isModelAllowed('haiku')).toBe(true)
+    process.env.ANTHROPIC_DEFAULT_SONNET_MODEL = 'third-party'
+    setMainLoopModelOverride('sonnet')
+    expect(isModelAllowed('sonnet[1m]')).toBe(false)
+    expect(getStartupModel().resolved).toBe(getModelStrings().sonnet46)
+    expect(getMainLoopModel()).toBe(getModelStrings().sonnet46)
+    read.mockReturnValue({ availableModels: ['sonnet', 'third-party'] })
+    expect(isModelAllowed('sonnet')).toBe(true)
+    expect(getStartupModel().resolved).toBe('third-party')
+    read.mockReturnValue({})
+    expect(getStartupModel().resolved).toBe('third-party')
+  } finally {
+    read.mockRestore()
+    setMainLoopModelOverride(previous)
+    for (const key of ['ANTHROPIC_DEFAULT_HAIKU_MODEL', 'ANTHROPIC_DEFAULT_SONNET_MODEL']) {
+      if (env[key] === undefined) delete process.env[key]
+      else process.env[key] = env[key]
+    }
+  }
+})
 
 test('print mode never passes a blocked model override to the query engine', () => {
   const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: ['sonnet'] })

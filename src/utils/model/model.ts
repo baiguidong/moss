@@ -79,7 +79,7 @@ function getModelSelection() {
 
 export function getStartupModel() {
   const { setting, restricted, modelOverride } = getModelSelection()
-  const resolved = parseUserSpecifiedModel(setting || getDefaultMainLoopModel())
+  const resolved = setting ? parseUserSpecifiedModel(setting) : getFallbackModel(restricted)
   // Print queries use explicit overrides directly, bypassing getMainLoopModel().
   // Leave an absent override unset so SDK initialization can still select an agent.
   return {
@@ -103,9 +103,22 @@ export function getStartupModel() {
  * @returns The resolved model name to use
  */
 export function getMainLoopModel(): ModelName {
-  const model = getUserSpecifiedModelSetting()
+  const { setting: model, restricted } = getModelSelection()
   if (model !== undefined && model !== null) {
     return parseUserSpecifiedModel(model)
+  }
+  return getFallbackModel(restricted)
+}
+
+function getFallbackModel(restricted?: string): ModelName {
+  if (restricted) {
+    const family = restricted.trim().toLowerCase().replace(/\[1m\]$/, '')
+    const models = getModelStrings()
+    const builtin = family === 'haiku' ? models.haiku45
+      : family === 'opus' || family === 'best' ? models.opus46
+      : family === 'sonnet' || family === 'opusplan' ? getBuiltinSonnetModel()
+      : undefined
+    if (builtin && isModelAllowed(builtin)) return builtin
   }
   return getDefaultMainLoopModel()
 }
@@ -133,6 +146,10 @@ export function getDefaultSonnetModel(): ModelName {
   if (process.env.ANTHROPIC_DEFAULT_SONNET_MODEL) {
     return process.env.ANTHROPIC_DEFAULT_SONNET_MODEL
   }
+  return getBuiltinSonnetModel()
+}
+
+function getBuiltinSonnetModel(): ModelName {
   // Default to Sonnet 4.5 for 3P since they may not have 4.6 yet
   if (getAPIProvider() !== 'firstParty') {
     return getModelStrings().sonnet45
@@ -185,6 +202,9 @@ export function getRuntimeMainLoopModel(params: {
  * @returns The default model setting to use
  */
 export function getDefaultMainLoopModelSetting(): ModelName | ModelAlias {
+  if (process.env.ANTHROPIC_DEFAULT_SONNET_MODEL && !isModelAllowed('sonnet')) {
+    return getBuiltinSonnetModel()
+  }
   return getDefaultSonnetModel()
 }
 

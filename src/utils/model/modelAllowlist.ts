@@ -86,6 +86,16 @@ function familyHasSpecificEntries(
   return false
 }
 
+// An environment redirect is a deployment choice, not permission to use
+// that deployment. Match it as a concrete model, including for [1m] aliases.
+function redirectedAlias(model: string): string | undefined {
+  const base = model.replace(/\[1m\]$/, '')
+  if (!isModelAlias(base)) return
+  const family = base === 'best' ? 'opus' : base === 'opusplan' ? 'sonnet' : base
+  if (!process.env[`ANTHROPIC_DEFAULT_${family.toUpperCase()}_MODEL`]) return
+  return resolveOverriddenModel(parseUserSpecifiedModel(base)).trim().toLowerCase()
+}
+
 /**
  * Check if a model is allowed by the availableModels allowlist in settings.
  * If availableModels is not set, all models are allowed.
@@ -108,7 +118,8 @@ export function isModelAllowed(model: string): boolean {
   }
 
   const resolvedModel = resolveOverriddenModel(model)
-  const normalizedModel = resolvedModel.trim().toLowerCase()
+  const requested = resolvedModel.trim().toLowerCase()
+  const normalizedModel = redirectedAlias(requested) ?? requested
   const normalizedAllowlist = availableModels.map(m => m.trim().toLowerCase())
 
   // Direct match (alias-to-alias or full-name-to-full-name)
@@ -148,7 +159,7 @@ export function isModelAllowed(model: string): boolean {
 
   // If any non-family alias in the allowlist resolves to the input model
   for (const entry of normalizedAllowlist) {
-    if (!isModelFamilyAlias(entry) && isModelAlias(entry)) {
+    if (!isModelFamilyAlias(entry) && isModelAlias(entry) && !redirectedAlias(entry)) {
       const resolved = parseUserSpecifiedModel(entry).toLowerCase()
       if (resolved === normalizedModel) {
         return true
