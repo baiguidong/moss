@@ -3,6 +3,7 @@ import chalk from 'chalk'
 import { spawnSync } from 'child_process'
 import {
   copyFile,
+  lstat,
   mkdir,
   readdir,
   readFile,
@@ -274,6 +275,21 @@ function worktreePathFor(repoRoot: string, slug: string): string {
   return join(worktreesDir(repoRoot), flattenSlug(slug))
 }
 
+// Never let a checked-in directory link redirect worktree reads or writes.
+async function checkWorktreePath(repoRoot: string, worktreePath: string): Promise<void> {
+  const dir = worktreesDir(repoRoot)
+  for (const path of [dirname(dir), dir, worktreePath]) {
+    const entry = await lstat(path).catch(error => {
+      if (getErrnoCode(error) === 'ENOENT') return undefined
+      throw error
+    })
+    if (!entry) return
+    if (entry.isSymbolicLink()) {
+      throw new Error(`Cannot create or resume worktree through a symlink: ${path}`)
+    }
+  }
+}
+
 /**
  * Creates a new git worktree for the given slug, or resumes it if it already exists.
  * Named worktrees reuse the same path across invocations, so the existence check
@@ -287,6 +303,7 @@ async function getOrCreateWorktree(
 ): Promise<WorktreeCreateResult> {
   const worktreePath = worktreePathFor(repoRoot, slug)
   const worktreeBranch = worktreeBranchName(slug)
+  await checkWorktreePath(repoRoot, worktreePath)
 
   // Resume without fetching. The linked HEAD may already contain unpushed
   // commits, so comparing against itself would make them safe to discard.
@@ -307,6 +324,7 @@ async function getOrCreateWorktree(
   }
 
   // New worktree: fetch base branch then add
+  await checkWorktreePath(repoRoot, worktreePath)
   await mkdir(worktreesDir(repoRoot), { recursive: true })
 
   const fetchEnv = { ...process.env, ...GIT_NO_PROMPT_ENV }
@@ -379,6 +397,7 @@ async function getOrCreateWorktree(
   // Saves a `git branch -D` subprocess (~15ms spawn overhead) on every create.
   addArgs.push('-B', worktreeBranch, worktreePath, baseBranch)
 
+  await checkWorktreePath(repoRoot, worktreePath)
   const { code: createCode, stderr: createStderr } =
     await execFileNoThrowWithCwd(gitExe(), addArgs, { cwd: repoRoot })
   if (createCode !== 0) {

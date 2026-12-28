@@ -29,6 +29,34 @@ test('worktree includes keep unquoted names in the root and ignored directories'
   }
 })
 
+test('named worktree creation refuses symlinks before creating a branch', async () => {
+  const { createWorktreeForSession } = await import('../utils/worktree.js')
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-tree-link-')))
+  const repo = join(root, 'repo')
+  const outside = join(root, 'outside')
+  const previous = getCurrentWorktreeSession()
+  const git = (...args: string[]) => spawnSync('git', args, {
+    cwd: repo, env: { HOME: root, PATH: process.env.PATH }, encoding: 'utf8',
+  })
+  try {
+    await mkdir(repo)
+    await mkdir(outside)
+    expect(git('init', '-b', 'main').status).toBe(0)
+    expect(git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-m', 'base').status).toBe(0)
+    const dir = join(repo, '.moss')
+    await mkdir(dir)
+    await symlink(outside, join(dir, 'worktrees'), 'junction')
+    await runWithCwdOverride(repo, async () => {
+      await expect(createWorktreeForSession('owner', 'side')).rejects.toThrow(/symlink/i)
+    })
+    expect(git('branch', '--list', 'worktree-side').stdout).toBe('')
+    await expect(realpath(join(outside, 'side'))).rejects.toThrow()
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('reentering a named worktree counts its existing unpushed commits', async () => {
   const { createWorktreeForSession, inspectWorktreeChanges } = await import('../utils/worktree.js')
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-resume-tree-')))
