@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { getEmptyToolPermissionContext } from '../Tool.js'
 import { AgentTool } from '../tools/AgentTool/AgentTool.js'
 import { GENERAL_PURPOSE_AGENT } from '../tools/AgentTool/built-in/generalPurposeAgent.js'
+import { getPrompt } from '../tools/AgentTool/prompt.js'
 import { SendMessageTool } from '../tools/SendMessageTool/SendMessageTool.js'
 import { asSessionId } from '../types/ids.js'
 import { toolToAPISchema } from './api.js'
@@ -10,6 +11,28 @@ import { clearToolSchemaCache, getToolSchemaCache } from './toolSchemaCache.js'
 
 describe('Agent Teams tool exposure', () => {
   beforeEach(() => clearToolSchemaCache())
+
+  test('include the agent list inline when attachment delivery is disabled', async () => {
+    const flags = ['CLAUDE_CODE_AGENT_LIST_IN_MESSAGES', 'CLAUDE_CODE_DISABLE_ATTACHMENTS', 'CLAUDE_CODE_SIMPLE']
+    const before = flags.map(key => process.env[key])
+    try {
+      process.env.CLAUDE_CODE_AGENT_LIST_IN_MESSAGES = '1'
+      for (const key of flags.slice(1)) {
+        process.env[key] = '1'
+        const prompt = await getPrompt([GENERAL_PURPOSE_AGENT])
+        expect(prompt).toContain('- general-purpose:')
+        expect(prompt).not.toContain('listed in <system-reminder>')
+        delete process.env[key]
+      }
+      expect(await getPrompt([GENERAL_PURPOSE_AGENT])).toContain('listed in <system-reminder>')
+    } finally {
+      flags.forEach((key, index) => {
+        const value = before[index]
+        if (value === undefined) delete process.env[key]
+        else process.env[key] = value
+      })
+    }
+  })
 
   test('a named agent subset cannot inherit the general-purpose default', async () => {
     const render = (allowedAgentTypes?: string[]) => toolToAPISchema(AgentTool, {
