@@ -1,0 +1,447 @@
+{
+  "rea": {
+    "printNew327": {
+      "evidence_id": "ev_6be00a664e032bcb879af37f3ea0dee68ce7a48f4a95eab82633cfed6bce5711",
+      "exit": 0,
+      "results": [
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "VISIBLE325 text that has already been displayed\nAPI Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "VISIBLE325 text that has already been displayed\nAPI Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "OK258\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "printOld327": {
+      "evidence_id": "ev_75e47ce92cd2f282adf0ee0e997e3e8c7b59eb1adcf1aea9db9661ca531bccb7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "API Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "API Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "OK258\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "printUp327": {
+      "evidence_id": "ev_9c417e133819f739edddd43456584bd0881ac831751fff69f5f16215db933e80",
+      "exit": 0,
+      "results": [
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "VISIBLE325 text that has already been displayed\nAPI Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 1,
+              "signal": null,
+              "out": "VISIBLE325 text that has already been displayed\nAPI Error: Server error mid-response. The response above may be incomplete.\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "OK258\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "code": 0,
+              "signal": null,
+              "out": "REPLACED325\n",
+              "err": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

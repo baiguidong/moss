@@ -1,0 +1,2050 @@
+{
+  "rea": {
+    "dropNew325": {
+      "evidence_id": "ev_4cdac56cc51642ea9a76f5b61e537497d0e2d20646bb655a69cd2fa2078ad838",
+      "exit": 0,
+      "results": [
+        {
+          "key": "drop",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "closed",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "two",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "BEFORE325",
+                "BEFORE325",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "end",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "dropOld325": {
+      "evidence_id": "ev_ace014624b9e9050d23eebc0b2542282e9b028a4a6e4b48878055ee68be98ef8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "drop",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "closed",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "two",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "BEFORE325",
+                "BEFORE325",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "end",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"Continue from where you left off.\"}]"
+              ],
+              [
+                "assistant",
+                false,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"No response requested.\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "dropUp325": {
+      "evidence_id": "ev_a60d1790147416f08a4c19155e19f410fc7341723ecd475c070c298b28056b94",
+      "exit": 0,
+      "results": [
+        {
+          "key": "drop",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "closed",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "two",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "BEFORE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "BEFORE325",
+                "BEFORE325",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"BEFORE325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "end",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "previous": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "325": [
+      {
+        "key": "drop",
+        "meta": [],
+        "visible": true,
+        "done": true,
+        "error": false,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [],
+            "previous": false,
+            "stream": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [],
+            "previous": true,
+            "stream": true
+          }
+        ]
+      }
+    ]
+  }
+}

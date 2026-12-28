@@ -1,0 +1,2382 @@
+{
+  "rea": {
+    "resumeNew326": {
+      "evidence_id": "ev_c922d93bd7e0e5fa32e44fae19e0de26ac3ccb0764a40f829400e6770ef166a4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "overrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "serverrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "resumeOld326": {
+      "evidence_id": "ev_d56474cf08708760c01236b0b199e9bcd926f56b37d0b389043215957fe433be",
+      "exit": 0,
+      "results": [
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "overrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "serverrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: 400 FINAL325"
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 FINAL325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: 400 FINAL325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-4-6",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "resumeUp326": {
+      "evidence_id": "ev_27421992003484edc658cb31180170b64dd6b0c3a9c4c96c4366d3768f55c292",
+      "exit": 0,
+      "results": [
+        {
+          "key": "recover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "overrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "serverrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "endrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325"
+              ]
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": true,
+              "previous": [
+                "VISIBLE325",
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"Your response above was cut off mid-stream. Resume directly from where "
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nYour response above was cut o"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "openrecover",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "REPLACED325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "REPLACED325"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "REPLACED325",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"REPLACED325\"}]"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "over",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        },
+        {
+          "key": "server",
+          "events": [
+            {
+              "phase": 0,
+              "stream": true,
+              "resume": false,
+              "previous": null
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "resume": false,
+              "previous": [
+                "VISIBLE325"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "messages": [
+                "VISIBLE325 text that has already been displayed",
+                "VISIBLE325 text that has already been displayed",
+                "API Error: Server error mid-response. The response above may be incomplete."
+              ],
+              "code": 1,
+              "signal": null,
+              "done": "rror: Server error mid-response. The response above may be incomplete.",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "messages": [
+                "OK258",
+                "OK258"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "OK258",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ]
+            ],
+            [
+              [
+                "user",
+                null,
+                null,
+                "\"LARGE258xxxxxxxxxx\""
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"<system-reminder>\\nAttribution for git commits a"
+              ],
+              [
+                "api-request-blob",
+                null,
+                null,
+                "[{\"type\":\"text\",\"text\":\"# Environment\\nYou have been invoked in the foll"
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"VISIBLE325 text that has already been displayed\""
+              ],
+              [
+                "assistant",
+                true,
+                "<synthetic>",
+                "[{\"type\":\"text\",\"text\":\"API Error: Server error mid-response. The respon"
+              ],
+              [
+                "user",
+                null,
+                null,
+                "\"NEXT258\""
+              ],
+              [
+                "assistant",
+                null,
+                "claude-sonnet-5-5",
+                "[{\"type\":\"text\",\"text\":\"OK258\"}]"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "326": [
+      {
+        "key": "server",
+        "meta": [],
+        "visible": true,
+        "done": false,
+        "error": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [],
+            "previous": false,
+            "stream": true
+          }
+        ]
+      }
+    ]
+  }
+}
