@@ -3,9 +3,9 @@ import React from 'react';
 import { Box, render, Text } from '../ink.js';
 import { KeybindingSetup } from '../keybindings/KeybindingProviderSetup.js';
 import { AppStateProvider } from '../state/AppState.js';
+import { resetInvalidConfig } from '../utils/config.js';
 import type { ConfigParseError } from '../utils/errors.js';
 import { getBaseRenderOptions } from '../utils/renderOptions.js';
-import { jsonStringify, writeFileSync_DEPRECATED } from '../utils/slowOperations.js';
 import type { ThemeName } from '../utils/theme.js';
 import { Select } from './CustomSelect/index.js';
 import { Dialog } from './design-system/Dialog.js';
@@ -141,13 +141,13 @@ export async function showInvalidConfigDialog({
           void resolve();
           process.exit(1);
         }} onReset={() => {
-          writeFileSync_DEPRECATED(error.filePath, jsonStringify(error.defaultConfig, null, 2), {
-            flush: false,
-            encoding: 'utf8'
-          });
+          const reset = resetInvalidConfig(error);
           unmount();
           void resolve();
-          process.exit(0);
+          if (!reset) {
+            process.stderr.write(`Could not safely reset ${error.filePath}. Check the file and its backups before retrying.\n`);
+          }
+          process.exit(reset ? 0 : 1);
         }} />
         </KeybindingSetup>
       </AppStateProvider>, renderOptions);

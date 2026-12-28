@@ -233,6 +233,41 @@ test('shutdown after invalid startup configuration preserves the file through bo
   expect(await Bun.file(file).text()).toBe(source)
 })
 
+test('interactive reset requires a backup, an unchanged source and the config lock', () => {
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    import { mkdirSync, readFileSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { enableConfigs, resetInvalidConfig } = await import('./src/utils/config.ts')
+    const path = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const backups = process.env.MOSS_CONFIG_DIR + '/backups'
+    const original = '{"probe":'
+    writeFileSync(path, original)
+    let failure
+    try { enableConfigs() } catch (error) { failure = error }
+    assert.ok(failure)
+    const read = () => readFileSync(path, 'utf8')
+    mkdirSync(path + '.lock')
+    assert.equal(resetInvalidConfig(failure), false)
+    assert.equal(read(), original)
+    rmdirSync(path + '.lock')
+    rmdirSync(backups)
+    writeFileSync(backups, 'blocked')
+    assert.equal(resetInvalidConfig(failure), false)
+    assert.equal(read(), original)
+    unlinkSync(backups)
+    writeFileSync(path, '{"fixed":true}')
+    assert.equal(resetInvalidConfig(failure), false)
+    assert.equal(read(), '{"fixed":true}')
+    writeFileSync(path, original)
+    assert.equal(resetInvalidConfig(failure), true)
+    assert.deepEqual(JSON.parse(read()), JSON.parse(JSON.stringify(failure.defaultConfig)))
+    assert.ok(readdirSync(backups).some(name => readFileSync(backups + '/' + name, 'utf8') === original))
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, encoding: 'utf8' })
+  expect(child.status, child.stderr).toBe(0)
+})
+
 test('a global config save preserves malformed project entries while removing legacy history', async () => {
   const projects = { missing: null, invalid: 'legacy', valid: { allowedTools: [], history: ['old'] } }
   writeFileSync(file, JSON.stringify({ projects }))

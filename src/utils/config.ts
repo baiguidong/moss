@@ -1084,7 +1084,16 @@ function getConfigBackupDir(): string {
   return join(getMossConfigHomeDir(), 'backups')
 }
 
-function reportCorruptConfigBackup(file: string): void {
+function reportCorruptConfigBackup(file: string): boolean {
+  try {
+    return backupCorruptConfig(file)
+  } catch (error) {
+    logForDebugging(`Could not back up corrupted config: ${error}`, { level: 'error' })
+    return false
+  }
+}
+
+function backupCorruptConfig(file: string): boolean {
   const fs = getFsImplementation()
   // Try to backup the corrupted config file (only if not already backed up)
   const fileBase = basename(file)
@@ -1109,30 +1118,48 @@ function reportCorruptConfigBackup(file: string): void {
     try {
       if (fs.readFileSync(join(corruptedBackupDir, backup), { encoding: 'utf-8' }) === currentContent) {
         process.stderr.write('The corrupted file has already been backed up.\n')
-        return
+        return true
       }
     } catch {
       // A previous copy may have disappeared since the listing.
     }
   }
   const backupPath = join(corruptedBackupDir, `${fileBase}.corrupted.${Date.now()}`)
+  fs.copyFileSync(file, backupPath)
+  logForDebugging(`Corrupted config backed up to: ${backupPath}`, { level: 'error' })
+  process.stderr.write(`The corrupted file has been backed up to: ${backupPath}\n`)
+  return true
+}
+
+// Keep the source out of logged errors while the recovery dialog is open.
+const invalidConfigSources = new WeakMap<ConfigParseError, string>()
+
+export function resetInvalidConfig(error: ConfigParseError): boolean {
+  const original = invalidConfigSources.get(error)
+  if (original === undefined) return false
+  const file = error.filePath
+  const fs = getFsImplementation()
+  let release
   try {
-    fs.copyFileSync(file, backupPath)
-    logForDebugging(`Corrupted config backed up to: ${backupPath}`, { level: 'error' })
-    process.stderr.write(`The corrupted file has been backed up to: ${backupPath}\n`)
-  } catch (error) {
-    logForDebugging(`Could not back up corrupted config: ${error}`, { level: 'error' })
+    release = lockfile.lockSync(file, { lockfilePath: `${file}.lock`, realpath: false })
+    if (fs.readFileSync(file, { encoding: 'utf-8' }) !== original) return false
+    if (!reportCorruptConfigBackup(file)) return false
+    if (fs.readFileSync(file, { encoding: 'utf-8' }) !== original) return false
+    writeFileSyncAndFlush_DEPRECATED(file, jsonStringify(error.defaultConfig, null, 2), {
+      encoding: 'utf-8', mode: 0o600,
+    })
+    return true
+  } catch {
+    return false
+  } finally {
+    release?.()
   }
 }
 
 export function preserveInvalidConfigOnExit(error: ConfigParseError): string {
   if (error.filePath !== getGlobalMossFile()) return ''
   protectedConfigFile = error.filePath
-  try {
-    reportCorruptConfigBackup(error.filePath)
-  } catch (backupError) {
-    logForDebugging(`Could not back up corrupted config: ${backupError}`, { level: 'error' })
-  }
+  reportCorruptConfigBackup(error.filePath)
   if (error.backupPath) return ''
   const missing = error.backupPath === null ? 'No backup of this file was found.\n' : ''
   return missing + `Fix the JSON in ${error.filePath}, or move the file aside to start with default settings.\n`
@@ -1192,7 +1219,9 @@ function getConfig<A>(
       // Throw a ConfigParseError with the file path and default config
       const errorMessage =
         error instanceof Error ? error.message : String(error)
-      throw new ConfigParseError(errorMessage, file, createDefault())
+      const parseError = new ConfigParseError(errorMessage, file, createDefault())
+      if (purpose === 'startup') invalidConfigSources.set(parseError, fileContent)
+      throw parseError
     }
   } catch (error) {
     // Handle file not found - check for backup and return default
