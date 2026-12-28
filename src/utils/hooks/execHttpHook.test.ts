@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test'
 import { execHttpHook } from './execHttpHook.js'
+// Keep cold module loading outside the local HTTP request's two-second budget.
+import '../sandbox/sandbox-adapter.js'
 
 test('HTTP hooks derive framing from the body and keep unrelated headers', async () => {
   const body = JSON.stringify({ message: '你好' })
