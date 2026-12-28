@@ -1,5 +1,5 @@
 import { getSessionRuntimeContext } from '../../utils/sessionIdContext.js'
-import { DEFAULT_CRON_JITTER_CONFIG, getDesktopCronHostId } from '../../utils/cronTasks.js'
+import { DEFAULT_CRON_JITTER_CONFIG, getDesktopCronHostId, hasCronTasksSync } from '../../utils/cronTasks.js'
 import { isEnvTruthy } from '../../utils/envUtils.js'
 
 export const DEFAULT_MAX_AGE_DAYS =
@@ -11,6 +11,12 @@ export const DEFAULT_MAX_AGE_DAYS =
  */
 export function isCronEnabled(): boolean {
   return !isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_CRON)
+}
+
+export function canManageCronTasks(): boolean {
+  if (isCronEnabled()) return true
+  // Disabled CLI sessions may clean up the current project's saved jobs.
+  return !getSessionRuntimeContext()?.cron && !getDesktopCronHostId() && hasCronTasksSync()
 }
 
 /**

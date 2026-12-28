@@ -15,7 +15,7 @@ import {
   CRON_DELETE_DESCRIPTION,
   CRON_DELETE_TOOL_NAME,
   isDurableCronEnabled,
-  isCronEnabled,
+  canManageCronTasks,
 } from './prompt.js'
 import { renderDeleteResultMessage, renderDeleteToolUseMessage } from './UI.js'
 
@@ -45,7 +45,7 @@ export const CronDeleteTool = buildTool({
     return outputSchema()
   },
   isEnabled() {
-    return isCronEnabled()
+    return canManageCronTasks()
   },
   async description() {
     return CRON_DELETE_DESCRIPTION

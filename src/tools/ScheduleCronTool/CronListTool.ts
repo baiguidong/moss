@@ -7,6 +7,7 @@ import { lazySchema } from '../../utils/lazySchema.js'
 import { getTeammateContext } from '../../utils/teammateContext.js'
 import {
   buildCronListPrompt,
+  canManageCronTasks,
   CRON_LIST_DESCRIPTION,
   CRON_LIST_TOOL_NAME,
   isDurableCronEnabled,
@@ -51,7 +52,7 @@ export const CronListTool = buildTool({
     return outputSchema()
   },
   isEnabled() {
-    return isCronEnabled()
+    return canManageCronTasks()
   },
   isConcurrencySafe() {
     return true
@@ -89,12 +90,15 @@ export const CronListTool = buildTool({
     return { data: { jobs } }
   },
   mapToolResultToToolResultBlockParam(output, toolUseID) {
+    const warning = isCronEnabled()
+      ? ''
+      : 'Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\n'
     return {
       tool_use_id: toolUseID,
       type: 'tool_result',
       content:
         output.jobs.length > 0
-          ? output.jobs
+          ? warning + output.jobs
               .map(
                 j =>
                   `${j.id} — ${j.humanSchedule}${j.recurring ? ' (recurring)' : ' (one-shot)'}${j.durable === false ? ' [session-only]' : ''}${j.timezone ? ` [${j.timezone}]` : ''}${j.expiresAt !== undefined ? ` [expires ${new Date(j.expiresAt).toISOString()}]` : ''}${j.enabled === false ? ' [paused]' : ''}${j.status ? ` [${j.status}]` : ''}: ${truncate(j.prompt, 80, true)}${j.lastError ? `; error: ${j.lastError}` : ''}`,

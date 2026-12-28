@@ -26,6 +26,39 @@ async function setup() {
   return { root, file, scope }
 }
 
+test('disabled scheduling still permits cleanup of saved project tasks only', async () => {
+  const f = await setup()
+  const previous = process.env.CLAUDE_CODE_DISABLE_CRON
+  try {
+    process.env.CLAUDE_CODE_DISABLE_CRON = '1'
+    await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('cron-off'), null, async () => {
+      const file = getCronFilePath()
+      await mkdir(join(f.root, '.moss'))
+      const enabled = () => [CronCreateTool.isEnabled(), CronListTool.isEnabled(), CronDeleteTool.isEnabled()]
+      for (const body of ['{', '{"tasks":[]}']) {
+        await writeFile(file, body)
+        expect(enabled()).toEqual([false, false, false])
+      }
+      const task = { id: 'one', cron: '0 9 * * *', prompt: 'reminder', createdAt: 1 }
+      await writeFile(file, JSON.stringify({ tasks: [task] }))
+      expect(enabled()).toEqual([false, true, true])
+      const { data } = await CronListTool.call()
+      const result = CronListTool.mapToolResultToToolResultBlockParam(data, 'list')
+      expect(result.content).toContain('will not run here')
+      expect(result.content).toContain('reminder')
+      expect(await CronDeleteTool.validateInput({ id: 'one' })).toEqual({ result: true })
+      await CronDeleteTool.call({ id: 'one' })
+      expect(JSON.parse(await readFile(file, 'utf8')).tasks).toEqual([])
+      expect(enabled()).toEqual([false, false, false])
+    }, { kind: 'session', sessionId: 'cron-off' }, { MOSS_CONFIG_DIR: f.root }), f.root)
+    await writeFile(f.file, '{"tasks":[{"id":"another-session"}]}')
+    expect(f.scope('other', () => CronListTool.isEnabled())).toBe(false)
+  } finally {
+    if (previous === undefined) delete process.env.CLAUDE_CODE_DISABLE_CRON
+    else process.env.CLAUDE_CODE_DISABLE_CRON = previous
+  }
+})
+
 test('a durable cron edit preserves an unreadable project file and session tasks still work', async () => {
   const f = await setup()
   await runWithCwdOverride(f.root, () => runWithSessionIdContext(asSessionId('cron-repair'), null, async () => {
