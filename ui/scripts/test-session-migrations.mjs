@@ -397,7 +397,11 @@ async function testRecap() {
   assert.equal(recaps().length, 1);
   const title = await page.evaluate(async id => (await window.agentDesktop.getSession({ sessionId: id })).title, work.id);
   await browser.close(); await target.close(); await launch(); await openSession(title);
-  await menu();
+  // Restoration is asynchronous. The saved recap is available before a refresh.
+  await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
+  assert.equal(recaps().length, 1);
+  await panel().getByRole('button', { name: '重新生成' }).click();
+  for (let i = 0; i < 400 && recaps().length < 2; i++) await new Promise(r => setTimeout(r, 25));
   await panel().getByText('已将发布目标改为预览版', { exact: false }).waitFor();
   assert.equal(recaps().length, 2);
   assert.ok(JSON.stringify(recaps()[1].messages).includes(correction));
@@ -417,7 +421,14 @@ async function testRecap() {
   assert.equal(recaps().length, 4);
   assert.ok(!JSON.stringify(recaps().at(-1).messages).includes(goal));
   const detail = await page.evaluate(id => window.agentDesktop.getSession({ sessionId: id }), plain.id);
-  assert.ok(!JSON.stringify(detail.history).includes('已将发布目标改为预览版'));
+  const saved = event => event.type === 'system' && event.subtype === 'away_summary';
+  assert.ok(detail.history.some(event => saved(event) && event.content.includes('已将发布目标改为预览版')));
+  assert.ok(!JSON.stringify(detail.history.filter(event => !saved(event))).includes('已将发布目标改为预览版'));
+  const next = '回顾之后继续轻量对话';
+  await send(plain.id, next);
+  const after = requests.find(body => JSON.stringify(body.messages).includes(next));
+  assert.ok(after);
+  assert.ok(!JSON.stringify(after.messages).includes('已将发布目标改为预览版'));
   console.log('PASS Electron manual recap: both modes and entry points, empty, 18 turns, corrected goal, current model, no tools, cache, restore, cancel, retry, draft and transcript isolation');
 }
 
