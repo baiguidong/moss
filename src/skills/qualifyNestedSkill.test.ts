@@ -48,7 +48,7 @@ test('desktop skill reload evicts only the changed project and stops on disposal
 test('skill watchers follow restored directories without monitoring their siblings', async () => {
   const { watchSkillDirectories } = await import('../utils/skills/skillChangeDetector.js')
   const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-skill-reload-')))
-  const parent = join(dir, '.moss')
+  const parent = join(dir, '.git', 'project', '.moss')
   const roots = ['skills', 'commands'].map(name => join(parent, name))
   for (const path of roots) {
     await mkdir(path, { recursive: true })
@@ -62,6 +62,8 @@ test('skill watchers follow restored directories without monitoring their siblin
   try {
     await once(watcher, 'ready')
     await writeFile(join(parent, 'unrelated.md'), 'ignore')
+    await mkdir(join(parent, 'skills', '.git'))
+    await writeFile(join(parent, 'skills', '.git', 'internal.md'), 'ignore')
     for (const path of roots) {
       const removed = once(watcher, 'unlink', { signal: AbortSignal.timeout(4000) })
       await rename(path, join(dir, 'away'))

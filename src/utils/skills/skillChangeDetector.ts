@@ -147,10 +147,13 @@ export function watchSkillDirectories(
       if (stats && !stats.isFile() && !stats.isDirectory()) return true
       // Chokidar passes forward slashes to its filters even on Windows.
       const path = platformPath.normalize(candidate)
-      if (path.split(platformPath.sep).includes('.git')) return true
-      return !parents.has(path) && !paths.some(root =>
-        path === root || path.startsWith(root + platformPath.sep),
-      )
+      if (parents.has(path)) return false
+      return !paths.some(root => {
+        if (path === root) return true
+        if (!path.startsWith(root + platformPath.sep)) return false
+        // Only skip Git metadata inside this root, not an ancestor worktree.
+        return !path.slice(root.length + 1).split(platformPath.sep).includes('.git')
+      })
     },
     ignorePermissionErrors: true,
     usePolling: USE_POLLING,
