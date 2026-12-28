@@ -1,0 +1,1353 @@
+{
+  "rea": {
+    "forkFallback289": {
+      "evidence_id": "ev_0daa4e9560e5daa2e616ca551b3dd69ac30ca1bdafcf3f3923b43699716bceb1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The requested agent 'absent289' is not loaded. This skill ran with 'general-purpose' and its tools and instructions.\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "forkNew289": {
+      "evidence_id": "ev_6033bea464d53f9d283dbb125fa19386679f5362a80ea0521361ea7ce9958e1a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The requested agent 'absent289' is not loaded. This skill ran with 'general-purpose' and its tools and instructions.\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The agent reached its 1-turn limit while still calling tools and produced no final report.\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "forkOld289": {
+      "evidence_id": "ev_1ca1b76f2345fcd62da4a5b5f9adc7a2351a48004fc670f83328febcfdb1e2e3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nSkill execution completed\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "forkUp289": {
+      "evidence_id": "ev_b7a13c1eba053aa9eed42f510b7b02d242079c869844aec804aa3d6e65d0f412",
+      "exit": 0,
+      "results": [
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8223,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": false
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: the agent 'absent289' that this skill names is not loaded. The skill uses 'general-purpose' instead, with that agent's tools and instructions.\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "limit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8223,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"<tools-used-before-summary>Read</tools-used-before-summary>\\nSkill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: this agent stopped at its 1-turn limit before finishing. It was still calling tools and had produced no report.\\n\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8223,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "partialNew289": {
+      "evidence_id": "ev_6303f33ca2420fcfd35d363609db7b3400bf0e29e7b5b0488961eafe83ff69d5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "partial",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The agent reached its 1-turn limit while still calling tools and produced no final report.\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "partialOld289": {
+      "evidence_id": "ev_c2be293f949312d3fc808a0c90fd62f230ff113e58ef832c72dbb4a953fe5528",
+      "exit": 0,
+      "results": [
+        {
+          "key": "partial",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 537,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nSkill execution completed\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "partialUp289": {
+      "evidence_id": "ev_8514684e7fbd3d0e87d540c217e8517f975d7bf2eb56b249405eade11d803929",
+      "exit": 0,
+      "results": [
+        {
+          "key": "partial",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8223,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "content": [
+                "\"<tools-used-before-summary>Read</tools-used-before-summary>\\nSkill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: this agent stopped at its 1-turn limit before finishing. It was still calling tools and had produced no report.\\n\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "bot289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "289a": [
+      {
+        "key": "missing",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": false
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The requested agent 'absent289' is not loaded. This skill ran with 'general-purpose' and its tools and instructions.\\nFINISH219\""
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+            ]
+          }
+        ]
+      }
+    ],
+    "289b": [
+      {
+        "key": "limit",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The agent reached its 1-turn limit while still calling tools and produced no final report.\""
+            ]
+          }
+        ]
+      },
+      {
+        "key": "missing",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": false
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nNOTE: The requested agent 'absent289' is not loaded. This skill ran with 'general-purpose' and its tools and instructions.\\nFINISH219\""
+            ]
+          }
+        ]
+      },
+      {
+        "key": "normal",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "\"Skill \\\"check289\\\" completed (forked execution).\\n\\nResult:\\nFINISH219\""
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
