@@ -1,0 +1,18 @@
+{
+  "id": "CC-290-768b079aaf",
+  "evidence_id": "ev_7d4ea458ed6fa1d6bc82e81b93663fd2be2bc09a1b647f1bdea13e389be557d3",
+  "cliExit": [
+    0,
+    0
+  ],
+  "modelRequests": [
+    5,
+    5
+  ],
+  "both": [
+    "RUNskillslf368",
+    "RUNskillscrlf368",
+    "RUNcommandslf368",
+    "RUNcommandscrlf368"
+  ]
+}
