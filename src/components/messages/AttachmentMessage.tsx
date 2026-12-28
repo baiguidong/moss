@@ -6,6 +6,7 @@ import type { NullRenderingAttachmentType } from './nullRenderingAttachments.js'
 import { useAppState } from '../../state/AppState.js';
 import { getDisplayPath } from 'src/utils/file.js';
 import { formatFileSize } from 'src/utils/format.js';
+import { displayLineCount } from '../../tools/FileReadTool/displayLineCount.js';
 import { MessageResponse } from '../MessageResponse.js';
 import { basename, sep } from 'path';
 import { UserTextMessage } from './UserTextMessage.js';
@@ -129,10 +130,14 @@ export function AttachmentMessage({
             Read <Text bold>{attachment.displayPath}</Text> (unchanged)
           </Line>;
       }
+      if (attachment.content.type === 'text') {
+        const count = displayLineCount(attachment.content.file);
+        return <Line>
+            Read <Text bold>{attachment.displayPath}</Text> ({count}{attachment.truncated ? '+' : ''} {count === 1 && !attachment.truncated ? 'line' : 'lines'})
+          </Line>;
+      }
       return <Line>
-          Read <Text bold>{attachment.displayPath}</Text> (
-          {attachment.content.type === 'text' ? `${attachment.content.file.numLines}${attachment.truncated ? '+' : ''} lines` : formatFileSize(attachment.content.file.originalSize)}
-          )
+          Read <Text bold>{attachment.displayPath}</Text> ({formatFileSize(attachment.content.file.originalSize)})
         </Line>;
     case 'at_mention_reference':
     case 'compact_file_reference':

@@ -10,6 +10,7 @@ import { formatFileSize } from '../../utils/format.js';
 import { getPlansDirectory } from '../../utils/plans.js';
 import { getTaskOutputDir } from '../../utils/task/diskOutput.js';
 import type { Input, Output } from './FileReadTool.js';
+import { displayLineCount } from './displayLineCount.js';
 
 /**
  * Check if a file path is an agent output file and extract the task ID.
@@ -123,9 +124,7 @@ export function renderToolResultMessage(output: Output): React.ReactNode {
       }
     case 'text':
       {
-        const {
-          numLines
-        } = output.file;
+        const numLines = displayLineCount(output.file);
         return <MessageResponse height={1}>
           <Text>
             Read <Text bold>{numLines}</Text>{' '}
