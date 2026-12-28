@@ -162,7 +162,7 @@
 | CC-337-e5484b36e9 B9116 | 待核对 | 共享 | 2.1.337 · 565 | `` Fixed a crash when giving up a search in the transcript view (`ctrl+o`) that began deep in a long message `` | 主流程阻塞 |  |
 | CC-334-2194035fa6 B8668 | 待核对 | 共享 | 2.1.334 · 1049 | `` Fixed a freeze when opening the transcript after tool output with very deeply nested JSON `` | 主流程阻塞 |  |
 | CC-333-52c07a1e7a B8380 | 待核对 | 共享 | 2.1.333 · 1307 | `` Fixed memory growth and a freeze at the next turn when a language server republishes diagnostics while the session is idle or running a long command `` | 主流程阻塞 |  |
-| CC-333-629a6ca44f B8345 | 待核对 | 共享 | 2.1.333 · 1272 | `` Fixed `!` commands in cloud and headless sessions hanging for ten minutes when the command reads standard input `` | 主流程阻塞 |  |
+| CC-333-629a6ca44f B8345 | 待核对 | 共享 | 2.1.333 · 1272 | `` Fixed `!` commands in cloud and headless sessions hanging for ten minutes when the command reads standard input `` | 主流程阻塞 | macOS · 本地 -p 文本及 stream-json 的 ! 输入均作为用户消息发送，未命中实际执行命令的云端路径 · [验收](macOS验收/CC-333-629a6ca44f/验收记录.md) |
 | CC-332-504c59e485 B8169 | 待核对 | 共享 | 2.1.332 · 1513 | `` Fixed resuming a session and `/stats` freezing for seconds when a transcript holds many damaged lines `` | 主流程阻塞 |  |
 | CC-332-49896f09fc B8162 | 待核对 | 共享 | 2.1.332 · 1506 | `` Fixed a long freeze when opening a rewind point after a large tracked file was rewritten `` | 主流程阻塞 |  |
 | CC-330-fdf8b0e9be B7882 | 待核对 | 共享 | 2.1.330 · 1789 | `` Fixed Claude Code freezing for up to several minutes right after compacting a very long conversation `` | 主流程阻塞 |  |

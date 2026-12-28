@@ -1,0 +1,84 @@
+{
+  "stream": {
+    "official": [
+      [
+        "ok",
+        false,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "print",
+        true,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "cat",
+        true,
+        null,
+        0,
+        "DONE221"
+      ]
+    ],
+    "moss": [
+      [
+        "ok",
+        false,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "print",
+        true,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "cat",
+        true,
+        null,
+        0,
+        "DONE221"
+      ]
+    ]
+  },
+  "text": {
+    "official": [
+      [
+        "print",
+        true,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "cat",
+        true,
+        null,
+        0,
+        "DONE221"
+      ]
+    ],
+    "moss": [
+      [
+        "print",
+        true,
+        null,
+        0,
+        "DONE221"
+      ],
+      [
+        "cat",
+        true,
+        null,
+        0,
+        "DONE221"
+      ]
+    ]
+  }
+}
