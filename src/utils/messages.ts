@@ -1628,6 +1628,16 @@ function withCompactFileReferences(messages: Message[]): Message[] {
   return [...messages.slice(0, summaryIndex + 1), references, ...messages.slice(summaryIndex + 1)]
 }
 
+function withoutAgentRoutingHint(text: string): string {
+  if (text.startsWith('agentId: ') && text.includes('\n<usage>')) {
+    return text.replace(/^(agentId: \S+) \(use SendMessage with to: '[^'\n]+' to continue this agent\)/, '$1')
+  }
+  if (!text.startsWith('Async agent launched successfully.\n')) return text
+  return text
+    .replace(/(internal ID - do not mention to user\.) Use SendMessage with to: '[^'\n]+' to continue this agent\./, '$1')
+    .replace(/ \(use SendMessage with to: '[^'\n]+' to continue this worker\)\./, '')
+}
+
 export function normalizeMessagesForAPI(
   messages: Message[],
   tools: Tools = [],
@@ -1703,6 +1713,8 @@ export function normalizeMessagesForAPI(
   }
 
   const result: (UserMessage | AssistantMessage)[] = []
+  const hideAgentRouting = !tools.some(tool => toolMatchesName(tool, SEND_MESSAGE_TOOL_NAME))
+  const agentCalls = new Set<string>()
   reorderedMessages
     .filter(
       (
@@ -1746,6 +1758,18 @@ export function normalizeMessagesForAPI(
           // into a single user turn
 
           let normalizedMessage = message
+          if (agentCalls.size && Array.isArray(message.message.content)) {
+            const content = message.message.content.map((block: ContentBlockParam) => {
+              if (block.type !== 'tool_result' || !agentCalls.has(block.tool_use_id) ||
+                  !Array.isArray(block.content)) return block
+              const trailer = block.content.at(-1)
+              if (trailer?.type !== 'text') return block
+              const text = withoutAgentRoutingHint(trailer.text)
+              if (text === trailer.text) return block
+              return { ...block, content: [...block.content.slice(0, -1), { ...trailer, text }] }
+            })
+            normalizedMessage = { ...message, message: { ...message.message, content } }
+          }
 
           // Strip document/image blocks from the specific meta user message that
           // preceded a PDF/image/request-too-large error, to prevent re-sending
@@ -1803,6 +1827,7 @@ export function normalizeMessagesForAPI(
                       )
                     : block.input
                   const canonicalName = boundedToolName(tool?.name ?? block.name)
+                  if (hideAgentRouting && canonicalName === AGENT_TOOL_NAME) agentCalls.add(block.id)
 
                   // Generic ToolSearch uses only standard tool_use fields.
                   return {

@@ -7,6 +7,24 @@ mock.module('color-diff-napi', () => ({
 const { createAssistantMessage, createUserMessage, ensureToolResultPairing, normalizeContentFromAPI, normalizeMessagesForAPI } =
   await import('./messages.js')
 
+test('hide unavailable SendMessage routing only in generated Agent receipts', () => {
+  for (const text of [
+    "agentId: abc (use SendMessage with to: 'abc' to continue this agent)\n<usage>total_tokens: 5</usage>",
+    "Async agent launched successfully.\nagentId: abc (internal ID - do not mention to user. Use SendMessage with to: 'abc' to continue this agent.)\nThe agent is working in the background.",
+  ]) {
+    const tool = createAssistantMessage({ content: [{ type: 'tool_use', name: 'Agent', id: 'worker', input: {} }] })
+    const reply = createUserMessage({ content: [{ type: 'tool_result', tool_use_id: 'worker', content: [
+      { type: 'text', text: 'The SendMessage documentation' }, { type: 'text', text },
+    ] }] })
+    const hidden = JSON.stringify(normalizeMessagesForAPI([tool, reply], [{ name: 'Agent' }] as never))
+    expect(hidden).not.toContain('SendMessage with to:')
+    expect(hidden).toContain('agentId: abc')
+    expect(hidden).toContain('The SendMessage documentation')
+    const enabled = JSON.stringify(normalizeMessagesForAPI([tool, reply], [{ name: 'SendMessage' }] as never))
+    expect(enabled).toContain('SendMessage with to:')
+  }
+})
+
 test('discard malformed text but preserve valid text, thinking and signatures from a gateway', () => {
   const text = { type: 'text', text: '  ', citations: null } as const
   const thinking = { type: 'thinking', thinking: 'ok', signature: 'sig' } as const

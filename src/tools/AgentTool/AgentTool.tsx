@@ -52,6 +52,7 @@ import { setAgentColor } from './agentColorManager.js';
 import { agentToolResultSchema, emitTaskProgress, extractPartialResult, finalizeAgentTool, getLastToolUseName, runAsyncAgentLifecycle } from './agentToolUtils.js';
 import { GENERAL_PURPOSE_AGENT } from './built-in/generalPurposeAgent.js';
 import { AGENT_TOOL_NAME, LEGACY_AGENT_TOOL_NAME, ONE_SHOT_BUILTIN_AGENT_TYPES } from './constants.js';
+import { SEND_MESSAGE_TOOL_NAME } from '../SendMessageTool/constants.js';
 import { buildForkedMessages, FORK_AGENT, isForkSubagentEnabled, isInForkChild } from './forkSubagent.js';
 import type { AgentDefinition } from './loadAgentsDir.js';
 import { filterAgentsByMcpRequirements, hasRequiredMcpServers, isBuiltInAgent } from './loadAgentsDir.js';
@@ -106,7 +107,7 @@ const baseInputSchema = lazySchema(() => z.object({
 const fullInputSchema = lazySchema(() => {
   // Multi-agent parameters
   const multiAgentInputSchema = z.object({
-    name: z.string().optional().describe('Name for the spawned agent. Makes it addressable via SendMessage({to: name}) while running.'),
+    name: z.string().optional().describe('Name for the spawned agent.'),
     team_name: z.string().optional().describe('Team name for spawning. Uses current team context if omitted.'),
     task_id: z.string().optional().describe('Existing shared team task ID assigned to this teammate. Pass the TaskCreate result when spawning a named team member.'),
     mode: permissionModeSchema().optional().describe('Permission mode for spawned teammate (e.g., "plan" to require plan approval).')
@@ -216,7 +217,7 @@ export const AgentTool = buildTool({
     const filteredAgents = filterDeniedAgents(agentsWithMcpRequirementsMet, toolPermissionContext, AGENT_TOOL_NAME);
 
     const isCoordinator = feature('COORDINATOR_MODE') ? isCoordinatorMode() : false;
-    return await getPrompt(filteredAgents, isCoordinator, allowedAgentTypes);
+    return await getPrompt(filteredAgents, isCoordinator, allowedAgentTypes, tools.some(t => toolMatchesName(t, SEND_MESSAGE_TOOL_NAME)));
   },
   name: AGENT_TOOL_NAME,
   searchHint: 'delegate work to a subagent',

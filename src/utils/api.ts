@@ -26,6 +26,7 @@ import type { z } from 'zod/v4'
 import { CLI_SYSPROMPT_PREFIXES } from '../constants/system.js'
 import type { Tool, ToolPermissionContext, Tools } from '../Tool.js'
 import { AGENT_TOOL_NAME } from '../tools/AgentTool/constants.js'
+import { SEND_MESSAGE_TOOL_NAME } from '../tools/SendMessageTool/constants.js'
 import { ASK_USER_QUESTION_TOOL_NAME } from '../tools/AskUserQuestionTool/prompt.js'
 import type { AgentDefinition } from '../tools/AgentTool/loadAgentsDir.js'
 import { EXIT_PLAN_MODE_V2_TOOL_NAME } from '../tools/ExitPlanModeTool/constants.js'
@@ -147,9 +148,12 @@ export async function toolToAPISchema(
     'inputJSONSchema' in tool && tool.inputJSONSchema
       ? `${tool.name}:${getSerializedInputSchema(tool.inputJSONSchema)}`
       : tool.name
-  const cacheKey = SWARM_FIELDS_BY_TOOL[tool.name]
+  const swarmKey = SWARM_FIELDS_BY_TOOL[tool.name]
     ? `${baseCacheKey}:agent-teams=${isAgentSwarmsEnabled() ? 'on' : 'off'}`
     : baseCacheKey
+  const cacheKey = tool.name === AGENT_TOOL_NAME && options.tools.some(t => t.name === SEND_MESSAGE_TOOL_NAME)
+    ? `${swarmKey}:send-message`
+    : swarmKey
   const cache = getToolSchemaCache()
   let base = cache.get(cacheKey)
   if (!base) {
