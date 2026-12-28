@@ -204,6 +204,7 @@ function isWithheldMaxOutputTokens(
 
 export type QueryParams = {
   onModelWait?: (waiting: boolean) => void
+  onMissingToolRetry?: () => void
   messages: Message[]
   systemPrompt: SystemPrompt
   userContext: { [k: string]: string }
@@ -232,6 +233,7 @@ type State = {
   autoCompactTracking: AutoCompactTrackingState | undefined
   maxOutputTokensRecoveryCount: number
   streamRecoveryCount?: number
+  missingToolRetries?: number
   hasAttemptedReactiveCompact: boolean
   maxOutputTokensOverride: number | undefined
   pendingToolUseSummary: Promise<ToolUseSummaryMessage | null> | undefined
@@ -1050,6 +1052,40 @@ async function* queryLoop(
 
     if (!needsFollowUp) {
       const lastMessage = assistantMessages.at(-1)
+      // A gateway can finish with tool_use before closing the input block.
+      // Never replay a completed block, which may already have run.
+      if (!lastMessage && streamStopReason === 'tool_use' &&
+          !toolUseContext.abortController.signal.aborted) {
+        const attempt = (state.missingToolRetries ?? 0) + 1
+        if (attempt > 2) {
+          const error = new Error("The model's tool call could not be parsed (retry also failed).")
+          yield createAssistantAPIErrorMessage({ content: error.message })
+          return { reason: 'model_error', error }
+        }
+        const nextTurnCount = turnCount + 1
+        if (maxTurns && nextTurnCount > maxTurns) {
+          yield createAttachmentMessage({ type: 'max_turns_reached', maxTurns, turnCount: nextTurnCount })
+          return { reason: 'max_turns', turnCount: nextTurnCount }
+        }
+        params.onMissingToolRetry?.()
+        const retry = createUserMessage({
+          content: wrapInSystemReminder(
+            'The previous response failed to produce a valid tool call. Please retry the tool call now.',
+          ),
+          isMeta: true,
+        })
+        state = {
+          ...state,
+          messages: [...messagesForQuery, retry],
+          toolUseContext,
+          autoCompactTracking: tracking,
+          missingToolRetries: attempt,
+          turnCount: nextTurnCount,
+          pendingToolUseSummary: undefined,
+          transition: { reason: 'incomplete_stream', attempt },
+        }
+        continue
+      }
       if (incompleteStream && !lastMessage?.isApiErrorMessage) {
         const attempt = (state.streamRecoveryCount ?? 0) + 1
         if (attempt > 3) {

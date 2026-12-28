@@ -973,6 +973,9 @@ export class QueryEngine {
       },
     }) : query({
       onModelWait: options?.onModelWait,
+      // Recovery prompts stay out of the transcript, so the user-message
+      // counter below cannot see these additional model turns.
+      onMissingToolRetry: () => { turnCount++ },
       messages,
       systemPrompt,
       userContext,
