@@ -1,0 +1,1815 @@
+{
+  "rea": {
+    "requireOld316": {
+      "evidence_id": "ev_7100e541b08bac6055ae4a79facea3b65223c0cb028ddccd23bc25ee5b45d41b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: Input should be 'enabled' or 'adaptive'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: Input should be 'enabled' or 'adaptive'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "b",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 'thinking.type' cannot be set to 'disabled' for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 'thinking.type' cannot be set to 'disabled' for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "c",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model requires thinking to be enabled.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model requires thinking to be enabled.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "d",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 'thinking' must not be set to 'disabled' for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 'thinking' must not be set to 'disabled' for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "e",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported value: 'thinking.type' does not support 'disabled' with this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " Unsupported value: 'thinking.type' does not support 'disabled' with this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "f",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking: This model does not support 'disabled' thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking: This model does not support 'disabled' thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "g",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model requires adaptive thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model requires adaptive thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "h",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: disabled is not supported for this model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: disabled is not supported for this model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "i",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking: disabled is not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking: disabled is not supported",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "j",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: unsupported value: disabled",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: unsupported value: disabled",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "requireUp316": {
+      "evidence_id": "ev_ab5bc3d736b2cdb2422e3321b04bf0298567c8d9fa47d88c8ffbd7116841abef",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: Input should be 'enabled' or 'adaptive'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: Input should be 'enabled' or 'adaptive'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "b",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 'thinking.type' cannot be set to 'disabled' for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 'thinking.type' cannot be set to 'disabled' for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "c",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model requires thinking to be enabled.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model requires thinking to be enabled.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "d",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 'thinking' must not be set to 'disabled' for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 'thinking' must not be set to 'disabled' for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "e",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported value: 'thinking.type' does not support 'disabled' with this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " Unsupported value: 'thinking.type' does not support 'disabled' with this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "f",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking: This model does not support 'disabled' thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking: This model does not support 'disabled' thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "g",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model requires adaptive thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model requires adaptive thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "h",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: disabled is not supported for this model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: disabled is not supported for this model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "i",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking: disabled is not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking: disabled is not supported",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "j",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: unsupported value: disabled",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: unsupported value: disabled",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "thinkOld316": {
+      "evidence_id": "ev_d41bbd098b7c4a6374a52332fb4358d23d7f95a5a0499d6096f95732d6bfbb49",
+      "exit": 0,
+      "results": [
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model does not support disabling thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model does not support disabling thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "cannot",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Thinking cannot be disabled for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Thinking cannot be disabled for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "must",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking must be enabled",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking must be enabled",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "off",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model does not support turning off thinking",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model does not support turning off thinking",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "type",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: 'disabled' is not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: 'disabled' is not supported",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "extra",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.disabled.display: Extra inputs are not permitted",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.disabled.display: Extra inputs are not permitted",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid temperature",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid temperature",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "thinkUp316": {
+      "evidence_id": "ev_867d1602cfa58dc146982828746f73058feaf4d01c940cd2c6011c6f1017b70e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model does not support disabling thinking.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model does not support disabling thinking.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "cannot",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Thinking cannot be disabled for this model.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Thinking cannot be disabled for this model.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "must",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking must be enabled",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking must be enabled",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "off",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 This model does not support turning off thinking",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 This model does not support turning off thinking",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "type",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.type: 'disabled' is not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.type: 'disabled' is not supported",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unknown parameter: 'thinking'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unknown parameter: 'thinking'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "extra",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 thinking.disabled.display: Extra inputs are not permitted",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 thinking.disabled.display: Extra inputs are not permitted",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid temperature",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid temperature",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "disabled",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
