@@ -886,6 +886,13 @@ export async function* executeNonStreamingRequest(
       } catch (err) {
         // User aborts are not errors — re-throw immediately without logging
         if (err instanceof APIUserAbortError) throw err
+        // JSON parser errors can include fragments of a gateway's response.
+        if (err instanceof SyntaxError) {
+          throw new Error(
+            'The API returned an empty or malformed response during the non-streaming retry. ' +
+              'Check whether a proxy or gateway is intercepting the request.',
+          )
+        }
 
         // Instrumentation: record when the non-streaming request errors (including
         // timeouts). Lets us distinguish "fallback hung past container kill"

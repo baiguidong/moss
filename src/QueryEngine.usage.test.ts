@@ -268,6 +268,33 @@ test('replay acknowledges a client prompt even when pasted text contains command
 })
 
 describe('SDK final usage end-to-end', () => {
+  test('malformed fallback JSON reports a gateway problem without exposing the body', async () => {
+    let requests = 0
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+      if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+      if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+      if (++requests === 1) return new Response(null, { status: 204 })
+      return new Response('<private>gateway details', { headers: { 'content-type': 'application/json' } })
+    })
+    await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+      const store = createStore(getDefaultAppState())
+      const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+        canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+        getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+        userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt',
+        thinkingConfig: { type: 'disabled' } })
+      const emitted = []
+      for await (const message of engine.submitMessage('broken gateway')) emitted.push(message)
+      expect(requests).toBe(2)
+      const result = emitted.find(message => message.type === 'result')
+      expect(result).toMatchObject({ is_error: true })
+      expect(JSON.stringify(result)).toContain('non-streaming')
+      expect(JSON.stringify(result)).toContain('proxy')
+      expect(JSON.stringify(emitted)).not.toMatch(/<private>|JSON Parse error|Unexpected token/i)
+    })
+  })
+
   for (const ending of ['interrupt', 'fallback', 'missing-stop']) {
     test(`closes partial SDK events once on ${ending}`, async () => {
       const abortController = new AbortController()
