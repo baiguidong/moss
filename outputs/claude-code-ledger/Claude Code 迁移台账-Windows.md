@@ -173,7 +173,7 @@
 | CC-239-80985d0a73 B2769 | 已迁移 | 共享 | 2.1.239 · 7723 | `` Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target `` | 权限与隐私 | Codex（Windows） ace2c335 按规则链接名及目标排除，CLI、CDP 均未发送被排除正文。[验收](Windows验收/CC-239-80985d0a73/验收记录.md) |
 | CC-207-deb7516509 B1992 | 待核对 | 共享 | 2.1.207 · 8567 | `` Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher `` | 权限与隐私 |  |
 | CC-198-d4c1a954c3 B1828 | 样本一致 | 共享 | 2.1.198 · 8783 | `` Fixed `.claude/rules/` conditional rules not loading when the target file is reached via a symlinked path `` | 权限与隐私 | Codex（Windows） Windows 目录链接和真实路径各自加载对应条件规则，CLI 与桌面别名路径已核对。[验收](Windows验收/CC-198-d4c1a954c3/验收记录.md) |
-| CC-139-1b9249639c B932 | 待核对 | 共享 | 2.1.139 · 9809 | `` Fixed settings hot-reload not detecting edits to symlinked `~/.claude/settings.json` `` | 权限与隐私 |  |
+| CC-139-1b9249639c B932 | 已迁移 | 共享 | 2.1.139 · 9809 | `` Fixed settings hot-reload not detecting edits to symlinked `~/.claude/settings.json` `` | 权限与隐私 | Codex（Windows） 9e38ef63 监听链接设置的保存与替换。CLI 四组、桌面权限更新验证通过。[验收](Windows验收/CC-139-1b9249639c/验收记录.md) |
 | CC-311-c4d22b6c02 B5990 | 待核对 | 共享 | 2.1.311 · 3865 | `` Fixed long freezes at startup and after reading or editing files when a CLAUDE.md file holds a very long list item `` | 主流程阻塞 |  |
 | CC-280-a773a1c982 B4026 | 待核对 | 共享 | 2.1.280 · 6203 | `` Fixed `/config` crashing and some on/off preferences being misread when a preference that has moved to `settings.json` still holds a value like `null` or `"false"` in `~/.claude.json` `` | 主流程阻塞 |  |
 
@@ -213,7 +213,7 @@
 | CC-301-b2a432267c B5674 | 待核对 | 共享 | 2.1.301 · 4320 | `` Fixed quitting removing a worktree made by a `WorktreeCreate` hook without asking when it may hold unpushed commits `` | 权限与隐私 |  |
 | CC-292-5338c72fbd B5099 | 待核对 | Win | 2.1.292 · 4956 | `` Security: Fixed PreToolUse hook approvals and auto mode bypassing the permission prompt for file reads from network (UNC) paths `` | 权限与隐私 |  |
 | CC-222-f762a804c2 B2381 | 待核对 | 共享 | 2.1.222 · 8128 | `` Fixed PreToolUse auto-allow hooks bypassing tool restrictions in background agent tasks (summaries, compaction, renames) `` | 权限与隐私 |  |
-| CC-140-ab3b853ea3 B963 | 待核对 | 共享 | 2.1.140 · 9774 | `` Fixed a regression in settings hot-reload where symlinked settings files caused misattributed change events and spurious `ConfigChange` hooks `` | 权限与隐私 |  |
+| CC-140-ab3b853ea3 B963 | 样本一致 | 共享 | 2.1.140 · 9774 | `` Fixed a regression in settings hot-reload where symlinked settings files caused misattributed change events and spurious `ConfigChange` hooks `` | 权限与隐私 | Codex（Windows） B932 修复后 CLI 事件来源正确且无重复，相邻文件不触发。桌面两种设置路径均按调用刷新权限。[验收](Windows验收/CC-140-ab3b853ea3/验收记录.md) |
 | CC-346-6458cd51b0 B9526 | 待核对 | 共享 | 2.1.346 · 23 | `` Fixed built-in commands such as `/plan` and `/goal` running twice when a new message interrupts a `UserPromptSubmit` hook `` | 中断与重复执行 |  |
 | CC-332-b04151f8f4 B8158 | 待核对 | 共享 | 2.1.332 · 1502 | `` Fixed freezes and runaway memory use in most cases while a hook prints output without end `` | 主流程阻塞 |  |
 | CC-290-9af03d41e8 B5022 | 待核对 | 共享 | 2.1.290 · 5157 | `` Fixed Claude replying in an endless loop when a plugin's async Stop hook passes an unquoted script path under a folder with a space, such as Application Support `` | 主流程阻塞 |  |
