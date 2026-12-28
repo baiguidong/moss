@@ -1,0 +1,80 @@
+{
+  "gbUp": [
+    {
+      "key": "normal",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 2032,
+          "hasGitStatus": true
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "slow",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 30754,
+          "hasGitStatus": false
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ],
+  "gbOld": [
+    {
+      "key": "normal",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 2195,
+          "hasGitStatus": true
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "slow",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 40132,
+          "hasGitStatus": true
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ],
+  "gbNew": [
+    {
+      "key": "normal",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 2259,
+          "hasGitStatus": true
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "slow",
+      "executedStatus": true,
+      "requests": [
+        {
+          "timeMs": 30526,
+          "hasGitStatus": false
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "stUp": [
+    {
+      "key": "plain",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 126
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 131
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "thinking",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 119
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 122
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 129
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 133
+        }
+      ],
+      "result": "API Error: 400 thinking is not supported for this model",
+      "exit": 1
+    },
+    {
+      "key": "streamthinking",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 120
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 122
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 125
+        }
+      ],
+      "result": "API Error: 400 thinking is not supported for this model",
+      "exit": 1
+    },
+    {
+      "key": "omit",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 128
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 131
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 134
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 136
+        }
+      ],
+      "result": "API Error: 400 thinking: Extra inputs are not permitted",
+      "exit": 1
+    },
+    {
+      "key": "streamomit",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 126
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 128
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 130
+        }
+      ],
+      "result": "API Error: 400 thinking: Extra inputs are not permitted",
+      "exit": 1
+    },
+    {
+      "key": "effort",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 118
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 121
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "betas": [],
+          "time": 123
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "streameffort",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 130
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "betas": [],
+          "time": 132
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ],
+  "stOld": [
+    {
+      "key": "plain",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 620
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 626
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "thinking",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 625
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 633
+        },
+        {
+          "stream": false,
+          "thinking": "disabled",
+          "effort": "high",
+          "betas": [],
+          "time": 642
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "streamthinking",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 552
+        },
+        {
+          "stream": true,
+          "thinking": "disabled",
+          "effort": "high",
+          "betas": [],
+          "time": 559
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "omit",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 530
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 535
+        },
+        {
+          "stream": false,
+          "effort": "high",
+          "betas": [],
+          "time": 539
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "streamomit",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 538
+        },
+        {
+          "stream": true,
+          "effort": "high",
+          "betas": [],
+          "time": 544
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "effort",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 533
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 539
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "betas": [],
+          "time": 543
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "streameffort",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 537
+        },
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "betas": [],
+          "time": 542
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ]
+}

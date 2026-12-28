@@ -1,0 +1,220 @@
+{
+  "ibUp": [
+    {
+      "key": "normal",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "assistant",
+          "END353"
+        ],
+        [
+          "result",
+          "END353"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "immediate",
+      "requests": [],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ]
+      ],
+      "exit": 1
+    },
+    {
+      "key": "follow",
+      "requests": [
+        {
+          "old": true,
+          "next": true
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ],
+        [
+          "assistant",
+          "SECOND373"
+        ],
+        [
+          "result",
+          "SECOND373"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "before",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "assistant",
+          "END353"
+        ],
+        [
+          "result",
+          "END353"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "active",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ]
+      ],
+      "exit": 1
+    }
+  ],
+  "ibOld": [
+    {
+      "key": "normal",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "assistant",
+          "END353"
+        ],
+        [
+          "result",
+          "END353"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "immediate",
+      "requests": [],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ]
+      ],
+      "exit": 1
+    },
+    {
+      "key": "follow",
+      "requests": [
+        {
+          "old": true,
+          "next": true
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ],
+        [
+          "assistant",
+          "SECOND373"
+        ],
+        [
+          "result",
+          "SECOND373"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "before",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "assistant",
+          "END353"
+        ],
+        [
+          "result",
+          "END353"
+        ]
+      ],
+      "exit": 0
+    },
+    {
+      "key": "active",
+      "requests": [
+        {
+          "old": true,
+          "next": false
+        }
+      ],
+      "output": [
+        [
+          "control_response",
+          "success"
+        ],
+        [
+          "result",
+          null
+        ]
+      ],
+      "exit": 1
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "Up": [
+    {
+      "key": "ok",
+      "calls": 1,
+      "requests": [
+        {
+          "valid": true
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 0,
+        "signal": null,
+        "done": "END353",
+        "stop": "end_turn",
+        "output": 12,
+        "err": "",
+        "meta": []
+      }
+    },
+    {
+      "key": "fail",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 1,
+        "signal": null,
+        "done": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+        "stop": "stop_sequence",
+        "output": 0,
+        "err": "iled: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\n",
+        "meta": []
+      }
+    },
+    {
+      "key": "empty",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 1,
+        "signal": null,
+        "done": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+        "stop": "stop_sequence",
+        "output": 0,
+        "err": "apiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\n",
+        "meta": []
+      }
+    },
+    {
+      "key": "recover",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": true
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 0,
+        "signal": null,
+        "done": "END353",
+        "stop": "end_turn",
+        "output": 12,
+        "err": "apiKeyHelper failed: exited 1\napiKeyHelper failed: exited 1\n",
+        "meta": []
+      }
+    }
+  ],
+  "Old": [
+    {
+      "key": "ok",
+      "calls": 1,
+      "requests": [
+        {
+          "valid": true
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 0,
+        "signal": null,
+        "done": "END353",
+        "stop": "end_turn",
+        "output": 12,
+        "err": "",
+        "meta": []
+      }
+    },
+    {
+      "key": "fail",
+      "calls": 5,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 143,
+        "signal": null,
+        "err": "iled: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\n",
+        "meta": []
+      }
+    },
+    {
+      "key": "empty",
+      "calls": 5,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 143,
+        "signal": null,
+        "err": "ot return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\n",
+        "meta": []
+      }
+    }
+  ],
+  "New": [
+    {
+      "key": "ok",
+      "calls": 1,
+      "requests": [
+        {
+          "valid": true
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 0,
+        "signal": null,
+        "done": "END353",
+        "stop": "end_turn",
+        "output": 12,
+        "err": "",
+        "meta": []
+      }
+    },
+    {
+      "key": "fail",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 1,
+        "signal": null,
+        "done": "Failed to authenticate. API Error: 401 apiKeyHelper failed to return an API key. Check the script error in stderr.",
+        "stop": "stop_sequence",
+        "output": 0,
+        "err": "iled: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\napiKeyHelper failed: exited 22: helper unavailable 370\n",
+        "meta": []
+      }
+    },
+    {
+      "key": "empty",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 1,
+        "signal": null,
+        "done": "Failed to authenticate. API Error: 401 apiKeyHelper failed to return an API key. Check the script error in stderr.",
+        "stop": "stop_sequence",
+        "output": 0,
+        "err": "apiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\n",
+        "meta": []
+      }
+    },
+    {
+      "key": "recover",
+      "calls": 3,
+      "requests": [
+        {
+          "valid": false
+        },
+        {
+          "valid": false
+        },
+        {
+          "valid": true
+        }
+      ],
+      "cli": {
+        "phase": 0,
+        "code": 0,
+        "signal": null,
+        "done": "END353",
+        "stop": "end_turn",
+        "output": 12,
+        "err": "apiKeyHelper failed: exited 1\napiKeyHelper failed: exited 1\n",
+        "meta": []
+      }
+    }
+  ]
+}

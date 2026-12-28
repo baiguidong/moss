@@ -1,0 +1,74 @@
+{
+  "idleUp": [
+    {
+      "key": "idle",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 193
+        }
+      ],
+      "exit": 143
+    },
+    {
+      "key": "idlestart",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 107
+        }
+      ],
+      "exit": 143
+    }
+  ],
+  "idleOld": [
+    {
+      "key": "idle",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 589
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 1420
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    },
+    {
+      "key": "idlestart",
+      "requests": [
+        {
+          "stream": true,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 585
+        },
+        {
+          "stream": false,
+          "thinking": "adaptive",
+          "effort": "high",
+          "betas": [],
+          "time": 1417
+        }
+      ],
+      "result": "END353",
+      "exit": 0
+    }
+  ]
+}
