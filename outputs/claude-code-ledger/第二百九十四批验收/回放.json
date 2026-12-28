@@ -1,0 +1,197 @@
+{
+  "rea": {
+    "resetNew294": {
+      "evidence_id": "ev_ac32c1b2a9eab4e620d89113724462d712d1259708e100da6eb2688935945eeb",
+      "exit": 0,
+      "results": [
+        {
+          "key": "reset",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [
+            "backups/moss.json.corrupted.1798434312618"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel Exit and fix manually ❯Reset with default configuration \u001b]9;4;0;\u0007"
+        },
+        {
+          "key": "exit",
+          "end": [
+            1,
+            0
+          ],
+          "acted": true,
+          "same": true,
+          "fixed": false,
+          "reset": false,
+          "backups": [
+            "backups/moss.json.corrupted.1798434313510"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel \u001b]9;4;0;\u0007"
+        },
+        {
+          "key": "blocked",
+          "end": [
+            1,
+            0
+          ],
+          "acted": true,
+          "same": true,
+          "fixed": false,
+          "reset": false,
+          "backups": [],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel Exit and fix manually ❯Reset with default configuration \u001b]9;4;0;\u0007Could not safely reset <tmp>/config/moss.json. Check the file and its backups before retrying. "
+        },
+        {
+          "key": "changed",
+          "end": [
+            1,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": true,
+          "reset": true,
+          "backups": [
+            "backups/moss.json.corrupted.1798434314955"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel Exit and fix manually ❯Reset with default configuration \u001b]9;4;0;\u0007Could not safely reset <tmp>/config/moss.json. Check the file and its backups before retrying. "
+        }
+      ]
+    },
+    "resetOld294": {
+      "evidence_id": "ev_b232988eec979e1f79fb37f2bce2a2ace701e27ba91b02e9e0715792cc58fba6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "reset",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [
+            "backups/moss.json.corrupted.1798434215291"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel Exit and fix manually ❯Reset with default configuration \u001b]9;4;0;\u0007"
+        },
+        {
+          "key": "exit",
+          "end": [
+            1,
+            0
+          ],
+          "acted": true,
+          "same": true,
+          "fixed": false,
+          "reset": false,
+          "backups": [
+            "backups/moss.json.corrupted.1798434216098"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel \u001b]9;4;0;\u0007"
+        },
+        {
+          "key": "blocked",
+          "end": [
+            0,
+            1
+          ],
+          "acted": false,
+          "same": true,
+          "fixed": false,
+          "reset": false,
+          "backups": [],
+          "screen": "ule.readdirSync (node:fs:1590:26) -Module.<anonymous> (file://<home>/repo/moss/tmp/b204/redirect.mjs:10:12) -Object.readdirStringSync (file://<home>/repo/moss/bin/cli.js:8975:19) -reportCorruptConfigBackup (file://<home>/repo/moss/bin/cli.js:42086:40) -getConfig (file://<home>/repo/moss/bin/cli.js:42212:7) -getGlobalConfig (file://<home>/repo/moss/bin/cli.js:41916:12) -defaultInitialTheme (file://<home>/repo/moss/bin/cli.js:171017:10) -mountStateImpl (file://<home>/repo/moss/bin/cli.js:178178:24) -mountState (file://<home>/repo/moss/bin/cli.js:178199:22) -Object.useState (file://<home>/repo/moss/bin/cli.js:183701:18) \u001b]9;4;0;\u0007"
+        },
+        {
+          "key": "changed",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [
+            "backups/moss.json.corrupted.1798434222783"
+          ],
+          "screen": " ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── ConfigurationError Theconfigurationfileat<tmp>/config/moss.jsoncontainsinvalid JSON. Expecteddouble-quotedpropertynameinJSONatposition20(line2column1) Chooseanoption: ❯1.Exitandfixmanually 2.Resetwithdefaultconfiguration Entertoconfirm·Esctocancel Exit and fix manually ❯Reset with default configuration \u001b]9;4;0;\u0007"
+        }
+      ]
+    },
+    "resetUp294": {
+      "evidence_id": "ev_2b0f2ab8c993e898b656254dc906f5b9223d1275da28a7ee2594304c1696c6c4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "reset",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [
+            "backups/.claude.json.corrupted.1798434216370"
+          ],
+          "screen": " Property name must be a string literal The corrupted file has been backed up to: <tmp>/config/backups/.claude.json.corrupted.1798434216370 \u001b7\u001b8 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Configurationerror <tmp>/config/.claude.jsonisn'tvalidJSON. JSONParseerror:Propertynamemustbeastringliteral ❯1.Exitandfixmanually 2.Resettodefaultconfiguration entertoconfirm·esctocancel \u001b]11;?\u0007\u001b]7501;?\u0007 Exit and fix manually ❯Reset to default configuration \u001b(B\u000f\u001b7\u001b8"
+        },
+        {
+          "key": "exit",
+          "end": [
+            1,
+            0
+          ],
+          "acted": true,
+          "same": true,
+          "fixed": false,
+          "reset": false,
+          "backups": [
+            "backups/.claude.json.corrupted.1798434218053"
+          ],
+          "screen": "kTy/config/.claude.json is corrupted: JSON Parse error: Property name must be a string literal The corrupted file has been backed up to: <tmp>/config/backups/.claude.json.corrupted.1798434218053 \u001b7\u001b8 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Configurationerror <tmp>/config/.claude.jsonisn'tvalidJSON. JSONParseerror:Propertynamemustbeastringliteral ❯1.Exitandfixmanually 2.Resettodefaultconfiguration entertoconfirm·esctocancel \u001b]11;?\u0007\u001b]7501;?\u0007\u001b(B\u000f\u001b7\u001b8"
+        },
+        {
+          "key": "blocked",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [],
+          "screen": " Claude configuration file at <tmp>/config/.claude.json is corrupted: JSON Parse error: Property name must be a string literal \u001b7\u001b8 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Configurationerror <tmp>/config/.claude.jsonisn'tvalidJSON. JSONParseerror:Propertynamemustbeastringliteral ❯1.Exitandfixmanually 2.Resettodefaultconfiguration entertoconfirm·esctocancel \u001b]11;?\u0007\u001b]7501;?\u0007 Exit and fix manually ❯Reset to default configuration \u001b(B\u000f\u001b7\u001b8"
+        },
+        {
+          "key": "changed",
+          "end": [
+            0,
+            0
+          ],
+          "acted": true,
+          "same": false,
+          "fixed": false,
+          "reset": true,
+          "backups": [
+            "backups/.claude.json.corrupted.1798434220459"
+          ],
+          "screen": " Property name must be a string literal The corrupted file has been backed up to: <tmp>/config/backups/.claude.json.corrupted.1798434220459 \u001b7\u001b8 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Configurationerror <tmp>/config/.claude.jsonisn'tvalidJSON. JSONParseerror:Propertynamemustbeastringliteral ❯1.Exitandfixmanually 2.Resettodefaultconfiguration entertoconfirm·esctocancel \u001b]11;?\u0007\u001b]7501;?\u0007 Exit and fix manually ❯Reset to default configuration \u001b(B\u000f\u001b7\u001b8"
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
