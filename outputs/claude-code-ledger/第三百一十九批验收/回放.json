@@ -1,0 +1,372 @@
+{
+  "rea": {
+    "lostNew319": {
+      "evidence_id": "ev_0cb9cc750071782c1c9b502df93e60e982082766028f1c118941ecab81d6a0c7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 1568,
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "cut",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 4096,
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "progress",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP error -32603: The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 1931,
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "lostOld319": {
+      "evidence_id": "ev_1eb974a62998b0be56572b63aec6a27f79240b9a008f0218ccfd32b06b23cb48",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 998,
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "cut",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "ms": 6520,
+              "phase": 0,
+              "skills": 12,
+              "code": 143,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "line": 0
+        },
+        {
+          "key": "progress",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "ms": 6517,
+              "phase": 0,
+              "skills": 12,
+              "code": 143,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "line": 0
+        }
+      ]
+    },
+    "lostUp319": {
+      "evidence_id": "ev_1ce2846ecb738382f71b749774caaa0d5837c1caba0611aedb6a929506566453",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 1968,
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "cut",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" never answered tool \\\"count\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 1382,
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "progress",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "has": true,
+              "result": []
+            },
+            {
+              "phase": 0,
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"MCP server \\\"sample261\\\" never answered tool \\\"count\\\". The outcome is unknown: the call may have finished, may still be running, or may never have started. Check what it did before you repeat it.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "ms": 1324,
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
