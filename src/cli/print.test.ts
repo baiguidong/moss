@@ -253,6 +253,25 @@ test('text results print immediately with a blank line between completed turns',
   expect(chunks.join('')).toBe('first\n\nsecond\n\nError: Reached max turns (1)\n\nlast\n')
 })
 
+test('text errors retain only incomplete main response blocks from this turn', () => {
+  const chunks: string[] = []
+  const write = createTextResultWriter(text => chunks.push(text), {})
+  const assistant = (id: string, text: string, parent: string | null = null) => ({
+    type: 'assistant', parent_tool_use_id: parent,
+    message: { id, stop_reason: null, content: [{ type: 'text', text }] },
+  } as Parameters<typeof write>[0])
+  const failure = { subtype: 'success', is_error: true, result: 'interrupted' } as const
+  write(assistant('old', 'abandoned'))
+  write(assistant('new', 'first'))
+  write(assistant('new', 'second'))
+  write(assistant('worker', 'private', 'tool'))
+  write(failure)
+  write(failure)
+  write(assistant('normal', 'unused'))
+  write({ subtype: 'success', result: 'done' })
+  expect(chunks.join('')).toBe('first\nsecond\ninterrupted\n\ninterrupted\n\ndone\n')
+})
+
 test('only a shell timer can label exit 143 as a timeout', () => {
   const probe = `
     import { EventEmitter } from 'node:events'

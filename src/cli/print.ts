@@ -419,14 +419,30 @@ export function createTextResultWriter(
   options: { maxTurns?: number; maxBudgetUsd?: number },
 ) {
   let separator = ''
+  let responseId: string | undefined
+  let partial: string[] = []
   return (message:
-    | { subtype: 'success'; result: string }
-    | { subtype: 'error_during_execution' | 'error_max_turns' | 'error_max_budget_usd' | 'error_max_structured_output_retries' }
+    | Extract<SDKMessage, { type: 'assistant' }>
+    | { type?: 'result'; subtype: 'success'; result: string; is_error?: boolean }
+    | { type?: 'result'; subtype: 'error_during_execution' | 'error_max_turns' | 'error_max_budget_usd' | 'error_max_structured_output_retries' }
   ) => {
+    if (message.type === 'assistant') {
+      if (message.parent_tool_use_id || message.error) return
+      const response = message.message
+      if (response.id !== responseId || response.stop_reason) partial = []
+      responseId = response.id
+      if (!response.stop_reason) {
+        for (const block of response.content) {
+          if (block.type === 'text' && block.text) partial.push(block.text)
+        }
+      }
+      return
+    }
     let text: string
     switch (message.subtype) {
       case 'success':
         text = message.result.endsWith('\n') ? message.result : message.result + '\n'
+        if (message.is_error && partial.length) text = partial.join('\n') + '\n' + text
         break
       case 'error_during_execution':
         text = 'Execution error'
@@ -440,7 +456,11 @@ export function createTextResultWriter(
       case 'error_max_structured_output_retries':
         text = 'Error: Failed to provide valid structured output after maximum retries'
         break
+      default:
+        return
     }
+    responseId = undefined
+    partial = []
     write(separator + text)
     separator = text.endsWith('\n') ? '\n' : '\n\n'
   }
@@ -944,7 +964,7 @@ export async function runHeadless(
       }
     } else if (options.outputFormat === 'stream-json' && options.verbose) {
       await structuredIO.write(message)
-    } else if (message.type === 'result') {
+    } else if (message.type === 'result' || message.type === 'assistant') {
       // A background task can start a new turn before the stream closes.
       writeTextResult?.(message)
     }
