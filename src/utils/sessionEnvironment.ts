@@ -1,7 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from 'fs/promises'
 import { join } from 'path'
 import {
-  getIsNonInteractiveSession,
   getOriginalCwd,
   getSessionEngineDir,
   getSessionId,
@@ -23,9 +22,9 @@ const sessionEnvScriptCache = new Map<
 
 export async function getSessionEnvDirPath(): Promise<string> {
   let sessionEngineDir = getSessionEngineDir()
-  // Print resumes set a transcript directory even for the default project.
+  // CLI resumes set a transcript directory even for the default project.
   // Its startup hooks already wrote to the config home's session-env folder.
-  if (sessionEngineDir && getIsNonInteractiveSession() && !getSessionRuntimeContext()) {
+  if (sessionEngineDir && !getSessionRuntimeContext()) {
     const { getProjectDir } = await import('./sessionStorage.js')
     if (sessionEngineDir === getProjectDir(getOriginalCwd())) sessionEngineDir = null
   }

@@ -137,7 +137,7 @@ import { maybeMarkProjectOnboardingComplete } from '../projectOnboardingState.js
 import type { MCPServerConnection } from '../services/mcp/types.js';
 import type { ScopedMcpServerConfig } from '../services/mcp/types.js';
 import { randomUUID, type UUID } from 'crypto';
-import { appendResumeHooks, processSessionStartHooks } from '../utils/sessionStart.js';
+import { appendResumeHooks, runCliResumeHooks } from '../utils/sessionStart.js';
 import { executeSessionEndHooks, getSessionEndHookTimeoutMs } from '../utils/hooks.js';
 import { type IDESelection, useIdeSelection } from '../hooks/useIdeSelection.js';
 import { getTools, assembleToolPool } from '../tools.js';
@@ -1451,8 +1451,7 @@ export function REPL({
       });
 
       // Process session start hooks for resume
-      const hookMessages = await processSessionStartHooks('resume', {
-        sessionId,
+      const hookMessages = await runCliResumeHooks(sessionId, log.fullPath, {
         agentType: mainThreadAgentDefinition?.agentType,
         model: mainLoopModel
       });

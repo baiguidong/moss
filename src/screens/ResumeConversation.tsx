@@ -22,6 +22,7 @@ import type { LogOption } from '../types/logs.js';
 import type { Message } from '../types/message.js';
 import { updateSessionName } from '../utils/concurrentSessions.js';
 import { loadConversationForResume } from '../utils/conversationRecovery.js';
+import { runCliResumeHooks } from '../utils/sessionStart.js';
 import { checkCrossProjectResume } from '../utils/crossProjectResume.js';
 import type { FileHistorySnapshot } from '../utils/fileHistory.js';
 import { logError } from '../utils/log.js';
@@ -184,7 +185,7 @@ export function ResumeConversation({
       }
     }
     try {
-      const result_3 = await loadConversationForResume(log_0, undefined);
+      const result_3 = await loadConversationForResume(log_0, undefined, forkSession ? undefined : runCliResumeHooks);
       if (!result_3) {
         throw new Error('Failed to load conversation');
       }

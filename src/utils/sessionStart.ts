@@ -1,7 +1,10 @@
+import { dirname } from 'path'
+import { withPrintResumeSession } from '../cli/printResume.js'
 import { getMainThreadAgentType } from '../bootstrap/state.js'
 import type { HookResultMessage, Message } from '../types/message.js'
 import { createAttachmentMessage } from './attachments.js'
 import { isBareMode } from './envUtils.js'
+import { invalidateSessionEnvCache } from './sessionEnvironment.js'
 import { updateWatchPaths } from './hooks/fileChangedWatcher.js'
 import { executeSessionStartHooks, executeSetupHooks } from './hooks.js'
 
@@ -24,6 +27,21 @@ export function takeInitialUserMessage(): string | undefined {
   const v = pendingInitialUserMessage
   pendingInitialUserMessage = undefined
   return v
+}
+
+export function runCliResumeHooks(
+  sessionId: string,
+  fullPath?: string,
+  options?: Pick<SessionStartHooksOptions, 'agentType' | 'model'>,
+) {
+  // The CLI switches the active session only after loading its history.
+  return withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, async () => {
+    try {
+      return await processSessionStartHooks('resume', { sessionId, ...options })
+    } finally {
+      invalidateSessionEnvCache()
+    }
+  })
 }
 
 function startContext(message: Message): string | undefined {

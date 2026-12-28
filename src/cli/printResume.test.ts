@@ -58,7 +58,9 @@ test('print resume keeps the startup environment for the default project only', 
       const other = await withPrintResumeSession(id, project + '-other', getSessionEnvDirPath)
       const desktop = await runWithSessionIdContext(id, project, getSessionEnvDirPath,
         undefined, undefined, { executionEnvironment: 'desktop' })
-      console.log(JSON.stringify({ startup, resume, other, desktop, id, project }))
+      setIsInteractive(true)
+      const interactive = await withPrintResumeSession(id, project, getSessionEnvDirPath)
+      console.log(JSON.stringify({ startup, resume, interactive, other, desktop, id, project }))
     `], {
       cwd: fileURLToPath(new URL('../..', import.meta.url)),
       env: { PATH: process.env.PATH, HOME: root, MOSS_CONFIG_DIR: root, MOSS_HOME: root },
@@ -68,8 +70,9 @@ test('print resume keeps the startup environment for the default project only', 
       new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
     ])
     expect({ code, err }).toEqual({ code: 0, err: '' })
-    const { startup, resume, other, desktop, id, project } = JSON.parse(out.trim())
+    const { startup, resume, interactive, other, desktop, id, project } = JSON.parse(out.trim())
     expect(resume).toBe(startup)
+    expect(interactive).toBe(startup)
     expect(other).toBe(join(project + '-other', id, 'env'))
     expect(desktop).toBe(join(project, id, 'env'))
   } finally {

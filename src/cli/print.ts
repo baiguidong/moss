@@ -145,6 +145,7 @@ import { buildSideQuestionFallbackParams } from 'src/utils/queryContext.js'
 import { runSideQuestion } from 'src/utils/sideQuestion.js'
 import {
   processSessionStartHooks,
+  runCliResumeHooks,
   processSetupHooks,
   takeInitialUserMessage,
 } from 'src/utils/sessionStart.js'
@@ -192,7 +193,7 @@ import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/Synthet
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import { captureSessionCost, restoreSessionSnapshot } from './sessionCostState.js'
 import { isModelAllowed } from '../utils/model/modelAllowlist.js'
-import { endedInPlanMode, withPrintResumeSession } from './printResume.js'
+import { endedInPlanMode } from './printResume.js'
 import { resumeAgentNotices } from './resumeAgentNotices.js'
 import {
   cacheSessionCost,
@@ -4233,9 +4234,7 @@ async function loadInitialMessages(
   const runResumeHooks = (sessionId: UUID, fullPath?: string) => {
     // A fork keeps the new session ID already selected by the CLI.
     if (options.forkSession) return processSessionStartHooks('fork')
-    return withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, () =>
-      processSessionStartHooks('resume', { sessionId }),
-    )
+    return runCliResumeHooks(sessionId, fullPath)
   }
   // Handle continue in print mode
   if (options.continue) {
