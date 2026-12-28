@@ -1,5 +1,5 @@
 import { z } from 'zod/v4'
-import type { TaskStateBase } from '../../Task.js'
+import type { AppState } from '../../state/AppState.js'
 import { buildTool, type ToolDef } from '../../Tool.js'
 import { stopTask } from '../../tasks/stopTask.js'
 import { lazySchema } from '../../utils/lazySchema.js'
@@ -12,7 +12,7 @@ const inputSchema = lazySchema(() =>
     task_id: z
       .string()
       .optional()
-      .describe('The ID of the background task to stop'),
+      .describe('The ID of the background task or name of the background agent to stop'),
     // shell_id is accepted for backward compatibility with the deprecated KillShell tool
     shell_id: z.string().optional().describe('Deprecated: use task_id instead'),
   }),
@@ -35,6 +35,33 @@ const outputSchema = lazySchema(() =>
 type OutputSchema = ReturnType<typeof outputSchema>
 
 export type Output = z.infer<OutputSchema>
+
+function resolveTaskId(id: string, state: AppState): string {
+  if (!state.tasks || Object.hasOwn(state.tasks, id)) return id
+  const agentId = state.agentNameRegistry?.get(id)
+  if (!agentId || !Object.hasOwn(state.tasks, agentId)) return id
+  const task = state.tasks[agentId]
+  return task?.type === 'local_agent' && task.isBackgrounded ? agentId : id
+}
+
+function backgroundAgentHint(state: AppState): string {
+  if (!state.tasks) return ''
+  const names = new Map<string, string>()
+  for (const [name, id] of state.agentNameRegistry ?? []) {
+    if (!Object.hasOwn(state.tasks, name)) names.set(id, name)
+  }
+  const named: string[] = []
+  const anonymous: string[] = []
+  for (const id of Object.keys(state.tasks)) {
+    const task = state.tasks[id]
+    if (task?.type !== 'local_agent' || !task.isBackgrounded || task.status !== 'running') continue
+    const name = names.get(id)
+    if (name) named.push(name)
+    else anonymous.push(`${id} (${task.description})`)
+  }
+  return (named.length ? `. Named agents running or waiting: ${named.join(', ')}` : '') +
+    (anonymous.length ? `. Background agents running or waiting: ${anonymous.join(', ')}` : '')
+}
 
 export const TaskStopTool = buildTool({
   name: TASK_STOP_TOOL_NAME,
@@ -65,12 +92,15 @@ export const TaskStopTool = buildTool({
     }
 
     const appState = getAppState()
-    const task = appState.tasks?.[id] as TaskStateBase | undefined
+    const taskId = resolveTaskId(id, appState)
+    const task = appState.tasks && Object.hasOwn(appState.tasks, taskId)
+      ? appState.tasks[taskId]
+      : undefined
 
     if (!task) {
       return {
         result: false,
-        message: `No task found with ID: ${id}`,
+        message: `No task found with ID: ${id}${backgroundAgentHint(appState)}`,
         errorCode: 1,
       }
     }
@@ -86,7 +116,7 @@ export const TaskStopTool = buildTool({
     return { result: true }
   },
   async description() {
-    return `Stop a running background task by ID`
+    return 'Stop a running background task by ID or agent name'
   },
   async prompt() {
     return DESCRIPTION
@@ -102,7 +132,7 @@ export const TaskStopTool = buildTool({
   renderToolResultMessage,
   async call(
     { task_id, shell_id },
-    { getAppState, setAppState, abortController },
+    { getAppState, setAppState },
   ) {
     // Support both task_id and shell_id (deprecated KillShell compat)
     const id = task_id ?? shell_id
@@ -110,7 +140,7 @@ export const TaskStopTool = buildTool({
       throw new Error('Missing required parameter: task_id')
     }
 
-    const result = await stopTask(id, {
+    const result = await stopTask(resolveTaskId(id, getAppState()), {
       getAppState,
       setAppState,
     })
