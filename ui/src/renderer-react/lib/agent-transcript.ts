@@ -1351,6 +1351,7 @@ function renderTranscript(
     activeTurnId: prefix?.activeTurnId,
   };
   let previousTimestamp = prefix?.timestamp ?? new Date(0);
+  let suppressInterruptedResult = false;
   const boundary = capture ? history.findLastIndex(event => event.type === 'user' &&
     !(Array.isArray(event.message?.content) && event.message.content.some((b: any) => b?.type === 'tool_result'))) : -1;
 
@@ -1386,12 +1387,14 @@ function renderTranscript(
     ) {
       finalizeAssistantTurn(state, { complete: true });
       if (!userAttachments?.length && isUserInterruptionRecord(event)) {
+        suppressInterruptedResult = true;
         state.items.push({
           id: nextRenderId(state, 'system'), type: 'system', role: 'system', variant: 'interrupted',
           content: '已手动停止', timestamp, turnId: state.activeTurnId, sourceMessageIds: [sourceMessageId],
         });
         continue;
       }
+      suppressInterruptedResult = false;
       const turnId = inputOwners.get(event.uuid) || (typeof event.uuid === 'string' && event.uuid.trim()
         ? event.uuid.trim()
         : undefined);
@@ -1719,6 +1722,11 @@ function renderTranscript(
     }
 
     if (event?.type === 'result') {
+      // A manual stop is represented by the interruption user message. The
+      // runtime may still emit one or more error_during_execution results for
+      // the aborted request, but those are internal cancellation artifacts,
+      // not user-facing failures.
+      if (suppressInterruptedResult && event.subtype === 'error_during_execution') continue;
       const turn = ensureAssistantTurn(state, timestamp);
       if (event.subtype && event.subtype !== 'success') {
         appendTurnMeta(turn, `状态 ${String(event.subtype)}`);

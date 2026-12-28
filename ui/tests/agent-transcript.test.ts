@@ -51,6 +51,21 @@ describe("agent transcript tool rendering", () => {
     }
   });
 
+  it("hides cancellation result statuses after a manual stop", () => {
+    const messages = buildMainChatRenderMessagesFromHistory([
+      { type: "user", uuid: "question", prompt: "检查文件" },
+      assistantTool("read", "Read"),
+      { type: "user", uuid: "stop", message: { content: [{ type: "text", text: "[Request interrupted by user]" }] } },
+      { type: "result", subtype: "error_during_execution", is_error: true },
+      { type: "result", subtype: "error_during_execution", is_error: true },
+      { type: "user", uuid: "next", prompt: "继续" },
+      { type: "result", subtype: "error_during_execution", is_error: true },
+    ]);
+
+    expect(messages).toContainEqual(expect.objectContaining({ type: "system", variant: "interrupted", content: "已手动停止" }));
+    expect(messages.filter(message => String(message.content || "").includes("error_during_execution"))).toHaveLength(1);
+  });
+
   it("displays the local enterprise tool name while retaining each installation's call identity", () => {
     const calls = ["2f76d25066e311a0241ff6ff", "1234567890abcdef12345678"].map((hash, i) =>
       assistantTool(`clock-${i}`, `${i === 0 ? "enterprise" : "ent"}${hash}_compare_zones`));
