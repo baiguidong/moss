@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import * as state from '../bootstrap/state.js'
 import * as cwd from './cwd.js'
 import type { ToolUseContext } from '../Tool.js'
-import { executePreToolHooks } from './hooks.js'
+import { executePreToolHooks, executePostToolHooks, executeUserPromptSubmitHooks } from './hooks.js'
+import * as agents from './hooks/execAgentHook.js'
 import * as config from './hooks/hooksConfigSnapshot.js'
 
 async function preTool(stdout: string, status: number, extra: string[] = [], tool = 'Read', matcher = tool) {
@@ -95,6 +96,43 @@ test('command hooks can still block after the working directory disappears', asy
   } finally {
     await rm(root, { recursive: true, force: true })
   }
+})
+
+test('agent hooks run for tool and prompt events without a transcript', async () => {
+  const hook = { type: 'agent' as const, prompt: 'verify' }
+  const matcher = { matcher: 'Read', hooks: [hook] }
+  using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+    PreToolUse: [matcher],
+    PostToolUse: [matcher],
+    UserPromptSubmit: [{ hooks: [hook] }],
+  })
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  using agent = spyOn(agents, 'execAgentHook').mockResolvedValue({
+    hook, outcome: 'blocking', blockingError: { command: 'verify', blockingError: 'blocked' },
+  })
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  for (const stream of [
+    executePreToolHooks('Read', 'call', {}, context),
+    executePostToolHooks('Read', 'call', {}, 'result', context),
+    executeUserPromptSubmitHooks('check', 'default', context),
+  ]) {
+    const results = []
+    for await (const result of stream) results.push(result)
+    expect(results.some(r => r.blockingError?.blockingError === 'blocked')).toBe(true)
+  }
+  expect(agent.mock.calls.map((args: Parameters<typeof agents.execAgentHook>) => args[2])).toEqual([
+    'PreToolUse', 'PostToolUse', 'UserPromptSubmit',
+  ])
+  const nested = { ...context, isHookAgent: true }
+  for await (const result of executePreToolHooks('Read', 'call', {}, nested)) {
+    expect(result.blockingError).toBeUndefined()
+  }
+  expect(agent).toHaveBeenCalledTimes(3)
 })
 
 test('exit 2 blocks even with an allow, additional context or invalid JSON', async () => {

@@ -4,11 +4,10 @@ import { query } from '../../query.js'
 import { logEvent } from '../../services/analytics/index.js'
 import type { AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS } from '../../services/analytics/metadata.js'
 import type { ToolUseContext } from '../../Tool.js'
-import { type Tool, toolMatchesName } from '../../Tool.js'
+import { type Tools, toolMatchesName } from '../../Tool.js'
 import { SYNTHETIC_OUTPUT_TOOL_NAME } from '../../tools/SyntheticOutputTool/SyntheticOutputTool.js'
 import { ALL_AGENT_DISALLOWED_TOOLS } from '../../tools.js'
 import { asAgentId } from '../../types/ids.js'
-import type { Message } from '../../types/message.js'
 import { createAbortController } from '../abortController.js'
 import { createAttachmentMessage } from '../attachments.js'
 import { createCombinedAbortSignal } from '../combinedAbortSignal.js'
@@ -41,11 +40,6 @@ export async function execAgentHook(
   signal: AbortSignal,
   toolUseContext: ToolUseContext,
   toolUseID: string | undefined,
-  // Kept for signature stability with the other exec*Hook functions.
-  // Was used by hook.prompt(messages) before the .transform() was removed
-  // (CC-79) — the only consumer of that was ExitPlanModeV2Tool's
-  // programmatic construction, since refactored into VerifyPlanExecutionTool.
-  _messages: Message[],
   agentName?: string,
 ): Promise<HookResult> {
   const effectiveToolUseID = toolUseID || `hook-${randomUUID()}`
@@ -88,21 +82,16 @@ export async function execAgentHook(
       // Create StructuredOutput tool with our schema
       const structuredOutputTool = createStructuredOutputTool()
 
-      // Filter out any existing StructuredOutput tool to avoid duplicates with different schemas
-      // (e.g., when parent context has a StructuredOutput tool from --json-schema flag)
-      const filteredTools = toolUseContext.options.tools.filter(
-        tool => !toolMatchesName(tool, SYNTHETIC_OUTPUT_TOOL_NAME),
-      )
-
-      // Use all available tools plus our structured output tool
-      // Filter out disallowed agent tools to prevent stop hook agents from spawning subagents
-      // or entering plan mode, and filter out duplicate StructuredOutput tools
-      const tools: Tool[] = [
-        ...filteredTools.filter(
-          tool => !tool.requiresInteractiveMainSession && !ALL_AGENT_DISALLOWED_TOOLS.has(tool.name),
+      // The parent can refresh its tool pool between turns. Keep the hook's
+      // own output schema and restrictions after every refresh.
+      const prepareTools = (available: Tools): Tools => [
+        ...available.filter(
+          tool => !toolMatchesName(tool, SYNTHETIC_OUTPUT_TOOL_NAME) &&
+            !tool.requiresInteractiveMainSession && !ALL_AGENT_DISALLOWED_TOOLS.has(tool.name),
         ),
         structuredOutputTool,
       ]
+      const { refreshTools } = toolUseContext.options
 
       const systemPrompt = asSystemPrompt([
         `You are verifying a stop condition in Claude Code. Your task is to verify that the agent completed the given plan. The conversation transcript is available at: ${transcriptPath}\nYou can read this file to analyze the conversation history if needed.
@@ -125,10 +114,12 @@ When done, return your result using the ${SYNTHETIC_OUTPUT_TOOL_NAME} tool with:
       const agentToolUseContext: ToolUseContext = {
         ...toolUseContext,
         agentId: hookAgentId,
+        isHookAgent: true,
         abortController: hookAbortController,
         options: {
           ...toolUseContext.options,
-          tools,
+          tools: prepareTools(toolUseContext.options.tools),
+          refreshTools: refreshTools ? () => prepareTools(refreshTools()) : undefined,
           mainLoopModel: model,
           modelRole: hook.model ? undefined : 'fast',
           isNonInteractiveSession: true,

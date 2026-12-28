@@ -1979,7 +1979,7 @@ async function* executeHooks({
   const appState = toolUseContext ? toolUseContext.getAppState() : undefined
   // Use the agent's session ID if available, otherwise fall back to main session
   const sessionId = toolUseContext?.agentId ?? getSessionId()
-  const matchingHooks = await getMatchingHooks(
+  let matchingHooks = await getMatchingHooks(
     appState,
     sessionId,
     hookEvent,
@@ -2005,6 +2005,9 @@ async function* executeHooks({
       shellGuards = new Set(guards.map(m => m.hook))
       matchingHooks.push(...guards)
     }
+  }
+  if (toolUseContext?.isHookAgent) {
+    matchingHooks = matchingHooks.filter(({ hook }) => hook.type !== 'agent')
   }
   if (matchingHooks.length === 0) {
     return
@@ -2251,11 +2254,6 @@ async function* executeHooks({
             'ToolUseContext is required for agent hooks. This is a bug.',
           )
         }
-        if (!messages) {
-          throw new Error(
-            'Messages are required for agent hooks. This is a bug.',
-          )
-        }
         const agentResult = await withHookConcurrency(hookConcurrency, () =>
           execAgentHook(
             hook,
@@ -2265,7 +2263,6 @@ async function* executeHooks({
             abortSignal,
             toolUseContext,
             toolUseID,
-            messages,
             'agent_type' in hookInput
               ? (hookInput.agent_type as string)
               : undefined,
