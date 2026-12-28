@@ -377,6 +377,7 @@ export const FileEditTool = buildTool({
       userModified,
       updateFileHistoryState,
       dynamicSkillDirTriggers,
+      nestedMemoryAttachmentTriggers,
     },
     _,
     parentMessage,
@@ -480,6 +481,8 @@ export const FileEditTool = buildTool({
           limit: undefined,
         })
       })
+
+      nestedMemoryAttachmentTriggers?.add(absoluteFilePath)
 
       // Notify LSP servers about file modification (didChange) and save (didSave)
       const lspManager = getLspServerManager()

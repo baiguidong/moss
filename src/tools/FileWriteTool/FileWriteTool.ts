@@ -246,7 +246,7 @@ export const FileWriteTool = buildTool({
   },
   async call(
     { file_path, content },
-    { readFileState, updateFileHistoryState, dynamicSkillDirTriggers },
+    { readFileState, updateFileHistoryState, dynamicSkillDirTriggers, nestedMemoryAttachmentTriggers },
     _,
     parentMessage,
   ) {
@@ -332,6 +332,8 @@ export const FileWriteTool = buildTool({
           limit: undefined,
         })
       })
+
+      nestedMemoryAttachmentTriggers?.add(fullFilePath)
 
       // Notify LSP servers about file modification (didChange) and save (didSave)
       const lspManager = getLspServerManager()
