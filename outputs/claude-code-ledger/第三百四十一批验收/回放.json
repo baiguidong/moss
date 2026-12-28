@@ -1,0 +1,1884 @@
+{
+  "rea": {
+    "nestedNew341": {
+      "evidence_id": "ev_e589f308eb6ee9dc5143c0d99875b7459961fa91d86f09e70937eb43c4e83d31",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "write",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "newedit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "edit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ],
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "skill",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/cwd/.moss"
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/cwd/.moss"
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/config/sk"
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/config/sk"
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "existing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 1,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  10,
+                  1080
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        }
+      ]
+    },
+    "nestedOld341": {
+      "evidence_id": "ev_72c76701fac4065d7b9e6d08f26b56dff799e5e9b65e5d4a91ff46c167222953",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "write",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "newedit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "edit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ],
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "skill",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/cwd/.moss"
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/cwd/.moss"
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/config/sk"
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  true,
+                  "\"Claude requested permissions to write to <tmp>/config/sk"
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "existing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 1,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  10,
+                  1080
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  9,
+                  1053
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        }
+      ]
+    },
+    "nestedUp341": {
+      "evidence_id": "ev_8858a3432c2c7d755e99d77ce5ad2afc45261d842d70f0996e08879f759cd2c8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "read",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "write",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "newedit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "edit",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Read",
+                  false,
+                  ""
+                ],
+                [
+                  "toolu221_Edit",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": [
+                "M341_NESTED",
+                "R341_RULE"
+              ],
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [
+            [
+              "new.ts",
+              1,
+              1,
+              "source"
+            ]
+          ],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "out",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "skill",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "user",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Write",
+                  false,
+                  ""
+                ],
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "existing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  false,
+                  ""
+                ]
+              ],
+              "memory": null,
+              "body": 1,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  16,
+                  6295
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "result": [],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            },
+            {
+              "result": [
+                [
+                  "toolu221_Skill",
+                  true,
+                  "\"<tool_use_error>Unknown skill: add341</tool_use_error>\""
+                ]
+              ],
+              "memory": null,
+              "body": 0,
+              "skill": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  15,
+                  6268
+                ]
+              ],
+              "snapshot": []
+            }
+          ],
+          "reads": [],
+          "output": [
+            "don’t",
+            "don’t",
+            "don’t",
+            "don’t",
+            "don\\u2019t",
+            "‘Hi’",
+            "“Hi”",
+            "“Hi”"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "341": [
+      {
+        "key": "write",
+        "meta": [],
+        "visible": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [],
+            "memory": null
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [
+              "\"File created successfully at: <tmp>/cwd/feature/new.ts\\n\\n<system-reminder>\\nContents of <tmp>/cwd/feature/AGENTS.md:\\n\\nM341_NESTED\\n\\n</system-reminder>\\n\\n<system-reminder>\\nContents of <tmp>/cwd/.moss/rules/per-path.md:\\n\\nR341_RULE\\n\\n"
+            ],
+            "memory": [
+              "M341_NESTED",
+              "R341_RULE"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

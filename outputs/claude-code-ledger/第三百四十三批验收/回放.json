@@ -1,0 +1,413 @@
+{
+  "rea": {
+    "countOld343": {
+      "evidence_id": "ev_6d1a6c58c0530370172cebd877b163f384cf13dfa6276f10d12b880202ee5aa8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automany",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "Prompt is too long",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "counts": [
+            1219404
+          ],
+          "line": 0
+        },
+        {
+          "key": "automanymissing",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "Prompt is too long",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "counts": [
+            1219404
+          ],
+          "line": 0
+        },
+        {
+          "key": "automanylow",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "Prompt is too long",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": true,
+              "done": "Prompt is too long",
+              "turns": 1,
+              "stop": "stop_sequence"
+            }
+          ],
+          "counts": [
+            1219404
+          ],
+          "line": 0
+        },
+        {
+          "key": "auto",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 1207428,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            },
+            {
+              "phase": 0,
+              "size": 103869,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1121424
+          ],
+          "line": 0
+        },
+        {
+          "key": "automissing",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 1207428,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            },
+            {
+              "phase": 0,
+              "size": 103869,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1121424
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "countUp343": {
+      "evidence_id": "ev_5dba70101d9303d3b087cfcf68819711bf5fa7bb6a5a6dab1eedede28aef03da",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automany",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1250852
+          ],
+          "line": 0
+        },
+        {
+          "key": "automanymissing",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1250852
+          ],
+          "line": 0
+        },
+        {
+          "key": "automanylow",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1250852
+          ],
+          "line": 0
+        },
+        {
+          "key": "auto",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 10177
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1152872
+          ],
+          "line": 0
+        },
+        {
+          "key": "automissing",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 10177
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "counts": [
+            1152872
+          ],
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
