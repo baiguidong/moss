@@ -1,0 +1,87 @@
+{
+  "id": "CC-325-019ee05233",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "scenarios": [
+    {
+      "kind": "readroot",
+      "evidence_id": "ev_e7d102903dcf45ea2184b1ebd9296c2eb034389775365332439adf5bb5de3ffc",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "order": [
+        "project",
+        "additional",
+        "after cd: project",
+        "after cd: additional",
+        "after cd: sub"
+      ],
+      "upReturnedBody": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "beforeReturnedBody": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "fixedReturnedBody": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "kind": "askroot",
+      "evidence_id": "ev_0456613b2c160b6941df3e61609667b655b6fa628f9445a1ba2194d12cd7a466",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "order": [
+        "project",
+        "additional",
+        "after cd: project",
+        "after cd: additional",
+        "after cd: sub"
+      ],
+      "upReturnedBody": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "beforeReturnedBody": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "fixedReturnedBody": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "readBefore": "deny",
+    "cwd": "workspace/sub",
+    "readAfter": "deny",
+    "bodySent": false
+  }
+}

@@ -146,7 +146,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-329-37e12d6322 B7776 | 待核对 | 共享 | 2.1.329 · 1958 | `` Fixed auto mode asking for manual approval to `rm` a symlink that points outside the working directory or at itself `` | 权限与隐私 |  |
-| CC-325-019ee05233 B6991 | 待核对 | 共享 | 2.1.325 · 2814 | `` Fixed relative deny and ask permission rules (e.g. `Read(./.env)`) no longer covering the project after a `cd`; they now also apply in added directories `` | 权限与隐私 |  |
+| CC-325-019ee05233 B6991 | 已迁移 | 共享 | 2.1.325 · 2814 | `` Fixed relative deny and ask permission rules (e.g. `Read(./.env)`) no longer covering the project after a `cd`; they now also apply in added directories `` | 权限与隐私 | Codex（Windows） cc3af463 保留当前目录、原工作区及额外目录的相对限制。CLI 和桌面拒绝验证通过。[验收](Windows验收/CC-325-019ee05233/验收记录.md) |
 | CC-319-2669561784 B6483 | 待核对 | 共享 | 2.1.319 · 3392 | `` Fixed a case where a `sed` command could skip the permission check in accept-edits and auto mode `` | 权限与隐私 |  |
 | CC-292-9917710517 B5121 | 待核对 | 共享 | 2.1.292 · 4979 | `` Fixed a spurious "could not be examined" note for @-words that name no file when a Read deny rule is set and the working directory is under a symlink `` | 权限与隐私 |  |
 | CC-290-1bb4de98b9 B5021 | 待核对 | 共享 | 2.1.290 · 5156 | `` Fixed background workers honoring `--allow-dangerously-skip-permissions` on respawn without the bypass-permissions disclaimer having been accepted `` | 权限与隐私 |  |
@@ -157,10 +157,10 @@
 | CC-234-f385384771 B2617 | 待核对 | 共享 | 2.1.234 · 7880 | `` Fixed: credential masking on relayed permission previews can no longer hide commands, paths, or destinations from the approver; oversized private-key blocks now redact under full-strength redaction `` | 权限与隐私 |  |
 | CC-234-912ac30c98 B2612 | 待核对 | 共享 | 2.1.234 · 7875 | `` Fixed trust prompts omitting the repository-wide scope warning when the directory was first seen before the repository existed there `` | 权限与隐私 |  |
 | CC-223-e1de40709f B2407 | 待核对 | 共享 | 2.1.223 · 8111 | `` Fixed a permission gap where an agent definition's `bypassPermissions` mode ignored the org bypass-permissions disable policy `` | 权限与隐私 |  |
-| CC-214-62eaf4f4e2 B2174 | 待核对 | 共享 | 2.1.214 · 8333 | `` Fixed single-segment `dir/**` allow rules like `Edit(src/**)` auto-approving writes to nested `dir/` directories anywhere in the tree instead of only `<cwd>/dir` `` | 权限与隐私 |  |
+| CC-214-62eaf4f4e2 B2174 | 已迁移 | 共享 | 2.1.214 · 8333 | `` Fixed single-segment `dir/**` allow rules like `Edit(src/**)` auto-approving writes to nested `dir/` directories anywhere in the tree instead of only `<cwd>/dir` `` | 权限与隐私 | Codex（Windows） b4c0a670 限定单段目录授权，CLI 落盘通过。桌面注册工作区有独立授权，显式拒绝仍优先。[验收](Windows验收/CC-214-62eaf4f4e2/验收记录.md) |
 | CC-210-440afc7f4a B2079 | 待核对 | 共享 | 2.1.210 · 8497 | `` Fixed late-appearing `.claude/*` symlinks not being reconciled into the sandbox deny-write list `` | 权限与隐私 |  |
 | CC-169-33db8427a1 B1504 | 待核对 | 共享 | 2.1.169 · 9161 | `` Fixed untrusted project settings being able to set OTEL client-certificate paths without trust confirmation `` | 权限与隐私 |  |
-| CC-89-533c275c82 B72 | 待核对 | 共享 | 2.1.89 · 10762 | `` Fixed `Edit(//path/**)` and `Read(//path/**)` allow rules to check the resolved symlink target, not just the requested path `` | 权限与隐私 |  |
+| CC-89-533c275c82 B72 | 已迁移 | 共享 | 2.1.89 · 10762 | `` Fixed `Edit(//path/**)` and `Read(//path/**)` allow rules to check the resolved symlink target, not just the requested path `` | 权限与隐私 | Codex（Windows） 5a3b70a8 路径读取授权核对链接落点，CLI 和桌面拒绝通过。[验收](Windows验收/CC-89-533c275c82/验收记录.md) |
 | CC-333-44bd3f814a B8403 | 待核对 | Win | 2.1.333 · 1331 | `` Fixed a crash on Windows on machines running some security software `` | 主流程阻塞 |  |
 
 <a id="priority-8"></a>
