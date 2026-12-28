@@ -26,6 +26,7 @@ import type { z } from 'zod/v4'
 import { CLI_SYSPROMPT_PREFIXES } from '../constants/system.js'
 import type { Tool, ToolPermissionContext, Tools } from '../Tool.js'
 import { AGENT_TOOL_NAME } from '../tools/AgentTool/constants.js'
+import { ASK_USER_QUESTION_TOOL_NAME } from '../tools/AskUserQuestionTool/prompt.js'
 import type { AgentDefinition } from '../tools/AgentTool/loadAgentsDir.js'
 import { EXIT_PLAN_MODE_V2_TOOL_NAME } from '../tools/ExitPlanModeTool/constants.js'
 import { TASK_OUTPUT_TOOL_NAME } from '../tools/TaskOutputTool/constants.js'
@@ -455,6 +456,11 @@ export function normalizeToolInput<T extends Tool>(
   agentId?: AgentId,
 ): z.infer<T['inputSchema']> {
   switch (tool.name) {
+    case ASK_USER_QUESTION_TOOL_NAME: {
+      // Only the permission handler can supply a user's answers or notes.
+      const { answers, annotations, ...question } = input
+      return question as z.infer<T['inputSchema']>
+    }
     case EXIT_PLAN_MODE_V2_TOOL_NAME: {
       // Always inject plan content and file path for ExitPlanModeV2 so hooks/SDK get the plan.
       // The V2 tool reads plan from file instead of input, but hooks/SDK

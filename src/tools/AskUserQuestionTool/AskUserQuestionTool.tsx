@@ -214,6 +214,9 @@ export const AskUserQuestionTool: Tool<InputSchema, Output> = buildTool({
     answers,
     annotations
   }, toolUseID) {
+    if (Object.keys(answers).length === 0) {
+      return { type: 'tool_result', content: 'The user did not answer the questions.', tool_use_id: toolUseID };
+    }
     let hasFreeText = false;
     const answersText = Object.entries(answers).map(([questionText, answer]) => {
       const annotation = annotations?.[questionText];
