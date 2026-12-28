@@ -1,3 +1,4 @@
+import stripAnsi from 'strip-ansi'
 import { toAgentId, type AgentId } from '../types/ids.js'
 import { createUserMessage } from '../utils/messages.js'
 import { readAgentMetadata } from '../utils/sessionStorage.js'
@@ -32,7 +33,10 @@ export async function resumeAgentNotices(
     if (!id || /[\\/]/.test(id)) continue
     const description = 'description' in result && typeof result.description === 'string'
       ? result.description : id
-    launched.set(id, description)
+    // Descriptions come from disk and must fit on one notification line.
+    const clean = stripAnsi(description).replace(/[\p{Cc}\s]+/gu, ' ').trim()
+    const chars = Array.from(clean.slice(0, 514))
+    launched.set(id, chars.length > 256 ? chars.slice(0, 255).join('') + '\u2026' : clean || id)
   }
 
   const notices = []

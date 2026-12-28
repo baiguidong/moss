@@ -4,10 +4,10 @@ import { createUserMessage } from '../utils/messages.js'
 import { resumeAgentNotices } from './resumeAgentNotices.js'
 
 const id = 'a1234567890abcdef'
-function launch(agentId = id) {
+function launch(agentId = id, description = 'one <two>') {
   return createUserMessage({
     content: 'Agent launched',
-    toolUseResult: { status: 'async_launched', agentId, description: 'one <two>' },
+    toolUseResult: { status: 'async_launched', agentId, description },
   })
 }
 const running = async () => ({ agentType: 'general-purpose', status: 'running' as const })
@@ -23,6 +23,17 @@ test('resuming twice reports one unfinished agent as a task notice', async () =>
   assert.match(String(notice.message.content), /<status>stopped<\/status>/)
   assert.match(String(notice.message.content), /SendMessage/)
   assert.deepEqual(await resumeAgentNotices([...initial, notice], running), [])
+})
+
+test('resumed task descriptions are bounded single-line text', async () => {
+  const summary = async (description: string) => {
+    const [notice] = await resumeAgentNotices([launch(id, description)], running)
+    return String(notice!.message.content).match(/Background agent "([\s\S]*?)" has/)?.[1]
+  }
+  assert.equal(await summary('\x1b[31mone\x1b[0m\r\n\t<two>'), 'one &lt;two&gt;')
+  assert.equal(await summary('\x00\x07\n'), id)
+  assert.equal(await summary('\u4efb\u52a1' + '\u{20000}'.repeat(9000)),
+    '\u4efb\u52a1' + '\u{20000}'.repeat(253) + '\u2026')
 })
 
 test('resume ignores terminal, missing, invalid and team records', async () => {
