@@ -2,8 +2,42 @@ import { expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { readFileSync, rmSync } from 'node:fs'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { asSessionId } from '../../types/ids.js'
+import { discardSessionEnvCache, getHookEnvFilePath } from '../sessionEnvironment.js'
+import { runWithSessionIdContext } from '../sessionIdContext.js'
 import { deleteSessionEnvVar, getSessionEnvVars, setSessionEnvVar } from '../sessionEnvVars.js'
 import { buildPowerShellArgs, createPowerShellProvider } from './powershellProvider.js'
+
+test('PowerShell accepts only complete sets of literal hook assignments', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'moss-ps-env-'))
+  const id = asSessionId(randomUUID())
+  const provider = createPowerShellProvider('powershell.exe')
+  try {
+    await runWithSessionIdContext(id, dir, async () => {
+      const hook = await getHookEnvFilePath('SessionStart', 0)
+      const fromHook = async (script: string) => {
+        await writeFile(hook, script)
+        discardSessionEnvCache(id)
+        return provider.getEnvironmentOverrides('echo hello')
+      }
+      const env = await fromHook([
+        '# comment', 'TEST365=one', 'export QUOTED365="two words"',
+        "SINGLE365='value=3'", 'TEST365=last',
+      ].join('\r\n'))
+      expect(env).toMatchObject({ TEST365: 'last', QUOTED365: 'two words', SINGLE365: 'value=3' })
+      expect(process.env.TEST365).toBeUndefined()
+      for (const line of ['echo other', 'REF=$HOME', 'RUN=$(echo hi)', 'BAD=no; echo hi']) {
+        expect((await fromHook('TEST365=first\n' + line)).TEST365).toBeUndefined()
+      }
+    })
+  } finally {
+    discardSessionEnvCache(id)
+    await rm(dir, { recursive: true, force: true })
+  }
+})
 
 test.skipIf(process.platform !== 'win32')('PowerShell provides a default Python pipe encoding only when unset', async () => {
   const key = 'PYTHONIOENCODING'

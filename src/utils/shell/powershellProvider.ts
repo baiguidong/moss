@@ -2,6 +2,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { join as posixJoin } from 'path/posix'
 import { getSessionEnvVars } from '../sessionEnvVars.js'
+import { getSessionEnvironmentScript } from '../sessionEnvironment.js'
 import type { ShellProvider } from './shellProvider.js'
 
 /**
@@ -10,6 +11,21 @@ import type { ShellProvider } from './shellProvider.js'
  */
 export function buildPowerShellArgs(cmd: string): string[] {
   return ['-NoProfile', '-NonInteractive', '-Command', cmd]
+}
+
+// Hook files are Bash scripts. Import only literal assignments, never a
+// partial environment that might depend on skipped commands or expansions.
+function literalHookEnvironment(script: string | null): Record<string, string> {
+  const env: Record<string, string> = Object.create(null)
+  if (!script) return env
+  for (const raw of script.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const assignment = /^(?:export[ \t]+)?([A-Za-z_][A-Za-z0-9_]*)=(?:'([^']*)'|"([^"$`\\]*)"|([A-Za-z0-9_./:@%+=,-]*))$/.exec(line)
+    if (!assignment || line.includes('\0')) return {}
+    env[assignment[1]!] = assignment[2] ?? assignment[3] ?? assignment[4]!
+  }
+  return env
 }
 
 /**
@@ -113,7 +129,7 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
     },
 
     async getEnvironmentOverrides(): Promise<Record<string, string>> {
-      const env: Record<string, string> = {}
+      const env = literalHookEnvironment(await getSessionEnvironmentScript())
       // Apply session env vars set via /env (child processes only, not
       // the REPL). Without this, `/env PATH=...` affects Bash tool
       // commands but not PowerShell — so PyCharm users with a stripped
