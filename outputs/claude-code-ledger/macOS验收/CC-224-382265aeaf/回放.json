@@ -1,0 +1,283 @@
+{
+  "rea": {
+    "checkUp": {
+      "evidence_id": "ev_6e1b0917b1959de41dd38a75098104ef100ebd5147055978bc012731f0f77349",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "same",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "missing",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "exact",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "relocated",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "movedAway",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "multiple",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        }
+      ]
+    },
+    "checkOld": {
+      "evidence_id": "ev_d1810dcc1b3ab61c4cc03cda6821d029d6076a2f1f8e56b42019b85cc08b10a5",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "list": 1,
+          "cwd": [
+            "other"
+          ],
+          "found": true
+        },
+        {
+          "key": "same",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "missing",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "exact",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "relocated",
+          "list": 1,
+          "cwd": [
+            "other"
+          ],
+          "found": true
+        },
+        {
+          "key": "movedAway",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "multiple",
+          "list": 1,
+          "cwd": [
+            "other"
+          ],
+          "found": true
+        }
+      ]
+    },
+    "checkNew": {
+      "evidence_id": "ev_755ef295f5c244fa0bd9b188c4612f80ad750abb3ed9948779b48cee7be82b3e",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "same",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "missing",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "exact",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "relocated",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        },
+        {
+          "key": "movedAway",
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "multiple",
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": true
+        }
+      ]
+    },
+    "workUp": {
+      "evidence_id": "ev_1c485bfe43bb5a105c445c136051374b9e66f6833063e9c62f0c54118b98b075",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "length": 200,
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "same",
+          "length": 200,
+          "list": 0,
+          "cwd": [],
+          "found": false
+        }
+      ]
+    },
+    "workOld": {
+      "evidence_id": "ev_3597e263e2978dc4feafb29bbeba5aa6cd4fa0567d6a80e028441590ea7236e4",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "length": 200,
+          "list": 1,
+          "cwd": [
+            "other"
+          ],
+          "found": false
+        },
+        {
+          "key": "same",
+          "length": 200,
+          "list": 1,
+          "cwd": [
+            "self"
+          ],
+          "found": false
+        }
+      ]
+    },
+    "workNew": {
+      "evidence_id": "ev_b75d98fb9171c52488a3fee3ea7a9f76b4172522925f9c731c02f5b540e177a4",
+      "code": 0,
+      "results": [
+        {
+          "key": "other",
+          "length": 200,
+          "list": 0,
+          "cwd": [],
+          "found": false
+        },
+        {
+          "key": "same",
+          "length": 200,
+          "list": 0,
+          "cwd": [],
+          "found": false
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "key": "test",
+    "calls": 0,
+    "starts": 0,
+    "events": [
+      {
+        "phase": 0,
+        "a": true,
+        "b": false,
+        "resume": false
+      },
+      {
+        "phase": 1,
+        "a": false,
+        "b": true,
+        "resume": false
+      },
+      {
+        "phase": 2,
+        "a": true,
+        "b": false,
+        "resume": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      },
+      {
+        "phase": 2,
+        "visible": true
+      }
+    ],
+    "disk": [],
+    "counted": 3
+  }
+}
