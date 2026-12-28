@@ -180,6 +180,23 @@ test('a prompt queued during the last tool turn stays available for the next sub
   }
 })
 
+test('the next print turn sees messages appended after API error recovery', async () => {
+  const { createAssistantAPIErrorMessage, createUserMessage } = await import('./utils/messages.js')
+  const { default: cost } = await import('./commands/cost/index.js')
+  const store = createStore(getDefaultAppState())
+  const history = [createUserMessage({ content: 'Earlier question' }), createAssistantAPIErrorMessage({ content: 'Rejected' })]
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [cost], mcpClients: [], agents: [],
+      initialMessages: history, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'fixture', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    for await (const _ of engine.submitMessage('/cost')) { /* drain */ }
+    expect(JSON.stringify(history)).toContain('<command-name>/cost</command-name>')
+    expect(history.some(m => m.type === 'assistant' && m.isApiErrorMessage)).toBe(false)
+    expect(history[0]?.message.content).toBe('Earlier question')
+  })
+})
+
 test('local command output is on disk when the SDK reports success', async () => {
   delete process.env.CLAUDE_CODE_EAGER_FLUSH
   const sessionId = asSessionId(randomUUID())

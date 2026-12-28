@@ -380,7 +380,12 @@ export class QueryEngine {
       this.mutableMessages,
     )
     if (recoveredMessages.removedApiError) {
-      this.mutableMessages = recoveredMessages.messages
+      // Print mode creates a new engine for each turn and keeps this array.
+      // Replacing the reference would lose everything appended after recovery.
+      this.mutableMessages.length = 0
+      for (const message of recoveredMessages.messages) {
+        this.mutableMessages.push(message)
+      }
     }
 
     const {
