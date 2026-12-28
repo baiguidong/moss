@@ -1,0 +1,3266 @@
+{
+  "rea": {
+    "cronNew264": {
+      "evidence_id": "ev_db93425c3b548be36f363a7d19181f3c863137537728de2024dd3ece9993bd9d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "list",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "delete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disableddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "minute",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 23bba3b5 (*/61 * * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 23bba3b5 (*/61 * * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"23bba3b5 — */61 * * * * (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "hour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job a4c9bd25 (0 */25 * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job a4c9bd25 (0 */25 * * *). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"a4c9bd25 — 0 */25 * * * (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3a331e47 (Every 60 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3a331e47 (Every 60 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"3a331e47 — Every 60 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exacthour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job a944be66 (Every 24 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job a944be66 (Every 24 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"a944be66 — Every 24 hours (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "ok",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 2b64bf87 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 2b64bf87 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"2b64bf87 — Every 11 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "daily",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 8f41c2ff (Every day at 9:10 AM). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 8f41c2ff (Every day at 9:10 AM). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"8f41c2ff — Every day at 9:10 AM (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "single",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task cf7e205f (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task cf7e205f (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"cf7e205f — * * * * * (one-shot) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        }
+      ]
+    },
+    "cronOffNew264": {
+      "evidence_id": "ev_f28ba216d82f2b954ea76fee863dc9732d3a73feaf562b3245b321e509d789a5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "disabledempty",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disabledbadfile",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "invalid"
+          ]
+        },
+        {
+          "key": "disabledsavedcreate",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "disabledsaveddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "cronOffOld264": {
+      "evidence_id": "ev_17022adaf2e6c1b8c7788a29f9f2a156a33258eea83ab83914b6f776028e6f10",
+      "exit": 0,
+      "results": [
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "disabledempty",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disabledbadfile",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "invalid"
+          ]
+        },
+        {
+          "key": "disabledsavedcreate",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "disabledsaveddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronDelete</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        }
+      ]
+    },
+    "cronOffUp264": {
+      "evidence_id": "ev_609ab9adbe801245bfa2a780dc0208f47e4d68087d2d3e7adfa6a75215c3e9d9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "disabled",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList. CronList is disabled for this session, in subagents as well as here.</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "disabledempty",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList. CronList is disabled for this session, in subagents as well as here.</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disabledbadfile",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList. CronList is disabled for this session, in subagents as well as here.</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "invalid"
+          ]
+        },
+        {
+          "key": "disabledsavedcreate",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate. CronCreate is disabled for this session, in subagents as well as here.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronCreate. CronCreate is disabled for this session, in subagents as well as here.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "disabledsaveddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "cronOld264": {
+      "evidence_id": "ev_5f490b9f4ab0bd359447dc50b6a14fe8502ef589f1114396dcf889589f375b24",
+      "exit": 0,
+      "results": [
+        {
+          "key": "list",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "delete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disableddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronList</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  true,
+                  "\"<tool_use_error>Error: No such tool available: CronDelete</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 11,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "minute",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job e2ba6078 (Every 61 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job e2ba6078 (Every 61 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"e2ba6078 — Every 61 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "hour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job b9053083 (Every 25 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job b9053083 (Every 25 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"b9053083 — Every 25 hours (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3280fcc9 (Every 60 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3280fcc9 (Every 60 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"3280fcc9 — Every 60 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exacthour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job eeee753c (Every 24 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job eeee753c (Every 24 hours). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"eeee753c — Every 24 hours (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "ok",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 43f0ca66 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 43f0ca66 (Every 11 minutes). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"43f0ca66 — Every 11 minutes (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "daily",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job cc8583d7 (Every day at 9:10 AM). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job cc8583d7 (Every day at 9:10 AM). Session-only (not written to disk, dies when Claude exits) Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"cc8583d7 — Every day at 9:10 AM (recurring) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "single",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 2cbd2083 (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 2cbd2083 (* * * * *). Session-only (not written to disk, dies when Claude exits) It will fire once then auto-delete.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"2cbd2083 — * * * * * (one-shot) [session-only]: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        }
+      ]
+    },
+    "cronUp264": {
+      "evidence_id": "ev_8446ae483336f161cbdf9916ffe8bc62a9c1aa9cf7d88cd059fdad47ac18e4b6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "list",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 28 1:11pm: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "aa11bb22"
+            ]
+          ]
+        },
+        {
+          "key": "delete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 28 1:11pm: SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"aa11bb22 — Every day at 12:41 PM (recurring), next run Dec 28 1:11pm: SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "disableddelete",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled tasks are turned off in this session, so these jobs will not run here. CronDelete can remove them.\\naa11bb22 — Every day at 12:41 PM (recurring): SAVED264\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"Cancelled job aa11bb22.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 16,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "minute",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3c39ce30 (*/61 * * * *). Next run: Dec 28 11:07am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 3c39ce30 (*/61 * * * *). Next run: Dec 28 11:07am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"3c39ce30 — */61 * * * * (recurring) [session-only], next run Dec 28 11:07am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "hour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job fc6382f9 (0 */25 * * *). Next run: Dec 29 12:30am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job fc6382f9 (0 */25 * * *). Next run: Dec 29 12:30am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"fc6382f9 — 0 */25 * * * (recurring) [session-only], next run Dec 29 12:30am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exact",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job d42328ce (Every 60 minutes). Next run: Dec 28 11:25am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job d42328ce (Every 60 minutes). Next run: Dec 28 11:25am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"d42328ce — Every 60 minutes (recurring) [session-only], next run Dec 28 11:25am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "exacthour",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 853ac7ed (Every 24 hours). Next run: Dec 29 12:30am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 853ac7ed (Every 24 hours). Next run: Dec 29 12:30am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"853ac7ed — Every 24 hours (recurring) [session-only], next run Dec 29 12:30am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "ok",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 060112a5 (Every 11 minutes). Next run: Dec 28 10:11am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job 060112a5 (Every 11 minutes). Next run: Dec 28 10:11am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"060112a5 — Every 11 minutes (recurring) [session-only], next run Dec 28 10:11am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '*/0 * * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "zero",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  true,
+                  "\"<tool_use_error>Invalid cron expression '1 */0 * * *'. Expected 5 fields: M H DoM Mon DoW.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"No scheduled jobs.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "daily",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job b83743b4 (Every day at 9:10 AM). Next run: Dec 29 9:40am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled recurring job b83743b4 (Every day at 9:10 AM). Next run: Dec 29 9:40am. Session-only (not written to disk, dies when Claude exits). Auto-expires after 30 days. Use CronDelete to cancel sooner.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"b83743b4 — Every day at 9:10 AM (recurring) [session-only], next run Dec 29 9:40am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        },
+        {
+          "key": "single",
+          "events": [
+            {
+              "main": 1,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": []
+            },
+            {
+              "main": 2,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 63f1e76b (Every minute). Next run: Dec 28 10:01am. Session-only (not written to disk, dies when Claude exits). It will fire once then auto-delete.\""
+                ]
+              ]
+            },
+            {
+              "main": 3,
+              "tools": [
+                "CronCreate",
+                "CronDelete",
+                "CronList"
+              ],
+              "tasks": [
+                [
+                  "toolu221_0_1",
+                  false,
+                  "\"Scheduled one-shot task 63f1e76b (Every minute). Next run: Dec 28 10:01am. Session-only (not written to disk, dies when Claude exits). It will fire once then auto-delete.\""
+                ],
+                [
+                  "toolu221_0_2",
+                  false,
+                  "\"63f1e76b — Every minute (one-shot) [session-only], next run Dec 28 10:01am: SAVED264\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "264a": [
+      {
+        "key": "disableddelete",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"No scheduled jobs.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"No scheduled jobs.\""
+              ],
+              [
+                "toolu221_0_2",
+                true,
+                "\"<tool_use_error>No scheduled job with id 'aa11bb22'</tool_use_error>\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          [
+            "aa11bb22"
+          ]
+        ]
+      },
+      {
+        "key": "minute",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 893bcc5e (Every 61 minutes). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 893bcc5e (Every 61 minutes). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"893bcc5e — Every 61 minutes (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      },
+      {
+        "key": "hour",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job d4e64f97 (Every 25 hours). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job d4e64f97 (Every 25 hours). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"d4e64f97 — Every 25 hours (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      }
+    ],
+    "264b": [
+      {
+        "key": "minute",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job b1e0f656 (*/61 * * * *). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job b1e0f656 (*/61 * * * *). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"b1e0f656 — */61 * * * * (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      },
+      {
+        "key": "hour",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job fc586c28 (0 */25 * * *). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job fc586c28 (0 */25 * * *). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"fc586c28 — 0 */25 * * * (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      },
+      {
+        "key": "exact",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 3864b026 (Every 60 minutes). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 3864b026 (Every 60 minutes). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"3864b026 — Every 60 minutes (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      },
+      {
+        "key": "exacthour",
+        "events": [
+          {
+            "main": 1,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": []
+          },
+          {
+            "main": 2,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 5aa05ef7 (Every 24 hours). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ]
+            ]
+          },
+          {
+            "main": 3,
+            "tools": [
+              "CronCreate",
+              "CronDelete",
+              "CronList"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"Scheduled recurring job 5aa05ef7 (Every 24 hours). Saved by Moss Desktop; survives restarts. Runs while the desktop app is running. Auto-expires after 7 days. Use CronDelete to cancel sooner.\""
+              ],
+              [
+                "toolu221_0_2",
+                false,
+                "\"5aa05ef7 — Every 24 hours (recurring): SAVED264\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          null
+        ]
+      }
+    ]
+  }
+}

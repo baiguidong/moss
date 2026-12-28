@@ -1,0 +1,5266 @@
+{
+  "rea": {
+    "askDirectNew263": {
+      "evidence_id": "ev_6e8b4254fbf64765bb9afb8cce202ae72ba7fd2a0df544bd9ca90c5ca885d4dc",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "Second"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "Other263"
+            }
+          ]
+        }
+      ]
+    },
+    "askDirectOld263": {
+      "evidence_id": "ev_7402a308df1c59c7c1553817a5376943709f39a80d769733a18c2130ecfd450b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "answers"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "Other263"
+            }
+          ]
+        }
+      ]
+    },
+    "askDirectUp263": {
+      "evidence_id": "ev_ee98420756aac2973cbb062f75f7d8182a0d22617223334c68d96889512478f9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "Second"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "Other263"
+            }
+          ]
+        }
+      ]
+    },
+    "askEchoNew263": {
+      "evidence_id": "ev_b0c8af126a503d2f3bfadadc788eaa8a300c1bc90be4755b054298e8fbce0ff2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "note",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        }
+      ]
+    },
+    "askEchoOld263": {
+      "evidence_id": "ev_28659cff1a0785c50040ae644fc239c9b71503978d11585e5053af6cab984925",
+      "exit": 0,
+      "results": [
+        {
+          "key": "note",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "annotations",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: . You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "answers",
+                "annotations",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\" selected preview:\\nMODEL-PREVIEW263 notes: MODEL-NOTE263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First"
+            }
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "askEchoUp263": {
+      "evidence_id": "ev_62a247b83b09c53c857ac63bec05cdf60ea9225f8fd37e19fd6f6642cbdd4dd2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "note",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions",
+                "metadata"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user did not answer the questions.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {}
+          ]
+        }
+      ]
+    },
+    "askNew263": {
+      "evidence_id": "ev_dc369a4160ddb36844e67b3851818cef7d3b02b1aa123ce7384f4c9dfcbbe39d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First, Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "note",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\" notes: Other263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlearray",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlebad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received array\\\"\\n        }\\n      ],\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [\\n            0\\n          ]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,test, 263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "scalar",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received number\\\"\\n        }\\n      ],\\n      [\\n        {\\n          \\\"expected\\\": \\\"array\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "askOld263": {
+      "evidence_id": "ev_8aedd8b120afb390a754beaab4b53cbcb429800f79419862f335376d8a28ca60",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First, Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "note",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\" notes: Other263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlearray",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlebad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "scalar",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `number`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "askTypesNew263": {
+      "evidence_id": "ev_c94e8f09ee8b0aba535ed2f4de9fcad14f83edc5c989e1d4bcf4175baf0b851e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tight",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,Second"
+            }
+          ]
+        },
+        {
+          "key": "spaced",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,   Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,   Second"
+            }
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First, Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First, Second"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dup",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,First\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "First"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "Second"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "askTypesOld263": {
+      "evidence_id": "ev_6fec933b83811330c75abf49de10cec9a60cae17f788714aece7d5d34dd34d43",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tight",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,Second"
+            }
+          ]
+        },
+        {
+          "key": "spaced",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,   Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,   Second"
+            }
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        },
+        {
+          "key": "dup",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>Error calling tool (AskUserQuestion): InputValidationError: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "askTypesUp263": {
+      "evidence_id": "ev_4003669c606677e12dd9c024523661f955bb097ff0e6a9e5115a6eb0a9e5324b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tight",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,Second"
+            }
+          ]
+        },
+        {
+          "key": "spaced",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,   Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": "First,   Second"
+            }
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First, Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First, Second"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "one",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "dup",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,First\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "First"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "array",
+          "events": [
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "schema": {
+                "description": "User answers collected by the permission component",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "sdk": [
+            null,
+            {
+              "Choose263?": [
+                "First",
+                "Second"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "askUp263": {
+      "evidence_id": "ev_ee7b3c2242c3f51f06c3495d26b67a9065cf43fdea64b09382dc50a020e2dfdd",
+      "exit": 0,
+      "results": [
+        {
+          "key": "array",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First,Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "custom",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mixed",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"First, Second\\\". You can now continue with these answers in mind.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "text",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"Other263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "note",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\" notes: Other263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlearray",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "singlebad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,Second\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>The permission handler returned updatedInput for AskUserQuestion that failed schema validation: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `array`\\nThis is a configuration issue in your canUseTool callback, PermissionRequest hook, or permission-prompt tool — updatedInput must satisfy the tool's input schema. The tool input from the model was valid.</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "comma",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  false,
+                  "\"The user answered: \\\"Choose263?\\\"=\\\"First,test, 263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "scalar",
+          "events": [
+            {
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "AskUserQuestion",
+              "fields": [
+                "questions"
+              ]
+            },
+            {
+              "available": true,
+              "result": [
+                [
+                  true,
+                  "\"<tool_use_error>The permission handler returned updatedInput for AskUserQuestion that failed schema validation: AskUserQuestion failed due to the following issue:\\nThe parameter `answers.Choose263?` type is expected as `string` but provided as `number`\\nThis is a configuration issue in your canUseTool callback, PermissionRequest hook, or permission-prompt tool — updatedInput must satisfy the tool's input schema. The tool input from the model was valid.</tool_use_error>\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "263a": [
+      {
+        "key": "array",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"Second\\\". You can now continue with these answers in mind.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "",
+          true
+        ]
+      },
+      {
+        "key": "text",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"CUSTOM263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          false
+        ]
+      },
+      {
+        "key": "before",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"Second\\\". You can now continue with these answers in mind.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "",
+          true
+        ]
+      },
+      {
+        "key": "after",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"CUSTOM263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          false
+        ]
+      }
+    ],
+    "263b": [
+      {
+        "key": "array",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"Second\\\". You can now continue with these answers in mind.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "",
+          true
+        ]
+      },
+      {
+        "key": "text",
+        "events": [
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"CUSTOM263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          false
+        ]
+      }
+    ],
+    "263d": [
+      {
+        "key": "before",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"Second\\\" notes: CUSTOM263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          true
+        ]
+      },
+      {
+        "key": "after",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"Second\\\" notes: CUSTOM263. Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          true
+        ]
+      },
+      {
+        "key": "afteruncheck",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"CUSTOM263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          false
+        ]
+      },
+      {
+        "key": "singlebefore",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"Your questions have been answered: \\\"Choose263?\\\"=\\\"Second\\\". You can now continue with these answers in mind.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "",
+          true
+        ]
+      },
+      {
+        "key": "singleafter",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                false,
+                "\"The user answered: \\\"Choose263?\\\"=\\\"CUSTOM263\\\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          false
+        ]
+      },
+      {
+        "key": "beforechat",
+        "events": [
+          {
+            "discuss": null,
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": []
+          },
+          {
+            "discuss": [
+              true,
+              true,
+              true
+            ],
+            "schema": {
+              "description": "User answers collected by the permission component",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "result": [
+              [
+                true,
+                "\"用户希望先讨论这些问题，请继续对话，询问用户想澄清什么，不要把当前选择视为最终确认。\\n- Choose263?\\n  尚未确认的回答：Second\\n  补充：CUSTOM263\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "initial": [
+          "",
+          false
+        ],
+        "beforeSubmit": [
+          "CUSTOM263",
+          true
+        ]
+      }
+    ]
+  }
+}
