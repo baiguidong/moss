@@ -195,7 +195,7 @@ function getConfigFile(shellPath: string): string {
  * Generates user-specific snapshot content (functions, options, aliases)
  * This content is derived from the user's shell configuration file
  */
-function getUserSnapshotContent(configFile: string): string {
+export function getUserSnapshotContent(configFile: string): string {
   const isZsh = configFile.endsWith('.zshrc')
 
   let content = ''
@@ -255,6 +255,12 @@ function getUserSnapshotContent(configFile: string): string {
       # programs that need Win32 Console in mintty, but winpty fails when there's no TTY
       if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
         alias | grep -v "='winpty " | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+      elif [[ -n "\${BASH_VERSION:-}" ]]; then
+        # A single alias definition may span several lines. Limit names, not lines.
+        while IFS= read -r name; do
+          definition=$(builtin alias -- "$name") || continue
+          builtin printf 'alias -- %s\\n' "\${definition#alias }"
+        done < <(compgen -a | head -n 1000) >> "$SNAPSHOT_FILE"
       else
         alias | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
       fi
