@@ -36,6 +36,7 @@ import { invalidateSessionEnvCache } from './sessionEnvironment.js'
 import { createBashShellProvider } from './shell/bashProvider.js'
 import { getCachedPowerShellPath } from './shell/powershellDetection.js'
 import { createPowerShellProvider } from './shell/powershellProvider.js'
+import { prepareWindowsBashCommand, windowsBashTooLong } from './shell/windowsBashCommand.js'
 import type { ShellProvider, ShellType } from './shell/shellProvider.js'
 import { subprocessEnv } from './subprocessEnv.js'
 import { posixPathToWindowsPath } from './windowsPaths.js'
@@ -316,9 +317,13 @@ export async function exec(
   }
 
   const spawnBinary = isSandboxedPowerShell ? '/bin/sh' : binShell
+  const launch = process.platform === 'win32' && shellType === 'bash' && !shouldUseSandbox
+    ? prepareWindowsBashCommand(commandString)
+    : { command: commandString, env: {} }
+  if (!launch) return createFailedCommand(windowsBashTooLong)
   const shellArgs = isSandboxedPowerShell
     ? ['-c', commandString]
-    : provider.getSpawnArgs(commandString)
+    : provider.getSpawnArgs(launch.command)
   const envOverrides = await provider.getEnvironmentOverrides(command)
 
   // When onStdout is provided, use pipe mode: stdout flows through
@@ -370,6 +375,7 @@ export async function exec(
         GIT_EDITOR: 'true',
         CLAUDECODE: '1',
         ...envOverrides,
+        ...launch.env,
         CLAUDE_CODE_CHILD_SESSION: '1',
       },
       cwd,
