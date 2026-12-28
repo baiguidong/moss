@@ -1609,6 +1609,7 @@ async function* queryModelAttempt(
     : undefined
   // Shared by streamed attempts and their non-streaming fallback only.
   const context1m = { rejected: false }
+  const effortParam = { rejected: false }
   const paramsFromContext = (retryContext: RetryContext) => {
     let betasParams = [...betas]
 
@@ -1647,13 +1648,19 @@ async function* queryModelAttempt(
       ...((extraBodyParams.output_config as BetaOutputConfig) ?? {}),
     }
 
-    configureEffortParams(
-      (effortFallback?.level as EffortValue | undefined) ?? effort,
-      outputConfig,
-      extraBodyParams,
-      betasParams,
-      options.model,
-    )
+    if (effortParam.rejected) {
+      delete outputConfig.effort
+      delete extraBodyParams.output_config
+    } else {
+      configureEffortParams(
+        (effortFallback?.level as EffortValue | undefined) ?? effort,
+        outputConfig,
+        extraBodyParams,
+        betasParams,
+        options.model,
+      )
+      if ('effort' in outputConfig) retryContext.effortParam = effortParam
+    }
 
     configureTaskBudgetParams(
       options.taskBudget,

@@ -243,6 +243,22 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  for (const reason of ['This model does not support the effort parameter',
+    'output_config.effort: Extra inputs are not permitted', 'Unsupported output_config.format']) {
+    test(`retry once without effort only for explicit rejections: ${reason}`, async () => {
+      process.env.CLAUDE_CODE_EXTRA_BODY = JSON.stringify({ output_config: { effort: 'high', sibling: 1 } })
+      const reject = () => Response.json({ type: 'error', error: {
+        type: 'invalid_request_error', message: reason,
+      } }, { status: 400 })
+      const result = await runQuery({}, reject(), reject())
+      const expected = [{ output_config: { effort: 'high', sibling: 1 } }]
+      expect(result.requests).toMatchObject(reason.includes('effort')
+        ? [...expected, { output_config: { sibling: 1 } }] : expected)
+      expect(result.requests).toHaveLength(reason.includes('effort') ? 2 : 1)
+      if (result.requests[1]) expect(result.requests[1]).not.toHaveProperty('output_config.effort')
+    })
+  }
+
   for (const source of ['forced', 'extra']) {
     test(`omit ${source} effort only on known incompatible models`, async () => {
       process.env.CLAUDE_CODE_EFFORT_LEVEL = 'high'

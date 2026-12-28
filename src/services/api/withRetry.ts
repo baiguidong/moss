@@ -116,6 +116,7 @@ export interface RetryContext {
   thinkingConfig: ThinkingConfig
   omitThinking?: boolean
   context1m?: { rejected: boolean }
+  effortParam?: { rejected: boolean }
   omitMcpSchema?: (index: number) => boolean
   compactMcpSchemas?: () => boolean
   fastMode?: boolean
@@ -277,6 +278,18 @@ export async function* withRetry<T>(
       ) {
         maxAttempts++
         continue
+      }
+
+      if (retryContext.effortParam && error instanceof APIError && error.status === 400) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const message = body?.error?.message
+        if (typeof message === 'string' &&
+            /^(?:This model does not support the effort parameter|output_config\.effort: Extra inputs are not permitted)\.?$/i.test(message)) {
+          if (retryContext.effortParam.rejected) throw new CannotRetryError(error, retryContext)
+          retryContext.effortParam.rejected = true
+          maxAttempts++
+          continue
+        }
       }
 
       const effort = options.effortFallback
