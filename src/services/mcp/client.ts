@@ -59,7 +59,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js'
 import zipObject from 'lodash-es/zipObject.js'
 import pMap from 'p-map'
-import { getOriginalCwd, getSessionId } from '../../bootstrap/state.js'
+import { getIsInteractive, getOriginalCwd, getSessionId } from '../../bootstrap/state.js'
 import type { Command } from '../../commands.js'
 import { PRODUCT_URL } from '../../constants/product.js'
 import type { AppState } from '../../state/AppState.js'
@@ -2238,7 +2238,7 @@ export async function getMcpToolsCommandsAndResources(
         logMCPDebug(name, `Skipping connection (cached needs-auth)`)
         onConnectionAttempt({
           client: { name, type: 'needs-auth' as const, config },
-          tools: [createMcpAuthTool(name, config)],
+          tools: getIsInteractive() ? [createMcpAuthTool(name, config)] : [],
           commands: [],
         })
         return
@@ -2257,7 +2257,7 @@ export async function getMcpToolsCommandsAndResources(
         onConnectionAttempt({
           client,
           tools:
-            client.type === 'needs-auth'
+            client.type === 'needs-auth' && getIsInteractive()
               ? [createMcpAuthTool(name, config)]
               : [],
           commands: [],

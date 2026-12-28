@@ -5,6 +5,7 @@ import { mkdtemp, rm, readFile, writeFile, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { asSessionId } from '../../types/ids'
+import { getIsInteractive, setIsInteractive } from '../../bootstrap/state'
 import { runWithSessionIdContext } from '../../utils/sessionIdContext'
 import { runWithCwdOverride } from '../../utils/cwd'
 import { getCurrentProjectConfig } from '../../utils/config'
@@ -52,6 +53,7 @@ test('an unanswered tool stream fails only while the GET channel is unavailable'
 test('remote connections distinguish forbidden responses from server failures', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-auth-'))
   const previous = process.env.MOSS_CONFIG_DIR
+  const interactive = getIsInteractive()
   const owner = session(root)
   const server = createServer((req, res) => {
     const status = req.url === '/forbidden' ? 403 : req.url === '/unauthorized' ? 401 :
@@ -65,6 +67,13 @@ test('remote connections distinguish forbidden responses from server failures', 
     const address = server.address()
     if (!address || typeof address === 'string') throw new Error('Expected local TCP server')
     await owner.run(async () => {
+      const authConfig = { type: 'http', url: `http://127.0.0.1:${address.port}/forbidden`, scope: 'dynamic' } as const
+      for (const enabled of [false, true, false]) {
+        setIsInteractive(enabled)
+        const { clients, tools } = await prefetchAllMcpResources({ gated: authConfig })
+        expect(clients[0]?.type).toBe('needs-auth')
+        expect(tools.map(tool => tool.name)).toEqual(enabled ? ['mcp__gated__authenticate'] : [])
+      }
       for (const type of ['http', 'sse'] as const) {
         for (const [route, expected] of [
           ['forbidden', 'needs-auth'], ['unauthorized', 'needs-auth'], ['error', 'failed'],
@@ -86,6 +95,7 @@ test('remote connections distinguish forbidden responses from server failures', 
       })
     })
   } finally {
+    setIsInteractive(interactive)
     server.closeAllConnections()
     server.close()
     await owner.dispose()
