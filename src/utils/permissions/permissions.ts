@@ -23,6 +23,7 @@ import {
 } from '../settings/constants.js'
 import { plural } from '../stringUtils.js'
 import { permissionModeTitle } from './PermissionMode.js'
+import { matchWildcardPattern } from './shellRuleMatching.js'
 import type {
   PermissionAskDecision,
   PermissionDecision,
@@ -202,6 +203,19 @@ function toolMatchesRule(
 
   // Direct tool name match
   if (rule.ruleValue.toolName === nameForRuleMatch) {
+    return true
+  }
+
+  // Match the full MCP name, including the plugin namespace. Never broaden
+  // an allow rule via case folding or a partial wildcard.
+  const pattern = rule.ruleValue.toolName
+  if (
+    rule.ruleBehavior !== 'allow' &&
+    pattern.startsWith('mcp__') &&
+    pattern.includes('*') &&
+    nameForRuleMatch.startsWith('mcp__') &&
+    matchWildcardPattern(pattern, nameForRuleMatch, pattern.startsWith('mcp__plugin_*_'))
+  ) {
     return true
   }
 

@@ -156,6 +156,24 @@ test('QQ Mail SendMessage coexists with Core, uses isolated permissions and disp
   expect(calls).toMatchObject([{ name: 'SendMessage', arguments: { subject: 'fixture' } }])
 })
 
+test('plugin MCP wildcard restrictions ignore case without widening grants', () => {
+  const rules = { session: ['mcp__plugin_*_sample__COUN*'] }
+  const permission = {
+    ...getEmptyToolPermissionContext(),
+    alwaysAllowRules: rules, alwaysDenyRules: rules, alwaysAskRules: rules,
+  }
+  const plugin = { name: 'count', mcpInfo: { serverName: 'plugin_alpha_beta_Sample', toolName: 'count' } }
+  for (const tool of [plugin, { name: 'mcp__plugin_alpha_beta_Sample__count' }]) {
+    expect(getDenyRuleForTool(permission, tool)).not.toBeNull()
+    expect(getAskRuleForTool(permission, tool)).not.toBeNull()
+    expect(toolAlwaysAllowedRule(permission, tool)).toBeNull()
+  }
+  for (const name of ['count', 'mcp__plugin_alpha_PrefixSample__count', 'mcp__plugin_alpha_Sample__other']) {
+    expect(getDenyRuleForTool(permission, { name })).toBeNull()
+    expect(getAskRuleForTool(permission, { name })).toBeNull()
+  }
+})
+
 test('exact and server permission rules use App names while SDK builtin overrides remain isolated', async () => {
   const { tools } = await convert()
   const tool = tools[0]!
