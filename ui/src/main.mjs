@@ -46,7 +46,7 @@ import { createModelCatalogStore } from './model-catalog-store.mjs';
 import { findSessionSuggestion, suggestionSessionId } from './session-suggestion.mjs';
 import { runInKeyedQueue } from './shared/keyed-queue.mjs';
 import { readJsonFile, readJsonFileAsync, writeTextFileAtomicAsync, writeJsonFileAtomicAsync } from './shared/json-files.mjs';
-import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode, normalizeSessionSlashPrompt } from './shared/session-normalization.mjs';
+import { normalizeSessionKind, normalizeOriginChannel, normalizeToolDisplayMode, normalizeSessionPrompt, normalizeSessionSlashPrompt } from './shared/session-normalization.mjs';
 import { deriveSessionPreview, derivePendingPlanApproval, extractTextFromAssistantMessage, normalizePreviewText } from './shared/session-history-display.mjs';
 import { loadSessionStartupRows, prepareSessionStatements } from './session-database.mjs';
 import { createWorkspaceWatcherService } from './workspace-watcher.mjs';
@@ -3991,11 +3991,10 @@ function appendRuntimeMessageToSession(sessionRecord, message) {
 }
 
 function buildVisibleUserEvent(prompt, attachments = [], resources = []) {
-  const trimmedUserPrompt = typeof prompt === 'string' ? prompt.trim() : '';
   const userEvent = {
     type: 'user',
     uuid: randomUUID(),
-    prompt: trimmedUserPrompt,
+    prompt: normalizeSessionPrompt(prompt),
     timestamp: Date.now(),
   };
   if (attachments.length > 0) {
@@ -4010,7 +4009,7 @@ function appendVisibleUserEvent(sessionRecord, sender, userEvent) {
   sessionRecord.history.push(userEvent);
   sessionRecord.messageCount = countSessionMessages(sessionRecord.history);
   sessionRecord.updatedAt = Date.now();
-  sessionRecord.preview = userEvent.prompt || `[${userEvent.files?.length || 0} attachment(s)]`;
+  sessionRecord.preview = userEvent.prompt.trim() || `[${userEvent.files?.length || 0} attachment(s)]`;
   schedulePersistSession(sessionRecord, true);
   emitSessionMeta(sessionRecord);
   emitToRenderer('agent:event', { sessionId: sessionRecord.id, payload: userEvent });
@@ -4171,7 +4170,7 @@ async function runSessionPromptObserved({
   const queueYield = queueRequest ? new AbortController() : null;
   if (queueYield) controllerSignal = ownerSignal ? AbortSignal.any([ownerSignal, queueYield.signal]) : queueYield.signal;
   const precedingEvents = precedingInputs.map(item => {
-    const event = buildVisibleUserEvent(item.prompt.trim(), [], []);
+    const event = buildVisibleUserEvent(item.prompt, [], []);
     event.clientMessageId = item.clientMessageId;
     return event;
   });
@@ -4188,7 +4187,7 @@ async function runSessionPromptObserved({
   const trimmedUserPrompt = typeof visibleUserPrompt === 'string' ? visibleUserPrompt.trim() : '';
   let activeVisibleUserEvent = null;
   if (trimmedUserPrompt || attachments.length > 0 || resources.length > 0) {
-    const userEvent = buildVisibleUserEvent(trimmedUserPrompt, attachments, resources);
+    const userEvent = buildVisibleUserEvent(visibleUserPrompt, attachments, resources);
     if (channelTurnId) userEvent.uuid = channelTurnId;
     if (typeof clientMessageId === 'string' && clientMessageId) userEvent.clientMessageId = clientMessageId;
     if (composerContext) userEvent.appContext = composerContext;
@@ -4248,7 +4247,7 @@ async function runSessionPromptObserved({
   }
 
   try {
-    let pendingPrefix = precedingEvents.map((entry, index) => ({ text: precedingInputs[index].prompt.trim(), uuid: entry.uuid }));
+    let pendingPrefix = precedingEvents.map(entry => ({ text: entry.prompt, uuid: entry.uuid }));
     const submittedVisibleUserIds = new Set();
     const runRuntimePromptOnce = async (
       prompt,
@@ -4448,7 +4447,7 @@ async function runSessionPromptObserved({
       }
       if (compactRun.sawCompactBoundary) {
         activeVisibleUserEvent = buildVisibleUserEvent(
-          trimmedUserPrompt,
+          visibleUserPrompt,
           attachments,
           resources,
         );
@@ -12267,15 +12266,16 @@ async function sendAgentPromptNow(event, {
     throw new Error('There is already a pending plan awaiting approval.');
   }
 
-  const promptSpill = trimmedPrompt
-    ? await maybeSpillLargePromptToWorkspace(sessionRecord, trimmedPrompt)
+  const userPrompt = normalizeSessionPrompt(prompt);
+  const promptSpill = userPrompt
+    ? await maybeSpillLargePromptToWorkspace(sessionRecord, userPrompt)
     : null;
-  const effectivePrompt = planRevision ? [previousPlan.originalPrompt, previousPlan.plan, trimmedPrompt].join('\n\n') : enterprisePrompt ?? (promptSpill
+  const effectivePrompt = planRevision ? [previousPlan.originalPrompt, previousPlan.plan, userPrompt].join('\n\n') : enterprisePrompt ?? (promptSpill
     ? buildLargePromptRuntimePrompt(promptSpill)
-    : trimmedPrompt);
+    : userPrompt);
   const visibleUserPrompt = promptSpill
     ? buildLargePromptVisiblePrompt(promptSpill)
-    : trimmedPrompt;
+    : userPrompt;
   let agentTeamRecovery = null;
   if (
     !isPlanOnly

@@ -2677,7 +2677,7 @@ export default function App() {
     if (!hasText && !hasFiles) return;
     if (planDecisionBusy) return;
 
-    const prompt = plainConversation ? input : input.trim();
+    const prompt = hasText ? input : '';
     const clientMessageId = crypto.randomUUID();
     const selection = plainConversation ? null : appSelection;
     const messageWorkspace = activeSessionId ? activeDetail?.workspace : workspace || appDraftWorkspace;

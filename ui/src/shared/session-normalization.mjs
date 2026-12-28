@@ -23,6 +23,10 @@ export function normalizeToolDisplayMode(value, legacyAutoCollapse = null) {
   return null;
 }
 
+export function normalizeSessionPrompt(value) {
+  return typeof value === 'string' && value.trim() ? value : '';
+}
+
 export function normalizeSessionSlashPrompt(value) {
   const prompt = typeof value === 'string' ? value.trim() : '';
   const match = /^\/(compact|review|code-review|init)(?:\s+([\s\S]+))?$/i.exec(prompt);

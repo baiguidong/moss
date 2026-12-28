@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { normalizeSessionSlashPrompt } from '../src/shared/session-normalization.mjs';
+import { normalizeSessionPrompt, normalizeSessionSlashPrompt } from '../src/shared/session-normalization.mjs';
+
+test('preserve indentation in pasted prompts while ignoring blank input', () => {
+  const text = '    check\n@@ -1 +1 @@\n-\tbefore\n+\tafter\n';
+  expect(normalizeSessionPrompt(text)).toBe(text);
+  expect(normalizeSessionPrompt(' \n\t')).toBe('');
+  expect(normalizeSessionPrompt(null)).toBe('');
+});
 
 test('runtime slash commands keep a leading slash and their own arguments', () => {
   expect(normalizeSessionSlashPrompt('/review HEAD~1..HEAD')).toBe('/review HEAD~1..HEAD');

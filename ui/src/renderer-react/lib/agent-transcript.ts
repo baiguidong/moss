@@ -1026,8 +1026,7 @@ function extractRawUserText(event: AgentEvent): string {
     return unwrapLegacyExternalChannelPrompt(content
       .filter((block: any) => block?.type === 'text' && typeof block.text === 'string')
       .map((block: any) => block.text)
-      .join('\n')
-      .trim());
+      .join('\n'));
   }
 
   return '';

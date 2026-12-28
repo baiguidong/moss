@@ -2,6 +2,11 @@ import { describe, expect, it } from 'bun:test';
 import { buildMainChatRenderMessagesFromHistory as render, createStreamingTranscript } from '@/lib/agent-transcript';
 
 const user = (uuid: string) => ({ type: 'user', uuid, prompt: '继续' });
+it('preserves pasted diff indentation and signs in restored user blocks', () => {
+  const text = '    check\n@@ -1 +1 @@\n-\tbefore\n+\tafter\n';
+  const history = [{ type: 'user', uuid: 'diff', message: { content: [{ type: 'text', text }] } }];
+  expect(render(history)[0]).toMatchObject({ type: 'user_text', content: text });
+});
 const stream = (event: Record<string, unknown>) => ({ type: 'stream_event', event });
 const startMessage = () => stream({ type: 'message_start' });
 const startBlock = (index: number, type: 'thinking' | 'text') => stream({
