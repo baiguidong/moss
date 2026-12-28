@@ -87,7 +87,7 @@ import { getWorktreePaths } from './utils/getWorktreePaths.js';
 import { safeParseJSON } from './utils/json.js';
 import { logError } from './utils/log.js';
 import { getModelDeprecationWarning } from './utils/model/deprecation.js';
-import { getDefaultMainLoopModel, getUserSpecifiedModelSetting, normalizeModelStringForAPI, parseUserSpecifiedModel } from './utils/model/model.js';
+import { getDefaultMainLoopModel, getStartupModel, normalizeModelStringForAPI, parseUserSpecifiedModel } from './utils/model/model.js';
 import { ensureModelStringsInitialized } from './utils/model/modelStrings.js';
 import { PERMISSION_MODES } from './utils/permissions/PermissionMode.js';
 import { initializeToolPermissionContext, initialPermissionModeFromCLI, parseToolListFromCLI } from './utils/permissions/permissionSetup.js';
@@ -96,7 +96,7 @@ import { processSessionStartHooks, processSetupHooks } from './utils/sessionStar
 import { cacheSessionTitle, getSessionIdFromLog, saveAgentSetting, saveMode, searchSessionsByCustomTitle, sessionIdExists } from './utils/sessionStorage.js';
 import { ensureMdmSettingsLoaded } from './utils/settings/mdm/settings.js';
 import { getInitialSettings, getSettingsWithErrors, MAX_SETTINGS_FILE_BYTES } from './utils/settings/settings.js';
-import { formatPrintSettingsErrors } from './utils/settings/printSettingsErrors.js';
+import { formatPrintSettingsErrors, formatRestrictedModelWarning } from './utils/settings/printSettingsErrors.js';
 import { resetSettingsCache } from './utils/settings/settingsCache.js';
 import type { ValidationError } from './utils/settings/validation.js';
 import { generateTempFilePath } from './utils/tempfile.js';
@@ -119,7 +119,7 @@ import { setCwd } from 'src/utils/Shell.js';
 import { type ProcessedResume, processResumedConversation } from 'src/utils/sessionRestore.js';
 import { parseSettingSourcesFlag } from 'src/utils/settings/constants.js';
 import { plural } from 'src/utils/stringUtils.js';
-import { getInitialMainLoopModel, getIsNonInteractiveSession, getSessionId, setAllowedSettingSources, setClientType, setFlagSettingsPath, setInitialMainLoopModel, setIsInteractive, setQuestionPreviewFormat, setSdkBetas, setSessionBypassPermissionsMode, setSessionPersistenceDisabled } from './bootstrap/state.js';
+import { getIsNonInteractiveSession, getSessionId, setAllowedSettingSources, setClientType, setFlagSettingsPath, setInitialMainLoopModel, setIsInteractive, setQuestionPreviewFormat, setSdkBetas, setSessionBypassPermissionsMode, setSessionPersistenceDisabled } from './bootstrap/state.js';
 
 import { migrateBypassPermissionsAcceptedToSettings } from './migrations/migrateBypassPermissionsAcceptedToSettings.js';
 import { migrateEnableAllProjectMcpServersToSettings } from './migrations/migrateEnableAllProjectMcpServersToSettings.js';
@@ -1316,9 +1316,8 @@ async function run(): Promise<CommanderCommand> {
     setMainLoopModelOverride(effectiveModel);
 
     // Compute resolved model for hooks (use user-specified model at launch)
-    setInitialMainLoopModel(getUserSpecifiedModelSetting() || null);
-    const initialMainLoopModel = getInitialMainLoopModel();
-    const resolvedInitialModel = parseUserSpecifiedModel(initialMainLoopModel ?? getDefaultMainLoopModel());
+    const { setting: initialMainLoopModel, resolved: resolvedInitialModel, override: printModel, restricted } = getStartupModel();
+    setInitialMainLoopModel(initialMainLoopModel);
     let advisorModel: string | undefined;
     if (isAdvisorEnabled()) {
       const advisorOption = canUserConfigureAdvisor() ? (options as {
@@ -1447,6 +1446,10 @@ async function run(): Promise<CommanderCommand> {
         });
       }
     } else if (print && (!outputFormat || outputFormat === 'text')) {
+      if (restricted && options.model !== 'default') {
+        const requested = effectiveModel && !userSpecifiedModel ? mainThreadAgentDefinition?.model ?? restricted : restricted;
+        process.stderr.write(formatRestrictedModelWarning(requested, resolvedInitialModel));
+      }
       const message = formatPrintSettingsErrors(getSettingsWithErrors().errors);
       if (message) process.stderr.write(message);
     }
@@ -1672,7 +1675,7 @@ async function run(): Promise<CommanderCommand> {
         toolPermissionContext,
         effortValue: parseEffortValue(options.effort) ?? getInitialEffortSetting(),
         ...(isFastModeEnabled() && {
-          fastMode: getInitialFastModeSetting(effectiveModel ?? null)
+          fastMode: getInitialFastModeSetting(printModel ?? null)
         }),
         ...(isAdvisorEnabled() && advisorModel && {
           advisorModel
@@ -1765,7 +1768,7 @@ async function run(): Promise<CommanderCommand> {
         } : undefined,
         systemPrompt,
         appendSystemPrompt,
-        userSpecifiedModel: effectiveModel,
+        userSpecifiedModel: printModel,
         fallbackModel: userSpecifiedFallbackModel,
         sdkUrl,
         replayUserMessages: effectiveReplayUserMessages,

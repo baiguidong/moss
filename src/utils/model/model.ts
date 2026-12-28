@@ -52,6 +52,10 @@ export function isNonCustomOpusModel(model: ModelName): boolean {
  * 4. Settings (from user's saved settings)
  */
 export function getUserSpecifiedModelSetting(): ModelSetting | undefined {
+  return getModelSelection().setting
+}
+
+function getModelSelection() {
   let specifiedModel: ModelSetting | undefined
 
   const modelOverride = getMainLoopModelOverride()
@@ -67,10 +71,23 @@ export function getUserSpecifiedModelSetting(): ModelSetting | undefined {
 
   // Ignore the user-specified model if it's not in the availableModels allowlist.
   if (specifiedModel && !isModelAllowed(specifiedModel)) {
-    return undefined
+    return { setting: undefined, restricted: specifiedModel, modelOverride }
   }
 
-  return specifiedModel
+  return { setting: specifiedModel, restricted: undefined, modelOverride }
+}
+
+export function getStartupModel() {
+  const { setting, restricted, modelOverride } = getModelSelection()
+  const resolved = parseUserSpecifiedModel(setting || getDefaultMainLoopModel())
+  // Print queries use explicit overrides directly, bypassing getMainLoopModel().
+  // Leave an absent override unset so SDK initialization can still select an agent.
+  return {
+    setting: setting || null,
+    resolved,
+    override: restricted && modelOverride ? resolved : modelOverride || undefined,
+    restricted,
+  }
 }
 
 /**

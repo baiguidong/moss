@@ -6,6 +6,10 @@ function singleLine(text: string): string {
   return text.replace(/[\p{Cc}\u2028\u2029]/gu, ' ')
 }
 
+export function formatRestrictedModelWarning(requested: string, resolved: string): string {
+  return singleLine(`Model "${requested}" is restricted by your organization's settings. Using ${resolved} instead.`) + '\n'
+}
+
 export function formatPrintSettingsErrors(errors: readonly ValidationError[]): string {
   const sources = new Map<string, ValidationError[]>()
   for (const error of errors) {

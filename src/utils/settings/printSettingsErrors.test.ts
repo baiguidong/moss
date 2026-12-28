@@ -1,9 +1,44 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
+import * as settings from './settings.js'
+import { getMainLoopModelOverride, setMainLoopModelOverride } from '../../bootstrap/state.js'
+import { getStartupModel } from '../model/model.js'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { getRejectedSandboxSettings, parseSettingsFile } from './settings.js'
-import { formatPrintSettingsErrors } from './printSettingsErrors.js'
+import { formatPrintSettingsErrors, formatRestrictedModelWarning } from './printSettingsErrors.js'
+
+test('print mode never passes a blocked model override to the query engine', () => {
+  const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: ['sonnet'] })
+  const previous = getMainLoopModelOverride()
+  const env = process.env.ANTHROPIC_MODEL
+  try {
+    setMainLoopModelOverride('haiku')
+    const blocked = getStartupModel()
+    expect(blocked.setting).toBeNull()
+    expect(blocked.override).toBe(blocked.resolved)
+    expect(blocked.restricted).toBe('haiku')
+    setMainLoopModelOverride('sonnet')
+    expect(getStartupModel()).toMatchObject({ setting: 'sonnet', override: 'sonnet', restricted: undefined })
+    setMainLoopModelOverride(undefined)
+    process.env.ANTHROPIC_MODEL = 'haiku'
+    expect(getStartupModel()).toMatchObject({ setting: null, override: undefined, restricted: 'haiku' })
+    delete process.env.ANTHROPIC_MODEL
+    read.mockReturnValue({ availableModels: ['sonnet'], model: 'haiku' })
+    expect(getStartupModel().restricted).toBe('haiku')
+  } finally {
+    read.mockRestore()
+    setMainLoopModelOverride(previous)
+    if (env === undefined) delete process.env.ANTHROPIC_MODEL
+    else process.env.ANTHROPIC_MODEL = env
+  }
+})
+
+test('restricted model warning stays on one line and names the actual fallback', () => {
+  expect(formatRestrictedModelWarning('bad\nmodel', 'safe')).toBe(
+    'Model "bad model" is restricted by your organization\'s settings. Using safe instead.\n',
+  )
+})
 
 test('a rejected settings file retains explicit sandbox intent across cached reads', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-sandbox-settings-'))
