@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, unlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { matchingRuleForInput } from './filesystem.js'
+import { matchingRuleForInput, toPosixPath } from './filesystem.js'
 
 function match(path: string, behavior: 'allow' | 'deny' | 'ask') {
   const rules = { userSettings: ['Edit(./bad[/safe.txt)', 'Edit(./other.txt)'] }
@@ -48,15 +48,15 @@ test('exceptions to restrictions only apply to their own source', () => {
   }
 })
 
-test.skipIf(process.platform === 'win32')('rooted restrictions follow directory links without granting access', () => {
+test('rooted restrictions follow directory links without granting access', () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'moss-rules-')))
   const alias = join(root, 'alias')
   const target = join(root, 'actual[1]')
   try {
     mkdirSync(target)
-    symlinkSync(target, alias, 'dir')
+    symlinkSync(target, alias, process.platform === 'win32' ? 'junction' : 'dir')
     const check = (name: string, suffix: string, behavior: 'deny' | 'ask' | 'allow') => {
-      const rules = { userSettings: ['Edit(/' + alias + suffix + ')'] }
+      const rules = { userSettings: ['Edit(/' + toPosixPath(alias) + suffix + ')'] }
       return matchingRuleForInput(name, {
         alwaysDenyRules: rules,
         alwaysAskRules: rules,
@@ -65,7 +65,10 @@ test.skipIf(process.platform === 'win32')('rooted restrictions follow directory 
     }
     for (const behavior of ['deny', 'ask'] as const) {
       for (const suffix of ['', '/**', '/new.txt', '/*.txt']) {
-        expect(check(join(target, 'new.txt'), suffix, behavior)?.source).toBe('userSettings')
+        const physical = check(join(target, 'new.txt'), suffix, behavior)
+        // Claude Code 2.1.346 on Windows scopes a drive rule to its named path.
+        if (process.platform === 'win32') expect(physical).toBeNull()
+        else expect(physical?.source).toBe('userSettings')
         expect(check(join(root, 'actual1/new.txt'), suffix, behavior)).toBeNull()
         expect(check(join(alias, 'new.txt'), suffix, behavior)).not.toBeNull()
       }
@@ -73,6 +76,8 @@ test.skipIf(process.platform === 'win32')('rooted restrictions follow directory 
     }
     expect(check(join(target, 'new.txt'), '/**', 'allow')).toBeNull()
     expect(check(join(alias, 'new.txt'), '/**', 'allow')).not.toBeNull()
+    // Windows does not permit these literal path endings.
+    if (process.platform === 'win32') return
     for (const ending of ['?', '*', ' ']) {
       const next = join(root, 'actual' + ending)
       mkdirSync(next)

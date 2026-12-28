@@ -44,15 +44,25 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       enableConfigs();
       const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
       const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession } = await import('./src/utils/sessionStorage.ts');
-      const { mkdir, readFile, writeFile } = await import('node:fs/promises');
+      const { mkdir, readFile, writeFile, utimes } = await import('node:fs/promises');
       const { dirname } = await import('node:path');
       const id = crypto.randomUUID();
       const path = getTranscriptPathForSession(id);
       await mkdir(dirname(path), { recursive: true });
+      const emptyId = crypto.randomUUID();
+      const emptyPath = getTranscriptPathForSession(emptyId);
+      await writeFile(emptyPath, JSON.stringify({ type: 'mode', mode: 'normal', sessionId: emptyId }) + '\\n');
+      if (await loadConversationForResume(undefined, undefined))
+        throw Error('continued a mode-only session');
       const original = { type: 'user', uuid: crypto.randomUUID(), parentUuid: null,
         sessionId: id, agentName: 'initial', isSidechain: false, timestamp: new Date().toISOString(),
         message: { role: 'user', content: 'example' } };
       await writeFile(path, JSON.stringify(original) + '\\n');
+      const older = new Date(Date.now() - 60000);
+      await utimes(path, older, older);
+      const continued = await loadConversationForResume(undefined, undefined);
+      if (continued?.sessionId !== id || !JSON.stringify(continued.messages).includes('example'))
+        throw Error('newer mode-only session displaced conversation history');
       if ((await getLastSessionLog(id))?.agentName !== 'initial') throw Error('lost original name');
       const other = crypto.randomUUID();
       await writeFile(path, [
