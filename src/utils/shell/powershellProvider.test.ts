@@ -49,6 +49,23 @@ test.skipIf(process.platform !== 'win32')('PowerShell children see EOF when the 
   }
 }, 30000)
 
+test.skipIf(process.platform !== 'win32')('PowerShell returns UTF-8 text and warnings from a non-UTF console', async () => {
+  const provider = createPowerShellProvider('powershell.exe')
+  const { commandString, cwdFilePath } = await provider.buildExecCommand(
+    "Write-Output '中文 日本語 한글'; Write-Warning '警告 注意 경고'",
+    { id: randomUUID(), useSandbox: false },
+  )
+  try {
+    const script = '[Console]::OutputEncoding = [Text.Encoding]::GetEncoding(936)\n' + commandString
+    const result = spawnSync(provider.shellPath, provider.getSpawnArgs(script), { encoding: 'utf8' })
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain('中文 日本語 한글')
+    expect(result.stdout).toContain('警告 注意 경고')
+  } finally {
+    rmSync(cwdFilePath, { force: true })
+  }
+}, 20000)
+
 test('pwsh and hooks preserve the original command', async () => {
   const command = 'Write-Output ok'
   for (const path of ['pwsh.exe', '/usr/bin/pwsh']) {
