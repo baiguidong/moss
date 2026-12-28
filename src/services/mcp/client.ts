@@ -26,6 +26,7 @@ import {
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { mcpShellCommand } from './mcpShellCommand.js'
 import { discoveryPages } from './discoveryPages.js'
+import { guardToolStream } from './guardToolStream.js'
 import { parsePromptArguments } from './promptArguments.js'
 import {
   StreamableHTTPClientTransport,
@@ -466,13 +467,16 @@ const MCP_STREAMABLE_HTTP_ACCEPT = 'application/json, text/event-stream'
  * @param baseFetch - The fetch function to wrap
  */
 export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
+  let getUnsupported = false
   return async (url: string | URL, init?: RequestInit) => {
     const method = (init?.method ?? 'GET').toUpperCase()
 
     // Skip timeout for GET requests - in MCP transports, these are long-lived SSE streams.
     // (OAuth discovery GETs in auth.ts use a separate createAuthFetch() with its own timeout.)
     if (method === 'GET') {
-      return baseFetch(url, init)
+      const response = await baseFetch(url, init)
+      getUnsupported = response.status === 405
+      return response
     }
 
     // Normalize headers and guarantee the Streamable-HTTP Accept value. new Headers()
@@ -517,7 +521,9 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
         signal: controller.signal,
       })
       cleanup()
-      return response
+      return getUnsupported && method === 'POST'
+        ? guardToolStream(response, init?.body)
+        : response
     } catch (error) {
       cleanup()
       throw error
