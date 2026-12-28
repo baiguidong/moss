@@ -98,7 +98,7 @@ export function substituteArguments(
   argumentNames: string[] = [],
 ): string {
   // undefined/null means no args provided - return content unchanged
-  // empty string is a valid input that should replace placeholders with empty
+  // An empty string clears $ARGUMENTS but leaves unmatched positions intact.
   if (args === undefined || args === null) {
     return content
   }
@@ -121,19 +121,19 @@ export function substituteArguments(
   }
 
   // Replace indexed arguments ($ARGUMENTS[0], $ARGUMENTS[1], etc.)
-  content = content.replace(/\$ARGUMENTS\[(\d+)\]/g, (_, indexStr: string) => {
+  content = content.replace(/\$ARGUMENTS\[(\d+)\]/g, (match, indexStr: string) => {
     const index = parseInt(indexStr, 10)
-    return parsedArgs[index] ?? ''
+    return parsedArgs[index] ?? match
   })
 
   // Replace shorthand indexed arguments ($0, $1, etc.)
-  content = content.replace(/\$(\d+)(?!\w)/g, (_, indexStr: string) => {
+  content = content.replace(/\$(\d+)(?!\w)/g, (match, indexStr: string) => {
     const index = parseInt(indexStr, 10)
-    return parsedArgs[index] ?? ''
+    return parsedArgs[index] ?? match
   })
 
   // Replace $ARGUMENTS with the full arguments string
-  content = content.replaceAll('$ARGUMENTS', args)
+  content = content.replace(/\$ARGUMENTS(?!\[\d+\])/g, () => args)
 
   // If no placeholders were found and appendIfNoPlaceholder is true, append
   // But only if args is non-empty (empty string means command invoked with no args)

@@ -1,5 +1,14 @@
 import { expect, test } from 'bun:test'
+import { substituteArguments } from '../../utils/argumentSubstitution.js'
 import { SkillTool, formatForkedSkillResult } from './SkillTool.js'
+
+test('skill arguments preserve both forms of unmatched positional placeholders', () => {
+  const template = '$0|$1|$2|$12|$ARGUMENTS[1]|$ARGUMENTS[2]|$ARGUMENTS'
+  expect(substituteArguments(template, '')).toBe('$0|$1|$2|$12|$ARGUMENTS[1]|$ARGUMENTS[2]|')
+  expect(substituteArguments(template, 'one')).toBe('one|$1|$2|$12|$ARGUMENTS[1]|$ARGUMENTS[2]|one')
+  expect(substituteArguments(template, 'one two three')).toBe('one|two|three|$12|two|three|one two three')
+  expect(substituteArguments('$2.', 'hello')).toBe('$2.\n\nARGUMENTS: hello')
+})
 
 test('forked skill reports a missing named agent and preserves its replacement result', () => {
   const fallback = formatForkedSkillResult('report', 'missing', 'general-purpose')
