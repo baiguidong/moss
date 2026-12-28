@@ -43,7 +43,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       const { enableConfigs } = await import('./src/utils/config.ts');
       enableConfigs();
       const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
-      const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession } = await import('./src/utils/sessionStorage.ts');
+      const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession, loadMessageLogs } = await import('./src/utils/sessionStorage.ts');
       const { mkdir, readFile, writeFile } = await import('node:fs/promises');
       const { dirname } = await import('node:path');
       const id = crypto.randomUUID();
@@ -55,6 +55,15 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       await writeFile(path, JSON.stringify(original) + '\\n');
       if ((await getLastSessionLog(id))?.agentName !== 'initial') throw Error('lost original name');
       const other = crypto.randomUUID();
+      const foreignPath = getTranscriptPathForSession(other);
+      const foreign = JSON.stringify({ ...original, sessionId: other, cwd: process.cwd() + '-other' }) + '\\n';
+      await writeFile(foreignPath, foreign);
+      await writeFile(path, JSON.stringify({ ...original, cwd: process.cwd() }) + '\\n');
+      const local = await loadMessageLogs();
+      if (!local.some(entry => entry.sessionId === id) || local.some(entry => entry.sessionId === other)) {
+        throw Error('automatic continuation mixed projects');
+      }
+      if (await readFile(foreignPath, 'utf8') !== foreign) throw Error('foreign history was modified');
       await writeFile(path, [
         original,
         { type: 'agent-name', sessionId: id, agentName: 'old' },

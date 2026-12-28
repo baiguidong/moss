@@ -85,6 +85,7 @@ import { parseJSONL } from './json.js'
 import { logError } from './log.js'
 import { extractTag, isCompactBoundaryMessage } from './messages.js'
 import { sanitizePath } from './path.js'
+import { pathsEqual } from './file.js'
 import {
   extractJsonStringField,
   extractLastJsonStringField,
@@ -4097,7 +4098,12 @@ export async function loadMessageLogs(limit?: number): Promise<LogOption[]> {
 
   // enrichLogs returns fresh unshared objects — mutate in place to avoid
   // re-spreading every 30-field LogOption just to renumber the index.
-  const sorted = sortLogs(enriched)
+  // Punctuation in project names can map distinct directories to the same
+  // transcript folder. Only the recorded cwd distinguishes their histories.
+  const cwd = getOriginalCwd()
+  const sorted = sortLogs(enriched.filter(log =>
+    log.projectPath && pathsEqual(log.projectPath, cwd),
+  ))
   sorted.forEach((log, i) => {
     log.value = i
   })
