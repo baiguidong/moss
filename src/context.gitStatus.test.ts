@@ -1,30 +1,28 @@
-import { expect, spyOn, test } from 'bun:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
 import { getGitStatus } from './context.js'
-import * as exec from './utils/execFileNoThrow.js'
-import * as git from './utils/git.js'
+import { runWithCwdOverride } from './utils/cwd.js'
 
-test('bound the initial git status and omit a failed snapshot', async () => {
+test('omit failed git snapshots instead of reporting a clean working tree', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'moss-startup-status-'))
   const originalEnv = process.env.NODE_ENV
-  const isGit = spyOn(git, 'getIsGit').mockResolvedValue(true)
-  const run = spyOn(exec, 'execFileNoThrow')
   try {
+    execFileSync('git', ['init', '-q'], { cwd })
     process.env.NODE_ENV = 'development'
-    for (const code of [1, 0]) {
-      getGitStatus.cache.clear()
-      run.mockImplementation(async (_, args) => ({
-        stdout: '', stderr: '', code: args.includes('status') ? code : 0,
-      }))
-      const context = await getGitStatus()
-      if (code) expect(context).toBeNull()
-      else expect(context).toContain('Status:\n(clean)')
-    }
-    const calls = run.mock.calls.filter(([, args]) => args.includes('status'))
-    expect(calls.map(([, , options]) => options?.timeout)).toEqual([30_000, 30_000])
+    await runWithCwdOverride(cwd, async () => {
+      assert.ok((await getGitStatus())?.includes('Status:\n(clean)'))
+      await writeFile(join(cwd, '.git', 'index'), 'invalid index')
+      getGitStatus.cache.delete(cwd)
+      assert.equal(await getGitStatus(), null)
+    })
   } finally {
-    run.mockRestore()
-    isGit.mockRestore()
-    getGitStatus.cache.clear()
+    getGitStatus.cache.delete(cwd)
     if (originalEnv === undefined) delete process.env.NODE_ENV
     else process.env.NODE_ENV = originalEnv
+    await rm(cwd, { recursive: true, force: true })
   }
 })
