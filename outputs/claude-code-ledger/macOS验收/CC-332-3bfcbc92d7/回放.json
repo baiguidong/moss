@@ -1,0 +1,750 @@
+{
+  "Up": [
+    {
+      "key": "empty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockempty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "dup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test",
+              "b.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockdup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [
+              "a.test",
+              "b.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "mixed",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "normal",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "effort": "high",
+          "thinking": {
+            "type": "disabled"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\\n\\n<system-re",
+          "effort": "xhigh",
+          "thinking": {
+            "type": "adaptive",
+            "display": "updates"
+          }
+        }
+      ],
+      "exit": 0
+    }
+  ],
+  "Old": [
+    {
+      "key": "empty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [],
+            "max_uses": 8
+          },
+          "invalid": true,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"API Error: 400 Invalid web search domain filter\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockempty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [],
+            "max_uses": 8
+          },
+          "invalid": true,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"API Error: 400 Invalid web search domain filter\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "dup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test",
+              "b.test",
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": true,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"API Error: 400 Invalid web search domain filter\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockdup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [
+              "a.test",
+              "b.test",
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": true,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"API Error: 400 Invalid web search domain filter\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "mixed",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [],
+            "blocked_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": true,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"API Error: 400 Invalid web search domain filter\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "normal",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    }
+  ],
+  "New": [
+    {
+      "key": "empty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockempty",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "dup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test",
+              "b.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "blockdup",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [
+              "a.test",
+              "b.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "mixed",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "blocked_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "key": "normal",
+      "requests": [
+        {
+          "parent": true,
+          "hasWeb": true,
+          "thinking": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "web": {
+            "type": "web_search_20250305",
+            "name": "web_search",
+            "allowed_domains": [
+              "a.test"
+            ],
+            "max_uses": 8
+          },
+          "invalid": false,
+          "high": false,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "model": "claude-opus-4-7"
+        },
+        {
+          "parent": true,
+          "hasWeb": true,
+          "result": "\"Web search results for query: \\\"weather test\\\"\\n\\nSEARCH367\\n\\n\\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.\"",
+          "thinking": {
+            "type": "adaptive"
+          }
+        }
+      ],
+      "exit": 0
+    }
+  ],
+  "desktop": [
+    {
+      "search": {
+        "type": "web_search_20250305",
+        "name": "web_search",
+        "max_uses": 1,
+        "allowed_domains": [
+          "example.com"
+        ]
+      },
+      "effort": "low"
+    },
+    {
+      "phase": 0,
+      "previous": false,
+      "blank": false,
+      "input": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "signed": false,
+      "stream": true,
+      "hasWeb": true
+    },
+    {
+      "search": {
+        "type": "web_search_20250305",
+        "name": "web_search",
+        "allowed_domains": [
+          "b.test",
+          "a.test"
+        ],
+        "max_uses": 8
+      }
+    },
+    {
+      "phase": 0,
+      "previous": false,
+      "blank": false,
+      "input": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "signed": false,
+      "stream": true,
+      "ok": true,
+      "hasWeb": true
+    },
+    {
+      "phase": 1,
+      "previous": true,
+      "blank": false,
+      "input": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "signed": false,
+      "stream": true,
+      "ok": true,
+      "hasWeb": true
+    }
+  ]
+}

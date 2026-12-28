@@ -1,0 +1,180 @@
+{
+  "Up": [
+    {
+      "key": "code",
+      "input": "    ROOT219\n        print(\"ok\")  \n",
+      "request": "    ROOT219\n        print(\"ok\")  \n",
+      "disk": [
+        "    ROOT219\n        print(\"ok\")  \n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "tab",
+      "input": "\t\tROOT219\n\tSECOND\t\n",
+      "request": "\t\tROOT219\n\tSECOND\t\n",
+      "disk": [
+        "\t\tROOT219\n\tSECOND\t\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "diff",
+      "input": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "request": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "disk": [
+        "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdkcode",
+      "input": "    ROOT219\n        print(\"ok\")  \n",
+      "request": "    ROOT219\n        print(\"ok\")  \n",
+      "disk": [
+        "    ROOT219\n        print(\"ok\")  \n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdktab",
+      "input": "\t\tROOT219\n\tSECOND\t\n",
+      "request": "\t\tROOT219\n\tSECOND\t\n",
+      "disk": [
+        "\t\tROOT219\n\tSECOND\t\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdkdiff",
+      "input": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "request": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "disk": [
+        "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      ],
+      "exit": 0
+    }
+  ],
+  "Old": [
+    {
+      "key": "code",
+      "input": "    ROOT219\n        print(\"ok\")  \n",
+      "request": "    ROOT219\n        print(\"ok\")  \n",
+      "disk": [
+        "    ROOT219\n        print(\"ok\")  \n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "tab",
+      "input": "\t\tROOT219\n\tSECOND\t\n",
+      "request": "\t\tROOT219\n\tSECOND\t\n",
+      "disk": [
+        "\t\tROOT219\n\tSECOND\t\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "diff",
+      "input": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "request": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "disk": [
+        "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdkcode",
+      "input": "    ROOT219\n        print(\"ok\")  \n",
+      "request": "    ROOT219\n        print(\"ok\")  \n",
+      "disk": [
+        "    ROOT219\n        print(\"ok\")  \n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdktab",
+      "input": "\t\tROOT219\n\tSECOND\t\n",
+      "request": "\t\tROOT219\n\tSECOND\t\n",
+      "disk": [
+        "\t\tROOT219\n\tSECOND\t\n"
+      ],
+      "exit": 0
+    },
+    {
+      "key": "sdkdiff",
+      "input": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "request": "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+      "disk": [
+        "    ROOT219\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      ],
+      "exit": 0
+    }
+  ],
+  "desktopBefore": {
+    "key": "diff",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "input": "START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "input": "START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged",
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": []
+  },
+  "desktopAfter": {
+    "key": "diff",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "input": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "input": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n",
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true,
+        "visibleText": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      },
+      {
+        "phase": 1,
+        "visible": true,
+        "visibleText": "    START221\n@@ -1,2 +1,2 @@\n-  before\n+  after\n unchanged\n"
+      }
+    ],
+    "disk": []
+  }
+}
