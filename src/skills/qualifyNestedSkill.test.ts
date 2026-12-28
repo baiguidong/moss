@@ -79,6 +79,29 @@ test('skill watchers follow restored directories without monitoring their siblin
   }
 }, 16000)
 
+test('skill watchers skip only the removed skills directory', async () => {
+  const { watchSkillDirectories } = await import('../utils/skills/skillChangeDetector.js')
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-trash-')))
+  const skills = join(dir, 'skills')
+  const commands = join(dir, 'commands')
+  for (const path of [join(skills, '.trash'), join(skills, '.trash-other'), join(commands, '.trash')]) {
+    await mkdir(path, { recursive: true })
+    await writeFile(join(path, 'sample.md'), 'test')
+  }
+  const watcher = watchSkillDirectories([skills, commands])
+  try {
+    await once(watcher, 'ready')
+    const watched = watcher.getWatched()
+    expect(watched[skills]).toContain('.trash-other')
+    expect(watched[commands]).toContain('.trash')
+    expect(watched[skills]).not.toContain('.trash')
+    expect(watched[join(skills, '.trash')]).toBeUndefined()
+  } finally {
+    await watcher.close()
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
 function skill(dir: string): Command {
   return {
     type: 'prompt', loadedFrom: 'skills', source: 'projectSettings',

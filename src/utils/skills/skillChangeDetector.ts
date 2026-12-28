@@ -151,8 +151,10 @@ export function watchSkillDirectories(
       return !paths.some(root => {
         if (path === root) return true
         if (!path.startsWith(root + platformPath.sep)) return false
+        const parts = path.slice(root.length + 1).split(platformPath.sep)
+        if (parts[0] === '.trash' && platformPath.basename(root) === 'skills') return false
         // Only skip Git metadata inside this root, not an ancestor worktree.
-        return !path.slice(root.length + 1).split(platformPath.sep).includes('.git')
+        return !parts.includes('.git')
       })
     },
     ignorePermissionErrors: true,
