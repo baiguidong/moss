@@ -356,16 +356,19 @@ export function writeFileSyncAndFlush_DEPRECATED(
   // Note: We don't use safeResolvePath here because we need to manually handle
   // symlinks to ensure we write to the target while preserving the symlink itself
   let targetPath = filePath
+  let linkTarget: string | undefined
   try {
-    // Try to read the symlink - if successful, it's a symlink
-    const linkTarget = fs.readlinkSync(filePath)
-    // Resolve to absolute path
+    linkTarget = fs.readlinkSync(filePath)
+  } catch {
+    // ENOENT (new file) or EINVAL (not a symlink).
+  }
+  if (linkTarget !== undefined) {
+    // A relative link's .. is based on its physical parent. Resolving it
+    // against a directory alias can overwrite an unrelated sibling file.
     targetPath = isAbsolute(linkTarget)
       ? linkTarget
-      : resolve(dirname(filePath), linkTarget)
+      : resolve(fs.realpathSync(dirname(filePath)), linkTarget)
     logForDebugging(`Writing through symlink: ${filePath} -> ${targetPath}`)
-  } catch {
-    // ENOENT (doesn't exist) or EINVAL (not a symlink) — keep targetPath = filePath
   }
 
   // Try atomic write first
