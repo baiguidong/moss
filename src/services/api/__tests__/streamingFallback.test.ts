@@ -199,7 +199,7 @@ async function runQuery(
   streamRecoveryExhausted = false,
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
-  const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
+  const requests: { stream?: boolean; tools?: { name: string; input_schema?: unknown }[] }[] = []
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => {
     requests.push(JSON.parse(String(init?.body)))
     if (requests.length === 1) return firstResponse
@@ -240,6 +240,25 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test('prompt overflow retries only once with a smaller MCP schema and keeps the original', async () => {
+    process.env.ENABLE_TOOL_SEARCH = 'false'
+    const reject = () => Response.json({
+      type: 'error', error: { type: 'invalid_request_error', message: 'prompt is too long: 201000 tokens > 200000 maximum' },
+    }, { status: 400 })
+    const inputJSONSchema = {
+      type: 'object' as const, required: ['query'],
+      properties: { query: { type: 'string', description: '文'.repeat(180000) } },
+    }
+    const tool = { ...FileReadTool, name: 'mcp__fixture__large', isMcp: true, inputJSONSchema }
+    const result = await runQuery({}, reject(), reject(), undefined, [FileReadTool, tool])
+    expect(result.requests).toHaveLength(2)
+    expect(result.requests[1]?.tools?.[0]).toEqual(result.requests[0]?.tools?.[0])
+    expect(result.requests[1]?.tools?.[1]?.input_schema).toEqual({
+      type: 'object', properties: { query: { type: 'string' } },
+    })
+    expect(inputJSONSchema.properties.query.description).toHaveLength(180000)
+    expect(inputJSONSchema.required).toEqual(['query'])
+  })
   test('a rejected MCP schema is omitted once and only in its own session', async () => {
     process.env.ENABLE_TOOL_SEARCH = 'false'
     const reject = () => Response.json({

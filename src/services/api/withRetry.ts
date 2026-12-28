@@ -117,6 +117,7 @@ export interface RetryContext {
   omitThinking?: boolean
   context1m?: { rejected: boolean }
   omitMcpSchema?: (index: number) => boolean
+  compactMcpSchemas?: () => boolean
   fastMode?: boolean
 }
 
@@ -266,6 +267,16 @@ export async function* withRetry<T>(
           maxAttempts++
           continue
         }
+      }
+
+      if (
+        retryContext.compactMcpSchemas && error instanceof APIError &&
+        (error.status === 400 || error.status === 413) &&
+        /prompt is too long/i.test(error.message) &&
+        retryContext.compactMcpSchemas()
+      ) {
+        maxAttempts++
+        continue
       }
 
       const effort = options.effortFallback

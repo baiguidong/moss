@@ -1396,6 +1396,45 @@ async function* queryModelAttempt(
   if (rejected.size) {
     for (let i = 0; i < toolSchemas.length; i++) omitMcpSchema(i, true)
   }
+  let triedCompactSchemas = false
+  const compactMcpSchemas = (): boolean => {
+    if (triedCompactSchemas) return false
+    triedCompactSchemas = true
+    let changed = false
+    for (const [index, tool] of filteredTools.entries()) {
+      const schema = toolSchemas[index]
+      if (!tool.isMcp || !schema || allTools[index] !== schema || !('input_schema' in schema)) continue
+      const inputSchema = schema.input_schema
+      const definition = JSON.stringify({
+        name: tool.mcpInfo?.toolName ?? tool.name,
+        description: schema.description,
+        inputSchema,
+      })
+      if (Buffer.byteLength(definition) <= 500_000) continue
+
+      // Compact only the outgoing schema. The MCP client still validates
+      // calls against the complete local definition.
+      const properties = Object.fromEntries(
+        Object.entries(inputSchema.properties ?? {}).map(([key, value]) => {
+          const type = value && typeof value === 'object' && 'type' in value ? value.type : undefined
+          return [key, typeof type === 'string' ? { type } : {}]
+        }),
+      )
+      const raw = JSON.stringify(inputSchema)
+      const excerpt = raw.length > 16_384
+        ? raw.slice(0, 16_384).replace(/[\uD800-\uDBFF]$/, '') + '… [truncated]'
+        : raw
+      const compact = {
+        ...schema,
+        description: `${schema.description ?? ''}\n\nParameter reference (validated locally):\n${excerpt}`,
+        input_schema: { type: 'object' as const, properties },
+      }
+      if (Buffer.byteLength(JSON.stringify(compact)) >= Buffer.byteLength(definition)) continue
+      allTools[index] = compact
+      changed = true
+    }
+    return changed
+  }
 
   const isFastMode =
     isFastModeEnabled() &&
@@ -1572,6 +1611,7 @@ async function* queryModelAttempt(
     const extraBodyParams = getExtraBodyParams(bedrockBetas)
     if (!conversationMessages && !('tools' in extraBodyParams)) {
       retryContext.omitMcpSchema = omitMcpSchema
+      retryContext.compactMcpSchemas = compactMcpSchemas
     }
     const bodyBetas = extraBodyParams.anthropic_beta
     if (context1m.rejected) {
