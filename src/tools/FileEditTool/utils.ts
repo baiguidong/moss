@@ -63,6 +63,12 @@ export function stripTrailingWhitespace(str: string): string {
   return result
 }
 
+function decodeQuoteEscapes(text: string): string {
+  return text.replace(/(?<!\\)\\u201[89cCdD]/g, escape =>
+    String.fromCharCode(parseInt(escape.slice(2), 16)),
+  )
+}
+
 /**
  * Finds the actual string in the file content that matches the search string,
  * accounting for quote normalization
@@ -79,14 +85,19 @@ export function findActualString(
     return searchString
   }
 
-  // Try with normalized quotes
-  const normalizedSearch = normalizeQuotes(searchString)
+  // Prefer literal source code escapes before interpreting escaped typography.
+  const decoded = decodeQuoteEscapes(searchString)
+  if (decoded !== searchString && fileContent.includes(decoded)) {
+    return decoded
+  }
+
+  const normalizedSearch = normalizeQuotes(decoded)
   const normalizedFile = normalizeQuotes(fileContent)
 
   const searchIndex = normalizedFile.indexOf(normalizedSearch)
   if (searchIndex !== -1) {
     // Find the actual string in the file that matches
-    return fileContent.substring(searchIndex, searchIndex + searchString.length)
+    return fileContent.substring(searchIndex, searchIndex + decoded.length)
   }
 
   return null
@@ -107,7 +118,7 @@ export function preserveQuoteStyle(
   newString: string,
 ): string {
   // If they're the same, no normalization happened
-  if (oldString === actualOldString) {
+  if (oldString === actualOldString || decodeQuoteEscapes(oldString) === actualOldString) {
     return newString
   }
 
