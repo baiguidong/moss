@@ -182,7 +182,10 @@ export async function createBashShellProvider(
       // sourcing causes a second parsing pass where aliases are now available for expansion.
       commandParts.push(`${shellOptions ? '' : envPrefix}eval ${quotedCommand}`)
       // Use `pwd -P` to get the physical path of the current working directory for consistency with `process.cwd()`
-      commandParts.push(`pwd -P >| ${quote([shellCwdFilePath])}`)
+      // Git Bash can map /tmp to a user-specific directory. Ask for its
+      // physical Windows path rather than trying to reverse that mapping.
+      const pwd = isWindows && shellPath.includes('bash') ? 'pwd -PW' : 'pwd -P'
+      commandParts.push(`${pwd} >| ${quote([shellCwdFilePath])}`)
       let commandString = commandParts.join(' && ')
 
       // Apply CLAUDE_CODE_SHELL_PREFIX if set

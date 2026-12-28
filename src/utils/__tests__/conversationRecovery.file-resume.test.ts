@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -100,7 +101,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       console.log(JSON.stringify({ attachments, deltas, original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
         customTitle: result?.customTitle, messages: result?.messages.map(m => m.message?.content) }));
     `], {
-      cwd: new URL('../../..', import.meta.url).pathname,
+      cwd: fileURLToPath(new URL('../../..', import.meta.url)),
       env: { PATH: process.env.PATH, HOME: root, MOSS_CONFIG_DIR: root, MOSS_HOME: root,
         TEST_TRANSCRIPT_PATH: transcript, DISABLE_TELEMETRY: '1' },
       stdout: 'pipe', stderr: 'pipe',

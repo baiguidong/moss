@@ -1,4 +1,5 @@
 import fs, { constants, type BigIntStats } from 'node:fs'
+import { createFlag } from './fileOpenFlags.js'
 import {
   getErrnoCode,
   TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
@@ -116,7 +117,7 @@ export function writeInPlace(
   mode: number | undefined,
   stagedPath: string | undefined,
 ): void {
-  const flags = constants.O_CREAT | constants.O_NOFOLLOW
+  const flags = createFlag | constants.O_NOFOLLOW
   let fd: number | undefined
   try {
     fd = fs.openSync(path, flags | constants.O_RDWR, mode)

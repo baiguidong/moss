@@ -76,11 +76,6 @@ export function discardSessionEnvCache(sessionId: string): void {
 }
 
 export async function getSessionEnvironmentScript(): Promise<string | null> {
-  if (getPlatform() === 'windows') {
-    logForDebugging('Session environment not yet supported on Windows')
-    return null
-  }
-
   const sessionId = getSessionId()
   const cached = sessionEnvScriptCache.get(sessionId)
   if (cached !== undefined) {
@@ -156,7 +151,8 @@ export async function getSessionEnvironmentScript(): Promise<string | null> {
     return null
   }
 
-  const sessionEnvScript = scripts.join('\n')
+  const script = scripts.join('\n')
+  const sessionEnvScript = getPlatform() === 'windows' ? script.replace(/\r\n/g, '\n') : script
   sessionEnvScriptCache.set(sessionId, sessionEnvScript)
   logForDebugging(
     `Session environment script ready (${sessionEnvScript.length} chars total)`,

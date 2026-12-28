@@ -5,6 +5,7 @@ import type { Dirent } from 'fs'
 // imports above. Named imports avoid collisions with the async aliases.
 // with the async-suffixed names.
 import { closeSync, constants, fstatSync, openSync, readSync, writeSync } from 'fs'
+import { appendFlag } from './fileOpenFlags.js'
 import {
   appendFile as fsAppendFile,
   open as fsOpen,
@@ -975,7 +976,7 @@ class Project {
       try {
         // Never recreate a deleted transcript with its cached last prompt.
         // Keep one append-only descriptor even if the path changes during exit.
-        const fd = openSync(record.sessionFile, constants.O_WRONLY | constants.O_APPEND)
+        const fd = openSync(record.sessionFile, constants.O_WRONLY | appendFlag)
         try {
           const append = (path: string, entry: Record<string, unknown>) =>
             appendEntryToFile(path, entry, fd)

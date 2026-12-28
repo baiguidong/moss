@@ -72,7 +72,8 @@ function resolveHomeArgs(root: Node): Node {
   const children = cmd.children.map(arg => {
     if ((arg.type === 'simple_expansion' && arg.text === '$HOME') ||
         (arg.type === 'string' && arg.text === '"$HOME"')) {
-      return { ...arg, type: 'word', text: homedir(), children: [] }
+      // The AST reader unescapes word tokens, including Windows separators.
+      return { ...arg, type: 'word', text: homedir().replaceAll('\\', '\\\\'), children: [] }
     }
     return arg
   })

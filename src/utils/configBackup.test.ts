@@ -125,7 +125,7 @@ test('background config writes respect another process holding the lock, includi
     mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
     const { enableConfigs, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
     enableConfigs()
-    const file = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const file = require('node:path').join(process.env.MOSS_CONFIG_DIR, 'moss.json')
     const update = config => ({ ...config, numStartups: 77 })
     mkdirSync(file + '.lock')
     saveGlobalConfig(update)
@@ -154,7 +154,7 @@ test('a failed config re-read skips the save and allows a later retry', () => {
     const { getFsImplementation } = await import('./src/utils/fsOperations.ts')
     const { enableConfigs, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
     enableConfigs()
-    const file = process.env.MOSS_CONFIG_DIR + '/moss.json'
+    const file = require('node:path').join(process.env.MOSS_CONFIG_DIR, 'moss.json')
     const source = readFileSync(file, 'utf8')
     const fs = getFsImplementation()
     const read = fs.readFileSync
@@ -196,7 +196,7 @@ test('a startup I/O error protects the config even after the disk recovers', () 
     const fs = getFsImplementation()
     const read = fs.readFileSync
     fs.readFileSync = (path, options) => {
-      if (path === process.env.MOSS_CONFIG_DIR + '/moss.json') {
+      if (path === require('node:path').join(process.env.MOSS_CONFIG_DIR, 'moss.json')) {
         throw Object.assign(new Error('disk unavailable'), { code: 'EIO' })
       }
       return read(path, options)

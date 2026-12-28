@@ -1,6 +1,7 @@
 import { constants } from 'node:fs'
 import { mkdir, open } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import { appendFlag, createFlag } from './fileOpenFlags.js'
 
 export type TranscriptSaveListener = (
   error: Error | null,
@@ -9,7 +10,7 @@ export type TranscriptSaveListener = (
 ) => void
 
 async function openTranscript(path: string, continuing: boolean) {
-  const flags = constants.O_APPEND | constants.O_WRONLY | (continuing ? 0 : constants.O_CREAT)
+  const flags = appendFlag | constants.O_WRONLY | (continuing ? 0 : createFlag)
   try {
     return await open(path, flags, 0o600)
   } catch (error) {

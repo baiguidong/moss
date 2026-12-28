@@ -956,7 +956,7 @@ async function execCommandHook(
       hookEvent === 'FileChanged') &&
     hookIndex !== undefined
   ) {
-    envVars.CLAUDE_ENV_FILE = await getHookEnvFilePath(hookEvent, hookIndex)
+    envVars.CLAUDE_ENV_FILE = toHookPath(await getHookEnvFilePath(hookEvent, hookIndex))
   }
 
   // When agent worktrees are removed, getCwd() may return a deleted path via

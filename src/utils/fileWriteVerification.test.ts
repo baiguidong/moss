@@ -37,6 +37,9 @@ test('interrupted in-place saves recover original bytes and preserve concurrent 
         if (scenario === 'overwritten') realWrite(path, 'concurrent')
         if (scenario.endsWith('replaced')) {
           realWrite(path + '.other', 'concurrent')
+          // Windows refuses to replace an open file directly. Move it aside
+          // first so recovery still observes a different file at the old path.
+          if (process.platform === 'win32') renameSync(path, path + '.old')
           renameSync(path + '.other', path)
         }
         throw failure
@@ -54,6 +57,9 @@ test('interrupted in-place saves recover original bytes and preserve concurrent 
         const savedPath = join(directory, files[0]!)
         expect(readFileSync(savedPath, 'utf16le')).toBe(intended)
         rmSync(savedPath)
+        if (process.platform === 'win32' && scenario.endsWith('replaced')) {
+          rmSync(path + '.old')
+        }
       }
     }
   } finally {
