@@ -6,6 +6,7 @@ import { getEmptyToolPermissionContext } from '../../../Tool.js'
 import { ToolSearchTool } from '../../../tools/ToolSearchTool/ToolSearchTool.js'
 import { FileReadTool } from '../../../tools/FileReadTool/FileReadTool.js'
 import { createAssistantMessage, createUserMessage } from '../../../utils/messages.js'
+import { asSystemPrompt } from '../../../utils/systemPromptType.js'
 import { queryModelWithStreaming } from '../claude.js'
 import { getAnthropicClient } from '../client.js'
 import { RetryBudget } from '../retryBudget.js'
@@ -15,6 +16,7 @@ import type { AdvancedSettings } from '../../../../packages/direct-connect-proto
 const envKeys = [
   'API_TIMEOUT_MS',
   'ENABLE_TOOL_SEARCH',
+  'CLAUDE_CODE_ALWAYS_ENABLE_EFFORT', 'CLAUDE_CODE_EFFORT_LEVEL', 'CLAUDE_CODE_EXTRA_BODY',
   'MOSS_CONFIG_DIR', 'MOSS_FEATURE_FLAG_OVERRIDES', 'MOSS_RUNTIME_ADVANCED_SETTINGS',
   'CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK', 'MOSS_MODEL_AUTH_TOKEN',
   'MOSS_MODEL_BASE_URL', 'ANTHROPIC_API_KEY', 'CLAUDE_CODE_TEST_FIXTURES_ROOT', 'VCR_RECORD',
@@ -241,6 +243,34 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  for (const source of ['forced', 'extra']) {
+    test(`omit ${source} effort only on known incompatible models`, async () => {
+      process.env.CLAUDE_CODE_EFFORT_LEVEL = 'high'
+      if (source === 'forced') process.env.CLAUDE_CODE_ALWAYS_ENABLE_EFFORT = '1'
+      process.env.CLAUDE_CODE_EXTRA_BODY = JSON.stringify({
+        output_config: { ...(source === 'extra' && { effort: 'high' }), sibling: 'keep' },
+        other: true,
+      })
+      const requests = captureHelperRequests('ok')
+      for (const model of ['claude-haiku-4-5-20251001', 'vendor/claude-sonnet-4-5',
+        'claude-sonnet-4-6', 'custom-haiku-route']) {
+        for await (const _ of queryModelWithStreaming({
+          messages: [createUserMessage({ content: 'query ' + model })],
+          systemPrompt: asSystemPrompt([]), thinkingConfig: { type: 'disabled' }, tools: [],
+          signal: new AbortController().signal,
+          options: { model, isNonInteractiveSession: true, querySource: 'sdk',
+            agents: [], mcpTools: [], hasAppendSystemPrompt: false,
+            getToolPermissionContext: async () => getEmptyToolPermissionContext() },
+        })) { /* consume response */ }
+      }
+      expect(requests.map(request => request.output_config)).toEqual([
+        { sibling: 'keep' }, { sibling: 'keep' },
+        { sibling: 'keep', effort: 'high' }, { sibling: 'keep', effort: 'high' },
+      ])
+      expect(requests.every(request => request.other === true)).toBe(true)
+    })
+  }
+
   test('prompt overflow retries only once with a smaller MCP schema and keeps the original', async () => {
     process.env.ENABLE_TOOL_SEARCH = 'false'
     const reject = () => Response.json({

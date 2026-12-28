@@ -428,10 +428,19 @@ function should1hCacheTTL(querySource?: QuerySource): boolean {
 function configureEffortParams(
   effortValue: EffortValue | undefined,
   outputConfig: BetaOutputConfig,
-  _extraBodyParams: Record<string, unknown>,
+  extraBodyParams: Record<string, unknown>,
   betas: string[],
   model: string,
 ): void {
+  // A parent model's forced or extra-body effort can be invalid for a
+  // legacy subagent. Leave custom aliases and newer model versions alone.
+  if (/(?:^|[./:])claude-(?:3-(?:[57]-)?(?:haiku|sonnet|opus)|(?:haiku|sonnet)-4-5|sonnet-4(?=-20\d{6}|$))\b/i.test(model)) {
+    delete outputConfig.effort
+    // The merged copy is only spread when nonempty. Don't reintroduce the
+    // original when effort was its sole field.
+    delete extraBodyParams.output_config
+    return
+  }
   if (!modelSupportsEffort(model) || 'effort' in outputConfig) {
     return
   }
