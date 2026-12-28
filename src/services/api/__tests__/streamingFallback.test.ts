@@ -328,6 +328,30 @@ describe('independent stream recovery policy', () => {
   test('retain interrupted text for continuation', async () => {
     expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
   })
+  test.each(['api_error', 'overloaded_error'])(
+    'keeps completed text and reports a mid-stream %s without replay',
+    async type => {
+      const result = await runQuery({}, sse([...text, {
+        type: 'error', error: { type, message: 'Server unavailable' },
+      }]))
+      expect(result.requests).toHaveLength(1)
+      expect(result.fallbacks).toBe(0)
+      expect(result.incomplete).toEqual([])
+      expect(result.assistants).toHaveLength(2)
+      expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+      expect(result.assistants[1]).toMatchObject({
+        isApiErrorMessage: true, error: 'server_error',
+      })
+      expect(result.assistants[1]?.message.content[0]).toMatchObject({
+        text: expect.stringContaining('may be incomplete'),
+      })
+    },
+  )
+  test('still recovers when the server failed before the first complete block', async () => {
+    const result = await runQuery({}, sse([...text.slice(0, -1), streamError]))
+    expect(result.fallbacks).toBe(1)
+    expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
   test('recognize a duplicate stop for a completed text block', async () => {
     expect((await runQuery({}, sse([...text, stop]))).incomplete).toEqual(['malformed'])
   })

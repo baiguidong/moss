@@ -2494,6 +2494,23 @@ async function* queryModelAttempt(
         }
       }
 
+      // A fresh completion would replace the text already shown to the user.
+      const hasPartialText = newMessages.some(message =>
+        message.message.content.some(block => block.type === 'text' && block.text.trim()),
+      )
+      if (
+        hasPartialText && !signal.aborted &&
+        streamingError instanceof APIError &&
+        (streamingError.type === 'api_error' || streamingError.type === 'overloaded_error')
+      ) {
+        yield createAssistantAPIErrorMessage({
+          content: 'API Error: Server error mid-response. The response above may be incomplete.',
+          error: 'server_error',
+          errorDetails: streamingError.message,
+        })
+        return
+      }
+
       // Keep the recovery opt-out independent of streaming tool execution,
       // matching the original agent policy. Disabling recovery prevents replay
       // when a partial stream may already have started a tool (inc-4258).
