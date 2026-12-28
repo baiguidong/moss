@@ -1,0 +1,29 @@
+{
+  "id": "CC-229-40f0af04d9",
+  "rea": "ev_d0fac2429546fbf5666fdfbd43c2cb668fd96f1910a5bc883ca0b11a6786f4b2",
+  "cli": {
+    "message": [
+      "extended path length 332",
+      "loopback missing share"
+    ],
+    "readResults": [
+      "approval required",
+      "approval required",
+      "NORMAL383"
+    ],
+    "officialExit": 0,
+    "mossExit": 0
+  },
+  "cdp": {
+    "message": [
+      "extended path length 348",
+      "loopback missing share"
+    ],
+    "localReadResults": [
+      "LONG383",
+      "NORMAL383"
+    ],
+    "visibleReply": true,
+    "pageErrors": 0
+  }
+}
