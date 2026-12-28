@@ -1,0 +1,3505 @@
+{
+  "rea": {
+    "brokenOld260": {
+      "evidence_id": "ev_ac1062f0a57caa022dd40abb9545926f9170218cefbf045d80468545b341deed",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continuebad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueok",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continuetrunc",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": " behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "brokenUp260": {
+      "evidence_id": "ev_d1b3d0f92b8952b91a079f76869735f3c91b826e9dc6cc4931441bf61a0e4e3e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continuebad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueok",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continuetrunc",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": false,
+              "trunc": true,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": " behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS environment variable.",
+              "subtype": "success",
+              "turns": 4,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "chunksOld260": {
+      "evidence_id": "ev_b2443c362353012aa731a1666f6e27ddeb28c6aa6a66394b4e0697f25b32334d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continuebad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_during_execution",
+              "turns": 1,
+              "error": [
+                "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continuedelta",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "e response stream was malformed. The response above may be incomplete.",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "chunksUp260": {
+      "evidence_id": "ev_36bc1a27cfc7764a68577f6ee6f0c4bd7483e1bc931f944f1c6a31a7586499ee",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continuebad",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 5,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 6,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 7,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 8,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 9,
+              "bad": true,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_max_turns",
+              "turns": 10,
+              "error": [
+                "Reached maximum number of turns (9)"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continuedelta",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 4,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "e response stream was malformed. The response above may be incomplete.",
+              "subtype": "success",
+              "turns": 4,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "deferOld260": {
+      "evidence_id": "ev_47f7debf789c21df3207ad5ad57e9781d99ee9175f592e1f7db6c9a2e1d9c38e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "deny",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "defer",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "deferUp260": {
+      "evidence_id": "ev_19f4c0da3ab5db8ebd617e876f8e5c59759d96d8073f8a2eb3e6911907c6cf4a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "deny",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "key": "defer",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": false,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "openFinalNew260": {
+      "evidence_id": "ev_49638cd40fc7c264de1d8ca5dfbccc2c08b0d6850d4aa95ae8e6b5affbed5bd1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continueopen1",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 2,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen2",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen3",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen4",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "openNew260": {
+      "evidence_id": "ev_65694c8794d2d7d0358545c1f9e2908012f4de0d55db4af58aa309cf67348a8f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continueopen1",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen2",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen3",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen4",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "/system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "openOld260": {
+      "evidence_id": "ev_cef8f7958c39d8f0557dedd75fbcabb44f0f185e5d3f29ff209f29a0e91397b7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continueopen1",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ld not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_during_execution",
+              "turns": 1,
+              "error": [
+                "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen2",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ld not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_during_execution",
+              "turns": 1,
+              "error": [
+                "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen3",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ld not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_during_execution",
+              "turns": 1,
+              "error": [
+                "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen4",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": "he following context:\\n# currentDate\\nToday's date is 2026-12-28.\\n\\n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "n      IMPORTANT: this context may or may not be relevant to your tasks. You should not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "ld not respond to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"START221\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\"},{\"type\":\"text\",\"text\":\"No response requested.\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 1,
+              "signal": null,
+              "subtype": "error_during_execution",
+              "turns": 1,
+              "error": [
+                "[ede_diagnostic] result_type=user last_content_type=n/a stop_reason=tool_use"
+              ]
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "openUp260": {
+      "evidence_id": "ev_2a6c56323595ee70d69dd58558471e58143e78a139ab7782f0beca2af3b39f4f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "continueopen1",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": " command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "es on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "xt\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 2,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen2",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": " command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "es on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "l. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\"},{\"type\":\"text\",\"text\":\"RETRYOK260\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "RETRYOK260",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen3",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": " command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "es on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "continueopen4",
+          "events": [
+            {
+              "phase": 0,
+              "n": 1,
+              "tail": " command, or hook on tool calls. Use to make, change or debug a mod or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 1,
+              "tail": "or its hooks module.\\n- init: Initialize a new CLAUDE.md file with codebase documentation\\n- security-review: Complete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 2,
+              "tail": "es on the current branch\\n\\nToday's date is 2026-12-28.\"},{\"type\":\"text\",\"text\":\"SAVED260\"},{\"type\":\"text\",\"text\":\"BREAK260\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 1,
+              "n": 3,
+              "tail": "m-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260"
+              ]
+            },
+            {
+              "phase": 2,
+              "n": 1,
+              "tail": "failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"<system-reminder>\\nThe previous response failed to produce a valid tool call. Please retry the tool call now.\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"NEXT221\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "bad": false,
+              "trunc": false,
+              "has": [
+                "START221",
+                "SAVED260",
+                "BREAK260",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "SAVED260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 1,
+              "signal": null,
+              "done": "The model's tool call could not be parsed (retry also failed).",
+              "subtype": "success",
+              "turns": 3,
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "END260",
+              "subtype": "success",
+              "turns": 1,
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "260b": [
+      {
+        "key": "1",
+        "events": [
+          {
+            "step": 1,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": false
+          },
+          {
+            "step": 2,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "2",
+        "events": [
+          {
+            "step": 1,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": false
+          },
+          {
+            "step": 2,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": true
+          },
+          {
+            "step": 3,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "3",
+        "events": [
+          {
+            "step": 1,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": false
+          },
+          {
+            "step": 2,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": true
+          },
+          {
+            "step": 3,
+            "phase": 0,
+            "history": [
+              "START221"
+            ],
+            "retry": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
