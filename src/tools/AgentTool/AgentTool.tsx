@@ -49,6 +49,7 @@ import { BackgroundHint } from '../BashTool/UI.js';
 import { FILE_READ_TOOL_NAME } from '../FileReadTool/prompt.js';
 import { spawnTeammate } from '../shared/spawnMultiAgent.js';
 import { setAgentColor } from './agentColorManager.js';
+import { AgentExecutionError } from './agentExecutionStatus.js';
 import { agentToolResultSchema, emitTaskProgress, extractPartialResult, finalizeAgentTool, getLastToolUseName, runAsyncAgentLifecycle } from './agentToolUtils.js';
 import { GENERAL_PURPOSE_AGENT } from './built-in/generalPurposeAgent.js';
 import { AGENT_TOOL_NAME, LEGACY_AGENT_TOOL_NAME, ONE_SHOT_BUILTIN_AGENT_TYPES } from './constants.js';
@@ -1221,7 +1222,9 @@ export const AgentTool = buildTool({
           });
 
           // Store the error to handle after cleanup
-          syncAgentError = toError(error);
+          syncAgentError = error instanceof AgentExecutionError
+            ? error.withPartialResult(extractPartialResult(agentMessages))
+            : toError(error);
         } finally {
           // Clear the background hint UI
           if (toolUseContext.setToolJSX) {

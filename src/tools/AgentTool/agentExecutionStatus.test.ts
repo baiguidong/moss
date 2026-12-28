@@ -1,8 +1,37 @@
 import { describe, expect, test } from 'bun:test'
 import type { Message } from '../../types/message.js'
-import { getAgentExecutionFailure } from './agentExecutionStatus.js'
+import { AgentExecutionError, getAgentExecutionFailure } from './agentExecutionStatus.js'
 
 describe('agent execution status', () => {
+  test('returns interrupted work with the original failure code', () => {
+    for (const [code, message] of [
+      ['rate_limit', 'Limit reached'],
+      ['server_error', 'Server unavailable'],
+      ['unknown', 'API Error: 429 Retry later'],
+      ['api_error', 'API Error: 503 Unavailable'],
+    ] as const) {
+      const error = new AgentExecutionError({ code, message })
+      const result = error.withPartialResult('first finding')
+      expect(result).toBeInstanceOf(AgentExecutionError)
+      expect(result.code).toBe(code)
+      expect(result.message).toBe(message + '\n\nPartial agent output (incomplete):\nfirst finding')
+      expect(result.withPartialResult('first finding')).toBe(result)
+    }
+  })
+
+  test('leaves unrelated or empty failures unchanged and bounds long output', () => {
+    for (const code of ['invalid_request', 'unknown', 'authentication_failed', 'prompt_too_long']) {
+      const error = new AgentExecutionError({ code, message: 'API Error: 400 expected 500 tokens' })
+      expect(error.withPartialResult('partial')).toBe(error)
+    }
+    const error = new AgentExecutionError({ code: 'server_error', message: 'failed' })
+    expect(error.withPartialResult(undefined)).toBe(error)
+    expect(error.withPartialResult('  ')).toBe(error)
+    const long = error.withPartialResult('x'.repeat(9000))
+    expect(long.message).toEndWith('[truncated]')
+    expect(long.message.length).toBeLessThan(8100)
+  })
+
   test('classifies prompt-too-long API messages as failures', () => {
     const message = {
       type: 'assistant',

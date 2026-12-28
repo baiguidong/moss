@@ -44,4 +44,24 @@ export class AgentExecutionError extends Error {
     this.name = 'AgentExecutionError'
     this.code = failure.code
   }
+
+  withPartialResult(text: string | undefined): AgentExecutionError {
+    // Some gateways only expose the HTTP status in the formatted API error.
+    const interrupted =
+      this.code === 'rate_limit' ||
+      this.code === 'server_error' ||
+      ((this.code === 'unknown' || this.code === 'api_error') &&
+        /^API Error: (?:429|5\d\d)\b/.test(this.message))
+    const partial = text?.trim()
+    if (!interrupted || !partial || this.message.includes(partial)) return this
+
+    const limit = 8000
+    const excerpt = partial.length > limit
+      ? partial.slice(0, limit) + '\n[truncated]'
+      : partial
+    return new AgentExecutionError({
+      code: this.code,
+      message: `${this.message}\n\nPartial agent output (incomplete):\n${excerpt}`,
+    })
+  }
 }
