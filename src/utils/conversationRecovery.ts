@@ -46,6 +46,7 @@ import {
   removeExtraFields,
 } from './sessionStorage.js'
 import type { ContentReplacementRecord } from './toolResultStorage.js'
+import { validateUuid } from './uuid.js'
 
 function deltaStrings(value: unknown): string[] {
   return Array.isArray(value)
@@ -468,7 +469,6 @@ export async function loadConversationForResume(
       // Load the standard transcript into a full LogOption so the rest of
       // the resume pipeline sees the same metadata as the normal log path.
       log = await loadTranscriptFromFile(sourceJsonlFile)
-      sessionId = getSessionIdFromLog(log) as UUID
     } else if (source === undefined) {
       // --continue: load the most recent session.
       log = (await loadMessageLogs())[0] ?? null
@@ -493,7 +493,9 @@ export async function loadConversationForResume(
 
       // Determine sessionId first so we can pass it to copy functions
       if (!sessionId) {
-        sessionId = getSessionIdFromLog(log) as UUID
+        const recordedId = getSessionIdFromLog(log)
+        // Keep the fresh session when importing history with a malformed ID.
+        sessionId = sourceJsonlFile ? validateUuid(recordedId) ?? undefined : recordedId
       }
       // Pass the original session ID to ensure the plan slug is associated with
       // the session we're resuming, not the temporary session ID before resume

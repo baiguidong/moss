@@ -43,7 +43,7 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
       enableConfigs();
       const { loadConversationForResume, deserializeMessages, deserializeMessagesWithInterruptDetection } = await import('./src/utils/conversationRecovery.ts');
       const { cleanMessagesForLogging, getLastSessionLog, getTranscriptPathForSession } = await import('./src/utils/sessionStorage.ts');
-      const { mkdir, writeFile } = await import('node:fs/promises');
+      const { mkdir, readFile, writeFile } = await import('node:fs/promises');
       const { dirname } = await import('node:path');
       const id = crypto.randomUUID();
       const path = getTranscriptPathForSession(id);
@@ -95,6 +95,20 @@ test('explicit desktop transcript resumes without a source UUID or default-proje
         { type: 'user', message: { role: 'user', content: blocks } },
       ]).find(m => m.type === 'user')
       const result = await loadConversationForResume(undefined, process.env.TEST_TRANSCRIPT_PATH);
+      const sourceText = await readFile(process.env.TEST_TRANSCRIPT_PATH, 'utf8');
+      for (const id of ['invalid-session', 123]) {
+        const path = process.env.TEST_TRANSCRIPT_PATH + '.import.jsonl';
+        const data = sourceText.trim().split('\\n').map(line =>
+          JSON.stringify({ ...JSON.parse(line), sessionId: id })
+        ).join('\\n') + '\\n';
+        await writeFile(path, data);
+        const imported = await loadConversationForResume(undefined, path, () => {
+          throw Error('invalid transcript ID sent to scoped resume hooks');
+        });
+        if (imported?.sessionId !== undefined || !JSON.stringify(imported.messages).includes('Saved reply'))
+          throw Error('invalid ID must use the fresh session and keep its history');
+        if (await readFile(path, 'utf8') !== data) throw Error('imported file changed');
+      }
       if (!result.messages.some(m => m.attachment?.type === 'max_turns_reached'))
         throw Error('missing turn limit when reopening transcript')
       console.log(JSON.stringify({ attachments, deltas, original: blocks, recovered: recovered?.message.content, sessionId: result?.sessionId, fullPath: result?.fullPath,
