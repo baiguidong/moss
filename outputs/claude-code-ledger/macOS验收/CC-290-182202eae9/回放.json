@@ -1,0 +1,2997 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_4b6affa0f58e5580a55e490f5289bf1ccd39de979856e57bd54b8cc8b3ff2ffe",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                null,
+                12,
+                null,
+                null
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "interrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "interruptclosed",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                null,
+                12,
+                null,
+                null
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "server",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                182,
+                13,
+                138,
+                1200
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 13
+            }
+          ]
+        },
+        {
+          "key": "start",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                182,
+                13,
+                138,
+                1200
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 13
+            }
+          ]
+        },
+        {
+          "key": "cut",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                282,
+                14,
+                207,
+                1800
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 14
+            }
+          ]
+        },
+        {
+          "key": "late",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                400,
+                4,
+                276,
+                2400
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Connection lost mid-response. The response above may be incomplete.",
+              "stop": "stop_sequence",
+              "output": 4
+            }
+          ]
+        },
+        {
+          "key": "double",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_24aa00865483148a96cffff7c37886947209dc59674f87b1229b2fe09645b649",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "interrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "interruptclosed",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "server",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "start",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "cut",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Connection lost mid-response. The response above may be incomplete.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "late",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Connection lost mid-response. The response above may be incomplete.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "double",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_37b77679953abdbebf6d52aea2196055f94ec36ec61e982925fb2e51e1ab6869",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "interrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "interruptclosed",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "server",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                182,
+                13,
+                138,
+                1200
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 13
+            }
+          ]
+        },
+        {
+          "key": "start",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                182,
+                13,
+                138,
+                1200
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 13
+            }
+          ]
+        },
+        {
+          "key": "cut",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                400,
+                4,
+                276,
+                2400
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Connection lost mid-response. The response above may be incomplete.",
+              "stop": "stop_sequence",
+              "output": 4
+            }
+          ]
+        },
+        {
+          "key": "late",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                400,
+                4,
+                276,
+                2400
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Connection lost mid-response. The response above may be incomplete.",
+              "stop": "stop_sequence",
+              "output": 4
+            }
+          ]
+        },
+        {
+          "key": "double",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "thinking"
+              ]
+            ],
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "start",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": false
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "signed": false,
+        "stream": false
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": []
+  }
+}

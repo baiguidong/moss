@@ -1,0 +1,1414 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_83ba53121a7b7241e055a151793ff3470c5d74522fcba4f66b00ae1ab3ecd6d0",
+      "cases": [
+        {
+          "key": "brokengood",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "brokenjson",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, size unknown, request-id absent, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type text, body looks like JSON but does not parse, 37 bytes, request-id absent, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenhtml",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, size unknown, request-id absent, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenempty",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, size unknown, request-id absent, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenobject",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is JSON but not a Message, size unknown, request-id absent, intermediary headers transfer-encoding. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokeninterrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "result",
+              null,
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                null,
+                12,
+                null,
+                null
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_57185ec7e79c0b2b202159566beaa5ec3fefe0242f2c478429f3c857eea79dbb",
+      "cases": [
+        {
+          "key": "brokengood",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "brokenjson",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Unexpected end of JSON input",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenhtml",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Unexpected token '<', \"<html>GATE\"... is not valid JSON",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenempty",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Unexpected end of JSON input",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenobject",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokeninterrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_aff9c50460b0277b09d601cb54a3c3a451e904f247443135fffea04fa0b3d351",
+      "cases": [
+        {
+          "key": "brokengood",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                82,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "brokenjson",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenhtml",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenempty",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokenobject",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "brokeninterrupt",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "assistant",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "result",
+              "stop_sequence",
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "frames": [
+            [
+              "message_start",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              []
+            ],
+            [
+              "content_block_start",
+              null,
+              null,
+              null
+            ],
+            [
+              "content_block_delta",
+              null,
+              null,
+              null
+            ],
+            [
+              "assistant",
+              null,
+              [
+                100,
+                1,
+                69,
+                600
+              ],
+              [
+                "text"
+              ]
+            ],
+            [
+              "content_block_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "message_delta",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ],
+            [
+              "message_stop",
+              null,
+              null,
+              null
+            ],
+            [
+              "result",
+              "end_turn",
+              [
+                100,
+                12,
+                69,
+                600
+              ],
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "broken",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": false
+      },
+      {
+        "phase": 1,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": [],
+    "friendly": true
+  }
+}
