@@ -62,10 +62,13 @@ export function createPowerShellProvider(shellPath: string): ShellProvider {
       // is also true: `native-fail; cmdlet-ok` now returns the native
       // exit code (was 0 — old logic only looked at $? which the trailing
       // cmdlet set true). Both rarer than the git/npm/curl stderr case.
-      const cwdTracking = `\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath '${escapedCwdFilePath}' -Encoding utf8 -NoNewline\n; exit $_ec`
+      const isWindowsPowerShell = /(?:^|[/\\])powershell(?:\.exe)?$/i.test(shellPath)
+      // An immediate exit in 5.1 discards tables buffered by Out-Default.
+      const finish = isWindowsPowerShell ? '$Host.SetShouldExit($_ec)' : 'exit $_ec'
+      const cwdTracking = `\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath '${escapedCwdFilePath}' -Encoding utf8 -NoNewline\n; ${finish}`
       // Windows PowerShell 5.1 uses ASCII for native pipes and can prepend
       // the console input BOM to the first command of a piped script.
-      const pipeEncoding = /(?:^|[/\\])powershell(?:\.exe)?$/i.test(shellPath)
+      const pipeEncoding = isWindowsPowerShell
         ? '$OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n' +
           'try { [Console]::InputEncoding = $OutputEncoding } catch {}\n'
         : ''
