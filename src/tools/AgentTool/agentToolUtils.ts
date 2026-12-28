@@ -1,5 +1,5 @@
 import { z } from 'zod/v4'
-import { clearInvokedSkillsForAgent } from '../../bootstrap/state.js'
+import { clearInvokedSkillsForAgent, isSessionPersistenceDisabled } from '../../bootstrap/state.js'
 import {
   ALL_AGENT_DISALLOWED_TOOLS,
   ASYNC_AGENT_ALLOWED_TOOLS,
@@ -47,6 +47,7 @@ import {
 } from '../../utils/messages.js'
 import type { PermissionMode } from '../../utils/permissions/PermissionMode.js'
 import { permissionRuleValueFromString } from '../../utils/permissions/permissionRuleParser.js'
+import { cleanMessagesForLogging } from '../../utils/sessionStorage.js'
 import { emitTaskProgress as emitTaskProgressEvent } from '../../utils/task/sdkProgress.js'
 import { isInProcessTeammate } from '../../utils/teammateContext.js'
 import { getTokenCountFromUsage } from '../../utils/tokens.js'
@@ -453,8 +454,8 @@ export async function runAsyncAgentLifecycle({
   rootSetAppState = update => setRootState(previous => (
     isCurrentExecution(previous) ? update(previous) : previous
   ))
-  let settleExecution!: () => void
-  const executionSettled = new Promise<void>(resolve => { settleExecution = resolve })
+  let settleExecution!: (messages?: MessageType[]) => void
+  const executionSettled = new Promise<void | MessageType[]>(resolve => { settleExecution = resolve })
   rootSetAppState(previous => ({
     ...previous,
     tasks: { ...previous.tasks, [taskId]: { ...previous.tasks[taskId]!, executionSettled, notificationPending: true } },
@@ -475,8 +476,12 @@ export async function runAsyncAgentLifecycle({
     const resolveActivity = createActivityDescriptionResolver(
       toolUseContext.options.tools,
     )
-    const onCacheSafeParams = enableSummarization
+    const keepHistory = isSessionPersistenceDisabled()
+    let initialMessages: MessageType[] | undefined
+    const onCacheSafeParams = enableSummarization || keepHistory
       ? (params: CacheSafeParams) => {
+          if (keepHistory) initialMessages = params.forkContextMessages.slice()
+          if (!enableSummarization) return
           const { stop } = startAgentSummarization(
             taskId,
             asAgentId(taskId),
@@ -530,7 +535,9 @@ export async function runAsyncAgentLifecycle({
     } finally {
       // Resume waits for query/metadata cleanup, not optional worktree or
       // notification enrichment, which can be slow independently of execution.
-      settleExecution()
+      // Bind unsaved history to this execution, independent of UI retention.
+      const history = initialMessages?.concat(agentMessages)
+      settleExecution(history && cleanMessagesForLogging(history, history, { sidechain: true }))
     }
 
     stopSummarization?.()

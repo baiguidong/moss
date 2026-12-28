@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import '../../src/tools/AgentTool/AgentTool';
 import { runAsyncAgentLifecycle } from '../../src/tools/AgentTool/agentToolUtils';
 import { AbortError } from '../../src/utils/errors';
-import { createAssistantMessage } from '../../src/utils/messages';
+import { createAssistantMessage, createUserMessage } from '../../src/utils/messages';
+import { isSessionPersistenceDisabled, setSessionPersistenceDisabled } from '../../src/bootstrap/state';
 import { clearCommandQueue, getCommandQueue } from '../../src/utils/messageQueueManager';
 import { runWithSessionIdContext } from '../../src/utils/sessionIdContext';
 import { asSessionId } from '../../src/types/ids';
@@ -43,6 +44,30 @@ function fixture() {
       agentIdForCleanup: 'worker', enableSummarization: false, getWorktreeResult,
     })),
   };
+}
+
+for (const terminal of ['completed', 'abort']) {
+  test(`ephemeral worker keeps its prompt and progress after ${terminal}`, async () => {
+    const previous = isSessionPersistenceDisabled();
+    const prompt = createUserMessage({ content: 'Original task' });
+    const answer = createAssistantMessage({ content: 'First answer' });
+    try {
+      for (const disabled of [false, true]) {
+        setSessionPersistenceDisabled(disabled);
+        const f = fixture();
+        await f.start(async function* (capture: Function | undefined) {
+          capture?.({ forkContextMessages: [prompt] });
+          yield answer;
+          if (terminal === 'abort') throw new AbortError();
+        });
+        expect(f.task().status).toBe(terminal === 'abort' ? 'killed' : 'completed');
+        expect(await f.task().executionSettled).toEqual(disabled ? [prompt, answer] : undefined);
+        expect(f.task().messages).toBeUndefined();
+      }
+    } finally {
+      setSessionPersistenceDisabled(previous);
+    }
+  });
 }
 
 for (const terminal of ['abort', 'failure', 'completed']) {

@@ -1,5 +1,5 @@
 import { promises as fsp } from 'fs'
-import { getSdkAgentProgressSummariesEnabled } from '../../bootstrap/state.js'
+import { getSdkAgentProgressSummariesEnabled, isSessionPersistenceDisabled } from '../../bootstrap/state.js'
 import { getSystemPrompt } from '../../constants/prompts.js'
 import { isCoordinatorMode } from '../../coordinator/coordinatorMode.js'
 import type { CanUseToolFn } from '../../hooks/useCanUseTool.js'
@@ -75,12 +75,15 @@ export async function resumeAgentBackground({
   const permissionMode = appState.toolPermissionContext.mode
 
   const previousTask = appState.tasks[agentId]
-  if (isLocalAgentTask(previousTask)) await previousTask.executionSettled
+  const history = isLocalAgentTask(previousTask) ? await previousTask.executionSettled : undefined
+  const ephemeral = isSessionPersistenceDisabled()
   // Stop can finish before the transcript writer's debounce expires. Resume
   // must read the just-finished run, including its initial prompt and receipts.
-  await flushSessionStorage()
+  if (!ephemeral) await flushSessionStorage()
   const [transcript, savedMetadata] = await Promise.all([
-    getAgentTranscript(asAgentId(agentId)),
+    ephemeral
+      ? (history?.length ? { messages: history, contentReplacements: [] } : null)
+      : getAgentTranscript(asAgentId(agentId)),
     readAgentMetadata(asAgentId(agentId)),
   ])
   const meta = await waitForAgentWorktreeCleanup(savedMetadata?.worktreePath, toolUseContext.abortController.signal)

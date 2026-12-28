@@ -124,8 +124,8 @@ export type LocalAgentTaskState = TaskStateBase & {
   abortController?: AbortController;
   /** Identifies one execution when SendMessage reuses the same agent ID. */
   executionId?: string;
-  /** Runtime only: the query and transcript metadata have finished unwinding. */
-  executionSettled?: Promise<void>;
+  /** Resolves after query cleanup, carrying history only for unsaved sessions. */
+  executionSettled?: Promise<void | Message[]>;
   /** A terminal task can still be preparing its result notification. */
   notificationPending?: boolean;
   unregisterCleanup?: () => void;
