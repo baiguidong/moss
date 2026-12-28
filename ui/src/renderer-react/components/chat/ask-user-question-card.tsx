@@ -37,10 +37,11 @@ export function AskUserQuestionCard({ request, onSubmit, onDiscuss }: AskUserQue
     setBusy(true);
     setError("");
     try {
+      const annotations = buildAnnotations(questions, selections, freeTexts);
       if (discuss) {
-        await onDiscuss(request, buildQuestionDiscussionMessage(questions, answers));
+        await onDiscuss(request, buildQuestionDiscussionMessage(questions, answers, annotations));
       } else {
-        await onSubmit(request, answers, buildAnnotations(questions, selections, freeTexts));
+        await onSubmit(request, answers, annotations);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -82,7 +83,7 @@ export function AskUserQuestionCard({ request, onSubmit, onDiscuss }: AskUserQue
                         setSelections((prev) => ({ ...prev, [question.question]: question.multiSelect
                           ? selected ? (prev[question.question] || []).filter((label) => label !== option.label) : [...(prev[question.question] || []), option.label]
                           : [option.label] }));
-                        setFreeTexts((prev) => ({ ...prev, [question.question]: "" }));
+                        if (!question.multiSelect) setFreeTexts((prev) => ({ ...prev, [question.question]: "" }));
                         if (!question.multiSelect && activeIndex < questions.length - 1) setActiveIndex(activeIndex + 1);
                       }} />
                     <span className="min-w-0">
@@ -101,7 +102,7 @@ export function AskUserQuestionCard({ request, onSubmit, onDiscuss }: AskUserQue
                 onChange={(event) => {
                   const value = event.target.value;
                   setFreeTexts((prev) => ({ ...prev, [question.question]: value }));
-                  if (value.trim()) setSelections((prev) => ({ ...prev, [question.question]: [] }));
+                  if (!question.multiSelect && value.trim()) setSelections((prev) => ({ ...prev, [question.question]: [] }));
                 }} />
             </div>
             {preview && <div className="rounded-lg border border-border bg-muted/25 p-2"><MarkdownRenderer content={preview} variant="compact" /></div>}
@@ -122,6 +123,16 @@ export function AskUserQuestionCard({ request, onSubmit, onDiscuss }: AskUserQue
   );
 }
 
-export function buildQuestionDiscussionMessage(questions: ReturnType<typeof normalizeQuestions>, answers: Record<string, string>) {
-  return `用户希望先讨论这些问题，请继续对话，询问用户想澄清什么，不要把当前选择视为最终确认。\n${questions.map((question) => `- ${question.question}\n  ${answers[question.question] ? `尚未确认的回答：${answers[question.question]}` : '尚未回答'}`).join("\n")}`;
+export function buildQuestionDiscussionMessage(
+  questions: ReturnType<typeof normalizeQuestions>,
+  answers: Record<string, string>,
+  annotations?: AskUserQuestionAnnotations,
+) {
+  const lines = questions.map(({ question }) => {
+    const answer = answers[question];
+    const notes = annotations?.[question]?.notes;
+    const text = answer ? `尚未确认的回答：${answer}` : "尚未回答";
+    return `- ${question}\n  ${text}${notes ? `\n  补充：${notes}` : ""}`;
+  });
+  return `用户希望先讨论这些问题，请继续对话，询问用户想澄清什么，不要把当前选择视为最终确认。\n${lines.join("\n")}`;
 }

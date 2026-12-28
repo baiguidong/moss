@@ -49,3 +49,19 @@ test("discussion sends partial answers as unconfirmed context rather than approv
   expect(message).toContain('不要把当前选择视为最终确认');
   expect(message).toContain('尚未确认的回答：Markdown');
 });
+
+test("multi-select keeps custom text beside selections when submitting or discussing", () => {
+  const questions = normalizeQuestions(request).map((q) => ({ ...q, multiSelect: true }));
+  const key = questions[0].question;
+  const values = { [key]: "  先等我确认  " };
+  for (const labels of [["Markdown", "运行项目"], ["运行项目"], []]) {
+    const selected = { [key]: labels };
+    const answers = buildFinalAnswers(questions, selected, values);
+    const annotations = buildAnnotations(questions, selected, values);
+    expect(answers[key]).toBe(labels.length ? labels.join(", ") : "先等我确认");
+    expect(annotations?.[key]?.notes).toBe(labels.length ? "先等我确认" : undefined);
+    const message = buildQuestionDiscussionMessage(questions, answers, annotations);
+    expect(message).toContain(answers[key]);
+    expect(message.match(/先等我确认/g)).toHaveLength(1);
+  }
+});
