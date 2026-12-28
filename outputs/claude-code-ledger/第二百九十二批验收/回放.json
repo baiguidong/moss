@@ -1,0 +1,2501 @@
+{
+  "rea": {
+    "agentWatchOld292": {
+      "evidence_id": "ev_f278ece74b9cfa60883ef80e61b18b6112482519cbc1fa7b566f814116dc938e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "agents",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a9b47766c511f7bcc (use SendMessage with to: 'a9b47766c511f7bcc' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a9b47766c511f7bcc (use SendMessage with to: 'a9b47766c511f7bcc' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]",
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: aee248a70b0f91794 (use SendMessage with to: 'aee248a70b0f91794' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 9</usage>\"}]"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": true,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_5",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a9b47766c511f7bcc (use SendMessage with to: 'a9b47766c511f7bcc' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]",
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: aee248a70b0f91794 (use SendMessage with to: 'aee248a70b0f91794' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 9</usage>\"}]",
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a0f88dd19748eb438 (use SendMessage with to: 'a0f88dd19748eb438' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 8</usage>\"}]"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                },
+                {
+                  "status": "completed",
+                  "type": "check289"
+                },
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 4
+        }
+      ]
+    },
+    "agentWatchUp292": {
+      "evidence_id": "ev_39f382dbd6846d012217f9d4d8e36eb86d96e9de87d76ca10f39ebe87279e9af",
+      "exit": 0,
+      "results": [
+        {
+          "key": "agents",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab995c3bf16b0a034 (internal ID - do not mention to user. Use SendMessage with to: 'ab995c3bf16b0a034', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab995c3bf16b0a034 (internal ID - do not mention to user. Use SendMessage with to: 'ab995c3bf16b0a034', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple",
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a95a87c167bd3a48e (internal ID - do not mention to user. Use SendMessage with to: 'a95a87c167bd3a48e', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab995c3bf16b0a034 (internal ID - do not mention to user. Use SendMessage with to: 'ab995c3bf16b0a034', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple",
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a95a87c167bd3a48e (internal ID - do not mention to user. Use SendMessage with to: 'a95a87c167bd3a48e', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple",
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a63b23562afc66cc2 (internal ID - do not mention to user. Use SendMessage with to: 'a63b23562afc66cc2', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": true,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: ab995c3bf16b0a034 (internal ID - do not mention to user. Use SendMessage with to: 'ab995c3bf16b0a034', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple",
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a95a87c167bd3a48e (internal ID - do not mention to user. Use SendMessage with to: 'a95a87c167bd3a48e', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple",
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a63b23562afc66cc2 (internal ID - do not mention to user. Use SendMessage with to: 'a63b23562afc66cc2', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                },
+                {
+                  "type": "check289"
+                },
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 4
+        }
+      ]
+    },
+    "agentsOld292": {
+      "evidence_id": "ev_e48da3d8931f6301ea92f46dd64108ae4938a93fe4031b4bd6e7497a984d0237",
+      "exit": 0,
+      "results": [
+        {
+          "key": "agents",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 1991,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "tool_use",
+                "tool_result"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219"
+              ],
+              "unchangedPrefix": null,
+              "first": false,
+              "bot": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "FINISH219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "FINISH219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "agentsUp292": {
+      "evidence_id": "ev_6d8a667f52c803ee3db0e70107543aaaa640fd310374d8c16e81a5975fdd46cf",
+      "exit": 0,
+      "results": [
+        {
+          "key": "agents",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 11103,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "tool_use",
+                "tool_result"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": null
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": false,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "worker",
+              "length": 12438,
+              "history": [
+                "text",
+                "text",
+                "text",
+                "tool_use",
+                "tool_result",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219",
+                "FINISH219",
+                "FINISH219"
+              ],
+              "unchangedPrefix": false,
+              "first": true,
+              "bot": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "FINISH219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "FINISH219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "reloadFinal292": {
+      "evidence_id": "ev_920b6e1aed63835f49224a8f4311054b9eeb8b199021ff91119b6477fb8b5383",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "reloadNew292": {
+      "evidence_id": "ev_a2a6a4ef9136176495384be446c080734d851846ad9d19c61ec3f5bdf72287b8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "reloadOld292": {
+      "evidence_id": "ev_0ec4fee4ca6229a6d7717d60c49b1268514bb775d1ccb778dd9ca14cff9f5d86",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "reloadUp292": {
+      "evidence_id": "ev_29d4a9d22ef2499e78d10ef0d6c96a0ff96b304f2c8027c4b5355c182d4816d5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_2\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "worktreeFixed292": {
+      "evidence_id": "ev_3bcbd712de1233fa9691845678bacfa0675dba8539b392631dbc92d4bde51ee9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at <tmp>/cwd/.moss/worktrees/test292 on branch worktree-test292. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "worktreeUp292": {
+      "evidence_id": "ev_7d9cc8fdeb91fcbf8f1c723144263c4ea55eeeb7eadf029d54eed50310e553e6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "skill",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "command",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\""
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 5,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_2",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_3",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                },
+                {
+                  "id": "toolu219_4",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "BEG290FIRST292END290\"},{\"type\":\"tool_use\",\"id\":\"toolu219_3\",\"name\":\"Skill\"",
+                "BEG290SECOND292END290\",\"cache_control\":{\"type\":\"ephemeral\"}}]"
+              ],
+              "content": [
+                "\"Created worktree at “<tmp>/cwd/.claude/worktrees/test292” on branch “worktree-test292”. The session is now working in the worktree. Use ExitWorktree to leave mid-session, or exit the session to be prompted.\"",
+                "\"Launching skill: check289\"",
+                "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+                "\"Launching skill: check289\""
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "292a": [
+      {
+        "key": "skill",
+        "meta": [],
+        "visible": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\""
+            ]
+          }
+        ]
+      }
+    ],
+    "292oldcmd": [
+      {
+        "key": "command",
+        "meta": [],
+        "visible": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290",
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\"",
+              "\"Launching skill: check289\""
+            ]
+          }
+        ]
+      }
+    ],
+    "292c": [
+      {
+        "key": "skill",
+        "meta": [],
+        "visible": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290SECOND292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+              "\"Launching skill: check289\""
+            ]
+          }
+        ]
+      },
+      {
+        "key": "command",
+        "meta": [],
+        "visible": true,
+        "models": [],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 3,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"<tool_use_error>Unknown skill: check289</tool_use_error>\""
+            ]
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 4,
+            "role": "parent",
+            "expanded": [
+              "BEG290FIRST292END290",
+              "BEG290SECOND292END290"
+            ],
+            "receipts": [
+              "\"Launching skill: check289\"",
+              "\"<tool_use_error>Unknown skill: check289</tool_use_error>\"",
+              "\"Launching skill: check289\""
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
