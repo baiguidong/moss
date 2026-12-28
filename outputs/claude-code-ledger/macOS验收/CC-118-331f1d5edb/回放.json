@@ -1,0 +1,102 @@
+{
+  "recoUp": [
+    {
+      "key": "header403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "helper403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "none403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "header401",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "helper401",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "none401",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    }
+  ],
+  "recoOld": [
+    {
+      "key": "header403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "helper403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "none403",
+      "status": [
+        "needs-auth",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "header401",
+      "status": [
+        "failed",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "helper401",
+      "status": [
+        "failed",
+        "needs-auth"
+      ],
+      "second": []
+    },
+    {
+      "key": "none401",
+      "status": [
+        "failed",
+        "needs-auth"
+      ],
+      "second": []
+    }
+  ]
+}
