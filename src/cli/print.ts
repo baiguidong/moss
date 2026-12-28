@@ -145,6 +145,7 @@ import { buildSideQuestionFallbackParams } from 'src/utils/queryContext.js'
 import { runSideQuestion } from 'src/utils/sideQuestion.js'
 import {
   processSessionStartHooks,
+  runCliForkHooks,
   runCliResumeHooks,
   processSetupHooks,
   takeInitialUserMessage,
@@ -4231,11 +4232,7 @@ async function loadInitialMessages(
   },
 ): Promise<LoadInitialMessagesResult> {
   const persistSession = !isSessionPersistenceDisabled()
-  const runResumeHooks = (sessionId: UUID, fullPath?: string) => {
-    // A fork keeps the new session ID already selected by the CLI.
-    if (options.forkSession) return processSessionStartHooks('fork')
-    return runCliResumeHooks(sessionId, fullPath)
-  }
+  const runResumeHooks = options.forkSession ? runCliForkHooks : runCliResumeHooks
   // Handle continue in print mode
   if (options.continue) {
     try {

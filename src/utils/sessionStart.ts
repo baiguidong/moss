@@ -29,15 +29,22 @@ export function takeInitialUserMessage(): string | undefined {
   return v
 }
 
+export function runCliForkHooks() {
+  // --fork-session keeps the fresh session ID selected at CLI startup.
+  return processSessionStartHooks('fork')
+}
+
 export function runCliResumeHooks(
   sessionId: string,
   fullPath?: string,
-  options?: Pick<SessionStartHooksOptions, 'agentType' | 'model'>,
+  options?: Pick<SessionStartHooksOptions, 'agentType' | 'model'> & { fork?: boolean },
 ) {
   // The CLI switches the active session only after loading its history.
   return withPrintResumeSession(sessionId, fullPath ? dirname(fullPath) : null, async () => {
     try {
-      return await processSessionStartHooks('resume', { sessionId, ...options })
+      return await processSessionStartHooks(options?.fork ? 'fork' : 'resume', {
+        sessionId, agentType: options?.agentType, model: options?.model,
+      })
     } finally {
       invalidateSessionEnvCache()
     }

@@ -92,7 +92,7 @@ import { ensureModelStringsInitialized } from './utils/model/modelStrings.js';
 import { PERMISSION_MODES } from './utils/permissions/PermissionMode.js';
 import { initializeToolPermissionContext, initialPermissionModeFromCLI, parseToolListFromCLI } from './utils/permissions/permissionSetup.js';
 import { countFilesRoundedRg } from './utils/ripgrep.js';
-import { processSessionStartHooks, processSetupHooks, runCliResumeHooks } from './utils/sessionStart.js';
+import { processSessionStartHooks, processSetupHooks, runCliForkHooks, runCliResumeHooks } from './utils/sessionStart.js';
 import { cacheSessionTitle, getSessionIdFromLog, saveAgentSetting, saveMode, searchSessionsByCustomTitle, sessionIdExists } from './utils/sessionStorage.js';
 import { ensureMdmSettingsLoaded } from './utils/settings/mdm/settings.js';
 import { getInitialSettings, getSettingsWithErrors, MAX_SETTINGS_FILE_BYTES } from './utils/settings/settings.js';
@@ -1958,7 +1958,7 @@ async function run(): Promise<CommanderCommand> {
           clearSessionCaches
         } = await import('./commands/clear/caches.js');
         clearSessionCaches();
-        const result = await loadConversationForResume(undefined, undefined, options.forkSession ? undefined : runCliResumeHooks);
+        const result = await loadConversationForResume(undefined, undefined, options.forkSession ? runCliForkHooks : runCliResumeHooks);
         if (!result) {
           logEvent('tengu_continue', {
             success: false
@@ -2055,7 +2055,7 @@ async function run(): Promise<CommanderCommand> {
           const resumeStart = performance.now();
           // Use matchedLog if available (for cross-worktree resume by custom title)
           // Otherwise load the explicit transcript path or session UUID.
-          const result = await loadConversationForResume(matchedLog ?? sessionId, sourceJsonlFile, options.forkSession ? undefined : runCliResumeHooks);
+          const result = await loadConversationForResume(matchedLog ?? sessionId, sourceJsonlFile, options.forkSession ? runCliForkHooks : runCliResumeHooks);
           if (!result) {
             logEvent('tengu_session_resumed', {
               entrypoint: 'cli_flag' as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,

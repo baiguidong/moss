@@ -1452,6 +1452,7 @@ export function REPL({
 
       // Process session start hooks for resume
       const hookMessages = await runCliResumeHooks(sessionId, log.fullPath, {
+        fork: entrypoint === 'fork',
         agentType: mainThreadAgentDefinition?.agentType,
         model: mainLoopModel
       });
