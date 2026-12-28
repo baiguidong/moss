@@ -3,6 +3,7 @@ import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { truncateRecap } from './utils/intl.js'
 
 mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
 
@@ -178,6 +179,15 @@ test('a prompt queued during the last tool turn stays available for the next sub
   } finally {
     removeByFilter(cmd => cmd.uuid === uuid)
   }
+})
+
+test('recaps respect word boundaries and the 400 character limit', () => {
+  const prefix = 'word '.repeat(78)
+  expect(truncateRecap(prefix + 'BoundaryMarkerAfterLimit')).toBe(prefix.trimEnd() + '…')
+  expect(truncateRecap('文'.repeat(400))).toBe('文'.repeat(400))
+  expect(truncateRecap('x'.repeat(410))).toBe('x'.repeat(399) + '…')
+  expect(truncateRecap('a'.repeat(397) + ' 👩‍💻 more')).toBe('a'.repeat(397) + '…')
+  expect(Array.from(truncateRecap('完成'.repeat(210))).length).toBeLessThanOrEqual(400)
 })
 
 test('the next print turn sees messages appended after API error recovery', async () => {

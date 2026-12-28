@@ -83,6 +83,7 @@ import {
 import { buildSideQuestionFallbackParams, fetchSystemPromptParts } from './utils/queryContext.js'
 import { setCwd } from './utils/Shell.js'
 import { sanitizeMessagesAfterApiFailure } from './utils/sessionResumeSanitizer.js'
+import { truncateRecap } from './utils/intl.js'
 import { getSessionRuntimeContext } from './utils/sessionIdContext.js'
 import { acknowledgeTaskNotification, nextTaskNotification } from './utils/messageQueueManager.js'
 import {
@@ -285,8 +286,7 @@ export class QueryEngine {
     if (result.status === 'truncated') throw new Error('回顾达到模型输出上限，请降低推理强度后重试。')
     if (result.status === 'tool_unavailable') throw new Error('模型尝试调用工具，回顾仅支持文本回复。')
     if (!result.response?.trim()) throw new Error('模型没有返回回顾文本，请重试。')
-    const chars = Array.from(result.response.trim())
-    const text = chars.length > 400 ? chars.slice(0, 399).join('') + '…' : chars.join('')
+    const text = truncateRecap(result.response.trim())
     this.lastRecap = { key, text }
     return { text, turns }
   }

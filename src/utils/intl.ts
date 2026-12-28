@@ -50,6 +50,26 @@ export function getWordSegmenter(): Intl.Segmenter {
   return wordSegmenter
 }
 
+/** Keep the recap within 400 Unicode code points, including the ellipsis. */
+export function truncateRecap(text: string): string {
+  const chars = Array.from(text)
+  if (chars.length <= 400) return text
+  const limit = chars.slice(0, 399).join('').length
+  let end = 0
+  for (const { index, segment } of getWordSegmenter().segment(text)) {
+    if (index + segment.length > limit) break
+    end = index + segment.length
+  }
+  if (!/\s/u.test(text.slice(0, limit))) {
+    // With no spaces, fill the available length using complete graphemes.
+    for (const { index, segment } of getGraphemeSegmenter().segment(text)) {
+      if (index + segment.length > limit) break
+      end = index + segment.length
+    }
+  }
+  return text.slice(0, end).trimEnd() + '…'
+}
+
 // RelativeTimeFormat cache (keyed by style:numeric)
 const rtfCache = new Map<string, Intl.RelativeTimeFormat>()
 
