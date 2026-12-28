@@ -10,6 +10,8 @@ import { TaskOutput } from './task/TaskOutput.js'
 import { getCwd } from './cwd.js'
 import { randomUUID } from 'crypto'
 import { hookWakeState } from '../query/hookWake.js'
+import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
+import { MONITOR_TOOL_NAME } from '../tools/MonitorTool/constants.js'
 import { formatShellPrefixCommand } from './bash/shellPrefix.js'
 import {
   getHookEnvFilePath,
@@ -1584,6 +1586,7 @@ export async function getMatchingHooks(
   hookEvent: HookEvent,
   hookInput: HookInput,
   tools?: Tools,
+  excludeTool?: string,
 ): Promise<MatchedHook[]> {
   try {
     const hookMatchers = getHooksConfig(appState, sessionId, hookEvent)
@@ -1658,8 +1661,9 @@ export async function getMatchingHooks(
     // Extract hooks with their plugin context (if any)
     const filteredMatchers = matchQuery
       ? hookMatchers.filter(
-          matcher =>
-            !matcher.matcher || matchesPattern(matchQuery, matcher.matcher),
+          ({ matcher }) =>
+            (!matcher || matchesPattern(matchQuery, matcher)) &&
+            (!excludeTool || (!!matcher && !matchesPattern(excludeTool, matcher))),
         )
       : hookMatchers
 
@@ -1976,6 +1980,26 @@ async function* executeHooks({
     hookInput,
     toolUseContext?.options?.tools,
   )
+  // A Monitor command is also subject to Bash guards. Hooks already matching
+  // Monitor run only once, with their ordinary Monitor input and authority.
+  let shellInput: PreToolUseHookInput | undefined
+  let shellGuards: Set<MatchedHook['hook']> | undefined
+  if (hookInput.hook_event_name === 'PreToolUse' &&
+      hookInput.tool_name === MONITOR_TOOL_NAME) {
+    const input = hookInput.tool_input as Record<string, unknown>
+    if (typeof input?.command === 'string') {
+      shellInput = {
+        ...hookInput,
+        tool_name: BASH_TOOL_NAME,
+        tool_input: { command: input.command, description: input.description },
+      }
+      const guards = await getMatchingHooks(
+        appState, sessionId, hookEvent, shellInput, toolUseContext?.options?.tools, MONITOR_TOOL_NAME,
+      )
+      shellGuards = new Set(guards.map(m => m.hook))
+      matchingHooks.push(...guards)
+    }
+  }
   if (matchingHooks.length === 0) {
     return
   }
@@ -2009,7 +2033,7 @@ async function* executeHooks({
       : undefined
     for (const [i, { hook }] of matchingHooks.entries()) {
       if (hook.type === 'callback') {
-        await hook.callback(hookInput, toolUseID, signal, i, context)
+        await hook.callback(shellGuards?.has(hook) ? shellInput! : hookInput, toolUseID, signal, i, context)
       }
     }
     const totalDurationMs = Date.now() - batchStartTime
@@ -2075,17 +2099,21 @@ async function* executeHooks({
     | { ok: true; value: string }
     | { ok: false; error: unknown }
     | undefined
-  function getJsonInput() {
-    if (jsonInputResult !== undefined) {
+  function getJsonInput(input: HookInput) {
+    if (input === hookInput && jsonInputResult !== undefined) {
       return jsonInputResult
     }
     try {
-      return (jsonInputResult = { ok: true, value: jsonStringify(hookInput) })
+      const result = { ok: true, value: jsonStringify(input) } as const
+      if (input === hookInput) jsonInputResult = result
+      return result
     } catch (error) {
       logError(
         Error(`Failed to stringify hook ${hookName} input`, { cause: error }),
       )
-      return (jsonInputResult = { ok: false, error })
+      const result = { ok: false, error } as const
+      if (input === hookInput) jsonInputResult = result
+      return result
     }
   }
 
@@ -2095,6 +2123,7 @@ async function* executeHooks({
     { hook, skillRoot },
     hookIndex,
   ): AsyncGenerator<HookResult> {
+    const input = shellGuards?.has(hook) ? shellInput! : hookInput
     if (hook.type === 'callback') {
       const callbackTimeoutMs = hook.timeout ? hook.timeout * 1000 : timeoutMs
       const { signal: abortSignal, cleanup } = createCombinedAbortSignal(
@@ -2106,7 +2135,7 @@ async function* executeHooks({
           toolUseID,
           hook,
           hookEvent,
-          hookInput,
+          hookInput: input,
           signal: abortSignal,
           hookIndex,
           toolUseContext,
@@ -2156,7 +2185,7 @@ async function* executeHooks({
     const hookCommand = getHookDisplayText(hook)
 
     try {
-      const jsonInputRes = getJsonInput()
+      const jsonInputRes = getJsonInput(input)
       if (!jsonInputRes.ok) {
         yield {
           message: createAttachmentMessage({
@@ -2732,6 +2761,14 @@ async function* executeHooks({
 
   // Run all hooks in parallel and wait for all to complete
   for await (const result of all(hookPromises)) {
+    const shellGuard = shellGuards?.has(result.hook)
+    if (shellGuard) {
+      // Bash guards may block or ask, never authorize or rewrite a Monitor.
+      delete result.updatedInput
+      if (result.permissionBehavior !== 'deny' && result.permissionBehavior !== 'ask') {
+        delete result.permissionBehavior
+      }
+    }
     if (shouldBlockHookFailure(result.hook, result.outcome, signal)) {
       const command = getHookDisplayText(result.hook)
       const timedOut = result.outcome === 'cancelled'
@@ -2881,7 +2918,8 @@ async function* executeHooks({
     // Don't let a later allow replace a blocking command's denial or its reason.
     const alreadyBlocked = hookEvent === 'PreToolUse' &&
       permissionBehavior === 'deny' && result.permissionBehavior !== 'deny'
-    if (permissionBehavior !== undefined && !alreadyBlocked) {
+    // A silent guard must not re-emit a previous decision without its input.
+    if (permissionBehavior !== undefined && !alreadyBlocked && (!shellGuard || result.permissionBehavior)) {
       const updatedInput =
         result.updatedInput &&
         (result.permissionBehavior === 'allow' ||

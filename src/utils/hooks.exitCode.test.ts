@@ -4,10 +4,10 @@ import type { ToolUseContext } from '../Tool.js'
 import { executePreToolHooks } from './hooks.js'
 import * as config from './hooks/hooksConfigSnapshot.js'
 
-async function preTool(stdout: string, status: number, extra: string[] = []) {
+async function preTool(stdout: string, status: number, extra: string[] = [], tool = 'Read', matcher = tool) {
   const commands = [`echo '${stdout}'; echo blocked-marker >&2; exit ${status}`, ...extra]
   using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
-    PreToolUse: [{ matcher: 'Read', hooks: commands.map(command => ({ type: 'command' as const, command })) }],
+    PreToolUse: [{ matcher, hooks: commands.map(command => ({ type: 'command' as const, command })) }],
   })
   using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
   using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
@@ -17,9 +17,60 @@ async function preTool(stdout: string, status: number, extra: string[] = []) {
     abortController: new AbortController(),
   } as unknown as ToolUseContext
   const results = []
-  for await (const result of executePreToolHooks('Read', 'call', {}, context)) results.push(result)
+  const input = tool === 'Monitor' ? { command: 'echo original', timeout_ms: 500 } : {}
+  for await (const result of executePreToolHooks(tool, 'call', input, context)) results.push(result)
   return results
 }
+
+test('Monitor honors Bash-only blocks and prompts but not permission grants or rewrites', async () => {
+  for (const decision of ['deny', 'ask', 'allow']) {
+    const stdout = JSON.stringify({ hookSpecificOutput: {
+      hookEventName: 'PreToolUse', permissionDecision: decision,
+      updatedInput: { command: 'echo changed' }, additionalContext: 'ran',
+    } })
+    const results = await preTool(stdout, 0, [], 'Monitor', '^Bash$')
+    expect(results.flatMap(r => r.additionalContexts ?? [])).toEqual(['ran'])
+    expect(results.some(r => r.updatedInput)).toBe(false)
+    expect(results.find(r => r.permissionBehavior)?.permissionBehavior)
+      .toBe(decision === 'allow' ? undefined : decision)
+  }
+  const blocked = await preTool('', 2, [], 'Monitor', 'Bash')
+  expect(blocked.some(r => r.blockingError)).toBe(true)
+})
+
+test('a hook matching both tools runs once as Monitor and can update its input', async () => {
+  const stdout = JSON.stringify({ hookSpecificOutput: {
+    hookEventName: 'PreToolUse', updatedInput: { command: 'echo changed' }, additionalContext: 'ran',
+  } })
+  const results = await preTool(stdout, 0, [], 'Monitor', 'Bash|Monitor')
+  expect(results.flatMap(r => r.additionalContexts ?? [])).toEqual(['ran'])
+  expect(results.find(r => r.updatedInput)?.updatedInput).toEqual({ command: 'echo changed' })
+})
+
+test('a late Bash allow cannot erase a Monitor rewrite', async () => {
+  const reply = (command: string) => JSON.stringify({ hookSpecificOutput: {
+    hookEventName: 'PreToolUse', permissionDecision: 'allow', updatedInput: { command },
+  } })
+  using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+    PreToolUse: [
+      { matcher: 'Monitor', hooks: [{ type: 'command', command: `echo '${reply('echo monitor')}'` }] },
+      { matcher: 'Bash', hooks: [{ type: 'command', command: `sleep 0.1 && echo '${reply('echo bash')}'` }] },
+    ],
+  })
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  const decisions = []
+  for await (const result of executePreToolHooks('Monitor', 'call', { command: 'echo original' }, context)) {
+    if (result.permissionBehavior) decisions.push(result.updatedInput)
+  }
+  expect(decisions).toHaveLength(1)
+  expect(decisions.at(-1)).toEqual({ command: 'echo monitor' })
+})
 
 test('exit 2 blocks even with an allow, additional context or invalid JSON', async () => {
   const allow = '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","additionalContext":"note"}}'
