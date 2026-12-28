@@ -22,6 +22,8 @@ import { getSessionIdContext } from '../sessionIdContext.js'
 const O_NOFOLLOW = fsConstants.O_NOFOLLOW ?? 0
 
 const DEFAULT_MAX_READ_BYTES = 8 * 1024 * 1024 // 8MB
+const MAX_FAILED_QUEUE_CHARS = 16 * 1024 * 1024
+const OUTPUT_OMITTED = '\n[output omitted: it could not be written to disk]\n'
 
 /**
  * Disk cap for task output files. In file mode (bash), a watchdog polls
@@ -112,6 +114,7 @@ export class DiskTaskOutput {
   #path: string
   #fileHandle: FileHandle | null = null
   #queue: string[] = []
+  #queuedChars = 0
   #bytesWritten = 0
   #capped = false
   #flushPromise: Promise<void> | null = null
@@ -130,12 +133,10 @@ export class DiskTaskOutput {
     this.#bytesWritten += content.length
     if (this.#bytesWritten > MAX_TASK_OUTPUT_BYTES) {
       this.#capped = true
-      this.#queue.push(
-        `\n[output truncated: exceeded ${MAX_TASK_OUTPUT_BYTES_DISPLAY} disk cap]\n`,
-      )
-    } else {
-      this.#queue.push(content)
+      content = `\n[output truncated: exceeded ${MAX_TASK_OUTPUT_BYTES_DISPLAY} disk cap]\n`
     }
+    this.#queue.push(content)
+    this.#queuedChars += content.length
     if (!this.#flushPromise) {
       this.#flushPromise = new Promise<void>(resolve => {
         this.#flushResolve = resolve
@@ -150,6 +151,7 @@ export class DiskTaskOutput {
 
   cancel(): void {
     this.#queue.length = 0
+    this.#queuedChars = 0
   }
 
   async #drainAllChunks(): Promise<void> {
@@ -203,6 +205,7 @@ export class DiskTaskOutput {
   #queueToBuffers(): Buffer {
     // Use .splice to in-place mutate the array, informing the GC it can free it.
     const queue = this.#queue.splice(0, this.#queue.length)
+    this.#queuedChars = 0
 
     let totalLength = 0
     for (const str of queue) {
@@ -233,6 +236,12 @@ export class DiskTaskOutput {
           await this.#drainAllChunks()
         } catch (e2) {
           logError(e2)
+          // A failed open leaves the entire queue intact for the next append.
+          // Bound that backlog without dropping bursts on a writable disk.
+          if (this.#queuedChars > MAX_FAILED_QUEUE_CHARS) {
+            this.#queue = [OUTPUT_OMITTED]
+            this.#queuedChars = OUTPUT_OMITTED.length
+          }
         }
       }
     } finally {
