@@ -1,0 +1,796 @@
+{
+  "rea": {
+    "colorOld329": {
+      "evidence_id": "ev_78d7c35b64c12ab5459fd055f92600a701da922e3d4b94563d7d1509f468f882",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "effort START221 Herding esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "RT221 Zesting esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": " Gallivanting esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false
+        }
+      ]
+    },
+    "colorUp329": {
+      "evidence_id": "ev_fef644253eb6417cd75f07e40ba72a7010f550d4f570bbe2a1e6d3310db08fdf",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ed for 0s done 3:37 PM? for shortcuts for agents ~~ /diff Toggle the diff panel showing uncommitted changes /verify Try your change and report if it works /code-review Review the current diff or a PR for bugs/diff /diff Ideating Tip: Startsmall,askClaude for a plan, and check is eds high /effort esc to interrupt for agents /diff to close /w_/g9w8c0r5307c9vwn43kwc7hh000gn/T/p205-6v7l7b/cwd update Claude Code, or see https://code.claude.com/docs/en/model-config START221 DONE221 Brewed for 0s done 3:37 PM /diff No changes this session high /effort Diffpanelshown ? for shortcuts for agents [<u[<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ooked for 0s done 3:37 PM? for shortcuts for agents /diff Toggle the diff panel showing uncommitted changes /verify Try your change and report if it works /code-review Review the current diff or a PR for bugs/diff /diff Sketching Tip: Startsmall,askClaude for a plan, and check is eds high /effort esc to interrupt for agents /diff to close /w_/g9w8c0r5307c9vwn43kwc7hh000gn/T/p205-enJAU/cwd update Claude Code, or see https://code.claude.com/docs/en/model-config START221 DONE221 Cooked for 0s done 3:37 PM /diff No changes this session high /effort Diffpanelshown ? for shortcuts for agents [<u[<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "Worked for 0s done 3:37 PM? for shortcuts for agents /diff Toggle the diff panel showing uncommitted changes /verify Try your change and report if it works /code-review Review the current diff or a PR for bugs/diff /diff Forging Tip: Startsmall,askClaude for a plan, and check is eds high /effort esc to interrupt for agents /diff to close /w_/g9w8c0r5307c9vwn43kwc7hh000gn/T/p205-5xgUC3/cwd update Claude Code, or see https://code.claude.com/docs/en/model-config START221 DONE221 Worked for 0s done 3:37 PM /diff Diffpanelshown No changes this session high /effort ? for shortcuts for agents [<u[<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false
+        }
+      ]
+    },
+    "detailNew329": {
+      "evidence_id": "ev_b029813ef721e52a6b5d7ad2cfa16992a9fc6761cc2f32a745402869791e7604",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "fort START221 Billowing esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat",
+            "--no-optional-locks diff --no-color HEAD",
+            "--no-optional-locks diff --no-color HEAD --numstat"
+          ]
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "fort START221 Imagining esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat",
+            "--no-optional-locks diff --no-color HEAD",
+            "--no-optional-locks diff --no-color HEAD --numstat"
+          ]
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "fort START221 Tempering esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "config color.diff always",
+            "--no-optional-locks diff --no-color HEAD --shortstat",
+            "--no-optional-locks diff --no-color HEAD",
+            "--no-optional-locks diff --no-color HEAD --numstat"
+          ]
+        }
+      ]
+    },
+    "detailOld329": {
+      "evidence_id": "ev_46b1139ce92f410a3b7f7a7de821a74eaede98804864734aae5216239a4373ce",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ort START221 Fermenting esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "RT221 Beaming esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "221 Tinkering esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "config color.diff always",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        }
+      ]
+    },
+    "detailUp329": {
+      "evidence_id": "ev_82dc0494bac60a7ac5288124ccf5c29b0ade1785806fa12252cd41a55802c830",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "gents DONE221 Cooked for 0s done 3:39 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Crunching Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed +1 -1 example.txt+1-1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt [ ask ] 1 -HELLO rules/one.txt 1 +CHANGED329 / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "se diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --no-renames --src-prefix=a/ --dst-prefix=b/ --raw -z -p HEAD -- example.txt"
+          ]
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ents DONE221 Sauted for 0s done 3:39 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Scampering Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed +1 -1 example.txt+1-1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt [ ask ] 1 -HELLO rules/one.txt 1 +CHANGED329 / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "se diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --no-renames --src-prefix=a/ --dst-prefix=b/ --raw -z -p HEAD -- example.txt"
+          ]
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "nts DONE221 Cogitated for 0s done 3:39 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Churning Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed +1 -1 example.txt+1-1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt [ ask ] 1 -HELLO rules/one.txt 1 +CHANGED329 / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "config color.diff always",
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "se diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --no-renames --src-prefix=a/ --dst-prefix=b/ --raw -z -p HEAD -- example.txt"
+          ]
+        }
+      ]
+    },
+    "narrowOld329": {
+      "evidence_id": "ev_08d7ca8309f2996c5cd9257b32cea41728482586310e701601ba5c6b9084a50a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "rt START221 Channelling esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "log -n 1000 --pretty=format: --name-only --diff-filter=M",
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "T221 Doodling esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "log -n 1000 --pretty=format: --name-only --diff-filter=M",
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "221 Finagling esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt Large file modified /selectEnterviewEscclose example.txt Large file-diff exceds1 MB imit backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "config color.diff always",
+            "log -n 1000 --pretty=format: --name-only --diff-filter=M",
+            "--no-optional-locks diff HEAD --shortstat",
+            "--no-optional-locks diff HEAD",
+            "--no-optional-locks diff HEAD --numstat"
+          ]
+        }
+      ]
+    },
+    "narrowUp329": {
+      "evidence_id": "ev_973c084211d1b41d9852e5017ae876fef1699bb4d80b67262a12addad70318b2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "interrupt for agents DONE221 Cooked for 0s done 3:38 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Working Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed 1 not shown Read permissions couldn't be checked / to select enter to view esc to close manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never --no-optional-locks log --no-color --oneline --encoding=none -n 5",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= config --get user.email",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --recurse-submodules",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false log -n 1000 --pretty=format: --encoding=none --name-only -z --diff-filter=M",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.hooksPath=/dev/null -c core.fsmonitor= config --includes -z --show-scope --list",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.ignorecase=false rev-parse --is-inside-work-tree --show-cdup --absolute-git-dir",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --others --exclude-standard",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --no-optional-locks rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks status --porcelain -z --untracked-files=all --no-renames --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks -c diff.relative=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks ls-files -z --others --exclude-standard --full-name"
+          ]
+        },
+        {
+          "key": "ui",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "nterrupt for agents DONE221 Worked for 0s done 3:38 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Orbiting Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed 1 not shown Read permissions couldn't be checked / to select enter to view esc to close manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never --no-optional-locks log --no-color --oneline --encoding=none -n 5",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= config --get user.email",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --recurse-submodules",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.hooksPath=/dev/null -c core.fsmonitor= config --includes -z --show-scope --list",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.ignorecase=false rev-parse --is-inside-work-tree --show-cdup --absolute-git-dir",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false log -n 1000 --pretty=format: --encoding=none --name-only -z --diff-filter=M",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --others --exclude-standard",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --no-optional-locks rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks status --porcelain -z --untracked-files=all --no-renames --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks -c diff.relative=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks ls-files -z --others --exclude-standard --full-name"
+          ]
+        },
+        {
+          "key": "diff",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "pt for agents DONE221 Sauted for 0s done 3:38 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Philosophizing Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed 1 not shown Read permissions couldn't be checked / to select enter to view esc to close manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --permission-mode default --allowedTools Bash --model route-299 --tools Bash --resume <id> ",
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "config color.diff always",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote get-url origin",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= config --get user.email",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never --no-optional-locks log --no-color --oneline --encoding=none -n 5",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --recurse-submodules",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= remote",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.ignorecase=false rev-parse --is-inside-work-tree --show-cdup --absolute-git-dir",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c core.hooksPath=/dev/null -c core.fsmonitor= config --includes -z --show-scope --list",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false log -n 1000 --pretty=format: --encoding=none --name-only -z --diff-filter=M",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.quotepath=false ls-files --others --exclude-standard",
+            "-c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false -c core.hooksPath=/dev/null -c core.fsmonitor= -c safe.bareRepository=explicit -c protocol.file.allow=never -c color.status=false --no-optional-locks status --short --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --no-optional-locks rev-parse --path-format=absolute --show-toplevel --git-dir --git-common-dir",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks status --porcelain -z --untracked-files=all --no-renames --ignore-submodules=dirty",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks -c diff.relative=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never -c core.alternateRefsCommand=f() { git --git-dir=\"$1\" for-each-ref --format='%(objectname)'; }; f -c submodule.recurse=false -c log.showSignature=false -c format.pretty=medium -c mailmap.blob= -c gc.auto=0 -c maintenance.auto=false -c diff.autoRefreshIndex=false -c hook.applypatch-msg.enabled=false -c hook.pre-applypatch.enabled=false -c hook.post-applypatch.enabled=false -c hook.pre-commit.enabled=false -c hook.pre-merge-commit.enabled=false -c hook.prepare-commit-msg.enabled=false -c hook.commit-msg.enabled=false -c hook.post-commit.enabled=false -c hook.pre-rebase.enabled=false -c hook.post-checkout.enabled=false -c hook.post-merge.enabled=false -c hook.pre-push.enabled=false -c hook.pre-receive.enabled=false -c hook.update.enabled=false -c hook.proc-receive.enabled=false -c hook.post-receive.enabled=false -c hook.post-update.enabled=false -c hook.reference-transaction.enabled=false -c hook.push-to-checkout.enabled=false -c hook.pre-auto-gc.enabled=false -c hook.post-rewrite.enabled=false -c hook.sendemail-validate.enabled=false -c hook.fsmonitor-watchman.enabled=false -c hook.p4-changelist.enabled=false -c hook.p4-prepare-changelist.enabled=false -c hook.p4-post-changelist.enabled=false -c hook.p4-pre-submit.enabled=false -c hook.post-index-change.enabled=false --git-dir=<tmp>/cwd/.git --work-tree=<tmp>/cwd --no-optional-locks ls-files -z --others --exclude-standard --full-name"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

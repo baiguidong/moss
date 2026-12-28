@@ -1,0 +1,574 @@
+{
+  "rea": {
+    "initialNew331": {
+      "evidence_id": "ev_72eee01eb303ac2d7f00f220dbee4826217edbac9bbe61cd6089e2bd25955170",
+      "exit": 0,
+      "results": [
+        {
+          "key": "intent",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "th>work? ?forshortcuts高强度/effort START221 Pondering esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 example.txt +1 /selectEnterviewEscclose example.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --shortstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --",
+            "--no-optional-locks diff --no-color HEAD --numstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --numstat --"
+          ]
+        },
+        {
+          "key": "staged",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "at... ?forshortcuts高强度/effort START221 Synthesizing esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 example.txt +1 /selectEnterviewEscclose example.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --shortstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --",
+            "--no-optional-locks diff --no-color HEAD --numstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --numstat --"
+          ]
+        },
+        {
+          "key": "partial",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "at... ?forshortcuts高强度/effort START221 Sock-hopping esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 example.txt +1 /selectEnterviewEscclose example.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --shortstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --",
+            "--no-optional-locks diff --no-color HEAD --numstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --numstat --"
+          ]
+        },
+        {
+          "key": "untracked",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "errupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed example.txt untracked /selectEnterviewEscclose example.txt (untracked) Newfi notye stagd. Run`gitaddexample.txt`toseelinecounts. backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --shortstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --",
+            "--no-optional-locks diff --no-color HEAD --numstat --",
+            "--no-optional-locks diff --no-color 4b825dc642cb6eb9a060e54bf8d69288fbee4904 --numstat --"
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "effort START221 Gusting esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        }
+      ]
+    },
+    "initialOld331": {
+      "evidence_id": "ev_3892875ab320d62bfdecc5f6364e702e16921c9bafef4bb506a0503d247c07e0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "intent",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "var/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/p205-SX8KR SSSn/cwd 试试howdoIloganerror? ?forshortcuts高强度/effort START221 Incubating esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose Wrktree is clean [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": false,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        },
+        {
+          "key": "staged",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "ar/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/p205-bWAMN SSSo/cwd 试试fixtypecheckerrors ?forshortcuts高强度/effort START221 Fermenting esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose Wrktree is clean [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": false,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        },
+        {
+          "key": "partial",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "e<tmp> SSS4/cwd 试试fixlinterrors ?forshortcuts高强度/effort START221 Whirlpooling esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose Wrktree is clean [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": false,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        },
+        {
+          "key": "untracked",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "lders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/p205-8uDxu SSSh/cwd 试试writeatestfor<filepath> ?forshortcuts高强度/effort START221 Schlepping esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose Wrktree is clean [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": false,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "ort START221 Meandering esctointerrupt高强度/effort DONE221 ? for shortcuts /diff /diff View uncommitted changes and per-turn diffs /diff Uncommitted changes (git diff HEAD) Loadingdiff /selectEnterviewEscclose 1 file changed +1 -1 example.txt +1-1 /selectEnterviewEscclose example.txt 1 -HELLO rules/one.txt 1 +CHANGED329 backEscclose [<u Resume this session with: claude --resume <id> Total cost: $0.0006 (costs may be inaccurate due to usage of unknown models) Total duration (API): 0s Total duration (wall): 5s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 100 input, 12 output, 0 cache read, 0 cache write ($0.0002) route-299: 100 input, 12 output, 0 cache read, 0 cache write ($0.0005) ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "--no-optional-locks diff --no-color HEAD --shortstat --",
+            "--no-optional-locks diff --no-color HEAD --",
+            "--no-optional-locks diff --no-color HEAD --numstat --"
+          ]
+        }
+      ]
+    },
+    "initialUp331": {
+      "evidence_id": "ev_5d85697223d28d4eae6d2a6ef857bdab4a2ed2402caf04e78cbc5b23061a211f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "intent",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "agents esc to interrupt for agents DONE221 Worked for 0s done 3:42 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Topsy-turvying Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Stagedandnewfiles (no commits yet)1 file changed +1 example.txt+1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt No diff content / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "listed": true,
+          "hit": false,
+          "blank": true,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            " core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --cached --numstat -z --",
+            "ive=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --numstat -z"
+          ]
+        },
+        {
+          "key": "staged",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "nts esc to interrupt for agents DONE221 Baked for 0s done 3:42 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Whirlpooling Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Stagedandnewfiles (no commits yet)1 file changed +1 example.txt+1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt [ ask ] 1 +CHANGED329 / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            " core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --cached --numstat -z --",
+            "ive=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --numstat -z",
+            "iff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --no-renames --src-prefix=a/ --dst-prefix=b/ --raw -z -p --cached -- example.txt"
+          ]
+        },
+        {
+          "key": "partial",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "ts for agents esc to interrupt for agents DONE221 Brewed for 0s done 3:42 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Sauting Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Stagedandnewfiles (no commits yet)1 file changed +1 example.txt+1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt No diff content / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "listed": true,
+          "hit": false,
+          "blank": true,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            " core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --cached --numstat -z --",
+            "ive=false -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --numstat -z"
+          ]
+        },
+        {
+          "key": "untracked",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": true
+          },
+          "screen": "m/docs/en/model-config START221 Bootstrapping manualmodeonhigh/effort ? for shortcuts for agents esc to interrupt for agents DONE221 Cogitated for 0s done 3:42 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Ruminating Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Stagedandnewfiles (no commits yet)0 files changed No changes yet / to select enter to view esc to close manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "listed": false,
+          "hit": false,
+          "blank": false,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            " core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --cached --numstat -z --"
+          ]
+        },
+        {
+          "key": "normal",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "nts DONE221 Baked for 0s done 3:42 PM manualmodeon?forshortcutsforagentshigh/effort /diff /diff Toggle the diff panel showing uncommitted changes /verifyTryyourchangeandreportifitworks /code-reviewReviewthecurrentdiff oraPRforbugs /diff Architecting Tip: Start small, ask Claude for a plan, and check its edits manual mode on esc to interrupt for agents high /effort Loading diff manualmodeonforagentshigh/effort Uncommittedchanges (git diff HEAD)1 file changed +1 -1 example.txt+1-1 / to select enter to view esc to close manualmodeonforagentshigh/effort example.txt [ ask ] 1 -HELLO rules/one.txt 1 +CHANGED329 / to scroll esc to go back manualmodeonforagentshigh/effort [<u(B78 Resume this session with: claude --resume <id> ",
+          "listed": true,
+          "hit": true,
+          "blank": false,
+          "calls": [
+            "e -c core.quotePath=false -c diff.suppressBlankEmpty=false diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short HEAD --numstat -z --",
+            "se diff --no-ext-diff --no-textconv --no-color --ita-visible-in-index --ignore-submodules=dirty --submodule=short --no-renames --src-prefix=a/ --dst-prefix=b/ --raw -z -p HEAD -- example.txt"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

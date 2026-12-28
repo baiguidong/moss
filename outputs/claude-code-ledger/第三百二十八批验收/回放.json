@@ -1,0 +1,759 @@
+{
+  "rea": {
+    "summaryOld328": {
+      "evidence_id": "ev_540d3fcb626a60ea12d5ae4a999717b687545f531afc7176683586e0a196ef9d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"No agent or teammate named \\\\\\\"nobody328\\\\\\\" was found in this session. Start an Agent with that name before sending a message.\\\"}\"}]"
+              ],
+              "length": 1945,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received undefined\\\"\\n        }\\n      ],\\n      [\\n        {\\n         "
+              ],
+              "length": 2403,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "tag",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received undefined\\\"\\n        }\\n      ],\\n      [\\n        {\\n         "
+              ],
+              "length": 2440,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received undefined\\\"\\n        }\\n      ],\\n      [\\n        {\\n         "
+              ],
+              "length": 2432,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "xml",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received undefined\\\"\\n        }\\n      ],\\n      [\\n        {\\n         "
+              ],
+              "length": 2465,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "ds",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>InputValidationError: [\\n  {\\n    \\\"code\\\": \\\"invalid_union\\\",\\n    \\\"errors\\\": [\\n      [\\n        {\\n          \\\"expected\\\": \\\"string\\\",\\n          \\\"code\\\": \\\"invalid_type\\\",\\n          \\\"path\\\": [],\\n          \\\"message\\\": \\\"Invalid input: expected string, received undefined\\\"\\n        }\\n      ],\\n      [\\n        {\\n         "
+              ],
+              "length": 2453,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 1569,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskOutput",
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 1860,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        }
+      ]
+    },
+    "summaryUp328": {
+      "evidence_id": "ev_70df719bfc26b5571cb4ffbb69fbe4cb994e2b416a9aa213ec4fc15d4e6827ca",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "[{\"type\":\"text\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":\\\"No agent named 'nobody328' is reachable.\\\\nUse ListAgents to see everyone you can message.\\\"}\"}]"
+              ],
+              "length": 10060,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 9962,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "tag",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 9999,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 9991,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "xml",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 10024,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "ds",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 10012,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [],
+              "length": 9721,
+              "notices": []
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": true,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "available": [
+                "TaskStop"
+              ],
+              "result": [
+                "\"<tool_use_error>message must not be empty</tool_use_error>\""
+              ],
+              "length": 10012,
+              "notices": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "code": 0,
+          "signal": null,
+          "denials": [],
+          "done": "END219",
+          "err": ""
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
