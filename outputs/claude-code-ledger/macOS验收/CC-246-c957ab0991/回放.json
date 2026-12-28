@@ -1,0 +1,2787 @@
+{
+  "rea": {
+    "read351Up": {
+      "evidence_id": "ev_52c21bc5cd6dca12fd307514e19664ef0a51f62bc4b80dbc6a8ec2ab522225d6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spaceid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "tool u",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "tool u",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                null,
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "emptyid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noname",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "badname",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read.foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "space",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "empty",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "array",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[]",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "string",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"{\\\"file_path\\\":\\\"example.txt\\\"}\"",
+                    "len": 33
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "number",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "71",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nil",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "",
+                    "len": 0
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "extra",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "read351Old": {
+      "evidence_id": "ev_86db88340a9b154b40b27274e7fbc983618cff4c747847b3d89e36f134d75cae",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spaceid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "tool u",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "tool u",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                null,
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "emptyid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noname",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                null,
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "badname",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read.foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "space",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "empty",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "array",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[]",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "string",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"{\\\"file_path\\\":\\\"example.txt\\\"}\"",
+                    "len": 33
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "number",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "71",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nil",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "extra",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "read351New": {
+      "evidence_id": "ev_c4dd0196b47c0979495de67ec258294ca0aedd4e1558d0e0464c84ac55f3a567",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spaceid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "tool u",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "tool u",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                null,
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "emptyid",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                null,
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "noname",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "badname",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read.foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "space",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "Read foo",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "empty",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                "",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "array",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "[]",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "string",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "\"{\\\"file_path\\\":\\\"example.txt\\\"}\"",
+                    "len": 33
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "number",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "71",
+                    "len": 2
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nil",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "missing",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "__unparsedToolInput": {
+                    "raw": "null",
+                    "len": 4
+                  }
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "extra",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "Read",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "others351Up": {
+      "evidence_id": "ev_7fd097892f55c2ba99b5dc98292729a3d755d27c0bcb0fd309d4ff0b599518e4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "nameno",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namenull",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nameobj",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namebool",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "others351Old": {
+      "evidence_id": "ev_6c78baaeb47873a6901b4a11c7eb5ad9ee6c5ee9fb8b6136f2f4d5f26af3abd1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "nameno",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                99,
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namenull",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                null,
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nameobj",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                {
+                  "x": 1
+                },
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namebool",
+          "code": [
+            0,
+            1
+          ],
+          "evt": {
+            "phase": 1,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ]
+            ],
+            "rejected": true,
+            "sent": [
+              [
+                "tool_use",
+                true,
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "others351New": {
+      "evidence_id": "ev_b07585d628a8263003c732547d54f456d9968d0156180b5e7e8b7bc0e3a2d21d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "nameno",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namenull",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "nameobj",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        },
+        {
+          "key": "namebool",
+          "code": [
+            0,
+            0,
+            0
+          ],
+          "evt": {
+            "phase": 2,
+            "hist": [
+              [
+                [
+                  "text",
+                  "ORIGINAL231"
+                ],
+                [
+                  "tool_use",
+                  null
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "No response requested."
+                ]
+              ],
+              [
+                [
+                  "text",
+                  "RESUMED231"
+                ]
+              ]
+            ],
+            "rejected": false,
+            "sent": [
+              [
+                "tool_use",
+                "tool_name_missing",
+                "toolu_fixture",
+                {
+                  "file_path": "example.txt"
+                }
+              ],
+              [
+                "tool_result",
+                null,
+                "toolu_fixture",
+                null
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "key": "noname",
+    "events": [
+      {
+        "phase": 0,
+        "uses": [],
+        "results": [],
+        "read": false
+      },
+      {
+        "phase": 0,
+        "uses": [
+          [
+            "toolu221_1",
+            "Read"
+          ]
+        ],
+        "results": [
+          "toolu221_1"
+        ],
+        "read": true
+      },
+      {
+        "phase": 1,
+        "uses": [
+          [
+            "toolu221_1",
+            "tool_name_missing"
+          ]
+        ],
+        "results": [
+          "toolu221_1"
+        ],
+        "read": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": [
+      {
+        "mutated": "noname",
+        "id": "toolu221_1"
+      }
+    ]
+  }
+}
