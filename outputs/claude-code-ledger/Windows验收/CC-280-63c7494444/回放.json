@@ -1,0 +1,58 @@
+{
+  "id": "CC-280-63c7494444",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "evidence_id": "ev_745fdadd2615b872d1c0e89fd3b14dde76aee5a8c3238db7669d471d710545eb",
+  "storage": [
+    "image-cache",
+    "session-env",
+    "file-history"
+  ],
+  "types": [
+    "dir symlink",
+    "junction",
+    "junction"
+  ],
+  "versions": [
+    "official 2.1.346",
+    "424c7873",
+    "e0118a14"
+  ],
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "modelRequests": [
+    2,
+    2,
+    2
+  ],
+  "elapsedMs": [
+    10150,
+    607881,
+    608108
+  ],
+  "linksPresent": [
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      true,
+      true,
+      true
+    ]
+  ],
+  "allRuns": {
+    "oldPlanRemoved": true,
+    "oldEntriesRemoved": true,
+    "targetsIntact": true,
+    "freshFilePreserved": true
+  }
+}

@@ -191,7 +191,7 @@
 | CC-288-9a7ce2d000 B4843 | 待核对 | 共享 | 2.1.288 · 5311 | `` Fixed `sandbox.credentials.files` entries on git config files not taking effect while `permissions.blockReadsOutsideWorkingDirectories` is on `` | 权限与隐私 |  |
 | CC-283-c78cbf8cc5 B4356 | 待核对 | 共享 | 2.1.283 · 5839 | `` Fixed sandboxed `git` asking credential helpers to store the sandbox proxy's login, which printed "failed to store" `` | 权限与隐私 |  |
 | CC-273-7debda8f48 B3707 | 待核对 | 共享 | 2.1.273 · 6608 | `` Fixed saved scheduled tasks running in the wrong session after `.claude/scheduled_tasks.json` was copied into another folder, such as a new worktree `` | 权限与隐私 |  |
-| CC-205-4511d0360a B1941 | 待核对 | Win | 2.1.205 · 8623 | `` Fixed Windows worktree removal deleting files outside the worktree when an NTFS junction or directory symlink existed inside it `` | 权限与隐私 |  |
+| CC-205-4511d0360a B1941 | 待核对 | Win | 2.1.205 · 8623 | `` Fixed Windows worktree removal deleting files outside the worktree when an NTFS junction or directory symlink existed inside it `` | 权限与隐私 | Codex（Windows） 外部文件三组均完整。Git 返回成功后仍残留联接点，额外清理范围待确认，未扩大删除。[验收](Windows验收/CC-205-4511d0360a/验收记录.md) |
 | CC-187-31a17a0f83 B1724 | 待核对 | 共享 | 2.1.187 · 8905 | `` Fixed leaked agent worktree registrations: locked `.git/worktrees/` entries from killed agents are now cleaned up automatically `` | 权限与隐私 |  |
 | CC-169-14b03c304e B1496 | 待核对 | Win | 2.1.169 · 9153 | `` Fixed Git Credential Manager's "Connect to GitHub" popup appearing on Windows at startup when background git commands ran without cached credentials `` | 权限与隐私 |  |
 | CC-340-29fa49b3f2 B9285 | 待核对 | 共享 | 2.1.340 · 300 | `` Fixed Claude Code hanging when git doesn't respond, such as when you quit, resume a session or use a worktree `` | 主流程阻塞 |  |
@@ -379,7 +379,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| CC-280-63c7494444 B4048 | 待核对 | Win | 2.1.280 · 6225 | `` Windows: Fixed background cleanup deleting a directory symlink or junction used to relocate `~/.claude/session-env`, `image-cache` or another cleaned-up folder `` | 权限与隐私 |  |
+| CC-280-63c7494444 B4048 | 已迁移 | Win | 2.1.280 · 6225 | `` Windows: Fixed background cleanup deleting a directory symlink or junction used to relocate `~/.claude/session-env`, `image-cache` or another cleaned-up folder `` | 权限与隐私 | Codex（Windows） e0118a14 实测十分钟清理保留三个迁移目录链接，新文件完好，过期项移除。[验收](Windows验收/CC-280-63c7494444/验收记录.md) |
 | CC-211-b113c33ca2 B2109 | 待核对 | Win | 2.1.211 · 8454 | `` Fixed headless print-mode sessions on Windows crashing or silently exiting when stdin is unreadable `` | 主流程阻塞 |  |
 
 <a id="priority-3"></a>
