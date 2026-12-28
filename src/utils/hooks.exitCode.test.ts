@@ -169,6 +169,36 @@ test('async hooks deliver single and multiline responses once, including after a
   }
 })
 
+test('async exit 2 reports stderr without blocking or replacing hook context', async () => {
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  for (const [code, json] of [[2, false], [2, true], [1, false]] as const) {
+    const command = (json ? `echo '{"systemMessage":"prior"}'; ` : '') + `echo late-error >&2; exit ${code}`
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Read', hooks: [{ type: 'command', async: true, command }] }],
+    })
+    for await (const result of executePreToolHooks('Read', 'call', {}, context)) {
+      expect(result.blockingError).toBeUndefined()
+    }
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const [result] = await checkForAsyncHookResponses()
+      if (result) {
+        expect(result.exitCode).toBe(code)
+        expect(result.response.systemMessage?.includes('late-error') ?? false).toBe(code === 2)
+        if (json) expect(result.response.systemMessage).toContain('prior')
+        break
+      }
+      if (attempt === 99) throw Error('missing async failure')
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+  }
+})
+
 test('exit 2 blocks even with an allow, additional context or invalid JSON', async () => {
   const allow = '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","additionalContext":"note"}}'
   for (const stdout of [allow, '{"continue":"invalid"}', '{broken}', 'plain']) {

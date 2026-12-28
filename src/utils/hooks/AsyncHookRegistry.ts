@@ -196,9 +196,9 @@ export async function checkForAsyncHookResponses(): Promise<
         return { type: 'skip' as const }
       }
 
-      if (hook.responseAttachmentSent || !stdout.trim()) {
+      if (hook.responseAttachmentSent) {
         logForDebugging(
-          `Hooks: Skipping hook ${hook.processId} - already delivered/sent or no stdout`,
+          `Hooks: Skipping hook ${hook.processId} - already delivered`,
         )
         hook.stopProgressInterval()
         return { type: 'remove' as const, processId: hook.processId }
@@ -210,6 +210,15 @@ export async function checkForAsyncHookResponses(): Promise<
 
       hook.responseAttachmentSent = true
       await finalizeHook(hook, exitCode, exitCode === 0 ? 'success' : 'error')
+      if (exitCode === 0 && !stdout.trim()) {
+        return { type: 'remove' as const, processId: hook.processId }
+      }
+      if (exitCode === 2 && stderr.trim()) {
+        const { escapeHookSystemReminderTags } = await import('../hooks.js')
+        const detail = escapeHookSystemReminderTags(stderr.trim().slice(0, 10_000))
+        const notice = `${hook.hookName} hook exited with code 2 in the background. It did not block the operation. Stderr: ${detail}`
+        response.systemMessage = [response.systemMessage, notice].filter(Boolean).join('\n')
+      }
 
       return {
         type: 'response' as const,

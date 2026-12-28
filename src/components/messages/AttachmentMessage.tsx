@@ -260,6 +260,9 @@ export function AttachmentMessage({
       return null;
     case 'async_hook_response':
       {
+        if (attachment.exitCode) {
+          return <Line color="error">Background hook <Text bold>{attachment.hookName}</Text> failed (exit code {attachment.exitCode})</Line>;
+        }
         // SessionStart hook completions are only shown in verbose mode
         if (attachment.hookEvent === 'SessionStart' && !verbose) {
           return null;
