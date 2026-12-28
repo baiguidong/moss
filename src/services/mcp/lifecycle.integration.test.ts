@@ -13,6 +13,7 @@ import { connectToServer, clearServerCache, releaseMcpLifetime, releaseMcpServer
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { ConnectedMCPServer, ScopedMcpServerConfig } from './types'
 import { onMcpToolCatalog } from './catalogUpdates'
+import { mcpToolChallenge, McpAuthProvider, wrapFetchWithStepUpDetection } from './auth'
 
 const previousMacro = (globalThis as any).MACRO
 ;(globalThis as any).MACRO = { VERSION: '0.0.0-test', BUILD_TIME: '', FEEDBACK_CHANNEL: '', ISSUES_EXPLAINER: '', VERSION_CHANGELOG: '' }
@@ -48,6 +49,26 @@ test('an unanswered tool stream fails only while the GET channel is unavailable'
     if (status === 200) expect(output).toBe(': heartbeat\n\n')
     else expect(output).toContain('outcome is unknown')
   }
+})
+
+test('MCP scope challenges stay local to the tool call on a shared connection', async () => {
+  const provider = new McpAuthProvider('fixture', { type: 'http', url: 'https://example.invalid/mcp' })
+  const request = wrapFetchWithStepUpDetection(async url => {
+    const scope = new URL(url).searchParams.get('scope')
+    const headers = scope === null ? undefined : {
+      'WWW-Authenticate': `Bearer error="insufficient_scope", scope="${scope}"`,
+    }
+    return new Response(null, { status: 403, headers })
+  }, provider)
+  const scopes = await Promise.all(['files:read reports:write', 'jobs:read', '<invalid>', null].map(async scope => {
+    const challenge: { scope?: string } = {}
+    const url = new URL('https://example.invalid/mcp')
+    if (scope) url.searchParams.set('scope', scope)
+    await mcpToolChallenge.run(challenge, () => request(url))
+    return challenge.scope
+  }))
+  expect(scopes).toEqual(['files:read reports:write', 'jobs:read', '', undefined])
+  expect(mcpToolChallenge.getStore()).toBeUndefined()
 })
 
 test('remote connections distinguish forbidden responses from server failures', async () => {

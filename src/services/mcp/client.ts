@@ -150,6 +150,7 @@ import {
 import {
   McpAuthProvider,
   hasMcpDiscoveryButNoToken,
+  mcpToolChallenge,
   wrapFetchWithStepUpDetection,
 } from './auth.js'
 import { getAllMcpConfigs, getMcpReconnectBlockReason, isMcpServerDisabled, WORKSPACE_MCP_WARNING } from './config.js'
@@ -2987,6 +2988,7 @@ async function callMCPTool({
   structuredContent?: Record<string, unknown>
 }> {
   const toolStartTime = Date.now()
+  const challenge: { scope?: string } = {}
   let progressInterval: NodeJS.Timeout | undefined
   let timeoutId: ReturnType<typeof setTimeout> | undefined
   let timeoutReject: ((error: Error) => void) | undefined
@@ -3052,7 +3054,7 @@ async function callMCPTool({
     })
 
     const result = await Promise.race([
-      client.callTool(
+      mcpToolChallenge.run(challenge, () => client.callTool(
         {
           name: tool,
           arguments: args,
@@ -3077,7 +3079,7 @@ async function callMCPTool({
             }
           },
         },
-      ),
+      )),
       timeoutPromise,
     ]).finally(() => {
       if (timeoutId) {
@@ -3168,6 +3170,10 @@ async function callMCPTool({
     // The MCP SDK's StreamableHTTPError has a `code` property with the HTTP status
     if (e instanceof Error) {
       const errorCode = 'code' in e ? (e.code as number | undefined) : undefined
+      if (challenge.scope !== undefined && (e instanceof UnauthorizedError || errorCode === 403 || e.message === 'fetch failed')) {
+        const detail = challenge.scope ? ` (${challenge.scope})` : ''
+        throw new McpAuthError(name, `MCP server "${name}" requires additional permissions${detail}. Run /mcp to re-authenticate.`)
+      }
       if (errorCode === 401 || e instanceof UnauthorizedError) {
         logMCPDebug(
           name,
@@ -3176,7 +3182,7 @@ async function callMCPTool({
         logEvent('tengu_mcp_tool_call_auth_error', {})
         throw new McpAuthError(
           name,
-          `MCP server "${name}" requires re-authorization (token expired)`,
+          `MCP server "${name}" requires re-authorization. Run /mcp to re-authenticate.`,
         )
       }
 

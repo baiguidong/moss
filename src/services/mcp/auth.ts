@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import {
   discoverAuthorizationServerMetadata,
   discoverOAuthServerInfo,
@@ -1576,6 +1577,10 @@ export async function performMCPOAuthFlow(
   }
 }
 
+// The SDK may replace the challenge with a generic authorization error.
+// Keep the original scope local to the RPC, even on a shared connection.
+export const mcpToolChallenge = new AsyncLocalStorage<{ scope?: string }>()
+
 /**
  * Wraps fetch to detect 403 insufficient_scope responses and mark step-up
  * pending on the provider BEFORE the SDK's 403 handler calls auth(). Without
@@ -1599,6 +1604,10 @@ export function wrapFetchWithStepUpDetection(
         // Same pattern as the SDK's extractFieldFromWwwAuth.
         const match = wwwAuth.match(/scope=(?:"([^"]+)"|([^\s,]+))/)
         const scope = match?.[1] ?? match?.[2]
+        const challenge = mcpToolChallenge.getStore()
+        if (challenge && extractWWWAuthenticateParams(response).error === 'insufficient_scope') {
+          challenge.scope = scope && scope.length <= 256 && /^[\w.:-]+(?: [\w.:-]+)*$/.test(scope) ? scope : ''
+        }
         if (scope) {
           provider.markStepUpPending(scope)
         }
