@@ -1,0 +1,447 @@
+{
+  "rea": {
+    "staleNew274": {
+      "evidence_id": "ev_7530bb03f538c85910faa559bc09613a42f65fde708a248d8f90dba0c6f4764d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "candidate": true,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "worktree",
+                "prune"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "untracked",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal"
+              ],
+              "output": true,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "hidden",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal"
+              ],
+              "output": true,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "staged",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal"
+              ],
+              "output": true,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "commit",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        }
+      ]
+    },
+    "staleOld274": {
+      "evidence_id": "ev_9f11204caa326adc8726abc0242572f1032509b40bdc300a7dae52eb18f8958e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "candidate": true,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "-uno"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "worktree",
+                "prune"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "untracked",
+          "candidate": true,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "-uno"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "worktree",
+                "prune"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "hidden",
+          "candidate": true,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "-uno"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "worktree",
+                "prune"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "staged",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "-uno"
+              ],
+              "output": true,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        },
+        {
+          "key": "commit",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "-uno"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "Moss stale selector"
+        }
+      ]
+    },
+    "staleUp274": {
+      "evidence_id": "ev_a249b83c56bddaf755e064d56b15d35f42dde2e3ad8cf16c3f183178cbe60372",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "candidate": true,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                "--ignore-submodules=dirty"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": false,
+              "code": 0
+            }
+          ],
+          "version": "2.1.289 status gate"
+        },
+        {
+          "key": "untracked",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                "--ignore-submodules=dirty"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "2.1.289 status gate"
+        },
+        {
+          "key": "hidden",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                "--ignore-submodules=dirty"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "2.1.289 status gate"
+        },
+        {
+          "key": "staged",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                "--ignore-submodules=dirty"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "2.1.289 status gate"
+        },
+        {
+          "key": "commit",
+          "candidate": false,
+          "commands": [
+            {
+              "args": [
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                "--ignore-submodules=dirty"
+              ],
+              "output": false,
+              "code": 0
+            },
+            {
+              "args": [
+                "rev-list",
+                "--max-count=1",
+                "HEAD",
+                "--not",
+                "--remotes"
+              ],
+              "output": true,
+              "code": 0
+            }
+          ],
+          "version": "2.1.289 status gate"
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

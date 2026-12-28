@@ -1,0 +1,4835 @@
+{
+  "rea": {
+    "lateTreeFinal273": {
+      "evidence_id": "ev_fde987a79d5be5c72a7bdf748c59160bf9fd9e90e21aa044c97f4a7920d557bc",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": true,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lateTreeNew273": {
+      "evidence_id": "ev_8707ced4a2d4f862c94d72a418205adeed5dc9403a135a61167c1518bc7285ec",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": true,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lateTreeOld273": {
+      "evidence_id": "ev_0ab90464a2841be8eabd26fe9a39b39892508bbc760950f6d8b53c00b8bf293a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 commit. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 commit. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lateTreeUp273": {
+      "evidence_id": "ev_d79c030133e8e819a9b1828c2f50b8a56b91570e1e973b7da04384a043f9513d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Session is now back in “<tmp>/cwd”.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Session is now back in “<tmp>/cwd”.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": true,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"Worktree not removed. The session is still in it, and it no longer reads clean. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Discarded 1 uncommitted file. Session is now back in “<tmp>/cwd”.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Discarded 1 uncommitted file. Session is now back in “<tmp>/cwd”.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "raceOld273": {
+      "evidence_id": "ev_6e02df28a2abc0935cc08b859ff31403b4989d6ca8990e811cb67fd1ea0034b5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": true,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 2 uncommitted files. Session is now back in <tmp>/cwd.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": true,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at <tmp>/side. Discarded 2 uncommitted files. Session is now back in <tmp>/cwd.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "raceUp273": {
+      "evidence_id": "ev_4a5c7e7bea584dcd9b22cce1be6cd6b60f487137694a6b0d92c1d3f027dc7742",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "file",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "commit",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "error",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": true,
+              "results": [
+                [
+                  "toolu221_exit",
+                  true,
+                  "\"<tool_use_error>Worktree has 1 uncommitted file. Removing will discard this work permanently. Confirm with the user, then re-invoke with discard_changes: true — or use action: \\\"keep\\\" to preserve the worktree.</tool_use_error>\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/side\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side",
+                "side"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "discard",
+          "events": [
+            {
+              "phase": 0,
+              "hist": [],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": []
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Discarded 2 uncommitted files. Session is now back in “<tmp>/cwd”.\""
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "hist": [
+                [
+                  [
+                    "text",
+                    "ORIGINAL231"
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "tool_use",
+                    null
+                  ]
+                ]
+              ],
+              "rejected": false,
+              "original": false,
+              "worktree": false,
+              "read": null,
+              "exitError": false,
+              "results": [
+                [
+                  "toolu221_exit",
+                  false,
+                  "\"Exited and removed worktree at “<tmp>/side”. Discarded 2 uncommitted files. Session is now back in “<tmp>/cwd”.\""
+                ],
+                [
+                  "toolu221_pwd",
+                  false,
+                  "\"<tmp>/cwd\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "cwd": "<tmp>/cwd",
+              "code": 0,
+              "signal": null,
+              "done": "ORIGINAL231",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "cwd": "<tmp>/side",
+              "code": 0,
+              "signal": null,
+              "done": "RESUMED231",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "hook": false,
+              "file": false,
+              "branch": true,
+              "treeExists": true,
+              "worktree": [
+                "side"
+              ]
+            },
+            {
+              "phase": 1,
+              "hook": true,
+              "file": false,
+              "branch": false,
+              "treeExists": false,
+              "worktree": [
+                "side",
+                "side",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "273a": [
+      {
+        "key": "file",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/side\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "file"
+          }
+        ],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": true
+        }
+      },
+      {
+        "key": "commit",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/side\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "commit"
+          }
+        ],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": false
+        }
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "clean"
+          }
+        ],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      },
+      {
+        "key": "discard",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "discard"
+          }
+        ],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      }
+    ],
+    "273b": [
+      {
+        "key": "file",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/side\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "file"
+          }
+        ],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": true
+        }
+      },
+      {
+        "key": "commit",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/side\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "commit"
+          }
+        ],
+        "check": {
+          "tree": true,
+          "branch": true,
+          "file": false
+        }
+      },
+      {
+        "key": "clean",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Session is now back in <tmp>/cwd.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "clean"
+          }
+        ],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      },
+      {
+        "key": "discard",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 2,
+            "receipts": []
+          },
+          {
+            "phase": 1,
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"Exited and removed worktree at <tmp>/side. Discarded 1 uncommitted file. Session is now back in <tmp>/cwd.\""
+              ],
+              [
+                "toolu221_2",
+                false,
+                "\"<tmp>/cwd\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          {
+            "mutated": "discard"
+          }
+        ],
+        "check": {
+          "tree": false,
+          "branch": false,
+          "file": false
+        }
+      }
+    ]
+  }
+}
