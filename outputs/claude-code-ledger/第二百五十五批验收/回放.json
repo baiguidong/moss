@@ -1,0 +1,3264 @@
+{
+  "rea": {
+    "backupOld255": {
+      "evidence_id": "ev_d5292c948727e2ea762a6754a318370c4c58ac0c810547b0b37fc9fcf9c34f19",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "KEEP"
+            ]
+          }
+        },
+        {
+          "key": "valid",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "KEEP"
+            ]
+          }
+        },
+        {
+          "key": "blank",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "blank"
+            ]
+          }
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "bad"
+            ]
+          }
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "{}"
+            ]
+          }
+        }
+      ]
+    },
+    "backupUp255": {
+      "evidence_id": "ev_bd37badb7f94c893b26eaea261d432b482e3c7a8b527742f9834fa1ae41af8a5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "KEEP"
+            ]
+          }
+        },
+        {
+          "key": "valid",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "KEEP"
+            ]
+          }
+        },
+        {
+          "key": "blank",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "blank"
+            ]
+          }
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "bad"
+            ]
+          }
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 5,
+            "saved": [
+              4,
+              3,
+              2,
+              1,
+              "{}"
+            ]
+          }
+        }
+      ]
+    },
+    "checkSaveNew255": {
+      "evidence_id": "ev_d65327e04889021525dbd924c3d1eab3e83bd2f7ae2c892b6dd49d7461ae5350",
+      "exit": 0,
+      "results": [
+        {
+          "key": "userok",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to user config\nFile modified: <tmp>/config/moss.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 476,
+            "backups": 1
+          }
+        },
+        {
+          "key": "userblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "EACCES: permission denied, open '<tmp>/config/moss.json'\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": true,
+            "kept": true,
+            "size": 320,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "EACCES: permission denied, open '<tmp>/config/moss.json'\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": true,
+            "kept": true,
+            "size": 320,
+            "backups": 0
+          }
+        },
+        {
+          "key": "userbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Expected double-quoted property name in JSON at position 19 (line 1 column 20)\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": true,
+            "kept": true,
+            "size": 19,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Expected double-quoted property name in JSON at position 19 (line 1 column 20)\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": true,
+            "kept": true,
+            "size": 19,
+            "backups": 0
+          }
+        }
+      ]
+    },
+    "concurrentNew255": {
+      "evidence_id": "ev_2c59809a51f4bd25e1ab67e8b96a0316851cb6ab0d0c0c034da7f304fad0ac92",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "absent",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": false,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "again",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat4",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat5",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "absent",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": false,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat7",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat8",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat9",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "repeat10",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        }
+      ]
+    },
+    "concurrentOld255": {
+      "evidence_id": "ev_24eea1e13a74aeb7b53a501da80f5e4f04ab59493604da351604623ad7144dea",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": [
+              "fixture255_1"
+            ]
+          }
+        },
+        {
+          "key": "absent",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": false,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "again",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        }
+      ]
+    },
+    "concurrentUp255": {
+      "evidence_id": "ev_ac12a20c1dd1d9d2e1f42b467d2a59d7e6faf4818abef6a415cd14f0171c1574",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "absent",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": false,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "key": "again",
+          "events": [],
+          "cli": [
+            {
+              "name": "fixture255_0",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_5",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_3",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_1",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_4",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            },
+            {
+              "name": "fixture255_2",
+              "code": 0,
+              "signal": null,
+              "done": true,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "output": {
+            "kept": true,
+            "saved": [
+              "fixture255_0",
+              "fixture255_1",
+              "fixture255_2",
+              "fixture255_3",
+              "fixture255_4",
+              "fixture255_5"
+            ],
+            "lost": []
+          }
+        }
+      ]
+    },
+    "configNew255": {
+      "evidence_id": "ev_84b058331d2f0d4fcb9a313a63561628505acee8c08b3983081727ee3dc1b4e4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "absent",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "size": 277,
+            "backups": 1
+          }
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": "Moss cannot read <tmp>/config/moss.json (EACCES). Using defaults without saving changes to this file. Check the file permissions and restart Moss.\n"
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": true,
+            "kept": true,
+            "size": 90,
+            "backups": 0
+          }
+        },
+        {
+          "key": "dir",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": "Moss cannot read <tmp>/config/moss.json (EISDIR). Using defaults without saving changes to this file. Check the file and restart Moss.\n"
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "backups": 0
+          }
+        },
+        {
+          "key": "mid",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 19,
+            "backups": 1
+          }
+        }
+      ]
+    },
+    "configOld255": {
+      "evidence_id": "ev_d1296befd1f313232cd5036a634f6edc6ea42bb94e5290ccfa2fba0900b1b3a9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "absent",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "size": 277,
+            "backups": 1
+          }
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "size": 82,
+            "backups": 0
+          }
+        },
+        {
+          "key": "dir",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Moss failed to start: Error: EISDIR: illegal operation on a directory, rename '<tmp>/config/moss.json.tmp.<pid>.3cda7c4450b1' -> '<tmp>/config/moss.json'\n    at Module.renameSync (node:fs:1012:11)\n    at Object.renameSync (file://<home>/repo/moss/bin/cli.js:8887:12)\n   "
+            }
+          ],
+          "disk": [],
+          "output": {
+            "same": false,
+            "kept": false,
+            "backups": 0
+          }
+        },
+        {
+          "key": "mid",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 19,
+            "backups": 1
+          }
+        }
+      ]
+    },
+    "configUp255": {
+      "evidence_id": "ev_34b280c6e5d2a6347f8a137059a85c5641a2c25dac0e56a56fc5de7dcdb9b020",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 1
+          }
+        },
+        {
+          "key": "absent",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "size": 1010,
+            "backups": 1
+          }
+        },
+        {
+          "key": "blocked",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": "\nClaude Code can't read <tmp>/config/.claude.json because of its permissions, so this run uses default settings and doesn't save changes to the file. Run this, then start Claude Code again: chmod u+rw <tmp>/config/.claude.json\n"
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": true,
+            "kept": true,
+            "size": 90,
+            "backups": 0
+          }
+        },
+        {
+          "key": "dir",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": false,
+            "backups": 0
+          }
+        },
+        {
+          "key": "mid",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 1
+          }
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 1
+          }
+        }
+      ]
+    },
+    "lockNew255": {
+      "evidence_id": "ev_4bf15569b8563fe1a6d159002ef0bc50458f38fd16d953bf4aec2cbbcb255ec6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "other": false,
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": true,
+            "same": true
+          },
+          "output": {
+            "other": true,
+            "same": false,
+            "kept": true,
+            "size": 534,
+            "backups": 1
+          }
+        },
+        {
+          "key": "long",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": false,
+            "same": true
+          },
+          "output": {
+            "other": false,
+            "same": true,
+            "kept": true,
+            "size": 90,
+            "backups": 0
+          }
+        }
+      ]
+    },
+    "lockOld255": {
+      "evidence_id": "ev_070c37950660bd1bff3965e7cee8c24e21007266715728a876e14fae6b365855",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "output": {
+            "other": false,
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 1
+          }
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": false,
+            "same": false
+          },
+          "output": {
+            "other": false,
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 0
+          }
+        },
+        {
+          "key": "long",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": false,
+            "same": false
+          },
+          "output": {
+            "other": false,
+            "same": false,
+            "kept": true,
+            "size": 400,
+            "backups": 0
+          }
+        }
+      ]
+    },
+    "lockUp255": {
+      "evidence_id": "ev_2bd7b629bdbda0ea5c01d1c09bd9a30e52c8ddcf372d2378ae040c3770105d37",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "output": {
+            "other": false,
+            "same": false,
+            "kept": true,
+            "size": 1137,
+            "backups": 1
+          }
+        },
+        {
+          "key": "short",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": true,
+            "same": true
+          },
+          "output": {
+            "other": true,
+            "same": false,
+            "kept": true,
+            "size": 1271,
+            "backups": 1
+          }
+        },
+        {
+          "key": "long",
+          "events": [
+            {
+              "request": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ],
+          "concurrent": {
+            "alive": true,
+            "same": false
+          },
+          "output": {
+            "other": true,
+            "same": false,
+            "kept": true,
+            "size": 1005,
+            "backups": 1
+          }
+        }
+      ]
+    },
+    "mcpSaveNew255": {
+      "evidence_id": "ev_9bade0177eaec6ea92ce2c8e2c7be100f6c1c53445cf18d4d95530cfb3ce9428",
+      "exit": 0,
+      "results": [
+        {
+          "key": "userok",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to user config\nFile modified: <tmp>/config/moss.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 476,
+            "backups": 1
+          }
+        },
+        {
+          "key": "userblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "EACCES: permission denied, open '<tmp>/config/moss.json'\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": true,
+            "size": 320,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "EACCES: permission denied, open '<tmp>/config/moss.json'\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": true,
+            "size": 320,
+            "backups": 0
+          }
+        },
+        {
+          "key": "userbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Expected double-quoted property name in JSON at position 19 (line 1 column 20)\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": true,
+            "size": 19,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "Expected double-quoted property name in JSON at position 19 (line 1 column 20)\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": true,
+            "size": 19,
+            "backups": 0
+          }
+        }
+      ]
+    },
+    "mcpSaveOld255": {
+      "evidence_id": "ev_cf279bcc38bc640500b09f1c9b8fddce0e7295e6399e27fdb2629ccf739688f3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "userok",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to user config\nFile modified: <tmp>/config/moss.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 476,
+            "backups": 1
+          }
+        },
+        {
+          "key": "userblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to user config\nFile modified: <tmp>/config/moss.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": false,
+            "size": 158,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to local config\nFile modified: <tmp>/config/moss.json [project: <tmp>",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": false,
+            "size": 613,
+            "backups": 0
+          }
+        },
+        {
+          "key": "userbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": "\nClaude configuration file at <tmp>/config/moss.json is corrupted: Expected double-quoted property name in JSON at position 19 (line 1 column 20)\nThe corrupted file has been backed up to: <tmp>/config/backups/moss.json.corrupted.1798416214235\n\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to user config\nFile modified: <tmp>/config/moss.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": false,
+            "size": 158,
+            "backups": 2
+          }
+        },
+        {
+          "key": "localbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": "\nClaude configuration file at <tmp>/config/moss.json is corrupted: Expected double-quoted property name in JSON at position 19 (line 1 column 20)\nThe corrupted file has been backed up to: <tmp>/config/backups/moss.json.corrupted.1798416215708\n\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 to local config\nFile modified: <tmp>/config/moss.json [project: <tmp>",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": false,
+            "size": 613,
+            "backups": 2
+          }
+        }
+      ]
+    },
+    "mcpSaveUp255": {
+      "evidence_id": "ev_91d63c298640956ef8eda7c4acbe9a7e1bf56957a1d1e57f5544cf0c5722052c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "userok",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": ""
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 with command: echo fixture to user config\nFile modified: <tmp>/config/.claude.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 547,
+            "backups": 1
+          }
+        },
+        {
+          "key": "userblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "MCP server \"fixture255\" may not have been saved: <tmp>/config/.claude.json could not be read to confirm the change (EACCES: permission denied, open '<tmp>/config/.claude.json'). Run `claude mcp get fixture255` to check, then add the server again if it is missing.\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": false,
+            "size": 103,
+            "backups": 0
+          }
+        },
+        {
+          "key": "localblock",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "MCP server \"fixture255\" may not have been saved (local scope for <tmp>/cwd): <tmp>/config/.claude.json could not be read to confirm the change (EACCES: permission denied, open '<tmp>/config/.claude.json'). Run `"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "",
+          "output": {
+            "added": false,
+            "same": false,
+            "kept": false,
+            "size": 103,
+            "backups": 0
+          }
+        },
+        {
+          "key": "userbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": "\nClaude configuration file at <tmp>/config/.claude.json is corrupted: JSON Parse error: Property name must be a string literal\nThe corrupted file has been backed up to: <tmp>/config/backups/.claude.json.corrupted.1798416221559\n\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 with command: echo fixture to user config\nFile modified: <tmp>/config/.claude.json\n",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 600,
+            "backups": 2
+          }
+        },
+        {
+          "key": "localbad",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "error": "\nClaude configuration file at <tmp>/config/.claude.json is corrupted: JSON Parse error: Property name must be a string literal\nThe corrupted file has been backed up to: <tmp>/config/backups/.claude.json.corrupted.1798416223764\n\n"
+            }
+          ],
+          "disk": [],
+          "before": {
+            "alive": true,
+            "already": false
+          },
+          "status": "Added stdio MCP server fixture255 with command: echo fixture to local config\nFile modified: <tmp>/config/.claude.json",
+          "output": {
+            "added": true,
+            "same": false,
+            "kept": true,
+            "size": 1000,
+            "backups": 2
+          }
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "255a": [
+      {
+        "key": "normal",
+        "events": [
+          {
+            "request": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "output": {
+          "same": false,
+          "kept": true
+        }
+      },
+      {
+        "key": "blocked",
+        "events": [
+          {
+            "request": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "output": {
+          "same": true,
+          "kept": true
+        }
+      }
+    ],
+    "255b": [
+      {
+        "key": "mid",
+        "events": [
+          {
+            "request": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "output": {
+          "same": true,
+          "kept": true
+        }
+      }
+    ],
+    "255c": [
+      {
+        "key": "lock",
+        "events": [
+          {
+            "request": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "output": {
+          "same": true,
+          "kept": true
+        }
+      }
+    ]
+  }
+}
