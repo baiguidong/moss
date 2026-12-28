@@ -16,6 +16,23 @@ function rejection(message = 'thinking is not supported for this model'): APIErr
 }
 
 describe('withRetry', () => {
+  it('reports failed helper credentials within three attempts and respects lower limits', async () => {
+    for (const [maxRetries, token, expected] of [
+      [8, ' ', 3], [0, ' ', 1], [0, 'valid', 1],
+    ] as const) {
+      const error = APIError.generate(401, { error: { message: 'invalid key' } }, undefined, new Headers())
+      let calls = 0
+      const result = returnValue(withRetry(
+        async () => ({ apiKey: ' ', authToken: token }) as Anthropic,
+        async () => { calls++; throw error },
+        { maxRetries, model: 'test-model', thinkingConfig: { type: 'disabled' } },
+      ))
+      if (token === ' ') await expect(result).rejects.toThrow('apiKeyHelper')
+      else await expect(result).rejects.toMatchObject({ originalError: error })
+      expect(calls).toBe(expected)
+    }
+  })
+
   it('drops only an explicitly rejected 1M beta once per request', async () => {
     for (const [status, message, sent, expected] of [
       [400, 'Unsupported beta: context-1m-2025-08-07', true, [false, true]],

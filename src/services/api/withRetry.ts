@@ -405,6 +405,20 @@ export async function* withRetry<T>(
       // Only retry if the error indicates we should
       const persistent =
         persistentEnabled && isTransientCapacityError(error)
+      // A failed apiKeyHelper supplies a single-space sentinel for both
+      // credentials. Keep the script's stderr local, out of model history.
+      if (
+        error instanceof APIError && error.status === 401 &&
+        client?.authToken === ' ' && client.apiKey === ' ' &&
+        (attempt >= Math.min(maxAttempts, 3) ||
+          error.headers?.get('x-should-retry') === 'false')
+      ) {
+        clearApiKeyHelperCache()
+        const message = 'apiKeyHelper failed to return an API key. Check the script error in stderr.'
+        throw new CannotRetryError(APIError.generate(
+          401, { error: { type: 'authentication_error', message } }, message, error.headers,
+        ), retryContext)
+      }
       if (attempt >= maxAttempts && !persistent) {
         throw new CannotRetryError(error, retryContext)
       }
