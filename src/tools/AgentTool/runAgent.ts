@@ -268,6 +268,7 @@ export async function* runAgent({
   model,
   inheritedModel,
   maxTurns,
+  onMaxTurnsReached,
   preserveToolUseResults,
   availableTools,
   permissionContextOverride,
@@ -309,6 +310,7 @@ export async function* runAgent({
   model?: ModelAlias
   inheritedModel?: string
   maxTurns?: number
+  onMaxTurnsReached?: (limit: number) => void
   /** Preserve toolUseResult on messages for subagents with viewable transcripts */
   preserveToolUseResults?: boolean
   /** Precomputed tool pool for the worker agent. Computed by the caller
@@ -803,6 +805,7 @@ export async function* runAgent({
       ) {
         // Handle max turns reached signal from query.ts
         if (message.attachment.type === 'max_turns_reached') {
+          onMaxTurnsReached?.(message.attachment.maxTurns)
           logForDebugging(
             `[Agent
 : $

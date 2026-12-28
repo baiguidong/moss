@@ -100,7 +100,11 @@ export function formatForkedSkillResult(
   result: string,
   requested: string | undefined,
   actual: string,
+  turnLimit?: number,
 ): string {
+  if (turnLimit !== undefined) {
+    result = `NOTE: The agent reached its ${turnLimit}-turn limit while still calling tools and produced no final report.`
+  }
   if (!requested || requested === actual) return result
   return `NOTE: The requested agent '${requested}' is not loaded. This skill ran with '${actual}' and its tools and instructions.\n${result}`
 }
@@ -167,6 +171,7 @@ async function executeForkedSkill(
 
   // Collect messages from the forked agent
   const agentMessages: Message[] = []
+  let turnLimit: number | undefined
 
   logForDebugging(
     `SkillTool executing forked skill ${commandName} with agent ${agentDefinition.agentType}`,
@@ -184,6 +189,7 @@ async function executeForkedSkill(
       canUseTool,
       isAsync: false,
       querySource: 'agent:custom',
+      onMaxTurnsReached: limit => { turnLimit = limit },
       model: command.model as ModelAlias | undefined,
       availableTools: context.options.tools,
       override: { agentId },
@@ -233,7 +239,7 @@ async function executeForkedSkill(
         commandName,
         status: 'forked',
         agentId,
-        result: formatForkedSkillResult(resultText, command.agent, agentDefinition.agentType),
+        result: formatForkedSkillResult(resultText, command.agent, agentDefinition.agentType, turnLimit),
       },
     }
   } finally {

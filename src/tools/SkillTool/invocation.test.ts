@@ -10,6 +10,16 @@ test('forked skill reports a missing named agent and preserves its replacement r
   expect(formatForkedSkillResult('report', undefined, 'general-purpose')).toBe('report')
 })
 
+test('a forked skill that exhausted its turn budget has no final report', () => {
+  const result = formatForkedSkillResult('Skill execution completed', 'bot', 'bot', 1)
+  expect(result).toContain('1-turn limit')
+  expect(result).toContain('no final report')
+  expect(result).not.toContain('Skill execution completed')
+  const fallback = formatForkedSkillResult('partial', 'missing', 'general-purpose', 2)
+  expect(fallback).toContain('general-purpose')
+  expect(fallback).toContain('2-turn limit')
+})
+
 test('manual-only skills direct the model to ask the user to run the command', async () => {
   const command = {
     name: 'manual-only-fixture',
