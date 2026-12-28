@@ -1,5 +1,14 @@
 import { expect, test } from 'bun:test'
-import { SkillTool } from './SkillTool.js'
+import { SkillTool, formatForkedSkillResult } from './SkillTool.js'
+
+test('forked skill reports a missing named agent and preserves its replacement result', () => {
+  const fallback = formatForkedSkillResult('report', 'missing', 'general-purpose')
+  expect(fallback).toContain("'missing'")
+  expect(fallback).toContain("'general-purpose'")
+  expect(fallback).toEndWith('\nreport')
+  expect(formatForkedSkillResult('report', 'actual', 'actual')).toBe('report')
+  expect(formatForkedSkillResult('report', undefined, 'general-purpose')).toBe('report')
+})
 
 test('manual-only skills direct the model to ask the user to run the command', async () => {
   const command = {

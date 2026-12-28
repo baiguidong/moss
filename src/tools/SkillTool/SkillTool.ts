@@ -96,6 +96,15 @@ const remoteSkillModules = feature('EXPERIMENTAL_SKILL_SEARCH')
   : null
 /* eslint-enable @typescript-eslint/no-require-imports */
 
+export function formatForkedSkillResult(
+  result: string,
+  requested: string | undefined,
+  actual: string,
+): string {
+  if (!requested || requested === actual) return result
+  return `NOTE: The requested agent '${requested}' is not loaded. This skill ran with '${actual}' and its tools and instructions.\n${result}`
+}
+
 /**
  * Executes a skill in a forked sub-agent context.
  * This runs the skill prompt in an isolated agent with its own token budget.
@@ -224,7 +233,7 @@ async function executeForkedSkill(
         commandName,
         status: 'forked',
         agentId,
-        result: resultText,
+        result: formatForkedSkillResult(resultText, command.agent, agentDefinition.agentType),
       },
     }
   } finally {
