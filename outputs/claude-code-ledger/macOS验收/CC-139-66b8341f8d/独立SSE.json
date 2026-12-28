@@ -1,0 +1,132 @@
+{
+  "sseIsoUp": [
+    {
+      "key": "ok",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "small",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "large",
+      "connections": 2,
+      "calls": 1,
+      "result": [
+        [
+          true,
+          "\"Connection closed\""
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "pair",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "sseIsoOld": [
+    {
+      "key": "ok",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "large",
+      "connections": 2,
+      "calls": 1,
+      "exit": 143,
+      "signal": null
+    }
+  ],
+  "sseIsolated": [
+    {
+      "key": "ok",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "small",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "large",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          true,
+          "\"MCP error -32000: Connection closed\""
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "key": "pair",
+      "connections": 1,
+      "calls": 1,
+      "result": [
+        [
+          false,
+          "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+        ]
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ]
+}
