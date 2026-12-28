@@ -5,6 +5,42 @@ import { limitMcpResponse } from './responseLimit.js'
 
 const call = JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/call' })
 
+function largeEvents(parts: Uint8Array[]) {
+  const body = new ReadableStream({
+    start(controller) {
+      for (const part of parts) controller.enqueue(part)
+      controller.close()
+    },
+  })
+  return limitMcpResponse(new Response(body, { headers: { 'content-type': 'text/event-stream' } }))
+}
+
+test('MCP limits each SSE frame independently across split line endings', async () => {
+  const size = 16 * 1024 * 1024
+  const chunk = new Uint8Array(size).fill(32)
+  for (const newline of ['\n', '\r', '\r\n']) {
+    const frame = chunk.subarray(0, size - newline.length)
+    const boundary = [...newline, ...newline].map(c => Uint8Array.of(c.charCodeAt(0)))
+    const response = largeEvents([frame, ...boundary, frame, ...boundary])
+    let read = 0
+    const reader = response.body!.getReader()
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      read += value.byteLength
+    }
+    assert.equal(read, 2 * (size + newline.length))
+  }
+})
+
+test('an oversized tool event reports uncertainty even with an open GET channel', async () => {
+  const chunk = new Uint8Array(16 * 1024 * 1024 + 1)
+  const response = guardToolStream(largeEvents([chunk]), call, false)
+  const text = await response.text()
+  assert.match(text, /"id":0/)
+  assert.match(text, /16 MB.*may have run/)
+})
+
 test('an oversized chunked JSON response stops before parsing or replay', async () => {
   let cancelled = false
   let reads = 0

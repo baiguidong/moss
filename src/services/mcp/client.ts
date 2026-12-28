@@ -480,7 +480,7 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
       // Without a working GET stream, an unanswered POST cannot deliver a
       // late result. A successful reconnect restores that possibility.
       getUnavailable = !response.ok
-      return response
+      return limitMcpResponse(response)
     }
 
     // Normalize headers and guarantee the Streamable-HTTP Accept value. new Headers()
@@ -525,8 +525,8 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
         signal: controller.signal,
       }))
       cleanup()
-      return getUnavailable && method === 'POST'
-        ? guardToolStream(response, init?.body)
+      return method === 'POST'
+        ? guardToolStream(response, init?.body, getUnavailable)
         : response
     } catch (error) {
       cleanup()
@@ -746,7 +746,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
             const proxyOptions = getProxyFetchOptions()
             // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
-            return fetchRemote(url, {
+            return limitMcpResponse(await fetchRemote(url, {
               ...init,
               ...proxyOptions,
               headers: {
@@ -756,7 +756,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
                 ...combinedHeaders,
                 Accept: 'text/event-stream',
               },
-            })
+            }))
           },
         }
 

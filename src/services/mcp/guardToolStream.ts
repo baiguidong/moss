@@ -3,7 +3,7 @@ import { McpResponseTooLargeError } from './responseLimit.js'
 
 // Without a GET channel the SDK cannot receive a late result after POST EOF.
 // Report the uncertain outcome on the original request without replaying it.
-export function guardToolStream(response: Response, body: unknown): Response {
+export function guardToolStream(response: Response, body: unknown, requireReply = true): Response {
   if (!response.ok || !response.body || typeof body !== 'string') return response
   const type = response.headers.get('content-type')?.split(';')[0]?.trim()
   if (type !== 'text/event-stream' && type !== 'application/json') return response
@@ -27,7 +27,9 @@ export function guardToolStream(response: Response, body: unknown): Response {
         if (error instanceof McpResponseTooLargeError) {
           return { jsonrpc: '2.0', id, error: { code: -32603, message: error.message } }
         }
+        if (!requireReply) throw error
       }
+      if (!requireReply) return data
       const entries = Array.isArray(data) ? data : [data]
       if (entries.some(entry => entry?.id === id && ('result' in entry || 'error' in entry))) {
         return data
@@ -60,9 +62,12 @@ export function guardToolStream(response: Response, body: unknown): Response {
   const stream = new ReadableStream<Uint8Array>({
     async pull(controller) {
       let part
+      let oversized = false
       try {
         part = await reader.read()
       } catch (error) {
+        oversized = error instanceof McpResponseTooLargeError
+        if (!requireReply && !oversized) throw error
         if (answered || (error instanceof Error && error.name === 'AbortError')) throw error
       }
       if (cancelled) return
@@ -71,10 +76,11 @@ export function guardToolStream(response: Response, body: unknown): Response {
         controller.enqueue(part.value)
         return
       }
-      if (!answered) {
+      if (!answered && (requireReply || oversized)) {
         const error = {
           code: -32603,
-          message: 'The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.',
+          message: oversized ? new McpResponseTooLargeError().message :
+            'The MCP tool stream closed without a reply. The outcome is unknown. Check for changes before retrying.',
         }
         const reply = JSON.stringify({ jsonrpc: '2.0', id, error })
         controller.enqueue(new TextEncoder().encode('\n\ndata: ' + reply + '\n\n'))

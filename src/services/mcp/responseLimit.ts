@@ -12,12 +12,34 @@ export class McpResponseTooLargeError extends Error {
 export function limitMcpResponse(response: Response): Response {
   if (!response.body) return response
   const type = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase()
-  if (type === 'text/event-stream') return response
+  const sse = type === 'text/event-stream'
   let bytes = 0
+  let emptyLine = true
+  let afterCR = false
   const body = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
-      bytes += chunk.byteLength
-      if (bytes > MAX_RESPONSE_BYTES) throw new McpResponseTooLargeError()
+      if (sse) {
+        // A blank line ends an SSE frame. CR, LF and CRLF are legal, and
+        // the two bytes of CRLF can arrive in separate network chunks.
+        for (const byte of chunk) {
+          const pairedLF = byte === 10 && afterCR
+          afterCR = byte === 13
+          if (pairedLF && bytes === 0) continue
+          if (!pairedLF && (byte === 10 || afterCR)) {
+            if (emptyLine) {
+              bytes = 0
+              continue
+            }
+            emptyLine = true
+          } else if (!pairedLF) {
+            emptyLine = false
+          }
+          if (++bytes > MAX_RESPONSE_BYTES) throw new McpResponseTooLargeError()
+        }
+      } else {
+        bytes += chunk.byteLength
+        if (bytes > MAX_RESPONSE_BYTES) throw new McpResponseTooLargeError()
+      }
       controller.enqueue(chunk)
     },
   }))
