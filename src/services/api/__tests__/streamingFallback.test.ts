@@ -192,6 +192,8 @@ async function runQuery(
   }),
   retryBudget?: RetryBudget,
   tools: Parameters<typeof queryModelWithStreaming>[0]['tools'] = [],
+  effortScope?: object,
+  prompt = 'Generate the two PDFs.',
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
   const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
@@ -206,7 +208,7 @@ async function runQuery(
   const output = []
   for await (const message of queryModelWithStreaming({
     messages: [
-      createUserMessage({ content: 'Generate the two PDFs.' }),
+      createUserMessage({ content: prompt }),
       createAssistantMessage({ content: [{
         type: 'tool_use', id: 'previous-tool', name: 'Bash', input: { command: 'generate-pdfs' },
       }] }),
@@ -222,7 +224,7 @@ async function runQuery(
       getToolPermissionContext: async () => getEmptyToolPermissionContext(),
       onStreamingFallback: () => { fallbacks++ },
       onIncompleteStream: reason => { incomplete.push(reason) },
-      retryBudget,
+      retryBudget, effortScope,
     },
   })) output.push(message)
   if (requests.length === 0) {
@@ -235,6 +237,27 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test('a rejected MCP schema is omitted once and only in its own session', async () => {
+    process.env.ENABLE_TOOL_SEARCH = 'false'
+    const reject = () => Response.json({
+      type: 'error', error: { type: 'invalid_request_error', message: 'tools.1.input_schema: invalid schema' },
+    }, { status: 400 })
+    const tools = [FileReadTool, { ...FileReadTool, name: 'mcp__fixture__probe', isMcp: true }]
+    const scope = {}
+    const first = await runQuery({}, reject(), reject(), undefined, tools, scope)
+    expect(first.requests).toHaveLength(2)
+    expect(first.requests[1]?.tools?.[0]).toEqual(first.requests[0]?.tools?.[0])
+    expect(first.requests[1]?.tools?.[1]).toMatchObject({ input_schema: { type: 'object' } })
+    expect(first.requests[1]?.tools?.[1]).not.toHaveProperty('input_schema.properties')
+    fetchSpy?.mockRestore()
+    const same = await runQuery({}, reject(), reject(), undefined, tools, scope, 'Second request')
+    expect(same.requests).toHaveLength(1)
+    expect(same.requests[0]?.tools?.[1]).not.toHaveProperty('input_schema.properties')
+    fetchSpy?.mockRestore()
+    const other = await runQuery({}, reject(), reject(), undefined, tools, {}, 'New session')
+    expect(other.requests[0]?.tools?.[1]).toHaveProperty('input_schema.properties')
+  })
+
   test.each([
     [400, 'ToolSearch is not supported', 2],
     [422, 'invalid request', 2],

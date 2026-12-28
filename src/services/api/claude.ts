@@ -687,6 +687,7 @@ function outputLimitError(
 }
 
 const sessionEffortLimits = new WeakMap<object, { key: string; level: string }>()
+const rejectedMcpSchemas = new WeakMap<object, Map<string, string>>()
 
 export type Options = {
   plainConversation?: boolean
@@ -1371,6 +1372,28 @@ async function* queryModelAttempt(
     } as unknown as BetaToolUnion)
   }
   const allTools = [...toolSchemas, ...extraToolSchemas]
+  // The API indexes the actual request, including built-ins. Replace only
+  // the rejected MCP schema, leaving the cached tool and local validation intact.
+  const scope = options.effortScope
+  const rejected = (scope && rejectedMcpSchemas.get(scope)) ?? new Map<string, string>()
+  const sessionId = getSessionId()
+  const omitMcpSchema = (index: number, cached = false): boolean => {
+    const tool = filteredTools[index]
+    const schema = toolSchemas[index]
+    if (!tool?.isMcp || !schema || !('input_schema' in schema) || allTools[index] !== schema) return false
+    const key = JSON.stringify([sessionId, options.model, tool.name])
+    const definition = JSON.stringify(schema.input_schema)
+    if (cached && rejected.get(key) !== definition) return false
+    if (!cached) {
+      rejected.set(key, definition)
+      if (scope) rejectedMcpSchemas.set(scope, rejected)
+    }
+    allTools[index] = { ...schema, input_schema: { type: 'object' } }
+    return true
+  }
+  if (rejected.size) {
+    for (let i = 0; i < toolSchemas.length; i++) omitMcpSchema(i, true)
+  }
 
   const isFastMode =
     isFastModeEnabled() &&
@@ -1545,6 +1568,9 @@ async function* queryModelAttempt(
         ? getBedrockExtraBodyParamsBetas(retryContext.model)
         : []
     const extraBodyParams = getExtraBodyParams(bedrockBetas)
+    if (!conversationMessages && !('tools' in extraBodyParams)) {
+      retryContext.omitMcpSchema = omitMcpSchema
+    }
     const bodyBetas = extraBodyParams.anthropic_beta
     if (context1m.rejected) {
       betasParams = betasParams.filter(b => b !== CONTEXT_1M_BETA_HEADER)

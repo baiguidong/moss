@@ -116,6 +116,7 @@ export interface RetryContext {
   thinkingConfig: ThinkingConfig
   omitThinking?: boolean
   context1m?: { rejected: boolean }
+  omitMcpSchema?: (index: number) => boolean
   fastMode?: boolean
 }
 
@@ -254,6 +255,17 @@ export async function* withRetry<T>(
         retryContext.context1m.rejected = true
         maxAttempts++
         continue
+      }
+
+      if (retryContext.omitMcpSchema && error instanceof APIError && error.status === 400) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const message = body?.error?.message
+        const field = typeof message === 'string' &&
+          /^tools\.(\d+)\.input_schema(?:[.:]|$)/.exec(message)
+        if (field && retryContext.omitMcpSchema(Number(field[1]))) {
+          maxAttempts++
+          continue
+        }
       }
 
       const effort = options.effortFallback
