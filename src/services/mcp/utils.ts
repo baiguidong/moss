@@ -540,9 +540,8 @@ export function extractAgentMcpServers(
 }
 
 /**
- * Extracts the MCP server base URL (without query string) for analytics logging.
- * Query strings are stripped because they can contain access tokens.
- * Trailing slashes are also removed for normalization.
+ * Only the remote origin is safe to display. Credentials can occur in
+ * userinfo, paths, queries and fragments, including expanded variables.
  * Returns undefined for stdio/sdk servers or if URL parsing fails.
  */
 export function getLoggingSafeMcpBaseUrl(
@@ -554,8 +553,9 @@ export function getLoggingSafeMcpBaseUrl(
 
   try {
     const url = new URL(config.url)
-    url.search = ''
-    return url.toString().replace(/\/$/, '')
+    return ['https:', 'http:', 'wss:', 'ws:'].includes(url.protocol)
+      ? url.origin
+      : undefined
   } catch {
     return undefined
   }

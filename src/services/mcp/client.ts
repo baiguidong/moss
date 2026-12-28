@@ -56,7 +56,6 @@ import {
   type PromptMessage,
   type ResourceLink,
 } from '@modelcontextprotocol/sdk/types.js'
-import mapValues from 'lodash-es/mapValues.js'
 import zipObject from 'lodash-es/zipObject.js'
 import pMap from 'p-map'
 import { getOriginalCwd, getSessionId } from '../../bootstrap/state.js'
@@ -650,6 +649,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
   totalServers: number; stdioCount: number; sseCount: number; httpCount: number; sseIdeCount: number; wsIdeCount: number
 }): Promise<MCPServerConnection> {
     const connectStartTime = Date.now()
+    const serverOrigin = getLoggingSafeMcpBaseUrl(serverRef)
     const cacheSessionId = getMcpCacheSessionId()
     let inProcessServer:
       | { connect(t: Transport): Promise<void>; close(): Promise<void> }
@@ -748,7 +748,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         )
         logMCPDebug(name, `SSE transport initialized, awaiting connection`)
       } else if (serverRef.type === 'sse-ide') {
-        logMCPDebug(name, `Setting up SSE-IDE transport to ${serverRef.url}`)
+        logMCPDebug(name, `Setting up SSE-IDE transport to ${serverOrigin}`)
         // IDE servers don't need authentication
         // TODO: Use the auth token provided in the lockfile
         const proxyOptions = getProxyFetchOptions()
@@ -807,7 +807,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       } else if (serverRef.type === 'ws') {
         logMCPDebug(
           name,
-          `Initializing WebSocket transport to ${serverRef.url}`,
+          `Initializing WebSocket transport to ${serverOrigin}`,
         )
 
         const combinedHeaders = await getMcpServerHeaders(name, serverRef)
@@ -821,16 +821,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           ...combinedHeaders,
         }
 
-        // Redact sensitive headers before logging
-        const wsHeadersForLogging = mapValues(wsHeaders, (value, key) =>
-          key.toLowerCase() === 'authorization' ? '[REDACTED]' : value,
-        )
-
         logMCPDebug(
           name,
           `WebSocket transport options: ${jsonStringify({
-            url: serverRef.url,
-            headers: wsHeadersForLogging,
+            url: serverOrigin,
+            headerNames: Object.keys(wsHeaders),
             hasSessionAuth: !!sessionIngressToken,
           })}`,
         )
@@ -854,7 +849,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         }
         transport = new WebSocketTransport(wsClient)
       } else if (serverRef.type === 'http') {
-        logMCPDebug(name, `Initializing HTTP transport to ${serverRef.url}`)
+        logMCPDebug(name, `Initializing HTTP transport to ${serverOrigin}`)
         logMCPDebug(
           name,
           `Node version: ${process.version}, Platform: ${process.platform}`,
@@ -911,20 +906,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           },
         }
 
-        // Redact sensitive headers before logging
-        const headersForLogging = transportOptions.requestInit?.headers
-          ? mapValues(
-              transportOptions.requestInit.headers as Record<string, string>,
-              (value, key) =>
-                key.toLowerCase() === 'authorization' ? '[REDACTED]' : value,
-            )
-          : undefined
-
         logMCPDebug(
           name,
           `HTTP transport options: ${jsonStringify({
-            url: serverRef.url,
-            headers: headersForLogging,
+            url: serverOrigin,
+            headerNames: Object.keys(transportOptions.requestInit?.headers ?? {}),
             hasAuthProvider: !!authProvider,
             timeoutMs: MCP_REQUEST_TIMEOUT_MS,
           })}`,
@@ -1030,7 +1016,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
 
       // For HTTP transport, try a basic connectivity test first
       if (serverRef.type === 'http') {
-        logMCPDebug(name, `Testing basic HTTP connectivity to ${serverRef.url}`)
+        logMCPDebug(name, `Testing basic HTTP connectivity to ${serverOrigin}`)
         try {
           const testUrl = new URL(serverRef.url)
           logMCPDebug(
@@ -1107,7 +1093,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           logMCPDebug(
             name,
             `SSE Connection failed after ${elapsed}ms: ${jsonStringify({
-              url: serverRef.url,
+              url: serverOrigin,
               error: error.message,
               errorType: error.constructor.name,
               stack: error.stack,

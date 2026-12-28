@@ -1,6 +1,7 @@
 import reject from 'lodash-es/reject.js'
 import { z } from 'zod/v4'
 import { performMCPOAuthFlow } from '../../services/mcp/auth.js'
+import { getLoggingSafeMcpBaseUrl } from '../../services/mcp/utils.js'
 import {
   clearMcpAuthCache,
   reconnectMcpServerImpl,
@@ -31,11 +32,6 @@ export type McpAuthOutput = {
   authUrl?: string
 }
 
-function getConfigUrl(config: ScopedMcpServerConfig): string | undefined {
-  if ('url' in config) return config.url
-  return undefined
-}
-
 /**
  * Creates a pseudo-tool for an MCP server that is installed but not
  * authenticated. Surfaced in place of the server's real tools so the model
@@ -51,7 +47,7 @@ export function createMcpAuthTool(
   serverName: string,
   config: ScopedMcpServerConfig,
 ): Tool<InputSchema, McpAuthOutput> {
-  const url = getConfigUrl(config)
+  const url = getLoggingSafeMcpBaseUrl(config)
   const transport = config.type ?? 'stdio'
   const location = url ? `${transport} at ${url}` : transport
   const appId = getSessionRuntimeContext()?.appToolPolicy?.mcpServers[serverName]?.appId
