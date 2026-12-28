@@ -354,7 +354,7 @@ describe('independent stream recovery policy', () => {
   })
   test.each(['api_error', 'overloaded_error'])(
     'keeps completed text and reports a mid-stream %s without replay',
-    async type => {
+    async (type: string) => {
       const result = await runQuery({}, sse([...text, {
         type: 'error', error: { type, message: 'Server unavailable' },
       }]))

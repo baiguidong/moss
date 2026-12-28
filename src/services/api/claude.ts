@@ -2497,7 +2497,7 @@ async function* queryModelAttempt(
 
       // A fresh completion would replace the text already shown to the user.
       const hasPartialText = newMessages.some(message =>
-        message.message.content.some(block => block.type === 'text' && block.text.trim()),
+        message.message.content.some((block: BetaContentBlock) => block.type === 'text' && block.text.trim()),
       )
       if (
         hasPartialText && !signal.aborted &&
