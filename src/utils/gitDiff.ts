@@ -38,6 +38,27 @@ const MAX_DIFF_SIZE_BYTES = 1_000_000 // 1 MB - skip files larger than this
 const MAX_LINES_PER_FILE = 400 // GitHub's auto-load limit
 const MAX_FILES_FOR_DETAILS = 500 // Skip per-file details if more files than this
 
+async function workingTreeDiff(format: string[] = []) {
+  const options = { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false }
+  const diff = (ref: string) => execFileNoThrow(
+    gitExe(),
+    ['--no-optional-locks', 'diff', '--no-color', ref, ...format, '--'],
+    options,
+  )
+  const result = await diff('HEAD')
+  if (result.code !== 128) return result
+
+  // Without an initial commit, comparing against the empty tree accounts
+  // for both staged and unstaged changes to a file exactly once.
+  const head = await execFileNoThrow(gitExe(), ['rev-parse', '--verify', '--quiet', 'HEAD'], options)
+  if (head.code !== 1) return result
+  const tree = await execFileNoThrow(gitExe(), ['hash-object', '-t', 'tree', '--stdin'], {
+    ...options, stdin: 'ignore',
+  })
+  if (tree.code !== 0 || !tree.stdout) return result
+  return diff(tree.stdout.trim())
+}
+
 /**
  * Fetch git diff stats and hunks comparing working tree to HEAD.
  * Returns null if not in a git repo or if git commands fail.
@@ -59,11 +80,7 @@ export async function fetchGitDiff(): Promise<GitDiffResult | null> {
   // Quick probe: use --shortstat to get totals without loading all content.
   // This is O(1) memory and lets us detect massive diffs (e.g., jj workspaces)
   // before committing to expensive operations.
-  const { stdout: shortstatOut, code: shortstatCode } = await execFileNoThrow(
-    gitExe(),
-    ['--no-optional-locks', 'diff', '--no-color', 'HEAD', '--shortstat', '--'],
-    { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false },
-  )
+  const { stdout: shortstatOut, code: shortstatCode } = await workingTreeDiff(['--shortstat'])
 
   if (shortstatCode === 0) {
     const quickStats = parseShortstat(shortstatOut)
@@ -79,11 +96,7 @@ export async function fetchGitDiff(): Promise<GitDiffResult | null> {
   }
 
   // Get stats via --numstat (all uncommitted changes vs HEAD)
-  const { stdout: numstatOut, code: numstatCode } = await execFileNoThrow(
-    gitExe(),
-    ['--no-optional-locks', 'diff', '--no-color', 'HEAD', '--numstat', '--'],
-    { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false },
-  )
+  const { stdout: numstatOut, code: numstatCode } = await workingTreeDiff(['--numstat'])
 
   if (numstatCode !== 0) return null
 
@@ -121,11 +134,7 @@ export async function fetchGitDiffHunks(): Promise<
     return new Map()
   }
 
-  const { stdout: diffOut, code: diffCode } = await execFileNoThrow(
-    gitExe(),
-    ['--no-optional-locks', 'diff', '--no-color', 'HEAD', '--'],
-    { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false },
-  )
+  const { stdout: diffOut, code: diffCode } = await workingTreeDiff()
 
   if (diffCode !== 0) {
     return new Map()
