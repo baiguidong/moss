@@ -484,6 +484,7 @@ export class QueryEngine {
       ),
       mcpClients,
       customSystemPrompt: customPrompt,
+      loadedNestedMemoryPaths: this.loadedNestedMemoryPaths,
     })
     logForDiagnosticsNoPII(
       'info',

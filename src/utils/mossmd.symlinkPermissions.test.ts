@@ -51,6 +51,38 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true })
 })
 
+test('headless prompt marks additional instructions as loaded but keeps conditional rules pending', async () => {
+  const { fetchSystemPromptParts } = await import('./queryContext.js')
+  const nested = join(workspace, 'feature')
+  const nestedRules = join(nested, '.moss', 'rules')
+  await mkdir(nestedRules, { recursive: true })
+  const instructions = join(nested, 'AGENTS.md')
+  const general = join(nestedRules, 'general.md')
+  const conditional = join(nestedRules, 'conditional.md')
+  await writeFile(instructions, 'FEATURE_INSTRUCTIONS')
+  await writeFile(general, 'FEATURE_GENERAL')
+  await writeFile(conditional, '---\npaths: ["**/*.ts"]\n---\nFEATURE_CONDITIONAL')
+  const previous = process.env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD
+  try {
+    process.env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD = '1'
+    setAdditionalDirectoriesForMossMd([nested])
+    const loadedNestedMemoryPaths = new Set<string>()
+    const { userContext } = await fetchSystemPromptParts({
+      tools: [], mainLoopModel: 'sonnet', mcpClients: [], customSystemPrompt: 'test',
+      additionalWorkingDirectories: [nested], loadedNestedMemoryPaths,
+    })
+    expect(userContext.mossMd).toContain('FEATURE_INSTRUCTIONS')
+    expect(userContext.mossMd).toContain('FEATURE_GENERAL')
+    expect(userContext.mossMd).not.toContain('FEATURE_CONDITIONAL')
+    expect(loadedNestedMemoryPaths.has(instructions)).toBe(true)
+    expect(loadedNestedMemoryPaths.has(general)).toBe(true)
+    expect(loadedNestedMemoryPaths.has(conditional)).toBe(false)
+  } finally {
+    if (previous === undefined) delete process.env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD
+    else process.env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD = previous
+  }
+})
+
 async function configure(permissions: object, user = false) {
   const dir = user ? join(root, 'config') : join(workspace, '.moss')
   await writeFile(join(dir, 'settings.json'), JSON.stringify({ permissions }))

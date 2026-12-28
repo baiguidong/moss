@@ -10,6 +10,7 @@
  */
 
 import type { Command } from '../commands.js'
+import { getAdditionalDirectoriesForMossMd } from '../bootstrap/state.js'
 import { getSystemPrompt } from '../constants/prompts.js'
 import { getSystemContext, getUserContext } from '../context.js'
 import type { MCPServerConnection } from '../services/mcp/types.js'
@@ -22,6 +23,7 @@ import { createAbortController } from './abortController.js'
 import type { FileStateCache } from './fileStateCache.js'
 import type { CacheSafeParams } from './forkedAgent.js'
 import { getMainLoopModel } from './model/model.js'
+import { getMemoryFiles } from './mossmd.js'
 import { asSystemPrompt } from './systemPromptType.js'
 import type { ThinkingConfig } from './thinking.js'
 
@@ -45,12 +47,14 @@ export async function fetchSystemPromptParts({
   additionalWorkingDirectories,
   mcpClients,
   customSystemPrompt,
+  loadedNestedMemoryPaths,
 }: {
   tools: Tools
   mainLoopModel: string
   additionalWorkingDirectories: string[]
   mcpClients: MCPServerConnection[]
   customSystemPrompt: string | undefined
+  loadedNestedMemoryPaths?: Set<string>
 }): Promise<{
   defaultSystemPrompt: string[]
   userContext: { [k: string]: string }
@@ -68,6 +72,13 @@ export async function fetchSystemPromptParts({
     getUserContext(),
     customSystemPrompt !== undefined ? Promise.resolve({}) : getSystemContext(),
   ])
+  if (loadedNestedMemoryPaths && userContext.mossMd && getAdditionalDirectoriesForMossMd().length) {
+    // Reuse the cached prompt inputs. Conditional rules are loaded later, on
+    // a matching file access, and must not be marked as read here.
+    for (const file of await getMemoryFiles()) {
+      if (file.content) loadedNestedMemoryPaths.add(file.path)
+    }
+  }
   return { defaultSystemPrompt, userContext, systemContext }
 }
 
