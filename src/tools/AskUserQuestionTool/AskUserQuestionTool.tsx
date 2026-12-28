@@ -52,8 +52,10 @@ const UNIQUENESS_REFINE = {
   },
   message: 'Question texts must be unique, option labels must be unique within each question'
 } as const;
+const answersSchema = lazySchema(() => z.record(z.string(), z.union([z.string(), z.array(z.string())])));
 const commonFields = lazySchema(() => ({
-  answers: z.record(z.string(), z.string()).optional().describe('User answers collected by the permission component'),
+  // Keep the model-facing schema stable. SDK permission callbacks may return arrays.
+  answers: answersSchema().meta({ additionalProperties: { type: 'string' } }).optional().describe('User answers collected by the permission component'),
   annotations: annotationsSchema(),
   metadata: z.object({
     source: z.string().optional().describe('Optional identifier for the source of this question (e.g., "remember" for /remember command). Used for analytics tracking.')
@@ -68,7 +70,7 @@ const inputSchema = lazySchema(() => z.strictObject({
 type InputSchema = ReturnType<typeof inputSchema>;
 const outputSchema = lazySchema(() => z.object({
   questions: z.array(questionSchema()).describe('The questions that were asked'),
-  answers: z.record(z.string(), z.string()).describe('The answers provided by the user (question text -> answer string; multi-select answers are comma-separated)'),
+  answers: answersSchema().describe('User answers by question text, including arrays of selected options'),
   annotations: annotationsSchema()
 }));
 type OutputSchema = ReturnType<typeof outputSchema>;
@@ -104,7 +106,7 @@ function AskUserQuestionResultMessage(t0) {
 }
 function _temp(t0) {
   const [questionText, answer] = t0;
-  return <Text key={questionText} color="inactive">· {questionText} → {answer}</Text>;
+  return <Text key={questionText} color="inactive">· {questionText} → {Array.isArray(answer) ? answer.join(', ') : answer}</Text>;
 }
 export const AskUserQuestionTool: Tool<InputSchema, Output> = buildTool({
   name: ASK_USER_QUESTION_TOOL_NAME,
@@ -222,8 +224,9 @@ export const AskUserQuestionTool: Tool<InputSchema, Output> = buildTool({
       const annotation = annotations?.[questionText];
       const question = questions?.find(q => q.question === questionText);
       const labels = new Set(question?.options.map(option => option.label));
-      const selectedOnly = labels.has(answer) || (question?.multiSelect &&
-        answer.split(', ').every(value => labels.has(value)));
+      const selectedOnly = Array.isArray(answer)
+        ? question?.multiSelect && answer.length > 0 && answer.every(value => labels.has(value))
+        : labels.has(answer) || (question?.multiSelect && answer.split(', ').every(value => labels.has(value)));
       if (!selectedOnly || annotation?.notes) hasFreeText = true;
       const parts = [`"${questionText}"="${answer}"`];
       if (annotation?.preview) parts.push(`selected preview:\n${annotation.preview}`);
