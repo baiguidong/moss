@@ -1,5 +1,9 @@
 import { expect, spyOn, test } from 'bun:test'
+import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
+import { homedir, tmpdir } from 'node:os'
+import { join } from 'node:path'
 import * as state from '../bootstrap/state.js'
+import * as cwd from './cwd.js'
 import type { ToolUseContext } from '../Tool.js'
 import { executePreToolHooks } from './hooks.js'
 import * as config from './hooks/hooksConfigSnapshot.js'
@@ -70,6 +74,27 @@ test('a late Bash allow cannot erase a Monitor rewrite', async () => {
   }
   expect(decisions).toHaveLength(1)
   expect(decisions.at(-1)).toEqual({ command: 'echo monitor' })
+})
+
+test('command hooks can still block after the working directory disappears', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'hook-dir-'))
+  const missing = join(root, 'gone')
+  const file = join(root, 'file')
+  try {
+    await writeFile(file, 'not a directory')
+    for (const [current, project, expected] of [
+      [root, missing, root], [missing, root, root], [file, missing, homedir()],
+    ] as const) {
+      using currentDir = spyOn(cwd, 'getCwd').mockReturnValue(current)
+      using originalDir = spyOn(state, 'getOriginalCwd').mockReturnValue(current)
+      using projectDir = spyOn(state, 'getProjectRoot').mockReturnValue(project)
+      const result = await preTool('', 0, ['pwd -P >&2; exit 2'])
+      expect(result.find(r => r.blockingError)?.blockingError?.blockingError)
+        .toContain(await realpath(expected))
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
 })
 
 test('exit 2 blocks even with an allow, additional context or invalid JSON', async () => {

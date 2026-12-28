@@ -4,7 +4,8 @@
  */
 import { basename } from 'path'
 import { spawn, type ChildProcessWithoutNullStreams } from 'child_process'
-import { pathExists } from './file.js'
+import { homedir } from 'node:os'
+import { getFsImplementation } from './fsOperations.js'
 import { wrapSpawn } from './ShellCommand.js'
 import { TaskOutput } from './task/TaskOutput.js'
 import { getCwd } from './cwd.js'
@@ -31,7 +32,6 @@ import {
   isSessionPersistenceDisabled,
   getStatsStore,
   addToTurnHookDuration,
-  getOriginalCwd,
   getMainThreadAgentType,
 } from '../bootstrap/state.js'
 import { checkHasTrustDialogAccepted } from './config.js'
@@ -961,14 +961,20 @@ async function execCommandHook(
     envVars.CLAUDE_ENV_FILE = await getHookEnvFilePath(hookEvent, hookIndex)
   }
 
-  // When agent worktrees are removed, getCwd() may return a deleted path via
-  // AsyncLocalStorage. Validate before spawning since spawn() emits async
-  // 'error' events for missing cwd rather than throwing synchronously.
+  // A removed worktree may also be the original cwd, or have been
+  // replaced by a file. Only change the hook process's launch directory.
   const hookCwd = getCwd()
-  const safeCwd = (await pathExists(hookCwd)) ? hookCwd : getOriginalCwd()
+  let safeCwd = homedir()
+  for (const candidate of new Set([hookCwd, projectDir])) {
+    const stat = await getFsImplementation().stat(candidate).catch(() => undefined)
+    if (stat?.isDirectory()) {
+      safeCwd = candidate
+      break
+    }
+  }
   if (safeCwd !== hookCwd) {
     logForDebugging(
-      `Hooks: cwd ${hookCwd} not found, falling back to original cwd`,
+      `Hooks: cwd ${hookCwd} unavailable, falling back to ${safeCwd}`,
       { level: 'warn' },
     )
   }
