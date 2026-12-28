@@ -1,0 +1,191 @@
+{
+  "rea": {
+    "receivedUp350": {
+      "evidence_id": "ev_5ce5981acd10642601d6ae5a58d93bd1e58dd9a1f06636a4794006b309211e68",
+      "exit": 0,
+      "results": [
+        {
+          "key": "short240",
+          "storedTimeRelativeMs": {
+            "expiresAt": 240000,
+            "receivedAt": -60000
+          },
+          "refresh": 0,
+          "used": [
+            "initial",
+            "initial",
+            "initial",
+            "initial",
+            "initial"
+          ],
+          "exit": 0
+        },
+        {
+          "key": "short90",
+          "storedTimeRelativeMs": {
+            "expiresAt": 312509,
+            "receivedAt": 12509
+          },
+          "refresh": 3,
+          "used": [
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed"
+          ],
+          "exit": 0
+        },
+        {
+          "key": "short160",
+          "storedTimeRelativeMs": {
+            "expiresAt": 160000,
+            "receivedAt": -140000
+          },
+          "refresh": 0,
+          "used": [
+            "initial",
+            "initial",
+            "initial",
+            "initial",
+            "initial"
+          ],
+          "exit": 0
+        },
+        {
+          "key": "short140",
+          "storedTimeRelativeMs": {
+            "expiresAt": 140000,
+            "receivedAt": -160000
+          },
+          "refresh": 3,
+          "used": [
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed"
+          ],
+          "exit": 143
+        }
+      ]
+    },
+    "saveUp350": {
+      "evidence_id": "ev_ce92ad5ee548181cc335e28515fc70a7a88750ebc2fac1738be77651e9dc933f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "legacy220x300",
+          "storedTimeRelativeMs": {
+            "expiresAt": 307374,
+            "receivedAt": 7374
+          },
+          "refresh": 2,
+          "used": [
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed"
+          ],
+          "exit": 0
+        },
+        {
+          "key": "legacy220x3600",
+          "storedTimeRelativeMs": {
+            "expiresAt": 3606259
+          },
+          "refresh": 2,
+          "used": [
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed"
+          ],
+          "exit": 0
+        }
+      ]
+    },
+    "oaUp350": {
+      "evidence_id": "ev_72dfdb69e33b68349abc98501e77e77e5de1c6754a9ee93da98e62dee9aff0c9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "legacy240",
+          "refresh": 1,
+          "used": [
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed",
+            "refreshed"
+          ],
+          "exit": 0
+        },
+        {
+          "key": "legacy360",
+          "refresh": 0,
+          "used": [
+            "initial",
+            "initial",
+            "initial",
+            "initial",
+            "initial"
+          ],
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "key": "short240",
+      "calls": 0,
+      "starts": 1,
+      "events": [
+        {
+          "search": true,
+          "mcp": 0
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "used": [
+        "initial",
+        "initial",
+        "initial",
+        "initial"
+      ],
+      "counted": 1
+    },
+    {
+      "key": "short90",
+      "calls": 0,
+      "starts": 1,
+      "events": [
+        {
+          "search": true,
+          "mcp": 0
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "discovery": 2,
+      "refresh": 1,
+      "used": [
+        "refreshed",
+        "refreshed",
+        "refreshed",
+        "refreshed"
+      ],
+      "counted": 1
+    }
+  ]
+}
