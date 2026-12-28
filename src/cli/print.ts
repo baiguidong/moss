@@ -1527,7 +1527,7 @@ function runHeadlessStreaming(
   // Shared tool assembly for ask() and the get_context_usage control request.
   // Startup, SDK and dynamic servers all publish to appState.mcp.tools.
   // Merging their older snapshots here would restore disabled tools.
-  const buildAllTools = (appState: AppState): Tools => {
+  const buildTurnTools = (appState: AppState) => {
     const assembledTools = assembleToolPool(
       appState.toolPermissionContext,
       appState.mcp.tools,
@@ -1556,9 +1556,10 @@ function runHeadlessStreaming(
     const agentType = getMainThreadAgentType()
     const mainAgent = agentType && agents.find(agent => agent.agentType === agentType)
     return mainAgent
-      ? resolveAgentTools(mainAgent, allTools, false, true).resolvedTools
-      : allTools
+      ? resolveAgentTools(mainAgent, allTools, false, true)
+      : { resolvedTools: allTools, allowedAgentTypes: undefined }
   }
+  const buildAllTools = (state: AppState): Tools => buildTurnTools(state).resolvedTools
 
   // Helper to apply MCP server changes - used by both mcp_set_servers control message
   // and background plugin installation.
@@ -1840,7 +1841,7 @@ function runHeadlessStreaming(
             ...dynamicMcpState.clients,
           ]
           registerElicitationHandlers(allMcpClients)
-          const allTools = buildAllTools(appState)
+          const { resolvedTools: allTools, allowedAgentTypes } = buildTurnTools(appState)
 
           for (const uuid of batchUuids) {
             notifyCommandLifecycle(uuid, 'started')
@@ -2032,6 +2033,7 @@ function runHeadlessStreaming(
                   'elicitationId' in params ? params.elicitationId : undefined,
                 ),
               agents: currentAgents,
+              allowedAgentTypes,
               orphanedPermission: cmd.orphanedPermission,
               setSDKStatus: status => {
                 output.enqueue({

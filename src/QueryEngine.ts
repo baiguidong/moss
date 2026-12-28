@@ -138,6 +138,7 @@ export type QueryEngineConfig = {
   commands: Command[]
   mcpClients: MCPServerConnection[]
   agents: AgentDefinition[]
+  allowedAgentTypes?: string[]
   canUseTool: CanUseToolFn
   getAppState: () => AppState
   setAppState: (f: (prev: AppState) => AppState) => void
@@ -557,7 +558,7 @@ export class QueryEngine {
         customSystemPrompt,
         appendSystemPrompt,
         mainSessionSystemPrompt,
-        agentDefinitions: { activeAgents: agents, allAgents: [] },
+        agentDefinitions: { activeAgents: agents, allAgents: [], allowedAgentTypes: this.config.allowedAgentTypes },
         theme: resolveThemeSetting(getGlobalConfig().theme),
         maxBudgetUsd,
         refreshTools,
@@ -763,7 +764,7 @@ export class QueryEngine {
         appendSystemPrompt,
         mainSessionSystemPrompt,
         theme: resolveThemeSetting(getGlobalConfig().theme),
-        agentDefinitions: { activeAgents: agents, allAgents: [] },
+        agentDefinitions: { activeAgents: agents, allAgents: [], allowedAgentTypes: this.config.allowedAgentTypes },
         maxBudgetUsd,
         refreshTools,
         shouldFinishAfterTools: () => this.finishAfterTools,
@@ -1578,6 +1579,7 @@ export async function* ask({
   includePartialMessages = false,
   handleElicitation,
   agents = [],
+  allowedAgentTypes,
   setSDKStatus,
   orphanedPermission,
   deferredPermissions,
@@ -1612,6 +1614,7 @@ export async function* ask({
   includePartialMessages?: boolean
   handleElicitation?: ToolUseContext['handleElicitation']
   agents?: AgentDefinition[]
+  allowedAgentTypes?: string[]
   setSDKStatus?: (status: SDKStatus) => void
   orphanedPermission?: OrphanedPermission
   deferredPermissions?: DeferredPermissionResume[]
@@ -1623,6 +1626,7 @@ export async function* ask({
     commands,
     mcpClients,
     agents,
+    allowedAgentTypes,
     canUseTool,
     getAppState,
     setAppState,

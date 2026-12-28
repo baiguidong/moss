@@ -363,18 +363,20 @@ export const AgentTool = buildTool({
       const {
         allowedAgentTypes
       } = toolUseContext.options.agentDefinitions;
-      const agents = filterDeniedAgents(
-      // When allowedAgentTypes is set (from Agent(x,y) tool spec), restrict to those types
-      allowedAgentTypes ? allAgents.filter(a => allowedAgentTypes.includes(a.agentType)) : allAgents, appState.toolPermissionContext, AGENT_TOOL_NAME);
+      const candidates = allowedAgentTypes
+        ? allAgents.filter(a => allowedAgentTypes.includes(a.agentType))
+        : allAgents;
+      const agents = filterDeniedAgents(candidates, appState.toolPermissionContext, AGENT_TOOL_NAME);
       const found = agents.find(agent => agent.agentType === effectiveType);
       if (!found) {
-        // Check if the agent exists but is denied by permission rules
-        const agentExistsButDenied = allAgents.find(agent => agent.agentType === effectiveType);
-        if (agentExistsButDenied) {
+        if (candidates.some(agent => agent.agentType === effectiveType)) {
           const denyRule = getDenyRuleForAgent(appState.toolPermissionContext, AGENT_TOOL_NAME, effectiveType);
           throw new Error(`Agent type '${effectiveType}' has been denied by permission rule '${AGENT_TOOL_NAME}(${effectiveType})' from ${denyRule?.source ?? 'settings'}.`);
         }
-        throw new Error(`Agent type '${effectiveType}' not found. Available agents: ${agents.map(a => a.agentType).join(', ')}`);
+        const reason = subagent_type === undefined
+          ? 'subagent_type is required: the general-purpose agent is not available in this session.'
+          : `Agent type '${effectiveType}' not found.`;
+        throw new Error(`${reason} Available agents: ${agents.map(a => a.agentType).join(', ')}`);
       }
       selectedAgent = found;
     }

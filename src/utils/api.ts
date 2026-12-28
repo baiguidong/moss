@@ -151,9 +151,12 @@ export async function toolToAPISchema(
   const swarmKey = SWARM_FIELDS_BY_TOOL[tool.name]
     ? `${baseCacheKey}:agent-teams=${isAgentSwarmsEnabled() ? 'on' : 'off'}`
     : baseCacheKey
-  const cacheKey = tool.name === AGENT_TOOL_NAME && options.tools.some(t => t.name === SEND_MESSAGE_TOOL_NAME)
+  const messagingKey = tool.name === AGENT_TOOL_NAME && options.tools.some(t => t.name === SEND_MESSAGE_TOOL_NAME)
     ? `${swarmKey}:send-message`
     : swarmKey
+  const cacheKey = tool.name === AGENT_TOOL_NAME && options.allowedAgentTypes
+    ? `${messagingKey}:agents=${JSON.stringify(options.allowedAgentTypes)}`
+    : messagingKey
   const cache = getToolSchemaCache()
   let base = cache.get(cacheKey)
   if (!base) {

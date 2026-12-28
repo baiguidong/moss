@@ -208,7 +208,9 @@ ${agentListSection}
 ${
   forkEnabled
     ? `When using the ${AGENT_TOOL_NAME} tool, specify a subagent_type to use a specialized agent, or omit it to fork yourself — a fork inherits your full conversation context.`
-    : `When using the ${AGENT_TOOL_NAME} tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-purpose agent is used.`
+    : effectiveAgents.some(agent => agent.agentType === 'general-purpose')
+      ? `When using the ${AGENT_TOOL_NAME} tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-purpose agent is used.`
+      : 'subagent_type is required. Choose one of the available agents.'
 }`
 
   // Coordinator mode gets the slim prompt -- the coordinator system prompt

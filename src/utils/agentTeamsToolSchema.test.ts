@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { getEmptyToolPermissionContext } from '../Tool.js'
 import { AgentTool } from '../tools/AgentTool/AgentTool.js'
+import { GENERAL_PURPOSE_AGENT } from '../tools/AgentTool/built-in/generalPurposeAgent.js'
 import { SendMessageTool } from '../tools/SendMessageTool/SendMessageTool.js'
 import { asSessionId } from '../types/ids.js'
 import { toolToAPISchema } from './api.js'
@@ -9,6 +10,21 @@ import { clearToolSchemaCache, getToolSchemaCache } from './toolSchemaCache.js'
 
 describe('Agent Teams tool exposure', () => {
   beforeEach(() => clearToolSchemaCache())
+
+  test('a named agent subset cannot inherit the general-purpose default', async () => {
+    const render = (allowedAgentTypes?: string[]) => toolToAPISchema(AgentTool, {
+      getToolPermissionContext: async () => getEmptyToolPermissionContext(),
+      tools: [AgentTool],
+      agents: [GENERAL_PURPOSE_AGENT, { ...GENERAL_PURPOSE_AGENT, agentType: 'worker' }],
+      allowedAgentTypes,
+    })
+    const defaultHint = 'If omitted, the general-purpose agent is used.'
+    expect(JSON.stringify(await render())).toContain(defaultHint)
+    const restricted = JSON.stringify(await render(['worker']))
+    expect(restricted).not.toContain(defaultHint)
+    expect(restricted).toContain('subagent_type is required')
+    expect(JSON.stringify(await render())).toContain(defaultHint)
+  })
 
   test('agent descriptions follow the tools available to the caller', async () => {
     const render = (send: boolean) => toolToAPISchema(AgentTool, {
