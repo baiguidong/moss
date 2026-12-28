@@ -1086,6 +1086,7 @@ export async function removeAgentWorktree(
   worktreeBranch?: string,
   gitRoot?: string,
   hookBased?: boolean,
+  { force = true } = {},
 ): Promise<boolean> {
   if (hookBased) {
     const hookRan = await executeWorktreeRemoveHook(worktreePath)
@@ -1111,7 +1112,7 @@ export async function removeAgentWorktree(
   const { code: removeCode, stderr: removeError } =
     await execFileNoThrowWithCwd(
       gitExe(),
-      ['worktree', 'remove', '--force', worktreePath],
+      ['worktree', 'remove', ...(force ? ['--force'] : []), worktreePath],
       { cwd: gitRoot },
     )
 
@@ -1165,14 +1166,11 @@ const EPHEMERAL_WORKTREE_PATTERNS = [
  * Safety:
  * - Only touches slugs matching ephemeral patterns (never user-named worktrees)
  * - Skips the current session's worktree
- * - Fail-closed: skips if git status fails or shows tracked changes
- *   (-uno: untracked files in a 30-day-old crashed agent worktree are build
- *   artifacts; skipping the untracked scan is 5-10× faster on large repos)
+ * - Skips failed status checks, tracked changes and untracked files, even
+ *   when the local Git configuration normally hides untracked files
  * - Fail-closed: skips if any commits aren't reachable from a remote
  *
- * `git worktree remove --force` handles both the directory and git's internal
- * worktree tracking. If git doesn't recognize the path as a worktree (orphaned
- * dir), it's left in place — a later readdir finding it stale again is harmless.
+ * Let Git check again at removal time in case a writer arrived during the scan.
  */
 export async function cleanupStaleAgentWorktrees(
   cutoffDate: Date,
@@ -1225,7 +1223,7 @@ export async function cleanupStaleAgentWorktrees(
     const [status, unpushed] = await Promise.all([
       execFileNoThrowWithCwd(
         gitExe(),
-        ['--no-optional-locks', 'status', '--porcelain', '-uno'],
+        ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=normal'],
         { cwd: worktreePath },
       ),
       execFileNoThrowWithCwd(
@@ -1242,7 +1240,7 @@ export async function cleanupStaleAgentWorktrees(
     }
 
     if (
-      await removeAgentWorktree(worktreePath, worktreeBranchName(slug), gitRoot)
+      await removeAgentWorktree(worktreePath, worktreeBranchName(slug), gitRoot, false, { force: false })
     ) {
       removed++
     }

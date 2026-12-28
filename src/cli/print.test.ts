@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
-import { cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
+import { cleanupStaleAgentWorktrees, cleanupWorktree, copyWorktreeIncludeFiles, getCurrentWorktreeSession, keepWorktree, restoreWorktreeSession } from '../utils/worktree.js'
 import * as sessionRestore from '../utils/sessionRestore.js'
 import * as storage from '../utils/sessionStorage.js'
 import { createTextResultWriter, getCanUseToolFn, getPrintTurnCwd, isDuplicatePrompt, joinPromptValues, restorePrintSessionMetadata } from './print.js'
@@ -24,6 +24,33 @@ test('worktree includes keep unquoted names in the root and ignored directories'
     for (const name of [...names, 'other.txt']) await writeFile(join(repo, name), name)
     expect((await copyWorktreeIncludeFiles(repo, side)).sort()).toEqual(names.sort())
     for (const name of names) expect(await readFile(join(side, name), 'utf8')).toBe(name)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('stale cleanup preserves untracked drafts even when git status hides them', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-stale-')))
+  const git = (...args: string[]) => {
+    const result = spawnSync('git', args, { cwd: root, env: { HOME: root, PATH: process.env.PATH } })
+    expect(result.status).toBe(0)
+  }
+  try {
+    git('init', '-b', 'main')
+    git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-m', 'initial')
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    git('config', 'status.showUntrackedFiles', 'no')
+    const dir = join(root, '.moss', 'worktrees')
+    const dirty = join(dir, 'agent-a1234567')
+    const clean = join(dir, 'agent-a7654321')
+    git('worktree', 'add', '-b', 'worktree-agent-a1234567', dirty)
+    git('worktree', 'add', '-b', 'worktree-agent-a7654321', clean)
+    await writeFile(join(dirty, 'draft'), 'untracked')
+    const removed = await runWithCwdOverride(root, () =>
+      cleanupStaleAgentWorktrees(new Date(Date.now() + 60_000)))
+    expect(removed).toBe(1)
+    expect(await readFile(join(dirty, 'draft'), 'utf8')).toBe('untracked')
+    await expect(realpath(clean)).rejects.toThrow()
   } finally {
     await rm(root, { recursive: true, force: true })
   }
