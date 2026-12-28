@@ -1,0 +1,1225 @@
+{
+  "rea": {
+    "autoUp344": {
+      "evidence_id": "ev_c62779335cd88a098ac682d0fea4ce11f59700205f443e13552e9c026d924772",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:46:27.304Z [DEBUG] Auto tool search enabled: 1244364 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:46:27.539Z [DEBUG] Auto tool search enabled: 1244364 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanylow",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:46:27.714Z [DEBUG] Auto tool search enabled: 1244364 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmall",
+          "events": [
+            {
+              "phase": 0,
+              "size": 63317,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 10177
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            32932
+          ],
+          "log": [
+            "2026-12-28T08:46:27.883Z [DEBUG] Auto tool search disabled: 31799 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "many",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 9747
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "log": []
+        },
+        {
+          "key": "automanydeny",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281442,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 9747
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "log": [
+            "2026-12-28T08:46:28.310Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automany100",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 9747
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "log": []
+        },
+        {
+          "key": "automanyone",
+          "events": [
+            {
+              "phase": 0,
+              "size": 73257,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 10177
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            42872
+          ],
+          "log": [
+            "2026-12-28T08:46:28.675Z [DEBUG] Auto tool search disabled: 41739 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        }
+      ]
+    },
+    "edgeUp344": {
+      "evidence_id": "ev_c7146288886bf124e6a549a05c9e1ebf34d181484f8a4ccfbac69a7d50661b65",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanyn499",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 13044
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:05.039Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 13044
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:05.248Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn501",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 13044
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:05.470Z [DEBUG] Auto tool search disabled: 1 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn12000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1281237,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 13044
+            }
+          ],
+          "exit": 1,
+          "result": " be compacted; reduce attached files/tools or start with less context.",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:05.651Z [DEBUG] Auto tool search disabled: 11500 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:05.833Z [DEBUG] Auto tool search enabled: 499500 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:06.043Z [DEBUG] Auto tool search enabled: 312213 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmalln200000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 10177
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            32932
+          ],
+          "log": [
+            "2026-12-28T08:47:06.222Z [DEBUG] Auto tool search enabled: 199500 tokens (threshold: 100000, 10% of context) [source: query]"
+          ]
+        }
+      ]
+    },
+    "fallbackUp344": {
+      "evidence_id": "ev_5099adb6c5a7349e7de723c95c599113825eb03500be7c0ae700e6af552b1c7d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:43.012Z [DEBUG] Auto tool search enabled: 1244364 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 32100,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 13044
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1250852
+          ],
+          "log": [
+            "2026-12-28T08:47:43.202Z [DEBUG] Auto tool search enabled: 1244364 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmallmissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 63317,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 10177
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            32932
+          ],
+          "log": [
+            "2026-12-28T08:47:43.378Z [DEBUG] Auto tool search disabled: 31799 chars (threshold: 250000, 10% of context) (char fallback) [source: query]"
+          ]
+        }
+      ]
+    },
+    "autoOld344": {
+      "evidence_id": "ev_da7c7029ad9855d307e55949883dd0587f3004e2d914cda3fdaea5e183ab045e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:46:26.506Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:46:27.329Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanylow",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:46:28.173Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmall",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87488,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "log": [
+            "2026-12-28T08:46:28.938Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "many",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:46:29.605Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automanydeny",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:46:30.292Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automany100",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:46:30.993Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automanyone",
+          "events": [
+            {
+              "phase": 0,
+              "size": 97428,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            11424
+          ],
+          "log": [
+            "2026-12-28T08:46:31.679Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        }
+      ]
+    },
+    "edgeOld344": {
+      "evidence_id": "ev_c70b5630bc5734fbfb3cb8fc90bed0267ab5753dc33ad60228887923cc8aad0c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanyn499",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:06.173Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:06.918Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn501",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:07.632Z [DEBUG] Auto tool search disabled: 1 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn12000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:08.340Z [DEBUG] Auto tool search disabled: 11500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:09.044Z [DEBUG] Auto tool search enabled: 499500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:47:09.750Z [DEBUG] Auto tool search enabled: 304351 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmalln200000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 1771
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "log": [
+            "2026-12-28T08:47:10.410Z [DEBUG] Auto tool search enabled: 199500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        }
+      ]
+    },
+    "fallbackOld344": {
+      "evidence_id": "ev_91c637fd67badc0e33a23c56e556a7441c7f5c50c954292530101b35cd307b25",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "fallback": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "n": 123,
+              "limit": 1
+            }
+          ],
+          "log": [
+            "2026-12-28T08:47:44.026Z [DEBUG] countTokensWithFallback: API returned null, trying fast-model fallback (123 tools)",
+            "2026-12-28T08:47:44.034Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "fallback": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "n": 123,
+              "limit": 1
+            }
+          ],
+          "log": [
+            "2026-12-28T08:47:44.724Z [DEBUG] countTokensWithFallback: API returned null, trying fast-model fallback (123 tools)",
+            "2026-12-28T08:47:44.732Z [DEBUG] Auto tool search enabled: 399500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmallmissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 1771
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "fallback": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "n": 4,
+              "limit": 1
+            }
+          ],
+          "log": [
+            "2026-12-28T08:47:45.378Z [DEBUG] countTokensWithFallback: API returned null, trying fast-model fallback (4 tools)",
+            "2026-12-28T08:47:45.382Z [DEBUG] Auto tool search enabled: 399500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        }
+      ]
+    },
+    "autoNew344": {
+      "evidence_id": "ev_203aa5685a4b0beae1defff3a11b71a7b9d6f1511c388b9585d7fb950bc61f62",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:49.703Z [DEBUG] Auto tool search enabled: 1213785 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:50.948Z [DEBUG] Auto tool search enabled: 1213785 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanylow",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:52.411Z [DEBUG] Auto tool search enabled: 1213785 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmall",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87488,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "log": [
+            "2026-12-28T08:48:53.516Z [DEBUG] Auto tool search disabled: 1220 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "many",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:48:54.442Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automanydeny",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:48:55.494Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automany100",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "log": [
+            "2026-12-28T08:48:56.430Z [DEBUG] Tool search disabled: ToolSearchTool is not available (may have been disallowed via disallowedTools)."
+          ]
+        },
+        {
+          "key": "automanyone",
+          "events": [
+            {
+              "phase": 0,
+              "size": 97428,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            11424
+          ],
+          "log": [
+            "2026-12-28T08:48:57.240Z [DEBUG] Auto tool search disabled: 11160 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        }
+      ]
+    },
+    "edgeNew344": {
+      "evidence_id": "ev_db204823457e4e6b10a0a370d2903ab55b7c79329cb18955cb688bd37d0d3d2e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanyn499",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:49.694Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:50.924Z [DEBUG] Auto tool search disabled: 0 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn501",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:52.388Z [DEBUG] Auto tool search disabled: 1 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn12000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 1305408,
+              "mcp": 121,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 1,
+          "result": "Prompt is too long",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:53.666Z [DEBUG] Auto tool search disabled: 11500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automanyn500000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:54.659Z [DEBUG] Auto tool search enabled: 499500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "automany",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:55.692Z [DEBUG] Auto tool search enabled: 304351 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmalln200000",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 1771
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "log": [
+            "2026-12-28T08:48:56.611Z [DEBUG] Auto tool search enabled: 199500 tokens (threshold: 20000, 10% of context) [source: query]"
+          ]
+        }
+      ]
+    },
+    "fallbackNew344": {
+      "evidence_id": "ev_cbde3194e2b734812d8931a6277cda05ca40a47dfcd6227a7ad277b3b106ce5c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "automanymissing",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:50.276Z [DEBUG] Auto tool search enabled: 1213785 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "automanymissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87693,
+              "mcp": 0,
+              "has": false,
+              "search": true,
+              "len": 4638
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1219404
+          ],
+          "log": [
+            "2026-12-28T08:48:51.580Z [DEBUG] Auto tool search enabled: 1213785 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        },
+        {
+          "key": "autosmallmissinghigh",
+          "events": [
+            {
+              "phase": 0,
+              "size": 87488,
+              "mcp": 2,
+              "has": true,
+              "search": false,
+              "len": 1595
+            }
+          ],
+          "exit": 0,
+          "result": "DONE221",
+          "counts": [
+            1484
+          ],
+          "log": [
+            "2026-12-28T08:48:53.016Z [DEBUG] Auto tool search disabled: 1220 chars (threshold: 50000, 10% of context) (char fallback) [source: query]"
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "key": "automany",
+      "calls": 0,
+      "starts": 1,
+      "events": [
+        {
+          "search": true,
+          "mcp": 0
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "counted": 1
+    },
+    {
+      "key": "autosmall",
+      "calls": 0,
+      "starts": 1,
+      "events": [
+        {
+          "search": false,
+          "mcp": 2
+        }
+      ],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "counted": 1
+    }
+  ]
+}

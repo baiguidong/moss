@@ -8,7 +8,7 @@
 
 ## 接手顺序
 
-1. [B9431](#b9431) **已复现待修**。单个超大工具已有修复。多个 MCP 工具合计超限，自动搜索仍失败，见[第 343 批](第三百四十三批验收/验收记录.md)的三组回放。
+1. [B9431](#b9431) 已修复自动搜索计数不可用时的超限分支，详见[回放](macOS验收/CC-345-20aaaa60d3/验收记录.md)。
 2. [B9432](#b9432) 对照 macOS 和 Linux 上停止本地 MCP 服务时是否误杀无关进程。
 3. [B8432](#b8432) 核对 Shell 启动脚本卡住后，退出是否残留高 CPU 进程。
 
@@ -362,7 +362,7 @@
 | CC-257-ce9c0610eb B3137 | 待核对 | zsh | 2.1.257 · 7334 | `` Fixed Bash permission checks auto-approving certain `[[ ]]` conditionals that zsh parses differently from bash; these commands now prompt for approval `` | 权限与隐私 |  |
 | CC-221-ad042d4021 B2345 | 待核对 | zsh | 2.1.221 · 8155 | `` Fixed a Bash tool permission-check bypass where zsh could execute hidden commands in `[[ ]]` regex conditionals; affected commands now prompt for permission `` | 权限与隐私 |  |
 | CC-214-14ee4771b7 B2178 | 待核对 | zsh | 2.1.214 · 8337 | `` Fixed Bash permission checks treating zsh variable subscripts and modifiers in `[[ ]]` comparisons as inert text — these commands now prompt for approval `` | 权限与隐私 |  |
-| <a id="b8432"></a>CC-333-260f114a47 B8432 | 待核对 | Mac+Linux | 2.1.333 · 1360 | `` Fixed a shell stuck in your start-up files staying behind on macOS and Linux after Claude Code exited, often on a full CPU core `` | 主流程阻塞 |  |
+| <a id="b8432"></a>CC-333-260f114a47 B8432 | 待核对 | Mac+Linux | 2.1.333 · 1360 | `` Fixed a shell stuck in your start-up files staying behind on macOS and Linux after Claude Code exited, often on a full CPU core `` | 主流程阻塞 | macOS · 快照进程双方均残留，未命中高 CPU 探测分支 · [验收](macOS验收/CC-333-260f114a47/验收记录.md) |
 | CC-318-0570552bb2 B6337 | 待核对 | Mac | 2.1.318 · 3470 | `` Fixed macOS sessions with many running Bash commands stalling while memory grew `` | 主流程阻塞 |  |
 | CC-316-dcbfc5cc89 B6211 | 待核对 | Mac+Linux | 2.1.316 · 3648 | `` Fixed shell commands being left running on macOS and Linux when Claude Code exits by itself, for example when credentials are refused or a cloud session is archived `` | 主流程阻塞 |  |
 | CC-149-b9dbeaaab2 B1203 | 待核对 | Mac | 2.1.149 · 9507 | `` Fixed `find` in the Bash tool exhausting the macOS system file/vnode table and crashing the host on large directory trees `` | 主流程阻塞 |  |
@@ -440,7 +440,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9431"></a>CC-345-20aaaa60d3 [B9431](第三百四十三批验收/验收记录.md) | 部分覆盖 | 共享 | 2.1.345 · 102 | `` Fixed conversations staying stuck on "Prompt is too long" when your MCP tools are too large for one request (anthropics/claude-code#102389) `` | 单个超大 MCP 工具已修，多个工具合计过大时自动搜索仍失败，见第 343 批。 478448cbc |  |
+| <a id="b9431"></a>CC-345-20aaaa60d3 [B9431](第三百四十三批验收/验收记录.md) | 已迁移 | 共享 | 2.1.345 · 102 | `` Fixed conversations staying stuck on "Prompt is too long" when your MCP tools are too large for one request (anthropics/claude-code#102389) `` | 单个超大 MCP 工具已修，多个工具合计过大时自动搜索仍失败，见第 343 批。 478448cbc | macOS · 计数不可用时按字符判断，保留有效低计数 · d31427441 · [验收](macOS验收/CC-345-20aaaa60d3/验收记录.md) |
 | CC-340-2c919b9300 [B9293](第三百二十批验收/验收记录.md) | 部分覆盖 | 共享 | 2.1.340 · 308 | `` Fixed MCP tools staying unavailable after a slow reply from a remote server, calls hanging after a bad reply, and results with many images being cut short `` | HTTP MCP 无 GET 时处理空数组、错误编号、仅通知及损坏 JSON。慢响应、多图未验。 511273987 |  |
 | CC-333-8cee1b2aca [B8341](第三百一十九批验收/验收记录.md) | 部分覆盖 | 共享 | 2.1.333 · 1268 | `` Fixed tool calls to HTTP MCP servers that offer no GET stream hanging for up to 5 minutes after the server or a proxy closed the response stream without an answer `` | GET 返回 405 时，响应流结束或网络中断均报告结果未知，不重放。 772ccfd0e、ea72dbdce |  |
 | CC-333-752271f63a [B8340](第二百五十批验收/验收记录.md) | 部分覆盖 | 共享 | 2.1.333 · 1267 | `` Fixed reading a larger file, large MCP results, `@` mentions and `/context` hanging for 10 minutes or more when the token count request got no answer `` | 计数客户端每次最多等 24 秒。CLI 和桌面大文件实测超时后继续，MCP、@ 引用、/context 未单独注入。 086d62518 |  |
@@ -543,7 +543,7 @@
 | CC-319-e9ace4141d [B6440](第二百六十批验收/验收记录.md) | 待核对 | 共享 | 2.1.319 · 3349 | `` Fixed `claude -p --resume` with a prompt losing a deferred tool call when its MCP server is missing: the run now exits 1, keeps the call and refuses later input `` | stdio 权限回执 defer 和 deny 均未生成待恢复记录。未命中 MCP 服务缺失时的延后授权场景。 无产品变更 |  |
 | CC-346-7e1a91debd B9550 | 待核对 | Mac | 2.1.346 · 47 | `` macOS: Fixed "Not logged in" at startup and remote MCP servers asking you to sign in again when the keychain is slow, and the keychain locking again after you enter its password `` | 功能与兼容 |  |
 | CC-345-78f78c4c08 B9457 | 待核对 | 共享 | 2.1.345 · 130 | `` Fixed small or narrow windows hiding the selected option in questions and `/model`, "don't ask again" in prompts for MCP tools, and long setting names in `/config` `` | 功能与兼容 |  |
-| <a id="b9432"></a>CC-345-c75e2461a7 B9432 | 待核对 | Mac+Linux | 2.1.345 · 104 | `` Fixed an unrelated program sometimes being ended when Claude Code stops a local MCP server, on macOS and Linux `` | 功能与兼容 |  |
+| <a id="b9432"></a>CC-345-c75e2461a7 B9432 | 待核对 | Mac+Linux | 2.1.345 · 104 | `` Fixed an unrelated program sometimes being ended when Claude Code stops a local MCP server, on macOS and Linux `` | 功能与兼容 | macOS · 常规与提前退出未误杀独立进程，PID 复用待验 · [验收](macOS验收/CC-345-c75e2461a7/验收记录.md) |
 | CC-339-3e2614859c B9184 | 待核对 | 共享 | 2.1.339 · 387 | `` Fixed Ctrl+C and Ctrl+D doing nothing at permission prompts, in MCP server forms and in `claude setup-token`: pressed twice, they now cancel or exit `` | 功能与兼容 |  |
 | CC-337-48c532747e B9094 | 待核对 | 共享 | 2.1.337 · 543 | `` Fixed skills from MCP servers (beta) disappearing when the server rate-limited a second request for them at startup `` | 功能与兼容 |  |
 | CC-337-0cfe28e21e B9088 | 待核对 | 共享 | 2.1.337 · 537 | `` Fixed Enable, Disable and Clear authentication in `/mcp` and `/plugin` going wrong when the MCP server had changed since the screen was drawn `` | 功能与兼容 |  |
