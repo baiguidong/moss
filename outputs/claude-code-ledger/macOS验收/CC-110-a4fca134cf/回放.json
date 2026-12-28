@@ -1,0 +1,126 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_cf605e304cfc9d69205e62fe4020c31e7d9e59f1c2918cc5fc37772143719fb6",
+      "cases": [
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 724
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_a3e446fd1df2dcb2c912ff65914a79fae83a5036414f66bd6b9000b7b4761a9c",
+      "cases": [
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 2301
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_9ac18ac52f4803c4a8234c3c4c6dbd4c79a0d11cb766a399b63d8e45b677dfa4",
+      "cases": [
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1889
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

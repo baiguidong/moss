@@ -1,0 +1,1160 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_cf605e304cfc9d69205e62fe4020c31e7d9e59f1c2918cc5fc37772143719fb6",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1654
+            }
+          ]
+        },
+        {
+          "key": "second",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 656
+            }
+          ]
+        },
+        {
+          "key": "partial",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 653
+            }
+          ]
+        },
+        {
+          "key": "emptyfirst",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 674
+            }
+          ]
+        },
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 724
+            }
+          ]
+        },
+        {
+          "key": "all",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1840
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_a3e446fd1df2dcb2c912ff65914a79fae83a5036414f66bd6b9000b7b4761a9c",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 776
+            }
+          ]
+        },
+        {
+          "key": "second",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1259
+            }
+          ]
+        },
+        {
+          "key": "partial",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 2904
+            }
+          ]
+        },
+        {
+          "key": "emptyfirst",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 2378
+            }
+          ]
+        },
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 2301
+            }
+          ]
+        },
+        {
+          "key": "all",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 2287
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_9ac18ac52f4803c4a8234c3c4c6dbd4c79a0d11cb766a399b63d8e45b677dfa4",
+      "cases": [
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1412
+            }
+          ]
+        },
+        {
+          "key": "second",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1706
+            }
+          ]
+        },
+        {
+          "key": "partial",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1867
+            }
+          ]
+        },
+        {
+          "key": "emptyfirst",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1916
+            }
+          ]
+        },
+        {
+          "key": "down",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1889
+            }
+          ]
+        },
+        {
+          "key": "all",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 3002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Up",
+      "evidence_id": "ev_73c62b6f52fcf0a0e2a94fa9bf11bb92486c42237e8e9cf83ccfd99bc84403ae",
+      "cases": [
+        {
+          "key": "good0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 541
+            }
+          ]
+        },
+        {
+          "key": "good1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 145
+            }
+          ]
+        },
+        {
+          "key": "fall0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 148
+            }
+          ]
+        },
+        {
+          "key": "fall1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 157
+            }
+          ]
+        },
+        {
+          "key": "partial1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 700
+            }
+          ]
+        },
+        {
+          "key": "second1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 642
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_c2774361e81605e48de5d5d4f4e833fcd4b0c281dfc3d4dfd91d4d10780abec8",
+      "cases": [
+        {
+          "key": "good0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 763
+            }
+          ]
+        },
+        {
+          "key": "good1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 644
+            }
+          ]
+        },
+        {
+          "key": "fall0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 662
+            }
+          ]
+        },
+        {
+          "key": "fall1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1241
+            }
+          ]
+        },
+        {
+          "key": "partial1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1709
+            }
+          ]
+        },
+        {
+          "key": "second1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1134
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_708fa64ba9bb214fd265c242d4c86386dcd259b266ce7ab7b32487a9f818185a",
+      "cases": [
+        {
+          "key": "good0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1438
+            }
+          ]
+        },
+        {
+          "key": "good1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1129
+            }
+          ]
+        },
+        {
+          "key": "fall0",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1152
+            }
+          ]
+        },
+        {
+          "key": "fall1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1131
+            }
+          ]
+        },
+        {
+          "key": "partial1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1903
+            }
+          ]
+        },
+        {
+          "key": "second1",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1875
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "broken",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": false
+      },
+      {
+        "phase": 1,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": [],
+    "outage": true
+  }
+}
