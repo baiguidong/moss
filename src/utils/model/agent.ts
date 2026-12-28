@@ -8,6 +8,7 @@ import {
   parseUserSpecifiedModel,
 } from './model.js'
 import { getAPIProvider } from './providers.js'
+import { isModelAllowed } from './modelAllowlist.js'
 
 export const AGENT_MODEL_OPTIONS = [...MODEL_ALIASES, 'inherit'] as const
 export type AgentModelAlias = (typeof AGENT_MODEL_OPTIONS)[number]
@@ -44,6 +45,18 @@ export function getSavedAgentModel(
  * IAM permissions are scoped to specific cross-region inference profiles.
  */
 export function getAgentModel(
+  agentModel: string | undefined,
+  parentModel: string,
+  toolSpecifiedModel?: ModelAlias,
+  permissionMode?: PermissionMode,
+  inheritedModel?: string,
+): string {
+  const model = resolveAgentModel(agentModel, parentModel, toolSpecifiedModel, permissionMode, inheritedModel)
+  // Check the actual deployment after alias, resume and provider resolution.
+  return model === parentModel || isModelAllowed(model) ? model : parentModel
+}
+
+function resolveAgentModel(
   agentModel: string | undefined,
   parentModel: string,
   toolSpecifiedModel?: ModelAlias,
