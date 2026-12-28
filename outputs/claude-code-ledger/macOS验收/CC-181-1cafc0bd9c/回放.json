@@ -1,0 +1,134 @@
+{
+  "official": [
+    {
+      "key": "abs",
+      "code": 0,
+      "signal": 0,
+      "target": "low",
+      "other": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "low",
+      "linkTarget": "<tmp>/actual/store/main.json"
+    },
+    {
+      "key": "rel",
+      "code": 0,
+      "signal": 0,
+      "target": "low",
+      "other": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "low",
+      "linkTarget": "../store/main.json"
+    },
+    {
+      "key": "missing",
+      "code": 0,
+      "signal": 0,
+      "target": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "low",
+      "linkTarget": "../store/main.json"
+    }
+  ],
+  "before": [
+    {
+      "key": "abs",
+      "code": 0,
+      "signal": 0,
+      "target": "high",
+      "other": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "high",
+      "linkTarget": "<tmp>/actual/store/main.json"
+    },
+    {
+      "key": "rel",
+      "code": 0,
+      "signal": 0,
+      "target": "low",
+      "other": "high",
+      "link": true,
+      "found": [
+        "store/main.json"
+      ],
+      "via": "low",
+      "linkTarget": "../store/main.json"
+    },
+    {
+      "key": "missing",
+      "code": 0,
+      "signal": 0,
+      "target": "low",
+      "link": true,
+      "found": [],
+      "via": "low",
+      "linkTarget": "../store/main.json"
+    }
+  ],
+  "after": [
+    {
+      "key": "abs",
+      "code": 0,
+      "signal": 0,
+      "target": "high",
+      "other": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "high",
+      "linkTarget": "<tmp>/actual/store/main.json"
+    },
+    {
+      "key": "rel",
+      "code": 0,
+      "signal": 0,
+      "target": "high",
+      "other": "low",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "high",
+      "linkTarget": "../store/main.json"
+    },
+    {
+      "key": "missing",
+      "code": 0,
+      "signal": 0,
+      "target": "high",
+      "link": true,
+      "found": [
+        "config/settings.json",
+        "actual/store/main.json",
+        "actual/cfg/settings.json"
+      ],
+      "via": "high",
+      "linkTarget": "../store/main.json"
+    }
+  ]
+}
