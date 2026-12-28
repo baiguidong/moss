@@ -1,0 +1,1086 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_1280169c2ffb7d3a1979bb6bf8adb8de947a91c326baa25885b82d216be97ed1",
+      "cases": [
+        {
+          "key": "blank",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankend",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "    ",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_15571f35a42993ca4d397fdb12a073a835a35fce3ca82116bfb38c4bcce2b778",
+      "cases": [
+        {
+          "key": "blank",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": true,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 text content blocks must not be empty",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "blankend",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": true,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "    ",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 text content blocks must not be empty",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_44842cadbc8d8e5e9d0656bad553ee30989b27d360f3d6da36ebe0b8cfb7176f",
+      "cases": [
+        {
+          "key": "blank",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankend",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "    ",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Up",
+      "evidence_id": "ev_94f237fabb9a592c77c4919aafd3b144bbeeb6ce13c3473fc0f59096f8cad2c3",
+      "cases": [
+        {
+          "key": "blankone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankmid",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "  END353  \n",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankalone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "No response requested.",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "\n\t",
+              "stop": "end_turn",
+              "output": 24
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankpad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankplaceholder",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "[Empty text removed]",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_145128f82ed1e2b73c950ab00729f68b90d34e6642b584c97f135f26a57bb38b",
+      "cases": [
+        {
+          "key": "blankone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": true,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              " ",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 text content blocks must not be empty",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "blankplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": true,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              " ",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 text content blocks must not be empty",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "blankmid",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": true,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "  END353  \n",
+              null
+            ],
+            [
+              "text",
+              "\n\t",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 text content blocks must not be empty",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "blankalone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "echo": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "\n\t",
+              "stop": "end_turn",
+              "output": 24
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankpad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankplaceholder",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "[Empty text removed]",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_173c177443e22d1b1b294f9e3698639e223b01a3fcffa2ee8feb4996c081e355",
+      "cases": [
+        {
+          "key": "blankone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankmid",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "text",
+              "  END353  \n",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankalone",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "echo": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "\n\t",
+              "stop": "end_turn",
+              "output": 24
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankpad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "blankplaceholder",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 1,
+              "stream": true,
+              "blank": false,
+              "previous": true
+            }
+          ],
+          "echo": [
+            [
+              "thinking",
+              null,
+              "SIGN353"
+            ],
+            [
+              "text",
+              "[Empty text removed]",
+              null
+            ],
+            [
+              "text",
+              "  END353  \n",
+              null
+            ]
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "  END353  \n",
+              "stop": "end_turn",
+              "output": 12
+            },
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "blank",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "signed": true,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": []
+  }
+}

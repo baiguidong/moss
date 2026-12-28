@@ -1,0 +1,98 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_1280169c2ffb7d3a1979bb6bf8adb8de947a91c326baa25885b82d216be97ed1",
+      "cases": [
+        {
+          "key": "limit",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Request rejected (429) · Too many requests, try again later.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "limitplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: Request rejected (429) · Too many requests.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_15571f35a42993ca4d397fdb12a073a835a35fce3ca82116bfb38c4bcce2b778",
+      "cases": [
+        {
+          "key": "limit",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 429 Too many requests, try again later.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "limitplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 429 Too many requests.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -121,7 +121,7 @@
 | CC-295-7efafe11ae B5302 | 待核对 | 共享 | 2.1.295 · 4823 | `` Fixed a stopped scheduled task coming back on resume after a rewind, and a scheduled task being lost on resume after Esc or a rewind following a compaction `` | 数据丢失 |  |
 | CC-293-d7014d47b4 B5170 | 待核对 | 共享 | 2.1.293 · 4890 | `` Fixed a message sent while Claude was working being lost when `←` moved the session to the background; if a queued message can't move, `←` now stays put and says so `` | 数据丢失 |  |
 | CC-291-2be2b6b486 B5086 | 待核对 | 共享 | 2.1.291 · 5040 | `` Fixed a regression in 2.1.288 where the last messages of a session could be lost when quitting `` | 数据丢失 |  |
-| CC-283-a127d74f2e B4327 | 待核对 | 共享 | 2.1.283 · 5810 | `` Fixed SDK sessions losing a deferred tool call or finished tool result when a turn ended early, a held approval prompt after a worker restart, and a non-streaming fallback's `result.usage` `` | 数据丢失 |  |
+| CC-283-a127d74f2e B4327 | 部分覆盖 | 共享 | 2.1.283 · 5810 | `` Fixed SDK sessions losing a deferred tool call or finished tool result when a turn ended early, a held approval prompt after a worker restart, and a non-streaming fallback's `result.usage` `` | 数据丢失 | macOS · SDK 非流式回退用量已计入结果，工具和审批恢复待核 · 1b59e646c · [验收](macOS验收/CC-283-a127d74f2e/验收记录.md) |
 | CC-274-f145ec1c71 B3747 | 待核对 | 共享 | 2.1.274 · 6489 | `` Fixed sessions getting stuck endlessly retrying "unexpected tool_use_id" 400 errors: corrupted transcripts now self-heal where possible, and otherwise a clear error (with a `/rewind` hint) ends the loop `` | 数据丢失 |  |
 | CC-271-3146d0a612 B3636 | 待核对 | 共享 | 2.1.271 · 6694 | `` Fixed `/model` warning about losing the conversation cache when switching back to the model the conversation actually ran on `` | 数据丢失 |  |
 | CC-269-4900395e8e B3539 | 待核对 | 共享 | 2.1.269 · 6782 | `` Fixed resumed headless sessions losing a turn's replies when the model was switched or a request was retried mid-turn `` | 数据丢失 |  |
@@ -282,7 +282,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-335-b25d307e14 B8765 | 待核对 | 共享 | 2.1.335 · 820 | `` Fixed charts misreading some cells: `(7` drawn as a negative number, `$1.2bn` without its multiple, `1e-400` and malformed durations as zero, and a first row lost from a table with no header `` | 数据丢失 |  |
-| CC-281-90c9b86b07 B4110 | 待核对 | 共享 | 2.1.281 · 6007 | `` Fixed the stop reason being lost when a proxy sends a trailing usage-only frame `` | 数据丢失 |  |
+| CC-281-90c9b86b07 B4110 | 样本一致 | 共享 | 2.1.281 · 6007 | `` Fixed the stop reason being lost when a proxy sends a trailing usage-only frame `` | 数据丢失 | macOS · 尾部仅用量帧时保留 result.stop_reason · [验收](macOS验收/CC-281-90c9b86b07/验收记录.md) |
 | CC-143-ec8d8c0b4b B1064 | 待核对 | 共享 | 2.1.143 · 9650 | `` Fixed a corrupt `.credentials.json` with a non-array `scopes` value hanging the CLI on startup or silently aborting OAuth token refresh `` | 数据丢失 |  |
 | CC-333-94317237d6 B8404 | 待核对 | 共享 | 2.1.333 · 1332 | `` Fixed requests on Google Cloud's Agent Platform hanging when a Google Cloud credential's executable is missing or is killed `` | 权限与隐私 |  |
 | CC-332-3bfcbc92d7 B8217 | 待核对 | 共享 | 2.1.332 · 1564 | `` Fixed web searches failing with an API error when Claude's list of allowed or blocked domains was empty or had duplicates `` | 权限与隐私 |  |
@@ -303,7 +303,7 @@
 | CC-181-d2c7a2c322 B1644 | 待核对 | 共享 | 2.1.181 · 8999 | `` Fixed AWS `awsCredentialExport` credentials with a short remaining lifetime causing credential refreshes every minute, and now accepts the JSON shape from `aws configure export-credentials` `` | 权限与隐私 |  |
 | CC-153-320b5a5ba8 B1263 | 待核对 | 共享 | 2.1.153 · 9429 | `` Fixed a regression where a custom API gateway could receive the user's Anthropic OAuth credential instead of the gateway's own token `` | 权限与隐私 |  |
 | CC-126-c0e9f9f998 B727 | 待核对 | 共享 | 2.1.126 · 10043 | `` Fixed a rare race where a concurrent credential write could clear a valid OAuth refresh token `` | 权限与隐私 |  |
-| CC-105-a75b7d70b2 B356 | 待核对 | 共享 | 2.1.105 · 10494 | `` Fixed 429 rate-limit errors showing a raw JSON dump instead of a clean message for API-key, Bedrock, and Vertex users `` | 权限与隐私 |  |
+| CC-105-a75b7d70b2 B356 | 样本一致 | 共享 | 2.1.105 · 10494 | `` Fixed 429 rate-limit errors showing a raw JSON dump instead of a clean message for API-key, Bedrock, and Vertex users `` | 权限与隐私 | macOS · API 密钥模式的 429 显示简明消息 · [验收](macOS验收/CC-105-a75b7d70b2/验收记录.md) |
 | CC-333-aa5bd91278 B8408 | 待核对 | 共享 | 2.1.333 · 1336 | `` Fixed a freeze when a gateway's 400 error about an image or PDF quoted the whole request back `` | 主流程阻塞 |  |
 | CC-327-b1a8204acd B7465 | 待核对 | 共享 | 2.1.327 · 2239 | `` Fixed `claude -p` hanging before its first request when the fetch of a model's settings stalled, such as at a proxy; it now goes on without them after 10 seconds `` | 主流程阻塞 |  |
 | CC-326-3c4b0e79e5 B7195 | 待核对 | 共享 | 2.1.326 · 2512 | `` Fixed the API retry notice sitting at "Retrying in 0s" during the next attempt, now "retrying…", and the "will retry in" countdown freezing when a reply stalled or with Reduce motion on `` | 主流程阻塞 |  |
@@ -312,7 +312,7 @@
 | CC-290-553970c09b B4925 | 待核对 | 共享 | 2.1.290 · 5060 | `` Fixed a crash ("Maximum call stack size exceeded") when a response nested lists or quotes thousands of levels deep `` | 主流程阻塞 |  |
 | CC-287-b16a21c18b B4707 | 待核对 | 共享 | 2.1.287 · 5369 | `` Fixed tool heartbeats not reaching SDK hosts while the model's response stream was stalled with no data arriving `` | 主流程阻塞 |  |
 | CC-222-73031c8d1a B2383 | 待核对 | 共享 | 2.1.222 · 8130 | `` Fixed the startup connectivity check hanging and then failing behind an HTTPS proxy; it now uses the same proxy-aware transport as API requests and times out with a clear message `` | 主流程阻塞 |  |
-| CC-117-38fbfb94d9 B537 | 待核对 | 共享 | 2.1.117 · 10263 | `` Fixed a crash when a proxy returns HTTP 204 No Content — now surfaces a clear error instead of a `TypeError` `` | 主流程阻塞 |  |
+| CC-117-38fbfb94d9 B537 | 样本一致 | 共享 | 2.1.117 · 10263 | `` Fixed a crash when a proxy returns HTTP 204 No Content — now surfaces a clear error instead of a `TypeError` `` | 主流程阻塞 | macOS · 连续 204 提示空响应，单次 204 可回退 · [验收](macOS验收/CC-117-38fbfb94d9/验收记录.md) |
 | CC-110-a4fca134cf B402 | 待核对 | 共享 | 2.1.110 · 10407 | `` Fixed non-streaming fallback retries causing multi-minute hangs when the API is unreachable `` | 主流程阻塞 |  |
 | CC-98-1efd8b9fb7 B253 | 待核对 | 共享 | 2.1.98 · 10565 | `` Fixed stalled streaming responses timing out instead of falling back to non-streaming mode `` | 主流程阻塞 |  |
 | CC-333-7288969d8a B8353 | 待核对 | 共享 | 2.1.333 · 1280 | `` Fixed `/model` and SDK model switches failing at the first "overloaded" answer from the API: the model check now retries for up to 2.5 seconds `` | 请求失败 |  |
@@ -331,7 +331,7 @@
 | CC-154-20a68b50ec B1326 | 待核对 | 共享 | 2.1.154 · 9409 | `` Fixed API 400 errors on models that don't support the effort parameter when `CLAUDE_CODE_ALWAYS_ENABLE_EFFORT` is set `` | 请求失败 |  |
 | CC-139-a8ca7bc320 B935 | 待核对 | 共享 | 2.1.139 · 9812 | `` Fixed spurious "stream idle timeout" 5 minutes after a response completed, caused by the watchdog timer not being cleared on stream cancellation `` | 请求失败 |  |
 | CC-126-5e155e4c7e B729 | 待核对 | Mac | 2.1.126 · 10045 | `` Fixed "Stream idle timeout" error after waking Mac from sleep mid-request `` | 请求失败 |  |
-| CC-92-10713b1eaf B159 | 待核对 | 共享 | 2.1.92 · 10703 | `` Fixed an API 400 error that could occur when extended thinking produced a whitespace-only text block alongside real content `` | 请求失败 |  |
+| CC-92-10713b1eaf B159 | 已迁移 | 共享 | 2.1.92 · 10703 | `` Fixed an API 400 error that could occur when extended thinking produced a whitespace-only text block alongside real content `` | 请求失败 | macOS · 过滤助手历史独立空白块，恢复续聊不再报 400 · 80ceb3f00 · [验收](macOS验收/CC-92-10713b1eaf/验收记录.md) |
 | CC-232-dbad073123 B2546 | 待核对 | 共享 | 2.1.232 · 7955 | `` Fixed stream idle timeout errors failing the request instead of recovering on Bedrock, Vertex, and gateway deployments `` | 恢复与上下文 |  |
 
 <a id="priority-4"></a>

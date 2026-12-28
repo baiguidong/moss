@@ -1,0 +1,122 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_1280169c2ffb7d3a1979bb6bf8adb8de947a91c326baa25885b82d216be97ed1",
+      "cases": [
+        {
+          "key": "empty",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "ontent-type none, empty body, 0 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: other; 0 stream events received.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "emptyfirst",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_15571f35a42993ca4d397fdb12a073a835a35fce3ca82116bfb38c4bcce2b778",
+      "cases": [
+        {
+          "key": "empty",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": " response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "emptyfirst",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
