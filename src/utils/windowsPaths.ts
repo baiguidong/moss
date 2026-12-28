@@ -1,4 +1,5 @@
 import memoize from 'lodash-es/memoize.js'
+import { statSync } from 'node:fs'
 import * as path from 'path'
 import * as pathWin32 from 'path/win32'
 import { getCwd } from './cwd.js'
@@ -7,15 +8,9 @@ import { execSync_DEPRECATED } from './execSyncWrapper.js'
 import { memoizeWithLRU } from './memoize.js'
 import { getPlatform } from './platform.js'
 
-/**
- * Check if a file or directory exists on Windows using the dir command
- * @param path - The path to check
- * @returns true if the path exists, false otherwise
- */
-function checkPathExists(path: string): boolean {
+function isExecutableFile(path: string): boolean {
   try {
-    execSync_DEPRECATED(`dir "${path}"`, { stdio: 'pipe' })
-    return true
+    return statSync(path).isFile()
   } catch {
     return false
   }
@@ -38,7 +33,7 @@ function findExecutable(executable: string): string | null {
     ]
 
     for (const location of defaultLocations) {
-      if (checkPathExists(location)) {
+      if (isExecutableFile(location)) {
         return location
       }
     }
@@ -97,7 +92,7 @@ export function setShellIfWindows(): void {
  */
 export const findGitBashPath = memoize((): string => {
   if (process.env.CLAUDE_CODE_GIT_BASH_PATH) {
-    if (checkPathExists(process.env.CLAUDE_CODE_GIT_BASH_PATH)) {
+    if (isExecutableFile(process.env.CLAUDE_CODE_GIT_BASH_PATH)) {
       return process.env.CLAUDE_CODE_GIT_BASH_PATH
     }
     // biome-ignore lint/suspicious/noConsole:: intentional console output
@@ -111,7 +106,7 @@ export const findGitBashPath = memoize((): string => {
   const gitPath = findExecutable('git')
   if (gitPath) {
     const bashPath = pathWin32.join(gitPath, '..', '..', 'bin', 'bash.exe')
-    if (checkPathExists(bashPath)) {
+    if (isExecutableFile(bashPath)) {
       return bashPath
     }
   }

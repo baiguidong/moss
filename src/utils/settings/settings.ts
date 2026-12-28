@@ -463,7 +463,9 @@ export function getPolicySettingsOrigin():
 
 function acquireSettingsLock(path: string): () => void {
   const { resolvedPath } = safeResolvePath(getFsImplementation(), path)
-  const deadline = performance.now() + 250
+  // Several cold Windows processes can each spend ~250ms validating their
+  // first settings update. Keep the wait bounded even if a writer stalls.
+  const deadline = performance.now() + (process.platform === 'win32' ? 2000 : 250)
   let wait: Int32Array | undefined
   for (;;) {
     try {

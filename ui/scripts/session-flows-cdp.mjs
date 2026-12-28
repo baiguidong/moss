@@ -36,6 +36,7 @@ export async function testSession({ page, capture, reopen }) {
   const panel = page.locator('section[aria-label="会话回顾"]');
   const submit = async (text) => {
     await field.fill(text);
+    await button('发送').and(page.locator(':enabled')).waitFor();
     await field.press('Enter');
   };
   const idle = () => button('停止').waitFor({ state: 'hidden' });

@@ -119,6 +119,7 @@ async function launch() {
     args: [ui],
     cwd: ui,
     prepareEnvironment: false,
+    runtimeHome: process.env.MOSS_TEST_RUNTIME_HOME,
     signal: new AbortController().signal,
     timeoutMs: 60000,
     env: { ...process.env, OTEL_MOSS_FIXTURE: 'fixture', TEST_FIXTURE_CONTROL: '1' },
@@ -153,7 +154,23 @@ async function launch() {
     .flatMap((ctx) => ctx.pages())
     .find((p) => p.url().includes(id));
   page.setDefaultTimeout(20000);
+  page.on('pageerror', error => console.error('Renderer error', error.message));
   await page.waitForSelector('button:visible');
+  if (process.platform === 'win32') {
+    const idle = () => page.waitForFunction(async () =>
+      !(await window.agentDesktop.getManagedRuntimeStatus()).installing,
+    undefined, { timeout: 120000, polling: 500 });
+    await idle();
+    const ready = await page.evaluate(() => window.agentDesktop.ensureManagedRuntimes({
+      node: true, python: true, git: true,
+    }));
+    await idle();
+    const status = await page.evaluate(() => window.agentDesktop.getManagedRuntimeStatus());
+    for (const name of ['node', 'python', 'git']) {
+      assert(ready[name]?.ok && status[name]?.installed, ready[name]?.error || name + ' runtime unavailable');
+    }
+    console.log('Windows runtimes ready', execFileSync(status.python.path, ['-I', '-B', '--version'], { encoding: 'utf8' }).trim());
+  }
 }
 async function openSession(title) {
   await page.reload();
@@ -242,11 +259,19 @@ try {
       elsewhere = path.join(root, 'elsewhere');
     await fs.writeFile(targetFile, '外部内容');
     await fs.unlink(leaf);
-    await fs.symlink(targetFile, leaf);
+    let useHardLink = false;
+    try {
+      await fs.symlink(targetFile, leaf);
+    } catch (error) {
+      if (process.platform !== 'win32' || error.code !== 'EPERM') throw error;
+      await fs.link(targetFile, leaf);
+      useHardLink = true;
+      console.log('Windows rewind fixture: hard link and directory junction');
+    }
     await fs.rename(folder, path.join(root, 'old-dir'));
     await fs.mkdir(elsewhere);
     await fs.writeFile(path.join(elsewhere, 'plan.txt'), '其他内容');
-    await fs.symlink(elsewhere, folder);
+    await fs.symlink(elsewhere, folder, useHardLink ? 'junction' : 'dir');
     const menu = page.getByRole('button', { name: '改动操作' }).last();
     async function preview() {
       await menu.click();
@@ -265,7 +290,12 @@ try {
     await assert.rejects(fs.stat(ordinary), { code: 'ENOENT' });
     assert.equal(await fs.readFile(leaf, 'utf8'), '外部内容');
     assert.equal(await fs.readFile(inside, 'utf8'), '其他内容');
-    assert((await fs.lstat(leaf)).isSymbolicLink());
+    if (useHardLink) {
+      assert.equal((await fs.stat(leaf)).nlink, 2);
+      assert.equal((await fs.stat(leaf)).ino, (await fs.stat(targetFile)).ino);
+    } else {
+      assert((await fs.lstat(leaf)).isSymbolicLink());
+    }
     assert((await fs.lstat(folder)).isSymbolicLink());
     const notices = await page.evaluate(() => window.agentDesktop.notifications.list());
     assert.match(JSON.stringify(notices), /已跳过 2 个链接或特殊路径/);
@@ -312,7 +342,7 @@ try {
   }
 } catch (e) {
   if (page) {
-    await capture('failure');
+    await capture('failure').catch(error => console.warn(error.message));
     console.log((await page.locator('body').innerText()).slice(-550));
   }
   throw e;

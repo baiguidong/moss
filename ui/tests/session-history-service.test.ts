@@ -44,6 +44,7 @@ it('keeps all three observed outputs after canonical JSONL replaces the live use
   const observation = await observer.begin(record, 'observation');
   for (const [name, lines] of [['write', 4], ['bash', 3], ['python', 5]] as const) await writeFile(path.join(workspace, name + '.txt'), 'line\n'.repeat(lines));
   await observer.finish(observation, 'live-user');
+  expect(observation.coverage, observation.reasons.join('\n')).toBe('complete');
   const present = { type: 'assistant', uuid: 'assistant-tool', message: { content: [{ type: 'tool_use', id: 'present', name: 'moss_present', input: {} }] } };
   record.history = [user('same prompt', 'live-user'), present, { ...assistant('created'), uuid: 'reply' }];
   expect((await observer.turnsForHistory(record.id, record.history))[0].stats).toEqual({ filesChanged: 3, additions: 12, deletions: 0 });

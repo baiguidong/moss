@@ -47,9 +47,11 @@ test('PermissionDenied runner preserves retry and hook context for the caller', 
   const source = readFileSync(
     new URL('./toolHooks.ts', import.meta.url),
     'utf8',
-  )
+  ).replaceAll('\r\n', '\n')
   const start = source.indexOf('export async function* runPermissionDeniedHooks')
   const end = source.indexOf('\n/**\n * Resolve a PreToolUse hook')
+  expect(start).toBeGreaterThanOrEqual(0)
+  expect(end).toBeGreaterThan(start)
   const code = new Bun.Transpiler({ loader: 'ts' }).transformSync(
     source.slice(start, end).replace('export async function*', 'async function*') +
       '\nglobalThis.run = runPermissionDeniedHooks;',
@@ -89,9 +91,11 @@ test('PermissionDenied hooks are limited to automatic denial sources', () => {
   const source = readFileSync(
     new URL('./toolExecution.ts', import.meta.url),
     'utf8',
-  )
+  ).replaceAll('\r\n', '\n')
   const start = source.indexOf('export function shouldRunPermissionDeniedHooks')
   const end = source.indexOf('\n\n/**\n * Classify a tool execution error', start)
+  expect(start).toBeGreaterThanOrEqual(0)
+  expect(end).toBeGreaterThan(start)
   const code = new Bun.Transpiler({ loader: 'ts' }).transformSync(
     source.slice(start, end).replace('export function', 'function') +
       '\nglobalThis.shouldRun = shouldRunPermissionDeniedHooks;',
