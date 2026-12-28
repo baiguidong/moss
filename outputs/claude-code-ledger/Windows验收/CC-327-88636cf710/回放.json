@@ -1,0 +1,81 @@
+{
+  "id": "CC-327-88636cf710",
+  "rea": "7.2.0 HAR",
+  "cases": [
+    {
+      "c": "mentions",
+      "evidence_id": "ev_00d55aef74de476982c069a95333624e423d4c25d4497de26639092696915c5a",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        99,
+        100
+      ],
+      "before": [
+        99,
+        100,
+        101
+      ],
+      "patched": [
+        99,
+        100
+      ]
+    },
+    {
+      "c": "mentionsdup",
+      "evidence_id": "ev_59789e4eb6b970c3e588814a5c7dd2cc895cf2ab3ffb6d533ff9abc461fb06c2",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        99,
+        100
+      ],
+      "before": [
+        99,
+        100,
+        101
+      ],
+      "patched": [
+        99,
+        100
+      ]
+    },
+    {
+      "c": "mentionsquote",
+      "evidence_id": "ev_aed7da048058966255bceb6b68cbee15888f631ad797cf11d96917e4fcfc7cda",
+      "cliExit": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        "Q",
+        99
+      ],
+      "before": [
+        "Q",
+        99,
+        100,
+        101
+      ],
+      "patched": [
+        "Q",
+        99
+      ]
+    }
+  ],
+  "cdp": {
+    "exit": 0,
+    "originalTextContains": "@f101.txt",
+    "loaded": [
+      99,
+      100
+    ]
+  }
+}

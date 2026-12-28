@@ -133,7 +133,7 @@
 | CC-98-4f0bcff016 B265 | 待核对 | 共享 | 2.1.98 · 10589 | `` Fixed `DISABLE_AUTOUPDATER` not fully suppressing the npm registry version check and symlink modification on npm-based installs `` | 权限与隐私 |  |
 | CC-340-02bdda65c4 B9310 | 待核对 | 共享 | 2.1.340 · 325 | `` Fixed a freeze when a long file or notebook cell is shown in a very narrow window `` | 主流程阻塞 |  |
 | CC-330-e63e983149 B7883 | 待核对 | 共享 | 2.1.330 · 1790 | `` Fixed WebFetch freezing the session for minutes on some pages, and returning an empty result for some others `` | 主流程阻塞 |  |
-| CC-327-88636cf710 B7471 | 待核对 | 共享 | 2.1.327 · 2245 | `` Fixed a message with thousands of `@` mentions stalling before Claude replies; only the first 100 mentions are now looked up as files `` | 主流程阻塞 |  |
+| CC-327-88636cf710 B7471 | 已迁移 | 共享 | 2.1.327 · 2245 | `` Fixed a message with thousands of `@` mentions stalling before Claude replies; only the first 100 mentions are now looked up as files `` | 主流程阻塞 | Codex（Windows） 87ebf52b 已限制每条消息检索 100 个唯一文件引用，CLI 与桌面 CDP 通过。[验收](Windows验收/CC-327-88636cf710/验收记录.md) |
 | CC-326-3218abeefc B7185 | 待核对 | 共享 | 2.1.326 · 2502 | `` Fixed a hang on malformed glob patterns in settings, plugin marketplace entries and Grep file filters `` | 主流程阻塞 |  |
 | CC-311-8340311d4e B5993 | 待核对 | 共享 | 2.1.311 · 3868 | `` Fixed Write and Edit stalling for up to 5 seconds after they ran, and reporting 0 lines changed, when changing thousands of lines in a file `` | 主流程阻塞 |  |
 | CC-222-f17247c5e1 B2393 | 待核对 | 共享 | 2.1.222 · 8140 | `` Fixed rare crashes when a file watcher hit a filesystem error or during file-watcher teardown `` | 主流程阻塞 |  |
