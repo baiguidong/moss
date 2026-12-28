@@ -167,6 +167,10 @@ function makeOutputFromSearchResponse(
 
 const NATIVE_SEARCH_API_ERROR = 'web-search-side-query-api-error'
 
+function uniqueDomains(domains?: string[]): string[] | undefined {
+  return domains?.length ? [...new Set(domains)] : undefined
+}
+
 async function callNativeWebSearch(
   input: Input,
   context: ToolUseContext,
@@ -351,7 +355,12 @@ export const WebSearchTool = buildTool({
     }
     return { result: true }
   },
-  async call(input, context, _canUseTool, _parentMessage, onProgress) {
+  async call(rawInput, context, _canUseTool, _parentMessage, onProgress) {
+    const input = {
+      ...rawInput,
+      allowed_domains: uniqueDomains(rawInput.allowed_domains),
+      blocked_domains: uniqueDomains(rawInput.blocked_domains),
+    }
     const startTime = performance.now()
     const settings = getConfiguredWebSearchSettings(context.options.mainLoopModel)
     const candidates = getWebSearchCandidates(context.options.mainLoopModel, settings)

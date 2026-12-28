@@ -64,6 +64,37 @@ describe('WebSearch backend selection', () => {
   })
 })
 
+it('omits empty web search filters and deduplicates domains in first-seen order', async () => {
+  const context = {
+    abortController: new AbortController(),
+    getAppState: () => ({}),
+    options: { mainLoopModel: 'search-test', agentDefinitions: { activeAgents: [] } },
+  } as unknown as Parameters<typeof WebSearchTool.call>[1]
+  const parent = createAssistantMessage({ content: 'Search' })
+  const query = spyOn(api, 'queryModelWithStreaming').mockImplementation(async function* () {
+    yield createAssistantMessage({ content: 'First result' })
+  })
+  try {
+    for (const field of ['allowed_domains', 'blocked_domains'] as const) {
+      const domains = ['b.test', 'a.test', 'b.test']
+      const input = { query: 'fixture', allowed_domains: [], blocked_domains: [], [field]: domains }
+      await runWithSessionApiOverrides({
+        webSearch: { mode: 'native', nativeCapability: 'supported' },
+      }, () => WebSearchTool.call(
+        input, context, async () => { throw new Error('unexpected permission check') }, parent, undefined,
+      ))
+      const schema = query.mock.calls.at(-1)?.[0].options.extraToolSchemas?.[0]
+      expect(JSON.parse(JSON.stringify(schema))).toEqual({
+        type: 'web_search_20250305', name: 'web_search', max_uses: 8,
+        [field]: ['b.test', 'a.test'],
+      })
+      expect(input[field]).toEqual(['b.test', 'a.test', 'b.test'])
+    }
+  } finally {
+    query.mockRestore()
+  }
+})
+
 it('native search keeps partial results and reports a model error when no results arrived', async () => {
   const context = {
     abortController: new AbortController(),
