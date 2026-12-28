@@ -194,6 +194,7 @@ async function runQuery(
   tools: Parameters<typeof queryModelWithStreaming>[0]['tools'] = [],
   effortScope?: object,
   prompt = 'Generate the two PDFs.',
+  signal = new AbortController().signal,
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
   const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
@@ -217,7 +218,7 @@ async function runQuery(
       }] }),
     ],
     systemPrompt: [], thinkingConfig: { type: 'disabled' }, tools,
-    signal: new AbortController().signal,
+    signal,
     options: {
       model: 'fixture-model', isNonInteractiveSession: true,
       querySource: 'sdk', agents: [], mcpTools: [], hasAppendSystemPrompt: false,
@@ -327,6 +328,31 @@ describe('independent stream recovery policy', () => {
 
   test('retain interrupted text for continuation', async () => {
     expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
+  })
+  test('SDK cancellation preserves open text but never finalizes partial tool calls', async () => {
+    for (const events of [text.slice(0, -1), [messageStart, toolStart, toolInput]]) {
+      const controller = new AbortController()
+      const bytes = new Uint8Array(await sse(events).arrayBuffer())
+      const body = new ReadableStream({
+        start(stream) { stream.enqueue(bytes) },
+        pull(stream) {
+          controller.abort()
+          stream.close()
+        },
+      })
+      const response = new Response(body, { headers: { 'content-type': 'text/event-stream' } })
+      const prompt = events[1] === toolStart ? 'Interrupt tool input' : 'Interrupt text'
+      const result = await runQuery({}, response, undefined, undefined, [], undefined, prompt, controller.signal)
+      expect(result.requests).toHaveLength(1)
+      expect(result.incomplete).toEqual([])
+      expect(result.fallbacks).toBe(0)
+      if (events[1] === toolStart) {
+        expect(result.assistants).toHaveLength(0)
+      } else {
+        expect(result.assistants).toHaveLength(1)
+        expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+      }
+    }
   })
   test('continues completed text after a socket reset instead of replaying the prompt', async () => {
     const bytes = new Uint8Array(await sse(text).arrayBuffer())

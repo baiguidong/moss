@@ -1786,6 +1786,24 @@ async function* queryModelAttempt(
   let ttftMs = 0
   let partialMessage: BetaMessage | undefined = undefined
   const contentBlocks: BetaContentBlock[] = []
+  let openBlock: number | undefined
+  function interruptedSdkText(): AssistantMessage | undefined {
+    if (!partialMessage || openBlock === undefined) return
+    const block = contentBlocks[openBlock]
+    // An interrupt can arrive before content_block_stop. Persist only visible
+    // text, never an incomplete tool request or unsigned thinking.
+    if (block?.type !== 'text' || !block.text.trim()) return
+    openBlock = undefined
+    const message: AssistantMessage = {
+      type: 'assistant',
+      uuid: randomUUID(),
+      timestamp: new Date().toISOString(),
+      requestId: streamRequestId ?? undefined,
+      message: { ...partialMessage, usage, content: [block], stop_reason: null },
+    }
+    recordAssistantResponse(message)
+    return message
+  }
   let usage: NonNullableUsage = EMPTY_USAGE
   const usageEventId = randomUUID()
   let costUSD = 0
@@ -1971,7 +1989,6 @@ async function* queryModelAttempt(
       const closedBlocks = new WeakSet<object>()
       let malformed = false
       let messageOpen = false
-      let openBlock: number | undefined
       let terminalDelta = false
 
       for await (const part of stream) {
@@ -2327,6 +2344,11 @@ async function* queryModelAttempt(
       }
       // Clear the idle timeout watchdog now that the stream loop has exited
       clearStreamIdleTimers()
+      if (signal.aborted && options.querySource === 'sdk') {
+        const text = interruptedSdkText()
+        if (text) yield text
+        return
+      }
 
       // If the stream was aborted by our idle timeout watchdog, fall back to
       // non-streaming retry rather than treating it as a completed stream.
@@ -2438,6 +2460,11 @@ async function* queryModelAttempt(
     } catch (streamingError) {
       // Clear the idle timeout watchdog on error path too
       clearStreamIdleTimers()
+      if (signal.aborted && options.querySource === 'sdk') {
+        const text = interruptedSdkText()
+        if (text) yield text
+        return
+      }
 
       // Instrumentation: if the watchdog had already fired and the for-await
       // threw (rather than exiting cleanly), record that the loop DID exit and
