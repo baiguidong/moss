@@ -28,6 +28,30 @@ async function preTool(stdout: string, status: number, extra: string[] = [], too
   return results
 }
 
+test.skipIf(process.platform !== 'win32')('PowerShell hooks preserve a final native exit 2 after script declarations', async () => {
+  using enabled = spyOn(config, 'shouldDisableAllHooksIncludingManaged').mockReturnValue(false)
+  using headless = spyOn(state, 'getIsNonInteractiveSession').mockReturnValue(true)
+  const context = {
+    getAppState: () => ({ sessionHooks: new Map() }),
+    options: {},
+    abortController: new AbortController(),
+  } as unknown as ToolUseContext
+  const blocked = async (command: string) => {
+    using snapshot = spyOn(config, 'getHooksConfigFromSnapshot').mockReturnValue({
+      PreToolUse: [{ matcher: 'Write', hooks: [{ type: 'command', shell: 'powershell', command }] }],
+    })
+    for await (const result of executePreToolHooks('Write', 'call', {}, context)) {
+      if (result.blockingError) return true
+    }
+    return false
+  }
+  const program = 'cmd.exe /c exit 2'
+  expect(await blocked('param()\n' + program + ' # end')).toBe(true)
+  expect(await blocked('using namespace System\n' + program)).toBe(true)
+  expect(await blocked(program + '; Write-Output ok')).toBe(false)
+  expect(await blocked('cmd.exe /c exit 1')).toBe(false)
+}, 60000)
+
 test('Monitor honors Bash-only blocks and prompts but not permission grants or rewrites', async () => {
   for (const decision of ['deny', 'ask', 'allow']) {
     const stdout = JSON.stringify({ hookSpecificOutput: {

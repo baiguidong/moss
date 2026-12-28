@@ -1006,7 +1006,11 @@ async function execCommandHook(
           `PowerShell, or remove "shell": "powershell" to use bash.`,
       )
     }
-    child = spawn(pwshPath, buildPowerShellArgs(finalCommand), {
+    // -Command maps a native failure to 1, losing the hook's blocking status.
+    // Append after declarations and comments. A later success clears the failure.
+    const hookCommand = finalCommand +
+      '\nif (-not $?) { if ($LASTEXITCODE -eq 2) { exit 2 }; exit 1 }'
+    child = spawn(pwshPath, buildPowerShellArgs(hookCommand), {
       env: envVars,
       cwd: safeCwd,
       // Prevent visible console window on Windows (no-op on other platforms)
