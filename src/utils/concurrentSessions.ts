@@ -1,6 +1,6 @@
 import { feature } from 'bun:bundle'
 import { chmod, mkdir, readdir, readFile, unlink, writeFile } from 'fs/promises'
-import { join } from 'path'
+import { isAbsolute, join } from 'path'
 import {
   getOriginalCwd,
   getSessionId,
@@ -143,6 +143,31 @@ export async function updateSessionActivity(patch: {
 }): Promise<void> {
   if (!feature('BG_SESSIONS')) return
   await updatePidFile({ ...patch, updatedAt: Date.now() })
+}
+
+/** Read other live processes without running the telemetry stale-file sweep. */
+export async function getOtherSessionDirectories(): Promise<string[]> {
+  const dir = getSessionsDir()
+  const files = await readdir(dir).catch(error => {
+    if (error.code === 'ENOENT') return []
+    throw error
+  })
+  const directories: string[] = []
+  for (const file of files) {
+    if (!/^\d+\.json$/.test(file)) continue
+    const pid = Number(file.slice(0, -5))
+    if (pid === process.pid || !isProcessRunning(pid)) continue
+    const raw = await readFile(join(dir, file), 'utf8').catch(error => {
+      if (error.code === 'ENOENT') return undefined
+      throw error
+    })
+    if (raw === undefined) continue
+    const entry = jsonParse(raw) as { pid?: number; cwd?: string }
+    if (entry?.pid === pid && typeof entry.cwd === 'string' && isAbsolute(entry.cwd)) {
+      directories.push(entry.cwd)
+    }
+  }
+  return directories
 }
 
 /**

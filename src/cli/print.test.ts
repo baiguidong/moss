@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import * as permissions from '../utils/permissions/permissions.js'
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from '../utils/cwd.js'
@@ -25,6 +25,44 @@ test('worktree includes keep unquoted names in the root and ignored directories'
     expect((await copyWorktreeIncludeFiles(repo, side)).sort()).toEqual(names.sort())
     for (const name of names) expect(await readFile(join(side, name), 'utf8')).toBe(name)
   } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('even explicit discard protects another live session in the worktree', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-live-tree-')))
+  const original = process.env.MOSS_CONFIG_DIR
+  const previous = getCurrentWorktreeSession()
+  const tree = join(root, 'tree')
+  const nested = join(tree, 'sub')
+  const registry = join(root, 'sessions')
+  try {
+    process.env.MOSS_CONFIG_DIR = root
+    await mkdir(nested, { recursive: true })
+    await mkdir(registry)
+    const record = join(registry, process.ppid + '.json')
+    const register = (cwd: string) => writeFile(record, JSON.stringify({ pid: process.ppid, cwd }))
+    await runWithCwdOverride(tree, async () => {
+      restoreWorktreeSession({
+        sessionId: 'owner', worktreeName: 'tree', worktreePath: tree,
+        originalCwd: root, originalHeadCommit: 'test', worktreeBranch: 'tree',
+      })
+      await register(nested)
+      await expect(cleanupWorktree({ discardChanges: true })).rejects.toThrow(/another session/i)
+      expect(getCurrentWorktreeSession()?.worktreePath).toBe(tree)
+      const link = join(root, 'linked')
+      await symlink(nested, link, 'junction')
+      await register(link)
+      await expect(cleanupWorktree({ discardChanges: true })).rejects.toThrow(/another session/i)
+      await register(tree + '-other')
+      await writeFile(join(registry, '0.json'), JSON.stringify({ pid: 0, cwd: tree }))
+      await writeFile(join(registry, process.pid + '.json'), JSON.stringify({ pid: process.pid, cwd: tree }))
+      await expect(cleanupWorktree({ discardChanges: true })).rejects.toThrow(/Failed to remove linked worktree/)
+    })
+  } finally {
+    restoreWorktreeSession(previous)
+    if (original === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = original
     await rm(root, { recursive: true, force: true })
   }
 })

@@ -6,12 +6,14 @@ import {
   mkdir,
   readdir,
   readFile,
+  realpath,
   stat,
   symlink,
   utimes,
 } from 'fs/promises'
 import ignore from 'ignore'
-import { basename, dirname, join } from 'path'
+import { basename, dirname, isAbsolute, join, relative, sep } from 'path'
+import { getOtherSessionDirectories } from './concurrentSessions.js'
 import { saveCurrentProjectConfig } from './config.js'
 import { getCwd } from './cwd.js'
 import { logForDebugging } from './debug.js'
@@ -905,6 +907,29 @@ export async function inspectWorktreeChanges(session: WorktreeSession) {
   }
 }
 
+export async function worktreeRemovalBlocker(worktreePath: string): Promise<string | undefined> {
+  try {
+    const root = await realpath(worktreePath)
+    const directories = await getOtherSessionDirectories()
+    for (const [key, session] of worktreeSessionsByContext) {
+      if (session && key !== worktreeContextKey()) directories.push(session.worktreePath)
+    }
+    for (const dir of directories) {
+      const target = await realpath(dir).catch(error => {
+        if (getErrnoCode(error) === 'ENOENT') return dir
+        throw error
+      })
+      const path = relative(root, target)
+      if (!isAbsolute(path) && path !== '..' && !path.startsWith('..' + sep)) {
+        return 'Worktree not removed. Another session is using it. Keep it or close the other session and retry.'
+      }
+    }
+  } catch (error) {
+    logForDebugging(`Could not check for other worktree sessions: ${errorMessage(error)}`)
+    return 'Worktree not removed. Could not verify whether another session is using it. Keep it or retry.'
+  }
+}
+
 export async function cleanupWorktree({
   discardChanges = false,
   expectedSession,
@@ -935,6 +960,8 @@ export async function cleanupWorktree({
         throw new Error('Worktree not removed. Its contents changed or could not be verified. Inspect it before retrying.')
       }
     }
+    const blocker = await worktreeRemovalBlocker(worktreePath)
+    if (blocker) throw new Error(blocker)
     if (getWorktreeSlot() !== worktreeSession) {
       throw new Error('Worktree not removed. The active worktree session changed.')
     }

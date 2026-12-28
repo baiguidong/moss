@@ -25,6 +25,7 @@ import {
   inspectWorktreeChanges,
   keepWorktree,
   killTmuxSession,
+  worktreeRemovalBlocker,
 } from '../../utils/worktree.js'
 import { EXIT_WORKTREE_TOOL_NAME } from './constants.js'
 import { getExitWorktreeToolPrompt } from './prompt.js'
@@ -139,6 +140,10 @@ export const ExitWorktreeTool: Tool<InputSchema, Output> = buildTool({
       }
     }
 
+    if (input.action === 'remove') {
+      const message = await worktreeRemovalBlocker(session.worktreePath)
+      if (message) return { result: false, message, errorCode: 4 }
+    }
     if (input.action === 'remove' && !input.discard_changes) {
       const summary = await inspectWorktreeChanges(session)
       if (summary === null) {
