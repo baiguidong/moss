@@ -263,7 +263,7 @@ export function enqueueAgentNotification({
   // results may reference stale task output. The prompt suggestion text is
   // preserved; only the pre-computed response is discarded.
   abortSpeculation(setAppState);
-  const summary = status === 'completed' ? `Agent "${description}" completed` : status === 'failed' ? `Agent "${description}" failed: ${error || 'Unknown error'}` : `Agent "${description}" was stopped`;
+  const summary = status === 'completed' ? `Agent "${description}" completed` : status === 'failed' ? `Agent "${description}" failed: ${notificationError(error || 'Unknown error')}` : `Agent "${description}" was stopped`;
   const outputPath = getTaskOutputPath(taskId);
   const toolUseIdLine = toolUseId ? `\n<${TOOL_USE_ID_TAG}>${toolUseId}</${TOOL_USE_ID_TAG}>` : '';
   const resultSection = finalMessage ? `\n<result>${finalMessage}</result>` : '';
@@ -281,6 +281,16 @@ export function enqueueAgentNotification({
     agentId: parentId ? asAgentId(parentId) : undefined,
     mode: 'task-notification'
   });
+}
+
+// Only shorten the copy sent to the parent. Keep the original task error intact.
+function notificationError(error: string): string {
+  const half = 5000;
+  if (error.length <= 2 * half + 1024) return error;
+  const start = error.slice(0, half).replace(/[\uD800-\uDBFF]$/, '');
+  const end = error.slice(-half).replace(/^[\uDC00-\uDFFF]/, '');
+  const omitted = error.length - start.length - end.length;
+  return `${start}\n\n... [${omitted} characters truncated] ...\n\n${end}`;
 }
 
 /**
