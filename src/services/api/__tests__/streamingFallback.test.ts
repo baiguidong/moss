@@ -9,6 +9,8 @@ import { createAssistantMessage, createUserMessage } from '../../../utils/messag
 import { asSystemPrompt } from '../../../utils/systemPromptType.js'
 import { queryModelWithStreaming } from '../claude.js'
 import { getAnthropicClient } from '../client.js'
+import { validateModel } from '../../../utils/model/validateModel.js'
+import * as settings from '../../../utils/settings/settings.js'
 import { RetryBudget } from '../retryBudget.js'
 import { normalizeMessages } from '../../../utils/messages.js'
 import type { AdvancedSettings } from '../../../../packages/direct-connect-protocol/src/index.js'
@@ -178,6 +180,30 @@ test('native search leaves room for reasoning and requires actual search results
   expect(requests[0]?.max_tokens).toBe(4096)
   expect(requests[0]).toHaveProperty('output_config.effort', 'low')
 })
+
+for (const scenario of ['once', 'busy', 'missing']) {
+  test(`model validation retries overload within a bounded window: ${scenario}`, async () => {
+    let calls = 0
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () => {
+      calls++
+      if (scenario === 'once' && calls > 1) return Response.json(responseMessage)
+      const missing = scenario === 'missing'
+      return Response.json({ type: 'error', error: {
+        type: missing ? 'not_found_error' : 'overloaded_error', message: missing ? 'Not found' : 'Overloaded',
+      } }, { status: missing ? 404 : 529 })
+    }, { preconnect: () => {} }))
+    const model = 'validation-' + scenario
+    const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ availableModels: [model] })
+    try {
+      const result = await validateModel(model)
+      expect(result.valid).toBe(scenario === 'once')
+      if (result.valid) expect(await validateModel(model)).toEqual({ valid: true })
+      expect(calls).toBe(scenario === 'missing' ? 1 : scenario === 'once' ? 2 : 3)
+    } finally {
+      read.mockRestore()
+    }
+  })
+}
 
 test('a parameter error is not evidence of unsupported native search', async () => {
   const { probeNativeWebSearch } = await import('../../../tools/WebSearchTool/nativeProbe.js')

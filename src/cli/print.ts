@@ -2772,11 +2772,20 @@ function runHeadlessStreaming(
             })
             continue
           }
-          const model =
-            requestedModel === 'default'
-              ? getDefaultMainLoopModel()
-              : requestedModel
+          const modelArg = requestedModel.trim()
+          const model = modelArg === 'default' ? getDefaultMainLoopModel() : modelArg
           const changed = isSdkModelSwitch(activeUserSpecifiedModel, model)
+          if (modelArg !== 'default' && (changed || !modelArg)) {
+            const { validateModel } = await import('../utils/model/validateModel.js')
+            const validation = await validateModel(model)
+            if (!validation.valid) {
+              sendControlResponseError(message, validation.error ?? 'Invalid model', {
+                error_code: 'invalid_request',
+                model: getMainLoopModel(),
+              })
+              continue
+            }
+          }
           activeUserSpecifiedModel = model
           setMainLoopModelOverride(model)
           if (changed) {

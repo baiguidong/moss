@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises'
 import { MODEL_ALIASES } from './aliases.js'
 import { isModelAllowed } from './modelAllowlist.js'
 import { getAPIProvider } from './providers.js'
@@ -50,33 +51,40 @@ export async function validateModel(
     return { valid: true }
   }
 
+  const deadline = AbortSignal.timeout(2500)
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await sideQuery({
+        model: normalizedModel,
+        max_tokens: 1,
+        maxRetries: 0,
+        signal: deadline,
+        querySource: 'model_validation',
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: 'Hi',
+                cache_control: { type: 'ephemeral' },
+              },
+            ],
+          },
+        ],
+      })
 
-  // Try to make an actual API call with minimal parameters
-  try {
-    await sideQuery({
-      model: normalizedModel,
-      max_tokens: 1,
-      maxRetries: 0,
-      querySource: 'model_validation',
-      messages: [
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'text',
-              text: 'Hi',
-              cache_control: { type: 'ephemeral' },
-            },
-          ],
-        },
-      ],
-    })
-
-    // If we got here, the model is valid
-    validModelCache.set(normalizedModel, true)
-    return { valid: true }
-  } catch (error) {
-    return handleValidationError(error, normalizedModel)
+      validModelCache.set(normalizedModel, true)
+      return { valid: true }
+    } catch (error) {
+      // Only retry an explicit overload. A missing model or rejected key
+      // should immediately leave the current model in place.
+      if (!(error instanceof APIError) || error.status !== 529 || attempt >= 2) {
+        return handleValidationError(error, normalizedModel)
+      }
+      await delay(500 * (attempt + 1), undefined, { signal: deadline }).catch(() => {})
+      if (deadline.aborted) return handleValidationError(error, normalizedModel)
+    }
   }
 }
 
