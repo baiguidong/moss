@@ -1091,7 +1091,12 @@ function getFilePatternGroups(
   for (const rule of rules) {
     const pattern = rule.ruleValue.ruleContent
     if (rule.ruleValue.toolName !== toolName || pattern === undefined) continue
-    const { relativePattern, root } = patternWithRoot(pattern, rule.source)
+    const { relativePattern: relative, root } = patternWithRoot(pattern, rule.source)
+    // Removing /** below must not turn a directory grant into a basename match.
+    const relativePattern =
+      behavior === 'allow' && root === null && /^[^!/][^/]*\/\*\*$/.test(relative)
+        ? '/' + relative
+        : relative
     if (behavior !== 'allow' && /^!\s*$/.test(relativePattern)) continue
     const source = behavior === 'allow' ? null : rule.source
     let patternsByRoot = sources.get(source)

@@ -31,6 +31,20 @@ test('relative restrictions also cover additional roots without extending allows
   }
 })
 
+test('a single directory allow glob only authorizes the top-level path', () => {
+  const rule = 'Edit(src/**)'
+  const matchAllow = (path: string, pattern = rule) => matchingRuleForInput(path, {
+    alwaysAllowRules: { userSettings: [pattern] },
+    alwaysDenyRules: {},
+    alwaysAskRules: {},
+  } as Parameters<typeof matchingRuleForInput>[1], 'edit', 'allow')
+  for (const path of ['src', 'src/example.txt', 'src/deep/item.txt']) {
+    expect(matchAllow(path)?.ruleValue.ruleContent).toBe('src/**')
+    expect(matchAllow('sub/' + path)).toBeNull()
+  }
+  expect(matchAllow('sub/src', 'Edit(src)')).not.toBeNull()
+})
+
 test('a broken pattern only guards its literal path and cannot grant access', () => {
   for (const behavior of ['deny', 'ask'] as const) {
     expect(match('bad[/safe.txt', behavior)).not.toBeNull()
