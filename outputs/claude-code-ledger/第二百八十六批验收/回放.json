@@ -1,0 +1,111 @@
+{
+  "rea": {
+    "serveNew286": {
+      "evidence_id": "ev_973525e2007e1329391bcf8796e51bbd9f1379703418a58beae8f65e2909a962",
+      "exit": 0,
+      "results": [
+        {
+          "key": "background",
+          "description": [
+            " - With `run_in_background`, use Read on the returned `backgroundOutputPath` to check output. MCP sends no completion notification. Add a final echo to the command if you need a completion marker."
+          ],
+          "output": {
+            "type": "string",
+            "description": "Output file for a background command"
+          },
+          "schema": {
+            "description": "Set to true to run this command in the background. Use Read to read the output later.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false,\"backgroundTaskId\":\"bttbur1on\",\"backgroundOutputPath\":\"<tmp>\"}",
+          "value": "OUTPUT286\n",
+          "error": ""
+        },
+        {
+          "key": "foreground",
+          "description": [
+            " - With `run_in_background`, use Read on the returned `backgroundOutputPath` to check output. MCP sends no completion notification. Add a final echo to the command if you need a completion marker."
+          ],
+          "output": {
+            "type": "string",
+            "description": "Output file for a background command"
+          },
+          "schema": {
+            "description": "Set to true to run this command in the background. Use Read to read the output later.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"OUTPUT286\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+          "error": ""
+        }
+      ]
+    },
+    "serveOld286": {
+      "evidence_id": "ev_f58304ec40505a46c27fc76bc3e77ad77189dd9b4c6ebdd6ac6556015c1f2c6c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "background",
+          "description": [
+            " - You can use the `run_in_background` parameter to run the command in the background. Only use this if you don't need the result immediately and are OK being notified when the command completes later. You do not need to check the output right away - you'll be notified when it finishes. You do not need to use '&' at the end of the command when using this parameter.",
+            "  - If your command is long running and you would like to be notified when it finishes — use `run_in_background`. No sleep needed.",
+            "  - If waiting for a background task you started with `run_in_background`, you will be notified when it completes — do not poll."
+          ],
+          "schema": {
+            "description": "Set to true to run this command in the background. Use Read to read the output later.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false,\"backgroundTaskId\":\"b5sidp9ry\"}",
+          "error": ""
+        },
+        {
+          "key": "foreground",
+          "description": [
+            " - You can use the `run_in_background` parameter to run the command in the background. Only use this if you don't need the result immediately and are OK being notified when the command completes later. You do not need to check the output right away - you'll be notified when it finishes. You do not need to use '&' at the end of the command when using this parameter.",
+            "  - If your command is long running and you would like to be notified when it finishes — use `run_in_background`. No sleep needed.",
+            "  - If waiting for a background task you started with `run_in_background`, you will be notified when it completes — do not poll."
+          ],
+          "schema": {
+            "description": "Set to true to run this command in the background. Use Read to read the output later.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"OUTPUT286\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+          "error": ""
+        }
+      ]
+    },
+    "serveUp286": {
+      "evidence_id": "ev_b3b94afd8faefcf2210174b763f63fa78eef783c882f617222128a304bb7d465",
+      "exit": 0,
+      "results": [
+        {
+          "key": "background",
+          "description": [
+            " - You can use the `run_in_background` parameter to run the command in the background. Only use this if you don't need the result immediately. Nothing notifies you when the command finishes: read the output file that the result names to check on it. The file gets no line when the command ends, so if you need to know that it has, end the command with an `echo` of your own. You do not need to use '&' at the end of the command when using this parameter.",
+            "GitHub notifies the owner of any `@name` written in a PR, issue, or comment. Write a bare `@name` only for a real login you mean to notify. Put roles, placeholders, and code (`@human`, `@reviewer`, `@types/node`) in backticks or drop the `@`, even when copied from project files."
+          ],
+          "schema": {
+            "description": "Set to true to run this command in the background.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false,\"backgroundTaskId\":\"bgnc6y1h4\",\"backgroundOutputPath\":\"<tmp>\"}",
+          "value": "OUTPUT286\n",
+          "error": ""
+        },
+        {
+          "key": "foreground",
+          "description": [
+            " - You can use the `run_in_background` parameter to run the command in the background. Only use this if you don't need the result immediately. Nothing notifies you when the command finishes: read the output file that the result names to check on it. The file gets no line when the command ends, so if you need to know that it has, end the command with an `echo` of your own. You do not need to use '&' at the end of the command when using this parameter.",
+            "GitHub notifies the owner of any `@name` written in a PR, issue, or comment. Write a bare `@name` only for a real login you mean to notify. Put roles, placeholders, and code (`@human`, `@reviewer`, `@types/node`) in backticks or drop the `@`, even when copied from project files."
+          ],
+          "schema": {
+            "description": "Set to true to run this command in the background.",
+            "type": "boolean"
+          },
+          "result": "{\"stdout\":\"OUTPUT286\",\"stderr\":\"\",\"interrupted\":false,\"isImage\":false,\"noOutputExpected\":false}",
+          "error": ""
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
