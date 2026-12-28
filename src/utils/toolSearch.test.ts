@@ -1,5 +1,7 @@
 import { ImageTools } from '../tools/ImageTool/ImageTool.js'
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, spyOn, test } from 'bun:test'
+import * as tokenEstimation from '../services/tokenEstimation.js'
+import { countToolDefinitionTokens } from './analyzeContext.js'
 import { getEmptyToolPermissionContext } from '../Tool.js'
 import { BashTool } from '../tools/BashTool/BashTool.js'
 import { EnterPlanModeTool } from '../tools/EnterPlanModeTool/EnterPlanModeTool.js'
@@ -77,6 +79,31 @@ describe('generic ToolSearch', () => {
   test('keeps the explicit environment kill switch', () => {
     process.env.ENABLE_TOOL_SEARCH = 'false'
     expect(getToolSearchMode()).toBe('standard')
+  })
+
+  test('auto search uses schema size when counting fails, even after a context estimate', async () => {
+    process.env.ENABLE_TOOL_SEARCH = 'auto'
+    using count = spyOn(tokenEstimation, 'countMessagesTokensWithAPI').mockResolvedValue(null)
+    using estimate = spyOn(tokenEstimation, 'countTokensViaFastModelFallback').mockResolvedValue(100)
+    const permissions = async () => getEmptyToolPermissionContext()
+    const tools = Array.from({ length: 8 }, (_, i) => ({
+      ...BashTool,
+      name: 'mcp__auto__large_' + i,
+      isMcp: true,
+      prompt: async () => 'test',
+      inputJSONSchema: {
+        type: 'object' as const,
+        properties: { q: { type: 'string', description: 'x'.repeat(40000) } },
+      },
+    }))
+    expect(await countToolDefinitionTokens(tools, permissions, null, 'sonnet')).toBe(100)
+    const enabled = (n: number) => isToolSearchEnabled(
+      'sonnet', [ToolSearchTool, ...tools.slice(0, n)], permissions, [],
+    )
+    expect(await enabled(tools.length)).toBe(true)
+    expect(await enabled(1)).toBe(false)
+    expect(estimate).toHaveBeenCalledTimes(1)
+    expect(count).toHaveBeenCalledTimes(3)
   })
 
   test('does not restrict discovery by model name', async () => {

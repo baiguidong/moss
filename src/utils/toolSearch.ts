@@ -132,6 +132,9 @@ async function getDeferredToolTokenCount(
         getToolPermissionContext,
         { activeAgents: agents, allAgents: agents },
         model,
+        // A generation request can undercount large catalogs. Use the local
+        // character threshold when the provider cannot count tokens.
+        'countOnly',
       )
       if (total === 0) return null // API unavailable
       return Math.max(0, total - TOOL_TOKEN_COUNT_OVERHEAD)

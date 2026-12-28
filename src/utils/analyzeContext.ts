@@ -217,6 +217,7 @@ export async function countToolDefinitionTokens(
   getToolPermissionContext: () => Promise<ToolPermissionContext>,
   agentInfo: AgentDefinitionsResult | null,
   model?: string,
+  mode: 'allowFastModel' | 'countOnly' = 'allowFastModel',
 ): Promise<number> {
   const toolSchemas = await Promise.all(
     tools.map(tool =>
@@ -229,10 +230,12 @@ export async function countToolDefinitionTokens(
     ),
   )
   const result = await toolDefinitionTokenCache.count([
-    getSessionIdContext(), model, getSessionApiOverrides(),
+    getSessionIdContext(), model, getSessionApiOverrides(), mode,
     process.env.MOSS_MODEL_BASE_URL, process.env.MOSS_MODEL_AUTH_TOKEN,
     process.env.ANTHROPIC_BASE_URL, process.env.ANTHROPIC_AUTH_TOKEN, process.env.ANTHROPIC_API_KEY,
-  ], toolSchemas, () => countTokensWithFallback([], toolSchemas))
+  ], toolSchemas, () => mode === 'countOnly'
+    ? countMessagesTokensWithAPI([], toolSchemas)
+    : countTokensWithFallback([], toolSchemas))
   if (result === null || result === 0) {
     const toolNames = tools.map(t => t.name).join(', ')
     logForDebugging(
