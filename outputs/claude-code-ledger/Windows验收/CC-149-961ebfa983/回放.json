@@ -1,0 +1,60 @@
+{
+  "id": "CC-149-961ebfa983",
+  "rea": "7.2.0 HAR",
+  "groups": [
+    {
+      "c": "psruledefault",
+      "evidence_id": "ev_759dfccdb09f805409e2dab23d7e23914d9f6a82474fcba1c5093b1fae8ec723",
+      "cliExit": [
+        0,
+        0
+      ],
+      "up": [
+        "ask",
+        "ask",
+        "ask"
+      ],
+      "moss": [
+        "ask",
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "c": "psruleprefix",
+      "evidence_id": "ev_16388625a16dc613629adb9e119a16dda15d447f00c5235916725782ee6d4a21",
+      "cliExit": [
+        0,
+        0
+      ],
+      "up": [
+        "v22.22.2",
+        "v22.22.2",
+        "SCRIPT353"
+      ],
+      "moss": [
+        "ask",
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "c": "psrulewild",
+      "evidence_id": "ev_6523bf3bbf4543763b942cd5dd8ca6b2ac75caeb5d6af504b547548407958b0a",
+      "cliExit": [
+        0,
+        0
+      ],
+      "up": [
+        "v22.22.2",
+        "v22.22.2",
+        "SCRIPT353"
+      ],
+      "moss": [
+        "ask",
+        "ask",
+        "ask"
+      ]
+    }
+  ]
+}
