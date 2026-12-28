@@ -1,0 +1,3759 @@
+{
+  "rea": {
+    "badImageNew268": {
+      "evidence_id": "ev_c19247e6343890e692aee2dea9413df6dae8ef57e0e35498ae9887435a2e4168",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: Image file is empty (0 bytes)]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image data must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: image block has no source object]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "unknown",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "mime",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image media_type must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "space",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: Image file is empty (0 bytes)]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: image block has no source object]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missingdata",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image data must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "badImageOld268": {
+      "evidence_id": "ev_b185392b555f53fd5a8f21fa93ca04890e93a48593ab1290082bb565675b1f01",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: Image file is empty (0 bytes)]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  4
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image data must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: image block has no source object]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "unknown",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "mime",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image media_type must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "space",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: Image file is empty (0 bytes)]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: image block has no source object]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missingdata",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "<system-reminder>\nThe following skills are available for use with the Skill tool:\n\n- skill-creator: 创建或修改 Moss 技能，把稳定流程整理为 SKILL.m",
+                "[Image could not be processed: base64 image data must be a string]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "badImageUp268": {
+      "evidence_id": "ev_ca4ff9585d17e051b0fc38963d661202d86372344910f6d855a4d4847b33d06b",
+      "exit": 0,
+      "results": [
+        {
+          "key": "valid",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "[Image: source: <tmp>",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "empty",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Image file is empty (0 bytes)]",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bad",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the ",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "number",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Arr",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missing",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: image block has no source object]",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "unknown",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "unknown",
+                  "image/png",
+                  92
+                ]
+              ],
+              "fallback": [
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "mime",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: base64 image media_type must be a string]",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "broken",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [
+                "[Image: source: <tmp>",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "space",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Image file is empty (0 bytes)]",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "null",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: image block has no source object]",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "missingdata",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Arr",
+                "# Environment\nYou have been invoked in the following environment: \n - Primary working directory: <tmp>"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "dimensionNew268": {
+      "evidence_id": "ev_234e901af6c142fc5f48df8f88fd94365abbd61f1f7357726f62d15e937211c5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "png24",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png23",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif10",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  16
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif13",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  20
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "webp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/webp",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/jpeg",
+                  356
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "dimensionOld268": {
+      "evidence_id": "ev_31634c0af5af759a5b586cb1be4b32d3df23d94ae13a323946ac28f249e00090",
+      "exit": 0,
+      "results": [
+        {
+          "key": "png24",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png23",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif10",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  16
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif13",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  20
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "webp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/webp",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/jpeg",
+                  356
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "dimensionUp268": {
+      "evidence_id": "ev_cdf37ec7837518446d4db1d83f1e5c8714fd7ab4f1bb42888ffc8e6dfa9b71d5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "png24",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  32
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png23",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif10",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  16
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif13",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  20
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "webp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/webp",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  60
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/jpeg",
+                  356
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "magicNew268": {
+      "evidence_id": "ev_13d15aefaf8fd947574d60afc076378ce6782ae38018ac4f94e2e98678b3b8a0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg2",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif3",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png4",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "riff",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bmp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "junk",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: The image is corrupt or incomplete.]"
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "magicOld268": {
+      "evidence_id": "ev_f88ba9f6b776e8608f07b3945ff1372cca3f659a193e5fc404cb3d0d267f6b9d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  4
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg2",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  4
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/gif",
+                  8
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif3",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  4
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  12
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png4",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  8
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "riff",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/webp",
+                  16
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bmp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  4
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "junk",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [
+                [
+                  "base64",
+                  "image/png",
+                  328
+                ]
+              ],
+              "fallback": [],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "magicUp268": {
+      "evidence_id": "ev_d94fc6078e64d238d613cbc42b0f111251d6d7cf9f750fefbb454f6f1111f695",
+      "exit": 0,
+      "results": [
+        {
+          "key": "jpeg",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "jpeg2",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "gif3",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "png4",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "riff",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "bmp",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        },
+        {
+          "key": "junk",
+          "events": [
+            {
+              "phase": 0,
+              "skills": true,
+              "images": [],
+              "fallback": [
+                "[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the "
+              ],
+              "context": false,
+              "result": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            "a\nHELLO\nb\nc\n"
+          ]
+        }
+      ]
+    },
+    "mcpImageNew268": {
+      "evidence_id": "ev_179746eeec962a9f6e38025ab85406295daba614cbc42a3a89bb8731c77bf4e3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "empty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "small",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceempty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Image file is empty (0 bytes)]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcebad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcesmall",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "mcpImageOld268": {
+      "evidence_id": "ev_d1cd05c8041bddd014af9cd28acb70c62b942583ab0bda05007a9d06886db57d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "empty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "small",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoA\",\"media_type\":\"image/png\",\"type\":\"base64\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\",\"media_type\":\"image/png\",\"type\":\"base64\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceempty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  true,
+                  "\"Image file is empty (0 bytes)\""
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcebad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"data\":\"YmFk\",\"media_type\":\"image/png\",\"type\":\"base64\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcesmall",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"data\":\"iVBORw0KGgoA\",\"media_type\":\"image/png\",\"type\":\"base64\"}}]"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    },
+    "mcpImageUp268": {
+      "evidence_id": "ev_83eeafac000ddfcdc8ac349854036cdb571ac3ea355ef56c7662d1a993534748",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"[Image: source: <tmp>/config/projects/<cwd>"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "empty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Image file is empty (0 bytes)]\"},{\"type\":\"text\",\"text\":\"[Image source: <tmp>/config/projects/<cwd>/<id>/tool-results/mcp"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "bad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.]\"},{\"type\":\"text\",\"text\":\"[Image source: <tmp>/config/"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "small",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.]\"},{\"type\":\"text\",\"text\":\"[Image source: <tmp>/config/"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceok",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}},{\"type\":\"text\",\"text\":\"[Image: source: <tmp>"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourceempty",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Image file is empty (0 bytes)]\"},{\"type\":\"text\",\"text\":\"[Image source: <tmp>/config/projects/<cwd>"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcebad",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.]\"},{\"type\":\"text\",\"text\":\"[Image source: /"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        },
+        {
+          "key": "resourcesmall",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "has": true,
+              "result": []
+            },
+            {
+              "has": true,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Unable to resize image — image processing is unavailable and dimensions could not be read from the file header. Please convert the image to PNG, JPEG, GIF, or WebP.]\"},{\"type\":\"text\",\"text\":\"[Image source: /"
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "line": 0
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "268a": [
+      {
+        "key": "valid",
+        "events": [
+          {
+            "images": 0,
+            "placeholder": false,
+            "file": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "before": true
+      },
+      {
+        "key": "bad",
+        "events": [
+          {
+            "images": 0,
+            "placeholder": false,
+            "file": true
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "before": true
+      }
+    ],
+    "268b": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "empty",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "bad",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Please convert the image to PNG, JPEG, GIF, or WebP.]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "small",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resourceok",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=\"}}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resourceempty",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: Image file is empty (0 bytes)]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resourcebad",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      },
+      {
+        "key": "resourcesmall",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"KEPT268\"},{\"type\":\"text\",\"text\":\"[Resource from sample261 at file:///fixture.png] \"},{\"type\":\"text\",\"text\":\"[Image could not be processed: The image is corrupt or incomplete.]\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
