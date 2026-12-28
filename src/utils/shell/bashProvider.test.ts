@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
+import * as files from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, realpath, rm, rmdir, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -12,6 +13,34 @@ const zsh = Bun.which('zsh')
 
 const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
 const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
+
+for (const method of ['mkdir', 'open'] as const) {
+  test.skipIf(!bash)(`Bash reports a full disk before running the command on ${method}`, async () => {
+    const { exec } = await import('../Shell.js')
+    const { runWithCwdOverride } = await import('../cwd.js')
+    const dir = await realpath(await mkdtemp(join(tmpdir(), 'moss-shell-full-')))
+    const original = files[method] as (...args: unknown[]) => Promise<unknown>
+    const stub = spyOn(files, method).mockImplementation((async (...args: unknown[]) => {
+      const path = String(args[0]).replaceAll('\\', '/')
+      if (method === 'mkdir' ? path.endsWith('/tasks') : path.endsWith('.output')) {
+        throw Object.assign(new Error('ENOSPC private-file'), { code: 'ENOSPC' })
+      }
+      return original(...args)
+    }) as typeof files[typeof method])
+    try {
+      await runWithCwdOverride(dir, async () => {
+        const result = await (await exec('echo RAN > marker', new AbortController().signal, 'bash')).result
+        expect(result.preSpawnError).toMatch(/disk is full/i)
+        expect(result.preSpawnError).toContain('not run')
+        expect(result.preSpawnError).not.toContain('private-file')
+        await expect(realpath(join(dir, 'marker'))).rejects.toThrow()
+      })
+    } finally {
+      stub.mockRestore()
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+}
 
 test.skipIf(!bash)('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
   const { exec } = await import('../Shell.js')

@@ -12,7 +12,7 @@ import { registerCleanup } from './cleanupRegistry.js'
 import { generateTaskId } from '../Task.js'
 import { getSessionOriginalCwd, pwd, setCurrentCwdOverride } from './cwd.js'
 import { logForDebugging } from './debug.js'
-import { errorMessage, isENOENT } from './errors.js'
+import { errorMessage, getErrnoCode, isENOENT } from './errors.js'
 import { getFsImplementation } from './fsOperations.js'
 import { logError } from './log.js'
 import {
@@ -326,7 +326,6 @@ export async function exec(
   const usePipeMode = !!onStdout
   const taskId = generateTaskId('local_bash')
   const taskOutput = new TaskOutput(taskId, onProgress ?? null, !usePipeMode)
-  await mkdir(getTaskOutputDir(), { recursive: true })
 
   // In file mode, both stdout and stderr go to the same file fd.
   // On POSIX, O_APPEND makes each write atomic (seek-to-end + write), so
@@ -341,16 +340,24 @@ export async function exec(
   // SECURITY: O_NOFOLLOW prevents symlink-following attacks from the sandbox.
   // On Windows, use string flags — numeric flags can produce EINVAL through libuv.
   let outputHandle: FileHandle | undefined
-  if (!usePipeMode) {
-    const O_NOFOLLOW = fsConstants.O_NOFOLLOW ?? 0
-    outputHandle = await open(
-      taskOutput.path,
-      process.platform === 'win32'
-        ? 'w'
-        : fsConstants.O_WRONLY |
-            fsConstants.O_CREAT |
-            fsConstants.O_APPEND |
-            O_NOFOLLOW,
+  try {
+    await mkdir(getTaskOutputDir(), { recursive: true })
+    if (!usePipeMode) {
+      const O_NOFOLLOW = fsConstants.O_NOFOLLOW ?? 0
+      outputHandle = await open(
+        taskOutput.path,
+        process.platform === 'win32'
+          ? 'w'
+          : fsConstants.O_WRONLY |
+              fsConstants.O_CREAT |
+              fsConstants.O_APPEND |
+              O_NOFOLLOW,
+      )
+    }
+  } catch (error) {
+    if (getErrnoCode(error) !== 'ENOSPC') throw error
+    return createFailedCommand(
+      'The disk is full. The command was not run. Free some space and try again.',
     )
   }
 
