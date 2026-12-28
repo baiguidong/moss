@@ -169,7 +169,6 @@ export const TaskUpdateTool = buildTool({
       status?: TaskStatus
       backgroundTaskId?: string | null
       owner?: string
-      metadata?: Record<string, unknown>
     } = {}
     if (backgroundTaskId !== undefined && backgroundTaskId !== existingTask.backgroundTaskId) {
       updates.backgroundTaskId = backgroundTaskId
@@ -207,15 +206,6 @@ export const TaskUpdateTool = buildTool({
       }
     }
     if (metadata !== undefined) {
-      const merged = { ...(existingTask.metadata ?? {}) }
-      for (const [key, value] of Object.entries(metadata)) {
-        if (value === null) {
-          delete merged[key]
-        } else {
-          merged[key] = value
-        }
-      }
-      updates.metadata = merged
       updatedFields.push('metadata')
     }
     if (status !== undefined) {
@@ -279,9 +269,18 @@ export const TaskUpdateTool = buildTool({
     }
 
     let savedTask = existingTask
-    if (Object.keys(updates).length > 0) {
+    if (metadata !== undefined || Object.keys(updates).length > 0) {
       const checkBinding = updates.status !== undefined || updates.backgroundTaskId !== undefined
-      const updated = await updateTask(taskListId, taskId, updates, checkBinding
+      const updated = await updateTask(taskListId, taskId, current => {
+        if (metadata === undefined) return updates
+        // Hooks and other writers can change metadata before we get the task lock.
+        const merged = { ...current.metadata }
+        for (const [key, value] of Object.entries(metadata)) {
+          if (value === null) delete merged[key]
+          else merged[key] = value
+        }
+        return { ...updates, metadata: merged }
+      }, checkBinding
         ? current => current.backgroundTaskId === existingTask.backgroundTaskId && current.status === existingTask.status
         : undefined)
       if (!updated) {

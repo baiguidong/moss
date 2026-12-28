@@ -9,8 +9,34 @@ import * as swarms from '../../utils/agentSwarmsEnabled.js'
 import * as hooks from '../../utils/hooks.js'
 import { readMailbox } from '../../utils/teammateMailbox.js'
 import { runWithSessionIdContext } from '../../utils/sessionIdContext.js'
-import { createTask, getTask } from '../../utils/tasks.js'
+import { createTask, getTask, updateTask } from '../../utils/tasks.js'
 import { TaskUpdateTool } from './TaskUpdateTool.js'
+
+test('metadata patches merge with updates made while completion hooks run', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moss-task-metadata-'))
+  const id = asSessionId(randomUUID())
+  const completed = spyOn(hooks, 'executeTaskCompletedHooks').mockImplementation(async function* (taskId: string) {
+    await updateTask(id, taskId, { metadata: { other: 2, remove: true } })
+  })
+  try {
+    await runWithSessionIdContext(id, root, async () => {
+      const taskId = await createTask(id, {
+        subject: 'task', description: '', status: 'pending', blocks: [], blockedBy: [],
+        metadata: { previous: 1 },
+      })
+      const context = { setAppState() {}, getAppState: () => ({ tasks: {} }) } as unknown as ToolUseContext
+      await TaskUpdateTool.call({
+        taskId, status: 'completed', metadata: { remove: null, added: 42 },
+      }, context)
+      const saved = await getTask(id, taskId)
+      expect(saved?.status).toBe('completed')
+      expect(saved?.metadata).toEqual({ other: 2, added: 42 })
+    }, { kind: 'session', sessionId: id }, { MOSS_CONFIG_DIR: root })
+  } finally {
+    completed.mockRestore()
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('completion hooks and the new owner receive the updated task details', async () => {
   const root = await mkdtemp(join(tmpdir(), 'moss-task-update-'))
