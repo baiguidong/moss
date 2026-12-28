@@ -39,6 +39,27 @@ test('overlong tool names fit the wire limit without dispatching a matching pref
   expect(bad.name).toHaveLength(201)
 })
 
+test('tool history repairs malformed parameter names without editing the original input', () => {
+  const input = { 'hi\ud83d': 1, nested: [{ 'lo\udc00': 2, 'ok\ud83d\ude00': 3 }] }
+  const block = { type: 'tool_use', id: 'nested', name: 'Read', input } as const
+  const prior = createAssistantMessage({ content: [block] })
+  const history = normalizeMessagesForAPI([prior], [])
+  expect(history[0]).toMatchObject({ message: { content: [{
+    input: { 'hi\ufffd': 1, nested: [{ 'lo\ufffd': 2, 'ok\ud83d\ude00': 3 }] },
+  }] } })
+  expect(Object.keys(input)).toEqual(['hi\ud83d', 'nested'])
+  expect(Object.keys(input.nested[0]!)).toEqual(['lo\udc00', 'ok\ud83d\ude00'])
+})
+
+test('tool history keeps the last parameter when repaired names collide', () => {
+  for (const input of [{ 'a\ufffd': 1, 'a\ud800': 2 }, { 'a\ud800': 1, 'a\ufffd': 2 }]) {
+    const block = { type: 'tool_use', id: 'collision', name: 'Read', input } as const
+    const prior = createAssistantMessage({ content: [block] })
+    const history = normalizeMessagesForAPI([prior], [])
+    expect(history[0]).toMatchObject({ message: { content: [{ input: { 'a\ufffd': 2 } }] } })
+  }
+})
+
 test('malformed tool names get an unavailable name without changing sibling calls', () => {
   const read = { type: 'tool_use', id: 'ok', name: 'Read', input: {} }
   for (const name of [null, undefined, 1, ['Read'], { name: 'Read' }]) {

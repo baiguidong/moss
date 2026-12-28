@@ -2180,11 +2180,38 @@ export function mergeUserContentBlocks(
   return [...a.slice(0, -1), smooshed, ...toolResults]
 }
 
+// JSON parsers can reject unpaired surrogates even in object keys. Repair
+// only the history sent to the provider, leaving local tool inputs untouched.
+function repairHistoryKeys(value: unknown): unknown {
+  if (!value || typeof value !== 'object') return value
+  if (Array.isArray(value)) {
+    let copy: unknown[] | undefined
+    for (let i = 0; i < value.length; i++) {
+      const item = repairHistoryKeys(value[i])
+      if (item !== value[i]) (copy ??= value.slice())[i] = item
+    }
+    return copy ?? value
+  }
+  const input = value as Record<string, unknown>
+  const keys = Object.keys(input)
+  let entries: [string, unknown][] | undefined
+  for (const [index, key] of keys.entries()) {
+    // Unicode mode treats a valid surrogate pair as one code point.
+    const name = key.replace(/[\uD800-\uDFFF]/gu, '\uFFFD')
+    const item = repairHistoryKeys(input[key])
+    if (!entries && (name !== key || item !== input[key])) {
+      entries = keys.slice(0, index).map(k => [k, input[k]])
+    }
+    entries?.push([name, item])
+  }
+  return entries ? Object.fromEntries(entries) : value
+}
+
 // A failed call can have a scalar or array input. Keep it for local validation,
 // but the API requires every tool_use in the replayed history to have an object.
 function toolInputForHistory(input: unknown): Record<string, unknown> {
   if (input !== null && typeof input === 'object' && !Array.isArray(input)) {
-    return input as Record<string, unknown>
+    return repairHistoryKeys(input) as Record<string, unknown>
   }
   const raw = jsonStringify(input ?? null)
   return { __unparsedToolInput: { raw: raw.slice(0, 2048), len: raw.length } }
