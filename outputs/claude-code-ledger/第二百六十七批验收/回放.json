@@ -1,0 +1,3316 @@
+{
+  "rea": {
+    "concurrentNew267": {
+      "evidence_id": "ev_c9aeae770202d8346c5b42650b580bd1dfa139bfa0b778a3390ced24b35711ac",
+      "exit": 0,
+      "results": [
+        {
+          "key": "3",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "ready": 3,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_0.txt)",
+                "Read(./sample267_1.txt)",
+                "Read(./sample267_2.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        },
+        {
+          "key": "5",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 3,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 4,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "ready": 5,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_0.txt)",
+                "Read(./sample267_3.txt)",
+                "Read(./sample267_2.txt)",
+                "Read(./sample267_1.txt)",
+                "Read(./sample267_4.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        }
+      ]
+    },
+    "concurrentOld267": {
+      "evidence_id": "ev_f20eaf3bc1055d0f245041ecff6b8e9a2e063f74099f6fc33966a82f5f229267",
+      "exit": 0,
+      "results": [
+        {
+          "key": "3",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "ready": 3,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_1.txt)",
+                "Read(./sample267_0.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        },
+        {
+          "key": "5",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  true,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 3,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 4,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "ready": 5,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_3.txt)",
+                "Read(./sample267_1.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        }
+      ]
+    },
+    "concurrentUp267": {
+      "evidence_id": "ev_b593a310c2ab4f70294a234b651adf2a939fa573c0cf2316cfcaf23e51bf589f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "3",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "ready": 3,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_1.txt)",
+                "Read(./sample267_0.txt)",
+                "Read(./sample267_2.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        },
+        {
+          "key": "5",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 4,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 3,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            },
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "ready": 5,
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "permissions": {
+              "allow": [
+                "Read(./sample267_1.txt)",
+                "Read(./sample267_2.txt)",
+                "Read(./sample267_4.txt)",
+                "Read(./sample267_0.txt)",
+                "Read(./sample267_3.txt)"
+              ]
+            },
+            "language": "English"
+          }
+        }
+      ]
+    },
+    "saveNew267": {
+      "evidence_id": "ev_88b790aab9ebe426888895e64b4d9cf0a1e61b53deb9dfef9559b04cdb6e18f6",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "language": "English",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "AFTER267": "stay"
+            },
+            "language": "Spanish",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveOld267": {
+      "evidence_id": "ev_46cee0a304ef3dcaab0f7e58c5dd093c275790c661725034138977041c9dbd41",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "language": "English",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "user",
+                  null,
+                  null
+                ],
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "AFTER267": "stay"
+            },
+            "language": "Spanish",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "saveUp267": {
+      "evidence_id": "ev_a886a27abde3cf69fc24f1d1bd4bdbbf976a3ff40c910353ba8ec55ce42a21b9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "BEFORE267": "yes"
+            },
+            "language": "English",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        },
+        {
+          "key": "fresh",
+          "events": [
+            {
+              "plan": false,
+              "available": true,
+              "result": []
+            },
+            {
+              "tool": "Write",
+              "fields": [
+                "file_path",
+                "content"
+              ]
+            },
+            {
+              "plan": false,
+              "available": true,
+              "result": [
+                [
+                  null,
+                  false,
+                  null
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "ANSWER",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "files": [],
+              "ran": true,
+              "last": [
+                [
+                  "assistant",
+                  null,
+                  null
+                ],
+                [
+                  "result",
+                  "success",
+                  false
+                ],
+                [
+                  "command_lifecycle",
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "saved": {
+            "env": {
+              "AFTER267": "stay"
+            },
+            "language": "Spanish",
+            "permissions": {
+              "allow": [
+                "Read(./sample267.txt)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "titleNew267": {
+      "evidence_id": "ev_1049f7e18dd8451a77cb44329140336053a8bb8f3b78cb14658bcd329df30192",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        }
+      ]
+    },
+    "titleOld267": {
+      "evidence_id": "ev_b182b331e00cff433ccc54e0e3a944c3ecfb31a3e7e30ef7b6bd0ed7251571b5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        }
+      ]
+    },
+    "titleUp267": {
+      "evidence_id": "ev_6b73f71a2821fc24968fd0caad81a46e8b077c64205ea8317afb1075309b81a8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        },
+        {
+          "key": "fork",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 1,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            },
+            {
+              "phase": 2,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 1,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            },
+            {
+              "phase": 2,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 2
+            },
+            {
+              "phase": 1,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 4
+            },
+            {
+              "phase": 2,
+              "seq": [
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ],
+                [
+                  "custom-title",
+                  "TITLE267"
+                ],
+                [
+                  "agent-name",
+                  "NAME267"
+                ],
+                [
+                  "agent-color",
+                  "green"
+                ]
+              ],
+              "history": 6
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "267a": [
+      {
+        "key": "full",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "step": 3,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                null
+              ]
+            ]
+          },
+          {
+            "step": 4,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                null
+              ],
+              [
+                "toolu221_2",
+                false,
+                null
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          },
+          {
+            "phase": 1,
+            "visible": true
+          }
+        ],
+        "disk": [
+          "a\r\nHELLO\nb\r\nc\n",
+          "a\r\nCHANGED\nb\r\nc\n"
+        ]
+      }
+    ],
+    "267b": [
+      {
+        "key": "bash",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          },
+          {
+            "phase": 0,
+            "main": 2,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": [
+              [
+                "toolu221_0_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          [
+            "project",
+            [
+              "Bash(touch saved267.txt)"
+            ]
+          ],
+          [
+            "user",
+            []
+          ]
+        ],
+        "remember": true
+      }
+    ]
+  }
+}
