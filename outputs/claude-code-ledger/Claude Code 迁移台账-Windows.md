@@ -996,7 +996,7 @@
 | CC-336-376e3e9986 B8926 | 待核对 | 共享 | 2.1.336 · 673 | `` Fixed Stop not ending a turn while Claude was still loading some built-in skills `` | 功能与兼容 |  |
 | CC-335-6d83431786 B8795 | 待核对 | 共享 | 2.1.335 · 851 | `` Fixed `/rewind` leaving out the row of a stopped `context: fork` skill when a message was queued as you pressed Esc, so its edits counted under the prompt before `` | 功能与兼容 |  |
 | CC-335-13dae4119b B8788 | 待核对 | 共享 | 2.1.335 · 844 | `` Fixed messages in IDE extensions and the Desktop app waiting up to a minute behind a plugin's unanswered question or a pane waiting for an answer `` | 功能与兼容 |  |
-| CC-334-e2d890db46 B8669 | 待核对 | 共享 | 2.1.334 · 1050 | `` Fixed skills not reloading when their folder is located under a `.git` directory `` | 功能与兼容 |  |
+| CC-334-e2d890db46 B8669 | 部分覆盖 | 共享 | 2.1.334 · 1050 | `` Fixed skills not reloading when their folder is located under a `.git` directory `` | 功能与兼容 | Codex（Windows） a6c8837e 修复父目录含 .git 的监听，CLI 和独立 Git 项目 CDP 通过。桌面无独立仓库及用户目录仍待查。[验收](Windows验收/CC-334-e2d890db46/验收记录.md) |
 | CC-334-a5e158c9e3 B8666 | 待核对 | 共享 | 2.1.334 · 1047 | `` Fixed LSP tool calls wrongly reporting no server for a file during a plugin reload, and plugin language servers that list an upper-case extension such as `.R` getting documents as plain text `` | 功能与兼容 |  |
 | CC-331-11f7302384 B8037 | 待核对 | Win | 2.1.331 · 1666 | `` Windows: Fixed file writes on FAT32 and exFAT drives asking for permission every time in some plugin sessions `` | 功能与兼容 |  |
 | CC-330-f89accd845 B7891 | 待核对 | 共享 | 2.1.330 · 1798 | `` Fixed `/rewind` sometimes restoring an older version of a file when two queued prompts, or stacked skills, ran together right after a turn that changed it `` | 功能与兼容 |  |
@@ -1010,7 +1010,7 @@
 | CC-325-600454d989 B6980 | 待核对 | 共享 | 2.1.325 · 2803 | `` Fixed `worktree.sparsePaths` and sparse plugin and marketplace clones leaving out the repository's root files on older git versions, such as 2.34 `` | 功能与兼容 |  |
 | CC-325-d1d27a6411 B6932 | 待核对 | 共享 | 2.1.325 · 2755 | `` Fixed `/security-review` and skills' inline git commands stopping with an error in worktrees of bare repositories, `--separate-git-dir` checkouts and Android `repo` checkouts `` | 功能与兼容 |  |
 | CC-321-56f580fdc8 B6572 | 待核对 | 共享 | 2.1.321 · 3220 | `` Fixed project skills, commands and agents disappearing from the menu in SDK and desktop sessions after Claude entered a worktree `` | 功能与兼容 |  |
-| CC-314-da57b3dbb7 B6163 | 待核对 | 共享 | 2.1.314 · 3760 | `` Fixed the skill file watcher checking every removed skill kept in `~/.claude/skills/.trash`, which added file system load that grew with each removal `` | 功能与兼容 |  |
+| CC-314-da57b3dbb7 B6163 | 已迁移 | 共享 | 2.1.314 · 3760 | `` Fixed the skill file watcher checking every removed skill kept in `~/.claude/skills/.trash`, which added file system load that grew with each removal `` | 功能与兼容 | Codex（Windows） 3e80518b 排除回收目录，监听集合、CLI 用户技能及 CDP 项目钩子通过。[验收](Windows验收/CC-314-da57b3dbb7/验收记录.md) |
 | CC-309-a5713f7c35 B5930 | 待核对 | 共享 | 2.1.309 · 4013 | `` Fixed a skill in an `--add-dir` folder being unreachable when another skill already held its name; it is now offered as `<folder>:<name>` `` | 功能与兼容 |  |
 | CC-302-17435ef0d7 B5743 | 待核对 | Win | 2.1.302 · 4273 | `` Windows: Fixed every file write being refused or asked about for projects on exFAT or FAT32 drives, including in sessions started with `--plugin-dir` `` | 功能与兼容 |  |
 | CC-301-44b8afb2c8 B5693 | 待核对 | 共享 | 2.1.301 · 4340 | `` Fixed skills no longer being listed to the model after using `/rewind` `` | 功能与兼容 |  |

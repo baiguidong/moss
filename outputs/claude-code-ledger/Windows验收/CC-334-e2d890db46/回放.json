@@ -1,0 +1,48 @@
+{
+  "id": "CC-334-e2d890db46",
+  "evidence_id": "ev_614bb739c46aeb2bba2ac9c740bb4060cdad639915d5828bfc77a261fc090e4a",
+  "rea": "7.2.0 HAR",
+  "waitMs": 5300,
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "up": [
+    "OLD354",
+    "Unknown skill",
+    "NEW354"
+  ],
+  "before": [
+    "OLD354",
+    "OLD354",
+    "OLD354"
+  ],
+  "fixed": [
+    "OLD354",
+    "Unknown skill",
+    "NEW354"
+  ],
+  "cdp": [
+    {
+      "path": ".git/workspace",
+      "exit": 1,
+      "all": "Unknown skill"
+    },
+    {
+      "path": ".git/profile/skills",
+      "exit": 1,
+      "all": "OLD354"
+    },
+    {
+      "path": ".git/worktrees/workspace",
+      "gitInit": true,
+      "exit": 0,
+      "output": [
+        "OLD354",
+        "Unknown skill",
+        "NEW354"
+      ]
+    }
+  ]
+}
