@@ -8,6 +8,15 @@ import { execSync_DEPRECATED } from './execSyncWrapper.js'
 import { memoizeWithLRU } from './memoize.js'
 import { getPlatform } from './platform.js'
 
+export function sameWindowsShellCwd(current: string, next: string): boolean {
+  // Git Bash uppercases the drive. Directory names can still be case-sensitive.
+  return current === next || (
+    /^[A-Za-z]:[\\/]/.test(current) &&
+    current.slice(1) === next.slice(1) &&
+    current.charAt(0).toUpperCase() === next.charAt(0).toUpperCase()
+  )
+}
+
 function isExecutableFile(path: string): boolean {
   try {
     return statSync(path).isFile()

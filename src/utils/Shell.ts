@@ -39,7 +39,7 @@ import { createPowerShellProvider } from './shell/powershellProvider.js'
 import { prepareWindowsBashCommand, windowsBashTooLong } from './shell/windowsBashCommand.js'
 import type { ShellProvider, ShellType } from './shell/shellProvider.js'
 import { subprocessEnv } from './subprocessEnv.js'
-import { posixPathToWindowsPath } from './windowsPaths.js'
+import { posixPathToWindowsPath, sameWindowsShellCwd } from './windowsPaths.js'
 
 const DEFAULT_TIMEOUT = 30 * 60 * 1000 // 30 minutes
 
@@ -464,7 +464,11 @@ export async function exec(
           // cwd is NFC-normalized (setCwdState); newCwd from `pwd -P` may be
           // NFD on macOS APFS. Normalize before comparing so Unicode paths
           // don't false-positive as "changed" on every command.
-          if (newCwd.normalize('NFC') !== cwd) {
+          const normalized = newCwd.normalize('NFC')
+          const unchanged = getPlatform() === 'windows'
+            ? sameWindowsShellCwd(cwd, normalized)
+            : normalized === cwd
+          if (!unchanged) {
             setCwd(newCwd, cwd)
             invalidateSessionEnvCache()
             void onCwdChangedForHooks(cwd, newCwd)
