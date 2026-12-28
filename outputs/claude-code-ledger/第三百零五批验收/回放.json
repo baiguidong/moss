@@ -1,0 +1,1184 @@
+{
+  "rea": {
+    "ctxOld305": {
+      "evidence_id": "ev_202e45c61e73bc2f62d95321508529388f9c96de126585c2d822202854281a31",
+      "exit": 0,
+      "results": [
+        {
+          "key": "alias",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0009600000000000001,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "reverse",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-opus-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-opus-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-opus-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0008,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 64000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-opus-4-6[1m]": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0016,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 64000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "sonnet",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0009600000000000001,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0009600000000000001,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                },
+                "claude-haiku-4-5-20251001": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00016,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0009600000000000001,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "ctxUp305": {
+      "evidence_id": "ev_8093fb59e914459bcc890b7ed4fa435fc46f0e0f95c6a7a399c3dba39b3869f3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "alias",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00032,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00032,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000
+                },
+                "claude-haiku-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.000016000000000000003,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-haiku-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "reverse",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-opus-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-opus-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-opus-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0008,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 64000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-opus-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-opus-4-6[1m]": {
+                  "inputTokens": 200,
+                  "outputTokens": 24,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.0016,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 64000,
+                  "canonicalModel": "claude-opus-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "sonnet",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000
+                },
+                "claude-haiku-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.000016000000000000003,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-haiku-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000
+                },
+                "claude-haiku-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.000016000000000000003,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-haiku-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000
+                },
+                "claude-haiku-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.000016000000000000003,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-haiku-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "thinkingTokens": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                },
+                "claude-haiku-5-5": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.000016000000000000003,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 128000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-haiku-5-5",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

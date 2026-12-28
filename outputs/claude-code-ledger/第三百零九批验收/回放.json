@@ -1,0 +1,5754 @@
+{
+  "rea": {
+    "prefixNew309": {
+      "evidence_id": "ev_d4ac875ae93e4a07139cf8cca1e786e06255b7e9441ed789c0058773be33a154",
+      "exit": 0,
+      "results": [
+        {
+          "key": "startup",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "all",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "startjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submitjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    87,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    87,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "thinking",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "thinking",
+                    null,
+                    null
+                  ],
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "prefixOld309": {
+      "evidence_id": "ev_1ee9b3c6b2361458187480ab840ca9146afad2ffc348ce35cb5cea55e754b4b7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "startup",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "all",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "startjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submitjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    87,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "thinking",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "thinking",
+                    null,
+                    null
+                  ],
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "prefixUp309": {
+      "evidence_id": "ev_6d602d489ea5baadb568bf84d9749e708d4e6bb4409a4bd5ad2a165940f87ddc",
+      "exit": 0,
+      "results": [
+        {
+          "key": "startup",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8874,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8874,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "all",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "startjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8881,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8881,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submitjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8885,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8885,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "thinking",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "thinking",
+                    null,
+                    null
+                  ],
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "repeatNew309": {
+      "evidence_id": "ev_97fd63b61e459b354d6c458f164cfaed22545beb0a032fcfd1141d940a766737",
+      "exit": 0,
+      "results": [
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "repeatjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "change",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "NEW309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    78,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "NEW309",
+                "ROOT219 1",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    78,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1",
+                "END219",
+                "HOOK309",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "repeatOld309": {
+      "evidence_id": "ev_a7794ff442ecea3eace67314c5ba8535309ceb66a20a3e2d0596d00bf0a2c4a1",
+      "exit": 0,
+      "results": [
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "HOOK309",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "repeatjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    82,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    83,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "HOOK309",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    83,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "change",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    79,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "NEW309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    78,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "NEW309",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    78,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "HOOK309",
+                "ROOT219 0"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1143,
+                    null
+                  ],
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "HOOK309",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "HOOK309",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    1144,
+                    null
+                  ],
+                  [
+                    "text",
+                    306,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    76,
+                    [
+                      "HOOK309"
+                    ]
+                  ],
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "repeatUp309": {
+      "evidence_id": "ev_9d209d2731c98efa21d82bd10aa88c4b782eb41d33d48e3f2aa997cac20b3dc3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "repeat",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "repeatjson",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8881,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8881,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8881,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "change",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "NEW309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    40,
+                    null
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "NEW309",
+                "END219",
+                "ROOT219 2"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8878,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    40,
+                    null
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "submit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8874,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8874,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    38,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "phase": 2,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "HOOK309",
+                "END219",
+                "ROOT219 1",
+                "HOOK309",
+                "END219",
+                "ROOT219 2",
+                "HOOK309"
+              ],
+              "form": [
+                [
+                  "user",
+                  [
+                    "text",
+                    577,
+                    null
+                  ],
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 0"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    8874,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    [
+                      "ROOT219 1"
+                    ]
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    38,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ],
+                [
+                  "assistant",
+                  [
+                    "text",
+                    6,
+                    [
+                      "END219"
+                    ]
+                  ]
+                ],
+                [
+                  "user",
+                  [
+                    "text",
+                    9,
+                    null
+                  ]
+                ],
+                [
+                  "system",
+                  [
+                    "text",
+                    38,
+                    [
+                      "HOOK309"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 2,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

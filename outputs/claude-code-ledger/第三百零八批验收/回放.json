@@ -1,0 +1,425 @@
+{
+  "rea": {
+    "clearNew308": {
+      "evidence_id": "ev_6ed3b15fe6622f294ffc8c98bcc52be29d9cf2c173daba0a0c867e3ecc5541f7",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "HOOK308",
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "HOOK308",
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "HOOK308",
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "HOOK308",
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "HOOK308",
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "HOOK308",
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        }
+      ]
+    },
+    "clearOld308": {
+      "evidence_id": "ev_962bc1e0d62393f78c8a451b06c694a5f729de4997be24644bbea0ba57c04cec",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "HOOK308",
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "HOOK308",
+                "RESET308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "DONE221",
+                "NEXT221",
+                "DONE221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSroute-299 MMOOOSSSSSS<tmp>/cwd /clear (nocontent) RESET308 "
+        }
+      ]
+    },
+    "clearUp308": {
+      "evidence_id": "ev_eac788063de8fa7f57268c29d9bc5644ad5d170f963a16ae957f0700f13d9d45",
+      "exit": 0,
+      "results": [
+        {
+          "key": "resume",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "HOOK308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "HOOK308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 "
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 2,
+              "errors": [],
+              "model": "route-299",
+              "phase": 0,
+              "history": [
+                "RESET308",
+                "HOOK308"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "route-299",
+              "phase": 1,
+              "history": [
+                "RESET308",
+                "HOOK308",
+                "DONE221",
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "newSession": true,
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "newSession": true,
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78 Claude Codev2.1.346route-299 API Usage Billing <tmp>/cwd /clear RESET308 "
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

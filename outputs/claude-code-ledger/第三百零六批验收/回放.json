@@ -1,0 +1,4771 @@
+{
+  "rea": {
+    "betaFinal306": {
+      "evidence_id": "ev_7be5716524e0a050dde194838317d7c18bbaad0228b497b2330f0820c1385fdc",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unsupported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "mix",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Prompt is too long",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Prompt is too long",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "betaNew306": {
+      "evidence_id": "ev_b2b2a8ebb66c5d64e3a12499f60b1c25897ae203b2bf2717ba2a4c1f1a1155f0",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unsupported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "mix",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Prompt is too long",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Prompt is too long",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "betaOld306": {
+      "evidence_id": "ev_b60f2741aab4440927875b3ccf92ac5355e04a0b8e7c658cf8ff66e1cd5a3a39",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unsupported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid beta flag: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 The context-1m-2025-08-07 beta is not available for this model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 The context-1m-2025-08-07 beta is not available for this model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 invalid model",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 invalid model",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "mix",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: token-efficient-tools-2025-02-19",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Prompt is too long",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Prompt is too long",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "Failed to authenticate. API Error: 403 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "betaUp306": {
+      "evidence_id": "ev_f531cd842db4a20bfc309306a7eed3c5a2758237a4010efa82c9610fc84e3b26",
+      "exit": 0,
+      "results": [
+        {
+          "key": "unsupported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "denied",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "other",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "mix",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "large",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "ent content. A single-exchange conversation cannot be compacted; reduce attached files/tools or start with less context.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "ion cannot be compacted; reduce attached files/tools or start with less context.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "forbid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 403 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 403 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "pass",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "namedOld306": {
+      "evidence_id": "ev_0bc9e250725546842af42eb01c976e382c8d1da9c20229480ccb35b7cf39151a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported betas: context-1m-2025-08-07, interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "r: 400 Unsupported betas: context-1m-2025-08-07, interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "wrapped",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "flg",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "00 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "no",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Beta not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Beta not supported",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "404",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "401",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "namedUp306": {
+      "evidence_id": "ev_348a0d289dcc434aa312718a1a3fe73488443e8e1571970bad743aac8584f22d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "wrapped",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "flg",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "no",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "404",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "401",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 1000000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "strictFinal306": {
+      "evidence_id": "ev_ae8915cbdc6ee73b5a3bd7ab6a3acf6be89751e123cf1580dde3784d1582b36e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ctx",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "strictNew306": {
+      "evidence_id": "ev_90d4b086129a71516a328182fc39dfc970097bf9955c50e78479ee5faa219978",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ctx",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "strictOld306": {
+      "evidence_id": "ev_df82efae958207080038635782d67f8c28a017dc1acf3de76fad9ba00bfd60aa",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ctx",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported betas: context-1m-2025-08-07, interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "r: 400 Unsupported betas: context-1m-2025-08-07, interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: context-1m-2025-08-07",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "wrapped",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "flg",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "00 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "no",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Beta not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Beta not supported",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "code",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: claude-code-20250219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: claude-code-20250219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "effort",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: effort-2025-11-24",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: effort-2025-11-24",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "strictUp306": {
+      "evidence_id": "ev_3241569a4cb2ff55d833380aa2168219466530b417522a886c332fc8d65a682f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "ctx",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "models": {
+                "claude-sonnet-4-6[1m]": {
+                  "inputTokens": 100,
+                  "outputTokens": 12,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0,
+                  "webSearchRequests": 0,
+                  "costUSD": 0.00048000000000000007,
+                  "contextWindow": 200000,
+                  "maxOutputTokens": 32000,
+                  "thinkingTokens": 0,
+                  "cacheCreationEphemeral5mInputTokens": 0,
+                  "cacheCreationEphemeral1hInputTokens": 0,
+                  "canonicalModel": "claude-sonnet-4-6",
+                  "provider": "firstParty",
+                  "costBasis": "list"
+                }
+              },
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported betas: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "twice",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 4,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "same",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "wrapped",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Proxy error [Unsupported beta: interleaved-thinking-2025-05-14]",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "flg",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "00 Unexpected value for anthropic-beta header: 'interleaved-thinking-2025-05-14'",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "invalid",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Invalid beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "no",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Beta not supported",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Beta not supported",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "plain",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": false,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "422",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 422 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "403",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "Failed to authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "o authenticate. API Error: 403 Unsupported beta: interleaved-thinking-2025-05-14",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "code",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: claude-code-20250219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: claude-code-20250219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "effort",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "API Error: 400 Unsupported beta: effort-2025-11-24",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "API Error: 400 Unsupported beta: effort-2025-11-24",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
