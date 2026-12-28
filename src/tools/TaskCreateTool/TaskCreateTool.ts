@@ -67,7 +67,8 @@ export const TaskCreateTool = buildTool({
     return true
   },
   isConcurrencySafe() {
-    return true
+    // The file lock guarantees unique IDs, but not creation in declaration order.
+    return false
   },
   renderToolUseMessage() {
     return null

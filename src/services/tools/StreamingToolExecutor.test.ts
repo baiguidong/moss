@@ -10,6 +10,7 @@ import { runTools } from './toolOrchestration.js'
 import { createAbortController } from '../../utils/abortController.js'
 import { StreamingToolExecutor } from './StreamingToolExecutor.js'
 import { BashTool } from '../../tools/BashTool/BashTool.js'
+import { TaskCreateTool } from '../../tools/TaskCreateTool/TaskCreateTool.js'
 import { createAssistantMessage, createUserMessage } from '../../utils/messages.js'
 import * as execution from './toolExecution.js'
 
@@ -51,6 +52,55 @@ test('queued Bash siblings keep the batch cwd while the next group sees the chan
     else process.env.CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY = prior
   }
 })
+
+for (const streaming of [false, true]) {
+  test(`task creation preserves declaration order (streaming=${streaming})`, async () => {
+    const blocks = ['first', 'second', 'third'].map(id => ({
+      type: 'tool_use',
+      name: TaskCreateTool.name,
+      id,
+      input: { subject: id, description: 'work' },
+    } as ToolUseBlock))
+    const assistant = createAssistantMessage({ content: blocks })
+    const tools = [TaskCreateTool]
+    const context = {
+      options: { tools },
+      abortController: new AbortController(),
+      setInProgressToolUseIDs: () => {},
+    } as unknown as ToolUseContext
+    const permit = async () => ({ behavior: 'allow' as const, updatedInput: {} })
+    const events: string[] = []
+    const runner = spyOn(execution, 'runToolUse').mockImplementation(async function* (block: ToolUseBlock) {
+      events.push('start ' + block.id)
+      await Promise.resolve()
+      events.push('finish ' + block.id)
+      yield {
+        message: createUserMessage({
+          content: [{
+            type: 'tool_result',
+            tool_use_id: block.id,
+            content: block.id,
+            is_error: block.id === 'second',
+          }],
+        }),
+      }
+    })
+    try {
+      const executor = streaming ? new StreamingToolExecutor(tools, permit, context) : null
+      for (const block of blocks) executor?.addTool(block, assistant)
+      const results = executor?.getRemainingResults() ??
+        runTools(blocks, [assistant], permit, context)
+      const replies = []
+      for await (const { message } of results) {
+        if (message?.type === 'user') replies.push(message)
+      }
+      expect(replies).toHaveLength(3)
+      expect(events).toEqual(blocks.flatMap(({ id }) => ['start ' + id, 'finish ' + id]))
+    } finally {
+      runner.mockRestore()
+    }
+  })
+}
 
 function createExecutor(parent: AbortController) {
   return new StreamingToolExecutor(
