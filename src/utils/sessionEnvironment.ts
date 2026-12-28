@@ -117,7 +117,8 @@ export async function getSessionEnvironmentScript(): Promise<string | null> {
     for (const file of hookFiles) {
       const filePath = join(sessionEnvDir, file)
       try {
-        const content = (await readFile(filePath, 'utf8')).trim()
+        // Hooks can write CRLF on any host. Bash treats the CR as part of the value.
+        const content = (await readFile(filePath, 'utf8')).replace(/\r\n/g, '\n').trim()
         if (content) {
           scripts.push(content)
         }
