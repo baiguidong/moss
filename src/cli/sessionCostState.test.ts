@@ -1,12 +1,18 @@
 import { expect, test } from 'bun:test'
-import { captureSessionCost, restoreSessionCost, restoreSessionSnapshot } from './sessionCostState'
+import { captureSessionCost, readSessionSnapshot, restoreSessionCost, restoreSessionSnapshot } from './sessionCostState'
 import { getTotalCostUSD, resetCostState } from '../bootstrap/state'
 
 test('gateway resume uses the requested model from the latest matching snapshot', () => {
   const initial = captureSessionCost('initial')
   try {
-    const source = captureSessionCost('source', 'gateway-route')
+    const source = { ...captureSessionCost('source', 'gateway-route'), totalCostUSD: 9 }
     const tail = [source, captureSessionCost('other', 'wrong')].map(row => JSON.stringify(row)).join('\n')
+    expect(readSessionSnapshot('source', tail)?.requestedModel).toBe('gateway-route')
+    const terminal = JSON.stringify({ type: 'gateway-model', requestedModel: 'tty-route', sessionId: 'source' })
+    expect(readSessionSnapshot('source', terminal)?.requestedModel).toBe('tty-route')
+    expect(readSessionSnapshot('source', tail + '\n' + terminal)?.requestedModel).toBe('tty-route')
+    expect(readSessionSnapshot('source', terminal + '\n' + tail)?.requestedModel).toBe('gateway-route')
+    expect(getTotalCostUSD()).toBe(initial.totalCostUSD)
     expect(restoreSessionSnapshot('source', tail)?.requestedModel).toBe('gateway-route')
     expect(restoreSessionSnapshot('missing', tail)).toBeUndefined()
     expect(restoreSessionSnapshot('source', tail + '\n' + JSON.stringify(captureSessionCost('source')))?.requestedModel).toBeUndefined()

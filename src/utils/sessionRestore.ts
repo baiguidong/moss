@@ -43,8 +43,11 @@ import {
 import { getPlansDirectory } from './plans.js'
 import { setCwd } from './Shell.js'
 import { prepareLoadedSessionResume } from './sessionResumeCore.js'
+import { readSessionSnapshot } from '../cli/sessionCostState.js'
+import { isModelAllowed } from './model/modelAllowlist.js'
 import {
   adoptResumedSessionFile,
+  readSessionMetadataTail,
   recordContentReplacement,
   resetSessionFilePointer,
   restoreSessionMetadata,
@@ -448,6 +451,18 @@ export async function processResumedConversation(
     adoptResumedSessionFile()
   }
 
+  const requestedModel = result.sessionId && process.env.ANTHROPIC_BASE_URL &&
+    !getMainLoopModelOverride() && !process.env.ANTHROPIC_MODEL
+    ? readSessionSnapshot(
+        result.sessionId,
+        readSessionMetadataTail(result.sessionId, opts.transcriptPath),
+      )?.requestedModel
+    : undefined
+  const resumedModel = requestedModel && isModelAllowed(requestedModel)
+    ? requestedModel
+    : undefined
+  if (resumedModel) setMainLoopModelOverride(resumedModel)
+
   // Restore agent setting from resumed session
   const { agentDefinition: restoredAgent, agentType: resumedAgentType } =
     restoreAgentFromSession(
@@ -488,6 +503,7 @@ export async function processResumedConversation(
     restoredAgentDef: restoredAgent,
     initialState: {
       ...context.initialState,
+      ...(resumedModel && { mainLoopModel: resumedModel }),
       ...(resumedAgentType && { agent: resumedAgentType }),
       ...(restoredAttribution && { attribution: restoredAttribution }),
       ...(standaloneAgentContext && { standaloneAgentContext }),

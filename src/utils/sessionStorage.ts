@@ -580,6 +580,7 @@ const REMOTE_FLUSH_INTERVAL_MS = 10
 type SessionStorageRecord = {
   sessionFile: string | null
   costSnapshot?: Record<string, unknown>
+  gatewayModel?: string
   // Entries buffered while sessionFile is null. Flushed by materializeSessionFile
   // on the first user/assistant message — prevents metadata-only session files.
   pendingEntries: Entry[]
@@ -917,6 +918,13 @@ class Project {
         sessionId,
       })
     }
+    if (rec.gatewayModel) {
+      append(sessionFile, {
+        type: 'gateway-model',
+        requestedModel: rec.gatewayModel,
+        sessionId,
+      })
+    }
     if (rec.agentSetting) {
       append(sessionFile, {
         type: 'agent-setting',
@@ -993,6 +1001,10 @@ class Project {
 
   cacheCostSnapshot(snapshot: { sessionId: string; type: 'cost-state' }): void {
     this.recordFor(snapshot.sessionId).costSnapshot = snapshot
+  }
+
+  cacheGatewayModel(model: string): void {
+    this.recordFor().gatewayModel = model
   }
 
   async flush(): Promise<void> {
@@ -1630,6 +1642,10 @@ export function adoptResumedSessionFile(): void {
 
 export function cacheSessionCost(snapshot: { sessionId: string; type: 'cost-state' }): void {
   getProject().cacheCostSnapshot(snapshot)
+}
+
+export function cacheSessionGatewayModel(model: string): void {
+  getProject().cacheGatewayModel(model)
 }
 
 export function readSessionMetadataTail(sessionId: string, fullPath?: string): string {

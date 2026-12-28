@@ -54,19 +54,42 @@ export function restoreSessionCost(sessionId: string, tail: string): boolean {
 }
 
 export function restoreSessionSnapshot(sessionId: string, tail: string) {
+  const snapshot = readSessionSnapshot(sessionId, tail)
+  if (!snapshot) return undefined
+  if (snapshot.type === 'cost-state') {
+    setCostStateForRestore({ ...snapshot, lastDuration: snapshot.totalDuration })
+    if (snapshot.hasUnknownModelCost) setHasUnknownModelCost()
+  }
+  return { requestedModel: snapshot.requestedModel }
+}
+
+const gatewaySchema = lazySchema(() => z.object({
+  type: z.literal('gateway-model'),
+  sessionId: z.string(),
+  requestedModel: z.string().min(1),
+}))
+
+export function readSessionSnapshot(sessionId: string, tail: string) {
+  let gatewayModel: string | undefined
   for (const line of tail.split('\n').reverse()) {
-    if (!line.includes('"cost-state"')) continue
+    if (!line.includes('"cost-state"') && !line.includes('"gateway-model"')) continue
     let value: unknown
     try {
       value = JSON.parse(line)
     } catch {
       continue
     }
+    if (line.includes('"gateway-model"')) {
+      const gateway = gatewaySchema().safeParse(value)
+      if (gateway.success && gateway.data.sessionId === sessionId) {
+        gatewayModel ??= gateway.data.requestedModel
+        continue
+      }
+    }
     const result = costSchema().safeParse(value)
     if (!result.success || result.data.sessionId !== sessionId) continue
-    setCostStateForRestore({ ...result.data, lastDuration: result.data.totalDuration })
-    if (result.data.hasUnknownModelCost) setHasUnknownModelCost()
-    return { requestedModel: result.data.requestedModel }
+    return { ...result.data, requestedModel: gatewayModel ?? result.data.requestedModel }
   }
+  if (gatewayModel) return { type: 'gateway-model' as const, requestedModel: gatewayModel }
   return undefined
 }
