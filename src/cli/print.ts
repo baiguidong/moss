@@ -1558,7 +1558,20 @@ function runHeadlessStreaming(
     }
   }
 
-  void updateSdkMcp()
+  // The input loop must keep reading the host's MCP replies while setup
+  // runs. A prompt arriving during setup should join the same handshake.
+  let pendingSdkSetup: Promise<void> | undefined
+  function startSdkMcpSetup() {
+    const setup: Promise<void> = (pendingSdkSetup ?? Promise.resolve())
+      .then(updateSdkMcp)
+      .catch(error => logError(toError(error)))
+      .finally(() => {
+        if (pendingSdkSetup === setup) pendingSdkSetup = undefined
+      })
+    pendingSdkSetup = setup
+    return setup
+  }
+  startSdkMcpSetup()
 
   // State for dynamically added MCP servers (via mcp_set_servers control message)
   // These are separate from SDK MCP servers and support all transport types
@@ -1808,7 +1821,7 @@ function runHeadlessStreaming(
     headlessProfilerCheckpoint('run_entry')
     // TODO(custom-tool-refactor): Should move to the init message, like browser
 
-    await updateSdkMcp()
+    await (pendingSdkSetup ?? startSdkMcpSetup())
     headlessProfilerCheckpoint('after_updateSdkMcp')
 
     // Only main-thread commands (agentId===undefined) — subagent
@@ -2714,6 +2727,7 @@ function runHeadlessStreaming(
           // SDK MCP server names from the initialize message
           // Populated by both browser and ProcessTransport sessions
           if (
+            !initialized &&
             message.request.sdkMcpServers &&
             message.request.sdkMcpServers.length > 0
           ) {
@@ -2726,6 +2740,7 @@ function runHeadlessStreaming(
                 name: serverName,
               }
             }
+            startSdkMcpSetup()
           }
 
           await handleInitializeRequest(
@@ -2942,7 +2957,7 @@ function runHeadlessStreaming(
 
           // Connect SDK servers AFTER response to avoid deadlock
           if (sdkServersChanged) {
-            void updateSdkMcp()
+            startSdkMcpSetup()
           }
         } else if (message.request.subtype === 'mcp_reconnect') {
           const currentAppState = getAppState()
