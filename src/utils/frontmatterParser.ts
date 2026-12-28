@@ -238,31 +238,31 @@ export function splitPathInFrontmatter(input: string | string[]): string[] {
  * expandBraces("{a,b}/{c,d}") // returns ["a/c", "a/d", "b/c", "b/d"]
  */
 function expandBraces(pattern: string): string[] {
-  // Find the first brace group
-  const braceMatch = pattern.match(/^([^{]*)\{([^}]+)\}(.*)$/)
+  const open = pattern.indexOf('{')
+  if (open === -1) return [pattern]
 
-  if (!braceMatch) {
-    // No braces found, return pattern as-is
-    return [pattern]
+  // Split only at the outer group's commas. A nested group belongs to
+  // one alternative and is expanded on the next pass.
+  const parts: string[] = []
+  let start = open + 1
+  let depth = 1
+  for (let i = start; i < pattern.length; i++) {
+    const char = pattern[i]
+    if (char === '{') depth++
+    if (char === '}') depth--
+    if (char === ',' && depth === 1) {
+      parts.push(pattern.slice(start, i).trim())
+      start = i + 1
+    }
+    if (depth === 0) {
+      if (i === open + 1) return [pattern]
+      parts.push(pattern.slice(start, i).trim())
+      const prefix = pattern.slice(0, open)
+      const suffix = pattern.slice(i + 1)
+      return parts.flatMap(part => expandBraces(prefix + part + suffix))
+    }
   }
-
-  const prefix = braceMatch[1] || ''
-  const alternatives = braceMatch[2] || ''
-  const suffix = braceMatch[3] || ''
-
-  // Split alternatives by comma and expand each one
-  const parts = alternatives.split(',').map(alt => alt.trim())
-
-  // Recursively expand remaining braces in suffix
-  const expanded: string[] = []
-  for (const part of parts) {
-    const combined = prefix + part + suffix
-    // Recursively handle additional brace groups
-    const furtherExpanded = expandBraces(combined)
-    expanded.push(...furtherExpanded)
-  }
-
-  return expanded
+  return [pattern]
 }
 
 /**

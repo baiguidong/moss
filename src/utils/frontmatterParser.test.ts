@@ -1,5 +1,15 @@
 import { expect, test } from 'bun:test'
-import { parseFrontmatter } from './frontmatterParser.js'
+import { parseFrontmatter, splitPathInFrontmatter } from './frontmatterParser.js'
+
+test('path expansion respects nested alternatives and independent suffixes', () => {
+  expect(splitPathInFrontmatter('src/{a,b/{c,d}}/*.ts')).toEqual([
+    'src/a/*.ts', 'src/b/c/*.ts', 'src/b/d/*.ts',
+  ])
+  expect(splitPathInFrontmatter(['{{a,b}, c}/x.{ts,js}, test', 'docs'])).toEqual([
+    'a/x.ts', 'a/x.js', 'b/x.ts', 'b/x.js', 'c/x.ts', 'c/x.js', 'test', 'docs',
+  ])
+  expect(splitPathInFrontmatter('a/{b,{c,d}')).toEqual(['a/{b,{c,d}'])
+})
 
 const markdown = '---\nname: sample\ndescription: Example\n---\nBody\uFEFFtext\n'
 
