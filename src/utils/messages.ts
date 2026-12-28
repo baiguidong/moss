@@ -1826,7 +1826,7 @@ export function normalizeMessagesForAPI(
                         block.input as Record<string, unknown>,
                       )
                     : block.input
-                  const canonicalName = boundedToolName(tool?.name ?? block.name)
+                  const canonicalName = normalizeToolUseName(tool?.name ?? block.name, tools)
                   if (hideAgentRouting && canonicalName === AGENT_TOOL_NAME) agentCalls.add(block.id)
 
                   // Generic ToolSearch uses only standard tool_use fields.
@@ -2248,6 +2248,20 @@ function boundedToolName(name: string): string {
     : name
 }
 
+function normalizeToolUseName(original: string, tools: Tools): string {
+  const name = boundedToolName(original)
+  // Never dispatch an unknown tool as a registered prefix after truncation.
+  if (typeof name === 'string' && (name === original || !findToolByName(tools, name))) {
+    return name
+  }
+  let placeholder = 'tool_name_missing'
+  let suffix = 0
+  while (findToolByName(tools, placeholder)) {
+    placeholder = `tool_name_missing_${++suffix}`
+  }
+  return placeholder
+}
+
 // Sometimes the API returns empty messages (eg. "\n\n"). We need to filter these out,
 // otherwise they will give an API error when we send them to the API next time we call query().
 export function normalizeContentFromAPI(
@@ -2262,15 +2276,7 @@ export function normalizeContentFromAPI(
     switch (contentBlock.type) {
       case 'tool_use': {
         // Keep the call ID so a malformed name gets its own error result.
-        let name = boundedToolName(contentBlock.name)
-        // Truncating an unknown name must never dispatch its prefix.
-        if (typeof name !== 'string' || (name !== contentBlock.name && findToolByName(tools, name))) {
-          name = 'tool_name_missing'
-          let suffix = 0
-          while (findToolByName(tools, name)) {
-            name = `tool_name_missing_${++suffix}`
-          }
-        }
+        const name = normalizeToolUseName(contentBlock.name, tools)
         if (
           typeof contentBlock.input !== 'string' &&
           !isObject(contentBlock.input)

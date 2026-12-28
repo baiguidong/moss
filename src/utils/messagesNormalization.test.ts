@@ -140,6 +140,20 @@ const result = (id: string) => createUserMessage({
   content: [{ type: 'tool_result', tool_use_id: id, content: 'Filesystem ...' }],
 })
 
+test('replay repairs missing tool names without consuming a registered name or alias', () => {
+  const tools = [{ name: 'tool_name_missing', aliases: ['tool_name_missing_1'] }]
+  for (const name of [undefined, null, 7, true, {}]) {
+    const bad = { ...call('bad'), name }
+    const original = assistant([bad], 'stored')
+    const history = [original, result('bad')]
+    const wire = normalizeMessagesForAPI(history, tools as never)
+    expect(wire[0]!.message.content).toEqual([{ ...bad, name: 'tool_name_missing_2' }])
+    expect(wire[1]!.message.content).toEqual(history[1]!.message.content)
+    expect(normalizeMessagesForAPI(wire, tools as never)).toEqual(wire)
+    expect(original.message.content[0]).toEqual(bad)
+  }
+})
+
 test('wrap non-object tool inputs only in API history and bound the preview', () => {
   const good = call('ok')
   const tools = [{ name: 'Bash' }]
