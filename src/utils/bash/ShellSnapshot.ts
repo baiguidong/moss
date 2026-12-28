@@ -225,9 +225,9 @@ export function getUserSnapshotContent(configFile: string): string {
       # but keep double-underscore helpers (e.g. __zsh_like_cd from mise, __pyenv_init)
       declare -F | cut -d' ' -f3 | grep -vE '^_[^_]' | while read func; do
         # Encode the function to base64, preserving all special characters
-        encoded_func=$(declare -f "$func" | base64 )
+        encoded_func=$(declare -f -- "$func" | base64 )
         # Write the function definition to the snapshot
-        echo "eval ${LITERAL_BACKSLASH}"${LITERAL_BACKSLASH}$(echo '$encoded_func' | base64 -d)${LITERAL_BACKSLASH}" > /dev/null 2>&1" >> "$SNAPSHOT_FILE"
+        echo "eval -- ${LITERAL_BACKSLASH}"${LITERAL_BACKSLASH}$(echo '$encoded_func' | base64 -d)${LITERAL_BACKSLASH}" > /dev/null 2>&1" >> "$SNAPSHOT_FILE"
       done
     `
   }
