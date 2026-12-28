@@ -7,6 +7,38 @@
 
 import { getParserModule } from '../../utils/bash/bashParser.js'
 import { splitCommand_DEPRECATED } from '../../utils/bash/commands.js'
+import { tryParseShellCommand } from '../../utils/bash/shellQuote.js'
+
+/** Only infer a nested instruction source from an unambiguous single-file view. */
+export function singleFileView(command: string): string | undefined {
+  if (!/^\s*(cat|head|tail|grep|sed)\s/.test(command) || /[\r\n$`]/.test(command)) return
+  const parsed = tryParseShellCommand(command)
+  if (!parsed.success || !parsed.tokens.every(token => typeof token === 'string')) return
+  const [program, ...args] = parsed.tokens
+  const file = args.pop()
+  if (!file || file.startsWith('-') || /[{}]/.test(file)) return
+  if (args.at(-1) === '--') args.pop()
+  switch (program) {
+    case 'cat':
+      if (args.every(arg => /^-[benstuvAET]+$/.test(arg))) return file
+      break
+    case 'head':
+    case 'tail':
+      if (!args.length ||
+          (args.length === 1 && /^-(?:[nc])?\d+$/.test(args[0]!)) ||
+          (args.length === 2 && /^-[nc]$/.test(args[0]!) && /^[+-]?\d+$/.test(args[1]!))) return file
+      break
+    case 'sed':
+      if (args.length === 2 && args[0] === '-n' && /^\d+(?:,\d+)?p$/.test(args[1]!)) return file
+      break
+    case 'grep': {
+      const pattern = args.pop()
+      if (pattern !== undefined && !pattern.startsWith('-') &&
+          args.every(arg => /^-[iEnFvwx]+$/.test(arg))) return file
+      break
+    }
+  }
+}
 
 export type CommandSemantic = (
   exitCode: number,

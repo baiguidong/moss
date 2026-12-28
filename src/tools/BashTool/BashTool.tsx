@@ -16,6 +16,7 @@ import { prepareBashHookMatcher } from '../../utils/hooks/bashCondition.js';
 import { splitCommand_DEPRECATED, splitCommandWithOperators } from '../../utils/bash/commands.js';
 import { extractHeredocs } from '../../utils/bash/heredoc.js';
 import { detectCodeIndexingFromCommand } from '../../utils/codeIndexing.js';
+import { getCwd } from '../../utils/cwd.js';
 import { isEnvTruthy } from '../../utils/envUtils.js';
 import { isENOENT, ShellError } from '../../utils/errors.js';
 import { detectFileEncoding, detectLineEndings, writeTextContent } from '../../utils/file.js';
@@ -39,7 +40,7 @@ import { buildLargeToolResultMessage, persistShellOutput, generatePreview, PREVI
 import { userFacingName as fileEditUserFacingName } from '../FileEditTool/UI.js';
 import { trackGitOperations } from '../shared/gitOperationTracking.js';
 import { bashToolHasPermission, commandHasAnyCd } from './bashPermissions.js';
-import { interpretCommandResult } from './commandSemantics.js';
+import { interpretCommandResult, singleFileView } from './commandSemantics.js';
 import { getDefaultTimeoutMs, getMaxTimeoutMs, getSimplePrompt } from './prompt.js';
 import { checkReadOnlyConstraints } from './readOnlyValidation.js';
 import { parseSedEditCommand } from './sedEditParser.js';
@@ -611,6 +612,7 @@ export const BashTool = buildTool({
     let result: ExecResult;
     const isMainThread = !toolUseContext.agentId;
     const preventCwdChanges = !isMainThread;
+    const commandCwd = getCwd();
     try {
       // Use the new async generator version of runShellCommand
       const commandGenerator = runShellCommand({
@@ -652,6 +654,10 @@ export const BashTool = buildTool({
 
       // Get the final result from the generator's return value
       result = generatorResult.value;
+      if (toolUseContext.nestedMemoryAttachmentTriggers && result.code === 0 && !result.interrupted && !result.backgroundTaskId && result.stdout?.trim()) {
+        const file = singleFileView(input.command);
+        if (file) toolUseContext.nestedMemoryAttachmentTriggers.add(expandPath(file, commandCwd));
+      }
       trackGitOperations(input.command, result.code, result.stdout);
       const isInterrupt = result.interrupted && abortController.signal.reason === 'interrupt';
 

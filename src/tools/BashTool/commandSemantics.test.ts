@@ -1,6 +1,19 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('nested instructions follow only a single explicit file view', async () => {
+  const { singleFileView } = await import('./commandSemantics.js')
+  for (const command of [
+    'cat a', 'head -n 3 a', 'tail -2 a', "sed -n '1,2p' a", 'grep BODY a',
+  ]) expect(singleFileView(command)).toBe('a')
+  expect(singleFileView("cat 'folder/my file'")).toBe('folder/my file')
+  for (const command of [
+    'cat a b', 'cat a | head', 'cat a > b', 'cat *.ts', 'cat "$FILE"',
+    'cat -', 'cat < a', 'head -n 5', 'tail -f a', 'grep -c BODY a',
+    'grep -r BODY a', 'sed s/a/b/ a', "sed -i -n '1p' a", 'cat a\ncat b',
+  ]) expect(singleFileView(command)).toBeUndefined()
+})
+
 test('cat with inline input does not count as reading a file', async () => {
   const { isSearchOrReadBashCommand: classify } = await import('./BashTool.js')
   for (const command of [
