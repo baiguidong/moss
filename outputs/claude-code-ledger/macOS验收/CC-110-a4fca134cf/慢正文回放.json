@@ -1,0 +1,369 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_9887b5fc51531dbd997c8e678a153b447cb36db94c43e5c4440607fd57073cd1",
+      "cases": [
+        {
+          "key": "quick",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 2089
+            }
+          ]
+        },
+        {
+          "key": "header",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "Request timed out. If the API is slow to answer, or a proxy or gateway holds responses, set API_TIMEOUT_MS above 800.",
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 986
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "Request timed out. If the API is slow to answer, or a proxy or gateway holds responses, set API_TIMEOUT_MS above 800.",
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1023
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 177
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_3a4ec163bddf28c7c5cffddf28b3a6c4038bbf3bd4b42459b7ea366d6ac20032",
+      "cases": [
+        {
+          "key": "quick",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 1242
+            }
+          ]
+        },
+        {
+          "key": "header",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "Request timed out",
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1651
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 3818
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 687
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_5d01f6c85e48ea99223a9a50b6ef4962724a86d74b25832790a6833acbc97d56",
+      "cases": [
+        {
+          "key": "quick",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 881
+            }
+          ]
+        },
+        {
+          "key": "header",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "Request timed out",
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1586
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            },
+            {
+              "phase": 0,
+              "stream": false,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "Request timed out",
+              "stop": "stop_sequence",
+              "output": 0,
+              "ms": 1586
+            }
+          ]
+        },
+        {
+          "key": "normal",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12,
+              "ms": 620
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "broken",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": false
+      },
+      {
+        "phase": 1,
+        "previous": false,
+        "blank": false,
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": [],
+    "closedMs": 816,
+    "timeout": true
+  }
+}

@@ -313,7 +313,7 @@
 | CC-287-b16a21c18b B4707 | 待核对 | 共享 | 2.1.287 · 5369 | `` Fixed tool heartbeats not reaching SDK hosts while the model's response stream was stalled with no data arriving `` | 主流程阻塞 |  |
 | CC-222-73031c8d1a B2383 | 待核对 | 共享 | 2.1.222 · 8130 | `` Fixed the startup connectivity check hanging and then failing behind an HTTPS proxy; it now uses the same proxy-aware transport as API requests and times out with a clear message `` | 主流程阻塞 |  |
 | CC-117-38fbfb94d9 B537 | 样本一致 | 共享 | 2.1.117 · 10263 | `` Fixed a crash when a proxy returns HTTP 204 No Content — now surfaces a clear error instead of a `TypeError` `` | 主流程阻塞 | macOS · 连续 204 提示空响应，单次 204 可回退 · [验收](macOS验收/CC-117-38fbfb94d9/验收记录.md) |
-| CC-110-a4fca134cf B402 | 待核对 | 共享 | 2.1.110 · 10407 | `` Fixed non-streaming fallback retries causing multi-minute hangs when the API is unreachable `` | 主流程阻塞 | macOS · 立即断连可退出，连接后无响应待核 · [验收](macOS验收/CC-110-a4fca134cf/验收记录.md) |
+| CC-110-a4fca134cf B402 | 部分覆盖 | 共享 | 2.1.110 · 10407 | `` Fixed non-streaming fallback retries causing multi-minute hangs when the API is unreachable `` | 主流程阻塞 | macOS · 回退时限覆盖正文读取，默认长时限未实测 · 0e4ee6b46 · [验收](macOS验收/CC-110-a4fca134cf/验收记录.md) |
 | CC-98-1efd8b9fb7 B253 | 待核对 | 共享 | 2.1.98 · 10565 | `` Fixed stalled streaming responses timing out instead of falling back to non-streaming mode `` | 主流程阻塞 |  |
 | CC-333-7288969d8a B8353 | 待核对 | 共享 | 2.1.333 · 1280 | `` Fixed `/model` and SDK model switches failing at the first "overloaded" answer from the API: the model check now retries for up to 2.5 seconds `` | 请求失败 |  |
 | CC-328-fa9808cf03 B7624 | 待核对 | 共享 | 2.1.328 · 2083 | `` Fixed `CLAUDE_STREAM_IDLE_TIMEOUT_MS` not lengthening the 5-minute connection limit on gateways, custom base URLs and cloud providers `` | 请求失败 |  |
