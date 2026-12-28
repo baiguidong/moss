@@ -1,0 +1,341 @@
+{
+  "rea": {
+    "pickerNew335": {
+      "evidence_id": "ev_eeb721f96816eee58b7451474fd23548b1533f4c993c778b8d0d6997bd446a72",
+      "exit": 0,
+      "results": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "Loadingconversations ResumeSession Search NEXT221 in0sec.HEAD2.3KB START221 3secondsagoHEAD2.3KB Ctrl+AtoshowallprojectsCtrl+VtopreviewCtrl+RtorenameTypetosearchEsctocancel Btoggl branch Crl+V to preview Ctrl+R torename Typeto search Esc to cancel Type to Search Enter to select Esc to clear [<u",
+          "local": true,
+          "foreign": true
+        },
+        {
+          "key": "under",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "Loadingconversations ResumeSession Search START221 3secondsagoHEAD2.3KB Ctrl+AtoshowallprojectsCtrl+VtopreviewCtrl+RtorenameTypetosearchEsctocancel Btoggl branch Crl+V to preview Ctrl+R torename Typeto search Esc to cancel Type to Search Enter to select Esc to clear [<u",
+          "local": true,
+          "foreign": false
+        }
+      ]
+    },
+    "pickerOld335": {
+      "evidence_id": "ev_35bb638cb3c2d0b3e517ddc556645f9e10d5aa9c74fe4afccc3c973658d6bba9",
+      "exit": 0,
+      "results": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "Loadingconversations ResumeSession Search NEXT221 in0sec.HEAD2.3KB START221 3secondsagoHEAD2.3KB Ctrl+AtoshowallprojectsCtrl+VtopreviewCtrl+RtorenameTypetosearchEsctocancel Btoggl branch Crl+V to preview Ctrl+R torename Typeto search Esc to cancel Type to Search Enter to select Esc to clear [<u",
+          "local": true,
+          "foreign": true
+        },
+        {
+          "key": "under",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-4-6",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "Loadingconversations ResumeSession Search NEXT221 in0sec.HEAD2.3KB START221 3secondsagoHEAD2.3KB Ctrl+AtoshowallprojectsCtrl+VtopreviewCtrl+RtorenameTypetosearchEsctocancel Btoggl branch Crl+V to preview Ctrl+R torename Typeto search Esc to cancel Type to Search Enter to select Esc to clear [<u",
+          "local": true,
+          "foreign": true
+        }
+      ]
+    },
+    "pickerUp335": {
+      "evidence_id": "ev_98349775767369670acbc3d1935ba7950a3a50a4af07e2363395255c17f06f83",
+      "exit": 0,
+      "results": [
+        {
+          "key": "same",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-5-5",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-5-5",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78Resume sessionLoadingsessionsesc to cancel type to searchNEXT2211 second ago HEAD 45.7KBSTART2212 seconds ago HEAD 45.7KB/ to navigate space to preview enter to resume ctrl+a to show all projects ctrl+r to rename esc to closespace to previw entr to sumectrl+a to show all pojecs ctrl+bto only show curentbranchctrl+rto rname escto closeproj-actrl+c again to exitspace to preview enter to resume ctrl+a to show all projects ctrl+b to only show current branch ctrl+r to rename escto close[<u[<u(B78",
+          "local": true,
+          "foreign": true
+        },
+        {
+          "key": "under",
+          "events": [
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-5-5",
+              "phase": 0,
+              "history": [
+                "START221"
+              ]
+            },
+            {
+              "step": 1,
+              "errors": [],
+              "model": "claude-sonnet-5-5",
+              "phase": 1,
+              "history": [
+                "NEXT221"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            },
+            {
+              "phase": 2,
+              "code": 129,
+              "signal": 0,
+              "answered": false,
+              "errors": 0
+            }
+          ],
+          "disk": {
+            "written": false,
+            "deleted": false
+          },
+          "screen": "78Resume sessionLoadingsessionsesc to cancel type to searchSTART2212 seconds ago HEAD 45.7KBspace to preview enter to resume ctrl+a to show all projects ctrl+r to rename esc to closebonly show current branch ctrl+r to rename escto closeproj-actrl+c again to exitspace to preview enter to resume ctrl+a to show all projects ctrl+b to only show current branch ctrl+r to rename escto close[<u[<u(B78",
+          "local": true,
+          "foreign": false
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
