@@ -8,7 +8,7 @@ import { asSessionId } from '../../types/ids'
 import { runWithSessionIdContext } from '../../utils/sessionIdContext'
 import { runWithCwdOverride } from '../../utils/cwd'
 import { getCurrentProjectConfig } from '../../utils/config'
-import { connectToServer, clearServerCache, releaseMcpLifetime, releaseMcpServers, getMcpRuntimeStats, prefetchAllMcpResources, ensureConnectedClient, fetchToolsForClient, refreshMcpToolCatalog, getMcpToolCatalogState } from './client'
+import { connectToServer, clearServerCache, releaseMcpLifetime, releaseMcpServers, getMcpRuntimeStats, prefetchAllMcpResources, ensureConnectedClient, fetchToolsForClient, refreshMcpToolCatalog, getMcpToolCatalogState, wrapFetchWithTimeout } from './client'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { ConnectedMCPServer, ScopedMcpServerConfig } from './types'
 import { onMcpToolCatalog } from './catalogUpdates'
@@ -31,6 +31,23 @@ async function call(client: ConnectedMCPServer, name: string, args: Record<strin
   const result = await connected.client.request({ method: 'tools/call', params: { name, arguments: args } }, CallToolResultSchema)
   return JSON.parse((result.content[0] as { text: string }).text)
 }
+
+test('an unanswered tool stream fails only while the GET channel is unavailable', async () => {
+  const url = 'https://example.invalid/mcp'
+  const body = JSON.stringify({ jsonrpc: '2.0', id: 12, method: 'tools/call' })
+  let status = 404
+  const request = wrapFetchWithTimeout(async (_, init) =>
+    init?.method === 'POST'
+      ? new Response(': heartbeat\n\n', { headers: { 'Content-Type': 'text/event-stream' } })
+      : new Response(null, { status }),
+  )
+  for (status of [404, 405, 500, 200]) {
+    await request(url, { method: 'GET' })
+    const output = await (await request(url, { method: 'POST', body })).text()
+    if (status === 200) expect(output).toBe(': heartbeat\n\n')
+    else expect(output).toContain('outcome is unknown')
+  }
+})
 
 test('remote connections distinguish forbidden responses from server failures', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-auth-'))

@@ -468,7 +468,7 @@ const MCP_STREAMABLE_HTTP_ACCEPT = 'application/json, text/event-stream'
  * @param baseFetch - The fetch function to wrap
  */
 export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
-  let getUnsupported = false
+  let getUnavailable = false
   return async (url: string | URL, init?: RequestInit) => {
     const method = (init?.method ?? 'GET').toUpperCase()
 
@@ -476,7 +476,9 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
     // (OAuth discovery GETs in auth.ts use a separate createAuthFetch() with its own timeout.)
     if (method === 'GET') {
       const response = await baseFetch(url, init)
-      getUnsupported = response.status === 405
+      // Without a working GET stream, an unanswered POST cannot deliver a
+      // late result. A successful reconnect restores that possibility.
+      getUnavailable = !response.ok
       return response
     }
 
@@ -522,7 +524,7 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
         signal: controller.signal,
       })
       cleanup()
-      return getUnsupported && method === 'POST'
+      return getUnavailable && method === 'POST'
         ? guardToolStream(response, init?.body)
         : response
     } catch (error) {
