@@ -7,12 +7,30 @@ import { join } from 'node:path'
 import { asSessionId } from '../../types/ids.js'
 import { discardSessionEnvCache, getHookEnvFilePath } from '../sessionEnvironment.js'
 import { runWithSessionIdContext } from '../sessionIdContext.js'
+import { windowsPathToPosixPath } from '../windowsPaths.js'
 import { createBashShellProvider } from './bashProvider.js'
 
 const zsh = Bun.which('zsh')
 
 const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
 const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
+
+test.skipIf(process.platform !== 'win32')('Git Bash defaults TMPDIR to the Windows temp directory only when unset', async () => {
+  const previous = process.env.TMPDIR
+  const provider = await createBashShellProvider('bash.exe', { skipSnapshot: true })
+  try {
+    delete process.env.TMPDIR
+    const defaults = await provider.getEnvironmentOverrides('echo ok')
+    expect(defaults.TMPDIR).toBe(windowsPathToPosixPath(tmpdir()))
+    expect(defaults.CLAUDE_CODE_TMPDIR).toBeUndefined()
+    expect(process.env.TMPDIR).toBeUndefined()
+    process.env.TMPDIR = '/c/custom temporary directory'
+    expect((await provider.getEnvironmentOverrides('echo ok')).TMPDIR).toBeUndefined()
+  } finally {
+    if (previous === undefined) delete process.env.TMPDIR
+    else process.env.TMPDIR = previous
+  }
+})
 
 test.skipIf(!bash)('a fast background command retains output during delayed descriptor close', async () => {
   const { exec } = await import('../Shell.js')
