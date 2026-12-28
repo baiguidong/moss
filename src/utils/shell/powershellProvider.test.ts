@@ -66,6 +66,21 @@ test.skipIf(process.platform !== 'win32')('PowerShell returns UTF-8 text and war
   }
 }, 20000)
 
+test.skipIf(process.platform !== 'win32')('PowerShell suppresses progress by default but allows explicit overrides', async () => {
+  const provider = createPowerShellProvider('powershell.exe')
+  const { commandString, cwdFilePath } = await provider.buildExecCommand(
+    "$ProgressPreference; $ProgressPreference = 'Continue'; $ProgressPreference",
+    { id: randomUUID(), useSandbox: false },
+  )
+  try {
+    const result = spawnSync(provider.shellPath, provider.getSpawnArgs(commandString), { encoding: 'utf8' })
+    expect(result.status).toBe(0)
+    expect(result.stdout.trim().split(/\r?\n/)).toEqual(['SilentlyContinue', 'Continue'])
+  } finally {
+    rmSync(cwdFilePath, { force: true })
+  }
+}, 20000)
+
 test('pwsh and hooks preserve the original command', async () => {
   const command = 'Write-Output ok'
   for (const path of ['pwsh.exe', '/usr/bin/pwsh']) {
