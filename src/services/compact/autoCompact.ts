@@ -10,6 +10,7 @@ import { hasExactErrorMessage } from '../../utils/errors.js'
 import { resolveSessionMossModel } from '../../utils/sessionApiOverrides.js'
 import type { CacheSafeParams } from '../../utils/forkedAgent.js'
 import { logError } from '../../utils/log.js'
+import { isSyntheticMessage, SYNTHETIC_MODEL } from '../../utils/messages.js'
 import { tokenCountWithEstimation } from '../../utils/tokens.js'
 import { getAdvancedSetting } from '../advancedSettings.js'
 import { getMaxOutputTokensForModel } from '../api/claude.js'
@@ -210,6 +211,21 @@ export function usesReactiveCompactStrategy(): boolean {
   return getAdvancedSetting('moss_context_compaction_strategy') === 'reactive'
 }
 
+// Until the model answers, the user's task (including retries) is not history.
+export function hasOnlyUnansweredPrompts(messages: readonly Message[]): boolean {
+  let found = false
+  for (const message of messages) {
+    if (message.type === 'assistant' && !message.isApiErrorMessage) {
+      if (message.message.model === SYNTHETIC_MODEL && isSyntheticMessage(message)) continue
+      return false
+    }
+    if (message.type !== 'user') continue
+    if (message.isCompactSummary) return false
+    if (!message.isMeta) found = true
+  }
+  return found
+}
+
 export async function shouldAutoCompact(
   messages: Message[],
   model: string,
@@ -220,7 +236,7 @@ export async function shouldAutoCompact(
   if (querySource === 'session_memory' || querySource === 'compact') {
     return false
   }
-  if (!isAutoCompactEnabled()) {
+  if (!isAutoCompactEnabled() || hasOnlyUnansweredPrompts(messages)) {
     return false
   }
 
@@ -348,7 +364,7 @@ export async function compactAfterPromptTooLong(
   cacheSafeParams: CacheSafeParams,
   querySource?: QuerySource,
 ): Promise<CompactionResult | null> {
-  if (!isAutoCompactEnabled() || isEnvTruthy(process.env.DISABLE_COMPACT)) {
+  if (!isAutoCompactEnabled() || hasOnlyUnansweredPrompts(messages)) {
     return null
   }
 

@@ -10,6 +10,7 @@ import { FallbackTriggeredError } from './services/api/withRetry.js'
 import {
   calculateTokenWarningState,
   isAutoCompactEnabled,
+  hasOnlyUnansweredPrompts,
   type AutoCompactTrackingState,
 } from './services/compact/autoCompact.js'
 import { buildPostCompactMessages } from './services/compact/compact.js'
@@ -617,7 +618,11 @@ async function* queryLoop(
         tokenCountWithEstimation(messagesForQuery),
         resolveSessionMossModel(toolUseContext.options.mainLoopModel, toolUseContext.options.modelRole),
       )
-      if (isAtBlockingLimit) {
+      // Estimation alone must not block an initial prompt the provider accepts.
+      if (
+        isAtBlockingLimit &&
+        !(isAutoCompactEnabled() && hasOnlyUnansweredPrompts(messagesForQuery))
+      ) {
         yield createAssistantAPIErrorMessage({
           content: PROMPT_TOO_LONG_ERROR_MESSAGE,
           error: 'invalid_request',

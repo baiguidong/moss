@@ -95,6 +95,28 @@ async function seedMisleadingSummary() {
 }
 
 describe('compaction ignores optional session summaries', () => {
+  test('an unanswered first prompt must reach the model without being summarized', async () => {
+    await session(async () => {
+      const { context, cache, result } = fixture()
+      const first = [
+        createUserMessage({ content: 'session instructions', isMeta: true }),
+        createUserMessage({ content: 'x'.repeat(850_000) }),
+      ]
+      const compact = spyOn(compactor, 'compactConversation').mockResolvedValue(result)
+      expect(await autoCompactIfNeeded(first, context, cache, 'sdk')).toEqual({ wasCompacted: false })
+      expect(await compactAfterPromptTooLong(first, context, cache, 'sdk')).toBeNull()
+      const retry = [
+        ...first,
+        { ...createAssistantMessage({ content: 'Prompt is too long' }), isApiErrorMessage: true },
+        createAssistantMessage({ content: 'No response requested.' }),
+        createUserMessage({ content: 'try again' }),
+      ]
+      expect(await autoCompactIfNeeded(retry, context, cache, 'sdk')).toEqual({ wasCompacted: false })
+      expect(await compactAfterPromptTooLong(retry, context, cache, 'sdk')).toBeNull()
+      expect(compact).not.toHaveBeenCalled()
+    })
+  })
+
   test('automatic, manual, and prompt-too-long paths compact the conversation despite legacy flags and an existing summary', async () => {
     await session(async () => {
       await seedMisleadingSummary()
