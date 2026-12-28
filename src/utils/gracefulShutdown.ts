@@ -241,14 +241,9 @@ export const setupGracefulShutdown = memoize(() => {
   onExit(() => {})
 
   process.on('SIGINT', () => {
-    // In print mode, print.ts registers its own SIGINT handler that aborts
-    // the in-flight query and calls gracefulShutdown(0); skip here to
-    // avoid racing with it. Only check print mode — other non-interactive
-    // sessions (--sdk-url, --init-only, non-TTY) don't register their own
-    // SIGINT handler and need gracefulShutdown to run.
-    if (process.argv.includes('-p') || process.argv.includes('--print')) {
-      return
-    }
+    // Print mode prepends its query handler only after startup. Until then,
+    // Ctrl+C still needs to stop any pending MCP handshakes.
+    if (shutdownInProgress) return
     markStdoutExitSignal()
     logForDiagnosticsNoPII('info', 'shutdown_signal', { signal: 'SIGINT' })
     void gracefulShutdown(0)
