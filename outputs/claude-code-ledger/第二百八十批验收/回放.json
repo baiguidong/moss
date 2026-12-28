@@ -1,0 +1,2886 @@
+{
+  "rea": {
+    "childMerged280": {
+      "evidence_id": "ev_a01442aa62f361f3715ed149f101207e9dda0b08998b88d8759b5efa3efebb98",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "def",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "toolallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "envallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "defallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "inherit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "open",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "childNew280": {
+      "evidence_id": "ev_5ead7a5aa9337b87b0b4595b16c4b0b0a25b5f516a88a03b34217c94d670800c",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "def",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "toolallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "envallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "defallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "inherit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "open",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "childOld280": {
+      "evidence_id": "ev_f211ee68d57f94e86ea727b59e1128f6d9785ebb1b482da4fe543f62e5e4ff6a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "def",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "toolallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "envallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "defallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "inherit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "open",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-4-5-20251001",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "childUp280": {
+      "evidence_id": "ev_09c967aef00c640e505180c017a75953269398224f1041c0baaff69c78c8bd58",
+      "exit": 0,
+      "results": [
+        {
+          "key": "tool",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "def",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "toolallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8067,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "envallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8067,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "defallow",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8067,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "bot"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "inherit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "open",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-haiku-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8067,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "general-purpose"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "crlfNew280": {
+      "evidence_id": "ev_ad9666527540d5cead7767565f7203b99df618ebacdfab5b114c9c46842f0882",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79  0d"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "crlfOld280": {
+      "evidence_id": "ev_5bb499a6d0c03297041d129bc15d61563cf56fe10ab87275970bf3e244ebab74",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79  0d"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "crlfUp280": {
+      "evidence_id": "ev_34bc4784403a44ce29dd16b284be86110fb6d13a5c2d32c4c0276b70022ec500",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79  0d"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "hooklinesNew280": {
+      "evidence_id": "ev_8dd3802c63aa03c7667fa419b2d1faf7541d4945bf8f2f8ca9634e4ca80b8bee",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "hooklinesOld280": {
+      "evidence_id": "ev_4d1cdeb0dc04a943ff87d832bbc66d28b6a7e822db88e4df42fb885421761b56",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79  0d"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    },
+    "hooklinesUp280": {
+      "evidence_id": "ev_2a2ec1854b1fd483a2e946ca4bc5ea07910b5b591d6d9ec62627f4a388821a9e",
+      "exit": 0,
+      "results": [
+        {
+          "key": "crlf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79  0d"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        },
+        {
+          "key": "lf",
+          "events": [
+            {
+              "result": []
+            },
+            {
+              "result": [
+                "           78  23  79"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "out": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": []
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "280b": [
+      {
+        "key": "deny",
+        "meta": [
+          {
+            "model": "haiku",
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a6fdc106752371471 (use SendMessage with to: 'a6fdc106752371471' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 19</u"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "allow",
+        "meta": [
+          {
+            "model": "haiku",
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a922461814cdec1db (use SendMessage with to: 'a922461814cdec1db' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</u"
+            ]
+          }
+        ]
+      }
+    ],
+    "280a": [
+      {
+        "key": "deny",
+        "meta": [
+          {
+            "model": "haiku",
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: ac92fee5386867995 (use SendMessage with to: 'ac92fee5386867995' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</u"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "allow",
+        "meta": [
+          {
+            "model": "haiku",
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "receipts": []
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a372ca9ab1cdd45d9 (use SendMessage with to: 'a372ca9ab1cdd45d9' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 15</u"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
