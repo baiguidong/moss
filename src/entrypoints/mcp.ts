@@ -17,6 +17,8 @@ import {
 } from '../Tool.js'
 import { getTools } from '../tools.js'
 import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
+import { getSimplePrompt } from '../tools/BashTool/prompt.js'
+import { getTaskOutputPath } from '../utils/task/diskOutput.js'
 import { FILE_READ_TOOL_NAME } from '../tools/FileReadTool/prompt.js'
 import { createAbortController } from '../utils/abortController.js'
 import { createFileStateCacheWithSizeLimit } from '../utils/fileStateCache.js'
@@ -30,7 +32,7 @@ import { getErrorParts } from '../utils/toolErrors.js'
 import { zodToJsonSchema } from '../utils/zodToJsonSchema.js'
 
 type ToolInput = Tool['inputSchema']
-type ToolOutput = Tool['outputSchema']
+type ToolOutput = NonNullable<Tool['outputSchema']>
 
 const MCP_COMMANDS: Command[] = [review]
 
@@ -80,11 +82,20 @@ export async function startMCPServer(
                 convertedSchema.type === 'object'
               ) {
                 outputSchema = convertedSchema as ToolOutput
+                if (tool.name === BASH_TOOL_NAME) {
+                  outputSchema = {
+                    ...outputSchema,
+                    properties: {
+                      ...outputSchema.properties,
+                      backgroundOutputPath: { type: 'string', description: 'Output file for a background command' },
+                    },
+                  }
+                }
               }
             }
             return {
               ...tool,
-              description: await tool.prompt({
+              description: tool.name === BASH_TOOL_NAME ? getSimplePrompt('mcp') : await tool.prompt({
                 getToolPermissionContext: async () => toolPermissionContext,
                 tools,
                 agents: [],
@@ -162,14 +173,16 @@ export async function startMCPServer(
           }),
         )
 
+        let data = typeof finalResult === 'string' ? undefined : finalResult.data
+        if (tool.name === BASH_TOOL_NAME && data && typeof data === 'object' &&
+            'backgroundTaskId' in data && typeof data.backgroundTaskId === 'string') {
+          data = { ...data, backgroundOutputPath: getTaskOutputPath(data.backgroundTaskId) }
+        }
         return {
           content: [
             {
               type: 'text' as const,
-              text:
-                typeof finalResult === 'string'
-                  ? finalResult
-                  : jsonStringify(finalResult.data),
+              text: typeof finalResult === 'string' ? finalResult : jsonStringify(data),
             },
           ],
         }

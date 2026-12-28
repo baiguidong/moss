@@ -31,9 +31,12 @@ export function getMaxTimeoutMs(): number {
   return getMaxBashTimeoutMs()
 }
 
-function getBackgroundUsageNote(): string | null {
+function getBackgroundUsageNote(mcp: boolean): string | null {
   if (isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_BACKGROUND_TASKS)) {
     return null
+  }
+  if (mcp) {
+    return 'With `run_in_background`, use Read on the returned `backgroundOutputPath` to check output. MCP sends no completion notification. Add a final echo to the command if you need a completion marker.'
   }
   return "You can use the `run_in_background` parameter to run the command in the background. Only use this if you don't need the result immediately and are OK being notified when the command completes later. You do not need to check the output right away - you'll be notified when it finishes. You do not need to use '&' at the end of the command when using this parameter."
 }
@@ -243,7 +246,7 @@ function getSimpleSandboxSection(): string {
   ].join('\n')
 }
 
-export function getSimplePrompt(): string {
+export function getSimplePrompt(mode?: 'mcp'): string {
   // Ant-native builds alias find/grep to embedded bfs/ugrep in Claude's shell,
   // so we don't steer away from them (and Glob/Grep tools are removed).
   const embedded = hasEmbeddedSearchTools()
@@ -280,13 +283,13 @@ export function getSimplePrompt(): string {
 
   const sleepSubitems = [
     'Do not sleep between commands that can run immediately — just run them.',
-    'If your command is long running and you would like to be notified when it finishes — use `run_in_background`. No sleep needed.',
+    ...(mode === 'mcp' ? [] : ['If your command is long running and you would like to be notified when it finishes — use `run_in_background`. No sleep needed.']),
     'Do not retry failing commands in a sleep loop — diagnose the root cause.',
-    'If waiting for a background task you started with `run_in_background`, you will be notified when it completes — do not poll.',
+    ...(mode === 'mcp' ? [] : ['If waiting for a background task you started with `run_in_background`, you will be notified when it completes — do not poll.']),
     'If you must poll an external process, use a check command (e.g. `gh run view`) rather than sleeping first.',
     'If you must sleep, keep the duration short (1-5 seconds) to avoid blocking the user.',
   ]
-  const backgroundNote = getBackgroundUsageNote()
+  const backgroundNote = getBackgroundUsageNote(mode === 'mcp')
 
   const instructionItems: Array<string | string[]> = [
     'If your command will create new directories or files, first use this tool to run `ls` to verify the parent directory exists and is the correct location.',

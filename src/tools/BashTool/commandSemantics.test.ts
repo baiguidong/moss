@@ -1,6 +1,14 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
 
+test('MCP Bash directs callers to the output path without promising notifications', async () => {
+  const { getSimplePrompt } = await import('./prompt.js')
+  const mcp = getSimplePrompt('mcp')
+  expect(mcp).toContain('backgroundOutputPath')
+  expect(mcp).not.toContain('be notified')
+  expect(getSimplePrompt()).toContain('be notified')
+})
+
 test('nested instructions follow only a single explicit file view', async () => {
   const { singleFileView } = await import('./commandSemantics.js')
   for (const command of [
