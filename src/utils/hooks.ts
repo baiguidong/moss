@@ -958,7 +958,7 @@ async function execCommandHook(
       hookEvent === 'FileChanged') &&
     hookIndex !== undefined
   ) {
-    envVars.CLAUDE_ENV_FILE = await getHookEnvFilePath(hookEvent, hookIndex)
+    envVars.CLAUDE_ENV_FILE = toHookPath(await getHookEnvFilePath(hookEvent, hookIndex))
   }
 
   // A removed worktree may also be the original cwd, or have been

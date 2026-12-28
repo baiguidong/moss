@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'crypto'
 import { join } from 'path'
 import { mkdtemp, rm } from 'fs/promises'
@@ -39,7 +40,7 @@ test('print resume keeps the startup environment for the default project only', 
         undefined, undefined, { executionEnvironment: 'desktop' })
       console.log(JSON.stringify({ startup, resume, other, desktop, id, project }))
     `], {
-      cwd: new URL('../..', import.meta.url).pathname,
+      cwd: fileURLToPath(new URL('../..', import.meta.url)),
       env: { PATH: process.env.PATH, HOME: root, MOSS_CONFIG_DIR: root, MOSS_HOME: root },
       stdout: 'pipe', stderr: 'pipe',
     })

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { lstat, mkdtemp, readFile, readlink, rm, writeFile } from 'fs/promises'
+import { lstat, mkdtemp, readFile, readlink, rm, symlink, writeFile } from 'fs/promises'
 import { homedir, tmpdir } from 'os'
 import { join } from 'path'
 import { getDebugFilePath, updateLatestDebugLogSymlink } from './debug.js'
@@ -39,12 +39,25 @@ test('debug logging preserves a regular file named latest', async () => {
   }
 })
 
-test('debug logging creates and refreshes latest links', { skip: process.platform === 'win32' }, async () => {
+test('debug logging refreshes latest when supported and preserves logs without symlink privileges', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'moss-debug-'))
   try {
     const latest = join(dir, 'latest')
     const first = join(dir, 'first.txt')
     const second = join(dir, 'second.txt')
+    await writeFile(first, 'first')
+    await writeFile(second, 'second')
+    if (process.platform === 'win32') {
+      try {
+        await symlink(first, join(dir, 'probe'))
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EPERM') throw error
+        await updateLatestDebugLogSymlink(first)
+        assert.equal(await readFile(first, 'utf8'), 'first')
+        await assert.rejects(lstat(latest), { code: 'ENOENT' })
+        return
+      }
+    }
     await updateLatestDebugLogSymlink(first)
     assert.equal(await readlink(latest), first)
     await updateLatestDebugLogSymlink(second)

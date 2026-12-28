@@ -10,7 +10,10 @@ import { createBashShellProvider } from './bashProvider.js'
 
 const zsh = Bun.which('zsh')
 
-test.skipIf(process.platform === 'win32')('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
+const bash = Bun.which('bash') ?? process.env.CLAUDE_CODE_GIT_BASH_PATH
+const printCwd = process.platform === 'win32' ? 'pwd -W' : 'pwd'
+
+test.skipIf(!bash)('Bash refuses to replay a command in the launch directory after losing its cwd', async () => {
   const { exec } = await import('../Shell.js')
   const { runWithCwdOverride, setCurrentCwdOverride } = await import('../cwd.js')
   const launch = await realpath(await mkdtemp(join(tmpdir(), 'moss-shell-cwd-')))
@@ -23,14 +26,14 @@ test.skipIf(process.platform === 'win32')('Bash refuses to replay a command in t
       expect(await readFile(join(launch, 'marker'), 'utf8').catch(error => error.code)).toBe('ENOENT')
       expect(failed.preSpawnError).toContain('not run')
       expect(failed.preSpawnError).toContain(launch)
-      expect((await run('pwd')).stdout.trim()).toBe(launch)
+      expect(await realpath((await run(printCwd)).stdout.trim())).toBe(launch)
     })
   } finally {
     await rm(launch, { recursive: true, force: true })
   }
 })
 
-test.skipIf(process.platform === 'win32')('Bash recovers a missing launch directory without replaying the command or moving another session', async () => {
+test.skipIf(!bash)('Bash recovers a missing launch directory without replaying the command or moving another session', async () => {
   const { exec } = await import('../Shell.js')
   const { getCwd, getSessionOriginalCwd, runWithCwdOverride } = await import('../cwd.js')
   const { resetCwdIfOutsideProject } = await import('../../tools/BashTool/utils.js')
@@ -52,9 +55,9 @@ test.skipIf(process.platform === 'win32')('Bash recovers a missing launch direct
           cleanup.add(recovered)
           expect(getSessionOriginalCwd()).toBe(launch)
           expect(first.preSpawnError).toContain(recovered)
-          const next = await run('pwd')
+          const next = await run(printCwd)
           expect(next.code).toBe(0)
-          expect(next.stdout.trim()).toBe(await realpath(recovered))
+          expect(await realpath(next.stdout.trim())).toBe(await realpath(recovered))
           return recovered
         }),
       ),
@@ -67,15 +70,15 @@ test.skipIf(process.platform === 'win32')('Bash recovers a missing launch direct
 })
 
 for (const shell of ['bash', 'zsh']) {
-  const executable = Bun.which(shell)
-  test.skipIf(!executable || process.platform === 'win32')(`${shell} runs the command after a trailing hook comment`, async () => {
+  const executable = shell === 'bash' ? bash : zsh
+  test.skipIf(!executable)(`${shell} runs the command after a trailing hook comment`, async () => {
     const dir = await mkdtemp(join(tmpdir(), 'moss-hook-env-'))
     const id = asSessionId(randomUUID())
     try {
       await runWithSessionIdContext(id, dir, async () => {
         const provider = await createBashShellProvider(executable!, { skipSnapshot: true })
         const hook = await getHookEnvFilePath('SessionStart', 0)
-        for (const suffix of ['\n# end', ' # inline', ';', '\nfalse\n# end']) {
+        for (const suffix of ['\n# end', ' # inline', ';', '\nfalse\n# end', '\r\n# end']) {
           await writeFile(hook, 'export TEST_HOOK_VALUE="x#y"' + suffix)
           discardSessionEnvCache(id)
           const { commandString, cwdFilePath } = await provider.buildExecCommand(
@@ -85,7 +88,8 @@ for (const shell of ['bash', 'zsh']) {
             const output = Bun.spawnSync([executable!, '-c', commandString], { cwd: dir })
             expect(output.exitCode).toBe(0)
             expect(output.stdout.toString()).toBe('x#y\n')
-            expect((await readFile(cwdFilePath, 'utf8')).trim()).toBe(await realpath(dir))
+            const recorded = (await readFile(cwdFilePath, 'utf8')).trim()
+            expect(await realpath(recorded)).toBe(await realpath(dir))
           } finally {
             await rm(cwdFilePath, { force: true })
           }

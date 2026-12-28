@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash, randomUUID, type UUID } from 'crypto'
 import { writeFileSync } from 'fs'
-import { link, lstat, mkdir, readdir, mkdtemp, readFile, rm, symlink, writeFile } from 'fs/promises'
+import { link, lstat, mkdir, readdir, mkdtemp, readFile, rm, symlink, unlink, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -38,7 +38,7 @@ function backupName(filePath: string, version: number): string {
 }
 
 describe('file history rewind', () => {
-  test.skipIf(process.platform === 'win32')('rewind checks real parents before restoring or removing files', async () => {
+  test('rewind checks real parents before restoring or removing files', async () => {
     const messageId = randomUUID()
     const dir = await mkdtemp(join(root, 'rewind-parent-'))
     const nested = join(dir, 'nested')
@@ -56,7 +56,7 @@ describe('file history rewind', () => {
       await writeWithFileHistory(update, file, messageId, false, () => writeFileSync(file, 'changed'))
       await writeWithFileHistory(update, created, messageId, true, () => writeFileSync(created, 'new'))
       await rm(nested, { recursive: true })
-      await symlink(other, nested)
+      await symlink(other, nested, process.platform === 'win32' ? 'junction' : 'dir')
       const skipped: number[] = []
       const restore = () => fileHistoryRewind(update, messageId, n => skipped.push(n))
       expect(await restore()).toEqual([])
@@ -69,7 +69,7 @@ describe('file history rewind', () => {
       expect(await fileHistoryRewind(update, earlier, n => skipped.push(n))).toEqual([])
       expect(await readFile(file, 'utf8')).toBe('keep old')
       expect(await readFile(created, 'utf8')).toBe('keep new')
-      await rm(nested)
+      await unlink(nested)
       expect(await restore()).toEqual([file])
       expect(await readFile(file, 'utf8')).toBe('original')
       expect(skipped).toEqual([2, 2, 2])

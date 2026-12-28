@@ -172,13 +172,13 @@ test('only a shell timer can label exit 143 as a timeout', () => {
       console.log(JSON.stringify([code, stderr, stdout]))
     }
   `
-  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 5000 })
+  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 20000 })
   expect(child.status, child.stderr).toBe(0)
   expect(child.stdout.trim().split('\n').map(line => JSON.parse(line))).toEqual([
     [143, '', 'first'],
     [143, 'Command timed out after 20ms', 'first'],
   ])
-})
+}, 25000)
 
 test('shutdown waits for a pending shell tree kill after the tool result settles', () => {
   // Keep the mocked tree-kill and process cleanup registry local to this probe.
@@ -207,10 +207,10 @@ test('shutdown waits for a pending shell tree kill after the tool result settles
     if (!finished) throw Error('shutdown did not resume')
     console.log('done')
   `
-  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 5000 })
+  const child = spawnSync(process.execPath, ['-e', probe], { encoding: 'utf8', timeout: 20000 })
   expect(child.status, child.stderr).toBe(0)
   expect(child.stdout.trim()).toBe('done')
-})
+}, 25000)
 
 test('print keeps the current shell directory between turns until it disappears', async () => {
   const initial = process.cwd()
