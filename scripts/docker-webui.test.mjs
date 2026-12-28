@@ -101,7 +101,7 @@ if (args[0] === 'ps' && args.includes('label=com.docker.compose.service=web-clou
 if (args[0] === 'inspect') console.log('moss-server_moss-web-home');
 if (args[0] === 'commit' && process.env.MOCK_FAIL_COMMIT) process.exit(1);
 `, { mode: 0o755 });
-  const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, MOCK_LOG: log };
+  const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, MOCK_LOG: log };
   const result = spawnSync('bash', [path.join(target, 'scripts/cleanup-legacy.sh')], { env, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   const calls = readFileSync(log, 'utf8').trim().split('\n').map(JSON.parse);
