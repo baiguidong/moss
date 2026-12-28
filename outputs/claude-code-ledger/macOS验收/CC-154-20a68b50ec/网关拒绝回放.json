@@ -1,0 +1,911 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_b7d36dc954726e3106a0ff712511c70d2cc002f92f52bca83f35b26445e7c343",
+      "cases": [
+        {
+          "key": "forceparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcefield",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort is not supported",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceextra",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort: Extra inputs are not permitted",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcelevel",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "medium",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "low",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Invalid effort level",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcebad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Bad reasoning effort",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceunrelated",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid tool name",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceother",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Unsupported output_config.format",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcerepeat",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "extraparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6",
+              "tag": "keep359"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6",
+              "tag": "keep359"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_796648315f0ab44da511310542269be9d1f64b4529b1779077a333b2e22e1d87",
+      "cases": [
+        {
+          "key": "forceparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcefield",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 output_config.effort: Extra inputs are not permitted",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort is not supported",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceextra",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort: Extra inputs are not permitted",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcelevel",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "medium",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "low",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Invalid effort level",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcebad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Bad reasoning effort",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceunrelated",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid tool name",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceother",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Unsupported output_config.format",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcerepeat",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "extraparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6",
+              "tag": "keep359"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_ec9b9e3627d1f4048fce24ef3ff806b6d64f66de5f37d925c8272b4808186143",
+      "cases": [
+        {
+          "key": "forceparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forcefield",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "forceplain",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort is not supported",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceextra",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 effort: Extra inputs are not permitted",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcelevel",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "medium",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "low",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Invalid effort level",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcebad",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Bad reasoning effort",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceunrelated",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 invalid tool name",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forceother",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 Unsupported output_config.format",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "forcerepeat",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "result": [
+            {
+              "code": 1,
+              "signal": null,
+              "done": "API Error: 400 This model does not support the effort parameter",
+              "stop": "stop_sequence",
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "extraparam",
+          "requests": [
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "effort": "high",
+              "model": "claude-sonnet-4-6",
+              "tag": "keep359"
+            },
+            {
+              "phase": 0,
+              "stream": true,
+              "blank": false,
+              "previous": false,
+              "model": "claude-sonnet-4-6",
+              "tag": "keep359"
+            }
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "electron": {
+    "key": "sonnet",
+    "events": [
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "model": "claude-sonnet-4-6",
+        "tag": "keep359",
+        "effort": "high",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 0,
+        "previous": false,
+        "blank": false,
+        "model": "claude-sonnet-4-6",
+        "tag": "keep359",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "model": "claude-sonnet-4-6",
+        "tag": "keep359",
+        "effort": "high",
+        "signed": false,
+        "stream": true
+      },
+      {
+        "phase": 1,
+        "previous": true,
+        "blank": false,
+        "model": "claude-sonnet-4-6",
+        "tag": "keep359",
+        "signed": false,
+        "stream": true
+      }
+    ],
+    "cli": [
+      {
+        "phase": 0,
+        "visible": true
+      },
+      {
+        "phase": 1,
+        "visible": true
+      }
+    ],
+    "disk": []
+  }
+}
