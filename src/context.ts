@@ -16,6 +16,7 @@ import { shouldIncludeGitInstructions } from './utils/gitSettings.js'
 import { logError } from './utils/log.js'
 
 const MAX_STATUS_CHARS = 2000
+const GIT_STATUS_TIMEOUT_MS = 30_000
 
 export const getGitStatus = memoize(async (): Promise<string | null> => {
   if (process.env.NODE_ENV === 'test') {
@@ -46,7 +47,7 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
     // run in the ALS cwd) instead of getBranch()/getDefaultBranch(): those go
     // through the process-global single-repo gitWatcher cache, which would
     // serve another concurrent session's repo state.
-    const [branch, mainBranch, status, log, userName] = await Promise.all([
+    const [branch, mainBranch, statusResult, log, userName] = await Promise.all([
       // branch --show-current reads the HEAD symref, so it works in
       // freshly-initialized repos with no commits (empty only on detached HEAD).
       execFileNoThrow(
@@ -84,9 +85,10 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
         return 'main'
       })(),
       execFileNoThrow(gitExe(), ['--no-optional-locks', 'status', '--short'], {
+        timeout: GIT_STATUS_TIMEOUT_MS,
         preserveOutputOnError: false,
         useCwd: true,
-      }).then(({ stdout }) => stdout.trim()),
+      }),
       execFileNoThrow(
         gitExe(),
         ['--no-optional-locks', 'log', '--oneline', '-n', '5'],
@@ -101,6 +103,14 @@ export const getGitStatus = memoize(async (): Promise<string | null> => {
       }).then(({ stdout }) => stdout.trim()),
     ])
 
+    // A timeout or failed status is not evidence of a clean working tree.
+    if (statusResult.code !== 0) {
+      logForDiagnosticsNoPII('info', 'git_status_failed', {
+        duration_ms: Date.now() - startTime,
+      })
+      return null
+    }
+    const status = statusResult.stdout.trim()
     logForDiagnosticsNoPII('info', 'git_commands_completed', {
       duration_ms: Date.now() - gitCmdsStart,
       status_length: status.length,
