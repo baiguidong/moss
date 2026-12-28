@@ -1,0 +1,1172 @@
+{
+  "rea": {
+    "proxyNew266": {
+      "evidence_id": "ev_d75d202a1e1c42e5b6f4287e6e48ac24be80418b7023d518790058f1091154c2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fulllower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "host",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "hostlower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "httpOnly",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479452:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532345:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531078:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "ipv6",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "proxyOld266": {
+      "evidence_id": "ev_245d5dcce01c5fcf5f2b82d71f1ca86a8f0ae3061b8135879843523e776f2057",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fulllower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "bare",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "host",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "li.js:1592:23)\n    at configureGlobalAgents (file://<home>/repo/moss/bin/cli.js:113198:42)\n    at file://<home>/repo/moss/bin/cli.js:481096:7\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "hostlower",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "li.js:1592:23)\n    at configureGlobalAgents (file://<home>/repo/moss/bin/cli.js:113198:42)\n    at file://<home>/repo/moss/bin/cli.js:481096:7\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "httpOnly",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "ipv6",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "proxyUp266": {
+      "evidence_id": "ev_0908e51083384ad9a92a44e85cc24272a47d814aed5bcb72b83da072ff615a00",
+      "exit": 0,
+      "results": [
+        {
+          "key": "none",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fulllower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "host",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "hostlower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "httpOnly",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "L.\nProxy settings must be a complete URL including the scheme, e.g. \"http://proxy.example.com:<port>\".\nFix or unset HTTP_PROXY and restart Claude Code.\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "ipv6",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "proxyWireNew266": {
+      "evidence_id": "ev_ed1dfaaa1471e8503f8d553b639a485c3aec2e4ed53b5a9a01f0a5a782cdcbc4",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "connect",
+              true
+            ],
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "connect",
+              true
+            ],
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "connect",
+              true
+            ],
+            [
+              "connect",
+              true
+            ],
+            []
+          ]
+        },
+        {
+          "key": "barebypass",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fullbypass",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "proxyWireOld266": {
+      "evidence_id": "ev_36adeadb295edaa0389ca233d93fd756f17001885324cec504c21c37c1af53d5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "connect",
+              true
+            ],
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "barebypass",
+          "events": [],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "error": "i.js:479444:7)\n    at async run (file://<home>/repo/moss/bin/cli.js:532337:5)\n    at async main (file://<home>/repo/moss/bin/cli.js:531070:3)\n"
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fullbypass",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList",
+                "TeamCreate"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    },
+    "proxyWireUp266": {
+      "evidence_id": "ev_37e18e37d78356fd4b90b01747234508335e3e70be6fb40bb92c5279237c7d59",
+      "exit": 0,
+      "results": [
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "http",
+              "POST"
+            ],
+            []
+          ]
+        },
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "http",
+              "POST"
+            ],
+            []
+          ]
+        },
+        {
+          "key": "lower",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            [
+              "http",
+              "POST"
+            ],
+            []
+          ]
+        },
+        {
+          "key": "barebypass",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        },
+        {
+          "key": "fullbypass",
+          "events": [
+            {
+              "phase": 0,
+              "main": 1,
+              "tools": [
+                "TaskCreate",
+                "TaskList"
+              ],
+              "tasks": []
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            []
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "266b": [
+      {
+        "key": "bare",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          [
+            "connect",
+            true
+          ]
+        ]
+      },
+      {
+        "key": "full",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [
+          [
+            "connect",
+            true
+          ]
+        ]
+      },
+      {
+        "key": "barebypass",
+        "events": [
+          {
+            "phase": 0,
+            "main": 1,
+            "tools": [
+              "TaskCreate",
+              "TaskList",
+              "TeamCreate"
+            ],
+            "tasks": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": []
+      }
+    ]
+  }
+}
