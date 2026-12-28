@@ -97,6 +97,7 @@ import { getAPIContextManagement } from '../compact/apiMicrocompact.js'
 
 import { feature } from 'bun:bundle'
 import { ensureResponseId } from './responseIdentity.js'
+import { extractConnectionErrorDetails } from './errorUtils.js'
 import { normalizeToolImagesForModel } from './toolImageCompatibility.js'
 import type { ClientOptions } from '@anthropic-ai/sdk'
 import {
@@ -2518,6 +2519,17 @@ async function* queryModelAttempt(
         isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK) ||
         getAdvancedSetting('moss_disable_nonstreaming_fallback') ||
         newMessages.some(message => message.message.content.some((block: { type: string }) => block.type === 'tool_use'))
+
+      // Treat a socket reset like a truncated stream. The query loop owns
+      // the continuation budget and includes the completed blocks in context.
+      if (hasPartialText && !disableFallback && !signal.aborted && !stopReason &&
+          options.onIncompleteStream) {
+        const code = extractConnectionErrorDetails(streamingError)?.code
+        if (code === 'UND_ERR_SOCKET' || code === 'ECONNRESET' || code === 'EPIPE') {
+          options.onIncompleteStream('truncated')
+          return
+        }
+      }
 
       if (disableFallback) {
         logForDebugging(

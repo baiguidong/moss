@@ -328,6 +328,30 @@ describe('independent stream recovery policy', () => {
   test('retain interrupted text for continuation', async () => {
     expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
   })
+  test('continues completed text after a socket reset instead of replaying the prompt', async () => {
+    const bytes = new Uint8Array(await sse(text).arrayBuffer())
+    let sent = false
+    const body = new ReadableStream({
+      pull(controller) {
+        if (sent) {
+          controller.error(new TypeError('terminated', {
+            cause: Object.assign(new Error('socket closed'), { code: 'UND_ERR_SOCKET' }),
+          }))
+        } else {
+          sent = true
+          controller.enqueue(bytes)
+        }
+      },
+    })
+    const result = await runQuery({}, new Response(body, {
+      headers: { 'content-type': 'text/event-stream' },
+    }))
+    expect(result.requests).toHaveLength(1)
+    expect(result.fallbacks).toBe(0)
+    expect(result.incomplete).toEqual(['truncated'])
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+  })
   test.each(['api_error', 'overloaded_error'])(
     'keeps completed text and reports a mid-stream %s without replay',
     async type => {
