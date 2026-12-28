@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runWithCwdOverride } from './cwd.js'
@@ -30,6 +30,14 @@ test('diff statistics and hunks survive forced Git colors', async () => {
           expect(hunks.get('sample.txt')?.[0]?.lines).toEqual(['-old', '+new'])
           git('config', '--unset', option)
         }
+        const head = join(cwd, 'HEAD')
+        await writeFile(head, 'file')
+        expect((await fetchGitDiff())?.stats.linesAdded).toBe(1)
+        expect((await fetchGitDiffHunks()).has('sample.txt')).toBe(true)
+        await rm(head)
+        await mkdir(head)
+        expect((await fetchGitDiff())?.stats.linesAdded).toBe(1)
+        expect((await fetchGitDiffHunks()).has('sample.txt')).toBe(true)
       })
     } finally {
       process.chdir(original)
