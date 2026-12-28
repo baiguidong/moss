@@ -93,10 +93,11 @@ function sse(events: { type: string; [key: string]: unknown }[]): Response {
   )).join(''), { headers: { 'content-type': 'text/event-stream' } })
 }
 
-function captureHelperRequests(text: string) {
+function captureHelperRequests(text: string, firstResponse?: Response) {
   const requests: Record<string, unknown>[] = []
   fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async (_input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     requests.push(JSON.parse(String(init?.body)))
+    if (requests.length === 1 && firstResponse) return firstResponse
     return sse([
       messageStart,
       { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
@@ -108,6 +109,36 @@ function captureHelperRequests(text: string) {
   }, { preconnect: () => {} }))
   return requests
 }
+
+test('image size recovery omits only the rejected user turn and preserves later attachments', async () => {
+  const requests = captureHelperRequests('done', Response.json({
+    type: 'error', error: { type: 'invalid_request_error', message: 'image exceeds 5 MB maximum' },
+  }, { status: 400 }))
+  const imageTurn = (data: string) => createUserMessage({ content: [
+    { type: 'text', text: 'inspect' },
+    { type: 'image', source: { type: 'base64', media_type: 'image/png', data } },
+  ] })
+  const rejected = imageTurn('YmFk')
+  const history = [imageTurn('b2xk'), createAssistantMessage({ content: 'ok' }), rejected]
+  const effortScope = {}
+  const run = async () => {
+    for await (const _ of queryModelWithStreaming({
+      messages: history, systemPrompt: asSystemPrompt([]), thinkingConfig: { type: 'disabled' }, tools: [],
+      signal: new AbortController().signal,
+      options: {
+        model: 'fixture-model', isNonInteractiveSession: true, querySource: 'sdk',
+        agents: [], mcpTools: [], hasAppendSystemPrompt: false, effortScope,
+        getToolPermissionContext: async () => getEmptyToolPermissionContext(),
+      },
+    })) { /* drain */ }
+  }
+  await run()
+  history.push(createAssistantMessage({ content: 'done' }), imageTurn('bmV3'))
+  await run()
+  expect(requests.map(request => JSON.stringify(request.messages).match(/b2xk|YmFk|bmV3/g)))
+    .toEqual([['b2xk', 'YmFk'], ['b2xk'], ['b2xk', 'bmV3']])
+  expect(JSON.stringify(rejected.message)).toContain('YmFk')
+})
 
 test('fast model title generation lets the endpoint choose reasoning and retains JSON output', async () => {
   const { generateSessionTitle } = await import('../../../utils/sessionTitle.js')

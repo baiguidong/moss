@@ -1081,6 +1081,24 @@ export function stripExcessMediaItems(
   }) as (UserMessage | AssistantMessage)[]
 }
 
+// Keep the transcript intact. Only omit images from the specific rejected
+// user turn, never from the newest user message by position on later calls.
+const rejectedImageTurns = new WeakMap<object, Set<string>>()
+
+function withoutTurnImages(message: UserMessage): UserMessage {
+  const content = message.message.content
+  if (!Array.isArray(content)) return message
+  return {
+    ...message,
+    message: {
+      ...message.message,
+      content: content.map(block => block.type === 'image'
+        ? { type: 'text' as const, text: '[Image removed because it exceeded the API size limit.]' }
+        : block),
+    },
+  }
+}
+
 async function* queryModel(
   messages: Message[],
   systemPrompt: SystemPrompt,
@@ -1092,9 +1110,38 @@ async function* queryModel(
   StreamEvent | AssistantMessage | SystemAPIErrorMessage,
   void
 > {
+  const scope = options.effortScope
+  const rejected = scope && rejectedImageTurns.get(scope)
+  if (rejected?.size) {
+    messages = messages.map(message => message.type === 'user' && rejected.has(message.uuid)
+      ? withoutTurnImages(message)
+      : message)
+  }
+  let latest: UserMessage | undefined
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const message = messages[i]!
+    if (message.type === 'assistant') break
+    if (message.type === 'user' && !message.isMeta) {
+      latest = message
+      break
+    }
+  }
+  const canRetryImage = latest?.type === 'user' && Array.isArray(latest.message.content) &&
+    latest.message.content.some((block: { type: string }) => block.type === 'image')
   const result = yield* queryModelAttempt(
-    messages, systemPrompt, thinkingConfig, tools, signal, options,
+    messages, systemPrompt, thinkingConfig, tools, signal, options, canRetryImage,
   )
+  if (result === 'retry_without_images' && latest?.type === 'user' && !signal.aborted) {
+    if (scope) {
+      const turns = rejected ?? new Set<string>()
+      turns.add(latest.uuid)
+      rejectedImageTurns.set(scope, turns)
+    }
+    yield* queryModelAttempt(
+      messages.map(m => m === latest ? withoutTurnImages(m) : m),
+      systemPrompt, thinkingConfig, tools, signal, options,
+    )
+  }
   if (result === 'retry_without_tool_search' && !signal.aborted) {
     // Rebuild from the original input so deferred tools get their schemas
     // and the synthetic list of searchable names isn't sent a second time.
@@ -1113,9 +1160,10 @@ async function* queryModelAttempt(
   tools: Tools,
   signal: AbortSignal,
   options: Options,
+  canRetryImage = false,
 ): AsyncGenerator<
   StreamEvent | AssistantMessage | SystemAPIErrorMessage,
-  void | 'retry_without_tool_search'
+  void | 'retry_without_tool_search' | 'retry_without_images'
 > {
   options = applySessionMossModel(options)
 
@@ -3054,6 +3102,17 @@ async function* queryModelAttempt(
       }
 
       // Only retry a rejected request, never replay an accepted stream.
+      if (
+        canRetryImage &&
+        !streamResponse &&
+        !didFallBackToNonStreaming &&
+        !signal.aborted &&
+        error instanceof APIError &&
+        error.status === 400 &&
+        error.message.includes('image exceeds') && error.message.includes('maximum')
+      ) {
+        return 'retry_without_images'
+      }
       if (
         useToolSearch &&
         !streamResponse &&
