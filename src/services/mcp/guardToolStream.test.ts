@@ -1,8 +1,28 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { guardToolStream } from './guardToolStream.js'
+import { limitMcpResponse } from './responseLimit.js'
 
 const call = JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/call' })
+
+test('an oversized chunked JSON response stops before parsing or replay', async () => {
+  let cancelled = false
+  let reads = 0
+  const chunk = new Uint8Array(1024 * 1024)
+  const source = new ReadableStream({
+    pull(controller) {
+      if (++reads > 20) controller.close()
+      else controller.enqueue(chunk)
+    },
+    cancel() { cancelled = true },
+  })
+  const response = new Response(source, { headers: { 'content-type': 'application/json' } })
+  const result = await guardToolStream(limitMcpResponse(response), call).json()
+  assert.equal(result.id, 0)
+  assert.match(result.error.message, /16 MB.*may have run/)
+  assert.ok(cancelled)
+  assert.ok(reads < 20)
+})
 
 function events(text: string) {
   const bytes = new TextEncoder().encode(text)

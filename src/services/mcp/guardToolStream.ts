@@ -1,4 +1,5 @@
 import { createParser } from 'eventsource-parser'
+import { McpResponseTooLargeError } from './responseLimit.js'
 
 // Without a GET channel the SDK cannot receive a late result after POST EOF.
 // Report the uncertain outcome on the original request without replaying it.
@@ -23,6 +24,9 @@ export function guardToolStream(response: Response, body: unknown): Response {
         data = await read()
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') throw error
+        if (error instanceof McpResponseTooLargeError) {
+          return { jsonrpc: '2.0', id, error: { code: -32603, message: error.message } }
+        }
       }
       const entries = Array.isArray(data) ? data : [data]
       if (entries.some(entry => entry?.id === id && ('result' in entry || 'error' in entry))) {

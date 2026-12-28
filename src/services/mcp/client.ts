@@ -28,6 +28,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { mcpShellCommand } from './mcpShellCommand.js'
 import { discoveryPages } from './discoveryPages.js'
 import { guardToolStream } from './guardToolStream.js'
+import { limitMcpResponse } from './responseLimit.js'
 import { parsePromptArguments } from './promptArguments.js'
 import {
   StreamableHTTPClientTransport,
@@ -518,11 +519,11 @@ export function wrapFetchWithTimeout(baseFetch: FetchLike): FetchLike {
     }
 
     try {
-      const response = await baseFetch(url, {
+      const response = limitMcpResponse(await baseFetch(url, {
         ...init,
         headers,
         signal: controller.signal,
-      })
+      }))
       cleanup()
       return getUnavailable && method === 'POST'
         ? guardToolStream(response, init?.body)
