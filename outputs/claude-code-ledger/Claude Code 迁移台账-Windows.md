@@ -361,7 +361,7 @@
 | CC-328-2062fd8748 B7615 | 待核对 | 共享 | 2.1.328 · 2074 | `` Fixed rare screen freezes `` | 主流程阻塞 |  |
 | CC-290-20309665ed B4966 | 待核对 | 共享 | 2.1.290 · 5101 | `` Fixed a freeze after sending some very long messages `` | 主流程阻塞 |  |
 | CC-288-4db44b2fa4 B4846 | 待核对 | 共享 | 2.1.288 · 5314 | `` Fixed a stall when launching an agent whose `tools:` lists very many `Agent(...)` entries `` | 主流程阻塞 |  |
-| CC-287-b1d829ae7c B4755 | 待核对 | Win | 2.1.287 · 5417 | `` Windows: Fixed interactive `claude` hanging or crashing with "Raw mode is not supported" when its input is piped or redirected; it now says why and exits (use `-p` for piped input) `` | 主流程阻塞 |  |
+| CC-287-b1d829ae7c B4755 | 已迁移 | Win | 2.1.287 · 5417 | `` Windows: Fixed interactive `claude` hanging or crashing with "Raw mode is not supported" when its input is piped or redirected; it now says why and exits (use `-p` for piped input) `` | 主流程阻塞 | Codex（Windows） fad5c5db 交互 CLI 遇管道或文件重定向提示 -p 并退出，打印输入正常。[验收](Windows验收/CC-287-b1d829ae7c/验收记录.md) |
 | CC-199-8ed9d4188e B1848 | 待核对 | 共享 | 2.1.199 · 8743 | `` Fixed background job progress indicators stalling for minutes while the job ran long commands `` | 主流程阻塞 |  |
 | CC-299-6ad1dcc73d B5513 | 待核对 | 共享 | 2.1.299 · 4560 | `` Fixed scheduled tasks and loops firing again after every turn, or firing early, during the repeated hour when daylight saving time ends `` | 请求失败 |  |
 | CC-110-d90eaed5ef B408 | 待核对 | 共享 | 2.1.110 · 10413 | `` Fixed queued messages briefly appearing twice during multi-tool-call turns `` | 请求失败 |  |
