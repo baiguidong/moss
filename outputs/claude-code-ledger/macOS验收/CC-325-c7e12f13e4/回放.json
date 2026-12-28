@@ -1,0 +1,995 @@
+{
+  "settings415bUp": {
+    "evidence": "ev_ff26e0f19de9a93243b8444412163eadce2d89c2b89e7e50d2dcea78c82ed6f4",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "model",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "apply_flag_settings: nothing in this request was applied and earlier settings stay in force. Fix or remove these invalid settings and send it again: model"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "language",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "apply_flag_settings: nothing in this request was applied and earlier settings stay in force. Fix or remove these invalid settings and send it again: language"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "thinking",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "apply_flag_settings: nothing in this request was applied and earlier settings stay in force. Fix or remove these invalid settings and send it again: alwaysThinkingEnabled"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "valid",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "english",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "clear",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nested",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "apply_flag_settings: nothing in this request was applied and earlier settings stay in force. Fix or remove these invalid settings and send it again: permissions"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-5-5",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "settings415bOld": {
+    "evidence": "ev_30d2c0fb5d40548b004eeb659e210377820b08a98eb6a8c55d246a1d6b70eae2",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "model",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "23"
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "23"
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "language",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "thinking",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-sonnet-4-6"
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-sonnet-4-6"
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "valid",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "english",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "clear",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nested",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001"
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001"
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "settings415bNew": {
+    "evidence": "ev_cd616bd52da48721e4dd827d36b6bb1e17789b6ea44942d2a3878275448c5785",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "model",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "Invalid apply_flag_settings fields (model). Previous settings are unchanged."
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "language",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "Invalid apply_flag_settings fields (language). Previous settings are unchanged."
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "thinking",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "Invalid apply_flag_settings fields (alwaysThinkingEnabled). Previous settings are unchanged."
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "valid",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "english",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "clear",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "nested",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "error",
+            "error": "Invalid apply_flag_settings fields (permissions.allow). Previous settings are unchanged."
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "empty",
+        "events": [],
+        "cli": [
+          {
+            "name": "set",
+            "status": "success"
+          },
+          {
+            "name": "before",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "update",
+            "status": "success"
+          },
+          {
+            "name": "after",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "french",
+            "think": false
+          },
+          {
+            "name": "repair",
+            "status": "success"
+          },
+          {
+            "name": "final",
+            "status": "success",
+            "model": "claude-haiku-4-5-20251001",
+            "language": "chinese",
+            "think": false
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}

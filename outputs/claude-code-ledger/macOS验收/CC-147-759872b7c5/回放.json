@@ -1,0 +1,257 @@
+{
+  "cmd416Up": {
+    "evidence": "ev_0d3586680bbcc243fa94e44d5123d68e3e2b9499783d74758abdaa0c8a703513",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "unknown",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": true,
+            "at": 1172
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "arg",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": true,
+            "at": 94
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "path",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": true,
+            "at": 93
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "clear",
+        "events": [],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": false,
+            "at": 100
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "disable",
+        "events": [
+          {
+            "model": "claude-sonnet-5-5",
+            "check": true,
+            "at": 89
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "cmd416Old": {
+    "evidence": "ev_de1d93a6e8c341f0d5954110de75ba10f055a5e4559f46d9184eb7881ebcfcea",
+    "exit": 0,
+    "samples": [
+      {
+        "key": "unknown",
+        "events": [],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"Unknown skill: missing416\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "arg",
+        "events": [],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"Unknown skill: missing416\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "path",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": true,
+            "at": 534
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "clear",
+        "events": [],
+        "cli": [
+          {
+            "name": "assistant",
+            "status": "local_command_output",
+            "text": "[{\"type\":\"text\",\"text\":\"/clear is not available in this mode.\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"/clear is not available in this mode.\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plain",
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "check": false,
+            "at": 534
+          }
+        ],
+        "cli": [
+          {
+            "name": "assistant",
+            "text": "[{\"type\":\"text\",\"text\":\"END353\"}]"
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"END353\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "disable",
+        "events": [],
+        "cli": [
+          {
+            "name": "result",
+            "status": "success",
+            "error": false,
+            "text": "\"Unknown skill: missing416\""
+          }
+        ],
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}
