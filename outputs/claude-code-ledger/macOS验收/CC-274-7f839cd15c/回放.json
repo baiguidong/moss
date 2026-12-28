@@ -1,0 +1,44 @@
+{
+  "official": [
+    [
+      "scope",
+      1,
+      "\"MCP server \\\"sample261\\\" needs you to sign in again (run /mcp to re-authenticate)\"",
+      0
+    ]
+  ],
+  "before": [
+    [
+      "scope",
+      1,
+      "\"MCP server \\\"sample261\\\" requires re-authorization (token expired)\"",
+      0
+    ]
+  ],
+  "after": [
+    [
+      "ok",
+      1,
+      "[{\"type\":\"text\",\"text\":\"CALLED261\"}]",
+      0
+    ],
+    [
+      "forbid",
+      1,
+      "\"Streamable HTTP error: Error POSTing to endpoint: denied\"",
+      0
+    ],
+    [
+      "scope",
+      1,
+      "\"MCP server \\\"sample261\\\" requires additional permissions (files:read reports:write). Run /mcp to re-authenticate.\"",
+      0
+    ],
+    [
+      "empty",
+      1,
+      "\"MCP server \\\"sample261\\\" requires additional permissions. Run /mcp to re-authenticate.\"",
+      0
+    ]
+  ]
+}
