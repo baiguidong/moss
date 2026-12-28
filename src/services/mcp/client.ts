@@ -756,7 +756,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
                 ...combinedHeaders,
                 Accept: 'text/event-stream',
               },
-            }))
+            }), () => {
+              // EventSource retries a broken stream without settling the
+              // pending RPCs. Close this transport to release those callers.
+              void closeTransport()
+            })
           },
         }
 

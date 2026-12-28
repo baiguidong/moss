@@ -9,7 +9,7 @@ export class McpResponseTooLargeError extends Error {
 
 // Count the decoded bytes as they arrive. Content-Length may be absent or
 // describe the compressed transfer, not the amount the SDK will parse.
-export function limitMcpResponse(response: Response): Response {
+export function limitMcpResponse(response: Response, onFrameLimit?: () => void): Response {
   if (!response.body) return response
   const type = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase()
   const sse = type === 'text/event-stream'
@@ -34,7 +34,10 @@ export function limitMcpResponse(response: Response): Response {
           } else if (!pairedLF) {
             emptyLine = false
           }
-          if (++bytes > MAX_RESPONSE_BYTES) throw new McpResponseTooLargeError()
+          if (++bytes > MAX_RESPONSE_BYTES) {
+            onFrameLimit?.()
+            throw new McpResponseTooLargeError()
+          }
         }
       } else {
         bytes += chunk.byteLength

@@ -5,15 +5,26 @@ import { limitMcpResponse } from './responseLimit.js'
 
 const call = JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/call' })
 
-function largeEvents(parts: Uint8Array[]) {
+function largeEvents(parts: Uint8Array[], onFrameLimit?: () => void) {
   const body = new ReadableStream({
     start(controller) {
       for (const part of parts) controller.enqueue(part)
       controller.close()
     },
   })
-  return limitMcpResponse(new Response(body, { headers: { 'content-type': 'text/event-stream' } }))
+  return limitMcpResponse(
+    new Response(body, { headers: { 'content-type': 'text/event-stream' } }),
+    onFrameLimit,
+  )
 }
+
+test('close a standalone EventSource on its first oversized frame', async () => {
+  let closed = 0
+  const chunk = new Uint8Array(16 * 1024 * 1024 + 1)
+  const stream = largeEvents([chunk, chunk], () => { closed++ })
+  await assert.rejects(stream.text(), /16 MB/)
+  assert.equal(closed, 1)
+})
 
 test('MCP limits each SSE frame independently across split line endings', async () => {
   const size = 16 * 1024 * 1024
