@@ -1,0 +1,41 @@
+{
+  "id": "CC-326-f64ae1e802",
+  "related": "CC-337-2df1e6f3d1",
+  "evidence_id": "ev_0bcfe1e4828702819d11eb892e48da8b4c766df9085a882d669e6cca287b56b8",
+  "rea": "7.2.0 HAR",
+  "padding": [
+    1024,
+    30000,
+    32768,
+    48000
+  ],
+  "up": [
+    "complete",
+    "complete",
+    "refused",
+    "refused"
+  ],
+  "before": [
+    "complete",
+    "unexpected EOF",
+    "ENAMETOOLONG",
+    "ENAMETOOLONG"
+  ],
+  "patched": [
+    "complete",
+    "complete",
+    "refused",
+    "refused"
+  ],
+  "cliExit": [
+    0,
+    0,
+    0
+  ],
+  "cdp": {
+    "exit": 0,
+    "output": "START30000\nEND30000",
+    "refused": 48000
+  },
+  "latencyMeasured": false
+}
