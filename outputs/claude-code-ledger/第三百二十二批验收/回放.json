@@ -1,0 +1,707 @@
+{
+  "rea": {
+    "sizeNew322": {
+      "evidence_id": "ev_3f2bc433028bb1cec3d2cdddd9682b7c34dec35b9f40db01bd8290dc3b844c57",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (1568px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (1568px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "b",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "c",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "d",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "e",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "f",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "sizeOld322": {
+      "evidence_id": "ev_36a332746fee6ed9d6ce0d8d665a40e58e99c074e025725c9e7dd483f60bd200",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "b",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "c",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "d",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "e",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "f",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "sizeUp322": {
+      "evidence_id": "ev_2d56925b9fc1dba36c3db113a83527ae0dc6f2bd3422d19207b30ea809893fc2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "a",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (1568px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (1568px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "b",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "c",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "d",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "e",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests. Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": " dimension limit for many-image requests. Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "f",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "betas": "claude-code-20250219,context-1m-2025-08-07,interleaved-thinking-2025-05-14,context-management-2025-06-27,thinking-token-count-2026-05-13,effort-2025-11-24",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "million": true,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 1,
+              "signal": null,
+              "models": {},
+              "done": "An image in the conversation exceeds the dimension limit for many-image requests (2000px). Start a new session with fewer images.",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "n limit for many-image requests (2000px). Start a new session with fewer images.",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
