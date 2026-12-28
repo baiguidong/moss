@@ -268,6 +268,57 @@ test('replay acknowledges a client prompt even when pasted text contains command
 })
 
 describe('SDK final usage end-to-end', () => {
+  for (const ending of ['interrupt', 'fallback', 'missing-stop']) {
+    test(`closes partial SDK events once on ${ending}`, async () => {
+      const abortController = new AbortController()
+      let requests = 0
+      fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+        const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+        if (path.endsWith('/models')) return Response.json({ data: [{ id: 'gpt-6-sol' }] })
+        if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+        if (++requests > 1) return Response.json({
+          id: 'recovered', type: 'message', role: 'assistant', model: 'gpt-6-sol',
+          content: [{ type: 'text', text: 'fallback' }], stop_reason: 'end_turn',
+          usage: { input_tokens: 82, output_tokens: 12 },
+        })
+        const stream = toolResponseStream(1, true)
+        const events = (await stream.text()).split('\n\n').slice(0, ending === 'missing-stop' ? 5 : 3)
+        if (ending === 'fallback') events.push('event: error\ndata: {"type":"error","error":{"type":"api_error","message":"failure"}}')
+        const body = events.join('\n\n') + '\n\n'
+        // VCR buffers the stream, so interrupt on the next read, after the text.
+        if (ending === 'interrupt') return new Response(new ReadableStream({
+          start(controller) { controller.enqueue(new TextEncoder().encode(body)) },
+          pull(controller) { abortController.abort(); controller.close() },
+        }, { highWaterMark: 0 }), { headers: stream.headers })
+        return new Response(body, { headers: stream.headers })
+      })
+      await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+        const store = createStore(getDefaultAppState())
+        const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+          canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+          getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+          userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture system prompt',
+          thinkingConfig: { type: 'disabled' }, includePartialMessages: true, abortController })
+        const order = []
+        let result
+        for await (const message of engine.submitMessage('test stream')) {
+          if (message.type === 'stream_event') {
+            order.push(message.event.type)
+            if (message.event.type === 'content_block_stop') expect(message.event.index).toBe(0)
+          }
+          if (message.type === 'assistant') order.push(message.message.id)
+          if (message.type === 'result') result = message
+        }
+        expect(order).toEqual(['message_start', 'content_block_start', 'content_block_delta',
+          ...(ending === 'fallback' ? ['content_block_stop', 'message_stop', 'recovered']
+            : ['msg-1', 'content_block_stop', 'message_delta', 'message_stop'])])
+        expect(requests).toBe(ending === 'fallback' ? 2 : 1)
+        expect(result?.usage).toMatchObject(ending === 'interrupt' ? { input_tokens: 0, output_tokens: 0 }
+          : ending === 'fallback' ? { input_tokens: 94, output_tokens: 12 } : { input_tokens: 12, output_tokens: 5 })
+      })
+    })
+  }
+
   for (const status of [204, 404]) {
     test(`counts a multi-block non-streaming fallback once after HTTP ${status}`, async () => {
       let requests = 0

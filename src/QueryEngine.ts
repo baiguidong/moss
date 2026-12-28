@@ -1153,11 +1153,13 @@ export class QueryEngine {
               yield* emittedAssistants
               emittedAssistants.length = 0
             }
-            // Accumulate current message usage into total
-            this.totalUsage = accumulateUsage(
-              this.totalUsage,
-              currentMessageUsage,
-            )
+            // A user interrupt closes the SDK stream without a billed result.
+            if (!this.abortController.signal.aborted) {
+              this.totalUsage = accumulateUsage(
+                this.totalUsage,
+                currentMessageUsage,
+              )
+            }
           }
 
           if (includePartialMessages) {

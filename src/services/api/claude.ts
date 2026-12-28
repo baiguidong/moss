@@ -2020,6 +2020,28 @@ async function* queryModelAttempt(
     }
     resetStreamIdleTimer()
 
+    // Track only events exposed to the SDK. Closing a partial block must not
+    // finalize its contents as a tool call or affect stream recovery decisions.
+    let sdkMessageOpen = false
+    const sdkBlocks = new Set<number>()
+    function* closeSdkStream(): Generator<StreamEvent | AssistantMessage> {
+      if (!sdkMessageOpen) return
+      sdkMessageOpen = false
+      if (signal.aborted) {
+        const text = interruptedSdkText()
+        if (text) yield text
+      }
+      for (const index of sdkBlocks) {
+        yield { type: 'stream_event', event: { type: 'content_block_stop', index } }
+      }
+      if (signal.aborted && !stopReason) {
+        yield { type: 'stream_event', event: {
+          type: 'message_delta', delta: { stop_reason: null, stop_sequence: null }, usage,
+        } }
+      }
+      yield { type: 'stream_event', event: { type: 'message_stop' } }
+    }
+
     startSessionActivity('api_call')
     try {
       // stream in and accumulate state
@@ -2377,6 +2399,12 @@ async function* queryModelAttempt(
         }
 
         if (!isUnexpectedThinkingPart) {
+          if (options.querySource === 'sdk') {
+            if (part.type === 'message_start') sdkMessageOpen = true
+            if (part.type === 'content_block_start') sdkBlocks.add(part.index)
+            if (part.type === 'content_block_stop') sdkBlocks.delete(part.index)
+            if (part.type === 'message_stop') sdkMessageOpen = false
+          }
           yield {
             type: 'stream_event',
             event: part,
@@ -2386,11 +2414,8 @@ async function* queryModelAttempt(
       }
       // Clear the idle timeout watchdog now that the stream loop has exited
       clearStreamIdleTimers()
-      if (signal.aborted && options.querySource === 'sdk') {
-        const text = interruptedSdkText()
-        if (text) yield text
-        return
-      }
+      yield* closeSdkStream()
+      if (signal.aborted && options.querySource === 'sdk') return
 
       // If the stream was aborted by our idle timeout watchdog, fall back to
       // non-streaming retry rather than treating it as a completed stream.
@@ -2502,11 +2527,8 @@ async function* queryModelAttempt(
     } catch (streamingError) {
       // Clear the idle timeout watchdog on error path too
       clearStreamIdleTimers()
-      if (signal.aborted && options.querySource === 'sdk') {
-        const text = interruptedSdkText()
-        if (text) yield text
-        return
-      }
+      yield* closeSdkStream()
+      if (signal.aborted && options.querySource === 'sdk') return
 
       // Instrumentation: if the watchdog had already fired and the for-await
       // threw (rather than exiting cleanly), record that the loop DID exit and
