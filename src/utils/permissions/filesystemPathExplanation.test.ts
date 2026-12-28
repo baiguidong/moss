@@ -1,19 +1,22 @@
 import { expect, test } from 'bun:test'
-import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach } from 'bun:test'
 import { getEmptyToolPermissionContext } from '../../Tool.js'
 import { FileWriteTool } from '../../tools/FileWriteTool/FileWriteTool.js'
+import { FileReadTool } from '../../tools/FileReadTool/FileReadTool.js'
 import { hasPermissionsToUseTool } from './permissions.js'
 import {
   getPathsForPermissionCheck,
 } from '../fsOperations.js'
 import {
   allWorkingDirectories,
+  checkReadPermissionForTool,
   isMossSettingsPath,
   pathForPermissionMessage,
   permissionPathDetails,
+  toPosixPath,
 } from './filesystem.js'
 
 const originalConfigDir = process.env.MOSS_CONFIG_DIR
@@ -88,6 +91,33 @@ test('symlinked writes outside the workspace remain prompts under auto-edit and 
     undefined as never,
     'cc280-test',
   )).toMatchObject({ behavior: 'ask', decisionReason: { type: 'safetyCheck' } })
+})
+
+test('a path read grant cannot authorize an outside link target on its own', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-read-grant-')))
+  const outside = await realpath(await mkdtemp(join(tmpdir(), 'moss-read-outside-')))
+  const link = join(root, 'linked')
+  await symlink(outside, link, process.platform === 'win32' ? 'junction' : 'dir')
+  await writeFile(join(outside, 'sample.txt'), 'fixture')
+  const rule = (dir: string) => 'Read(/' + toPosixPath(dir) + '/**)'
+  const check = (allow: string[], deny: string[] = []) =>
+    checkReadPermissionForTool(FileReadTool, { file_path: join(link, 'sample.txt') }, {
+      ...getEmptyToolPermissionContext(),
+      workingDirectoriesOverride: [root],
+      alwaysAllowRules: { userSettings: allow },
+      alwaysDenyRules: { userSettings: deny },
+    })
+  const macro = Object.getOwnPropertyDescriptor(globalThis, 'MACRO')
+  try {
+    if (!macro) Reflect.set(globalThis, 'MACRO', { VERSION: 'test' })
+    expect(check([rule(root)]).behavior).toBe('ask')
+    expect(check([rule(root), rule(outside)]).behavior).toBe('allow')
+    expect(check([rule(root), rule(outside)], [rule(outside)]).behavior).toBe('deny')
+  } finally {
+    if (!macro) Reflect.deleteProperty(globalThis, 'MACRO')
+    await rm(root, { recursive: true, force: true })
+    await rm(outside, { recursive: true, force: true })
+  }
 })
 
 test('isolated workers can replace inherited working directories with a hard scope', () => {

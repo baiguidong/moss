@@ -1374,7 +1374,14 @@ export function checkReadPermissionForTool(
     'read',
     'allow',
   )
-  if (allowRule) {
+  // A grant for the requested path does not authorize an unrelated link target.
+  if (
+    allowRule &&
+    pathsToCheck.slice(1).every(target =>
+      pathInAllowedWorkingPath(target, toolPermissionContext, [target]) ||
+      matchingRuleForInput(target, toolPermissionContext, 'read', 'allow') !== null,
+    )
+  ) {
     return {
       behavior: 'allow',
       updatedInput: input,
