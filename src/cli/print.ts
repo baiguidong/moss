@@ -2647,6 +2647,8 @@ function runHeadlessStreaming(
   // the last generation of the queue has complete.
   void (async () => {
     let initialized = false
+    // Serialize token counts without blocking messages or interrupts.
+    let contextChecks = Promise.resolve()
     logForDiagnosticsNoPII('info', 'cli_message_loop_started')
     for await (const message of structuredIO.structuredInput) {
       // Non-user events are handled inline (no queue). started→completed in
@@ -2814,9 +2816,9 @@ function runHeadlessStreaming(
         } else if (message.request.subtype === 'get_context_usage') {
           try {
             const appState = getAppState()
-            const data = await collectContextData({
-              messages: mutableMessages,
-              getAppState,
+            const snapshot = {
+              messages: mutableMessages.slice(),
+              getAppState: () => appState,
               options: {
                 mainLoopModel: getMainLoopModel(),
                 tools: buildAllTools(appState),
@@ -2824,8 +2826,11 @@ function runHeadlessStreaming(
                 customSystemPrompt: options.systemPrompt,
                 appendSystemPrompt: options.appendSystemPrompt,
               },
-            })
-            sendControlResponseSuccess(message, { ...data })
+            }
+            contextChecks = contextChecks
+              .then(() => collectContextData(snapshot))
+              .then(data => sendControlResponseSuccess(message, { ...data }))
+              .catch(error => sendControlResponseError(message, errorMessage(error)))
           } catch (error) {
             sendControlResponseError(message, errorMessage(error))
           }
@@ -3642,6 +3647,7 @@ function runHeadlessStreaming(
       }
       void run()
     }
+    await contextChecks
     inputClosed = true
     cronScheduler?.stop()
     if (!running) {
