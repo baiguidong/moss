@@ -279,7 +279,7 @@ async function logEntryToHistoryEntry(entry: LogEntry): Promise<HistoryEntry> {
 }
 
 let pendingEntries: LogEntry[] = []
-let isWriting = false
+let writingEntries: Set<LogEntry> | undefined
 let currentFlushPromise: Promise<void> | null = null
 let cleanupRegistered = false
 let lastAddedEntry: LogEntry | null = null
@@ -313,42 +313,38 @@ async function immediateFlushHistory(): Promise<void> {
       },
     })
 
+    // Keep the batch pending until append succeeds. More prompts can arrive
+    // while the file is being written, or an interrupted prompt can be undone.
+    const batch = new Set(pendingEntries)
+    writingEntries = batch
     const jsonLines = pendingEntries.map(entry => jsonStringify(entry) + '\n')
-    pendingEntries = []
-
     await appendFile(historyPath, jsonLines.join(''), { mode: 0o600 })
+    pendingEntries = pendingEntries.filter(entry => !batch.has(entry))
   } catch (error) {
     logForDebugging(`Failed to write prompt history: ${error}`)
   } finally {
+    writingEntries = undefined
     if (release) {
       await release()
     }
   }
 }
 
-async function flushPromptHistory(retries: number): Promise<void> {
-  if (isWriting || pendingEntries.length === 0) {
-    return
-  }
-
-  // Stop trying to flush history until the next user prompt
-  if (retries > 5) {
-    return
-  }
-
-  isWriting = true
-
+async function flushPromptHistory(): Promise<void> {
   try {
-    await immediateFlushHistory()
-  } finally {
-    isWriting = false
-
-    if (pendingEntries.length > 0) {
-      // Avoid trying again in a hot loop
+    let failures = 0
+    while (pendingEntries.length) {
+      const first = pendingEntries[0]
+      await immediateFlushHistory()
+      if (pendingEntries[0] !== first) {
+        failures = 0
+        continue
+      }
+      if (++failures > 5) break
       await sleep(500)
-
-      void flushPromptHistory(retries + 1)
     }
+  } finally {
+    currentFlushPromise = null
   }
 }
 
@@ -404,8 +400,7 @@ async function addToPromptHistory(
 
   pendingEntries.push(logEntry)
   lastAddedEntry = logEntry
-  currentFlushPromise = flushPromptHistory(0)
-  void currentFlushPromise
+  currentFlushPromise ??= flushPromptHistory()
 }
 
 export function addToHistory(command: HistoryEntry | string): void {
@@ -457,7 +452,8 @@ export function removeLastFromHistory(): void {
   const idx = pendingEntries.lastIndexOf(entry)
   if (idx !== -1) {
     pendingEntries.splice(idx, 1)
-  } else {
+  }
+  if (idx === -1 || writingEntries?.has(entry)) {
     skippedTimestamps.add(entry.timestamp)
   }
 }
