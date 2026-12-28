@@ -170,9 +170,9 @@
 |---|---|---|---|---|---|---|
 | <a id="b9207"></a>CC-339-86bc7ce0b1 B9207 | 样本一致 | Win | 2.1.339 · 410 | `` Windows: Fixed `.claude.json` being replaced with default settings when it was online-only in a cloud drive and could not be read `` | 数据丢失 | Codex（Windows） EBUSY 期间保留原文，无锁时正常更新。未验真实云盘占位文件。[验收](Windows验收/CC-339-86bc7ce0b1/验收记录.md) |
 | CC-309-7565b4ab13 B5914 | 待核对 | 共享 | 2.1.309 · 3997 | `` Fixed profile store write protection not applying when the config directory is reached through a symlink `` | 权限与隐私 |  |
-| CC-239-80985d0a73 B2769 | 待核对 | 共享 | 2.1.239 · 7723 | `` Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target `` | 权限与隐私 |  |
+| CC-239-80985d0a73 B2769 | 已迁移 | 共享 | 2.1.239 · 7723 | `` Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target `` | 权限与隐私 | Codex（Windows） ace2c335 按规则链接名及目标排除，CLI、CDP 均未发送被排除正文。[验收](Windows验收/CC-239-80985d0a73/验收记录.md) |
 | CC-207-deb7516509 B1992 | 待核对 | 共享 | 2.1.207 · 8567 | `` Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher `` | 权限与隐私 |  |
-| CC-198-d4c1a954c3 B1828 | 待核对 | 共享 | 2.1.198 · 8783 | `` Fixed `.claude/rules/` conditional rules not loading when the target file is reached via a symlinked path `` | 权限与隐私 |  |
+| CC-198-d4c1a954c3 B1828 | 样本一致 | 共享 | 2.1.198 · 8783 | `` Fixed `.claude/rules/` conditional rules not loading when the target file is reached via a symlinked path `` | 权限与隐私 | Codex（Windows） Windows 目录链接和真实路径各自加载对应条件规则，CLI 与桌面别名路径已核对。[验收](Windows验收/CC-198-d4c1a954c3/验收记录.md) |
 | CC-139-1b9249639c B932 | 待核对 | 共享 | 2.1.139 · 9809 | `` Fixed settings hot-reload not detecting edits to symlinked `~/.claude/settings.json` `` | 权限与隐私 |  |
 | CC-311-c4d22b6c02 B5990 | 待核对 | 共享 | 2.1.311 · 3865 | `` Fixed long freezes at startup and after reading or editing files when a CLAUDE.md file holds a very long list item `` | 主流程阻塞 |  |
 | CC-280-a773a1c982 B4026 | 待核对 | 共享 | 2.1.280 · 6203 | `` Fixed `/config` crashing and some on/off preferences being misread when a preference that has moved to `settings.json` still holds a value like `null` or `"false"` in `~/.claude.json` `` | 主流程阻塞 |  |
@@ -544,7 +544,7 @@
 | CC-330-5b16739841 B7890 | 待核对 | Win | 2.1.330 · 1797 | `` Windows: Fixed Bash commands running slower for the rest of a session after Git Bash took 10 to 60 seconds to start, on machines with no custom start-up files `` | 功能与兼容 |  |
 | CC-329-5337b24435 B7769 | 待核对 | 共享 | 2.1.329 · 1951 | `` Fixed background shell commands using memory for the earlier conversation until they exit `` | 功能与兼容 |  |
 | CC-327-c0f679ea78 B7519 | 待核对 | 共享 | 2.1.327 · 2297 | `` Fixed Tab in shell mode filling in a file name after `&&`, `;` or `\|`, where a command goes `` | 功能与兼容 |  |
-| CC-327-5a948ebf1a B7497 | 待核对 | Win | 2.1.327 · 2275 | `` Fixed `claudeMdExcludes` patterns on Windows not matching a path whose drive letter is written in the other case `` | 功能与兼容 |  |
+| CC-327-5a948ebf1a B7497 | 已迁移 | Win | 2.1.327 · 2275 | `` Fixed `claudeMdExcludes` patterns on Windows not matching a path whose drive letter is written in the other case `` | 功能与兼容 | Codex（Windows） c4290074 统一 Windows 盘符，保留目录名大小写，CLI 与桌面重试通过。[验收](Windows验收/CC-327-5a948ebf1a/验收记录.md) |
 | CC-327-5ee64a077a B7477 | 待核对 | 共享 | 2.1.327 · 2255 | `` Fixed the Bash tool's diff of changed files not naming files that are binary, too large or too many to show `` | 功能与兼容 |  |
 | CC-327-ad8242bb1e B7448 | 待核对 | Win | 2.1.327 · 2222 | `` Fixed auto mode ignoring some wildcard PowerShell allow rules that name a script with `.\`, such as `PowerShell(.\scripts\build.ps1 *)` `` | 功能与兼容 |  |
 | CC-326-d245b62b46 B7258 | 待核对 | 共享 | 2.1.326 · 2575 | `` Fixed `!` shell commands showing no output for their first three seconds `` | 功能与兼容 |  |

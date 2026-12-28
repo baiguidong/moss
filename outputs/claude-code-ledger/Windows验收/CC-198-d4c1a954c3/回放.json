@@ -1,0 +1,172 @@
+{
+  "id": "CC-198-d4c1a954c3",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "order": [
+    "official 2.1.346",
+    "4c9b9206",
+    "c4290074",
+    "ace2c335"
+  ],
+  "scenarios": [
+    {
+      "name": "md370base",
+      "evidence_id": "ev_28751b07739bcb189eefe8c214869b50de293386ac4705a8ba47ef40c6a45560",
+      "cliExit": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "official": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "TARGET",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "SAME",
+        "WILDCARD"
+      ],
+      "before": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "TARGET",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "SAME",
+        "WILDCARD"
+      ],
+      "afterDriveFix": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "TARGET",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "SAME",
+        "WILDCARD"
+      ],
+      "afterLinkFix": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "TARGET",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "SAME",
+        "WILDCARD"
+      ],
+      "readMarker": "BODY370",
+      "conditional": "COND370_alias"
+    },
+    {
+      "name": "md370exclude",
+      "evidence_id": "ev_55f457d13a9fdb3cefb6a069c56abf38ddfaf5ddfeb7bb456979460e12b10a29",
+      "cliExit": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "official": [
+        "FREE",
+        "FOLDER",
+        "KEEP"
+      ],
+      "before": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "WILDCARD"
+      ],
+      "afterDriveFix": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "FOLDER",
+        "KEEP"
+      ],
+      "afterLinkFix": [
+        "FREE",
+        "FOLDER",
+        "KEEP"
+      ],
+      "readMarker": "BODY370",
+      "conditional": "COND370_alias"
+    },
+    {
+      "name": "md370direct",
+      "evidence_id": "ev_59209181dec0d69d00c3fe1291ebb25578f13e66cb7d3aace5141729b0cb68a5",
+      "cliExit": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "official": [
+        "FREE",
+        "FOLDER",
+        "KEEP"
+      ],
+      "before": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "BACKSLASH",
+        "DRIVE",
+        "FOLDER",
+        "KEEP",
+        "WILDCARD"
+      ],
+      "afterDriveFix": [
+        "FREE",
+        "GLOB",
+        "LINK",
+        "FOLDER",
+        "KEEP"
+      ],
+      "afterLinkFix": [
+        "FREE",
+        "FOLDER",
+        "KEEP"
+      ],
+      "readMarker": "BODY370",
+      "conditional": "COND370_real"
+    }
+  ],
+  "cdp": {
+    "drive": {
+      "first": "renderer crashed",
+      "retryExit": 0,
+      "kept": [
+        "CASE",
+        "KEEP"
+      ]
+    },
+    "links": {
+      "exit": 0,
+      "kept": [
+        "CASE",
+        "FREE",
+        "KEEP"
+      ]
+    },
+    "read": [
+      "BODY370",
+      "COND370_alias"
+    ]
+  }
+}
