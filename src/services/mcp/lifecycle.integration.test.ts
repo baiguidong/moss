@@ -1,4 +1,6 @@
 import { test, expect, afterAll } from 'bun:test'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { createServer, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
 import { mkdtemp, rm, readFile, writeFile, realpath } from 'node:fs/promises'
@@ -339,6 +341,36 @@ test('real global-scope services isolate state, defer cached startup, and releas
     expect(getMcpRuntimeStats().entries).toBe(0); expect(getMcpRuntimeStats().lifetimes).toBe(0)
   } finally { await Promise.all([a.dispose(), b.dispose()]); await rm(root, { recursive: true, force: true }) }
 }, 20_000)
+
+test('global shutdown reaps a local MCP server during initialization', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-handshake-'))
+  const log = path.join(root, 'pids')
+  // Run global cleanup in isolation from other suites and their live sessions.
+  const script = `
+    globalThis.MACRO = { VERSION: '0.0.0-test' }
+    const { connectToServer } = await import('./client.ts')
+    const { runCleanupFunctions } = await import('../../utils/cleanupRegistry.ts')
+    const pending = connectToServer('fixture', {
+      type: 'stdio', command: 'node', args: [process.env.FIXTURE],
+      env: { MCP_TEST_PID_LOG: process.env.PID_LOG, MCP_TEST_HANDSHAKE_DELAY: '5000' },
+      scope: 'dynamic',
+    })
+    while (!(await Bun.file(process.env.PID_LOG).exists())) await Bun.sleep(20)
+    await runCleanupFunctions()
+    process.exit((await pending).type === 'failed' ? 0 : 1)
+  `
+  try {
+    await promisify(execFile)(process.execPath, ['-e', script], {
+      cwd: path.dirname(fixture) + '/..', timeout: 7500,
+      env: { ...process.env, MOSS_CONFIG_DIR: root, FIXTURE: fixture, PID_LOG: log },
+    })
+    const pid = Number((await readFile(log, 'utf8')).trim())
+    expect(pid).toBeGreaterThan(1)
+    expect(alive(pid)).toBe(false)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}, 10_000)
 
 test('cancel during real MCP handshake closes the process and never reconnects during cleanup', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-start-cancel-')), log = path.join(root, 'pids'), a = session(root)

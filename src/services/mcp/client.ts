@@ -677,6 +677,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
     let directoryLaunch: Awaited<ReturnType<typeof prepareMcpDirectoryLaunch>> = null
     let localEnvironment: NodeJS.ProcessEnv | undefined
     let retained = false, transportClose: Promise<void> | undefined
+    let unregisterHandshakeCleanup: (() => void) | undefined
     // OAuth discovery can replace the initial 401 with a metadata error.
     // Only the configured endpoint can set or clear this challenge.
     let authChallenge = false
@@ -1060,6 +1061,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       }
 
       controls.signal.throwIfAborted()
+      // The long-lived cleanup is only installed after initialization.
+      // Shutdown must also reap a local server stuck in the handshake.
+      if (transport instanceof StdioClientTransport) {
+        unregisterHandshakeCleanup = registerCleanup(closeTransport)
+      }
       const connectPromise = client.connect(transport)
       let abortConnect: (() => void) | undefined
       const aborted = new Promise<never>((_, reject) => {
@@ -1503,6 +1509,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         error: detail,
       }
     } finally {
+      unregisterHandshakeCleanup?.()
       if (!retained) {
         controls.signal.removeEventListener('abort', abortTransport)
         await closeTransport()
