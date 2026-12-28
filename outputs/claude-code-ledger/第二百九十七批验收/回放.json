@@ -1,0 +1,469 @@
+{
+  "rea": {
+    "crashFinal297": {
+      "evidence_id": "ev_1e98d519b8a2d85fd2ebf79c6b9dd2e443312c97bdd3b8dcf8863fa5b77441f3",
+      "exit": 0,
+      "results": [
+        {
+          "key": "prejs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "prepy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "stopjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "stoppy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "ValueError:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "userjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        }
+      ]
+    },
+    "crashNew297": {
+      "evidence_id": "ev_7805bbbdf978b7145c27c0633a244804a6604a910a795b9dc961728917459227",
+      "exit": 0,
+      "results": [
+        {
+          "key": "prejs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "prepy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "stopjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "stoppy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "ValueError:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "userjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        }
+      ]
+    },
+    "crashOld297": {
+      "evidence_id": "ev_6fb02d78f6ad2b50b714c5fc11dcd7ef33e8b8df5d03f1844051dc446cff1155",
+      "exit": 0,
+      "results": [
+        {
+          "key": "prejs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": null,
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": null,
+            "trace": false,
+            "generic": true
+          }
+        },
+        {
+          "key": "prepy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": null,
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": null,
+            "trace": false,
+            "generic": true
+          }
+        },
+        {
+          "key": "stopjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "stoppy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": true
+          },
+          "expanded": {
+            "exception": "ValueError:BOOM297",
+            "trace": true,
+            "generic": true
+          }
+        },
+        {
+          "key": "userjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": null,
+            "trace": false,
+            "generic": true
+          },
+          "expanded": {
+            "exception": null,
+            "trace": false,
+            "generic": false
+          }
+        }
+      ]
+    },
+    "crashUp297": {
+      "evidence_id": "ev_f3a59cde683a16474f5a2e5e65f98faa275615707be62c439e9efa2c9bd67ea8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "prejs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": false
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        },
+        {
+          "key": "prepy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": false,
+            "generic": false
+          },
+          "expanded": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        },
+        {
+          "key": "stopjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": false
+          },
+          "expanded": {
+            "exception": "Error:BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        },
+        {
+          "key": "stoppy",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": false
+          },
+          "expanded": {
+            "exception": "ValueError: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        },
+        {
+          "key": "userjs",
+          "cli": [
+            {
+              "phase": 0,
+              "code": 129,
+              "signal": 0,
+              "answered": true,
+              "errors": 0
+            }
+          ],
+          "brief": {
+            "exception": "Error: BOOM297",
+            "trace": false,
+            "generic": false
+          },
+          "expanded": {
+            "exception": "Error: BOOM297",
+            "trace": true,
+            "generic": false
+          }
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}

@@ -1,0 +1,1897 @@
+{
+  "rea": {
+    "bgUsageOld296": {
+      "evidence_id": "ev_010d045bfecd3279759aa0cbe1d0de883b47674bd5b9bc4666cf188f9f311a44",
+      "exit": 0,
+      "results": [
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a15eb904ca4f37b74 (internal ID - do not mention to user. Use SendMessage with to: 'a15eb904ca4f37b74' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a15eb904ca4f37b74 (internal ID - do not mention to user. Use SendMessage with to: 'a15eb904ca4f37b74' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "usage",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a929329c1db46cae4 (internal ID - do not mention to user. Use SendMessage with to: 'a929329c1db46cae4' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a929329c1db46cae4 (internal ID - do not mention to user. Use SendMessage with to: 'a929329c1db46cae4' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "model",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a36647e2ab4ad1359 (internal ID - do not mention to user. Use SendMessage with to: 'a36647e2ab4ad1359' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: a36647e2ab4ad1359 (internal ID - do not mention to user. Use SendMessage with to: 'a36647e2ab4ad1359' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac982727986860aa2 (internal ID - do not mention to user. Use SendMessage with to: 'ac982727986860aa2' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully.\\nagentId: ac982727986860aa2 (internal ID - do not mention to user. Use SendMessage with to: 'ac982727986860aa2' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using. Work on non-overlapping tasks, or briefly tell the user what you"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "bgUsageUp296": {
+      "evidence_id": "ev_0345031d51c78014876f7495ff2af57fb6d1058c266df90ffa127ee40faa4868",
+      "exit": 0,
+      "results": [
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a5bd48df8bf8799c0 (internal ID - do not mention to user. Use SendMessage with to: 'a5bd48df8bf8799c0', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a5bd48df8bf8799c0 (internal ID - do not mention to user. Use SendMessage with to: 'a5bd48df8bf8799c0', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "usage",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aa8a14bb7a625cde7 (internal ID - do not mention to user. Use SendMessage with to: 'aa8a14bb7a625cde7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aa8a14bb7a625cde7 (internal ID - do not mention to user. Use SendMessage with to: 'aa8a14bb7a625cde7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "model",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: adb20fb8547092861 (internal ID - do not mention to user. Use SendMessage with to: 'adb20fb8547092861', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: adb20fb8547092861 (internal ID - do not mention to user. Use SendMessage with to: 'adb20fb8547092861', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a869bec86c32a064c (internal ID - do not mention to user. Use SendMessage with to: 'a869bec86c32a064c', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a869bec86c32a064c (internal ID - do not mention to user. Use SendMessage with to: 'a869bec86c32a064c', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "exitOld296": {
+      "evidence_id": "ev_58a18dd7240c1462eaf7764c4c0237dd4f84907b34b398c73a238b6903336d5d",
+      "exit": 0,
+      "results": [
+        {
+          "key": "fail",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "notes": null
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: bg1gqgof4. Output is being written to: <tmp>\""
+              ],
+              "notes": null,
+              "notices": null,
+              "disk": "DETAILS296\n"
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: bg1gqgof4. Output is being written to: <tmp>\""
+              ],
+              "notes": [
+                "<task-notification>\\n<task-id>bg1gqgof4</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><tmp></output-file>\\n<status>failed</status>\\n<summary>Background command \\\"echo DETAILS296 &amp;&amp; false\\\" failed with exit code 1</summary>\\n</task-notification>"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "ms": 1241,
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "hang",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "notes": null
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: b0x4i2y7a. Output is being written to: <tmp>\""
+              ],
+              "notes": null,
+              "notices": null,
+              "disk": ""
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: b0x4i2y7a. Output is being written to: <tmp>\""
+              ],
+              "notes": [
+                "<task-notification>\\n<task-id>b0x4i2y7a</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><tmp></output-file>\\n<status>completed</status>\\n<summary>Background command \\\"sleep 13\\\" completed (exit code 0)</summary>\\n</task-notification>"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "ms": 13775,
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "exitUp296": {
+      "evidence_id": "ev_f8f7c02dd332e184e76a1c24a936cabec9b4d33447819b58ab3a27c673958053",
+      "exit": 0,
+      "results": [
+        {
+          "key": "fail",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "notes": null
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: bpmqntbnv. Output is being written to: <tmp> You will be notified when it completes. To check interim output, use Read on that file path.\""
+              ],
+              "notes": null,
+              "notices": null,
+              "disk": "DETAILS296\n\n[exited with code 1]\n"
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: bpmqntbnv. Output is being written to: <tmp> You will be notified when it completes. To check interim output, use Read on that file path.\""
+              ],
+              "notes": [
+                "<task-notification>\\n<task-id>bpmqntbnv</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><tmp></output-file>\\n<status>failed</status>\\n<summary>Background command \\\"echo DETAILS296 &amp;&amp; false\\\" failed with exit code 1</summary>\\n</task-notification>"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "ms": 2190,
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "hang",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "notes": null
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: br2kv903m. Output is being written to: <tmp> You will be notified when it completes. To check interim output, use Read on that file path.\""
+              ],
+              "notes": null,
+              "notices": null,
+              "disk": ""
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "\"Command running in background with ID: br2kv903m. Output is being written to: <tmp> You will be notified when it completes. To check interim output, use Read on that file path.\""
+              ],
+              "notes": [
+                "<task-notification>\\n<task-id>br2kv903m</task-id>\\n<tool-use-id>toolu219_1</tool-use-id>\\n<output-file><tmp></output-file>\\n<status>completed</status>\\n<summary>Background command \\\"sleep 13\\\" completed (exit code 0)</summary>\\n</task-notification>"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "ms": 13170,
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "usageOld296": {
+      "evidence_id": "ev_f4e4ba9fc87e009920a11069c0cff5f77d63e8b592ae731ee9e5f6ef6d444d32",
+      "exit": 0,
+      "results": [
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a3a838db4e763a52a (use SendMessage with to: 'a3a838db4e763a52a' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "usage",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: ad1fa65d919e6e186 (use SendMessage with to: 'ad1fa65d919e6e186' to continue this agent)\\n<usage>total_tokens: 0\\ntool_uses: 0\\nduration_ms: 15</usage>\"}]"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "model",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a7d893aa91321e490 (use SendMessage with to: 'a7d893aa91321e490' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 411,
+              "history": [
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: adbee9a0248aabed7 (use SendMessage with to: 'adbee9a0248aabed7' to continue this agent)\\n<usage>total_tokens: 0\\ntool_uses: 0\\nduration_ms: 14</usage>\"}]"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "status": "completed",
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    },
+    "usageUp296": {
+      "evidence_id": "ev_cb164db221005425dc0be244ded9da46dc462f03f85dce4cba18e73b5e44c0ec",
+      "exit": 0,
+      "results": [
+        {
+          "key": "full",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a035e6e1e6db982cb (internal ID - do not mention to user. Use SendMessage with to: 'a035e6e1e6db982cb', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a035e6e1e6db982cb (internal ID - do not mention to user. Use SendMessage with to: 'a035e6e1e6db982cb', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "usage",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: af1c56d40edaa2f18 (internal ID - do not mention to user. Use SendMessage with to: 'af1c56d40edaa2f18', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: af1c56d40edaa2f18 (internal ID - do not mention to user. Use SendMessage with to: 'af1c56d40edaa2f18', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "model",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: adcbe51f10fb1d77e (internal ID - do not mention to user. Use SendMessage with to: 'adcbe51f10fb1d77e', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: adcbe51f10fb1d77e (internal ID - do not mention to user. Use SendMessage with to: 'adcbe51f10fb1d77e', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        },
+        {
+          "key": "both",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": []
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 2,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": null,
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: af194bdff213cdd4b (internal ID - do not mention to user. Use SendMessage with to: 'af194bdff213cdd4b', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "worker",
+              "length": 8070,
+              "history": [
+                "text",
+                "text",
+                "text"
+              ],
+              "markers": [
+                "TASK219"
+              ],
+              "unchangedPrefix": null,
+              "first": true,
+              "bot": [
+                "BEG290FIRST292END290"
+              ]
+            },
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 3,
+              "role": "parent",
+              "receipts": [
+                {
+                  "id": "toolu219_1",
+                  "error": false,
+                  "queued": false,
+                  "resumed": false
+                }
+              ],
+              "expanded": [
+                "completed",
+                "FINISH219"
+              ],
+              "content": [
+                "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: af194bdff213cdd4b (internal ID - do not mention to user. Use SendMessage with to: 'af194bdff213cdd4b', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it comple"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": [
+                {
+                  "type": "check289"
+                }
+              ]
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 2
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
