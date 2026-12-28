@@ -1,0 +1,150 @@
+{
+  "modeUp": [
+    {
+      "key": "idinherit",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "iddefault",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "idaccept",
+      "modes": [
+        "plan",
+        "acceptEdits"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "continherit",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "contdefault",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "contaccept",
+      "modes": [
+        "plan",
+        "acceptEdits"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    }
+  ],
+  "modeOld": [
+    {
+      "key": "idinherit",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "iddefault",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "idaccept",
+      "modes": [
+        "plan",
+        "acceptEdits"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "continherit",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "contdefault",
+      "modes": [
+        "plan",
+        "default"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "contaccept",
+      "modes": [
+        "plan",
+        "acceptEdits"
+      ],
+      "hadOldReply": true,
+      "exit": [
+        0,
+        0
+      ]
+    }
+  ]
+}

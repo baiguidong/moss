@@ -957,7 +957,7 @@
 | CC-136-0f07062d4a B891 | 待核对 | 共享 | 2.1.136 · 9883 | `` Fixed `/clear <name>` not labeling the cleared session for `/resume` `` | 功能与兼容 |  |
 | CC-133-bd9427703d B848 | 待核对 | 共享 | 2.1.133 · 9912 | `` Fixed pressing Esc during conversation compaction showing a spurious "Error compacting conversation" notification `` | 功能与兼容 |  |
 | CC-133-2a1a052330 B847 | 待核对 | 共享 | 2.1.133 · 9911 | `` Fixed an unhandled rejection (`ECOMPROMISED`) when a history or session-log file lock is compromised by clock skew or slow disk `` | 功能与兼容 |  |
-| CC-132-8995b04df3 B817 | 待核对 | 共享 | 2.1.132 · 9929 | `` Fixed `--permission-mode` flag being ignored when resuming a plan-mode session with `-p --continue`/`--resume`, and plan mode not being re-applied after `ExitPlanMode` within the same session `` | 功能与兼容 |  |
+| CC-132-8995b04df3 B817 | 待核对 | 共享 | 2.1.132 · 9929 | `` Fixed `--permission-mode` flag being ignored when resuming a plan-mode session with `-p --continue`/`--resume`, and plan mode not being re-applied after `ExitPlanMode` within the same session `` | 功能与兼容 | macOS · 两种非交互恢复均尊重命令行模式，同会话退出后待核 · [验收](macOS验收/CC-132-8995b04df3/验收记录.md) |
 | CC-132-225e852308 B815 | 待核对 | 共享 | 2.1.132 · 9927 | `` Fixed an uncaught exception when the terminal is closed or SSH disconnects mid-session under the native build `` | 功能与兼容 |  |
 | CC-129-1a352a148c B802 | 待核对 | 共享 | 2.1.129 · 9979 | `` Fixed OAuth refresh race after wake-from-sleep that could log out all running sessions `` | 功能与兼容 |  |
 | CC-129-2aa7b59531 B796 | 待核对 | 共享 | 2.1.129 · 9973 | `` Fixed external-editor handoff (Ctrl+G) blanking the conversation history above the prompt `` | 功能与兼容 |  |
