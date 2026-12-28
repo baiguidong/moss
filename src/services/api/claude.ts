@@ -1526,8 +1526,10 @@ async function* queryModelAttempt(
         return text ? [{ role: message.type, content: text }] : []
       })
     : undefined
+  // Shared by streamed attempts and their non-streaming fallback only.
+  const context1m = { rejected: false }
   const paramsFromContext = (retryContext: RetryContext) => {
-    const betasParams = [...betas]
+    let betasParams = [...betas]
 
     // Append 1M beta dynamically for the Sonnet 1M experiment.
     if (
@@ -1543,6 +1545,18 @@ async function* queryModelAttempt(
         ? getBedrockExtraBodyParamsBetas(retryContext.model)
         : []
     const extraBodyParams = getExtraBodyParams(bedrockBetas)
+    const bodyBetas = extraBodyParams.anthropic_beta
+    if (context1m.rejected) {
+      betasParams = betasParams.filter(b => b !== CONTEXT_1M_BETA_HEADER)
+      if (Array.isArray(bodyBetas)) {
+        extraBodyParams.anthropic_beta = bodyBetas.filter(b => b !== CONTEXT_1M_BETA_HEADER)
+      }
+    } else if (
+      (useBetas && betasParams.includes(CONTEXT_1M_BETA_HEADER)) ||
+      (!conversationMessages && Array.isArray(bodyBetas) && bodyBetas.includes(CONTEXT_1M_BETA_HEADER))
+    ) {
+      retryContext.context1m = context1m
+    }
 
     const outputConfig: BetaOutputConfig = {
       ...((extraBodyParams.output_config as BetaOutputConfig) ?? {}),

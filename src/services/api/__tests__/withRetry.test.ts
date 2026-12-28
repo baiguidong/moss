@@ -16,6 +16,32 @@ function rejection(message = 'thinking is not supported for this model'): APIErr
 }
 
 describe('withRetry', () => {
+  it('drops only an explicitly rejected 1M beta once per request', async () => {
+    for (const [status, message, sent, expected] of [
+      [400, 'Unsupported beta: context-1m-2025-08-07', true, [false, true]],
+      [400, 'The context-1m-2025-08-07 beta is not available for this model', true, [false, true]],
+      [400, 'Unsupported beta: context-1m-2025-08-07', false, [false]],
+      [403, 'Unsupported beta: context-1m-2025-08-07', true, [false]],
+      [400, 'Unsupported beta: other-beta', true, [false]],
+      [400, 'Prompt is too long for context-1m-2025-08-07', true, [false]],
+    ] as const) {
+      const error = APIError.generate(status, { error: { message } }, undefined, new Headers())
+      const context1m = { rejected: false }
+      const attempts: boolean[] = []
+      const result = returnValue(withRetry(
+        async () => ({}) as Anthropic,
+        async (_client, _attempt, context) => {
+          if (sent && !context1m.rejected) context.context1m = context1m
+          attempts.push(context1m.rejected)
+          throw error
+        },
+        { maxRetries: 0, model: 'test-model', thinkingConfig: { type: 'disabled' } },
+      ))
+      await expect(result).rejects.toMatchObject({ originalError: error })
+      expect(attempts).toEqual([...expected])
+    }
+  })
+
   it('steps down only for an exact effort rejection and stops at low', async () => {
     for (const [message, expected] of [
       ['Invalid effort level', ['max', 'high', 'medium', 'low']],

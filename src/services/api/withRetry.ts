@@ -8,6 +8,7 @@ import {
   APIUserAbortError,
 } from '@anthropic-ai/sdk'
 import type { QuerySource } from 'src/constants/querySource.js'
+import { CONTEXT_1M_BETA_HEADER } from 'src/constants/betas.js'
 import type { SystemAPIErrorMessage } from 'src/types/message.js'
 import { isAwsCredentialsProviderError } from 'src/utils/aws.js'
 import { logForDebugging } from 'src/utils/debug.js'
@@ -114,6 +115,7 @@ export interface RetryContext {
   model: string
   thinkingConfig: ThinkingConfig
   omitThinking?: boolean
+  context1m?: { rejected: boolean }
   fastMode?: boolean
 }
 
@@ -241,6 +243,18 @@ export async function* withRetry<T>(
         `API error (attempt ${attempt}/${maxAttempts}): ${error instanceof APIError ? `${error.status} ${error.message}` : errorMessage(error)}`,
         { level: 'error' },
       )
+
+      if (
+        retryContext.context1m &&
+        !retryContext.context1m.rejected &&
+        error instanceof APIError && error.status === 400 &&
+        error.message.includes(CONTEXT_1M_BETA_HEADER) &&
+        /\bunsupported betas?\b|\bbeta (?:is )?not (?:available|supported)\b/i.test(error.message)
+      ) {
+        retryContext.context1m.rejected = true
+        maxAttempts++
+        continue
+      }
 
       const effort = options.effortFallback
       if (effort && error instanceof APIError && error.status === 400) {
