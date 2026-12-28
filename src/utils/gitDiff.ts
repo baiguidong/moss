@@ -42,7 +42,7 @@ async function workingTreeDiff(format: string[] = []) {
   const options = { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false }
   const diff = (ref: string) => execFileNoThrow(
     gitExe(),
-    ['--no-optional-locks', 'diff', '--no-color', ref, ...format, '--'],
+    ['--no-optional-locks', '-c', 'core.quotePath=false', 'diff', '--no-color', ref, ...format, '--'],
     options,
   )
   const result = await diff('HEAD')
@@ -346,7 +346,7 @@ async function fetchUntrackedFiles(
   // Get list of untracked files (excludes gitignored)
   const { stdout, code } = await execFileNoThrow(
     gitExe(),
-    ['--no-optional-locks', 'ls-files', '--others', '--exclude-standard'],
+    ['--no-optional-locks', '-c', 'core.quotePath=false', 'ls-files', '--others', '--exclude-standard'],
     { timeout: GIT_TIMEOUT_MS, preserveOutputOnError: false },
   )
 
@@ -432,7 +432,7 @@ export async function fetchSingleFileGitDiff(
     const diffRef = await getDiffRef(gitRoot)
     const { stdout, code } = await execFileNoThrowWithCwd(
       gitExe(),
-      ['--no-optional-locks', 'diff', '--no-color', diffRef, '--', gitPath],
+      ['--no-optional-locks', '-c', 'core.quotePath=false', 'diff', '--no-color', diffRef, '--', gitPath],
       { cwd: gitRoot, timeout: SINGLE_FILE_DIFF_TIMEOUT_MS },
     )
     if (code !== 0) return null

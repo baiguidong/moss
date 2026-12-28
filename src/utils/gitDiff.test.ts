@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
 import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -18,32 +19,38 @@ test('diff statistics and hunks handle new repos, forced colors and HEAD paths',
     try {
       await runWithCwdOverride(cwd, async () => {
         git('add', '-N', 'sample.txt')
-        expect((await fetchGitDiff())?.stats.linesAdded).toBe(1)
+        assert.equal((await fetchGitDiff())?.stats.linesAdded, 1)
         git('add', 'sample.txt')
         await writeFile(file, 'new\n')
-        expect((await fetchGitDiff())?.stats).toEqual({
+        assert.deepEqual((await fetchGitDiff())?.stats, {
           filesCount: 1, linesAdded: 1, linesRemoved: 0,
         })
-        expect((await fetchGitDiffHunks()).get('sample.txt')?.[0]?.lines).toEqual(['+new'])
+        assert.deepEqual((await fetchGitDiffHunks()).get('sample.txt')?.[0]?.lines, ['+new'])
         git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
           '-c', 'commit.gpgsign=false', 'commit', '-qm', 'initial')
         for (const option of ['color.ui', 'color.diff']) {
           git('config', option, 'always')
-          expect((await fetchGitDiff())?.stats).toEqual({
+          assert.deepEqual((await fetchGitDiff())?.stats, {
             filesCount: 1, linesAdded: 1, linesRemoved: 1,
           })
           const hunks = await fetchGitDiffHunks()
-          expect(hunks.get('sample.txt')?.[0]?.lines).toEqual(['-old', '+new'])
+          assert.deepEqual(hunks.get('sample.txt')?.[0]?.lines, ['-old', '+new'])
           git('config', '--unset', option)
         }
         const head = join(cwd, 'HEAD')
         await writeFile(head, 'file')
-        expect((await fetchGitDiff())?.stats.linesAdded).toBe(1)
-        expect((await fetchGitDiffHunks()).has('sample.txt')).toBe(true)
+        assert.equal((await fetchGitDiff())?.stats.linesAdded, 1)
+        assert.equal((await fetchGitDiffHunks()).has('sample.txt'), true)
         await rm(head)
         await mkdir(head)
-        expect((await fetchGitDiff())?.stats.linesAdded).toBe(1)
-        expect((await fetchGitDiffHunks()).has('sample.txt')).toBe(true)
+        assert.equal((await fetchGitDiff())?.stats.linesAdded, 1)
+        assert.equal((await fetchGitDiffHunks()).has('sample.txt'), true)
+        const name = '\u8bf4\u660e.txt'
+        await writeFile(join(cwd, name), 'contents\n')
+        assert.equal((await fetchGitDiff())?.perFileStats.get(name)?.isUntracked, true)
+        git('add', name)
+        assert.equal((await fetchGitDiff())?.perFileStats.get(name)?.added, 1)
+        assert.deepEqual((await fetchGitDiffHunks()).get(name)?.[0]?.lines, ['+contents'])
       })
     } finally {
       process.chdir(original)
