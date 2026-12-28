@@ -10,6 +10,16 @@ import { CronListTool } from '../tools/ScheduleCronTool/CronListTool.js'
 import { CronCreateTool } from '../tools/ScheduleCronTool/CronCreateTool.js'
 import { CronDeleteTool } from '../tools/ScheduleCronTool/CronDeleteTool.js'
 import { runWithCwdOverride } from './cwd.js'
+import { cronToHuman } from './cron.js'
+
+test('cron descriptions do not promise intervals longer than the field cycle', () => {
+  for (const cron of ['*/61 * * * *', '0 */25 * * *', '17 */48 * * *']) {
+    expect(cronToHuman(cron)).toBe(cron)
+  }
+  expect(cronToHuman('*/60 * * * *')).toBe('Every 60 minutes')
+  expect(cronToHuman('0 */24 * * *')).toBe('Every 24 hours')
+  expect(cronToHuman('17 */6 * * *')).toBe('Every 6 hours at :17')
+})
 
 const roots: string[] = []
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }) })

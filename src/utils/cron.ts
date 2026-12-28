@@ -238,6 +238,7 @@ export function cronToHuman(cron: string, opts?: { utc?: boolean }): string {
     dayOfWeek === '*'
   ) {
     const n = parseInt(everyMinMatch[1]!, 10)
+    if (n > 60) return cron
     return n === 1 ? 'Every minute' : `Every ${n} minutes`
   }
 
@@ -264,6 +265,7 @@ export function cronToHuman(cron: string, opts?: { utc?: boolean }): string {
     dayOfWeek === '*'
   ) {
     const n = parseInt(everyHourMatch[1]!, 10)
+    if (n > 24) return cron
     const m = parseInt(minute, 10)
     const suffix = m === 0 ? '' : ` at :${m.toString().padStart(2, '0')}`
     return n === 1 ? `Every hour${suffix}` : `Every ${n} hours${suffix}`
