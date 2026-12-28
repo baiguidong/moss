@@ -1,0 +1,94 @@
+{
+  "protoUp": [
+    {
+      "key": "current",
+      "proposed": "2025-11-25",
+      "server": "2025-11-25",
+      "starts": 1,
+      "calls": 1,
+      "events": [
+        {
+          "has": true,
+          "result": []
+        },
+        {
+          "has": true,
+          "result": [
+            [
+              false,
+              "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "next",
+      "proposed": "2025-11-25",
+      "server": "2026-07-28",
+      "starts": 1,
+      "calls": 0,
+      "events": [
+        {
+          "has": false,
+          "result": []
+        },
+        {
+          "has": false,
+          "result": [
+            [
+              true,
+              "\"<tool_use_error>Error: No such tool available: mcp__sample261__count</tool_use_error>\""
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "protoOld": [
+    {
+      "key": "current",
+      "proposed": "2025-11-25",
+      "server": "2025-11-25",
+      "starts": 1,
+      "calls": 1,
+      "events": [
+        {
+          "has": true,
+          "result": []
+        },
+        {
+          "has": true,
+          "result": [
+            [
+              false,
+              "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "next",
+      "proposed": "2025-11-25",
+      "server": "2026-07-28",
+      "starts": 1,
+      "calls": 0,
+      "events": [
+        {
+          "has": false,
+          "result": []
+        },
+        {
+          "has": false,
+          "result": [
+            [
+              true,
+              "\"<tool_use_error>Error: No such tool available: mcp__sample261__count</tool_use_error>\""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
