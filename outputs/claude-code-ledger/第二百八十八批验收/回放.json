@@ -1,0 +1,408 @@
+{
+  "rea": {
+    "fullcliNew288": {
+      "evidence_id": "ev_a4581c6508561fb889f94abba7009bddabdaa96944c6421c6cc2f9d16e2c9d00",
+      "exit": 0,
+      "results": [
+        {
+          "key": "open",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"The disk is full. The command was not run. Free some space and try again.\""
+              ],
+              "ran": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mkdir",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"The disk is full. The command was not run. Free some space and try again.\""
+              ],
+              "ran": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"(Bash completed with no output)\""
+              ],
+              "ran": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fullcliOld288": {
+      "evidence_id": "ev_453d7e71bc0cdd84d8ca742a1811add038956e4792d208d458cf1be9a2977e55",
+      "exit": 0,
+      "results": [
+        {
+          "key": "open",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"ENOSPC: no space left on device, open <tmp>\""
+              ],
+              "ran": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "mkdir",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"ENOSPC: no space left on device, mkdir <tmp>\""
+              ],
+              "ran": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "clean",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"(Bash completed with no output)\""
+              ],
+              "ran": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  8,
+                  1040
+                ]
+              ],
+              "snapshot": [
+                "attachment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fullcliUp288": {
+      "evidence_id": "ev_5b85f672bb4b6c2a1a733dc3b4283375a2040b09387091e449c675d4c6da867f",
+      "exit": 0,
+      "results": [
+        {
+          "key": "clean",
+          "events": [
+            {
+              "result": [],
+              "ran": false
+            },
+            {
+              "result": [
+                "\"(Bash completed with no output)\""
+              ],
+              "ran": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": [
+                "aaa223"
+              ],
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "phase": 0,
+              "attachments": [
+                [
+                  "skill_listing",
+                  14,
+                  6255
+                ]
+              ],
+              "snapshot": [
+                "attachment",
+                "api-request-blob"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "288a": [
+      {
+        "key": "open",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"The disk is full. The command was not run. Free some space and try again.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "root": false,
+          "sub": false
+        }
+      },
+      {
+        "key": "mkdir",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                true,
+                "\"The disk is full. The command was not run. Free some space and try again.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "root": false,
+          "sub": false
+        }
+      },
+      {
+        "key": "normal",
+        "events": [
+          {
+            "step": 1,
+            "receipts": []
+          },
+          {
+            "step": 2,
+            "receipts": [
+              [
+                "toolu221_1",
+                false,
+                "\"(Bash completed with no output)\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": {
+          "root": true,
+          "sub": false
+        }
+      }
+    ]
+  }
+}
