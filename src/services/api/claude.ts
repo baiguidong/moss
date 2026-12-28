@@ -2526,18 +2526,8 @@ async function* queryModelAttempt(
       const hasPartialText = newMessages.some(message =>
         message.message.content.some((block: BetaContentBlock) => block.type === 'text' && block.text.trim()),
       )
-      if (
-        hasPartialText && !signal.aborted &&
-        streamingError instanceof APIError &&
+      const serverInterrupted = streamingError instanceof APIError &&
         (streamingError.type === 'api_error' || streamingError.type === 'overloaded_error')
-      ) {
-        yield createAssistantAPIErrorMessage({
-          content: 'API Error: Server error mid-response. The response above may be incomplete.',
-          error: 'server_error',
-          errorDetails: streamingError.message,
-        })
-        return
-      }
 
       // Keep the recovery opt-out independent of streaming tool execution,
       // matching the original agent policy. Disabling recovery prevents replay
@@ -2547,15 +2537,25 @@ async function* queryModelAttempt(
         getAdvancedSetting('moss_disable_nonstreaming_fallback') ||
         newMessages.some(message => message.message.content.some((block: { type: string }) => block.type === 'tool_use'))
 
-      // Treat a socket reset like a truncated stream. The query loop owns
-      // the continuation budget and includes the completed blocks in context.
+      // Child agents can also continue after an explicit server error. The
+      // query loop owns the continuation budget and retains completed blocks.
       if (hasPartialText && !disableFallback && !signal.aborted && !stopReason &&
           options.onIncompleteStream) {
         const code = extractConnectionErrorDetails(streamingError)?.code
-        if (code === 'UND_ERR_SOCKET' || code === 'ECONNRESET' || code === 'EPIPE') {
+        if ((options.agentId && serverInterrupted) ||
+            code === 'UND_ERR_SOCKET' || code === 'ECONNRESET' || code === 'EPIPE') {
           options.onIncompleteStream('truncated')
           return
         }
+      }
+
+      if (hasPartialText && !signal.aborted && serverInterrupted) {
+        yield createAssistantAPIErrorMessage({
+          content: 'API Error: Server error mid-response. The response above may be incomplete.',
+          error: 'server_error',
+          errorDetails: streamingError.message,
+        })
+        return
       }
 
       if (disableFallback) {

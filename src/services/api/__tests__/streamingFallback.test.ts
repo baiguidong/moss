@@ -195,6 +195,7 @@ async function runQuery(
   effortScope?: object,
   prompt = 'Generate the two PDFs.',
   signal = new AbortController().signal,
+  agentId?: Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'],
 ) {
   process.env.MOSS_RUNTIME_ADVANCED_SETTINGS = JSON.stringify(settings)
   const requests: { stream?: boolean; tools?: { name: string }[] }[] = []
@@ -225,7 +226,7 @@ async function runQuery(
       getToolPermissionContext: async () => getEmptyToolPermissionContext(),
       onStreamingFallback: () => { fallbacks++ },
       onIncompleteStream: reason => { incomplete.push(reason) },
-      retryBudget, effortScope,
+      retryBudget, effortScope, agentId,
     },
   })) output.push(message)
   if (requests.length === 0) {
@@ -401,6 +402,18 @@ describe('independent stream recovery policy', () => {
     const result = await runQuery({}, sse([...text.slice(0, -1), streamError]))
     expect(result.fallbacks).toBe(1)
     expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
+  test.each([false, true])('subagent server interruption respects recovery disabled=%s', async (disabled: boolean) => {
+    const result = await runQuery(
+      { moss_disable_nonstreaming_fallback: disabled }, sse([...text, streamError]),
+      undefined, undefined, [], undefined, 'Interrupt a child agent', undefined,
+      'atest338' as Parameters<typeof queryModelWithStreaming>[0]['options']['agentId'],
+    )
+    expect(result.requests).toHaveLength(1)
+    expect(result.fallbacks).toBe(0)
+    expect(result.incomplete).toEqual(disabled ? [] : ['truncated'])
+    expect(result.assistants).toHaveLength(disabled ? 2 : 1)
+    expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
   })
   test('recognize a duplicate stop for a completed text block', async () => {
     expect((await runQuery({}, sse([...text, stop]))).incomplete).toEqual(['malformed'])
