@@ -390,7 +390,7 @@ export function emitTaskProgress(
 
 /**
  * Extract a partial result string from an agent's accumulated messages.
- * Used when an async agent is killed to preserve what it accomplished.
+ * Preserve what an async agent accomplished before it stopped or failed.
  * Returns undefined if no text content is found.
  */
 export function extractPartialResult(
@@ -398,7 +398,7 @@ export function extractPartialResult(
 ): string | undefined {
   for (let i = messages.length - 1; i >= 0; i--) {
     const m = messages[i]!
-    if (m.type !== 'assistant') continue
+    if (m.type !== 'assistant' || m.isApiErrorMessage) continue
     const text = extractTextContent(m.message.content, '\n')
     if (text) {
       return text
@@ -601,6 +601,7 @@ export async function runAsyncAgentLifecycle({
       description,
       status: 'failed',
       error: msg,
+      finalMessage: extractPartialResult(agentMessages),
       setAppState: rootSetAppState,
       toolUseId: toolUseContext.toolUseId,
       ...worktreeResult,
