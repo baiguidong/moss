@@ -92,6 +92,25 @@ test.skipIf(process.platform !== 'win32')('instruction exclusions ignore drive c
   expect(await processMemoryFile(file, 'Managed', new Set(), true)).toHaveLength(1)
 })
 
+test('rule exclusions check both the link name and the resolved file', async () => {
+  const target = join(workspace, 'target.md')
+  const alias = join(rules, 'alias.md')
+  await writeFile(target, 'linked')
+  await symlink(target, alias, 'file')
+  await writeFile(join(rules, 'keep.md'), 'kept')
+  const contents = async (pattern: string) => {
+    const mossMdExcludes = [pattern.replaceAll('\\', '/')]
+    await writeFile(join(root, 'config', 'settings.json'), JSON.stringify({ mossMdExcludes }))
+    resetCurrentSessionSettingsCache()
+    return (await loadRules(false)).map(f => f.content).sort()
+  }
+  expect(await contents(alias)).toEqual(['kept'])
+  expect(await contents(join(rules, 'ali*.md'))).toEqual(['kept'])
+  expect(await contents(target)).toEqual(['kept'])
+  expect(await contents(join(rules, '**'))).toEqual([])
+  expect(await contents(join(rules, 'other.md'))).toEqual(['kept', 'linked'])
+})
+
 test('only strips sentence punctuation after Markdown include names', async () => {
   const main = join(workspace, 'AGENTS.md')
   for (const name of ['one.md', 'two notes.MD', 'three.txt', 'skip.md']) {

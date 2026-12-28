@@ -900,6 +900,7 @@ export async function processMdRules({
       } else if (isFile && entry.name.endsWith('.md')) {
         // Check the alias before passing the canonical path to the existing
         // exclusion, deduplication and relative import logic.
+        if (isSymlink && isMossMdExcluded(entryPath, type)) continue
         if (
           type === 'Project' && isSymlink &&
           instructionReadDenied(entryPath, resolvedEntryPath, true, includeExternal)
