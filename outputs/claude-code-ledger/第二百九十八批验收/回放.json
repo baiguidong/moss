@@ -1,0 +1,1710 @@
+{
+  "rea": {
+    "envOnlyNew298": {
+      "evidence_id": "ev_09757d8074eb7c384a8d76d6e55f3034d9809f6b70b2dae524faf5529c387195",
+      "exit": 0,
+      "results": [
+        {
+          "key": "configured",
+          "events": [
+            {
+              "phase": 0,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "envOnlyUp298": {
+      "evidence_id": "ev_9d133df4c0bcead233e6f263448506c20205015a2b996b5df0bbf08549569c26",
+      "exit": 0,
+      "results": [
+        {
+          "key": "configured",
+          "events": [
+            {
+              "phase": 0,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"configured-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"configured-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "policyNew298": {
+      "evidence_id": "ev_4330b37738a524ae239a89e889f9650e35bb4d82af3b33d0db703314b714f969",
+      "exit": 0,
+      "results": [
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "env-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "settings",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "restricted",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "noFlag",
+          "events": [
+            {
+              "phase": 0,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 1,
+              "signal": null,
+              "err": "No conversation found with session ID: <id>\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "valid": false
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "policyOld298": {
+      "evidence_id": "ev_9f9c6bd48bf20a6efef7c15a9550e9ac65f08baf239db5bed08e77ea5a0a7754",
+      "exit": 0,
+      "results": [
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "env-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "settings",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "settings-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "restricted",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "noFlag",
+          "events": [
+            {
+              "phase": 0,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 1,
+              "signal": null,
+              "err": "No conversation found with session ID: <id>\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "valid": false
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "policyUp298": {
+      "evidence_id": "ev_b43a3759eee247d556594117df6bf8267df608a71711b97747bef06bebf54026",
+      "exit": 0,
+      "results": [
+        {
+          "key": "env",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "env-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"env-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "settings",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "restricted",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-opus-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "noFlag",
+          "events": [
+            {
+              "phase": 0,
+              "model": "configured-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"configured-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 1,
+              "signal": null,
+              "err": "No conversation found with session ID: <id>\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "valid": false
+          },
+          "saved": 0
+        }
+      ]
+    },
+    "resumeNew298": {
+      "evidence_id": "ev_7d85a60851111ab4cce4e4435ed8f0f652e934c113163d0bbcb838d6460bc89a",
+      "exit": 0,
+      "results": [
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "reported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "next-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "alias",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "resumeOld298": {
+      "evidence_id": "ev_3a75df7ce02ee4adb1e118700b3319d60043964e25683e769d6bb06d0d54b9fa",
+      "exit": 0,
+      "results": [
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "reported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "next-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "alias",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "resumeUp298": {
+      "evidence_id": "ev_5b928bd772ef8690e7c5ac694971cdda47b94449c04fc88987acb9a726858665",
+      "exit": 0,
+      "results": [
+        {
+          "key": "custom",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "reported",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "explicit",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "next-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"next-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "continue",
+          "events": [
+            {
+              "phase": 0,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "gateway-route-298",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "[claude-code:unrecognized_model] {\"model\":\"gateway-route-298\",\"query_source\":\"sdk\"}\n",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "alias",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0"
+              ]
+            },
+            {
+              "phase": 1,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "history": [
+                "ROOT219 0",
+                "END219",
+                "ROOT219 1"
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            },
+            {
+              "phase": 1,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {}
+}
