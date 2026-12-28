@@ -177,12 +177,14 @@ export class McpAuthError extends Error {
 }
 
 /**
- * Thrown when an MCP session has expired and the connection cache has been cleared.
- * The caller should get a fresh client via ensureConnectedClient and retry.
+ * The cached session has been cleared. A closed connection, unlike an
+ * explicit session rejection, can leave the outcome of a call unknown.
  */
 class McpSessionExpiredError extends Error {
-  constructor(serverName: string) {
-    super(`MCP server "${serverName}" session expired`)
+  constructor(serverName: string, readonly outcomeUnknown: boolean) {
+    super(outcomeUnknown
+      ? `MCP server "${serverName}" connection closed. The tool may have run. Check the result before retrying.`
+      : `MCP server "${serverName}" session expired`)
     this.name = 'McpSessionExpiredError'
   }
 }
@@ -1311,7 +1313,9 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
             name,
             `MCP session expired (server returned 404 with session-not-found), triggering reconnection`,
           )
-          closeTransportAndRejectPending('session expired')
+          // Let the SDK reject the specific request with its 404 first.
+          // Other requests on this connection still have an unknown outcome.
+          setImmediate(() => closeTransportAndRejectPending('session expired'))
           if (originalOnerror) {
             originalOnerror(error)
           }
@@ -1807,11 +1811,13 @@ export const fetchToolsForClient = memoizeWithLRU(
                     }),
                   }
                 } catch (error) {
-                  // Session expired — the connection cache has been
-                  // cleared, so retry with a fresh client.
+                  // Do not repeat a possible write after losing the response.
                   if (
                     error instanceof McpSessionExpiredError &&
-                    attempt < MAX_SESSION_RETRIES
+                    attempt < MAX_SESSION_RETRIES &&
+                    (!error.outcomeUnknown ||
+                      tool.annotations?.readOnlyHint === true ||
+                      tool.annotations?.idempotentHint === true)
                   ) {
                     logMCPDebug(
                       client.name,
@@ -3208,7 +3214,7 @@ async function callMCPTool({
         )
         logEvent('tengu_mcp_session_expired', {})
         await clearServerCache(name, config)
-        throw new McpSessionExpiredError(name)
+        throw new McpSessionExpiredError(name, isConnectionClosedOnHttp)
       }
     }
 

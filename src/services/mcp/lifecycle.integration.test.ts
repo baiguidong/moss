@@ -1,4 +1,6 @@
 import { test, expect, afterAll } from 'bun:test'
+import { createServer } from 'node:http'
+import { once } from 'node:events'
 import { mkdtemp, rm, readFile, writeFile, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -29,6 +31,82 @@ async function call(client: ConnectedMCPServer, name: string, args: Record<strin
   const result = await connected.client.request({ method: 'tools/call', params: { name, arguments: args } }, CallToolResultSchema)
   return JSON.parse((result.content[0] as { text: string }).text)
 }
+
+test('HTTP MCP only replays ambiguous calls for read-only or idempotent tools', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-retry-'))
+  const owner = session(root)
+  const calls = new Map<string, number>()
+  let writeStarted!: () => void
+  const pending = new Promise<void>(resolve => { writeStarted = resolve })
+  const tools = [
+    { name: 'unknown' },
+    { name: 'write', annotations: { readOnlyHint: false } },
+    { name: 'read', annotations: { readOnlyHint: true } },
+    { name: 'repeatable', annotations: { idempotentHint: true } },
+    { name: 'expired' },
+    { name: 'pending' },
+  ].map(tool => ({ ...tool, inputSchema: { type: 'object', properties: {} } }))
+  const server = createServer(async (req, res) => {
+    if (req.method !== 'POST') { res.writeHead(405).end(); return }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, method, params } = JSON.parse(raw)
+    if (id == null) { res.writeHead(202).end(); return }
+    const reply = (body: object, status = 200) => {
+      res.writeHead(status, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify({ jsonrpc: '2.0', id, ...body }))
+    }
+    if (method === 'initialize') return reply({ result: {
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'fixture', version: '1' }, capabilities: { tools: {} },
+    } })
+    if (method === 'tools/list') return reply({ result: { tools } })
+    if (method !== 'tools/call') return reply({ result: {} })
+    const name = params.name
+    calls.set(name, (calls.get(name) ?? 0) + 1)
+    if (calls.get(name) === 1) {
+      if (name === 'pending') { writeStarted(); return }
+      if (name === 'expired') return reply({ error: { code: -32001, message: 'Session not found' } }, 404)
+      return reply({ error: { code: -32000, message: 'Connection closed' } })
+    }
+    reply({ result: { content: [{ type: 'text', text: 'completed' }] } })
+  })
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('Expected local TCP server')
+    const config: ScopedMcpServerConfig = { type: 'http', url: `http://127.0.0.1:${address.port}/mcp`, scope: 'dynamic' }
+    await owner.run(async () => {
+      for (const { name } of tools) {
+        if (name === 'pending') continue
+        const client = await connectToServer('fixture', config) as ConnectedMCPServer
+        const catalog = await fetchToolsForClient(client)
+        const invoke = (key: string) => catalog.find(t => t.name.endsWith(key))!.call(
+          {}, { abortController: new AbortController() } as any, undefined as any, { message: { content: [] } } as any,
+        )
+        const other = name === 'expired' ? invoke('pending').catch(error => error) : null
+        if (other) await pending
+        const run = invoke(name)
+        if (name === 'unknown' || name === 'write') {
+          await expect(run).rejects.toThrow('may have run')
+          expect(calls.get(name)).toBe(1)
+        } else {
+          await run
+          expect(calls.get(name)).toBe(2)
+        }
+        if (other) {
+          expect(String(await other)).toContain('may have run')
+          expect(calls.get('pending')).toBe(1)
+        }
+      }
+    })
+  } finally {
+    await owner.dispose()
+    server.closeAllConnections()
+    server.close()
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
 test('a cached tool cannot restart a disabled server after disconnect', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-disabled-'))
