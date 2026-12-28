@@ -346,7 +346,7 @@ async function processUserInputBase(
               throw new ImageResizeError('base64 image media_type must be a string')
             }
           }
-          resized = await maybeResizeAndDownsampleImageBlock(block)
+          resized = await maybeResizeAndDownsampleImageBlock(block, { validateFallback: true })
         } catch (error) {
           if (!(error instanceof ImageResizeError)) throw error
           processedBlocks.push({

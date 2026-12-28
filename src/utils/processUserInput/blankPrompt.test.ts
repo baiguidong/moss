@@ -79,6 +79,10 @@ test('SDK image failures leave the surrounding prompt and valid images in place'
     { type: 'image', source: { ...source, data: [1, 2] } },
     { type: 'image', source: { ...source, media_type: 42 } },
     { type: 'image', source: { ...source, data: '' } },
+    { type: 'image', source: { ...source, data: 'YmFk' } },
+    { type: 'image', source: { ...source, data: 'R0lGODlh' } },
+    { type: 'image', source: { ...source, data: 'UklGRgAAAABXRUJQ' } },
+    { type: 'image', source: { ...source, data: Buffer.from(source.data, 'base64').subarray(0, 23).toString('base64') } },
   ]
   const input = [start, ...invalid, { type: 'image', source }, end]
   const original = structuredClone(input)

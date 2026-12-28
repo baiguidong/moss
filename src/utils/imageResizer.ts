@@ -452,6 +452,7 @@ export interface ImageBlockWithDimensions {
  */
 export async function maybeResizeAndDownsampleImageBlock(
   imageBlock: ImageBlockParam,
+  options?: { validateFallback?: boolean },
 ): Promise<ImageBlockWithDimensions> {
   // Only process base64 images
   if (imageBlock.source.type !== 'base64') {
@@ -472,6 +473,15 @@ export async function maybeResizeAndDownsampleImageBlock(
     originalSize,
     ext,
   )
+  if (options?.validateFallback && !resized.dimensions) {
+    // A failed decode can return the original bytes. Never pass an unknown
+    // format or a header too short to contain dimensions on to the API.
+    const format = sniffImageFormat(resized.buffer)
+    const minBytes = { 'image/png': 24, 'image/gif': 10, 'image/webp': 25, 'image/jpeg': 12 }
+    if (!format || resized.buffer.length < minBytes[format]) {
+      throw new ImageResizeError('The image is corrupt or incomplete.')
+    }
+  }
 
   // Return resized image block with dimension info
   return {
