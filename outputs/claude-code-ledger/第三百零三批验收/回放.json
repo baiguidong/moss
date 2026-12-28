@@ -1,0 +1,544 @@
+{
+  "rea": {
+    "listNew303": {
+      "evidence_id": "ev_d4d079b8d7f9d93d968c0f18dae2e2054cc44a3e09c16e69b9a4218e3a167eb2",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "When using the Agent tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-pu"
+              ],
+              "content": [],
+              "has": true,
+              "inline": false,
+              "attached": true,
+              "hint": [
+                "ailable agent types are listed in <system-reminder> messages in the conversation."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "off",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "- general-purpose: General-purpose agent for researching complex questions, searching for",
+                "When using the Agent tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-pu"
+              ],
+              "content": [],
+              "has": true,
+              "inline": true,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "simple",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "listOld303": {
+      "evidence_id": "ev_14c4bcdd7d1f9f9bb975ae3469fb5fbbf390888c3428660bec221fd5b4521db8",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "When using the Agent tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-pu"
+              ],
+              "content": [],
+              "has": true,
+              "inline": false,
+              "attached": true,
+              "hint": [
+                "ailable agent types are listed in <system-reminder> messages in the conversation."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "off",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "When using the Agent tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-pu"
+              ],
+              "content": [],
+              "has": true,
+              "inline": false,
+              "attached": false,
+              "hint": [
+                "ailable agent types are listed in <system-reminder> messages in the conversation."
+              ]
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "simple",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-4-6",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    },
+    "listUp303": {
+      "evidence_id": "ev_944eac183ae2441634e9678acc75fd49b0d21c418f840bf373bb38290e3c05d5",
+      "exit": 0,
+      "results": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "When using the Agent tool, specify a subagent_type to select an agent: `\"fork\"` forks yourself (the fork inherits your ful",
+                " — or omitting it — starts a fresh agent (general-purpose by default).",
+                "ct; a new Agent call starts fresh (except subagent_type: \"fork\", which inherits your context)."
+              ],
+              "content": [],
+              "has": true,
+              "inline": false,
+              "attached": true,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 0
+        },
+        {
+          "key": "bare",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "off",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": true,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "hints": [
+                "When using the Agent tool, specify a subagent_type to select an agent: `\"fork\"` forks yourself (the fork inherits your ful",
+                " — or omitting it — starts a fresh agent (general-purpose by default).",
+                "ct; a new Agent call starts fresh (except subagent_type: \"fork\", which inherits your context)."
+              ],
+              "content": [],
+              "has": true,
+              "inline": false,
+              "attached": true,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        },
+        {
+          "key": "simple",
+          "events": [
+            {
+              "phase": 0,
+              "model": "claude-sonnet-5-5",
+              "thinking": "adaptive",
+              "send": false,
+              "step": 1,
+              "role": "parent",
+              "receipts": [],
+              "expanded": null,
+              "content": [],
+              "has": false,
+              "inline": false,
+              "attached": false,
+              "hint": null
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "code": 0,
+              "signal": null,
+              "done": "END219",
+              "err": "",
+              "meta": []
+            }
+          ],
+          "stdout": {
+            "lines": 1,
+            "result": "END219",
+            "valid": true
+          },
+          "saved": 1
+        }
+      ]
+    }
+  },
+  "desktop": {
+    "303": [
+      {
+        "key": "on",
+        "meta": [
+          {
+            "model": "claude-sonnet-4-6",
+            "modelNotNamed": true,
+            "status": "completed"
+          }
+        ],
+        "visible": true,
+        "models": [
+          "claude-sonnet-4-6"
+        ],
+        "events": [
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [],
+            "hints": true
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 1,
+            "role": "worker",
+            "history": [
+              [
+                "text",
+                false
+              ],
+              [
+                "text",
+                false
+              ]
+            ],
+            "markers": [
+              "TASK219"
+            ],
+            "first": true,
+            "bot": false
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "send": true,
+            "step": 2,
+            "role": "parent",
+            "expanded": null,
+            "receipts": [
+              "[{\"type\":\"text\",\"text\":\"FINISH219\"},{\"type\":\"text\",\"text\":\"agentId: a2a8f55d810d12d2f (use SendMessage with to: 'a2a8f55d810d12d2f' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 13</usage>\"}]"
+            ],
+            "hints": true
+          }
+        ]
+      }
+    ]
+  }
+}
