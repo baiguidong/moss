@@ -17,6 +17,7 @@ import { readFileSync } from '../fileRead.js'
 import { getFsImplementation, safeResolvePath } from '../fsOperations.js'
 import { addFileGlobRuleToGitignore } from '../git/gitignore.js'
 import { safeParseJSON } from '../json.js'
+import { lockSync } from '../lockfile.js'
 import { logError } from '../log.js'
 import { getPlatform } from '../platform.js'
 import { clone, jsonStringify } from '../slowOperations.js'
@@ -459,6 +460,23 @@ export function getPolicySettingsOrigin():
   return null
 }
 
+function acquireSettingsLock(path: string): () => void {
+  const { resolvedPath } = safeResolvePath(getFsImplementation(), path)
+  const deadline = performance.now() + 250
+  let wait: Int32Array | undefined
+  for (;;) {
+    try {
+      return lockSync(resolvedPath, { realpath: false })
+    } catch (error) {
+      const remaining = deadline - performance.now()
+      if (getErrnoCode(error) !== 'ELOCKED' || remaining <= 0) throw error
+      // This API is synchronous. Wait briefly for a competing process to finish.
+      wait ??= new Int32Array(new SharedArrayBuffer(4))
+      Atomics.wait(wait, 0, 0, Math.min(10, remaining))
+    }
+  }
+}
+
 /**
  * Merges `settings` into the existing settings for `source` using lodash mergeWith.
  * Incremental edits can derive a patch from the latest disk contents. The
@@ -486,8 +504,10 @@ export function updateSettingsForSource(
     return { error: null }
   }
 
+  let release: (() => void) | undefined
   try {
     getFsImplementation().mkdirSync(dirname(filePath))
+    release = acquireSettingsLock(filePath)
 
     // Try to get existing settings with validation. Bypass the per-source
     // cache — mergeWith below mutates its target (including nested refs),
@@ -586,10 +606,16 @@ export function updateSettingsForSource(
     }
   } catch (e) {
     const error = new Error(
-      `Failed to read raw settings from ${filePath}: ${e}`,
+      `Failed to update settings at ${filePath}: ${e}`,
     )
     logError(error)
     return { error }
+  } finally {
+    try {
+      release?.()
+    } catch (error) {
+      logForDebugging(`Failed to release settings lock: ${error}`, { level: 'error' })
+    }
   }
 
   return { error: null }

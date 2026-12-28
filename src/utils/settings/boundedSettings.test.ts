@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { parseSettingsFile, updateSettingsForSource } from './settings.js'
 import { formatPrintSettingsErrors } from './printSettingsErrors.js'
 import { resetSettingsCache } from './settingsCache.js'
+import { lockSync } from '../lockfile.js'
 
 let directory: string
 let file: string
@@ -23,6 +24,22 @@ afterEach(() => {
   else process.env.MOSS_CONFIG_DIR = previousDirectory
   resetSettingsCache()
   rmSync(directory, { recursive: true, force: true })
+})
+
+test('settings never merge without the file lock and release it on error or a no-op', () => {
+  const original = '{"language":"English"}'
+  writeFileSync(file, original)
+  const release = lockSync(file)
+  try {
+    expect(updateSettingsForSource('userSettings', { language: 'Spanish' }).error).not.toBeNull()
+    expect(readFileSync(file, 'utf8')).toBe(original)
+  } finally {
+    release()
+  }
+  expect(updateSettingsForSource('userSettings', () => { throw new Error('cancel') }).error).not.toBeNull()
+  expect(updateSettingsForSource('userSettings', () => null).error).toBeNull()
+  expect(updateSettingsForSource('userSettings', { language: 'Spanish' }).error).toBeNull()
+  expect(JSON.parse(readFileSync(file, 'utf8')).language).toBe('Spanish')
 })
 
 test('settings keep scalars at depth 64 and skip deeper containers', () => {
