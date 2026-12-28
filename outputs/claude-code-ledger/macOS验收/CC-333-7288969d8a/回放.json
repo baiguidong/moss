@@ -1,0 +1,817 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_a4dd6b5462c13acd038f5358945f3baf20ce9a068f9628f1212869c4d5b76cb4",
+      "cases": [
+        {
+          "key": "sdkgood",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 1723
+            },
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 1869
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkfirst",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 99
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 674
+            },
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 690
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalways",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 100
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 677
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 1898
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "check": false,
+              "at": 1922
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdk404",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 94
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "check": false,
+              "at": 124
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "slashgood",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 106
+            }
+          ],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "\", so it assumes a context window of 1m tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashfirst",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 107
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 720
+            }
+          ],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "\", so it assumes a context window of 1m tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashalways",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 96
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 601
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 1815
+            }
+          ],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "API error: 529 Overloaded · model not changed",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slash404",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 93
+            }
+          ],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "Model 'local-probe363' not found",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_68afc94d27c7110cf2298f48705c2fcc6dcfd7e61ff4e15946145334ed2df3de",
+      "cases": [
+        {
+          "key": "sdkgood",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 643
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkfirst",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 631
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalways",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 622
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdk404",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 590
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "slashgood",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashfirst",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashalways",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slash404",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_4af0bb7b1289182e0b98999d46ad3395abe2aeffe74a0c39f5757f605087e966",
+      "cases": [
+        {
+          "key": "sdkgood",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 701
+            },
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 767
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkfirst",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 575
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 1083
+            },
+            {
+              "model": "local-probe363",
+              "check": false,
+              "at": 1142
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalways",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 583
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 1092
+            },
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 2100
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 2138
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdk404",
+          "requests": [
+            {
+              "model": "local-probe363",
+              "check": true,
+              "at": 554
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 597
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "slashgood",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashfirst",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slashalways",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        },
+        {
+          "key": "slash404",
+          "requests": [],
+          "control": [],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "/model is not available in this mode.",
+              "stop": null,
+              "output": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Up",
+      "evidence_id": "ev_ce73f33c7b31c3352033348e5c354851b11b5bd9e158c717b2950cfd5df9e868",
+      "cases": [
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 102
+            },
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": false,
+              "at": 128
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 98
+            },
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": false,
+              "at": 118
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkempty",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-5-5",
+              "check": false,
+              "at": 119
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_aa66c98288fd0e8b9668973d654263e89e2773b52a5b0b87d4c157e57b004aa6",
+      "cases": [
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 6,
+              "model": "local-probe363",
+              "check": false,
+              "at": 552
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 550
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkempty",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "",
+              "check": false,
+              "at": 552
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Final",
+      "evidence_id": "ev_5e2302433392eb009c4fa60bd79f787863c499a2a259b801330c8998f65773d4",
+      "cases": [
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 611
+            },
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 655
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 535
+            },
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 579
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkempty",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 612
+            }
+          ],
+          "control": [
+            "error"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

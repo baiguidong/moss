@@ -1,0 +1,518 @@
+{
+  "platform": "macOS arm64",
+  "official": "2.1.346",
+  "runs": [
+    {
+      "mode": "Up",
+      "evidence_id": "ev_ce73f33c7b31c3352033348e5c354851b11b5bd9e158c717b2950cfd5df9e868",
+      "cases": [
+        {
+          "key": "sdksame",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-5-5",
+              "check": false,
+              "at": 133
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalias",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-haiku-5-5",
+              "check": false,
+              "at": 121
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 102
+            },
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": false,
+              "at": 128
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdefault",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-opus-5-5",
+              "check": false,
+              "at": 134
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 98
+            },
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": false,
+              "at": 118
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Old",
+      "evidence_id": "ev_aa66c98288fd0e8b9668973d654263e89e2773b52a5b0b87d4c157e57b004aa6",
+      "cases": [
+        {
+          "key": "sdksame",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 623
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalias",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "claude-haiku-4-5-20251001",
+              "check": false,
+              "at": 552
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 6,
+              "model": "local-probe363",
+              "check": false,
+              "at": 552
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdefault",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 561
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 550
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "New",
+      "evidence_id": "ev_2af436a43a1b98a02441f01100fa22e8c7d29a4c31d7097649a1effbe8182b5a",
+      "cases": [
+        {
+          "key": "sdksame",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 574
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalias",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "claude-haiku-4-5-20251001",
+              "check": false,
+              "at": 554
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 610
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdefault",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 551
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 561
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "Final",
+      "evidence_id": "ev_5e2302433392eb009c4fa60bd79f787863c499a2a259b801330c8998f65773d4",
+      "cases": [
+        {
+          "key": "sdksame",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 730
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkalias",
+          "requests": [
+            {
+              "crumbs": 3,
+              "model": "claude-haiku-4-5-20251001",
+              "check": false,
+              "at": 627
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdup",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 611
+            },
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 655
+            }
+          ],
+          "control": [
+            "success",
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkdefault",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "claude-sonnet-4-6",
+              "check": false,
+              "at": 622
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        },
+        {
+          "key": "sdkspace",
+          "requests": [
+            {
+              "crumbs": 0,
+              "model": "local-probe363",
+              "check": true,
+              "at": 535
+            },
+            {
+              "crumbs": 3,
+              "model": "local-probe363",
+              "check": false,
+              "at": 579
+            }
+          ],
+          "control": [
+            "success"
+          ],
+          "result": [
+            {
+              "code": 0,
+              "signal": null,
+              "done": "END353",
+              "stop": "end_turn",
+              "output": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
