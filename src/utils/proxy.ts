@@ -62,8 +62,18 @@ type EnvLike = Record<string, string | undefined>
  * Prefers lowercase variants over uppercase (https_proxy > HTTPS_PROXY > http_proxy > HTTP_PROXY)
  * @param env Environment variables to check (defaults to process.env for production use)
  */
-export function getProxyUrl(env: EnvLike = process.env): string | undefined {
-  return env.https_proxy || env.HTTPS_PROXY || env.http_proxy || env.HTTP_PROXY
+export function getProxyUrl(
+  env: EnvLike = process.env,
+  nonInteractive?: boolean,
+): string | undefined {
+  const proxy = env.https_proxy || env.HTTPS_PROXY
+  if (!proxy) return env.http_proxy || env.HTTP_PROXY
+  if (/^(?:[\w.-]+|\[[\da-f:.]+\]):\d+$/i.test(proxy) &&
+      (nonInteractive ?? (!process.stdin.isTTY && !process.stdout.isTTY))) {
+    const url = `http://${proxy}`
+    if (URL.canParse(url)) return url
+  }
+  return proxy
 }
 
 /**
