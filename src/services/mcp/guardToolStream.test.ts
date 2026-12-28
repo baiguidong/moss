@@ -39,11 +39,23 @@ test('a socket reset reports uncertainty while cancellation propagates', async (
   await assert.rejects(failed(new DOMException('cancelled', 'AbortError')), { name: 'AbortError' })
 })
 
-test('only tool calls with event streams are guarded', () => {
+test('an HTTP JSON reply must contain an answer for the current call', async () => {
+  for (const data of ['{', '[]', '{"id":1,"result":{}}', '{"method":"notifications/progress"}']) {
+    const response = new Response(data, { headers: { 'content-type': 'application/json' } })
+    const message = await guardToolStream(response, call).json()
+    assert.equal(message.id, 0)
+    assert.match(message.error.message, /outcome is unknown/)
+  }
+  for (const data of [{ id: 0, result: {} }, [{ id: 0, error: { code: -32001 } }]]) {
+    assert.deepEqual(await guardToolStream(Response.json(data), call).json(), data)
+  }
+})
+
+test('other RPC methods and unrelated response types pass through', () => {
   const stream = events('')
   for (const request of ['{', undefined, '{"method":"tools/list","id":1}']) {
     assert.equal(guardToolStream(stream, request), stream)
   }
-  const json = Response.json({})
-  assert.equal(guardToolStream(json, call), json)
+  const text = new Response('unrelated')
+  assert.equal(guardToolStream(text, call), text)
 })

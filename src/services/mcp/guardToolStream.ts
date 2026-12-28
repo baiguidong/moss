@@ -3,8 +3,9 @@ import { createParser } from 'eventsource-parser'
 // Without a GET channel the SDK cannot receive a late result after POST EOF.
 // Report the uncertain outcome on the original request without replaying it.
 export function guardToolStream(response: Response, body: unknown): Response {
-  if (!response.ok || !response.body || typeof body !== 'string' ||
-      !response.headers.get('content-type')?.startsWith('text/event-stream')) return response
+  if (!response.ok || !response.body || typeof body !== 'string') return response
+  const type = response.headers.get('content-type')?.split(';')[0]?.trim()
+  if (type !== 'text/event-stream' && type !== 'application/json') return response
   let request
   try {
     request = JSON.parse(body)
@@ -13,6 +14,30 @@ export function guardToolStream(response: Response, body: unknown): Response {
   }
   if (request?.method !== 'tools/call' || request.id == null) return response
   const { id } = request
+  if (type === 'application/json') {
+    // Validate at the SDK's JSON read so large tool results are parsed only once.
+    const read = response.json.bind(response)
+    response.json = async () => {
+      let data
+      try {
+        data = await read()
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') throw error
+      }
+      const entries = Array.isArray(data) ? data : [data]
+      if (entries.some(entry => entry?.id === id && ('result' in entry || 'error' in entry))) {
+        return data
+      }
+      return {
+        jsonrpc: '2.0', id,
+        error: {
+          code: -32603,
+          message: 'No matching MCP tool result could be read. The outcome is unknown. Check for changes before retrying.',
+        },
+      }
+    }
+    return response
+  }
   let answered = false
   const decoder = new TextDecoder()
   const parser = createParser({
