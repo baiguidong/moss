@@ -192,6 +192,7 @@ import { createSyntheticOutputTool } from 'src/tools/SyntheticOutputTool/Synthet
 import { parseSessionIdentifier } from 'src/utils/sessionUrl.js'
 import { captureSessionCost, restoreSessionCost } from './sessionCostState.js'
 import { withPrintResumeSession } from './printResume.js'
+import { resumeAgentNotices } from './resumeAgentNotices.js'
 import {
   cacheSessionCost,
   readSessionMetadataTail,
@@ -714,6 +715,10 @@ export async function runHeadless(
     outputFormat: options.outputFormat,
     sessionStartHooksPromise: options.sessionStartHooksPromise,
   })
+
+  if ((options.resume || options.continue) && !options.forkSession && !options.resumeSessionAt) {
+    initialMessages.push(...await resumeAgentNotices(initialMessages))
+  }
 
   // SessionStart hooks can emit initialUserMessage — the first user turn for
   // headless orchestrator sessions where stdin is empty and additionalContext
