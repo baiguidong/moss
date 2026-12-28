@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { fileURLToPath } from 'node:url'
 import { lstatSync, mkdtempSync, unlinkSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,6 +28,34 @@ afterEach(() => {
   resetSettingsCache()
   rmSync(directory, { recursive: true, force: true })
 })
+
+test.skipIf(process.platform !== 'win32')('cold concurrent Windows writers retain all permission rules', async () => {
+  writeFileSync(file, JSON.stringify({ language: 'English' }))
+  const script = `
+    import { existsSync, writeFileSync } from 'node:fs'
+    import { join } from 'node:path'
+    import { updateSettingsForSource } from './settings.ts'
+    const { MOSS_CONFIG_DIR: dir, WRITER_ID: id } = process.env
+    writeFileSync(join(dir, id), '')
+    while (![0,1,2,3,4].every(n => existsSync(join(dir, String(n))))) await Bun.sleep(10)
+    const { error } = updateSettingsForSource('userSettings', current => ({
+      permissions: { allow: [...(current.permissions?.allow ?? []), 'Read(./' + id + '.txt)'] }
+    }))
+    if (error) throw error
+  `
+  const results = await Promise.allSettled([0, 1, 2, 3, 4].map(id =>
+    promisify(execFile)(process.execPath, ['-e', script], {
+      cwd: fileURLToPath(new URL('.', import.meta.url)),
+      env: { ...process.env, WRITER_ID: String(id) },
+      timeout: 20000,
+      windowsHide: true,
+    })
+  ))
+  for (const result of results) if (result.status === 'rejected') throw result.reason
+  const saved = JSON.parse(readFileSync(file, 'utf8'))
+  expect(saved.language).toBe('English')
+  expect(saved.permissions.allow.sort()).toEqual([0, 1, 2, 3, 4].map(id => 'Read(./' + id + '.txt)'))
+}, 25000)
 
 test('settings never merge without the file lock and release it on error or a no-op', () => {
   const original = '{"language":"English"}'

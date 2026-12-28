@@ -106,10 +106,18 @@ async function writeSnapshot(
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
       // A replay may reuse only the same complete snapshot, never a symlink,
       // unrelated file, or partial write left by an earlier process.
+      // Windows does not implement O_NOFOLLOW. Check the directory entry
+      // against the open handle before reading and again before reuse.
+      const entry = await lstat(filepath, { bigint: true })
+      if (!entry.isFile() || entry.nlink !== 1n || entry.size !== BigInt(storedBytes)) {
+        throw new SnapshotMismatchError('Existing tool output is not a matching snapshot')
+      }
       const existing = await open(filepath, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
       try {
-        const stat = await existing.stat()
-        if (!stat.isFile() || stat.nlink !== 1 || stat.size !== storedBytes) throw new SnapshotMismatchError('Existing tool output is not a matching snapshot')
+        const stat = await existing.stat({ bigint: true })
+        if (stat.dev !== entry.dev || stat.ino !== entry.ino || stat.nlink !== 1n || stat.size !== entry.size) {
+          throw new SnapshotMismatchError('Existing tool output is not a matching snapshot')
+        }
         const existingHash = createHash('sha256'), buffer = Buffer.alloc(64 * 1024)
         let offset = 0
         while (offset < storedBytes) {
@@ -119,6 +127,11 @@ async function writeSnapshot(
           existingHash.update(buffer.subarray(0, bytesRead)); offset += bytesRead
         }
         if (offset !== storedBytes || existingHash.digest('hex') !== digest) throw new SnapshotMismatchError('Existing tool output has different content')
+        const current = await lstat(filepath, { bigint: true })
+        if (!current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino ||
+            current.nlink !== 1n || current.size !== stat.size || current.mtimeNs !== stat.mtimeNs) {
+          throw new SnapshotMismatchError('Existing tool output changed during verification')
+        }
       } finally { await existing.close() }
     }
     return { originalBytes, storedBytes, truncated: storedBytes < originalBytes || sourceChanged, sourceChanged }

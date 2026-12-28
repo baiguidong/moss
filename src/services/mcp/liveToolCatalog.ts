@@ -48,8 +48,12 @@ export class LiveToolCatalog {
   }
 
   private async read(): Promise<ListToolsResult> {
-    const timeout = AbortSignal.timeout(this.options.timeoutMs ?? 20_000)
-    const signal = this.options.signal ? AbortSignal.any([this.options.signal, timeout]) : timeout
+    // Keep the deadline live even when a pending transport has no active handles.
+    const deadline = new AbortController()
+    const timer = setTimeout(() => {
+      deadline.abort(new DOMException('MCP tool discovery timed out', 'TimeoutError'))
+    }, this.options.timeoutMs ?? 20_000)
+    const signal = this.options.signal ? AbortSignal.any([this.options.signal, deadline.signal]) : deadline.signal
     try {
       let pages = 0, retries = 0
       walk: for (;;) {
@@ -96,6 +100,8 @@ export class LiveToolCatalog {
       this.error = error instanceof Error ? error.message : String(error)
       this.options.failed?.(this.state())
       throw error
+    } finally {
+      clearTimeout(timer)
     }
   }
 }

@@ -84,13 +84,15 @@ export function createWorkspaceVersionService({ rootDir, gitPath = () => process
       ctx.signal?.throwIfAborted();
       const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
       Object.assign(env, {
-        GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull, GIT_ATTR_NOSYSTEM: '1',
+        // Git for Windows accepts /dev/null but rejects Node's Win32 device path.
+        GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? '/dev/null' : os.devNull, GIT_ATTR_NOSYSTEM: '1',
         GIT_TERMINAL_PROMPT: '0', GIT_AUTHOR_NAME: 'Moss', GIT_AUTHOR_EMAIL: 'workspace@localhost',
         GIT_COMMITTER_NAME: 'Moss', GIT_COMMITTER_EMAIL: 'workspace@localhost',
         ...(index ? { GIT_INDEX_FILE: index } : {}),
       });
       const child = spawn(typeof gitPath === 'function' ? gitPath() : gitPath, [
-        '--no-pager', `--git-dir=${ctx.repo}`, '-c', 'core.hooksPath=/dev/null', ...args,
+        '--no-pager', `--git-dir=${ctx.repo}`, '-c', 'core.hooksPath=/dev/null',
+        ...(process.platform === 'win32' ? ['-c', 'core.longpaths=true'] : []), ...args,
       ], { cwd, env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
       const chunks = [];
       let size = 0;

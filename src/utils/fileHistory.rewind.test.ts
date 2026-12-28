@@ -77,7 +77,7 @@ describe('file history rewind', () => {
   })
 
   for (const kind of ['hard', 'symbolic']) {
-    test.skipIf(kind === 'symbolic' && process.platform === 'win32')(`skips ${kind} links on restore and deletion`, async () => {
+    test(`skips ${kind} links on restore and deletion`, async () => {
       const messageId = randomUUID()
       const dir = await mkdtemp(join(root, 'links-'))
       const original = join(dir, 'original')

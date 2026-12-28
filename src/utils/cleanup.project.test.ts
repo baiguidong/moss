@@ -65,7 +65,7 @@ test('session expiry only prunes old child transcripts after their parent has go
   }
 })
 
-test.skipIf(process.platform === 'win32')('expiry does not traverse a linked results directory', async () => {
+test('expiry does not traverse a linked results directory', async () => {
   const root = await mkdtemp(join(tmpdir(), 'expiry-link-'))
   const read = spyOn(settings, 'getSettings_DEPRECATED').mockReturnValue({ cleanupPeriodDays: 30 })
   try {
@@ -75,7 +75,7 @@ test.skipIf(process.platform === 'win32')('expiry does not traverse a linked res
     const file = join(root, 'outside', 'old.txt')
     await writeFile(file, 'keep')
     await utimes(file, 1, 1)
-    await symlink(join(root, 'outside'), join(session, 'tool-results'))
+    await symlink(join(root, 'outside'), join(session, 'tool-results'), process.platform === 'win32' ? 'junction' : 'dir')
     expect(await cleanupProjectSessions(join(root, 'projects'))).toEqual({ messages: 0, errors: 0 })
     expect(await readdir(join(root, 'outside'))).toEqual(['old.txt'])
     expect((await cleanupProjectSessions(file)).errors).toBe(1)

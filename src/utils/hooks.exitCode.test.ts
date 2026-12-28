@@ -90,9 +90,11 @@ test('command hooks can still block after the working directory disappears', asy
       using currentDir = spyOn(cwd, 'getCwd').mockReturnValue(current)
       using originalDir = spyOn(state, 'getOriginalCwd').mockReturnValue(current)
       using projectDir = spyOn(state, 'getProjectRoot').mockReturnValue(project)
-      const result = await preTool('', 0, ['pwd -P >&2; exit 2'])
+      const windows = process.platform === 'win32'
+      const result = await preTool('', 0, [windows ? 'pwd -PW >&2; exit 2' : 'pwd -P >&2; exit 2'])
+      const physical = await realpath(expected)
       expect(result.find(r => r.blockingError)?.blockingError?.blockingError)
-        .toContain(await realpath(expected))
+        .toContain(windows ? physical.replaceAll('\\', '/') : physical)
     }
   } finally {
     await rm(root, { recursive: true, force: true })

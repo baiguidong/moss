@@ -470,8 +470,14 @@ export async function loadConversationForResume(
       // the resume pipeline sees the same metadata as the normal log path.
       log = await loadTranscriptFromFile(sourceJsonlFile)
     } else if (source === undefined) {
-      // --continue: load the most recent session.
-      log = (await loadMessageLogs())[0] ?? null
+      // An empty REPL can leave a mode-only file. Lite entries don't have
+      // messages until loaded, so check each candidate before selecting it.
+      for (const candidate of await loadMessageLogs()) {
+        const full = await loadFullLog(candidate)
+        if (!full.messages.length) continue
+        log = full
+        break
+      }
     } else if (typeof source === 'string') {
       // Load specific session by ID
       log = await getLastSessionLog(source as UUID)
