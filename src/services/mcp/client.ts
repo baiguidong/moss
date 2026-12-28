@@ -20,6 +20,7 @@ import type {
 } from '@anthropic-ai/sdk/resources/index.mjs'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import {
+  SseError,
   SSEClientTransport,
   type SSEClientTransportOptions,
 } from '@modelcontextprotocol/sdk/client/sse.js'
@@ -30,6 +31,7 @@ import { guardToolStream } from './guardToolStream.js'
 import { parsePromptArguments } from './promptArguments.js'
 import {
   StreamableHTTPClientTransport,
+  StreamableHTTPError,
   type StreamableHTTPClientTransportOptions,
 } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import {
@@ -1100,7 +1102,10 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           )
           logMCPError(name, error)
 
-          if (error instanceof UnauthorizedError) {
+          if (
+            error instanceof UnauthorizedError ||
+            (error instanceof SseError && error.code === 403)
+          ) {
             return handleRemoteAuthFailure(name, serverRef, 'sse')
           }
         } else if (serverRef.type === 'http' && error instanceof Error) {
@@ -1116,7 +1121,10 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           )
           logMCPError(name, error)
 
-          if (error instanceof UnauthorizedError) {
+          if (
+            error instanceof UnauthorizedError ||
+            (error instanceof StreamableHTTPError && error.code === 403)
+          ) {
             return handleRemoteAuthFailure(name, serverRef, 'http')
           }
         } else if (

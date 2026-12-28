@@ -32,6 +32,43 @@ async function call(client: ConnectedMCPServer, name: string, args: Record<strin
   return JSON.parse((result.content[0] as { text: string }).text)
 }
 
+test('remote connections distinguish forbidden responses from server failures', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-auth-'))
+  const previous = process.env.MOSS_CONFIG_DIR
+  const owner = session(root)
+  const server = createServer((req, res) => {
+    res.writeHead(req.url === '/forbidden' ? 403 : 500).end('fixture')
+  })
+  try {
+    process.env.MOSS_CONFIG_DIR = root
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('Expected local TCP server')
+    await owner.run(async () => {
+      for (const type of ['http', 'sse'] as const) {
+        for (const [route, expected] of [['forbidden', 'needs-auth'], ['error', 'failed']] as const) {
+          const client = await connectToServer(`${type}-${route}`, {
+            type, url: `http://127.0.0.1:${address.port}/${route}`, scope: 'dynamic',
+          })
+          expect(client.type).toBe(expected)
+        }
+      }
+      await waitFor(async () => {
+        const cache = await readFile(path.join(root, 'mcp-needs-auth-cache.json'), 'utf8').catch(() => '')
+        return cache.includes('http-forbidden') && cache.includes('sse-forbidden')
+      })
+    })
+  } finally {
+    server.closeAllConnections()
+    server.close()
+    await owner.dispose()
+    if (previous === undefined) delete process.env.MOSS_CONFIG_DIR
+    else process.env.MOSS_CONFIG_DIR = previous
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('HTTP MCP only replays ambiguous calls for read-only or idempotent tools', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-retry-'))
   const owner = session(root)
