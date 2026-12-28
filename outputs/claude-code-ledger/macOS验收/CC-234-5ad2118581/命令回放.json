@@ -1,0 +1,62 @@
+{
+  "official": [
+    {
+      "key": "add-json",
+      "code": 0,
+      "markers": [],
+      "placeholder": false,
+      "message": "Added http MCP server fixture381 to user config\n"
+    },
+    {
+      "key": "list",
+      "code": 0,
+      "markers": [],
+      "placeholder": true,
+      "message": "Checking MCP server health…\n\nfixture381: http://127.0.0.1:<port>/mcp/${MARKER_PATH}?code=${MARKER_QUERY} (HTTP) - ✘ Failed to connect — HTTP 500: SdkHttpError dialing http://127.0.0.1:<port>[redacted]?[redacted]=REDACTED (CLIENT_HTTP_NOT_IMPLEMENTED)\n"
+    },
+    {
+      "key": "get",
+      "code": 0,
+      "markers": [],
+      "placeholder": true,
+      "message": "fixture381:\n  Scope: User config (available in all your projects)\n  Status: ✘ Failed to connect\n  Issue: HTTP 500: SdkHttpError dialing http://127.0.0.1:<port>[redacted]?[redacted]=REDACTED (CLIENT_HTTP_NOT_IMPLEMENTED)\n  Type: http\n  URL: http://127.0.0.1:<port>/mcp/${MARKER_PATH}"
+    },
+    {
+      "key": "remove",
+      "code": 1,
+      "markers": [],
+      "placeholder": false,
+      "message": "MCP server \"fixture381\" exists in multiple scopes:\n  - Project config (shared via .mcp.json) (<tmp>/cwd/.mcp.json)\n  - User config (available in all your projects) (<tmp>/config/.claude.json)\n\nTo remove from a specific scope, use:\n  claude mcp remove fixture381 -s project\n  claud"
+    }
+  ],
+  "moss": [
+    {
+      "key": "add-json",
+      "code": 0,
+      "markers": [],
+      "placeholder": false,
+      "message": "Added http MCP server fixture381 to user config\n"
+    },
+    {
+      "key": "list",
+      "code": 0,
+      "markers": [],
+      "placeholder": true,
+      "message": "Checking MCP server health...\n\nfixture381: http://127.0.0.1:<port>/mcp/${MARKER_PATH}?code=${MARKER_QUERY} (HTTP) - ✗ Failed to connect - HTTP 500 from http://127.0.0.1:<port>\n"
+    },
+    {
+      "key": "get",
+      "code": 0,
+      "markers": [],
+      "placeholder": true,
+      "message": "fixture381:\n  Scope: User config (available in all your projects)\n  Status: ✗ Failed to connect - HTTP 500 from http://127.0.0.1:<port>\n  Type: http\n  URL: http://127.0.0.1:<port>/mcp/${MARKER_PATH}?code=${MARKER_QUERY}\n  Headers:\n    X-Test: ${MARKER_HEADER}\n\nTo remove this server"
+    },
+    {
+      "key": "remove",
+      "code": 1,
+      "markers": [],
+      "placeholder": false,
+      "message": "MCP server \"fixture381\" exists in multiple scopes:\n  - Project config (shared via .mcp.json) (<tmp>/cwd/.mcp.json)\n  - User config (available in all your projects) (<tmp>/config/moss.json)\n\nTo remove from a specific scope, use:\n  moss mcp remove \"fixture381\" -s project\n  moss mcp"
+    }
+  ]
+}
