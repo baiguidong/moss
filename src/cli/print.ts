@@ -3494,20 +3494,18 @@ function runHeadlessStreaming(
           // (which would delay processing of subsequent user messages /
           // interrupts for the duration of the API roundtrip).
           const { description, persist } = message.request
-          // Reuse the live controller only if it has not already been aborted
-          // (e.g. by interrupt()); an aborted signal would cancel title generation
-          // immediately throw APIUserAbortError → {title: null}.
-          const titleSignal = (
-            abortController && !abortController.signal.aborted
-              ? abortController
-              : createAbortController()
-          ).signal
+          // A title belongs to the session, independently of the current turn.
+          const titleSessionId = getSessionId()
           void (async () => {
             try {
-              const title = await generateSessionTitle(description, titleSignal)
+              const title = await generateSessionTitle(description, createAbortController().signal)
+              if (getSessionId() !== titleSessionId) {
+                sendControlResponseSuccess(message, { title: null })
+                return
+              }
               if (title && persist) {
                 try {
-                  saveAiGeneratedTitle(getSessionId() as UUID, title)
+                  saveAiGeneratedTitle(titleSessionId as UUID, title)
                 } catch (e) {
                   logError(e)
                 }
