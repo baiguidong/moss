@@ -1,0 +1,30 @@
+{
+  "id": "CC-163-9bfc933720",
+  "official": "2.1.346 win32",
+  "rea": {
+    "env402ro": "ev_4e0e8020e823db1ea3a19da9d0a6e31dce338166770a73a1a817a55c1c8f180c",
+    "env402plain": "ev_2b23952627228a875ae6fff9ba8f68d4280c9106cb8f14ce76b4f2e93d6aff5c",
+    "env402file": "ev_f75b431c4082183d951a542e5054184815e88090b10cc0471266fb58dc3778db"
+  },
+  "command": "echo BASH402:$WORK402",
+  "before": {
+    "plain": "BASH402:VALUE402",
+    "readonly": "BASH402:VALUE402",
+    "file": "ENOTDIR"
+  },
+  "officialAndFixed": {
+    "plain": "BASH402:VALUE402",
+    "readonly": "BASH402:VALUE402",
+    "file": "BASH402:",
+    "preserved": true,
+    "exit": 0
+  },
+  "electron": {
+    "env": "<engine>/<runtime-id>/env",
+    "text": "PATH400",
+    "tool": "BASH402:",
+    "keep": true,
+    "exit": 0
+  },
+  "commit": "4383c909"
+}
