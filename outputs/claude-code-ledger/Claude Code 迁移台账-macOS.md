@@ -802,7 +802,7 @@
 | CC-319-ee350965c5 B6427 | 待核对 | 共享 | 2.1.319 · 3336 | `` Fixed the `/diff` pane opening blank in sessions where 64 or more turns edited files `` | 功能与兼容 |  |
 | CC-318-44a987c7ff B6363 | 待核对 | 共享 | 2.1.318 · 3497 | `` Fixed workflows re-running finished agents when resumed after a usage limit `` | 功能与兼容 |  |
 | CC-318-b9df6ca16a B6361 | 待核对 | 共享 | 2.1.318 · 3495 | `` Fixed a restarted session dropping its interrupted turn when the restart came right after Claude read a large image or retried a tool call `` | 功能与兼容 |  |
-| CC-318-a7c0c7db3f B6348 | 待核对 | 共享 | 2.1.318 · 3481 | `` Fixed custom slash commands that fail, or that only Claude can invoke, printing nothing in `claude -p` and SDK sessions `` | 功能与兼容 |  |
+| CC-318-a7c0c7db3f B6348 | 已迁移 | 共享 | 2.1.318 · 3481 | `` Fixed custom slash commands that fail, or that only Claude can invoke, printing nothing in `claude -p` and SDK sessions `` | 功能与兼容 | macOS · 受限技能和展开失败返回原因，单次执行失败时退出码为 1 · b0a24c0a · [验收](macOS验收/CC-318-a7c0c7db3f/验收记录.md) |
 | CC-318-9020263f7c B6346 | 待核对 | 共享 | 2.1.318 · 3479 | `` Fixed idle compaction replacing a conversation with a reply that was not a summary `` | 功能与兼容 |  |
 | CC-317-70230b79b3 B6296 | 待核对 | 共享 | 2.1.317 · 3597 | `` Fixed resumed sessions telling Claude again about a file change it already knew about `` | 功能与兼容 |  |
 | CC-317-51b7c4f269 B6284 | 待核对 | 共享 | 2.1.317 · 3585 | `` Fixed "Prompt is too long" after automatic compaction in sessions whose very large CLAUDE.md changed since it was last sent `` | 功能与兼容 |  |

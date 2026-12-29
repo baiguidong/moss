@@ -1,0 +1,497 @@
+{
+ "skill438Up": {
+  "id": "ev_627fbf82049908703f5f6eed749a775941fe10a27c43830f9574f4addc94f582",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"This skill can only be invoked by Claude, not directly by users. Ask Claude to use the \\\"check438\\\" skill for you.\""
+    }
+   },
+   {
+    "key": "fail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"Shell command permission check failed for pattern \\\"!`exit 37`\\\": This command requires approval\""
+    }
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"This skill can only be invoked by Claude, not directly by users. Ask Claude to use the \\\"check438\\\" skill for you.\""
+    }
+   },
+   {
+    "key": "cmdfail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"Shell command permission check failed for pattern \\\"!`exit 37`\\\": This command requires approval\""
+    }
+   }
+  ]
+ },
+ "skill438Old": {
+  "id": "ev_26a93d210271c3871deab05015f40d49b7240cd907980807f1a1fba94c24ed4a",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"\""
+    }
+   },
+   {
+    "key": "fail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"\""
+    }
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"\""
+    }
+   },
+   {
+    "key": "cmdfail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"\""
+    }
+   }
+  ]
+ },
+ "skill438Final": {
+  "id": "ev_76f6239ced27354fe46808af1a0d6bf6fffe0490672bdfde6422929fca9c8cd6",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \\\"check438\\\" skill for you.\""
+    }
+   },
+   {
+    "key": "fail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"Shell command permission check failed for pattern \\\"!`exit 37`\\\": This command requires approval\""
+    }
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"END353\""
+    }
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \\\"check438\\\" skill for you.\""
+    }
+   },
+   {
+    "key": "cmdfail",
+    "code": 0,
+    "calls": 0,
+    "result": {
+     "name": "result",
+     "status": "success",
+     "error": false,
+     "text": "\"Shell command permission check failed for pattern \\\"!`exit 37`\\\": This command requires approval\""
+    }
+   }
+  ]
+ },
+ "skill439Up": {
+  "id": "ev_23e73466d4ea11d06fc82f5d8570827d4957c2ea756f7416140dcad5de8bedf1",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Claude, not directly by users. Ask Claude to use the \"check438\" skill for you."
+   },
+   {
+    "key": "fail",
+    "code": 1,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Claude, not directly by users. Ask Claude to use the \"check438\" skill for you."
+   },
+   {
+    "key": "cmdfail",
+    "code": 1,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   }
+  ]
+ },
+ "skill439New": {
+  "id": "ev_fdc5529b1a2190bb556fed1f1f26a8e54bc4559e9d1dfa52348cc1a050e0ae15",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \"check438\" skill for you."
+   },
+   {
+    "key": "fail",
+    "code": 0,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \"check438\" skill for you."
+   },
+   {
+    "key": "cmdfail",
+    "code": 0,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   }
+  ]
+ },
+ "skill439Final": {
+  "id": "ev_b4b01b926294cc220ce5722f6d8eb242f2f08843ce594cfb8ba8111efd4d8a7c",
+  "samples": [
+   {
+    "key": "ok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \"check438\" skill for you."
+   },
+   {
+    "key": "fail",
+    "code": 1,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   },
+   {
+    "key": "cmdok",
+    "code": 0,
+    "calls": 1,
+    "result": "END353"
+   },
+   {
+    "key": "cmdhidden",
+    "code": 0,
+    "calls": 0,
+    "result": "This skill can only be invoked by Moss, not directly by users. Ask Moss to use the \"check438\" skill for you."
+   },
+   {
+    "key": "cmdfail",
+    "code": 1,
+    "calls": 0,
+    "result": "Shell command permission check failed for pattern \"!`exit 37`\": This command requires approval"
+   }
+  ]
+ },
+ "skill440Up": {
+  "id": "ev_9ef57695e9bd57f311a2ad11249ad9d62ebd0038fdc883fa8f78fc88e3c364c1",
+  "samples": [
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ly by users. Ask Claude to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "fail",
+    "code": 1,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   },
+   {
+    "key": "streamhidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ly by users. Ask Claude to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "streamfail",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   }
+  ]
+ },
+ "skill440Old": {
+  "id": "ev_9f7a96eda90602e19599bb926d08ca5cfa4c5a48a17deca61128403aebb62e4a",
+  "samples": [
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ctly by users. Ask Moss to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "fail",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   },
+   {
+    "key": "streamhidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ctly by users. Ask Moss to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "streamfail",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   }
+  ]
+ },
+ "skill440New": {
+  "id": "ev_ed0a00b005e88fae1e4d1821ce65dfe08935f850a051d15b5286a554e2be7332",
+  "samples": [
+   {
+    "key": "hidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ctly by users. Ask Moss to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "fail",
+    "code": 1,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   },
+   {
+    "key": "streamhidden",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "ctly by users. Ask Moss to use the \"check438\" skill for you."
+     ]
+    ]
+   },
+   {
+    "key": "streamfail",
+    "code": 0,
+    "calls": 0,
+    "result": [
+     [
+      "success",
+      false,
+      "led for pattern \"!`exit 37`\": This command requires approval"
+     ]
+    ]
+   }
+  ]
+ }
+}
