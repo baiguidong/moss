@@ -1011,17 +1011,23 @@ function checkDenyRuleForGuessedPath(
   return denyRule ? { resolvedPath, rule: denyRule } : null
 }
 
-/**
- * Validates a file system path, handling tilde expansion.
- */
+// Parameter values after a colon and redirection targets still include the
+// PowerShell delimiters. Ordinary string arguments already use the AST value.
+function rawPathValue(raw: string): string {
+  if (getPlatform() !== 'windows' || raw.length < 2) return raw
+  if (raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1).replaceAll("''", "'")
+  if (raw.startsWith('"') && raw.endsWith('"')) return raw.slice(1, -1)
+  return raw
+}
+
 function validatePath(
   filePath: string,
   cwd: string,
   toolPermissionContext: ToolPermissionContext,
   operationType: FileOperationType,
 ): ResolvedPathCheckResult {
-  // Remove surrounding quotes if present
-  const cleanPath = expandTilde(filePath.replace(/^['"]|['"]$/g, ''))
+  const windows = getPlatform() === 'windows'
+  const cleanPath = expandTilde(windows ? filePath : filePath.replace(/^['"]|['"]$/g, ''))
 
   // SECURITY: PowerShell Core normalizes backslashes to forward slashes on all
   // platforms, but path.resolve on Linux/Mac treats them as literal characters.
@@ -1260,6 +1266,16 @@ function validatePath(
     operationType,
     isCanonical ? [resolvedPath] : undefined,
   )
+  if (windows && /['"]/.test(filePath) && result.allowed) {
+    return {
+      allowed: false,
+      resolvedPath,
+      decisionReason: {
+        type: 'other',
+        reason: 'Paths containing quote characters require manual approval',
+      },
+    }
+  }
   return {
     allowed: result.allowed,
     resolvedPath,
@@ -1377,7 +1393,7 @@ function extractPathsFromCommand(cmd: ParsedCommandElement): {
           if (hasComplexColonValue(rawValue)) {
             hasUnvalidatablePathArg = true
           } else {
-            value = rawValue
+            value = rawPathValue(rawValue)
           }
         } else {
           // Standard syntax: -Path value
@@ -1408,7 +1424,7 @@ function extractPathsFromCommand(cmd: ParsedCommandElement): {
           if (hasComplexColonValue(rawValue)) {
             hasUnvalidatablePathArg = true
           } else {
-            value = rawValue
+            value = rawPathValue(rawValue)
           }
         } else {
           const nextVal = args[i + 1]
@@ -1482,7 +1498,7 @@ function extractPathsFromCommand(cmd: ParsedCommandElement): {
         if (colonIdx > 0) {
           const rawValue = arg.substring(colonIdx + 1)
           if (!hasComplexColonValue(rawValue)) {
-            paths.push(rawValue)
+            paths.push(rawPathValue(rawValue))
           }
         }
         // Continue the loop so we still extract any recognizable paths
@@ -1948,7 +1964,7 @@ function checkPathConstraintsForStatement(
           if (isNullRedirectionTarget(redir.target)) continue
 
           const { allowed, resolvedPath, decisionReason } = validatePath(
-            redir.target,
+            rawPathValue(redir.target),
             cwd,
             toolPermissionContext,
             'create',
@@ -2001,7 +2017,7 @@ function checkPathConstraintsForStatement(
       if (isNullRedirectionTarget(redir.target)) continue
 
       const { allowed, resolvedPath, decisionReason } = validatePath(
-        redir.target,
+        rawPathValue(redir.target),
         cwd,
         toolPermissionContext,
         'create',
