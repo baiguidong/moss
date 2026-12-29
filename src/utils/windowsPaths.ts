@@ -100,16 +100,15 @@ export function setShellIfWindows(): void {
  * Find the path where `bash.exe` included with git-bash exists, exiting the process if not found.
  */
 export const findGitBashPath = memoize((): string => {
-  if (process.env.CLAUDE_CODE_GIT_BASH_PATH) {
-    if (isExecutableFile(process.env.CLAUDE_CODE_GIT_BASH_PATH)) {
-      return process.env.CLAUDE_CODE_GIT_BASH_PATH
+  const configured = process.env.CLAUDE_CODE_GIT_BASH_PATH
+  if (configured) {
+    if (/^(?:bash|sh)(?:\.exe)?$/i.test(pathWin32.basename(configured)) && isExecutableFile(configured)) {
+      return configured
     }
     // biome-ignore lint/suspicious/noConsole:: intentional console output
     console.error(
-      `Claude Code was unable to find CLAUDE_CODE_GIT_BASH_PATH path "${process.env.CLAUDE_CODE_GIT_BASH_PATH}"`,
+      'Warning: ignoring CLAUDE_CODE_GIT_BASH_PATH. Expected a path to bash.exe or sh.exe. Searching for Git Bash instead.',
     )
-    // eslint-disable-next-line custom-rules/no-process-exit
-    process.exit(1)
   }
 
   const gitPath = findExecutable('git')
