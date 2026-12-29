@@ -14,7 +14,7 @@ import { installStreamJsonStdoutGuard } from 'src/utils/streamJsonStdoutGuard.js
 import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool } from 'src/tools.js'
-import { dynamicMcpComparisonConfig, updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { dynamicMcpComparisonConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
 import { retryHeadlessMcpConnection } from '../services/mcp/headlessRetry.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
@@ -219,6 +219,7 @@ import {
   setupSdkMcpClients,
   connectToServer,
   clearServerCache,
+  fetchCommandsForClient,
   fetchToolsForClient,
   areMcpConfigsEqual,
   reconnectMcpServerImpl,
@@ -1703,13 +1704,14 @@ function runHeadlessStreaming(
         void retryHeadlessMcpConnection(initial, {
           pendingChanges: () => mcpChangesPromise,
           current: () => getAppState().mcp.clients.find(c => c.name === name),
-          publish: ({ client, tools }) => {
+          publish: ({ client, tools, commands }) => {
             dynamicMcpState = updateDynamicMcpServer(dynamicMcpState, client, tools)
             setAppState(prev => ({
               ...prev,
               mcp: {
                 ...prev.mcp,
                 clients: prev.mcp.clients.map(c => c.name === name ? client : c),
+                commands: updateDynamicMcpCommands(prev.mcp.commands, [name], commands),
                 tools: uniqBy([
                   ...prev.mcp.tools.filter(t => !toolBelongsToMcpServer(t, name)),
                   ...tools,
@@ -4912,6 +4914,7 @@ export async function reconcileMcpServers(
 
   let newClients = [...currentState.clients]
   let newTools = [...currentState.tools]
+  const discoveredCommands: Command[] = []
 
   // Remove old servers (including ones being replaced)
   for (const name of [...toRemove, ...toReplace]) {
@@ -4959,8 +4962,12 @@ export async function reconcileMcpServers(
       newClients.push(client)
 
       if (client.type === 'connected') {
-        const serverTools = await fetchToolsForClient(client)
+        const [serverTools, serverCommands] = await Promise.all([
+          fetchToolsForClient(client),
+          fetchCommandsForClient(client),
+        ])
         newTools.push(...serverTools)
+        discoveredCommands.push(...serverCommands)
       } else if (client.type === 'failed') {
         errors[name] = client.error || 'Connection failed'
       }
@@ -5019,6 +5026,9 @@ export async function reconcileMcpServers(
         ...prev.mcp,
         tools: [...nonDynamicTools, ...newTools],
         clients: [...nonDynamicClients, ...newClients],
+        commands: updateDynamicMcpCommands(
+          prev.mcp.commands, [...toRemove, ...toReplace, ...toAdd], discoveredCommands,
+        ),
       },
     }
   })

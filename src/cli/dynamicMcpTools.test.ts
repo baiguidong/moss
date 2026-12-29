@@ -1,6 +1,18 @@
 import { expect, test } from 'bun:test'
-import { dynamicMcpComparisonConfig, updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { dynamicMcpComparisonConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
+import type { Command } from '../commands.js'
 import type { DynamicMcpState } from './print.js'
+
+test('replacing or removing a dynamic MCP server leaves adjacent prompt commands intact', () => {
+  const commands = [
+    { name: 'mcp__fixture__old' }, { name: 'mcp__fixture_extra__keep' },
+  ] as Command[]
+  const fresh = [{ name: 'mcp__fixture__new' }] as Command[]
+  const updated = updateDynamicMcpCommands(commands, ['fixture'], fresh)
+  expect(updated).toEqual([commands[1], ...fresh])
+  expect(updateDynamicMcpCommands(updated, ['fixture'], [])).toEqual([commands[1]])
+  expect(updateDynamicMcpCommands(updated, [], [])).toEqual(updated)
+})
 
 test('dynamic HTTP comparison ignores key order without changing the transport URL', () => {
   const config = (query: string) => ({

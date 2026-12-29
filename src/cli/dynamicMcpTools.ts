@@ -1,7 +1,20 @@
 import type { Tools } from '../Tool.js'
+import type { Command } from '../commands.js'
+import { commandBelongsToServer } from '../services/mcp/utils.js'
 import { toolBelongsToMcpServer } from '../services/mcp/mcpStringUtils.js'
 import type { MCPServerConnection, ScopedMcpServerConfig } from '../services/mcp/types.js'
 import type { DynamicMcpState } from './print.js'
+
+export function updateDynamicMcpCommands(
+  existing: readonly Command[],
+  changedServers: string[],
+  discovered: Command[],
+): Command[] {
+  return [
+    ...existing.filter(command => !changedServers.some(name => commandBelongsToServer(command, name))),
+    ...discovered,
+  ]
+}
 
 /** Compare raw query keys stably. URLSearchParams would also rewrite escapes and bare keys. */
 export function dynamicMcpComparisonConfig(config: ScopedMcpServerConfig): ScopedMcpServerConfig {
