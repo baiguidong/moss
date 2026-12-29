@@ -1,0 +1,1409 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "8b1050ce",
+  "New": "Moss SSE fallback",
+  "cdp": {
+    "Before": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "422",
+        "calls": 0,
+        "starts": 1,
+        "events": [
+          {
+            "has": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "visible": true
+      },
+      {
+        "key": "404",
+        "calls": 0,
+        "starts": 1,
+        "events": [
+          {
+            "has": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "visible": true
+      },
+      {
+        "key": "403",
+        "calls": 0,
+        "starts": 1,
+        "events": [
+          {
+            "has": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "visible": true
+      }
+    ],
+    "After": [
+      {
+        "key": "ok",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "422",
+        "calls": 1,
+        "starts": 4,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "404",
+        "calls": 1,
+        "starts": 4,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "403",
+        "calls": 0,
+        "starts": 1,
+        "events": [
+          {
+            "has": false,
+            "result": []
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "visible": true
+      }
+    ]
+  },
+  "captures": [
+    {
+      "key": "470Up",
+      "evidence_id": "ev_0bf351025bafa5a290a296bb1dec71a56646d4a37e5661bd8e5e5dd708e9f230",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "404-1-680",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 5002
+        },
+        {
+          "key": "404-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "405-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        },
+        {
+          "key": "400-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "406-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        },
+        {
+          "key": "403-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        },
+        {
+          "key": "501-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 1
+        },
+        {
+          "key": "503-1-980-deny",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "POST server/discover", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 1
+        }
+      ]
+    },
+    {
+      "key": "470Old",
+      "evidence_id": "ev_7b6c9724c7cc1a2d3f50842bf73d6adaf1b49845ada87cb7e52d125b178b6318",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "404-1-680",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "404-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "405-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "400-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "406-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "403-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "501-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "503-1-980-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 3
+        }
+      ]
+    },
+    {
+      "key": "470New",
+      "evidence_id": "ev_2cc4e50b4769574c89425cdd51c46876cac96959da09519757321ee488156952",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "404-1-680",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 5823
+        },
+        {
+          "key": "404-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 63
+        },
+        {
+          "key": "405-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 13
+        },
+        {
+          "key": "400-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 18
+        },
+        {
+          "key": "406-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 221
+        },
+        {
+          "key": "403-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 8
+        },
+        {
+          "key": "501-1-680-deny",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 11
+        },
+        {
+          "key": "503-1-980-deny",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 6
+        }
+      ]
+    },
+    {
+      "key": "471Up",
+      "evidence_id": "ev_ea34ad7701a33a4dae960506f9486f88b72f41e9e800cd21a2beff49a96d989d",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 10
+        },
+        {
+          "key": "400-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 12
+        },
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 1
+        },
+        {
+          "key": "404-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "405-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 6
+        },
+        {
+          "key": "406-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 8
+        },
+        {
+          "key": "408-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 7
+        },
+        {
+          "key": "409-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 6
+        },
+        {
+          "key": "410-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "415-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 6
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        },
+        {
+          "key": "499-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "500-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "POST server/discover", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 2
+        },
+        {
+          "key": "501-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 10
+        },
+        {
+          "key": "503-1-850",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "POST server/discover", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 1
+        }
+      ]
+    },
+    {
+      "key": "471Old",
+      "evidence_id": "ev_de4755402e86282d7bb7806c049ef215c2c842c7b9fb99a06111ca7f1d7a27d8",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 40
+        },
+        {
+          "key": "400-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "404-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "405-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "406-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "408-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "409-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "410-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "415-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "499-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "500-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 3
+        },
+        {
+          "key": "501-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "503-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 3
+        }
+      ]
+    },
+    {
+      "key": "471New",
+      "evidence_id": "ev_904e24f302dae67ba15ed66e69fc0e116ab7c24bc01358b3906b8209e1b06165",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 129
+        },
+        {
+          "key": "400-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 171
+        },
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 128
+        },
+        {
+          "key": "404-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 106
+        },
+        {
+          "key": "405-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 145
+        },
+        {
+          "key": "406-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 225
+        },
+        {
+          "key": "408-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 67
+        },
+        {
+          "key": "409-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 53
+        },
+        {
+          "key": "410-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 77
+        },
+        {
+          "key": "415-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 55
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 63
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "499-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 47
+        },
+        {
+          "key": "500-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 4
+        },
+        {
+          "key": "501-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 5
+        },
+        {
+          "key": "503-1-850",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 4
+        }
+      ]
+    },
+    {
+      "key": "471UpB",
+      "evidence_id": "ev_542d3f342548d539530b3ae1bd94f12f410c353ef5bd7ea6a3bc095e8418d04b",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "401-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 21
+        },
+        {
+          "key": "402-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 12
+        },
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "411-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 57
+        },
+        {
+          "key": "412-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 16
+        },
+        {
+          "key": "413-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 4
+        },
+        {
+          "key": "414-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 9
+        },
+        {
+          "key": "416-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        },
+        {
+          "key": "418-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 8
+        },
+        {
+          "key": "421-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 9
+        },
+        {
+          "key": "425-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 13
+        },
+        {
+          "key": "426-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 4
+        },
+        {
+          "key": "431-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 16
+        },
+        {
+          "key": "451-1-700",
+          "cli": 0,
+          "methods": [ "POST server/discover", "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 26
+        }
+      ]
+    },
+    {
+      "key": "471OldB",
+      "evidence_id": "ev_ff50110207ea028412e28618d514ca9f8ba0872149fd3ced4730faabae1decf1",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "401-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 12
+        },
+        {
+          "key": "402-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        },
+        {
+          "key": "411-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "412-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "413-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 5
+        },
+        {
+          "key": "414-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 7
+        },
+        {
+          "key": "416-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "418-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 5
+        },
+        {
+          "key": "421-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 36
+        },
+        {
+          "key": "425-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 12
+        },
+        {
+          "key": "426-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "431-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        },
+        {
+          "key": "451-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        }
+      ]
+    },
+    {
+      "key": "471NewB",
+      "evidence_id": "ev_13ae617cc8eca00200e8e3e34f9428c4877c1619a0a63d8dd49b1494bfd094de",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "401-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 29
+        },
+        {
+          "key": "402-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 594
+        },
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize" ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 25
+        },
+        {
+          "key": "411-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 146
+        },
+        {
+          "key": "412-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 108
+        },
+        {
+          "key": "413-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 241
+        },
+        {
+          "key": "414-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 61
+        },
+        {
+          "key": "416-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 83
+        },
+        {
+          "key": "418-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 68
+        },
+        {
+          "key": "421-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "POST initialize", "POST notifications/initialized", "GET", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 0,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 53
+        },
+        {
+          "key": "425-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 66
+        },
+        {
+          "key": "426-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 42
+        },
+        {
+          "key": "431-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 62
+        },
+        {
+          "key": "451-1-700",
+          "cli": 0,
+          "methods": [ "POST initialize", "GET", "POST initialize", "POST notifications/initialized", "POST tools/list", "POST prompts/list", "POST prompts/get" ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 44
+        }
+      ]
+    }
+  ]
+}

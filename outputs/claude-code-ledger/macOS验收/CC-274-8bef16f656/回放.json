@@ -1,0 +1,213 @@
+{
+  "shared": "../CC-265-1815172cc8/回放.json",
+  "captures": [
+    {
+      "key": "471Up",
+      "evidence_id": "ev_ea34ad7701a33a4dae960506f9486f88b72f41e9e800cd21a2beff49a96d989d",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [
+            "POST server/discover",
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 1
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [
+            "POST server/discover",
+            "POST initialize",
+            "GET",
+            "POST initialize",
+            "POST notifications/initialized",
+            "POST tools/list",
+            "POST prompts/list",
+            "POST prompts/get"
+          ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 6
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [
+            "POST server/discover",
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        }
+      ]
+    },
+    {
+      "key": "471Old",
+      "evidence_id": "ev_de4755402e86282d7bb7806c049ef215c2c842c7b9fb99a06111ca7f1d7a27d8",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 3
+        }
+      ]
+    },
+    {
+      "key": "471New",
+      "evidence_id": "ev_904e24f302dae67ba15ed66e69fc0e116ab7c24bc01358b3906b8209e1b06165",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "403-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 128
+        },
+        {
+          "key": "422-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize",
+            "GET",
+            "POST initialize",
+            "POST notifications/initialized",
+            "POST tools/list",
+            "POST prompts/list",
+            "POST prompts/get"
+          ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 63
+        },
+        {
+          "key": "429-1-850",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 4
+        }
+      ]
+    },
+    {
+      "key": "471UpB",
+      "evidence_id": "ev_542d3f342548d539530b3ae1bd94f12f410c353ef5bd7ea6a3bc095e8418d04b",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [
+            "POST server/discover",
+            "POST initialize",
+            "GET",
+            "POST initialize",
+            "POST notifications/initialized",
+            "POST tools/list",
+            "POST prompts/list",
+            "POST prompts/get"
+          ],
+          "legacy": 1,
+          "get": 1,
+          "prompt": 1,
+          "expanded": true,
+          "ackMs": 5
+        }
+      ]
+    },
+    {
+      "key": "471OldB",
+      "evidence_id": "ev_ff50110207ea028412e28618d514ca9f8ba0872149fd3ced4730faabae1decf1",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 2
+        }
+      ]
+    },
+    {
+      "key": "471NewB",
+      "evidence_id": "ev_13ae617cc8eca00200e8e3e34f9428c4877c1619a0a63d8dd49b1494bfd094de",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "407-1-700",
+          "cli": 0,
+          "methods": [
+            "POST initialize"
+          ],
+          "legacy": 0,
+          "get": 0,
+          "prompt": 0,
+          "expanded": false,
+          "ackMs": 25
+        }
+      ]
+    }
+  ]
+}
