@@ -2987,6 +2987,15 @@ async function* queryModelAttempt(
       errorFromRetry.originalError.status === 404
 
     if (is404StreamCreationError) {
+      // An unavailable model cannot be recovered by changing the transport.
+      if (
+        options.agentId &&
+        options.fallbackModel &&
+        options.fallbackModel !== options.model &&
+        /\bmodel\b/i.test((errorFromRetry.originalError as APIError).message)
+      ) {
+        throw new FallbackTriggeredError(options.model, options.fallbackModel)
+      }
       // 404 is thrown at .withResponse() before streamRequestId is assigned,
       // and CannotRetryError means every retry failed — so grab the failed
       // request's ID from the error header instead.

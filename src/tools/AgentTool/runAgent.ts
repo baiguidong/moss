@@ -663,6 +663,7 @@ export async function* runAgent({
     debug: toolUseContext.options.debug,
     verbose: toolUseContext.options.verbose,
     mainLoopModel: resolvedAgentModel,
+    fallbackModel: toolUseContext.options.fallbackModel,
     ...(!model && agentDefinition.modelRole
       ? { modelRole: agentDefinition.modelRole }
       : {}),
@@ -779,6 +780,7 @@ export async function* runAgent({
       systemContext: resolvedSystemContext,
       canUseTool,
       toolUseContext: agentToolUseContext,
+      fallbackModel: agentOptions.fallbackModel,
       querySource,
       maxTurns: maxTurns ?? agentDefinition.maxTurns,
     })) {
