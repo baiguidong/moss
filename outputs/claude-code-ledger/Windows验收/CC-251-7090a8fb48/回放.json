@@ -1,0 +1,51 @@
+{
+  "id": "CC-251-7090a8fb48",
+  "official": "2.1.346 win32",
+  "rea": {
+    "link416read": "ev_fa170bef1c9c2cf191f4f7cc29bce554bf602d38ed196736262999520e5d5739",
+    "link416write": "ev_e7e3e605469e44223ef473f2d68a3665a6bbe4647a13da3136a52ee29e8487a1",
+    "link416readsame": "ev_67b289581d5546100eb1fdd985b73d3ed769b2ff13d061dd4ed882ac48895b3b",
+    "link416writesame": "ev_1286710c7f8cd6c5591f40ebd288bb0351d08b7d8b2f22a32d15f55a9034273a",
+    "link416edit": "ev_6932778fc579f519f0913cc4cc7053c4ebabc42fa0d03c01c2a5dbe53f7872f7",
+    "link416editsame": "ev_a9a59407cb68e802fa7791ab6f7aaa60c8630acedf091dbbb5d801e5e3072ebd"
+  },
+  "before": {
+    "changedRead": "SECOND416",
+    "createdIn": "B"
+  },
+  "officialAndFixed": {
+    "changed": {
+      "read": "blocked",
+      "write": [
+        false,
+        false
+      ],
+      "edited": [
+        false,
+        false
+      ]
+    },
+    "stable": {
+      "read": "FIRST416",
+      "write": [
+        true,
+        false
+      ],
+      "edited": [
+        true,
+        false
+      ]
+    }
+  },
+  "cdp": {
+    "mode": "default",
+    "approved": true,
+    "changed": true,
+    "created": [
+      false,
+      false
+    ],
+    "exit": 0
+  },
+  "commit": "d0427472"
+}
