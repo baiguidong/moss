@@ -278,7 +278,10 @@ function isMcpServerDenied(
       for (const entry of settings.deniedMcpServers) {
         if (
           isMcpServerCommandEntry(entry) &&
-          commandArraysMatch(entry.serverCommand, serverCommand)
+          commandArraysMatch(
+            entry.serverCommand.map(arg => expandEnvVarsInString(arg).expanded),
+            serverCommand,
+          )
         ) {
           return true
         }
@@ -290,7 +293,7 @@ function isMcpServerDenied(
       for (const entry of settings.deniedMcpServers) {
         if (
           isMcpServerUrlEntry(entry) &&
-          urlMatchesPattern(serverUrl, entry.serverUrl, true)
+          urlMatchesPattern(serverUrl, expandEnvVarsInString(entry.serverUrl).expanded, true)
         ) {
           return true
         }

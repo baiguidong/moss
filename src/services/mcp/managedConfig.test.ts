@@ -63,6 +63,30 @@ test('reconnect rechecks current policy for settings servers only', () => {
   }
 })
 
+test('MCP denials expand URL and command variables without changing the original settings', () => {
+  const settings = getInitialSettings()
+  const saved = { ...settings }
+  const original = process.env.MOSS_TEST_MCP_RULE
+  try {
+    const variable = '${MOSS_TEST_MCP_RULE}'
+    settings.deniedMcpServers = [{ serverUrl: variable + '/mcp' }, { serverCommand: [variable, 'run'] }]
+    process.env.MOSS_TEST_MCP_RULE = 'https://local.test'
+    const remote = { type: 'http' as const, url: 'https://local.test/mcp', scope: 'project' as const }
+    expect(getMcpPolicyBlockReason('server', remote)).toBeTruthy()
+    process.env.MOSS_TEST_MCP_RULE = 'node'
+    expect(getMcpPolicyBlockReason('server', remote)).toBeNull()
+    expect(getMcpPolicyBlockReason('server', {
+      type: 'stdio', command: 'node', args: ['run'], scope: 'project',
+    })).toBeTruthy()
+    expect(settings.deniedMcpServers[0]).toEqual({ serverUrl: variable + '/mcp' })
+  } finally {
+    delete settings.deniedMcpServers
+    Object.assign(settings, saved)
+    if (original === undefined) delete process.env.MOSS_TEST_MCP_RULE
+    else process.env.MOSS_TEST_MCP_RULE = original
+  }
+})
+
 test('MCP URL policies fold host case without folding paths or queries', () => {
   const settings = getInitialSettings()
   const snapshot = { ...settings }
