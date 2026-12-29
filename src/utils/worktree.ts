@@ -248,6 +248,8 @@ type WorktreeCreateResult =
 // GIT_ASKPASS='' disables askpass GUI programs.
 // stdin: 'ignore' closes stdin so interactive prompts can't block.
 const GIT_NO_PROMPT_ENV = {
+  // Git Credential Manager can still open a GUI with terminal prompts disabled.
+  GCM_INTERACTIVE: 'never',
   GIT_TERMINAL_PROMPT: '0',
   GIT_ASKPASS: '',
 }
