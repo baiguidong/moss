@@ -89,6 +89,7 @@ import { acknowledgeTaskNotification, nextTaskNotification } from './utils/messa
 import {
   flushSessionStorage,
   recordTranscript,
+  removeTranscriptMessage,
 } from './utils/sessionStorage.js'
 import { asSystemPrompt } from './utils/systemPromptType.js'
 import { resolveThemeSetting } from './utils/systemTheme.js'
@@ -1014,6 +1015,13 @@ export class QueryEngine {
       taskBudget,
     })
     for await (const message of response) {
+      // A synthetic message_stop without a final delta can be followed by
+      // tombstones. Let those retract abandoned blocks before SDK delivery.
+      if (!includePartialMessages && !awaitingFinalUsage &&
+          emittedAssistants.length && message.type !== 'tombstone') {
+        yield* emittedAssistants
+        emittedAssistants.length = 0
+      }
       attachToolSources(message, processUserInputContext.options.tools)
       // Record assistant, user, and compact boundary messages
       if (
@@ -1082,9 +1090,20 @@ export class QueryEngine {
       }
 
       switch (message.type) {
-        case 'tombstone':
-          // Tombstone messages are control signals for removing messages, skip them
+        case 'tombstone': {
+          // A fallback replaced a completed block. Drop it from both
+          // histories before the replacement gets linked to its parent.
+          const { uuid } = message.message
+          for (const list of [messages, this.mutableMessages, responseAssistants, emittedAssistants]) {
+            const index = list.findIndex(item => item.uuid === uuid)
+            if (index >= 0) list.splice(index, 1)
+          }
+          if (persistSession) {
+            await flushSessionStorage()
+            await removeTranscriptMessage(uuid)
+          }
           break
+        }
         case 'assistant':
           // Capture stop_reason if already set (synthetic messages). For
           // streamed responses, this is null at content_block_stop time;
@@ -1169,10 +1188,6 @@ export class QueryEngine {
             }
             awaitingFinalUsage = false
             if (persistSession) await recordTranscript(messages)
-            if (!includePartialMessages) {
-              yield* emittedAssistants
-              emittedAssistants.length = 0
-            }
             // A user interrupt closes the SDK stream without a billed result.
             if (!this.abortController.signal.aborted) {
               this.totalUsage = accumulateUsage(
@@ -1419,7 +1434,7 @@ export class QueryEngine {
         : 'n/a'
 
     if (persistSession) await recordTranscript(messages)
-    if (!includePartialMessages && awaitingFinalUsage) yield* emittedAssistants
+    if (!includePartialMessages) yield* emittedAssistants
 
     // A client can terminate the process as soon as it receives the result.
     if (persistSession) await flushSessionStorage()

@@ -473,6 +473,52 @@ describe('SDK final usage end-to-end', () => {
     })
   })
 
+  test('a completed block retracted by fallback stays out of SDK history and the transcript', async () => {
+    // VCR buffers the entire stream and fires the fallback callback before
+    // the first block reaches the consumer. Exercise live event ordering.
+    const vcr = await import('./services/vcr.js')
+    const live = spyOn(vcr, 'withStreamingVCR').mockImplementation(
+      (...[, stream]: Parameters<typeof vcr.withStreamingVCR>) => stream(),
+    )
+    let requests = 0
+    const sessionId = asSessionId(randomUUID())
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+      if (path.endsWith('/models')) return Response.json({ data: [] })
+      if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+      if (++requests > 1) return Response.json({
+        id: 'replacement', type: 'message', role: 'assistant', model: 'gpt-6-sol',
+        content: [{ type: 'text', text: 'recovered answer' }], stop_reason: 'end_turn',
+        usage: { input_tokens: 82, output_tokens: 12 },
+      })
+      const stream = toolResponseStream(1, true)
+      const events = (await stream.text()).split('\n\n').slice(0, 4)
+      events.push('event: error\ndata: {"type":"error","error":{"type":"invalid_request_error","message":"fixture"}}')
+      return new Response(events.join('\n\n') + '\n\n', { headers: stream.headers })
+    })
+    await runWithSessionIdContext(sessionId, root, async () => {
+      const store = createStore(getDefaultAppState())
+      const history: NonNullable<ConstructorParameters<typeof QueryEngine>[0]['initialMessages']> = []
+      const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+        initialMessages: history, canUseTool: async () => ({ behavior: 'allow', updatedInput: {} }),
+        getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+        userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+      const events = []
+      try {
+        for await (const event of engine.submitMessage('recover')) events.push(event)
+      } finally {
+        live.mockRestore()
+      }
+      expect(requests).toBe(2)
+      expect(events.at(-1)).toMatchObject({ type: 'result', result: 'recovered answer' })
+      const transcript = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+      for (const output of [JSON.stringify(history), transcript, JSON.stringify(events)]) {
+        expect(output).toContain('recovered answer')
+        expect(output).not.toContain('ordinary text')
+      }
+    })
+  })
+
   for (const ending of ['interrupt', 'fallback', 'missing-stop']) {
     test(`closes partial SDK events once on ${ending}`, async () => {
       const abortController = new AbortController()
