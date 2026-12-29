@@ -1,0 +1,7 @@
+{
+  "id": "CC-339-b0f2f6cdb0",
+  "terminal": "Windows child stdin pipe left open",
+  "official": {"exit": 1, "stderr": "--bg with bypassPermissions requires accepting the disclaimer first", "requests": 0},
+  "moss": {"exit": 1, "stderr": "error: unknown option '--bg'", "requests": 0},
+  "status": "out-of-scope"
+}
