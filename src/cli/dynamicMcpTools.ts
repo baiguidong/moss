@@ -5,6 +5,15 @@ import { toolBelongsToMcpServer } from '../services/mcp/mcpStringUtils.js'
 import type { MCPServerConnection, ScopedMcpServerConfig } from '../services/mcp/types.js'
 import type { DynamicMcpState } from './print.js'
 
+export function resolveMcpControlConfig(
+  name: string,
+  active: ScopedMcpServerConfig | undefined,
+  readSettings: (name: string) => ScopedMcpServerConfig | null,
+) {
+  if (active?.scope === 'dynamic') return active
+  return readSettings(name) ?? active ?? null
+}
+
 export function updateDynamicMcpCommands(
   existing: readonly Command[],
   changedServers: string[],

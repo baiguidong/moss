@@ -1,7 +1,17 @@
 import { expect, test } from 'bun:test'
-import { dynamicMcpComparisonConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { dynamicMcpComparisonConfig, resolveMcpControlConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
 import type { Command } from '../commands.js'
 import type { DynamicMcpState } from './print.js'
+
+test('MCP controls keep the live dynamic endpoint ahead of same-named settings', () => {
+  const settings = { type: 'http', scope: 'user', url: 'https://example.invalid/local' } as const
+  const dynamic = { ...settings, scope: 'dynamic', url: 'https://example.invalid/session' } as const
+  const readSettings = () => settings
+  expect(resolveMcpControlConfig('a', dynamic, readSettings)).toBe(dynamic)
+  expect(resolveMcpControlConfig('a', undefined, readSettings)).toBe(settings)
+  expect(resolveMcpControlConfig('a', { ...settings, url: 'old' }, readSettings)).toBe(settings)
+  expect(resolveMcpControlConfig('a', undefined, () => null)).toBeNull()
+})
 
 test('replacing or removing a dynamic MCP server leaves adjacent prompt commands intact', () => {
   const commands = [

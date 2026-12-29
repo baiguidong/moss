@@ -14,7 +14,7 @@ import { installStreamJsonStdoutGuard } from 'src/utils/streamJsonStdoutGuard.js
 import type { ToolPermissionContext } from 'src/Tool.js'
 import type { ThinkingConfig } from 'src/utils/thinking.js'
 import { assembleToolPool } from 'src/tools.js'
-import { dynamicMcpComparisonConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
+import { dynamicMcpComparisonConfig, resolveMcpControlConfig, updateDynamicMcpCommands, updateDynamicMcpServer } from './dynamicMcpTools.js'
 import { retryHeadlessMcpConnection } from '../services/mcp/headlessRetry.js'
 import { resolveAgentTools } from '../tools/AgentTool/agentToolUtils.js'
 import { isAgentOriginTrusted } from '../tools/AgentTool/agentTrust.js'
@@ -1614,6 +1614,12 @@ function runHeadlessStreaming(
     configs: {},
   }
 
+  // The startup list can contain a server that setMcpServers has since replaced or removed.
+  function currentMcpClient(name: string) {
+    return sdkClients.find(c => c.name === name) ??
+      getAppState().mcp.clients.find(c => c.name === name)
+  }
+
   // Shared tool assembly for ask() and the get_context_usage control request.
   // Startup, SDK and dynamic servers all publish to appState.mcp.tools.
   // Merging their older snapshots here would restore disabled tools.
@@ -3029,21 +3035,10 @@ function runHeadlessStreaming(
             startSdkMcpSetup()
           }
         } else if (message.request.subtype === 'mcp_reconnect') {
-          const currentAppState = getAppState()
           const { serverName } = message.request
-          // Config-existence gate must cover the SAME sources as the
-          // operations below. SDK-injected servers (query({mcpServers:{...}}))
-          // and dynamically-added servers were missing here, so
-          // toggleMcpServer/reconnect returned "Server not found" even though
-          // the disconnect/reconnect would have worked (gh-31339 / CC-314).
-          const config =
-            getMcpConfigByName(serverName) ??
-            mcpClients.find(c => c.name === serverName)?.config ??
-            sdkClients.find(c => c.name === serverName)?.config ??
-            dynamicMcpState.clients.find(c => c.name === serverName)?.config ??
-            currentAppState.mcp.clients.find(c => c.name === serverName)
-              ?.config ??
-            null
+          const config = resolveMcpControlConfig(
+            serverName, currentMcpClient(serverName)?.config, getMcpConfigByName,
+          )
           if (!config) {
             sendControlResponseError(message, `Server not found: ${serverName}`)
           } else {
@@ -3105,19 +3100,9 @@ function runHeadlessStreaming(
             }
           }
         } else if (message.request.subtype === 'mcp_toggle') {
-          const currentAppState = getAppState()
           const { serverName, enabled } = message.request
-          // Gate must match the client-lookup spread below (which
-          // includes sdkClients and dynamicMcpState.clients). Same fix as
-          // mcp_reconnect above (gh-31339 / CC-314).
-          const config =
-            getMcpConfigByName(serverName) ??
-            mcpClients.find(c => c.name === serverName)?.config ??
-            sdkClients.find(c => c.name === serverName)?.config ??
-            dynamicMcpState.clients.find(c => c.name === serverName)?.config ??
-            currentAppState.mcp.clients.find(c => c.name === serverName)
-              ?.config ??
-            null
+          const client = currentMcpClient(serverName)
+          const config = resolveMcpControlConfig(serverName, client?.config, getMcpConfigByName)
 
           if (!config) {
             sendControlResponseError(message, `Server not found: ${serverName}`)
@@ -3125,14 +3110,8 @@ function runHeadlessStreaming(
             elicitationRegistered.delete(serverName)
             // Disabling: persist + disconnect (matches TUI toggleMcpServer behavior)
             setMcpServerEnabled(serverName, false)
-            const client = [
-              ...mcpClients,
-              ...sdkClients,
-              ...dynamicMcpState.clients,
-              ...currentAppState.mcp.clients,
-            ].find(c => c.name === serverName)
             if (client && client.type === 'connected') {
-              await clearServerCache(serverName, config)
+              await clearServerCache(serverName, client.config)
             }
             // Update appState.mcp to reflect disabled status and remove tools/commands/resources
             dynamicMcpState = updateDynamicMcpServer(
@@ -3174,9 +3153,9 @@ function runHeadlessStreaming(
               ...prev,
               mcp: {
                 ...prev.mcp,
-                clients: prev.mcp.clients.map(c =>
-                  c.name === serverName ? result.client : c,
-                ),
+                clients: prev.mcp.clients.some(c => c.name === serverName)
+                  ? prev.mcp.clients.map(c => c.name === serverName ? result.client : c)
+                  : [...prev.mcp.clients, result.client],
                 tools: [
                   ...reject(prev.mcp.tools, t => toolBelongsToMcpServer(t, serverName)),
                   ...result.tools,
