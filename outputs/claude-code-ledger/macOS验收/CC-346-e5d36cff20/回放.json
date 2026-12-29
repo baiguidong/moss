@@ -1,0 +1,391 @@
+{
+  "desktop": {
+    "foregroundMaxMs": 300,
+    "timeoutMs": 1600,
+    "exit": 143,
+    "receipt": "Command timed out after 300ms",
+    "markerWritten": false,
+    "pageDisplayedAnswer": true
+  },
+  "timeout453Up": {
+    "evidence_id": "ev_75baeca394725267b8ada6786331b10434a82a5daebb1d7c7914247b04e3c59f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "default",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 180ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "custom",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "long",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "over",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout453Old": {
+    "evidence_id": "ev_ac76bdf2ec838a9f88e56c1604a432fa6aaade1b9b420eb64dbd154d1687776f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "default",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 180ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "custom",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "long",
+        "spec": "Optional timeout in milliseconds (max 600000)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "over",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout453New": {
+    "evidence_id": "ev_8f2a9f283b37d29d95022a636c8d72fe19ef020fab8ed829ee4638c6641badbe",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "default",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 180ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "custom",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "long",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "over",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout454Up": {
+    "evidence_id": "ev_f7ad1dbb2c2bdb78bf0832d6c22dfe9e952f441d0d4e9eaf4216f62f82bd6a66",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "shortbg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "forcefg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"<tool_use_error>InputValidationError: Bash failed due to the following issue:\\nAn unexpected parameter `run_in_background` was provided</tool_use_error>\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout454Old": {
+    "evidence_id": "ev_064039ff3033984c6f9aedb4b3f8df12292617759aadbabca643c57f1e279050",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "shortbg",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "forcefg",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"<tool_use_error>InputValidationError: Bash failed due to the following issue:\\nAn unexpected parameter `run_in_background` was provided</tool_use_error>\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout454New": {
+    "evidence_id": "ev_ad3a862eaee481ce6a18e4ce9ee4ee50fc871ba466b5fe2d7b9be14ee906b8ba",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 130ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 300ms\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "shortbg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "forcefg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"<tool_use_error>InputValidationError: Bash failed due to the following issue:\\nAn unexpected parameter `run_in_background` was provided</tool_use_error>\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout455Up": {
+    "evidence_id": "ev_754d53d631db1158d83f32d4fa12037632453584d0f62cb95827d964ef35f0af",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\\nCommand running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\\nCommand running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout455Old": {
+    "evidence_id": "ev_15c5fa77c6bba62cda121db9c36f40a6f1a2db27a40c32e3d0d0af34cd91b17f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\\nCommand running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  },
+  "timeout455New": {
+    "evidence_id": "ev_6589f0824f8066227e29f9f46bd99f13c5862b1a03add563ce5994100f968390",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "plain",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\\nCommand running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "short",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\\nCommand running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "bg",
+        "spec": "Optional timeout in milliseconds (max 300 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"Command running in background with ID: <task>. Output is being written to: <path>",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      },
+      {
+        "key": "normal",
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH453\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "done": "ok",
+        "code": 0,
+        "signal": null
+      }
+    ]
+  }
+}
