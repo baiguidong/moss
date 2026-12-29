@@ -1058,8 +1058,16 @@ function walkRedirectedStatement(
   }
 
   const before = commands.length
-  const err = collectCommands(innerCommand, commands, varScope)
+  // A failed redirect skips the command. Only bindings shared by both
+  // outcomes can be used to resolve arguments in subsequent commands.
+  const scope = redirects.length ? new Map(varScope) : varScope
+  const err = collectCommands(innerCommand, commands, scope)
   if (err) return err
+  if (scope !== varScope) {
+    for (const [key, value] of varScope) {
+      if (scope.get(key) !== value) varScope.delete(key)
+    }
+  }
   if (commands.length > before && redirects.length > 0) {
     const last = commands[commands.length - 1]
     if (last) last.redirects.push(...redirects)
