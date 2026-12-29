@@ -4,6 +4,11 @@ import { quote } from './bash/shellQuote.js'
 import { getSessionIdFromLog } from './sessionStorage.js'
 import { sameWindowsShellCwd } from './windowsPaths.js'
 
+function powerShellLiteral(value: string): string {
+  // PowerShell also treats typographic single quotes as string delimiters.
+  return "'" + value.replace(/['\u2018-\u201b]/g, "'$&") + "'"
+}
+
 export type CrossProjectResumeResult =
   | {
       isCrossProject: false
@@ -48,7 +53,9 @@ export function checkCrossProjectResume(
   }
 
   const sessionId = getSessionIdFromLog(log)
-  const command = `cd ${quote([log.projectPath])} && claude --resume ${sessionId}`
+  const command = process.platform === 'win32'
+    ? `Set-Location -LiteralPath ${powerShellLiteral(log.projectPath)}; if ($?) { claude --resume ${powerShellLiteral(String(sessionId))} }`
+    : `cd ${quote([log.projectPath])} && claude --resume ${sessionId}`
   return {
     isCrossProject: true,
     isSameRepoWorktree: false,
