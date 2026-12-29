@@ -18,3 +18,10 @@ test('BASHPID assignments require review even when the value looks numeric', asy
   expect(await kind('BASHPID=42; echo ok')).toBe('too-complex')
   expect(await kind('COUNT=2+3; echo ok')).toBe('simple')
 })
+
+test('special loop variables do not bypass assignment checks', async () => {
+  for (const name of ['BASHPID', 'BASH_ARGV0']) {
+    expect(await kind(`for ${name} in 42; do echo ok; done`)).toBe('too-complex')
+  }
+  expect(await kind('for COUNT in 42; do echo ok; done')).toBe('simple')
+})

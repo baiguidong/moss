@@ -742,7 +742,8 @@ function collectCommands(
     // SECURITY: `for PS4 in '$(id)'; do set -x; :; done` sets PS4 directly
     // via varScope.set below — walkVariableAssignment's PS4/IFS checks never
     // fire. Trace-time RCE (PS4) or word-split bypass (IFS). No legit use.
-    if (loopVar === 'PS4' || loopVar === 'IFS') {
+    if (loopVar === 'PS4' || loopVar === 'IFS' ||
+        loopVar === 'BASHPID' || loopVar === 'BASH_ARGV0') {
       return {
         kind: 'too-complex',
         reason: `${loopVar} as loop variable bypasses assignment validation`,
