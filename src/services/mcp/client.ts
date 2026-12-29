@@ -666,8 +666,9 @@ function connectionErrorMessage(error: unknown, config: ScopedMcpServerConfig): 
 
 async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig, controls: ConnectionControls, serverStats?: {
   totalServers: number; stdioCount: number; sseCount: number; httpCount: number; sseIdeCount: number; wsIdeCount: number
-}): Promise<MCPServerConnection> {
+}, legacySse = false): Promise<MCPServerConnection> {
     const connectStartTime = Date.now()
+    const timeoutMs = legacySse ? Math.min(5000, getConnectionTimeoutMs()) : getConnectionTimeoutMs()
     const serverOrigin = getLoggingSafeMcpBaseUrl(serverRef)
     const cacheSessionId = getMcpCacheSessionId()
     let inProcessServer:
@@ -681,6 +682,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
     // OAuth discovery can replace the initial 401 with a metadata error.
     // Only the configured endpoint can set or clear this challenge.
     let authChallenge = false
+    let initializeRejected = false
     const fetchRemote: FetchLike = async (url, init) => {
       const response = await fetch(url, init)
       if (
@@ -688,6 +690,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         new URL(url).href === new URL(serverRef.url).href
       ) {
         authChallenge = response.status === 401
+        if (!retained && serverRef.type === 'http' && !legacySse && response.status >= 400 &&
+            response.status < 500 && ![401, 403, 429].includes(response.status) &&
+            typeof init?.body === 'string') {
+          initializeRejected = jsonParse(init.body)?.method === 'initialize'
+        }
       }
       return response
     }
@@ -708,7 +715,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       const enterpriseFetch = getSessionRuntimeContext()?.serverAppFetch?.(name)
       if (serverRef.type === 'http' && enterpriseFetch) {
         transport = new StreamableHTTPClientTransport(new URL(serverRef.url), { fetch: enterpriseFetch })
-      } else if (serverRef.type === 'sse') {
+      } else if (serverRef.type === 'sse' || (legacySse && serverRef.type === 'http')) {
         // Create an auth provider for this server
         const authProvider = new McpAuthProvider(name, serverRef)
 
@@ -1035,7 +1042,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
       // Add a timeout to connection attempts to prevent tests from hanging indefinitely
       logMCPDebug(
         name,
-        `Starting connection with timeout of ${getConnectionTimeoutMs()}ms`,
+        `Starting connection with timeout of ${timeoutMs}ms`,
       )
 
       // For HTTP transport, try a basic connectivity test first
@@ -1077,7 +1084,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           const elapsed = Date.now() - connectStartTime
           logMCPDebug(
             name,
-            `Connection timeout triggered after ${elapsed}ms (limit: ${getConnectionTimeoutMs()}ms)`,
+            `Connection timeout triggered after ${elapsed}ms (limit: ${timeoutMs}ms)`,
           )
           if (inProcessServer) {
             inProcessServer.close().catch(() => {})
@@ -1085,11 +1092,11 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
           void closeTransport()
           reject(
             new TelemetrySafeError_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS(
-              `MCP server "${name}" connection timed out after ${getConnectionTimeoutMs()}ms`,
+              `MCP server "${name}" connection timed out after ${timeoutMs}ms`,
               'MCP connection timeout',
             ),
           )
-        }, getConnectionTimeoutMs())
+        }, timeoutMs)
 
         // Clean up timeout if connect resolves or rejects
         connectPromise.then(
@@ -1126,6 +1133,14 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
             ((error instanceof SseError || error instanceof StreamableHTTPError) && error.code === 403)
           ) {
             return handleRemoteAuthFailure(name, serverRef, serverRef.type)
+          }
+          // Older HTTP+SSE servers reject the initial POST. Keep the original
+          // config and pool key; only this one handshake changes transport.
+          if (initializeRejected && error instanceof StreamableHTTPError &&
+              !controls.signal.aborted && !enterpriseFetch) {
+            await closeTransport()
+            const fallback = await openMcpConnection(name, serverRef, controls, serverStats, true)
+            if (fallback.type !== 'failed') return fallback
           }
         } else if (
           serverRef.type === 'sse-ide' ||

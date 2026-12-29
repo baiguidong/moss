@@ -128,6 +128,54 @@ test('remote connections distinguish forbidden responses from server failures', 
   }
 })
 
+test('an HTTP initialize rejection can negotiate a legacy SSE endpoint without changing the config', async () => {
+  let stream: ServerResponse
+  const gets: string[] = []
+  const server = createServer(async (req, res) => {
+    if (req.method === 'GET') {
+      gets.push(req.url!)
+      stream = res
+      res.writeHead(200, { 'Content-Type': 'text/event-stream' })
+      res.write('event: endpoint\ndata: /rpc\n\n')
+      return
+    }
+    if (req.url !== '/rpc') {
+      res.writeHead(Number(req.url!.slice(1))).end('private-response')
+      return
+    }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, params } = JSON.parse(raw)
+    res.writeHead(202).end()
+    if (id == null) return
+    const result = {
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'legacy', version: '1' }, capabilities: {},
+    }
+    stream.write(`event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id, result })}\n\n`)
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('Missing port')
+    for (const status of [422, 404, 429, 503]) {
+      const config = { type: 'http', scope: 'dynamic', url: `http://127.0.0.1:${address.port}/${status}` } as const
+      const name = 'legacy-' + status
+      const client = await connectToServer(name, config)
+      try {
+        expect(client.config).toBe(config)
+        expect(client.type).toBe(status === 422 || status === 404 ? 'connected' : 'failed')
+      } finally {
+        await clearServerCache(name, config)
+      }
+    }
+    expect(gets).toEqual(['/422', '/404'])
+  } finally {
+    server.closeAllConnections()
+    server.close()
+  }
+})
+
 test('SSE disconnect rejects the pending call and negotiates a fresh endpoint on next use', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'moss-mcp-sse-'))
   const owner = session(root)
