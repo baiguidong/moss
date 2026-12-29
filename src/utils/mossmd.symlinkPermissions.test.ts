@@ -18,6 +18,7 @@ import {
   processMemoryFile,
 } from './mossmd.js'
 import { resetCurrentSessionSettingsCache } from './settings/settingsCache.js'
+import { getAutoMemPath, isAutoMemoryEnabled, isAutoMemPath, isExtractModeActive } from '../memdir/paths.js'
 
 const originalCwd = getOriginalCwd()
 const originalDirs = getAdditionalDirectoriesForMossMd()
@@ -66,6 +67,19 @@ async function link(name: string, dir = workspace) {
 }
 
 const block = { blockReadsOutsideWorkingDirectories: true }
+
+test('blocked project-local memory does not get automatic read or write access', async () => {
+  await writeFile(join(workspace, '.moss', 'settings.local.json'), JSON.stringify({
+    autoMemoryDirectory: outside,
+  }))
+  await configure(block, true)
+  expect(isAutoMemoryEnabled()).toBe(false)
+  expect(isExtractModeActive()).toBe(false)
+  expect(isAutoMemPath(join(outside, 'MEMORY.md'))).toBe(false)
+  await configure({ blockReadsOutsideWorkingDirectories: false }, true)
+  expect(getAutoMemPath()).toContain(outside)
+  expect(isAutoMemPath(join(outside, 'MEMORY.md'))).toBe(true)
+})
 const project = (file: string) => processMemoryFile(file, 'Project', new Set(), false)
 const loadRules = (includeExternal: boolean) => processMdRules({
   rulesDir: rules,
