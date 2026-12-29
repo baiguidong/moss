@@ -1,0 +1,23 @@
+{
+  "id": "CC-271-4c936b1719",
+  "rea": {
+    "long397base": "ev_7972a44ad5450a9a150f3c8311cc33ff2c7036a6f805707ded3e199f411c07a7",
+    "long397deep": "ev_cf0453d0ccb9a3747053c03c2c32ea336ccae20de545c6ab84606ff87d9b2f7b"
+  },
+  "officialLengths": [
+    153,
+    321
+  ],
+  "mossLengths": [
+    187,
+    355
+  ],
+  "desktopLength": 382,
+  "output": [
+    "PATH397",
+    "END397"
+  ],
+  "observedFileMarker": true,
+  "cliExit": 0,
+  "cdpExit": 0
+}

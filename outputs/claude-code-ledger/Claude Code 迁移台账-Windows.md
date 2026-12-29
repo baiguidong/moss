@@ -380,7 +380,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-280-63c7494444 B4048 | 已迁移 | Win | 2.1.280 · 6225 | `` Windows: Fixed background cleanup deleting a directory symlink or junction used to relocate `~/.claude/session-env`, `image-cache` or another cleaned-up folder `` | 权限与隐私 | Codex（Windows） e0118a14 实测十分钟清理保留三个迁移目录链接，新文件完好，过期项移除。[验收](Windows验收/CC-280-63c7494444/验收记录.md) |
-| CC-211-b113c33ca2 B2109 | 待核对 | Win | 2.1.211 · 8454 | `` Fixed headless print-mode sessions on Windows crashing or silently exiting when stdin is unreadable `` | 主流程阻塞 |  |
+| CC-211-b113c33ca2 B2109 | 已迁移 | Win | 2.1.211 · 8454 | `` Fixed headless print-mode sessions on Windows crashing or silently exiting when stdin is unreadable `` | 主流程阻塞 | Codex（Windows） 归并 1aca3e45。未连接管道下文本模式警告并完成请求，流式输入报错退出 1。[验收](Windows验收/CC-211-b113c33ca2/验收记录.md) |
 
 <a id="priority-3"></a>
 ### 模型与请求（5）
@@ -612,7 +612,7 @@
 | CC-277-13578574f5 B3937 | 待核对 | 共享 | 2.1.277 · 6316 | `` Fixed `$TMPDIR` expanding empty in Bash commands that run outside the sandbox while sandboxing is enabled `` | 功能与兼容 |  |
 | CC-275-356aec973f B3860 | 待核对 | 共享 | 2.1.275 · 6415 | `` Fixed sandboxed Bash commands being unable to write to project directories named `hooks/` or `config/` `` | 功能与兼容 |  |
 | CC-274-6ec9a99c86 B3784 | 待核对 | 共享 | 2.1.274 · 6526 | `` Fixed worktree-isolated sessions accepting Bash commands with certain nested shell expansions; these are now refused `` | 功能与兼容 |  |
-| CC-271-4c936b1719 B3690 | 待核对 | Win | 2.1.271 · 6758 | `` Windows: Fixed PowerShell commands failing with "Exit code 1" and no output when the session's temp output path reaches 260 characters `` | 功能与兼容 |  |
+| CC-271-4c936b1719 B3690 | 样本一致 | Win | 2.1.271 · 6758 | `` Windows: Fixed PowerShell commands failing with "Exit code 1" and no output when the session's temp output path reaches 260 characters `` | 功能与兼容 | Codex（Windows） PowerShell 输出文件路径实测 CLI 355 字符、桌面 382 字符，均返回完整两行。[验收](Windows验收/CC-271-4c936b1719/验收记录.md) |
 | CC-270-1f876912ab B3604 | 待核对 | 共享 | 2.1.270 · 6762 | `` Fixed read-only git commands in Bash unexpectedly asking for permission after a session had been running for a while (regression in 2.1.269) `` | 功能与兼容 |  |
 | CC-269-bff6d64e3d B3571 | 待核对 | Win | 2.1.269 · 6814 | `` Windows: Fixed PowerShell tool commands sent to the background stopping when Claude Code exits `` | 功能与兼容 |  |
 | CC-269-df527c280e B3565 | 待核对 | 共享 | 2.1.269 · 6808 | `` Fixed `Edit()` deny rules and the write-path check not applying to the file a Bash `tee` command writes; a `Bash(tee:*)` allow rule no longer covers destinations outside the working directories `` | 功能与兼容 |  |
