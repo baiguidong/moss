@@ -1295,9 +1295,14 @@ function runHeadlessStreaming(
 
   // Auto-resume interrupted turns on restart so CC continues from where it
   // left off without requiring the SDK to re-send the prompt.
-  const resumeInterruptedTurnEnv = isEnvTruthy(
-    process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN,
-  )
+  const resumeInterruptedTurn =
+    isEnvTruthy(process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN) &&
+    // A request made in plan mode must not run with edit permissions on restart.
+    (getAppState().toolPermissionContext.mode === 'plan' ||
+      mutableMessages.findLast(
+        (m): m is Extract<Message, { type: 'user' }> =>
+          m.type === 'user' && m.permissionMode !== undefined,
+      )?.permissionMode !== 'plan')
   // The transcript can contain a prompt for which no response was saved.
   // Synthetic continuations after tool calls are not client prompts.
   const unansweredUuid = turnInterruptionState?.kind === 'interrupted_prompt' &&
@@ -1305,11 +1310,11 @@ function runHeadlessStreaming(
     mutableMessages.some(m => m.uuid === turnInterruptionState.message.uuid)
     ? turnInterruptionState.message.uuid
     : undefined
-  let retryableUuid = resumeInterruptedTurnEnv ? undefined : unansweredUuid
+  let retryableUuid = resumeInterruptedTurn ? undefined : unansweredUuid
   if (
     turnInterruptionState &&
     turnInterruptionState.kind !== 'none' &&
-    resumeInterruptedTurnEnv
+    resumeInterruptedTurn
   ) {
     logForDebugging(
       `[print.ts] Auto-resuming interrupted turn (kind: ${turnInterruptionState.kind})`,
