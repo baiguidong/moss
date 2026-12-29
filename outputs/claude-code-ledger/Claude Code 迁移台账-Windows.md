@@ -850,7 +850,7 @@
 | CC-332-adc2d8f081 B8166 | 待核对 | 共享 | 2.1.332 · 1510 | `` Fixed CLAUDE.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under `.claude/worktrees` with EnterWorktree or is resumed there `` | 功能与兼容 |  |
 | CC-330-a621314b40 B7916 | 待核对 | 共享 | 2.1.330 · 1823 | `` Fixed Claude sometimes replying to its commit attribution reminder and ending the turn early after the model changed mid-turn; it can still happen where managed settings set the PR attribution line `` | 功能与兼容 |  |
 | CC-327-6246fd5392 B7528 | 待核对 | 共享 | 2.1.327 · 2306 | `` Fixed exit not saying that a worktree was kept `` | 功能与兼容 |  |
-| CC-326-c1d971497e B7183 | 待核对 | 共享 | 2.1.326 · 2500 | `` Fixed the worktree exit dialog counting a new folder as one uncommitted file `` | 功能与兼容 |  |
+| CC-326-c1d971497e B7183 | 样本一致 | 共享 | 2.1.326 · 2500 | `` Fixed the worktree exit dialog counting a new folder as one uncommitted file `` | 功能与兼容 | Codex（Windows） ConPTY 官方显示 1 个新目录，Moss 显示 3 个文件，均保留全部文件。[验收](Windows验收/CC-326-c1d971497e/验收记录.md) |
 | CC-326-fd8da22fa9 B7182 | 待核对 | 共享 | 2.1.326 · 2499 | `` Fixed `claude --worktree` showing nothing while a slow worktree is set up `` | 功能与兼容 |  |
 | CC-323-25f8f9cca8 B6795 | 待核对 | 共享 | 2.1.323 · 3023 | `` Fixed the tip after a slow worktree creation suggesting a `sparsePaths` list without `.claude`, which left worktrees without your project settings and rules `` | 功能与兼容 |  |
 | CC-323-c24f55448d B6781 | 待核对 | 共享 | 2.1.323 · 3009 | `` Fixed the changed-files list of remote sessions leaving out files added with `git add -N` before the first commit `` | 功能与兼容 |  |
