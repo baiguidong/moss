@@ -20,7 +20,7 @@ const sessionEnvScriptCache = new Map<
   string | null | undefined
 >()
 
-export async function getSessionEnvDirPath(): Promise<string> {
+async function resolveSessionEnvDir(): Promise<string> {
   let sessionEngineDir = getSessionEngineDir()
   // CLI resumes set a transcript directory even for the default project.
   // Its startup hooks already wrote to the config home's session-env folder.
@@ -28,9 +28,13 @@ export async function getSessionEnvDirPath(): Promise<string> {
     const { getProjectDir } = await import('./sessionStorage.js')
     if (sessionEngineDir === getProjectDir(getOriginalCwd())) sessionEngineDir = null
   }
-  const sessionEnvDir = sessionEngineDir
+  return sessionEngineDir
     ? join(sessionEngineDir, getSessionId(), 'env')
     : join(getMossConfigHomeDir(), 'session-env', getSessionId())
+}
+
+export async function getSessionEnvDirPath(): Promise<string> {
+  const sessionEnvDir = await resolveSessionEnvDir()
   await mkdir(sessionEnvDir, { recursive: true })
   return sessionEnvDir
 }
@@ -45,7 +49,7 @@ export async function getHookEnvFilePath(
 
 export async function clearCwdEnvFiles(): Promise<void> {
   try {
-    const dir = await getSessionEnvDirPath()
+    const dir = await resolveSessionEnvDir()
     const files = await readdir(dir)
     await Promise.all(
       files
@@ -103,8 +107,8 @@ export async function getSessionEnvironmentScript(): Promise<string | null> {
     }
   }
 
-  // Load hook environment files from session directory
-  const sessionEnvDir = await getSessionEnvDirPath()
+  // Reading optional scripts must not require write access to the directory.
+  const sessionEnvDir = await resolveSessionEnvDir()
   try {
     const files = await readdir(sessionEnvDir)
     // We are sorting the hook env files by the order in which they are listed
