@@ -1,4 +1,6 @@
 import type { WorldTemplate } from '../../../../worlds/studio/templates';
+import bobSkill from '../../../../skills/bob/SKILL.md?raw';
+import bobScenes from '../../../../skills/bob/scenes.md?raw';
 
 export const furniture = {
   executive: '主桌和工椅', library: '项目陈列柜', delivery: '成果台', salon: '会客沙发',
@@ -80,10 +82,13 @@ export const samplePipe = [
 
 export async function proposeDesign(request:string, base:Design, template:WorldTemplate) {
   const {summary} = await window.agentDesktop.createSession({
-    title:'Moss 世界 · 空间设计',mode:'chat',permissionMode:'default',skillIds:[],connectorIds:[],appIds:[],
+    title:'Moss 世界 · 空间设计',mode:'chat',permissionMode:'default',skillIds:['bob'],connectorIds:[],appIds:[],
   });
   const result = await window.agentDesktop.send({sessionId:summary.id, prompt:[
-    '你是 Moss 房间设计师。只输出 JSON，不使用工具、不执行命令、不读写文件。按要求调整已有家具，新增陈设则写 Bob Pipe。',
+    '你是 Moss 房间设计师。以下是内置 Bob 技能和场景参考。请用其中的建模方法规划部件、接触面、比例和材质。',
+    '<bob-skill>', bobSkill, bobScenes, '</bob-skill>',
+    '本次只生成 Moss 实时预览方案。只输出 JSON，不使用工具、不执行命令、不读写文件。按要求调整已有家具，新增陈设则写 Bob Pipe。',
+    '预览器仅接受下文的语法子集。把复杂形体拆成多个有名字的基础几何体，每个零件一种材质，注意底面与支撑面接触。不要使用参考中的完整 CLI 命令、函数、循环或十六进制材质。',
     '返回 {"layout":{"library":{"x":0.5,"z":0,"angle":0,"scale":1,"color":"#234533"}},"pipe":"..."}。省略未改的键。pipe 若提供，需包含保留的原有陈设。颜色为可选。家具和绝对偏移限制如下。',
     JSON.stringify({furniture,limits}),
     template.name, template.description, JSON.stringify(template.placement),

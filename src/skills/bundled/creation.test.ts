@@ -23,7 +23,7 @@ test('CLI builtin skills extract complete runnable resources on invocation', asy
   delete process.env.MOSS_BUNDLED_SKILLS_DIR
   clearBundledSkills(); registerCreationSkills()
   const skills = getBundledSkills()
-  expect(skills.map(skill => skill.name)).toEqual(['skill-creator', 'skill-installer', 'imagegen'])
+  expect(skills.map(skill => skill.name)).toEqual(['skill-creator', 'skill-installer', 'imagegen', 'bob'])
   for (const skill of skills) {
     if (skill.type !== 'prompt') throw new Error('Expected prompt')
     extracted.push(skill.skillRoot!)
@@ -32,7 +32,11 @@ test('CLI builtin skills extract complete runnable resources on invocation', asy
     expect((prompt[0] as any).text).toContain(skill.skillRoot)
     expect((prompt[0] as any).text).toContain('测试请求')
     expect(await readFile(path.join(skill.skillRoot!, 'SKILL.md'), 'utf8')).toContain(`name: ${skill.name}`)
-    if (skill.name !== 'imagegen') {
+    if (skill.name === 'bob') {
+      expect(await readFile(path.join(skill.skillRoot!, 'scenes.md'), 'utf8')).toEqual(
+        await readFile('skills/bob/scenes.md', 'utf8'),
+      )
+    } else if (skill.name !== 'imagegen') {
       const file = path.join(skill.skillRoot!, 'scripts', skill.name === 'skill-creator' ? 'skill.py' : 'install.py')
       const run = Bun.spawn(['python3', '-B', file, '--help'], { stdout: 'pipe', stderr: 'pipe' })
       expect(await run.exited).toBe(0)
@@ -59,10 +63,10 @@ test('Moss filesystem loader reads every builtin and resolves its prompt resourc
   // A subprocess isolates loader settings and environment from other test files.
   const directory = await mkdtemp(path.join(os.tmpdir(), 'moss-skill-loader-'))
   try {
-    const script = `globalThis.MACRO={VERSION:'test'}; const {getSkillDirCommands}=await import(${JSON.stringify(path.resolve('src/skills/loadSkillsDir.ts'))}); const commands=await getSkillDirCommands(${JSON.stringify(directory)}); const skills=commands.filter(s=>['skill-creator','skill-installer','imagegen'].includes(s.name)); for(const skill of skills) { const prompt=await skill.getPromptForCommand('',{}); if(!prompt.some(p=>p.type==='text'&&p.text.includes(skill.skillRoot))) throw new Error('Missing base directory'); } console.log(JSON.stringify(skills.map(s=>s.name).sort()));`
+    const script = `globalThis.MACRO={VERSION:'test'}; const {getSkillDirCommands}=await import(${JSON.stringify(path.resolve('src/skills/loadSkillsDir.ts'))}); const commands=await getSkillDirCommands(${JSON.stringify(directory)}); const skills=commands.filter(s=>['skill-creator','skill-installer','imagegen','bob'].includes(s.name)); for(const skill of skills) { const prompt=await skill.getPromptForCommand('',{}); if(!prompt.some(p=>p.type==='text'&&p.text.includes(skill.skillRoot))) throw new Error('Missing base directory'); } console.log(JSON.stringify(skills.map(s=>s.name).sort()));`
     const run = Bun.spawn(['bun', '-e', script], { env: { ...process.env, MOSS_HOME: directory, MOSS_CONFIG_DIR: directory, MOSS_BUNDLED_SKILLS_DIR: path.resolve('skills') }, stdout: 'pipe', stderr: 'pipe' })
     const output = await new Response(run.stdout).text(), errors = await new Response(run.stderr).text()
     expect(await run.exited, errors).toBe(0)
-    expect(JSON.parse(output.trim())).toEqual(['imagegen', 'skill-creator', 'skill-installer'])
+    expect(JSON.parse(output.trim())).toEqual(['bob', 'imagegen', 'skill-creator', 'skill-installer'])
   } finally { await rm(directory, { recursive: true, force: true }) }
 })

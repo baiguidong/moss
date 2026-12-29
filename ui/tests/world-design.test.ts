@@ -1,5 +1,35 @@
 import { expect, test } from 'bun:test';
-import { designFromText, original, parsePipe, samplePipe } from '../src/renderer-react/lib/world-design';
+import { readFileSync } from 'node:fs';
+import { skyline } from '../../worlds/studio/templates';
+import { designFromText, original, parsePipe, proposeDesign, samplePipe } from '../src/renderer-react/lib/world-design';
+
+test('Moss sends the current Bob skill and scene guidance with the active template', async () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const agentDesktop = {
+    async createSession(request: { skillIds:string[] }) {
+      expect(request.skillIds).toEqual(['bob']);
+      return { summary: { id: 'designer' } };
+    },
+    async send({sessionId, prompt}: {sessionId:string; prompt:string}) {
+      expect(sessionId).toBe('designer');
+      for (const file of ['SKILL.md','scenes.md']) {
+        expect(prompt).toContain(readFileSync(new URL('../../skills/bob/' + file, import.meta.url), 'utf8'));
+      }
+      expect(prompt).toContain(skyline.description);
+      expect(prompt).toContain('预览器仅接受');
+      expect(prompt).toContain('设计一盏台灯');
+      return { ok:true, assistantText:JSON.stringify({pipe:samplePipe}) };
+    },
+  };
+  try {
+    Object.defineProperty(globalThis, 'window', { configurable:true, value:{agentDesktop} });
+    const result = await proposeDesign('设计一盏台灯', original, skyline);
+    expect(result.pipe).toBe(samplePipe);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'window', previous);
+    else Reflect.deleteProperty(globalThis, 'window');
+  }
+});
 
 test('agent output keeps unchanged objects and accepts fenced JSON', () => {
   const base = designFromText(JSON.stringify({layout:{salon:{x:-1}},pipe:samplePipe}), original);

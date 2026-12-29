@@ -16,6 +16,7 @@ for (const relative of ['package.json', 'cloud', 'bin', 'shared', 'packages', 'u
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 
+await fs.cp(path.join(repo, 'skills/bob'), path.join(target, 'skills/bob'), { recursive: true });
 if (process.arch === 'arm64') {
   console.warn('Bob has no Linux arm64 release. WebUI will use the prebuilt 3D assets.');
 } else {

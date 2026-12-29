@@ -73,7 +73,7 @@ export async function installBob(resourcesDir, target) {
   await fs.copyFile(binary, destination);
   if (!target.startsWith('win32-')) await fs.chmod(destination, 0o755);
   if (await sha256File(destination) !== artifact.sha256) throw new Error('Packaged Bob checksum mismatch');
-  await fs.writeFile(path.join(directory, 'release.json'), JSON.stringify({ ...artifact, target }, null, 2) + '\n');
+  await fs.rm(path.join(directory, 'release.json'), { force: true });
   return destination;
 }
 

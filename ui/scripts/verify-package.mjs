@@ -16,7 +16,6 @@ import {
   RUNTIME_ARTIFACTS,
 } from '../src/runtime/runtime-manifest.mjs';
 import { sha256File } from './download-runtimes.mjs';
-import { bobAssets } from './download-bob.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const uiRoot = path.resolve(path.dirname(__filename), '..');
@@ -462,7 +461,7 @@ async function main() {
   requireFile(path.join(paths.resourcesDir, 'packages', 'host-contracts', 'src', 'generated-validators.mjs'), 'Host contracts');
   requireFile(path.join(paths.resourcesDir, 'packages', 'app-sdk', 'src', 'index.mjs'), 'App SDK');
   requireFile(path.join(paths.resourcesDir, 'packages', 'app-sdk', 'src', 'host', 'public-contracts.json'), 'public developer contracts');
-  for (const file of ['skill-creator/SKILL.md', 'skill-creator/scripts/skill.py', 'skill-installer/SKILL.md', 'skill-installer/scripts/install.py', 'imagegen/SKILL.md', 'imagegen/references/prompting.md']) {
+  for (const file of ['skill-creator/SKILL.md', 'skill-creator/scripts/skill.py', 'skill-installer/SKILL.md', 'skill-installer/scripts/install.py', 'imagegen/SKILL.md', 'imagegen/references/prompting.md', 'bob/SKILL.md', 'bob/scenes.md']) {
     requireFile(path.join(paths.resourcesDir, 'skills', file), 'Builtin skill resource');
   }
   for (const retired of ['assistants/app-builder', 'skills/convert-skill-to-app']) {
@@ -519,10 +518,9 @@ async function main() {
   });
   const bobDir = path.join(paths.resourcesDir, 'bob');
   const bob = requireFile(path.join(bobDir, platform === 'win32' ? 'bob.exe' : 'bob'), 'Bob');
-  const release = JSON.parse(await fsp.readFile(path.join(bobDir, 'release.json'), 'utf8'));
-  if (release.target !== target || release.name !== bobAssets[target]) throw new Error(`Wrong Bob asset for ${target}`);
+  if ((await fsp.readdir(bobDir)).length !== 1) throw new Error('Only the Bob executable belongs in the Bob directory');
   const bobVersion = run(bob, ['--version']).split(/\r?\n/)[0];
-  if (bobVersion !== `bob ${release.tag.slice(1)}`) throw new Error(`Unexpected Bob version: ${bobVersion}`);
+  if (!/^bob \d+\.\d+\.\d+$/.test(bobVersion)) throw new Error(`Unexpected Bob version: ${bobVersion}`);
   const runtimeVersions = await extractAndVerifyRuntimes(paths.resourcesDir, platform, arch);
 
   const installerFiles = fs.readdirSync(paths.installersDir)

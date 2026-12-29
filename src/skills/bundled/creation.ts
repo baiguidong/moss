@@ -4,6 +4,8 @@ import installer from '../../../skills/skill-installer/SKILL.md' with { type: 't
 import installerScript from '../../../skills/skill-installer/scripts/install.py' with { type: 'text' }
 import imagegen from '../../../skills/imagegen/SKILL.md' with { type: 'text' }
 import prompting from '../../../skills/imagegen/references/prompting.md' with { type: 'text' }
+import bob from '../../../skills/bob/SKILL.md' with { type: 'text' }
+import scenes from '../../../skills/bob/scenes.md' with { type: 'text' }
 import { parseFrontmatter } from '../../utils/frontmatterParser.js'
 import { registerBundledSkill } from '../bundledSkills.js'
 
@@ -15,6 +17,7 @@ export function registerCreationSkills(): void {
     [creator, { 'scripts/skill.py': creatorScript }],
     [installer, { 'scripts/install.py': installerScript }],
     [imagegen, { 'references/prompting.md': prompting }],
+    [bob, { 'scenes.md': scenes }],
   ] as [string, Record<string, string>][]) {
     const { frontmatter, content } = parseFrontmatter(markdown)
     registerBundledSkill({
