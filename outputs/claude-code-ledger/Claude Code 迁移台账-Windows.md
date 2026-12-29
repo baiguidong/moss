@@ -207,7 +207,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-328-cd6705bbf9 B7668 | 待核对 | 共享 | 2.1.328 · 2127 | `` Fixed `/hooks` losing your place when going back `` | 数据丢失 |  |
-| CC-321-015c1a3112 B6570 | 待核对 | 共享 | 2.1.321 · 3218 | `` Fixed a PreToolUse hook's `ask` being lost when another hook's `defer` finished first and could not be honored `` | 数据丢失 |  |
+| CC-321-015c1a3112 B6570 | 待核对 | 共享 | 2.1.321 · 3218 | `` Fixed a PreToolUse hook's `ask` being lost when another hook's `defer` finished first and could not be honored `` | 数据丢失 | Codex（Windows） 两种顺序都未写文件，Moss SDK 均要求审批，官方未确认命中不可 defer 的回退。[验收](Windows验收/CC-321-015c1a3112/验收记录.md) |
 | CC-259-89b562a5df B3202 | 待核对 | 共享 | 2.1.259 · 7248 | `` Fixed blocking Stop hooks causing the turn after a block to lose the model's reasoning from that turn and, on some models, miss the prompt cache `` | 数据丢失 |  |
 | CC-139-d4a21676b9 B929 | 待核对 | 共享 | 2.1.139 · 9806 | `` Fixed a bug where a hook writing to the terminal could corrupt an on-screen interactive prompt; hooks now run without terminal access `` | 数据丢失 |  |
 | CC-301-b2a432267c B5674 | 待核对 | 共享 | 2.1.301 · 4320 | `` Fixed quitting removing a worktree made by a `WorktreeCreate` hook without asking when it may hold unpushed commits `` | 权限与隐私 |  |
