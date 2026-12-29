@@ -3,5 +3,14 @@
   "terminal": "Windows child stdin pipe left open",
   "official": {"exit": 1, "stderr": "--bg with bypassPermissions requires accepting the disclaimer first", "requests": 0},
   "moss": {"exit": 1, "stderr": "error: unknown option '--bg'", "requests": 0},
-  "status": "out-of-scope"
+  "backgroundOption": "out-of-scope",
+  "unconnectedNamedPipe": {
+    "reaText": "ev_5935e2bb290d8f9c703d98eba18611e9eba9d1e48289f93114a82f00f175013b",
+    "reaStream": "ev_5efde3a523f058f78c3ab74fa83f01628b872ab419a87868dc66fc52090b5b7f",
+    "officialAndFixed": {"text": ["unreadable", 0, 1], "stream": ["unreadable", 1, 0]},
+    "before": {"text": ["timeout", 0, 1], "stream": ["silent", 0, 0]},
+    "fields": ["diagnostic", "exit", "requests"]
+  },
+  "commit": "1aca3e45",
+  "status": "partial-coverage"
 }
