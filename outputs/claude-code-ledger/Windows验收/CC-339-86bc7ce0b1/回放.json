@@ -7,6 +7,29 @@
   ],
   "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
   "cases": {
+    "links407": {
+      "rea": {
+        "cfg407broken": "ev_77c2935e5cc94815c70ba3fc84cc2d7ed38206d6dfea4c3c96cd36c73d7a71a6",
+        "cfg407ready": "ev_47c448ad772b84e50a953415a44852e73fd45f9868b0c25729b2ae4ad48b1618",
+        "cfg407new": "ev_75cf21205a1003b5c68a47df634f62f46b46e376b16edd994e1090f0f316b958"
+      },
+      "moss": "7c4f4d8",
+      "both": {
+        "broken": {
+          "linkKept": true,
+          "targetCreated": true
+        },
+        "ready": {
+          "linkKept": true,
+          "marker": true
+        },
+        "fresh": {
+          "exit": 0
+        },
+        "requestsEach": 1,
+        "exitEach": 0
+      }
+    },
     "locked": {
       "fileShare": "Write, Delete",
       "cliExit": [

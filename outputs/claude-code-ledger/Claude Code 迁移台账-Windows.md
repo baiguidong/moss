@@ -168,7 +168,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9207"></a>CC-339-86bc7ce0b1 B9207 | 样本一致 | Win | 2.1.339 · 410 | `` Windows: Fixed `.claude.json` being replaced with default settings when it was online-only in a cloud drive and could not be read `` | 数据丢失 | Codex（Windows） EBUSY 期间保留原文，无锁时正常更新。未验真实云盘占位文件。[验收](Windows验收/CC-339-86bc7ce0b1/验收记录.md) |
+| <a id="b9207"></a>CC-339-86bc7ce0b1 B9207 | 样本一致 | Win | 2.1.339 · 410 | `` Windows: Fixed `.claude.json` being replaced with default settings when it was online-only in a cloud drive and could not be read `` | 数据丢失 | Codex（Windows） EBUSY 期间保留原文，无锁时正常更新。未验真实云盘占位文件。补验临时配置链接和新建配置，与官方一致。[验收](Windows验收/CC-339-86bc7ce0b1/验收记录.md) |
 | CC-309-7565b4ab13 B5914 | 待核对 | 共享 | 2.1.309 · 3997 | `` Fixed profile store write protection not applying when the config directory is reached through a symlink `` | 权限与隐私 |  |
 | CC-239-80985d0a73 B2769 | 已迁移 | 共享 | 2.1.239 · 7723 | `` Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target `` | 权限与隐私 | Codex（Windows） ace2c335 按规则链接名及目标排除，CLI、CDP 均未发送被排除正文。[验收](Windows验收/CC-239-80985d0a73/验收记录.md) |
 | CC-207-deb7516509 B1992 | 待核对 | 共享 | 2.1.207 · 8567 | `` Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher `` | 权限与隐私 |  |
@@ -372,7 +372,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| <a id="b9313"></a>CC-340-6230685843 B9313 | 样本一致 | Win | 2.1.340 · 328 | `` Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git `` | 主流程阻塞 | Codex（Windows） Python 3.13.15 调 Git 返回正常，未验继承管道和长驻子进程。[验收](Windows验收/CC-340-6230685843/验收记录.md) |
+| <a id="b9313"></a>CC-340-6230685843 B9313 | 样本一致 | Win | 2.1.340 · 328 | `` Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git `` | 主流程阻塞 | Codex（Windows） Python 3.13.15 调 Git 返回正常，未验继承管道和长驻子进程。补验休眠后代及 1 MiB 输出，均正常，未核实管道句柄继承。[验收](Windows验收/CC-340-6230685843/验收记录.md) |
 
 <a id="priority-1"></a>
 ### 会话与历史（2）
@@ -398,7 +398,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| CC-233-c7a37c7b9b B2580 | 待核对 | Win | 2.1.233 · 7917 | `` Fixed Windows paths spelled with the NT `\??\` device prefix bypassing UNC path validation, closing an NTLM credential-leak vector `` | 权限与隐私 |  |
+| CC-233-c7a37c7b9b B2580 | 部分覆盖 | Win | 2.1.233 · 7917 | `` Fixed Windows paths spelled with the NT `\??\` device prefix bypassing UNC path validation, closing an NTLM credential-leak vector `` | 权限与隐私 | Codex（Windows） 7c4f4d8 设备前缀纳入 UNC 预检和审批，CLI 和桌面 Read 已验。未测全部写入及 Shell 组合。[验收](Windows验收/CC-233-c7a37c7b9b/验收记录.md) |
 | CC-331-abe9ae793a B8050 | 待核对 | Win | 2.1.331 · 1680 | `` Windows: Fixed a possible crash when the machine is almost out of memory `` | 主流程阻塞 |  |
 | CC-277-15f7a0fdad B3933 | 待核对 | Win | 2.1.277 · 6312 | `` Fixed a rare case on Windows where a turn could stop with an error such as "Out of memory" right after Claude replied, so that reply's tool calls never ran `` | 主流程阻塞 |  |
 | CC-229-f5912d05f9 B2505 | 待核对 | Win | 2.1.229 · 8003 | `` Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem `` | 主流程阻塞 | Codex（Windows） CLI 监听注入 ENOSYS 后完成请求，真实网络盘和原子替换句柄未验。[验收](Windows验收/CC-229-f5912d05f9/验收记录.md) |

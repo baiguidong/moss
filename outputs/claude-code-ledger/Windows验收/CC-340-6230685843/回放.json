@@ -7,6 +7,42 @@
   ],
   "rea": "7.2.0 inspect-web-network-capture <gateway.har> har (normalized responses, native process exits collected separately)",
   "cases": {
+    "children408": {
+      "rea": {
+        "child408pipe": "ev_473e350e4508fd8a32fd060375a9943502f625e069b2cf1ace41901bb1b2630d",
+        "child408big": "ev_8a48151c9675ded375bd4767cc413f5874b2e710210a4795516e23ecf8d457bd"
+      },
+      "order": [
+        "official",
+        "7c4f4d8"
+      ],
+      "childSleepSeconds": 22,
+      "pipe": {
+        "cliMs": [
+          4098,
+          7583
+        ],
+        "requestMs": [
+          200,
+          168
+        ],
+        "childAliveAtExit": [
+          true,
+          false
+        ]
+      },
+      "outputMiB": {
+        "cliMs": [
+          2071,
+          7942
+        ],
+        "requestMs": [
+          365,
+          313
+        ]
+      },
+      "exitEach": 0
+    },
     "git": {
       "python": "3.13.15",
       "command": "git --version",

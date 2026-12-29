@@ -1,0 +1,40 @@
+{
+  "id": "CC-233-c7a37c7b9b",
+  "official": "2.1.346 win32",
+  "rea": {
+    "nt406": "ev_d87e1ab24a74808a705461391887d59db57719feaf7ae6de56d0357a9650e481",
+    "nt406default": "ev_22a870944c0aaa5dbd087bb1ead8236d0a3750c2f418ed60686fe7a45c5588ad"
+  },
+  "input": [
+    "ntDeviceLoopback",
+    "ntDeviceLocal",
+    "local"
+  ],
+  "officialDefault": [
+    "UNC",
+    "UNC",
+    "CONTROL406"
+  ],
+  "officialBypass": [
+    "lstat error",
+    "CONTROL406",
+    "CONTROL406"
+  ],
+  "beforeBypass": [
+    "missing",
+    "missing",
+    "CONTROL406"
+  ],
+  "afterDefaultAndBypass": [
+    "UNC",
+    "UNC",
+    "CONTROL406"
+  ],
+  "electron": {
+    "mode": "default",
+    "normal": "CONTROL406",
+    "device": "User denied tool permission",
+    "exit": 0
+  },
+  "commit": "7c4f4d8"
+}
