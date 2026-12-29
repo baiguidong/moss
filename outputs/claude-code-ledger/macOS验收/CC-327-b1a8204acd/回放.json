@@ -1,0 +1,260 @@
+{
+ "stall437Up": {
+  "id": "ev_a8cfb97aa1900de8670aa87a3aaa902e88fba1f44748a46f0219c4e977329e0f",
+  "samples": [
+   {
+    "key": "normal",
+    "code": 0,
+    "firstDelay": null,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-sonnet-5-5",
+      128000
+     ]
+    ]
+   },
+   {
+    "key": "slow",
+    "code": 0,
+    "firstDelay": null,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-sonnet-5-5",
+      128000
+     ]
+    ]
+   },
+   {
+    "key": "stall",
+    "code": 0,
+    "firstDelay": null,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-sonnet-5-5",
+      128000
+     ]
+    ]
+   }
+  ]
+ },
+ "stall437Old": {
+  "id": "ev_f6c5b6074d6ce51fcbc218d6093233c75e89ea939f4c0a50a423c2aa11b740ad",
+  "samples": [
+   {
+    "key": "normal",
+    "code": 0,
+    "firstDelay": 24,
+    "catalog": 1,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-sonnet-4-6",
+      4200
+     ]
+    ]
+   },
+   {
+    "key": "slow",
+    "code": 0,
+    "firstDelay": 2027,
+    "catalog": 1,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-sonnet-4-6",
+      4200
+     ]
+    ]
+   },
+   {
+    "key": "stall",
+    "code": 0,
+    "firstDelay": 5037,
+    "catalog": 1,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      32000
+     ],
+     [
+      "claude-sonnet-4-6",
+      32000
+     ]
+    ]
+   }
+  ]
+ },
+ "threshold436Up": {
+  "id": "ev_f73f564561290107023a7b947e8d2eb2c1ac84209d8327d40d1210ea016664f6",
+  "samples": [
+   {
+    "key": "low",
+    "code": 0,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-sonnet-5-5",
+      128000
+     ]
+    ]
+   },
+   {
+    "key": "high",
+    "code": 0,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-sonnet-5-5",
+      128000
+     ]
+    ]
+   },
+   {
+    "key": "switchlow",
+    "code": 0,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-haiku-5-5",
+      128000
+     ]
+    ]
+   },
+   {
+    "key": "switchhigh",
+    "code": 0,
+    "catalog": 0,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-5-5",
+      128000
+     ],
+     [
+      "claude-haiku-5-5",
+      128000
+     ]
+    ]
+   }
+  ]
+ },
+ "threshold436Old": {
+  "id": "ev_85e8dad3a624a76c725b95b0ef53ba97326ae81b1d05a0f396bdfb5172ce38b5",
+  "samples": [
+   {
+    "key": "low",
+    "code": 0,
+    "catalog": 1,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-sonnet-4-6",
+      4200
+     ]
+    ]
+   },
+   {
+    "key": "high",
+    "code": 0,
+    "catalog": 1,
+    "boundaries": 1,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-sonnet-4-6",
+      4200
+     ]
+    ]
+   },
+   {
+    "key": "switchlow",
+    "code": 0,
+    "catalog": 1,
+    "boundaries": 0,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-haiku-4-5-20251001",
+      3200
+     ]
+    ]
+   },
+   {
+    "key": "switchhigh",
+    "code": 0,
+    "catalog": 1,
+    "boundaries": 1,
+    "requests": [
+     [
+      "claude-sonnet-4-6",
+      4200
+     ],
+     [
+      "claude-haiku-4-5-20251001",
+      3200
+     ],
+     [
+      "claude-haiku-4-5-20251001",
+      3200
+     ]
+    ]
+   }
+  ]
+ }
+}
