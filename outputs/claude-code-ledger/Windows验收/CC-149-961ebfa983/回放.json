@@ -18,7 +18,13 @@
         "ask",
         "ask",
         "ask"
-      ]
+      ],
+      "fixed": [
+        "v22.22.2",
+        "v22.22.2",
+        "script execution policy error after permission passed"
+      ],
+      "product_commit": "0907d0b7"
     },
     {
       "c": "psruleprefix",
@@ -36,7 +42,13 @@
         "ask",
         "ask",
         "ask"
-      ]
+      ],
+      "fixed": [
+        "v22.22.2",
+        "v22.22.2",
+        "script execution policy error after permission passed"
+      ],
+      "product_commit": "0907d0b7"
     },
     {
       "c": "psrulewild",

@@ -37,6 +37,11 @@
         "outsideIntact": true,
         "removed": false,
         "remainingWorktrees": 1
+      },
+      "fixed": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
       }
     },
     {
@@ -52,6 +57,11 @@
         "remainingWorktrees": 1
       },
       "moss": {
+        "outsideIntact": true,
+        "removed": true,
+        "remainingWorktrees": 1
+      },
+      "fixed": {
         "outsideIntact": true,
         "removed": true,
         "remainingWorktrees": 1
@@ -91,5 +101,6 @@
       "removed": true,
       "remainingWorktrees": 1
     }
-  ]
+  ],
+  "product_commit": "255f9074"
 }
