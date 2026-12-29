@@ -1,0 +1,144 @@
+[
+  {
+    "name": "Claude Code 2.1.346",
+    "evidence_id": "ev_00ffd12c3f9356f0a307d307b388c1e361b85c4f88e09eb46f83d7ac4cd7768c",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "project-auto",
+        "initialize": 2,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-strict-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-approve-auto",
+        "initialize": 2,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-approve-strict-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Moss",
+    "evidence_id": "ev_d4f3fdce8383cde603f4bf719621d4ffd3ecfe87884000b103c880c3af1b100c",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "project-auto",
+        "initialize": 2,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-strict-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-approve-auto",
+        "initialize": 2,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "project-approve-strict-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      }
+    ]
+  }
+]

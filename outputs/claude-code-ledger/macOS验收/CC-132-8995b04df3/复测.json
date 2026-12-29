@@ -1,0 +1,208 @@
+[
+  {
+    "name": "Claude Code 2.1.346",
+    "evidence_id": "ev_00ffd12c3f9356f0a307d307b388c1e361b85c4f88e09eb46f83d7ac4cd7768c",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "resume-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-default",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "continue-default",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-acceptEdits",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "acceptEdits"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "continue-acceptEdits",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "acceptEdits"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-plan",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "plan"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Moss",
+    "evidence_id": "ev_d4f3fdce8383cde603f4bf719621d4ffd3ecfe87884000b103c880c3af1b100c",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "resume-auto",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-default",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "continue-default",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "default"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-acceptEdits",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "acceptEdits"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "continue-acceptEdits",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "acceptEdits"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      },
+      {
+        "key": "resume-plan",
+        "initialize": 0,
+        "modes": [
+          "plan",
+          "plan"
+        ],
+        "childExit": [
+          0,
+          0
+        ],
+        "turns": [
+          "success",
+          "success"
+        ]
+      }
+    ]
+  }
+]
