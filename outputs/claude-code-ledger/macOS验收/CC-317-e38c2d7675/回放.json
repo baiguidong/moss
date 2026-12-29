@@ -1,0 +1,774 @@
+{
+ "title434Up": {
+  "id": "ev_1a77247d6fc3bd40f946cc3330fa39f78b21a6d88d52f260d9a7f14a5d5f1954",
+  "samples": [
+   {
+    "key": "normal",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 1492
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 1522
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 1514
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 2165
+     }
+    ],
+    "disk": [],
+    "code": 0
+   },
+   {
+    "key": "stop",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 109
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 118
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 114
+     },
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 120
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 760
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "active",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 104
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 106
+     }
+    ],
+    "cli": [
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 107
+     },
+     {
+      "name": "result",
+      "status": "error_during_execution",
+      "original": true,
+      "at": 111
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 749
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 1
+   },
+   {
+    "key": "new",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 99
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 108
+     },
+     {
+      "title": false,
+      "main": true,
+      "other": true,
+      "at": 116
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 105
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 117
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 752
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "clear",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 126
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 134
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 131
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": false,
+      "at": 151
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": null,
+      "at": 777
+     }
+    ],
+    "disk": [
+     [
+      "new",
+      false
+     ],
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "end",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 108
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 115
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 112
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 0
+   }
+  ]
+ },
+ "title434Old": {
+  "id": "ev_e61e6cbdb384fc1b436ed6cb35cb6fce47ebc8d073665986d9e2f165bed3b52d",
+  "samples": [
+   {
+    "key": "normal",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 598
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 610
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 605
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1254
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "stop",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 576
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 587
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 584
+     },
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 608
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": null,
+      "at": 609
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "active",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 585
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 589
+     }
+    ],
+    "cli": [
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 610
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": null,
+      "at": 611
+     },
+     {
+      "name": "result",
+      "status": "error_during_execution",
+      "original": true,
+      "at": 613
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 1
+   },
+   {
+    "key": "new",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 571
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 585
+     },
+     {
+      "title": false,
+      "main": true,
+      "other": true,
+      "at": 593
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 581
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 597
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1229
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "clear",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 550
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 561
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 558
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": false,
+      "at": 567
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1205
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ],
+     [
+      "new",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "end",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 572
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 586
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 582
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 0
+   }
+  ]
+ },
+ "title434New": {
+  "id": "ev_c5f66f27e301fea4907424eae9f3ea5e394255ee022575eaa21b5b39fc7d62a8",
+  "samples": [
+   {
+    "key": "normal",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 625
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 636
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 632
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1280
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "stop",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 587
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 600
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 597
+     },
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 601
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1245
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "active",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 559
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 563
+     }
+    ],
+    "cli": [
+     {
+      "name": "stop",
+      "status": "success",
+      "at": 584
+     },
+     {
+      "name": "result",
+      "status": "error_during_execution",
+      "original": true,
+      "at": 588
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1209
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 1
+   },
+   {
+    "key": "new",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 658
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 673
+     },
+     {
+      "title": false,
+      "main": true,
+      "other": true,
+      "at": 682
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 668
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 686
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": "TITLE434",
+      "at": 1317
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      true
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "clear",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 557
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 570
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 566
+     },
+     {
+      "name": "result",
+      "status": "success",
+      "original": false,
+      "at": 575
+     },
+     {
+      "name": "title",
+      "status": "success",
+      "title": null,
+      "at": 1214
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ],
+     [
+      "new",
+      false
+     ]
+    ],
+    "code": 0
+   },
+   {
+    "key": "end",
+    "events": [
+     {
+      "title": false,
+      "main": true,
+      "other": false,
+      "at": 611
+     },
+     {
+      "title": true,
+      "main": false,
+      "other": false,
+      "at": 629
+     }
+    ],
+    "cli": [
+     {
+      "name": "result",
+      "status": "success",
+      "original": true,
+      "at": 625
+     }
+    ],
+    "disk": [
+     [
+      "old",
+      false
+     ]
+    ],
+    "code": 0
+   }
+  ]
+ }
+}
