@@ -1,0 +1,298 @@
+{
+  "Up": {
+    "evidence_id": "ev_e9779c4e6a1ecd12f96ed3c733d225f3e2eeca66b34c8187ea6f1275f7edd158",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "flag2",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "info": [],
+            "count": 0
+          },
+          {
+            "phase": 0,
+            "step": 2,
+            "info": [],
+            "count": 2
+          },
+          {
+            "phase": 1,
+            "step": 1,
+            "info": [
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>aa8ebb0194f57200e</task-id>\n<task-id>a4816483e0b18e4e2</task-id>\n<status>stopped</status>\n<summary>2 background agents didn't finish before the previous session ended: \"local check 0\" (aa8ebb0194f57200e), \"local check 1\" (a4816483e0b18e4e2).</summary>\n<note>No completion record was found for them in the previous session. They may have been stopped, or they may have been running when the previous Claude Code process exited — either way their transcripts are saved, so their progress is not lost. Resume any of them by sending a message to its id with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
+            ],
+            "count": 2
+          },
+          {
+            "phase": 2,
+            "step": 1,
+            "info": [
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>aa8ebb0194f57200e</task-id>\n<task-id>a4816483e0b18e4e2</task-id>\n<status>stopped</status>\n<summary>2 background agents didn't finish before the previous session ended: \"local check 0\" (aa8ebb0194f57200e), \"local check 1\" (a4816483e0b18e4e2).</summary>\n<note>No completion record was found for them in the previous session. They may have been stopped, or they may have been running when the previous Claude Code process exited — either way their transcripts are saved, so their progress is not lost. Resume any of them by sending a message to its id with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
+            ],
+            "count": 2
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": null,
+            "signal": "SIGKILL",
+            "err": "",
+            "meta": [
+              {
+                "type": "general-purpose"
+              },
+              {
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "type": "general-purpose"
+              },
+              {
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 2,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "type": "general-purpose"
+              },
+              {
+                "type": "general-purpose"
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "result": "END219",
+          "valid": true
+        }
+      }
+    ]
+  },
+  "Old": {
+    "evidence_id": "ev_c7e61e2b0e066f85283a18287a78e2b3852f13e2c70b97a379f8eb9d2cdc8bef",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "flag2",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "info": [],
+            "count": 0
+          },
+          {
+            "phase": 0,
+            "step": 2,
+            "info": [],
+            "count": 2
+          },
+          {
+            "phase": 1,
+            "step": 1,
+            "info": [
+              "<task-notification>\n<task-id>a5c62c7b8c5c40044</task-id>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" has no completion record from the previous session.</summary>\n<note>Check the saved work before assuming the task finished. To resume the agent, use SendMessage with its task ID.</note>\n</task-notification>\n",
+              "<task-notification>\n<task-id>a07991564f863c0e7</task-id>\n<status>stopped</status>\n<summary>Background agent \"local check 1\" has no completion record from the previous session.</summary>\n<note>Check the saved work before assuming the task finished. To resume the agent, use SendMessage with its task ID.</note>\n</task-notification>\n"
+            ],
+            "count": 2
+          },
+          {
+            "phase": 2,
+            "step": 1,
+            "info": [
+              "<task-notification>\n<task-id>a5c62c7b8c5c40044</task-id>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" has no completion record from the previous session.</summary>\n<note>Check the saved work before assuming the task finished. To resume the agent, use SendMessage with its task ID.</note>\n</task-notification>\n",
+              "<task-notification>\n<task-id>a07991564f863c0e7</task-id>\n<status>stopped</status>\n<summary>Background agent \"local check 1\" has no completion record from the previous session.</summary>\n<note>Check the saved work before assuming the task finished. To resume the agent, use SendMessage with its task ID.</note>\n</task-notification>\n"
+            ],
+            "count": 2
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": null,
+            "signal": "SIGKILL",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 2,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "result": "END219",
+          "valid": true
+        }
+      }
+    ]
+  },
+  "New": {
+    "evidence_id": "ev_3df9a5177bc7910b50007948feb8e0685b3faaf618bdc0bbfb1f814a87388ca1",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "flag2",
+        "events": [
+          {
+            "phase": 0,
+            "step": 1,
+            "info": [],
+            "count": 0
+          },
+          {
+            "phase": 0,
+            "step": 2,
+            "info": [],
+            "count": 2
+          },
+          {
+            "phase": 1,
+            "step": 1,
+            "info": [
+              "<task-notification>\n<task-id>a76074b95bc31ed57</task-id>\n<task-id>a2c348806d5927fdf</task-id>\n<status>stopped</status>\n<summary>2 background agents didn't finish before the previous session ended: \"local check 0\" (a76074b95bc31ed57), \"local check 1\" (a2c348806d5927fdf).</summary>\n<note>Check the saved work before assuming a task finished. To resume an agent, use SendMessage with its task ID.</note>\n</task-notification>\n"
+            ],
+            "count": 2
+          },
+          {
+            "phase": 2,
+            "step": 1,
+            "info": [
+              "<task-notification>\n<task-id>a76074b95bc31ed57</task-id>\n<task-id>a2c348806d5927fdf</task-id>\n<status>stopped</status>\n<summary>2 background agents didn't finish before the previous session ended: \"local check 0\" (a76074b95bc31ed57), \"local check 1\" (a2c348806d5927fdf).</summary>\n<note>Check the saved work before assuming a task finished. To resume an agent, use SendMessage with its task ID.</note>\n</task-notification>\n"
+            ],
+            "count": 2
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "code": null,
+            "signal": "SIGKILL",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          },
+          {
+            "phase": 2,
+            "code": 0,
+            "signal": null,
+            "done": "END219",
+            "err": "",
+            "meta": [
+              {
+                "status": "running",
+                "name": "lab219-1",
+                "type": "general-purpose"
+              },
+              {
+                "status": "running",
+                "name": "lab219-0",
+                "type": "general-purpose"
+              }
+            ]
+          }
+        ],
+        "stdout": {
+          "lines": 1,
+          "result": "END219",
+          "valid": true
+        }
+      }
+    ]
+  }
+}

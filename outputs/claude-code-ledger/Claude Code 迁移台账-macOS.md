@@ -185,7 +185,7 @@
 | CC-223-08d602b619 B2413 | 待核对 | 共享 | 2.1.223 · 8117 | `` Fixed forked background agents getting stuck "already resuming" for the rest of the session when rebuilding the fork's parent prompt failed during resume `` | 主流程阻塞 |  |
 | CC-216-c747a3ea0c B2223 | 待核对 | 共享 | 2.1.216 · 8287 | `` Fixed a slowdown in long sessions where message normalization cost grew quadratically with the number of turns, causing multi-second stalls and slow resumes `` | 主流程阻塞 |  |
 | CC-210-4733568aa4 B2064 | 待核对 | 共享 | 2.1.210 · 8481 | `` Fixed a session crash when a tool's result renderer returned a numeric bigint value or plain text instead of a UI element `` | 主流程阻塞 |  |
-| CC-208-bda1bb85d1 B2030 | 待核对 | 共享 | 2.1.208 · 8534 | `` Fixed repeated "No completion record was found" notices on session resume — orphaned background tasks now collapse into a single summary `` | 主流程阻塞 |  |
+| CC-208-bda1bb85d1 B2030 | 已迁移 | 共享 | 2.1.208 · 8534 | `` Fixed repeated "No completion record was found" notices on session resume — orphaned background tasks now collapse into a single summary `` | 主流程阻塞 | macOS · 多个未完成后台代理合并一条通知，保留全部任务编号 · 730c80b2 · [验收](macOS验收/CC-208-bda1bb85d1/验收记录.md) |
 | CC-208-a10751e517 B2021 | 待核对 | 共享 | 2.1.208 · 8523 | `` Fixed supervised and background sessions crashing when a server closed an HTTP/2 connection with a GOAWAY while requests were in flight `` | 主流程阻塞 |  |
 | CC-206-f5206a1055 B1975 | 待核对 | 共享 | 2.1.206 · 8604 | `` Fixed desktop sessions getting stuck showing "running" after a slash command was sent mid-turn `` | 主流程阻塞 |  |
 | CC-181-74bdc10648 B1637 | 待核对 | Mac | 2.1.181 · 8992 | `` Fixed macOS TUI freezing at session start (Ctrl+C unresponsive) when Spotlight is busy reindexing `` | 主流程阻塞 |  |
@@ -1128,7 +1128,7 @@
 | CC-274-c141cc483b B3789 | 待核对 | 共享 | 2.1.274 · 6531 | `` Fixed a sub-agent's progress summary being replaced by a runaway multi-paragraph reply `` | 功能与兼容 |  |
 | CC-274-2d7d099714 B3787 | 待核对 | 共享 | 2.1.274 · 6529 | `` Fixed a message a subagent sends to the main session disappearing from the Claude Desktop transcript after a relaunch `` | 功能与兼容 |  |
 | CC-274-1b28798cda B3765 | 待核对 | 共享 | 2.1.274 · 6507 | `` Fixed background agent notifications claiming the agent had no live background work when it was still waiting on its own background task and would resume `` | 功能与兼容 |  |
-| CC-274-57e5e95a4e B3763 | 待核对 | 共享 | 2.1.274 · 6505 | `` Fixed a local `claude -p --resume` started with `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` not reporting background tasks the previous process left unfinished `` | 功能与兼容 |  |
+| CC-274-57e5e95a4e B3763 | 样本一致 | 共享 | 2.1.274 · 6505 | `` Fixed a local `claude -p --resume` started with `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` not reporting background tasks the previous process left unfinished `` | 功能与兼容 | macOS · 带中断恢复开关连续两次恢复均含两个未完成代理，合并通知见 B2030 · [验收](macOS验收/CC-274-57e5e95a4e/验收记录.md) |
 | CC-274-e7e136b6d4 B3762 | 待核对 | 共享 | 2.1.274 · 6504 | `` Fixed a resumed background agent keeping half of an interrupted tool batch when one of its calls was approved with a message `` | 功能与兼容 |  |
 | CC-268-6af7f5d071 B3471 | 待核对 | 共享 | 2.1.268 · 6895 | `` Fixed background agent and workflow rows in the agents panel expanding to many lines when their text contained line breaks `` | 功能与兼容 |  |
 | CC-268-c9cf7f26b6 B3452 | 待核对 | 共享 | 2.1.268 · 6876 | `` Fixed a respawned in-process teammate picking up tools or a system prompt from a same-named agent file in a folder you have not trusted `` | 功能与兼容 |  |
