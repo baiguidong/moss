@@ -8,7 +8,9 @@ import {
   getLastMainRequestId,
   getOriginalCwd,
   regenerateSessionId,
+  resetCostState,
 } from '../../bootstrap/state.js'
+import { saveCurrentSessionCosts } from '../../cost-tracker.js'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
@@ -196,6 +198,12 @@ export async function clearConversation({
   // Clear cached session metadata (title, tag, agent name/color)
   // so the new session doesn't inherit the previous session's identity
   clearSessionMetadata()
+
+  // Save against the old ID. Headless runs retain their cumulative budget.
+  if (!options?.isNonInteractiveSession) {
+    saveCurrentSessionCosts()
+    resetCostState()
+  }
 
   // Generate new session ID to provide fresh state
   // Set the old session as parent for analytics lineage tracking
