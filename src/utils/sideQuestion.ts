@@ -178,6 +178,7 @@ ${question}`
     querySource: 'side_question',
     forkLabel: 'side_question',
     maxTurns: 1, // Single turn only - no tool use loops
+    skipTranscript: true,
     // No future request shares this suffix; skip writing cache entries.
     skipCacheWrite: true,
   })
