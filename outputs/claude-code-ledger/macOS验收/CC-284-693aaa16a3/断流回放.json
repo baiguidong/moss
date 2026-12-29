@@ -1,0 +1,2265 @@
+{
+  "desktop": {
+    "recoveryOff": {
+      "requests": [
+        "stream"
+      ],
+      "error": "Stream event unreadable"
+    },
+    "cut": {
+      "requests": [
+        "stream",
+        "nonstream"
+      ],
+      "visible": "本地验收回答。",
+      "afterReload": "本地验收回答。",
+      "rawDeltaPreserved": true,
+      "assistantHasDraft": false
+    },
+    "cutoff": {
+      "requests": [
+        "stream"
+      ],
+      "hasDraft": true,
+      "error": "StreamTruncated"
+    }
+  },
+  "failed446Up": {
+    "evidence_id": "ev_1b4e495cd619df9f1dbc696f318bd399c27d38ee4cb125d0890257ee813d734a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 11 ms, none in the final 0 ms.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 11 ms, none in the final 0 ms.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "failed446Old": {
+    "evidence_id": "ev_5dbb7ab1c83c86883a81c73509974e8482edd4aade0bcafc6a3631f56e9270b2",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "bad447Up": {
+    "evidence_id": "ev_7803fe3eec4f9e2b8ecff8dd42afc16e5c165858cd24c40f3a8e4cbac35d0527",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offjson",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ \"event: content_block_delta\", \"data: {\\\"trace\\\":\\\"ERROR_DATA447\\\"\" ]\n",
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offfragment",
+        "cli": [
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offtext",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offdelta",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offblock",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offindex",
+        "cli": [
+          {
+            "text": "API Error: Content block not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Content block not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offnum",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offstart",
+        "cli": [
+          {
+            "text": "API Error: Message not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Message not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offwrong",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offtype",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "json",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ \"event: content_block_delta\", \"data: {\\\"trace\\\":\\\"ERROR_DATA447\\\"\" ]\n",
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "fragment",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "bad447Old": {
+    "evidence_id": "ev_678d2ebfc3d335b72b34e8e2656ae7479bf1c3653eb47392d5aac030a69ae919",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offjson",
+        "cli": [
+          {
+            "text": "API Error: Expected ',' or '}' after property value in JSON at position 24 (line 1 column 25)",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Expected ',' or '}' after property value in JSON at position 24 (line 1 column 25)",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ 'event: content_block_delta', 'data: {\"trace\":\"ERROR_DATA447\"' ]\n",
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offfragment",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offtext",
+        "cli": [
+          {
+            "text": "API Error: Stream interrupted by an invalid content delta",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream interrupted by an invalid content delta",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offdelta",
+        "cli": [
+          {
+            "text": "API Error: Stream interrupted by an invalid content delta",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream interrupted by an invalid content delta",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offblock",
+        "cli": [
+          {
+            "text": "API Error: Cannot read properties of undefined (reading 'type')",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Cannot read properties of undefined (reading 'type')",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offindex",
+        "cli": [
+          {
+            "text": "API Error: Content block not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Content block not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offnum",
+        "cli": [
+          {
+            "text": "API Error: Stream interrupted by an invalid content delta",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream interrupted by an invalid content delta",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offstart",
+        "cli": [
+          {
+            "text": "API Error: Message not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Message not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offwrong",
+        "cli": [
+          {
+            "text": "API Error: Content block is not a thinking block",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Content block is not a thinking block",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offtype",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "json",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ 'event: content_block_delta', 'data: {\"trace\":\"ERROR_DATA447\"' ]\n",
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "fragment",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "bad447New": {
+    "evidence_id": "ev_968ca2bbb7b1d1d5932001efa1ec24dde011cfd289b876a6e13ce77b873f1d3e",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offjson",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ 'event: content_block_delta', 'data: {\"trace\":\"ERROR_DATA447\"' ]\n",
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offfragment",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offtext",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offdelta",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offblock",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offindex",
+        "cli": [
+          {
+            "text": "API Error: Content block not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Content block not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offnum",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offstart",
+        "cli": [
+          {
+            "text": "API Error: Message not found",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Message not found",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offwrong",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offtype",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "json",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "stderr": "Could not parse message into JSON: {\"trace\":\"ERROR_DATA447\"\nFrom chunk: [ 'event: content_block_delta', 'data: {\"trace\":\"ERROR_DATA447\"' ]\n",
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "fragment",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "more448Up2": {
+    "evidence_id": "ev_3639d9145a8592a57525aae15a17f5a304303cb50ee1bca4434676c379f9e12b",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offmsg",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgdelta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: The response stream was malformed. The response above may be incomplete.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: The response stream was malformed. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgtype",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offblocktype",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "more448Old2": {
+    "evidence_id": "ev_fa2c80dda70a4f67b81ebeb47dff23c6cc38a6ca6d3935ff3f41ca1121766637",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offmsg",
+        "cli": [
+          {
+            "text": "API Error: Cannot read properties of undefined (reading 'id')",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Cannot read properties of undefined (reading 'id')",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgdelta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Cannot read properties of undefined (reading 'stop_reason')",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Cannot read properties of undefined (reading 'stop_reason')",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgtype",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offblocktype",
+        "cli": [
+          {
+            "text": "API Error: Content block is not a text block",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Content block is not a text block",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "more448New": {
+    "evidence_id": "ev_dadbad2cc845173713eb273ec3a91551125dcd471b6d28f9faf7806bb86f2335",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "offmsg",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgdelta",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: The response stream was malformed. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: The response stream was malformed. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offmsgtype",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "offblocktype",
+        "cli": [
+          {
+            "text": "API Error: Stream event unreadable",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream event unreadable",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "offempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "cut449Up": {
+    "evidence_id": "ev_dbe93c7a9565a7815c2085bf4f4f2a59be5e882f3d513ebd691c8d9ab37ff64a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut1",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut2",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cutempty3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cutspace3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "off1",
+        "cli": [
+          {
+            "text": "API Error: Stream ended without receiving any events",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: Stream ended without receiving any events",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off2",
+        "cli": [
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "cut449Old": {
+    "evidence_id": "ev_d0c4dc9ad9b6529c8fe2cb3536cbf11657cdbb4cf23d7bac12e07ea1d92bcf18",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut1",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut2",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "cutempty3",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "cutspace3",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "cut4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "off1",
+        "cli": [
+          {
+            "text": "API Error: Stream ended without receiving any events",
+            "error": "connection_failed"
+          },
+          {
+            "result": "API Error: Stream ended without receiving any events",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off2",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "off4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "cut449New": {
+    "evidence_id": "ev_8f321f47f637f57c520bfcf3bf122107ece95834381c1627f8137c5eb26d4281",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut1",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut2",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cutempty3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cutspace3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "cut4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      },
+      {
+        "key": "off1",
+        "cli": [
+          {
+            "text": "API Error: Stream ended without receiving any events",
+            "error": "connection_failed"
+          },
+          {
+            "result": "API Error: Stream ended without receiving any events",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off2",
+        "cli": [
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "off4",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection lost mid-response. The response above may be incomplete."
+          },
+          {
+            "result": "API Error: Connection lost mid-response. The response above may be incomplete.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "stream",
+          "stream",
+          "stream"
+        ]
+      }
+    ]
+  },
+  "order450Up": {
+    "evidence_id": "ev_e9bbcf8a9f8302b6d4b709ebd7f0c0a71511fa405077ab89361e0c9571bdfa81",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "REPLACED450"
+          },
+          {
+            "result": "REPLACED450",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "order450Old": {
+    "evidence_id": "ev_1c47e837becbaa5f8eab920d48b653546172ecf648f23161e454c78739aa82a9",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "REPLACED450"
+          },
+          {
+            "result": "REPLACED450",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  },
+  "order450New": {
+    "evidence_id": "ev_3454970cebc5a4f26cb9b9c1d213b8b9633f23f1ae2266c14316c833323a186b",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "cut3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "REPLACED450"
+          },
+          {
+            "result": "REPLACED450",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "off3",
+        "cli": [
+          {
+            "event": "message_start"
+          },
+          {
+            "event": "content_block_start"
+          },
+          {
+            "event": "content_block_delta"
+          },
+          {
+            "event": "content_block_stop"
+          },
+          {
+            "event": "message_stop"
+          },
+          {
+            "text": "FIN442"
+          },
+          {
+            "text": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "error": "server_error"
+          },
+          {
+            "result": "API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      }
+    ]
+  }
+}

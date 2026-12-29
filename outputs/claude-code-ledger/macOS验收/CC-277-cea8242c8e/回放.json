@@ -1,0 +1,732 @@
+{
+  "failed445Up": {
+    "evidence_id": "ev_4a7d49c6437c242f7c1f58b8830acad06c11d4810a9d7cdbf7c87a16f2c307e8",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type none, body is unrecognized text, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 3 ms, none in the final 0 ms.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type none, body is unrecognized text, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 3 ms, none in the final 0 ms.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "field",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Expected message role 'user', got 'undefined'\n",
+        "requests": []
+      },
+      {
+        "key": "object",
+        "cli": [],
+        "code": 0,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "invalid",
+        "cli": [],
+        "code": 0,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "item",
+        "cli": [],
+        "code": 0,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "nullmsg",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Expected message role 'user', got 'undefined'\n",
+        "requests": []
+      },
+      {
+        "key": "ctrl",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Missing request on control_request\n",
+        "requests": []
+      }
+    ]
+  },
+  "failed445Old": {
+    "evidence_id": "ev_3e108c02c2e75619102a0d09e0cf188d17a07f131a8b68162f7b5d1dacea7b8c",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "ok",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream"
+        ]
+      },
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: The API returned an empty response with no content (non-streaming fallback). This usually means the upstream API or proxy dropped the request. If it recurs, run /compact or start a new session to shrink the request.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "field",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=user, 15 chars): TypeError\n",
+        "requests": []
+      },
+      {
+        "key": "object",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "input.find is not a function"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "invalid",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "Cannot read properties of null (reading 'type')"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "item",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "inputString?.startsWith is not a function"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": []
+      },
+      {
+        "key": "nullmsg",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error parsing streaming input line (type=user, 30 chars): TypeError\n",
+        "requests": []
+      },
+      {
+        "key": "ctrl",
+        "cli": [],
+        "code": 1,
+        "signal": null,
+        "stderr": "Error: Missing request on control_request\n",
+        "requests": []
+      }
+    ]
+  },
+  "failed446Up": {
+    "evidence_id": "ev_1b4e495cd619df9f1dbc696f318bd399c27d38ee4cb125d0890257ee813d734a",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 11 ms, none in the final 0 ms.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: API returned an empty or malformed response (HTTP 200) — check for a proxy or gateway intercepting the request. Response: content-type json, body is not valid JSON, 12 bytes, request-id absent. This was the non-streaming retry of streaming request (no Anthropic request-id), which failed with: malformed_stream, StreamMalformedEventError; 3 stream events received, first after 11 ms, none in the final 0 ms.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  },
+  "failed446Old": {
+    "evidence_id": "ev_5dbb7ab1c83c86883a81c73509974e8482edd4aade0bcafc6a3631f56e9270b2",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "bothmissing",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnull",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothobject",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothnum",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothempty",
+        "cli": [
+          {
+            "result": "",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "code": 0,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "botharray",
+        "cli": [
+          {
+            "status": "error_during_execution",
+            "error": true,
+            "errors": [
+              "[ede_diagnostic] result_type=assistant last_content_type=none stop_reason=end_turn"
+            ]
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream",
+          "stream",
+          "nonstream"
+        ]
+      },
+      {
+        "key": "bothjson",
+        "cli": [
+          {
+            "text": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+            "error": "unknown"
+          },
+          {
+            "result": "API Error: The API returned an empty or malformed response during the non-streaming retry. Check whether a proxy or gateway is intercepting the request.",
+            "status": "success",
+            "error": true
+          }
+        ],
+        "code": 1,
+        "signal": null,
+        "requests": [
+          "stream",
+          "nonstream"
+        ]
+      }
+    ]
+  }
+}
