@@ -1,0 +1,221 @@
+{
+  "id": "B8785",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "form555Up",
+      "evidence_id": "ev_080eee4efe5ef3bacc2e201ce8c5e59f8a9fc9df8f095566cf69529f3228c7a3",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "interactive",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 70,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 158,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "question": "elicitation",
+          "reply": "accept",
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "form555Old",
+      "evidence_id": "ev_3b7dd5bfe12025100facf23189174b1b039a0b9fee4891aa9a4c9674e62793aa",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "interactive",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 210,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 301,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "question": "elicitation",
+          "reply": "accept",
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

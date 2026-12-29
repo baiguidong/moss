@@ -1,0 +1,184 @@
+{
+  "id": "B5031",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "missing558Up",
+      "evidence_id": "ev_1483b44f9928af94702473b6b7af5deac9406be981fee82dced7210a29b3c562",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "absentbin",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": false,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              true,
+              "Exit code 127\n(eval):1: command not found: nosuchprogram552"
+            ]
+          ],
+          "duration": 4627,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ],
+          "jobs": [],
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    },
+    {
+      "run": "missing558Old",
+      "evidence_id": "ev_f95e1739d70e6fb7bda2687b9715c392ddc1d4e68cb2e780d7aa99ccca17f0c1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "absentbin",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": false,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              true,
+              "Exit code 127\n(eval):1: command not found: nosuchprogram552"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "duration": 3858,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ],
+          "jobs": [],
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    }
+  ]
+}

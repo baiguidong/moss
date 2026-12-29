@@ -1,0 +1,188 @@
+{
+  "id": "B5030",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "project557Up",
+      "evidence_id": "ev_cc330adb17e77c54d57963f9c6cdf8ba41a681d36cc664ba60429c7215c89032",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "blank",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "host": "darwin",
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": false,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              false,
+              "READY557"
+            ]
+          ],
+          "duration": 3301,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ],
+          "gitLock": false,
+          "recreated": null,
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    },
+    {
+      "run": "project557Old",
+      "evidence_id": "ev_89522db03323f89b9b486e49f4c62682681d8b4f3535e386bcff7124751926a7",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "blank",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "host": "darwin",
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": false,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              false,
+              "READY557"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "duration": 3927,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ],
+          "gitLock": false,
+          "recreated": null,
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    }
+  ]
+}

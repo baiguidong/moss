@@ -1,0 +1,624 @@
+{
+  "id": "B2703",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "urls556Up",
+      "evidence_id": "ev_cbecca5a2548fcd1017d5575d8c2d5c05164cb7d1d83598d62ce7206025c7cac",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "https",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 161,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 283,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 25,
+          "question": "elicitation",
+          "reply": "accept",
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "exact",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 32,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 115,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 4096,
+          "question": "elicitation",
+          "reply": "accept",
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "long",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 31,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 115,
+              "toolCount": 22,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 4121,
+          "question": "elicitation",
+          "reply": "accept",
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "urls556Old",
+      "evidence_id": "ev_9ca96a88c42cd68920127cc2a86e973b6055aa7ca9ee8238f9bce08f6d4afd3d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "https",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 231,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 327,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 25,
+          "diagnostic": "MCP error -32602: Client does not support URL-mode elicitation requests",
+          "reply": -32602,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "exact",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 171,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 273,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 4096,
+          "diagnostic": "MCP error -32602: Client does not support URL-mode elicitation requests",
+          "reply": -32602,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "long",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 138,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 229,
+              "toolCount": 34,
+              "search": false,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 13,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ],
+            [
+              null,
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "asked": true,
+          "urlSize": 4121,
+          "diagnostic": "MCP error -32602: Client does not support URL-mode elicitation requests",
+          "reply": -32602,
+          "received": true,
+          "returned": [
+            [
+              "toolu221_476",
+              null,
+              "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

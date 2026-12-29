@@ -1,0 +1,184 @@
+{
+  "id": "B9361",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "settings553Up",
+      "evidence_id": "ev_554f41228a776891a1f583e7674a781825b7437dacff2e526c0199cc48f8c4db",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "policy",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": false,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              null,
+              "1\tREAD552"
+            ]
+          ],
+          "diagnostics": [],
+          "duration": 4693,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ],
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    },
+    {
+      "run": "settings553Old",
+      "evidence_id": "ev_a722501bd785e804db6905af64be057aa51c4d1597ece7187dd75eb1dcfede58",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "policy",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 32
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 32
+            }
+          ],
+          "flags": {
+            "rules": false,
+            "bom": false,
+            "french": true,
+            "plan": true,
+            "badSurrogate": false
+          },
+          "results": [
+            [
+              true,
+              "<tool_use_error>Error: No such tool available: Read</tool_use_error>"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "diagnostics": [],
+          "duration": 3969,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ],
+          "saved": 1,
+          "unpaired": 0,
+          "wrote": false
+        }
+      ]
+    }
+  ]
+}

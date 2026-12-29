@@ -1,0 +1,194 @@
+{
+  "id": "B495",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "team554UpFlags",
+      "evidence_id": "ev_0819584aefabd472f65e7fba3d3706c183f5ee06c506b297c3fa43517b08d546",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "names": [
+            "Agent",
+            "SendMessage"
+          ],
+          "main": 4,
+          "results": [
+            [
+              true,
+              "<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              true,
+              "<tool_use_error>Error: No such tool available: TeamCreate</tool_use_error>"
+            ],
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "child": 1,
+          "childTools": [
+            "Bash",
+            "Read",
+            "SendMessage",
+            "Write"
+          ],
+          "duration": 4823,
+          "files": [],
+          "events": [
+            "user",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "user",
+            "assistant",
+            "assistant",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "assistant",
+            "success",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ],
+          "teams": []
+        }
+      ]
+    },
+    {
+      "run": "team554OldFlags",
+      "evidence_id": "ev_329bc36c66db25d190643deec5bd817a085be266813b1c623952eba7cc549bc0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "model": "claude-opus-4-6"
+            },
+            {
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "names": [
+            "Agent",
+            "SendMessage",
+            "TaskCreate",
+            "TaskList",
+            "TeamCreate",
+            "TeamDelete"
+          ],
+          "main": 5,
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "child": 1,
+          "childTools": [
+            "Bash",
+            "Read",
+            "SendMessage",
+            "Write"
+          ],
+          "duration": 11048,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "task_started",
+            "user",
+            "assistant",
+            "success",
+            "init",
+            "assistant",
+            "success",
+            "init",
+            "assistant",
+            "success"
+          ],
+          "code": 143,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-opus-4-6"
+          ],
+          "teams": [
+            ".locks",
+            ".locks/group554.lock"
+          ]
+        }
+      ]
+    }
+  ]
+}
