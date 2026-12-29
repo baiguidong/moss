@@ -1,0 +1,20 @@
+{
+  "id": "CC-321-1139b66e07",
+  "official": "2.1.346 win32",
+  "moss": "f106208c",
+  "rea": {
+    "cwd426write": "ev_9d95638d3158fe49c67768f28614f89fa25176131485f65c7ffd2e55be19ccd0",
+    "cwd426writebuiltin": "ev_a74824c01f9e3386663b7b0df7b9d0ee33a4e4c04423bd84a3641fe5118d5bc3"
+  },
+  "shell": [
+    "cd",
+    "builtin cd"
+  ],
+  "both": {
+    "controlCreated": true,
+    "outputInRoot": false,
+    "outputInSubdir": false,
+    "asked": true
+  },
+  "exitEach": 0
+}
