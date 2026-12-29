@@ -1263,7 +1263,7 @@ export function checkReadPermissionForTool(
         message: `Claude requested permissions to read from ${pathForPermissionMessage(path, pathsToCheck)}, which appears to be a UNC path that could access network resources.`,
         pathDetails: permissionPathDetails(path, pathsToCheck, pathToCheck),
         decisionReason: {
-          type: 'other',
+          type: 'safetyCheck',
           reason: 'UNC path detected (defense-in-depth check)',
         },
       }
