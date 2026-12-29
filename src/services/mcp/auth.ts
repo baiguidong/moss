@@ -2403,6 +2403,7 @@ export class McpAuthProvider implements OAuthClientProvider {
       const storage = getSecureStorage()
       const data = storage.read()
       const tokenData = data?.mcpOAuth?.[serverKey]
+      if (!tokenData?.refreshToken) return undefined
       if (tokenData) {
         const expiresIn = (tokenData.expiresAt - Date.now()) / 1000
         if (!refreshDue(tokenData)) {
@@ -2536,6 +2537,11 @@ export class McpAuthProvider implements OAuthClientProvider {
         )
 
         if (newTokens) {
+          // Logout or another sign-in may have replaced this grant in flight.
+          clearKeychainCache()
+          const key = getServerKey(this.serverName, this.serverConfig)
+          const current = getSecureStorage().read()?.mcpOAuth?.[key]
+          if (current?.refreshToken !== refreshToken) return undefined
           logMCPDebug(this.serverName, `Token refresh successful`)
           await this.saveTokens(newTokens)
           emitRefreshEvent('success')
@@ -2581,7 +2587,9 @@ export class McpAuthProvider implements OAuthClientProvider {
             this.serverName,
             `No valid tokens in storage, clearing stored tokens`,
           )
-          await this.invalidateCredentials('tokens')
+          if (tokenData?.refreshToken === refreshToken) {
+            await this.invalidateCredentials('tokens')
+          }
           emitRefreshEvent('failure', 'invalid_grant')
           return undefined
         }
