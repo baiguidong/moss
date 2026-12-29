@@ -1,0 +1,76 @@
+{
+  "id": "B9184",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel547Up",
+      "evidence_id": "ev_7e402083596a590cbcd0030b1009c6d7c377803d1b7638e17a09e21a63b00eec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "exit",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "launched": true,
+          "ready": false,
+          "before": "allowthecheck: https://code.claude.com/docs/en/llm-gateway-protocol#feature-pass-throughenter to stay in auto mode shift+tabto leave fo accept edits mode and stop esc to cancel ~~ ",
+          "immediate": false,
+          "pre": 1,
+          "screen": "ting, runs the ones it assesses as lower-risk, and blocks the rest. https://code.claude.com/docs/en/permission-modes BEGIN495 0 of 2 agents finishedCHECK547_0Not runCHECK547_1 Not run STATUS501 auto mode on (shift+tabto cycle) for agentsctrl+c again toexit auto mode on(shift+tab to cycle) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "panel547Old",
+      "evidence_id": "ev_1f4c94a08df955654eb625e93073c00cb84c2f81fbaf2165b13274f3519dab74",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "exit",
+          "requests": [
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nIf asked, you can check progress before completion by using Read or Bash tail on the output file.\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_0\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "547_1 0 tool uses Initializing Propagating STATUS501高强度/effort 2 backround agentslaunched( to manage)CHECK547_0 CHECK547_1 Propagating STATUS501 高强度 /effort 2 local agents DONE481 ",
+          "immediate": [
+            0,
+            0
+          ],
+          "pre": 5,
+          "screen": " Total cost: $0.1229 Total duration (API): 0s Total duration (wall): 1s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 17.5k input, 12 output, 0 cache read, 0 cache write ($0.0176) claude-sonnet-4-6: 35.0k input, 24 output, 0 cache read, 0 cache write ($0.1054) ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":52500,\"total_output_tokens\":36,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

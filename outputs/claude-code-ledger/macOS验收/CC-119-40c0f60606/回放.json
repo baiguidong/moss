@@ -1,0 +1,87 @@
+{
+  "id": "B608",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel549Up",
+      "evidence_id": "ev_0edf66a23eebd30f961f0054d876d5a193c4cea1f76b6d681d12f36f93fb5613",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "wait",
+          "requests": [
+            {
+              "last": " the user asks for progress, say the agent is still running; you'll get a completion notification.\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "_uses>0</tool_uses><duration_ms>3332</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "nual mode on esc to interrupt for agents to manage main general-purposeCHECK547_00sgeeral-purpse CHECK547_1 0sDONE481Waiting for 2 background agents to finish for agents to manage ",
+          "pre": 5,
+          "screen": " 11 ~~ 2233 Wrangling Tip: Start small, ask Claude for a plan, and check its edits medium /effort STATUS501maual mode n /tasks to see subagents esc to interrupt for agentsAgent\"CHECK547_0\"finished 3sAgent\"CHECK547_1\"finished 3sDONE481Brewed for 3s done 4:01 PM for agents(B",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "panel549Old",
+      "evidence_id": "ev_4a4eca460107df074fc38bdeb3418ac1167100ae605a2c374af3d425626bfe75",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "wait",
+          "requests": [
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_0\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3453</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3471</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "CK547_1 0 tool uses Initializing Ruminating STATUS501高强度/effort 2 backround agentslaunched( to manage)CHECK547_0 CHECK547_1 Ruminating STATUS501 高强度 /effort 2 local agents DONE481 ",
+          "pre": 7,
+          "screen": "with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort 1localagent DONE481 Synthesizing Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":122500,\"total_output_tokens\":84,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

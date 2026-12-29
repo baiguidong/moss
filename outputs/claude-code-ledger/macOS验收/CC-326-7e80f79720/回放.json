@@ -1,0 +1,284 @@
+{
+  "id": "B7180",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel549Up",
+      "evidence_id": "ev_0edf66a23eebd30f961f0054d876d5a193c4cea1f76b6d681d12f36f93fb5613",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "inspect",
+          "requests": [
+            {
+              "last": " the user asks for progress, say the agent is still running; you'll get a completion notification.\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "_uses>0</tool_uses><duration_ms>3374</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "l mode on esc to interrupt for agents to manage main general-purposeCHECK547_00sgeeral-purpse CHECK547_1 0s DONE481Waiting for 2 background agents to finish for agents to manage ~~",
+          "tasks": " /tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background 2 background agents Background agents CHECK547_1running Sonnet 5.5 CHECK547_0 running Sonnet 5.5 Earlierinthissessionxto stop f to foreground enter to view ctrl+x ctrl+k to stop all agents esc to close(0)",
+          "inside": "se ctrl+x ctrl+k to stop all agents escto closeAgent(CHECK547_0) Backgroundedagent Prompt:WORK547_0Agent(CHECK547_1) Backgrounded agent Prompt:WORK547_104:01 PMclaude-sonnet-5-5DONE481Waiting for 2 background agents to finishdialog waiting Showing detailed transcript ctrl+o to toggle ? for shortcuts",
+          "pre": 4,
+          "screen": "47_1 to go back x to stop f to foreground enter/space to close ctrl+x ctrl+k to stop all agents escto close32 background updates waiting while this panel is openCHECK547_1 Completed general-purpose 3s 17.5k tokens Sonnet 5.5PromptWORK547_1 to go back f to foreground enter/space to close esc to close",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "panel549Old",
+      "evidence_id": "ev_4a4eca460107df074fc38bdeb3418ac1167100ae605a2c374af3d425626bfe75",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "inspect",
+          "requests": [
+            {
+              "last": "nIf asked, you can check progress before completion by using Read or Bash tail on the output file.\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_0\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3453</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "zing CHECK547_1 0 tool uses Initializing Ebbing STATUS501高强度/effort 2 backround agentslaunched( to manage)CHECK547_0 CHECK547_1 Ebbing STATUS501 高强度 /effort 2 local agents DONE481 ",
+          "tasks": "/tasks /tasks List and manage background tasks /tasks Background tasks 2activeagents Localagents (2) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose ",
+          "inside": "7_0 Agent(CHECK547_1) Backgrounded agent Prompt: WORK547_1 04:01 PMclaude-sonnet-4-6DONE481Background tasks2 active agents Localagents (2) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "pre": 5,
+          "screen": ") / to select Enter to view x to stop ctrl+x ctrl+k to stop all agents /Esc to close general-purpoe CHECK547_1s Prompt WORK547_1 to go back Esc/Enter/Space tocloe xto stop 3 agent CHECK547_1 Completed 3s 17.5k tokens Background tasks No tasks currently running/ to select Enter to view /Esc to close ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":52500,\"total_output_tokens\":36,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "image542Up",
+      "evidence_id": "ev_a4232c6a6728a5dbf91ff8518a6c763f8d0647d85ca7d47a786eb8f7fe1f2825",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "small",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "input": [
+            450,
+            210
+          ],
+          "sent": [
+            [
+              450,
+              210,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 4866,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "image542Old",
+      "evidence_id": "ev_d573b1cb68a94dac14e0d14413522be79cd27b3ecdef79f441fa2d66b21a81a0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "small",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "input": [
+            450,
+            210
+          ],
+          "sent": [
+            [
+              450,
+              210,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 4088,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

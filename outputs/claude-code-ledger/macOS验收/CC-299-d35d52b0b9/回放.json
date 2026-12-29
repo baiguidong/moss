@@ -1,0 +1,391 @@
+{
+  "id": "B5480",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "coords548Up",
+      "evidence_id": "ev_36f0c237411a271ead59dfe761e069aaa92098a24784708d7db5e357760b6c60",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "near",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "input": [
+            2700,
+            2698
+          ],
+          "sent": [
+            [
+              1932,
+              1931,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "text": [],
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 2700x2698, displayed at 1932x1931. Multiply coordinates by 1.40 to map to original image.]",
+          "duration": 4798,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        {
+          "key": "wide",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "input": [
+            8200,
+            300
+          ],
+          "sent": [
+            [
+              1995,
+              73,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "text": [],
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 8200x300, displayed at 2000x73. Multiply coordinates by 4.10 to map to original image.]",
+          "duration": 3243,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "coords548Old",
+      "evidence_id": "ev_76e90c2a7855b633ce51f8aaefeace51ed6836abe98c75fdfeffed8cef6092b8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "near",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "input": [
+            2700,
+            2698
+          ],
+          "sent": [
+            [
+              2000,
+              1999,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "text": [],
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 2700x2698, displayed at 2000x1999. Multiply coordinates by 1.35 to map to original image.]",
+          "duration": 4091,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "key": "wide",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "input": [
+            8200,
+            300
+          ],
+          "sent": [
+            [
+              1995,
+              73,
+              "png",
+              "srgb"
+            ]
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "text": [],
+          "returns": [
+            [
+              "toolu_img542_0",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 8200x300, displayed at 2000x73. Multiply coordinates by 4.10 to map to original image.]",
+          "duration": 3848,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

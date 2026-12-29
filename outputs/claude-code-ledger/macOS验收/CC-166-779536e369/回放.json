@@ -1,0 +1,64 @@
+{
+  "id": "B1484",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "terminal541UpExtra",
+      "evidence_id": "ev_46d152b715f7ecf65743c35c8d438569aa209d1250329d5ccf0ee7b6aefc06a8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "thinking",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "es BEGIN495 Onioning medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents Thought for 1s DONE481Brewed for 0s done 3:51 PM for agents ~~ ",
+          "expanded": "THOUGHT541 03:51 PMclaude-sonnet-5-5DONE481Brewed for 0s done 3:51 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose ",
+          "thought": 1,
+          "pre": 1,
+          "screen": "THOUGHT541 03:51 PMclaude-sonnet-5-5DONE481Brewed for 0s done 3:51 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose Thought for 1s DONE481Brewed for 0s done 3:51 PM STATUS501 auto mode on (shift+tab toyce) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "terminal541OldExtra",
+      "evidence_id": "ev_0150a54862e383fbf1a322e30f0ab3d84a8e6696c9f7266b07b62e3237a5d095",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "thinking",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "et4.6 MMOOOSSSSSS<tmp>/cwd 试试writeatestfor<filepath> 高强度/effort BEGIN495 Hullaballooing 高强度/effort STATUS501 DONE481 ",
+          "expanded": " 03:51 PMclaude-sonnet-4-6DONE481 Thinking THOUGHT541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "thought": 1,
+          "pre": 2,
+          "screen": " 03:51 PMclaude-sonnet-4-6DONE481 Thinking THOUGHT541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

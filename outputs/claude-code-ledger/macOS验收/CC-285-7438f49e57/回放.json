@@ -1,0 +1,166 @@
+{
+  "id": "B4510",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "spawn543Up",
+      "evidence_id": "ev_9cb597ce3bddf8821a4a0bc3873e6271c1de98dc842d8dd80a382793e84fd198",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-5-5",
+              "toolset": [
+                "Read"
+              ],
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a3cb785240223ce88 (internal ID - do not mention to u"
+            ],
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a3cb785240223ce88 (internal ID - do not mention to u"
+            ],
+            [
+              "text",
+              null,
+              "\"<system-reminder>\\n[SYSTEM NOTIFICATION - NOT USER INPUT]\\nThis is an automated background-task event, NOT a message from the user.\\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\\nNo human input has bee"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "user",
+            "assistant",
+            "assistant",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "assistant",
+            "success",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5",
+            "claude-haiku-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "spawn543Old",
+      "evidence_id": "ev_e22d8d184628b9a0c622af9cbdab3b563390d45bfe30dcbc1e1830cc6b14632b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [
+                "Read"
+              ],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: ad56fe2f8d603599e (use SendMessage with to: 'ad56fe2f8d603599e' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 29</usage>\"}]"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        }
+      ]
+    }
+  ]
+}

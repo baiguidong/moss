@@ -1,0 +1,73 @@
+{
+  "id": "B2645",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel547Up",
+      "evidence_id": "ev_7e402083596a590cbcd0030b1009c6d7c377803d1b7638e17a09e21a63b00eec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "launched": true,
+          "ready": false,
+          "before": "wayallowthecheck: https://code.claude.com/docs/en/llm-gateway-protocol#feature-pass-throughenter to stay in auto mode shift+tabto leave fo accept edits mode and stop esc to cancel ",
+          "tasks": " use another permission mode (shift+tab to switch). To use auto mode, use a Claude model and ask whoever runs 127.0.0.1:<port> to pass Claude Code's server-side safety check through: https://code.claude.com/docs/en/llm-gateway-protocol#feature-pass-throughTool use 1 of 2Launch a new agentAgent(CHECK547_0)Auto mode can't check actions inthis session,so this one needs your apprvalDoyouwanttoproceed? No Yestab toamend esc to cancl",
+          "pre": 1,
+          "screen": "er permission mode (shift+tab to switch). To use auto mode, use a Claude model and ask whoever runs 127.0.0.1:57457 to pass Claude Code's server-side safety check through: https://code.claude.com/docs/en/llm-gateway-protocol#feature-pass-through STATUS501 auto mode on (shift+tab to cycle) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "panel547Old",
+      "evidence_id": "ev_1f4c94a08df955654eb625e93073c00cb84c2f81fbaf2165b13274f3519dab74",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "nIf asked, you can check progress before completion by using Read or Bash tail on the output file.\"}],\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_0\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_1\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3507</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "launched": true,
+          "workers": 2,
+          "ready": true,
+          "before": "547_1 0 tool uses Initializing Nesting STATUS501高强度/effort 2 backround agentslaunched( to manage)CHECK547_0 CHECK547_1 Nesting STATUS501 高强度 /effort 2 local agents Nesting DONE481 ",
+          "tasks": "/tasks /tasks List and manage background tasks /tasks Background tasks 2activeagents Localagents (2) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose ",
+          "pre": 5,
+          "screen": "/tasks /tasks List and manage background tasks /tasks Background tasks 2activeagents Localagents (2) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose Backgroundtasksdialogdismissed STATUS501 高强度 /effort2 local agents ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":52500,\"total_output_tokens\":36,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

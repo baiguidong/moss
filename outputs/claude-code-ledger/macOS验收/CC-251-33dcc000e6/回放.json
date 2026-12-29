@@ -1,0 +1,89 @@
+{
+  "id": "B3009",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel549Up",
+      "evidence_id": "ev_0edf66a23eebd30f961f0054d876d5a193c4cea1f76b6d681d12f36f93fb5613",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "many",
+          "requests": [
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "mplete a security review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "launched": true,
+          "workers": 4,
+          "ready": true,
+          "before": "neral-purposeCHECK547_00s general-purpose CHECK547_1 0s general-purposeCHECK547_20sgeeral-purpse CHECK547_3 0sDONE481Waiting for 4 background agents to finish for agents to manage ",
+          "tasks": " /tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background 4 background agents Background agents CHECK547_3running Sonnet 5.5 CHECK547_2 running Sonnet 5.5CHECK547_1running Sonnet 5.5 CHECK547_0running Sonnet 5.5 Earlier in this sessionxto stop f to foreground enter to view ctrl+x ctrl+k to stop all agents esc to close(0) ~~ ",
+          "pre": 6,
+          "screen": "unning Sonnet 5.5 Earlier in this sessionxto stop f to foreground enter to view ctrl+x ctrl+k to stop all agents esc to close(0) ~~ STATUS501 manual mode on foragents to manage main general-purposeCHECK547_01s general-purpose CHECK547_1 1s general-purposeCHECK547_21sgeneral-purpose CHECK547_3 1s2222",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "panel549Old",
+      "evidence_id": "ev_4a4eca460107df074fc38bdeb3418ac1167100ae605a2c374af3d425626bfe75",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "many",
+          "requests": [
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_2\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "nless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"WORK547_3\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3450</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "</total_tokens><tool_uses>0</tool_uses><duration_ms>3523</duration_ms></usage>\\n</task-notification>\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "launched": true,
+          "workers": 4,
+          "ready": true,
+          "before": "nwalking STATUS501高强度/effort 4 backround agentslaunched( to manage)CHECK547_0 CHECK547_1 CHECK547_2 CHECK547_3 Moonwalking STATUS501 高强度 /effort 4 local agents Moonwalking DONE481 ",
+          "tasks": "/tasks /tasks List and manage background tasks /tasks Background tasks 4activeagents Localagents (4) CHECK547_3(running) CHECK547_2(running) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose ",
+          "pre": 7,
+          "screen": "List and manage background tasks /tasks Background tasks 4activeagents Localagents (4) CHECK547_3(running) CHECK547_2(running) CHECK547_1(running) CHECK547_0(running) /toselectEntertoviewxtostopctrl+xctrl+ktostopallagents/Esctoclose Backgroundtasksdialogdismissed STATUS501 高强度 /effort4 local agents ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":52500,\"total_output_tokens\":36,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

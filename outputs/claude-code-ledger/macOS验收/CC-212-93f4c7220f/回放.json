@@ -1,0 +1,598 @@
+{
+  "id": "B2158",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "media550Up",
+      "evidence_id": "ev_eb3acf25ffe4327f533290b376d41490214331f3cf63217647d5f57063b57664",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "batch",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ]
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 0,
+              "images": 16,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "returns": [
+            [
+              "toolu_m550_6",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_10",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_7",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_14",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_0",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_2",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_4",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_13",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_1",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_8",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_5",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_15",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_3",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_9",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_12",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_11",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 3200x2100, displayed at 2000x1313. Multiply coordinates by 1.60 to map to original image.]",
+          "duration": 3639,
+          "files": [],
+          "events": [
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "media550Old",
+      "evidence_id": "ev_b2eab7a9e406b68b5a04ce88b947642e4f58d7af25b79c32f4f4be010396dda6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "batch",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ],
+            [
+              2000,
+              1313,
+              "png",
+              "srgb"
+            ]
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 0,
+              "images": 16,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ],
+            [
+              null,
+              "[object Object]"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "returns": [
+            [
+              "toolu_m550_0",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_2",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_5",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_4",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_6",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_1",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_8",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_7",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_9",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_3",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_11",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_10",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_14",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_12",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_13",
+              false,
+              false
+            ],
+            [
+              "toolu_m550_15",
+              false,
+              false
+            ]
+          ],
+          "hint": "[Image: original 3200x2100, displayed at 2000x1313. Multiply coordinates by 1.60 to map to original image.]",
+          "duration": 4035,
+          "files": [],
+          "events": [
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

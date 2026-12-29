@@ -1,0 +1,859 @@
+{
+  "id": "B2032",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "5b0efdcf",
+  "traces": [
+    {
+      "run": "tools544Up",
+      "evidence_id": "ev_d9b766356199a0a987e1dec179e925af03059a75f5cfdf61a91f56d176bea9d0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "invalid",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aea6699e6d2ed292d (internal ID - do not mention to user. Use SendMessage with to: 'aea6699e6d2ed292d', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/83626d97-cfdb-40eb-ae93-798928c1d6e6/tasks/aea6699e6d2ed292d.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "text",
+              null,
+              "\"[SYSTEM NOTIFICATION - NOT USER INPUT]\\nThis is an automated background-task event, NOT a message from the user.\\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\\n\\n<task-notification>\\n<task-id>aea6699e6d2ed292d</task-id>\\n<tool-use-id>toolu_543</tool-use-id>\\n<output-file><probe>/<project>/83626d97-cfdb-40eb-ae93-798928c1d6e6/tasks/aea6699e6d2ed292d.output</output-file>\\n<status>failed</status>\\n<summary>Agent \\\"review fixture\\\" failed: Agent 'review510' would be spawned with zero tools — refusing. Its tools list resolved to nothing: unrecognized [NotATool543]. Fix the agent's tools frontmatter or pass a different subagent_type.</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n</task-notification>\""
+            ]
+          ],
+          "notifications": [
+            [
+              "failed",
+              "Agent 'review510' would be spawned with zero tools — refusing. Its tools list resolved to nothing: unrecognized [NotATool543]. Fix the agent's tools frontmatter or pass a different subagent_type."
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5"
+          ]
+        },
+        {
+          "key": "mixed",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-5-5",
+              "toolset": [
+                "Read"
+              ],
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aef2155fc2e8cee9f (internal ID - do not mention to user. Use SendMessage with to: 'aef2155fc2e8cee9f', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/bf03e466-e696-4cfc-a77e-004b68726cb7/tasks/aef2155fc2e8cee9f.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: aef2155fc2e8cee9f (internal ID - do not mention to user. Use SendMessage with to: 'aef2155fc2e8cee9f', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/bf03e466-e696-4cfc-a77e-004b68726cb7/tasks/aef2155fc2e8cee9f.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "text",
+              null,
+              "\"<system-reminder>\\n[SYSTEM NOTIFICATION - NOT USER INPUT]\\nThis is an automated background-task event, NOT a message from the user.\\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\\n\\n<task-notification>\\n<task-id>aef2155fc2e8cee9f</task-id>\\n<tool-use-id>toolu_543</tool-use-id>\\n<output-file><probe>/<project>/bf03e466-e696-4cfc-a77e-004b68726cb7/tasks/aef2155fc2e8cee9f.output</output-file>\\n<status>completed</status>\\n<summary>Agent \\\"review fixture\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>DONE481</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\""
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "DONE481"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "user",
+            "assistant",
+            "assistant",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "assistant",
+            "success",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5",
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "empty",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-5-5",
+              "toolset": [],
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: abc02744edcade8e7 (internal ID - do not mention to user. Use SendMessage with to: 'abc02744edcade8e7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/96ad9f13-50d4-4c42-bb5c-a6185cd65d0d/tasks/abc02744edcade8e7.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: abc02744edcade8e7 (internal ID - do not mention to user. Use SendMessage with to: 'abc02744edcade8e7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/96ad9f13-50d4-4c42-bb5c-a6185cd65d0d/tasks/abc02744edcade8e7.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "text",
+              null,
+              "\"<system-reminder>\\n[SYSTEM NOTIFICATION - NOT USER INPUT]\\nThis is an automated background-task event, NOT a message from the user.\\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\\n\\n<task-notification>\\n<task-id>abc02744edcade8e7</task-id>\\n<tool-use-id>toolu_543</tool-use-id>\\n<output-file><probe>/<project>/96ad9f13-50d4-4c42-bb5c-a6185cd65d0d/tasks/abc02744edcade8e7.output</output-file>\\n<status>completed</status>\\n<summary>Agent \\\"review fixture\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>DONE481</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>33</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\""
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "DONE481"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "user",
+            "assistant",
+            "assistant",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "assistant",
+            "success",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5",
+            "claude-haiku-5-5"
+          ]
+        },
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-5-5",
+              "toolset": [
+                "Read"
+              ],
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a5e0608e49f5e08c7 (internal ID - do not mention to user. Use SendMessage with to: 'a5e0608e49f5e08c7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/a54e15a8-1b3d-4764-8015-9337a854d0be/tasks/a5e0608e49f5e08c7.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentId: a5e0608e49f5e08c7 (internal ID - do not mention to user. Use SendMessage with to: 'a5e0608e49f5e08c7', summary: '<5-10 word recap>' to continue this agent.)\\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\\noutput_file: <probe>/<project>/a54e15a8-1b3d-4764-8015-9337a854d0be/tasks/a5e0608e49f5e08c7.output\\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.\"}]"
+            ],
+            [
+              "text",
+              null,
+              "\"<system-reminder>\\n[SYSTEM NOTIFICATION - NOT USER INPUT]\\nThis is an automated background-task event, NOT a message from the user.\\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\\n\\n<task-notification>\\n<task-id>a5e0608e49f5e08c7</task-id>\\n<tool-use-id>toolu_543</tool-use-id>\\n<output-file><probe>/<project>/a54e15a8-1b3d-4764-8015-9337a854d0be/tasks/a5e0608e49f5e08c7.output</output-file>\\n<status>completed</status>\\n<summary>Agent \\\"review fixture\\\" finished</summary>\\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\\n<result>DONE481</result>\\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>42</duration_ms></usage>\\n</task-notification>\\n</system-reminder>\""
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "DONE481"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "background_tasks_changed",
+            "task_started",
+            "user",
+            "assistant",
+            "assistant",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "assistant",
+            "success",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5",
+            "claude-haiku-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tools544Old",
+      "evidence_id": "ev_11e060bcd20644e52081d202b7a901a0d8a7e59377ad6718814a12fa998ca501",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "invalid",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: a2b16c15c90a7ca52 (use SendMessage with to: 'a2b16c15c90a7ca52' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 29</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "mixed",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [
+                "Read"
+              ],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: ac9fe52299b57649b (use SendMessage with to: 'ac9fe52299b57649b' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 29</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "empty",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: ac44e7f777aa28264 (use SendMessage with to: 'ac44e7f777aa28264' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 30</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [
+                "Read"
+              ],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: ad619b8380e61b792 (use SendMessage with to: 'ad619b8380e61b792' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 27</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tools544New",
+      "evidence_id": "ev_a42375a9d42131a93d159b3e616156f3cabe3720303bb5c208e7b9555185394f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "invalid",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              true,
+              "\"Agent 'review510' has no usable tools. Unrecognized tools: NotATool543. Check the agent's tools list or choose a different subagent_type.\""
+            ]
+          ],
+          "notifications": [
+            [
+              "failed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "key": "mixed",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [
+                "Read"
+              ],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: add7bf9dde3f2d9a5 (use SendMessage with to: 'add7bf9dde3f2d9a5' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 33</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "empty",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: a993b0a3c81f009b4 (use SendMessage with to: 'a993b0a3c81f009b4' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 20</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        },
+        {
+          "key": "base",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": true,
+              "model": "claude-haiku-4-5-20251001",
+              "toolset": [
+                "Read"
+              ],
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              null,
+              "[{\"type\":\"text\",\"text\":\"DONE481\"},{\"type\":\"text\",\"text\":\"agentId: a74b02db5033a38d9 (use SendMessage with to: 'a74b02db5033a38d9' to continue this agent)\\n<usage>total_tokens: 112\\ntool_uses: 0\\nduration_ms: 29</usage>\"}]"
+            ]
+          ],
+          "notifications": [
+            [
+              "completed",
+              "review fixture"
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "task_started",
+            "user",
+            "task_notification",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "B4507",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "spawn543Up",
+      "evidence_id": "ev_9cb597ce3bddf8821a4a0bc3873e6271c1de98dc842d8dd80a382793e84fd198",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "deny",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              true,
+              "\"Agent type 'review510' has been denied by permission rule 'Agent(review510)' from userSettings.\""
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-opus-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "spawn543Old",
+      "evidence_id": "ev_e22d8d184628b9a0c622af9cbdab3b563390d45bfe30dcbc1e1830cc6b14632b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "deny",
+          "requests": [
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            },
+            {
+              "custom": false,
+              "model": "claude-sonnet-4-6",
+              "think": {
+                "type": "adaptive"
+              }
+            }
+          ],
+          "outputs": [
+            [
+              "tool_result",
+              true,
+              "\"Agent type 'review510' has been denied by permission rule 'Agent(review510)' from userSettings.\""
+            ]
+          ],
+          "code": 0,
+          "signal": null,
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "mode": "default",
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}
