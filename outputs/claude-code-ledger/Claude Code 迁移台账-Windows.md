@@ -401,7 +401,7 @@
 | CC-233-c7a37c7b9b B2580 | 部分覆盖 | Win | 2.1.233 · 7917 | `` Fixed Windows paths spelled with the NT `\??\` device prefix bypassing UNC path validation, closing an NTLM credential-leak vector `` | 权限与隐私 | Codex（Windows） 7c4f4d8 设备前缀纳入 UNC 预检和审批，CLI 和桌面 Read 已验。未测全部写入及 Shell 组合。[验收](Windows验收/CC-233-c7a37c7b9b/验收记录.md) |
 | CC-331-abe9ae793a B8050 | 待核对 | Win | 2.1.331 · 1680 | `` Windows: Fixed a possible crash when the machine is almost out of memory `` | 主流程阻塞 |  |
 | CC-277-15f7a0fdad B3933 | 待核对 | Win | 2.1.277 · 6312 | `` Fixed a rare case on Windows where a turn could stop with an error such as "Out of memory" right after Claude replied, so that reply's tool calls never ran `` | 主流程阻塞 |  |
-| CC-229-f5912d05f9 B2505 | 待核对 | Win | 2.1.229 · 8003 | `` Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem `` | 主流程阻塞 | Codex（Windows） CLI 监听注入 ENOSYS 后完成请求，真实网络盘和原子替换句柄未验。[验收](Windows验收/CC-229-f5912d05f9/验收记录.md) |
+| CC-229-f5912d05f9 B2505 | 待核对 | Win | 2.1.229 · 8003 | `` Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem `` | 主流程阻塞 | Codex（Windows） CLI 监听注入 ENOSYS 后完成请求，75 次替换句柄稳定，真实网络盘仍待验。[验收](Windows验收/CC-229-f5912d05f9/验收记录.md) |
 
 <a id="partial"></a>
 ## 部分覆盖（47）
