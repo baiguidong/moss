@@ -481,6 +481,12 @@ async function getInputPrompt(prompt: string, inputFormat: 'text' | 'stream-json
   // Input hijacking breaks MCP.
   !process.argv.includes('mcp')) {
     if (inputFormat === 'stream-json') {
+      const failInput = (error: NodeJS.ErrnoException) => {
+        writeToStderr(`Error: --input-format=stream-json requires readable stdin (${error.code ?? 'UNKNOWN'}).\n`);
+        process.exit(1);
+      };
+      if (process.stdin.errored) failInput(process.stdin.errored);
+      process.stdin.once('error', failInput);
       process.stdin.setEncoding('utf8');
       return process.stdin;
     }
@@ -489,7 +495,10 @@ async function getInputPrompt(prompt: string, inputFormat: 'text' | 'stream-json
     // without explicit stdin handling). 3s covers slow producers like curl,
     // jq on large files, python with import overhead. The warning makes
     // silent data loss visible for the rare producer that's slower still.
-    const { data, timedOut } = await readPipedPrompt(process.stdin, 3000);
+    const { data, timedOut, errorCode } = await readPipedPrompt(process.stdin, 3000);
+    if (errorCode) {
+      process.stderr.write(`Warning: stdin is unreadable (${errorCode}). Piped input was discarded. Pass the prompt as an argument or check the input pipe.\n`);
+    }
     if (timedOut) {
       process.stderr.write('Warning: no stdin data received in 3s, proceeding without it. ' + 'If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n');
     }
