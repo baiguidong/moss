@@ -7,6 +7,7 @@ import type {
 } from '../../types/command.js'
 import { getMessagesAfterCompactBoundary } from '../../utils/messages.js'
 import {
+  cacheSessionTitle,
   getTranscriptPath,
   saveAgentName,
   saveCustomTitle,
@@ -49,11 +50,14 @@ export async function call(
   const sessionId = getSessionId() as UUID
   const fullPath = getTranscriptPath()
 
-  // Always save the custom title (session name)
-  await saveCustomTitle(sessionId, newName, fullPath)
-
-  // Also persist as the session's agent name for prompt-bar display
-  await saveAgentName(sessionId, newName, fullPath)
+  let warning = ''
+  try {
+    await saveCustomTitle(sessionId, newName, fullPath)
+    await saveAgentName(sessionId, newName, fullPath)
+  } catch {
+    cacheSessionTitle(newName)
+    warning = '. The new name may not last because the session transcript could not be updated. Run /rename again to retry.'
+  }
   context.setAppState(prev => ({
     ...prev,
     standaloneAgentContext: {
@@ -62,6 +66,6 @@ export async function call(
     },
   }))
 
-  onDone(`Session renamed to: ${newName}`, { display: 'system' })
+  onDone(`Session renamed to: ${newName}${warning}`, { display: 'system' })
   return null
 }
