@@ -56,7 +56,7 @@ import {
   stripSafeHeredocSubstitutions,
 } from './bashSecurity.js'
 import { checkPermissionMode } from './modeValidation.js'
-import { checkPathConstraints, checkReadGlobRestrictions } from './pathValidation.js'
+import { askForReadBlock, blocksOutsideReads, checkBashReadPaths, checkPathConstraints, checkReadGlobRestrictions } from './pathValidation.js'
 import { checkSedConstraints } from './sedValidation.js'
 import { shouldUseSandbox } from './shouldUseSandbox.js'
 
@@ -1451,6 +1451,31 @@ export async function bashToolHasPermission(
   let astSubcommands: string[] | null = null
   let astRedirects: Redirect[] | undefined
   let astCommands: SimpleCommand[] | undefined
+
+  if (blocksOutsideReads()) {
+    const root = astRoot ?? await parseCommandRaw(input.command, true)
+    const parsed = root && parseForSecurityFromAst(input.command, root)
+    const pending = root && typeof root !== 'symbol' ? [root] : []
+    let subshell = false
+    while (pending.length) {
+      const node = pending.pop()!
+      if (node.type === 'subshell') {
+        subshell = true
+        break
+      }
+      for (const child of node.children) pending.push(child)
+    }
+    const restriction = subshell || parsed?.kind !== 'simple'
+      ? askForReadBlock('The shell command cannot be checked against the working directories before execution.')
+      : checkBashReadPaths(parsed.commands, getCwd(), appState.toolPermissionContext)
+    if (restriction) {
+      const denied = parsed?.kind === 'simple'
+        ? checkSemanticsDeny(input, appState.toolPermissionContext, parsed.commands)
+        : checkEarlyExitDeny(input, appState.toolPermissionContext)
+      if (denied?.behavior === 'deny') return denied
+      return restriction
+    }
+  }
 
   if (astResult.kind === 'too-complex') {
     // Parse succeeded but found structure we can't statically analyze

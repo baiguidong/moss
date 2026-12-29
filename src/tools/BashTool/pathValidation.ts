@@ -27,6 +27,7 @@ import {
   validatePath,
 } from '../../utils/permissions/pathValidation.js'
 import { getEnabledSettingSources } from '../../utils/settings/constants.js'
+import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
 import { stripSafeWrappers } from './bashPermissions.js'
@@ -609,6 +610,45 @@ const COMMAND_VALIDATOR: Partial<
   cp: (args: string[]) => !args.some(arg => arg?.startsWith('-')),
 }
 
+export function blocksOutsideReads(): boolean {
+  return getEnabledSettingSources().some(
+    source =>
+      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
+  )
+}
+
+export function checkBashReadPaths(
+  commands: SimpleCommand[],
+  cwd: string,
+  context: ToolPermissionContext,
+): PermissionResult | undefined {
+  let changedDirectory = false
+  for (const { argv } of commands) {
+    const [name, ...args] = stripWrappersFromArgv(argv)
+    if (!name) continue
+    if (!SUPPORTED_PATH_COMMANDS.includes(name as PathCommand)) continue
+    const command = name as PathCommand
+    if (COMMAND_OPERATION_TYPE[command] !== 'read') continue
+    if (changedDirectory) {
+      return askForReadBlock('The working directory changes before this command.')
+    }
+    if (name === 'cd') changedDirectory = true
+    for (const path of PATH_EXTRACTORS[command](args)) {
+      if (hasUncOrDevicePrefix(path)) return askForReadBlock('This path may access network resources.')
+      const resolved = resolve(cwd, expandTilde(path))
+      if (!pathInAllowedWorkingPath(resolved, context)) {
+        const reason = 'Reads outside the working directories are blocked (permissions.blockReadsOutsideWorkingDirectories).'
+        return { behavior: 'deny', message: reason, decisionReason: { type: 'other', reason } }
+      }
+    }
+  }
+}
+
+export function askForReadBlock(detail: string): PermissionResult {
+  const reason = detail + ' Confirm this command because permissions.blockReadsOutsideWorkingDirectories is enabled.'
+  return { behavior: 'ask', message: reason, decisionReason: { type: 'safetyCheck', reason }, suggestions: [] }
+}
+
 // The shell expands patterns even where the command expects an option value.
 // Check hard read boundaries only. This never grants permission to run a glob.
 export function checkReadGlobRestrictions(
@@ -628,10 +668,7 @@ export function checkReadGlobRestrictions(
     }
   }
   if (!bases.size) return
-  const blockOutside = getEnabledSettingSources().some(
-    source =>
-      getSettingsForSource(source)?.permissions?.blockReadsOutsideWorkingDirectories === true,
-  )
+  const blockOutside = blocksOutsideReads()
   for (const base of bases) {
     const paths = getPathsForPermissionCheck(base)
     for (const path of paths) {
