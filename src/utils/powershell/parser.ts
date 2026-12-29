@@ -1059,6 +1059,16 @@ function transformRawOutput(raw: RawParsedOutput): ParsedPowerShellCommand {
   return result
 }
 
+function parserSpawnFailure(command: string, error: unknown): ParsedPowerShellCommand {
+  // Process errors can include the entire encoded parser script and user input.
+  const code = (error as NodeJS.ErrnoException | null)?.code
+  const label = typeof code === 'string' && /^[A-Z0-9_]{1,32}$/.test(code)
+    ? code
+    : 'UNKNOWN'
+  logForDebugging(`PowerShell parser: failed to spawn pwsh: ${label}`)
+  return makeInvalidResult(command, `Failed to spawn PowerShell: ${label}`, 'PwshSpawnError')
+}
+
 /**
  * Parse a PowerShell command using the native AST parser.
  * Spawns pwsh to parse the command and returns structured results.
@@ -1126,19 +1136,15 @@ async function parsePowerShellCommandImpl(
         timeout: parseTimeoutMs,
         reject: false,
       })
-      stdout = result.stdout
-      stderr = result.stderr
+      if (result.failed && !result.timedOut && !result.signal && result.exitCode == null) {
+        return parserSpawnFailure(command, result)
+      }
+      stdout = result.stdout ?? ''
+      stderr = result.stderr ?? ''
       timedOut = result.timedOut
       code = result.failed ? (result.exitCode ?? 1) : 0
     } catch (e: unknown) {
-      logForDebugging(
-        `PowerShell parser: failed to spawn pwsh: ${e instanceof Error ? e.message : e}`,
-      )
-      return makeInvalidResult(
-        command,
-        `Failed to spawn PowerShell: ${e instanceof Error ? e.message : e}`,
-        'PwshSpawnError',
-      )
+      return parserSpawnFailure(command, e)
     }
     if (!timedOut) break
     logForDebugging(
