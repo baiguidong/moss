@@ -136,9 +136,27 @@ function heuristicallyExtractBaseCommand(command: string): string {
   return extractBaseCommand(last)
 }
 
-/**
- * Interpret command result based on semantic rules
- */
+// Formatting cmdlets leave the preceding search's $LASTEXITCODE unchanged.
+const SEARCH_OUTPUT_CMDLETS = new Set([
+  'select-object', 'format-table', 'format-list', 'format-wide', 'format-custom',
+  'out-string', 'out-host', 'out-null',
+])
+
+function formattedSearch(pipeline: readonly ParsedCommandElement[]): boolean {
+  let index = pipeline.length - 1
+  while (index > 0) {
+    const cmd = pipeline[index]!
+    if (cmd.elementType !== 'CommandAst' || !SEARCH_OUTPUT_CMDLETS.has(cmd.name.toLowerCase())) break
+    index--
+  }
+  if (index < 0 || index === pipeline.length - 1) return false
+  const source = pipeline[index]!
+  if (source.elementType !== 'CommandAst') return false
+  const name = extractBaseCommand(source.text)
+  return COMMAND_SEMANTICS.get(name) === GREP_SEMANTIC ||
+    (name === 'git' && source.args[0] === 'grep')
+}
+
 export function interpretCommandResult(
   command: string,
   exitCode: number,
@@ -149,6 +167,9 @@ export function interpretCommandResult(
   isError: boolean
   message?: string
 } {
+  if (exitCode === 1 && pipeline && formattedSearch(pipeline)) {
+    return GREP_SEMANTIC(exitCode, stdout, stderr)
+  }
   const last = pipeline?.at(-1)
   const baseCommand = last ? extractBaseCommand(last.text) : heuristicallyExtractBaseCommand(command)
   if (baseCommand === 'git' && last?.elementType === 'CommandAst') {

@@ -20,6 +20,21 @@ test('searches and Git comparisons recognize negative results without splitting 
   expect(interpretCommandResult('git diff; exit 1', 1, '', '').isError).toBe(true)
 })
 
+test('formatting a search preserves the native search status', () => {
+  const check = (code: number, ...pipeline: ParsedCommandElement[]) =>
+    interpretCommandResult(pipeline.map(cmd => cmd.text).join(' | '), code, '', '', pipeline).isError
+  const format = parsed('Format-Table')
+  for (const search of [parsed('rg'), parsed('grep'), parsed('findstr'), parsed('git', 'grep')]) {
+    expect(check(1, search, parsed('Select-Object', '-First', '1'))).toBe(false)
+    expect(check(1, search, format, parsed('Out-String'))).toBe(false)
+    expect(check(2, search, format)).toBe(true)
+    expect(check(1, search, parsed('node.exe'), format)).toBe(true)
+  }
+  expect(check(1, parsed('git', 'status'), format)).toBe(true)
+  expect(check(1, parsed('rg'), parsed('Format-Table.exe'))).toBe(true)
+  expect(check(1, parsed('rg'), parsed('Set-Content', 'file'))).toBe(true)
+})
+
 for (const name of ['where', 'fc', 'diff']) {
   test(name + '.exe distinguishes a negative result from an execution failure', () => {
     const result = (command: string, code: number) =>
