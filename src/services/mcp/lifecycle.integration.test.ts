@@ -534,7 +534,10 @@ test('real paginated catalogs refresh on the same transport, retain failures, an
   const custom = (type: string) => ({ name: 'custom', description: 'Custom', inputSchema: { type: 'object', properties: { value: { type } } } })
   let conn!: ConnectedMCPServer
   try {
-    await writeFile(catalog, JSON.stringify([custom('string')]))
+    await writeFile(catalog, JSON.stringify([{
+      name: 'custom', description: 'Custom',
+      inputSchema: { type: 'object', oneOf: [custom('string').inputSchema, custom('number').inputSchema] },
+    }]))
     await a.run(async () => {
       conn = await connectToServer('fixture', config) as ConnectedMCPServer
       const initial = await conn.client.request({ method: 'tools/call', params: { name: 'set_value', arguments: { value: 'keep my diagram' } } }, CallToolResultSchema)
@@ -545,6 +548,9 @@ test('real paginated catalogs refresh on the same transport, retain failures, an
       const tools = await fetchToolsForClient(conn)
       expect(tools).toHaveLength(3)
       const old = tools.find(tool => tool.mcpInfo?.toolName === 'custom')!
+      const valid = await old.call({ value: 42 }, { abortController: new AbortController() } as any,
+        undefined as any, { message: { content: [] } } as any)
+      expect(JSON.stringify(valid.data)).toContain('keep my diagram')
       const value = await call(conn, 'get_value')
       expect(value).toMatchObject({ value: 'keep my diagram', pid: original.pid })
       const revision = getMcpToolCatalogState(conn).revision

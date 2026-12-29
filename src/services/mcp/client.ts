@@ -1697,16 +1697,18 @@ export const fetchToolsForClient = memoizeWithLRU(
       client.droppedTools = dropped
       return toolsToProcess
         .filter(tool => !disabledTools.has(tool.name))
-        .map(tool => normalizeToolSchema(tool))
-        .filter(tool => tool !== undefined)
-        .filter(tool => {
+        .flatMap(source => {
+          const tool = normalizeToolSchema(source)
+          return tool ? [{ source, tool }] : []
+        })
+        .filter(({ tool }) => {
           const name = skipPrefix && !appId ? tool.name : buildMcpToolName(client.name, tool.name, appId)
           const reason = toolRejection(name, tool.inputSchema)
           if (!reason) return true
           dropped.push(JSON.stringify({ name, reason }))
           return false
         })
-        .map((tool): Tool => {
+        .map(({ tool, source }): Tool => {
           const fullyQualifiedName = buildMcpToolName(client.name, tool.name, appId)
           const toolAlwaysLoad = tool._meta?.['anthropic/alwaysLoad']
           const serverAlwaysLoad = client.config.alwaysLoad
@@ -1809,7 +1811,8 @@ export const fetchToolsForClient = memoizeWithLRU(
                 try {
                   const connectedClient = await ensureConnectedClient(client)
                   const latest = liveCatalogs.get(connectedClient.client)?.snapshot?.result.tools.find(item => item.name === tool.name)
-                  if (latest && catalogRevision(recursivelySanitizeUnicode(latest)) !== catalogRevision(tool) || (!latest && liveCatalogs.get(connectedClient.client)?.snapshot)) {
+                  // The model-facing schema can differ from the server's original oneOf/anyOf.
+                  if (latest && catalogRevision(recursivelySanitizeUnicode(latest)) !== catalogRevision(source) || (!latest && liveCatalogs.get(connectedClient.client)?.snapshot)) {
                     throw new Error(`MCP tool '${tool.name}' changed or was removed. Refresh the tool list before calling it again.`)
                   }
                   const mcpResult = await (context.toolDraftConfirmed ? callMCPTool : callMCPToolWithUrlElicitationRetry)({
