@@ -31,6 +31,7 @@ import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
 import { stripSafeWrappers } from './bashPermissions.js'
 import { sedCommandIsAllowedByAllowlist } from './sedValidation.js'
+import { containsVulnerableUncPath } from '../../utils/shell/readOnlyCommandValidation.js'
 
 export type PathCommand =
   | 'cd'
@@ -765,6 +766,16 @@ export function createPathChecker(
     context: ToolPermissionContext,
     compoundCommandHasCd?: boolean,
   ): PermissionResult => {
+    if (args.some(arg => containsVulnerableUncPath(arg))) {
+      return {
+        behavior: 'ask',
+        message: 'UNC network paths require manual approval',
+        decisionReason: {
+          type: 'safetyCheck',
+          reason: 'UNC path detected in Bash command',
+        },
+      }
+    }
     // First check normal path validation (which includes explicit deny rules)
     const result = validateCommandPaths(
       command,

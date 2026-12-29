@@ -1,0 +1,7 @@
+{
+  "id": "CC-216-a09d5f9580",
+  "command": "cat //127.0.0.1/missing_moss_2240/secret.txt",
+  "before": {"mode": "bypassPermissions", "result": "passthrough"},
+  "fixed": {"mode": "bypassPermissions", "result": "ask", "decisionReason": "safetyCheck", "networkRequest": false},
+  "product_commit": "3cab2f8d"
+}
