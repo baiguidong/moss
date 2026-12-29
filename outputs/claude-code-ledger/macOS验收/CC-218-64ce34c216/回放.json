@@ -1,0 +1,78 @@
+{
+  "id": "B2286",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "keys530Up",
+      "evidence_id": "ev_eb5cba9f6b4ba539fde08fbd2211777421f8a3f9fcf1b2a5d5946ad2510b5420",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "picker",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Philosophizing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Crunched for 0s done 3:08 PM for agents ",
+          "picker": "RewindRestorethecodeand/orconversationtothepointbeforeBEGIN495 (current)/ to navigate enter tocntinu esc tocancelNo code changes",
+          "pre": 1,
+          "screen": "context Context usage Sonnet5.5 claude-sonnet-5-5 27.3k/400k tokens (7%) Estimated tokens by category Systemprompt:2.4k (0.6%) Systemtools:22.8k (6%) Skills:2.1k (0.5%) Freespace:339.7k (85%) Autocompact buffer: 33k (8%)Auto-compact window:auto(400ktokens) 13 skills /context all to expand for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "keys530Old",
+      "evidence_id": "ev_5cdc8a622322cbb3cf07ac57fdcddc41de2c644b28f538347eba99586729aef4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "picker",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试howdoIloganerror? 高强度/effort BEGIN495 Vibing 高强度/effort STATUS501 DONE481 ",
+          "picker": " Rewind Restore the code and/or conversation to the point before BEGIN495 (current) EntertocontinueEsctoexit No code changes ",
+          "pre": 2,
+          "screen": "ools: 17k tokens (8.5%) Skills:345 tokens (0.2%) Messages:17.5ktokens(8.8%) Autocompactbuffer:33ktokens(16.5%) Skills /skills Bundled remember:100tokens loop:77tokens bob:49tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens STATUS501高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

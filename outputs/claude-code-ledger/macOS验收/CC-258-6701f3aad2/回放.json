@@ -1,0 +1,41 @@
+{
+  "id": "B3174",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "entry531Up",
+      "evidence_id": "ev_0061e677fc3a703dab6aa2bb6d8f90b4d58048c59eabd4c01cdeb0165d35469d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "version",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "2.1.346 (Claude Code)"
+          ],
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "run": "entry531Old",
+      "evidence_id": "ev_b3048e8d440ea6e3998db34087a217d78b1a4f0cf5dbeec955d101ea56a10099",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "version",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "0.1.75 (Moss)"
+          ],
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "B8805",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "entry531Up",
+      "evidence_id": "ev_0061e677fc3a703dab6aa2bb6d8f90b4d58048c59eabd4c01cdeb0165d35469d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: claude [options] [command] [prompt]",
+            "in settings and by installed plugins;",
+            "--chrome                              Turn on Claude in Chrome",
+            "--no-chrome                           Turn off Claude in Chrome",
+            "(CLAUDE.md, skills, installed plugins,",
+            "installed program, such as git or bwrap.",
+            "doctor                                Check the health of your Claude Code",
+            "installation. Reads settings files in",
+            "install [options] [target]            Install the Claude Code native build.",
+            "update|upgrade                        Check for updates and install if",
+            "available; package-manager installs",
+            "update through the package manager"
+          ],
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "run": "entry531Old",
+      "evidence_id": "ev_b3048e8d440ea6e3998db34087a217d78b1a4f0cf5dbeec955d101ea56a10099",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: moss [options] [command] [prompt]",
+            "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and std"
+          ],
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "run": "task527Up",
+      "evidence_id": "ev_fa3be263cb18e27a732eb88495d48b2db5d0d98920ba33ab7564b09c8dbd3a1a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "desktop",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "results": [],
+          "duration": 3217,
+          "files": [],
+          "events": [
+            "init",
+            "commands_changed",
+            "assistant",
+            "session_metadata",
+            "post_turn_summary",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "task527Old",
+      "evidence_id": "ev_3dd78e664207cb42593fe8c7b714a283c9e0ddb565e64e8c7b47674e1e74fd13",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "desktop",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "results": [],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "duration": 3853,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

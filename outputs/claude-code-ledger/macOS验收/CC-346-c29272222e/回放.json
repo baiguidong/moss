@@ -1,0 +1,99 @@
+{
+  "id": "B9532",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "gate521UpOther",
+      "evidence_id": "ev_28fee3a4874688a742595c0860185712a843313b587cd675f60e05b016af6e85",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "effort",
+          "requests": [
+            {
+              "cm": true,
+              "history": false,
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "ms": 3184,
+          "mode": "default",
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "gate521OldOther",
+      "evidence_id": "ev_f32394001ff0d6016275984ef8c1cdf8f8ba03a9bf55963ba831c0cfb542f4cd",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "effort",
+          "requests": [
+            {
+              "cm": false,
+              "history": false,
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "ms": 3748,
+          "mode": "default",
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

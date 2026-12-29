@@ -1,0 +1,268 @@
+{
+  "id": "B3779",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "task527UpJobs",
+      "evidence_id": "ev_d7a8b112f0a7bef16cd5a861ca0a98ef47a9a841235ab65bbb24c3ae377c9df5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "two",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "results": [
+            [
+              false,
+              "Command running in background with ID: btl1s95ub. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: bryv96394. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: btl1s95ub. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: bryv96394. Output is being written to: <probe>/-private-var-folde"
+            ]
+          ],
+          "duration": 9367,
+          "files": [
+            "completed527",
+            "second527"
+          ],
+          "events": [
+            "user",
+            "assistant",
+            "success",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "task_updated",
+            "task_notification",
+            "background_tasks_changed",
+            "init",
+            "success",
+            "init",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "task527OldJobs",
+      "evidence_id": "ev_7e0a50838b28f630681e20ff9cb91cf82d0e0402dbc033a13113906f9ea69128",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "two",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "results": [
+            [
+              false,
+              "Command running in background with ID: byioetjd3. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: b0e6i21id. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: byioetjd3. Output is being written to: <probe>/-private-var-folde"
+            ],
+            [
+              false,
+              "Command running in background with ID: b0e6i21id. Output is being written to: <probe>/-private-var-folde"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "duration": 10195,
+          "files": [
+            "completed527",
+            "second527"
+          ],
+          "events": [
+            "task_started",
+            "user",
+            "task_started",
+            "user",
+            "assistant",
+            "success",
+            "task_notification",
+            "init",
+            "assistant",
+            "success",
+            "task_notification",
+            "init",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "id": "B2772",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "1eda4c3d",
+  "traces": [
+    {
+      "run": "keys530Up",
+      "evidence_id": "ev_eb5cba9f6b4ba539fde08fbd2211777421f8a3f9fcf1b2a5d5946ad2510b5420",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "word",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "e530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n</pasted_content id=\\\"c917\\\">\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "e lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Grooving medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Sauted for 0s done 3:08 PM for agents ",
+          "pre": 1,
+          "screen": " line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Quantumizing Tip: Start small, ask Claude for a plan, and check its edits auto mode on (shift+tab to cycle) esc to interrupt for agentsDONE481 Cooked for 0s done3:08 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "line",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "e530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n</pasted_content id=\\\"3d4e\\\">\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "ets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Polishing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Brewed for 0s done 3:08 PM for agents ~~ ",
+          "pre": 1,
+          "screen": "530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Crunching Tip: Start small, ask Claude for a plan, and check its edits auto mode on (shift+tab to cycle) esc to interrupt for agentsDONE481 Worked for 0s done3:08 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "end",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "de lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Cascading medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Cooked for 0s done 3:08 PM for agents",
+          "pre": 1,
+          "screen": "LEFT530 [Pastedtext#1+200lines] paste again to expand[ auto mode on (shift+tab to cycle)RIGHT530 LEFT530 RIGHT530 Osmosing Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsDONE481Churned for 0s done 3:08 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "back",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "e530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n</pasted_content id=\\\"0328\\\">\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "ets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Ruminating medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Crunched for 0s done 3:08 PM for agents ",
+          "pre": 1,
+          "screen": "e530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Beboppin' Tip: Start small, ask Claude for a plan, and check its edits auto mode on (shift+tab to cycle) esc to interrupt for agentsDONE481 Baked for 0s done 3:08PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        },
+        {
+          "key": "fwd",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "ts Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Lollygagging medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Brewed for 0s done 3:08 PM for agents ",
+          "pre": 1,
+          "screen": "LEFT530 [Pastedtext#1+200lines] paste again to expand[ auto mode on (shift+tab to cycle)RIGHT530 LEFT530 RIGHT530 Pontificating Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsDONE481Cooked for 0s done 3:08 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "keys530Old",
+      "evidence_id": "ev_5cdc8a622322cbb3cf07ac57fdcddc41de2c644b28f538347eba99586729aef4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "word",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 RIGHT530]\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 RIGHT530]\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixlinterrors 高强度/effort BEGIN495 Ideating 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 ] ] RIGHT530] LEFT530 [Pasted text #1 +200 RIGHT530] Scampering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "line",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"RIGHT530]\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"RIGHT530]\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Transfiguring 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 ] ] RIGHT530] RIGHT530] Deciphering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "end",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 linesRIGHT530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 linesRIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试createautillogging.pythat... 高强度/effort BEGIN495 Processing 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 ] RIGHT530 LEFT530 [Pasted text #1 +200 linesRIGHT530 Brewing ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "back",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 RIGHT530]\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 RIGHT530]\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixlinterrors 高强度/effort BEGIN495 Puzzling 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 ] ] RIGHT530] LEFT530 [Pasted text #1 +200 RIGHT530] Precipitating ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort e DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "fwd",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 linesRIGHT530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": true,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 [Pasted text #1 +200 linesRIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Coalescing 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 ] RIGHT530 LEFT530 [Pasted text #1 +200 linesRIGHT530 Inferring ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "keys530New",
+      "evidence_id": "ev_459dbe10448b2c3127f2a908bce929e1ecc48be9ed0ac8c8df2524ae83a01944",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "word",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "30\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试refactor<filepath> 高强度/effort BEGIN495 Swirling 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "ne530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Shenaniganing Tip:Startwithsmallfeaturesorbugfixes,askMosstoproposeaplan,andverifyitssuggestededits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "line",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "30\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixtypecheckerrors 高强度/effort BEGIN495 Vibing 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "30 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Kneading Tip:Startwithsmallfeaturesorbugfixes,askMosstoproposeaplan,andverifyitssuggestededits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "end",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixlinterrors 高强度/effort BEGIN495 Befuddling 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 [ RIGHT530 LEFT530 RIGHT530 Galloping ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "back",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "30\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": true,
+              "broken": false,
+              "paste": true,
+              "last": "nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\nline530\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试howdoes<filepath>work? 高强度/effort BEGIN495 Concocting 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "0 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 line530 Billowing Tip:Startwithsmallfeaturesorbugfixes,askMosstoproposeaplan,andverifyitssuggestededits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        },
+        {
+          "key": "fwd",
+          "requests": [
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": false,
+              "right": false,
+              "broken": false,
+              "paste": false,
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "left": true,
+              "right": true,
+              "broken": false,
+              "paste": false,
+              "last": "[{\"type\":\"text\",\"text\":\"LEFT530 RIGHT530\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "link": false,
+          "visible": false,
+          "banner": "MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试createautillogging.pythat... 高强度/effort BEGIN495 Accomplishing 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "LEFT530 Pasting text [Pastedtext#1+200lines] STATUS501 [ RIGHT530 LEFT530 RIGHT530 Embellishing ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

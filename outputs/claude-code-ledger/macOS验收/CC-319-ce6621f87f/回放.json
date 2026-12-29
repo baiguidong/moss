@@ -1,0 +1,136 @@
+{
+  "id": "B6450",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "gate521Up",
+      "evidence_id": "ev_f847ad21de59cdfeb6c136cf39ddbf9dde5159aec2067f9bbc9ac2202c439aaf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mistype",
+          "requests": [
+            {
+              "cm": true,
+              "history": false,
+              "model": "opus-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 21
+            },
+            {
+              "cm": true,
+              "history": false,
+              "model": "opus-5-5",
+              "stream": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 21
+            }
+          ],
+          "ms": 3143,
+          "mode": "default",
+          "code": 1,
+          "signal": null,
+          "init": "opus-5-5",
+          "answer": "There's an issue with the selected model (opus-5-5). It may not exist or you may not have access to it. Run --model to pick a different model.",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "gate521Old",
+      "evidence_id": "ev_3b3c332bd6b6546ace0cbae57d55a9d682422bdd97b4346b600f7f1d9b213578",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mistype",
+          "requests": [
+            {
+              "cm": false,
+              "history": false,
+              "model": "opus-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "cm": false,
+              "history": false,
+              "model": "opus-5-5",
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "ms": 4020,
+          "mode": "default",
+          "code": 1,
+          "signal": null,
+          "init": "opus-5-5",
+          "answer": "API Error: 404 model: opus-5-5\nSelect an available model to continue.",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

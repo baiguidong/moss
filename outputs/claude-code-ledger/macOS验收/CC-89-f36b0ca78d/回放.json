@@ -1,0 +1,53 @@
+{
+  "id": "B82",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "entry531Up",
+      "evidence_id": "ev_0061e677fc3a703dab6aa2bb6d8f90b4d58048c59eabd4c01cdeb0165d35469d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: claude [options] [command] [prompt]",
+            "in settings and by installed plugins;",
+            "--chrome                              Turn on Claude in Chrome",
+            "--no-chrome                           Turn off Claude in Chrome",
+            "(CLAUDE.md, skills, installed plugins,",
+            "installed program, such as git or bwrap.",
+            "doctor                                Check the health of your Claude Code",
+            "installation. Reads settings files in",
+            "install [options] [target]            Install the Claude Code native build.",
+            "update|upgrade                        Check for updates and install if",
+            "available; package-manager installs",
+            "update through the package manager"
+          ],
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "run": "entry531Old",
+      "evidence_id": "ev_b3048e8d440ea6e3998db34087a217d78b1a4f0cf5dbeec955d101ea56a10099",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: moss [options] [command] [prompt]",
+            "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and std"
+          ],
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

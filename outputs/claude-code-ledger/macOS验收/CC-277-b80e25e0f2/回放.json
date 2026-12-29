@@ -1,0 +1,66 @@
+{
+  "id": "B3941",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "entry531Up",
+      "evidence_id": "ev_0061e677fc3a703dab6aa2bb6d8f90b4d58048c59eabd4c01cdeb0165d35469d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "installer",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: claude install [options] [target]",
+            "Install the Claude Code native build. Use [target] to pick a version (stable,",
+            "--force     Install even if already installed"
+          ],
+          "stderr": ""
+        },
+        {
+          "key": "updater",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: claude update|upgrade [options]",
+            "Check for updates and install if available; package-manager installs update"
+          ],
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "run": "entry531Old",
+      "evidence_id": "ev_b3048e8d440ea6e3998db34087a217d78b1a4f0cf5dbeec955d101ea56a10099",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "installer",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: moss [options] [command] [prompt]",
+            "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and std"
+          ],
+          "stderr": ""
+        },
+        {
+          "key": "updater",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "lines": [
+            "Usage: moss [options] [command] [prompt]",
+            "doctor                                            Check the health of your Moss installation. Note: The workspace trust dialog is skipped and std"
+          ],
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}
