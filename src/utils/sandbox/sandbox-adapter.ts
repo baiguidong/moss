@@ -164,7 +164,7 @@ export function convertToSandboxRuntimeConfig(
 
   // Extract network domains from WebFetch rules
   const allowedDomains: string[] = []
-  const deniedDomains: string[] = []
+  const deniedDomains = [...(settings.sandbox?.network?.deniedDomains ?? [])]
 
   // When allowManagedSandboxDomainsOnly is enabled, only use domains from policy settings
   if (shouldAllowManagedSandboxDomainsOnly()) {
@@ -347,8 +347,8 @@ export function convertToSandboxRuntimeConfig(
 
   return {
     network: {
-      allowedDomains,
-      deniedDomains,
+      allowedDomains: allowedDomains.map(domain => domain.replace(/\.$/, '')),
+      deniedDomains: deniedDomains.map(domain => domain.replace(/\.$/, '')),
       allowMachLookup: settings.sandbox?.network?.allowMachLookup,
       allowUnixSockets: settings.sandbox?.network?.allowUnixSockets,
       allowAllUnixSockets: settings.sandbox?.network?.allowAllUnixSockets,

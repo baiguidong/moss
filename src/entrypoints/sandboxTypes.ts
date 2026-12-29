@@ -15,6 +15,7 @@ export const SandboxNetworkConfigSchema = lazySchema(() =>
   z
     .object({
       allowedDomains: z.array(z.string()).optional(),
+      deniedDomains: z.array(z.string()).optional(),
       allowMachLookup: z.array(z.string()).optional(),
       allowManagedDomainsOnly: z
         .boolean()

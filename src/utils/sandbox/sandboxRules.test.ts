@@ -7,6 +7,17 @@ import { getInitialSettings } from '../settings/settings.js'
 import { resetSettingsCache } from '../settings/settingsCache.js'
 import { convertToSandboxRuntimeConfig } from './sandbox-adapter.js'
 
+test('sandbox domain rules normalize a final DNS dot without broadening matches', () => {
+  const { network } = convertToSandboxRuntimeConfig({
+    sandbox: { network: {
+      allowedDomains: ['one.example.invalid.'], deniedDomains: ['two.example.invalid.'],
+    } },
+    permissions: { deny: ['WebFetch(domain:*.private.invalid.)'] },
+  })
+  expect(network.allowedDomains).toEqual(['one.example.invalid'])
+  expect(network.deniedDomains).toEqual(['two.example.invalid', '*.private.invalid'])
+})
+
 test('sandbox forwards explicitly allowed macOS Mach services', () => {
   const allowMachLookup = ['com.example.fixture']
   const config = convertToSandboxRuntimeConfig({ sandbox: { network: { allowMachLookup } } })
