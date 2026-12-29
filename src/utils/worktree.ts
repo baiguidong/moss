@@ -924,8 +924,12 @@ export async function inspectWorktreeChanges(session: WorktreeSession) {
     gitExe(), ['status', '--porcelain', '--untracked-files=all'], options,
   )
   if (status.code !== 0) return null
+  // Removing the tree also deletes its original branch. HEAD alone can
+  // miss commits on that branch after a switch or a detached checkout.
+  const tips = ['HEAD']
+  if (session.worktreeBranch) tips.push(`refs/heads/${session.worktreeBranch}`)
   const revs = await execFileNoThrowWithCwd(
-    gitExe(), ['rev-list', '--count', `${session.originalHeadCommit}..HEAD`], options,
+    gitExe(), ['rev-list', '--count', ...tips, `^${session.originalHeadCommit}`, '--'], options,
   )
   if (revs.code !== 0 || !/^\d+$/.test(revs.stdout.trim())) return null
   return {

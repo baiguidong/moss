@@ -79,12 +79,18 @@ test('reentering a named worktree counts its existing unpushed commits', async (
       expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
       await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
       expect(git('log', '-1', '--format=%s', 'worktree-side')).toBe('local only')
+      git('-C', tree, 'switch', '--detach', 'main')
+      expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
+      git('-C', tree, 'switch', '-c', 'other')
+      expect((await inspectWorktreeChanges(session))?.commits).toBe(1)
+      await expect(cleanupWorktree()).rejects.toThrow(/Worktree not removed/)
+      expect(git('log', '-1', '--format=%s', 'worktree-side')).toBe('local only')
     })
   } finally {
     restoreWorktreeSession(previous)
     await rm(root, { recursive: true, force: true })
   }
-})
+}, 30000)
 
 test('even explicit discard protects another live session in the worktree', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-live-tree-')))
