@@ -34,6 +34,7 @@ import { BackgroundHint } from '../BashTool/UI.js';
 import { buildImageToolResult, isImageOutput, resetCwdIfOutsideProject, resizeShellImageOutput, stdErrAppendShellResetMessage, stripEmptyLines } from '../BashTool/utils.js';
 import { trackGitOperations } from '../shared/gitOperationTracking.js';
 import { interpretCommandResult } from './commandSemantics.js';
+import { parsePowerShellCommand } from '../../utils/powershell/parser.js';
 import { powershellToolHasPermission } from './powershellPermissions.js';
 import { getDefaultTimeoutMs, getMaxTimeoutMs, getPrompt } from './prompt.js';
 import { hasSyncSecurityConcerns, isReadOnlyCommand, resolveToCanonical } from './readOnlyValidation.js';
@@ -504,7 +505,10 @@ export const PowerShellTool = buildTool({
       // Compare-Object, Test-Path) exit 0 on no-match so they always hit the default
       // here. This primarily handles external .exe's (grep, rg, findstr, fc, robocopy)
       // where non-zero can mean "no match" / "files copied" rather than failure.
-      const interpretation = interpretCommandResult(input.command, result.code, processedStdout, result.stderr || '');
+      // Reuse the permission check's AST without launching another parser.
+      const parsed = result.code === 1 ? await parsePowerShellCommand.cache.get(input.command.trim()) : undefined;
+      const pipeline = parsed?.valid ? parsed.statements.at(-1)?.commands : undefined;
+      const interpretation = interpretCommandResult(input.command, result.code, processedStdout, result.stderr || '', pipeline);
 
       // getErrorParts() in toolErrors.ts already prepends 'Exit code N'
       // from error.code when building the ShellError message. Do not

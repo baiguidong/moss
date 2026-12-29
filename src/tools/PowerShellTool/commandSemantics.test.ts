@@ -1,5 +1,24 @@
 import { expect, test } from 'bun:test'
 import { interpretCommandResult } from './commandSemantics.js'
+import type { ParsedCommandElement } from '../../utils/powershell/parser.js'
+
+function parsed(name: string, ...args: string[]): ParsedCommandElement {
+  return { name, nameType: 'application', elementType: 'CommandAst', args, text: [name, ...args].join(' ') }
+}
+
+test('searches and Git comparisons recognize negative results without splitting quoted arguments', () => {
+  for (const cmd of [
+    parsed('git', 'diff', '--no-index', 'a.txt', 'b.txt'),
+    parsed('git.exe', 'grep', 'missing'),
+    parsed('egrep', 'missing'), parsed('fgrep.exe', 'missing'),
+    parsed('rg', "'x|y'"), parsed('grep', '"x;y"'),
+  ]) {
+    expect(interpretCommandResult(cmd.text, 1, '', '', [cmd]).isError).toBe(false)
+    expect(interpretCommandResult(cmd.text, 2, '', '', [cmd]).isError).toBe(true)
+  }
+  expect(interpretCommandResult('git commit', 1, '', '', [parsed('git', 'commit')]).isError).toBe(true)
+  expect(interpretCommandResult('git diff; exit 1', 1, '', '').isError).toBe(true)
+})
 
 for (const name of ['where', 'fc', 'diff']) {
   test(name + '.exe distinguishes a negative result from an execution failure', () => {

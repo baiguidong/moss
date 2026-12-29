@@ -1,3 +1,5 @@
+import type { ParsedCommandElement } from '../../utils/powershell/parser.js'
+
 /**
  * Command semantics configuration for interpreting exit codes in PowerShell.
  *
@@ -70,6 +72,8 @@ const COMMAND_SEMANTICS: Map<string, CommandSemantic> = new Map([
   ['diff.exe', COMPARE_SEMANTIC],
   // External grep/ripgrep (Git for Windows, scoop, choco)
   ['grep', GREP_SEMANTIC],
+  ['egrep', GREP_SEMANTIC],
+  ['fgrep', GREP_SEMANTIC],
   ['rg', GREP_SEMANTIC],
 
   // findstr.exe: Windows native text search
@@ -140,11 +144,18 @@ export function interpretCommandResult(
   exitCode: number,
   stdout: string,
   stderr: string,
+  pipeline?: readonly ParsedCommandElement[],
 ): {
   isError: boolean
   message?: string
 } {
-  const baseCommand = heuristicallyExtractBaseCommand(command)
+  const last = pipeline?.at(-1)
+  const baseCommand = last ? extractBaseCommand(last.text) : heuristicallyExtractBaseCommand(command)
+  if (baseCommand === 'git' && last?.elementType === 'CommandAst') {
+    const subcommand = last.args[0]
+    if (subcommand === 'grep') return GREP_SEMANTIC(exitCode, stdout, stderr)
+    if (subcommand === 'diff') return COMPARE_SEMANTIC(exitCode, stdout, stderr)
+  }
   const semantic = COMMAND_SEMANTICS.get(baseCommand) ?? DEFAULT_SEMANTIC
   return semantic(exitCode, stdout, stderr)
 }
