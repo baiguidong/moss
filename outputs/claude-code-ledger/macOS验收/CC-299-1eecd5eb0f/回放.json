@@ -1,0 +1,1268 @@
+{
+ "approve428Up": {
+  "id": "ev_2a7dfccd1a0b6ca2148c3aaa6c2c012e499db8cebd515d4043133aab30699999",
+  "samples": [
+   {
+    "key": "only",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     }
+    ]
+   },
+   {
+    "key": "next",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "first",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "double",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "autofirst",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     }
+    ]
+   },
+   {
+    "key": "autonext",
+    "counts": [
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     }
+    ]
+   }
+  ]
+ },
+ "approve428Old": {
+  "id": "ev_1d02571a6ebd112b997185d0124480154dc337db5425b41447f93f48181cab4d",
+  "samples": [
+   {
+    "key": "only",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "next",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "first",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "double",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "autofirst",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "autonext",
+    "counts": [
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "approve429Up": {
+  "id": "ev_513381646980d7e98b79bb320518c9f77633d0188e79e59550f73b3d2d5d0400",
+  "samples": [
+   {
+    "key": "double",
+    "counts": [
+     0,
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "first",
+    "counts": [
+     0,
+     0,
+     0
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        true
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "autonext",
+    "counts": [
+     0,
+     0,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "approve429Old": {
+  "id": "ev_9a9ec961ddc9a60e41c6db31510cead3dcdc69c26ef6e17030dc0ce7aaf63d0c",
+  "samples": [
+   {
+    "key": "double",
+    "counts": [
+     0,
+     1,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "first",
+    "counts": [
+     0,
+     1,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": true,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "key": "autonext",
+    "counts": [
+     0,
+     1,
+     1
+    ],
+    "cli": [
+     [
+      0,
+      "permission",
+      "toolu428"
+     ],
+     [
+      0,
+      null,
+      "SIGKILL",
+      ""
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      "success",
+      "END428"
+     ],
+     [
+      1,
+      0,
+      null,
+      ""
+     ],
+     [
+      2,
+      "success",
+      "END428"
+     ],
+     [
+      2,
+      0,
+      null,
+      ""
+     ]
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": false,
+      "root": true,
+      "next": false,
+      "results": []
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": false,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 1,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     },
+     {
+      "phase": 2,
+      "hasTool": true,
+      "root": true,
+      "next": true,
+      "results": [
+       [
+        "toolu428",
+        false
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

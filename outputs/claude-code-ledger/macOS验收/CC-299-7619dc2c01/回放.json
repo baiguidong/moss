@@ -1,0 +1,264 @@
+{
+ "reconnect432Up": {
+  "id": "ev_03bbf59bb9a264cd81b3eb8bafcbb14daede6328498c2b2b62a574fc98a67901",
+  "samples": [
+   {
+    "key": "base",
+    "get": 1,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "write",
+    "get": 2,
+    "starts": 2,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      true,
+      "\"MCP server \\\"sample261\\\" connection closed before the tool call was answered. The tool may have run: check whether it did before "
+     ]
+    ]
+   },
+   {
+    "key": "read",
+    "get": 2,
+    "starts": 2,
+    "calls": 2,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "idem",
+    "get": 2,
+    "starts": 2,
+    "calls": 2,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "normal",
+    "get": 2,
+    "starts": 2,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      true,
+      "\"MCP server \\\"sample261\\\" connection closed before the tool call was answered. The tool may have run: check whether it did before "
+     ]
+    ]
+   }
+  ]
+ },
+ "reconnect432Old": {
+  "id": "ev_601bd562cd4f05898a592c11eb159a630ca52fc0b34e64cd58d76cb4c64415d8",
+  "samples": [
+   {
+    "key": "base",
+    "get": 1,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "write",
+    "get": 2,
+    "starts": 2,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      true,
+      "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+     ]
+    ]
+   },
+   {
+    "key": "read",
+    "get": 2,
+    "starts": 2,
+    "calls": 2,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "idem",
+    "get": 2,
+    "starts": 2,
+    "calls": 2,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "normal",
+    "get": 2,
+    "starts": 2,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      true,
+      "\"MCP server \\\"sample261\\\" connection closed. The tool may have run. Check the result before retrying.\""
+     ]
+    ]
+   }
+  ]
+ },
+ "reconnect433Up": {
+  "id": "ev_2d794e46f8a3c5000cdebf2a199ebe8cb74744a00950fadab60a64acebce83ef",
+  "samples": [
+   {
+    "key": "write",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "read",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "normaldrop",
+    "getOpen": false,
+    "get": 1,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "readdrop",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   }
+  ]
+ },
+ "reconnect433Old": {
+  "id": "ev_b77ce7af8ca594c92fabacbefb731333a314169aa9e6b300a8b72ce7e91f70fa",
+  "samples": [
+   {
+    "key": "write",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "read",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "normaldrop",
+    "getOpen": false,
+    "get": 1,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   },
+   {
+    "key": "readdrop",
+    "getOpen": true,
+    "get": 2,
+    "starts": 1,
+    "calls": 1,
+    "code": 0,
+    "result": [
+     [
+      null,
+      "[{\"type\":\"text\",\"text\":\"CALLED408\"}]"
+     ]
+    ]
+   }
+  ]
+ }
+}

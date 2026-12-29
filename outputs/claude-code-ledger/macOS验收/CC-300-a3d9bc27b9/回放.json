@@ -1,0 +1,962 @@
+{
+ "compact430bUp": {
+  "id": "ev_0cf0978111d8c84bddef415f3063c25d124cc7f42a3217e84bb18a95f5aa3f67",
+  "samples": [
+   {
+    "key": "normal",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "retry",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cut",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cutblock",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": true
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   }
+  ]
+ },
+ "compact430bOld": {
+  "id": "ev_8e3122c06e08ed6ae2099399412fc2be73901b8a300bb735136e03c146283a2d",
+  "samples": [
+   {
+    "key": "normal",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "retry",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cut",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cutblock",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": true
+    },
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   }
+  ]
+ },
+ "compact431Up": {
+  "id": "ev_bc3cd85691045f101ea49cffb667099f4af7f6dbdec7792ec8b8b4b8beb1e8a5",
+  "samples": [
+   {
+    "key": "normal",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "retry",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "cut",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "cutblock",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": true
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": false
+     }
+    ]
+   }
+  ]
+ },
+ "compact431Old": {
+  "id": "ev_83afc584d2191f27f8f23d7b1b856b15ecb751e7f68709e92b38715082a4ba6f",
+  "samples": [
+   {
+    "key": "normal",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": true,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "retry",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": true,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "cut",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": true,
+      "hasSummary": false
+     }
+    ]
+   },
+   {
+    "key": "cutblock",
+    "calls": 1,
+    "disk": {
+     "compact": 0,
+     "summary": false,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 2,
+      "old": true,
+      "hasSummary": false
+     }
+    ]
+   }
+  ]
+ },
+ "compact431New": {
+  "id": "ev_db131e35b6b9bf4d496534409d955a177f48266ba9c3436c9c933a1d32c3c723",
+  "samples": [
+   {
+    "key": "normal",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "retry",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cut",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": false
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   },
+   {
+    "key": "cutblock",
+    "calls": 1,
+    "disk": {
+     "compact": 1,
+     "summary": true,
+     "partial": true
+    },
+    "exit": [
+     "SIGKILL",
+     0,
+     0
+    ],
+    "requests": [
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": true,
+      "hasSummary": false
+     },
+     {
+      "phase": 0,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 1,
+      "old": false,
+      "hasSummary": true
+     },
+     {
+      "phase": 2,
+      "old": false,
+      "hasSummary": true
+     }
+    ]
+   }
+  ]
+ }
+}
