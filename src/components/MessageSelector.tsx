@@ -13,6 +13,7 @@ import { Box, Text } from '../ink.js';
 import { useKeybinding, useKeybindings } from '../keybindings/useKeybinding.js';
 import type { Message, PartialCompactDirection, UserMessage } from '../types/message.js';
 import { stripDisplayTags } from '../utils/displayTags.js';
+import { isEnvTruthy } from '../utils/envUtils.js';
 import { createUserMessage, extractTag, isEmptyMessageText, isSyntheticMessage, isToolUseResultMessage } from '../utils/messages.js';
 import { type OptionWithDescription, Select } from './CustomSelect/select.js';
 import { Spinner } from './Spinner.js';
@@ -109,12 +110,14 @@ export function MessageSelector({
       showLabelWithValue: true,
       labelValueSeparator: ': '
     };
-    baseOptions.push({
-      value: 'summarize',
-      label: 'Summarize from here',
-      ...summarizeInputProps,
-      onChange: setSummarizeFromFeedback
-    });
+    if (!isEnvTruthy(process.env.DISABLE_COMPACT)) {
+      baseOptions.push({
+        value: 'summarize',
+        label: 'Summarize from here',
+        ...summarizeInputProps,
+        onChange: setSummarizeFromFeedback
+      });
+    }
     baseOptions.push({
       value: 'nevermind',
       label: 'Never mind'
