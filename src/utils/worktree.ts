@@ -8,8 +8,10 @@ import {
   readdir,
   readFile,
   realpath,
+  rmdir,
   stat,
   symlink,
+  unlink,
   utimes,
 } from 'fs/promises'
 import ignore from 'ignore'
@@ -1021,6 +1023,7 @@ export async function cleanupWorktree({
       if (removeCode !== 0) {
         throw new Error(`Failed to remove linked worktree: ${removeError}`)
       } else {
+        await removeResidualWorktreeLinks(worktreePath)
         logForDebugging(`Removed linked worktree at: ${worktreePath}`)
       }
     }
@@ -1064,6 +1067,38 @@ export async function cleanupWorktree({
     })
     throw error
   }
+}
+
+/**
+ * Git for Windows can unregister a worktree while leaving junctions inside
+ * its directory. Remove only links and empty directories left in that path.
+ * Never follow a link or delete ordinary files that Git did not remove.
+ */
+async function removeResidualWorktreeLinks(worktreePath: string): Promise<void> {
+  const root = await lstat(worktreePath).catch(() => undefined)
+  if (!root || !root.isDirectory() || root.isSymbolicLink()) return
+
+  const prune = async (directory: string): Promise<void> => {
+    const entries = await readdir(directory)
+    for (const name of entries) {
+      const entryPath = join(directory, name)
+      const entry = await lstat(entryPath).catch(() => undefined)
+      if (!entry) continue
+      if (entry.isSymbolicLink()) {
+        await unlink(entryPath).catch(() => undefined)
+      } else if (entry.isDirectory()) {
+        await prune(entryPath)
+      }
+    }
+    if (directory !== worktreePath) {
+      const remaining = await readdir(directory).catch(() => ['残留'])
+      if (remaining.length === 0) await rmdir(directory).catch(() => undefined)
+    }
+  }
+
+  await prune(worktreePath)
+  const remaining = await readdir(worktreePath).catch(() => ['残留'])
+  if (remaining.length === 0) await rmdir(worktreePath).catch(() => undefined)
 }
 
 /**
@@ -1172,6 +1207,7 @@ export async function removeAgentWorktree(
     })
     return false
   }
+  await removeResidualWorktreeLinks(worktreePath)
   logForDebugging(`Removed agent worktree at: ${worktreePath}`)
 
   if (!worktreeBranch) {

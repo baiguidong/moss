@@ -124,6 +124,47 @@ test('even explicit discard protects another live session in the worktree', asyn
   }
 })
 
+test('worktree removal prunes residual junctions without touching their targets', async () => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-junction-cleanup-')))
+  const repo = join(root, 'repo')
+  const side = join(root, 'side')
+  const outside = join(root, 'outside')
+  const previous = getCurrentWorktreeSession()
+  const git = (cwd: string, ...args: string[]) => {
+    const result = spawnSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args], {
+      cwd, encoding: 'utf8', env: { HOME: root, PATH: process.env.PATH },
+    })
+    expect(result.status).toBe(0)
+  }
+  try {
+    await mkdir(repo)
+    await mkdir(outside)
+    await writeFile(join(outside, 'keep.txt'), 'KEEP-JUNCTION')
+    git(repo, 'init', '-b', 'main')
+    git(repo, 'commit', '--allow-empty', '-m', 'initial')
+    git(repo, 'worktree', 'add', '-b', 'side', side)
+    await symlink(outside, join(side, 'external'), 'junction')
+    await runWithCwdOverride(side, async () => {
+      restoreWorktreeSession({
+        sessionId: 'junction-test', worktreeName: 'side', worktreePath: side,
+        originalCwd: repo, originalHeadCommit: gitHead(repo), worktreeBranch: 'side',
+      })
+      await cleanupWorktree({ discardChanges: true })
+    })
+    await expect(realpath(side)).rejects.toThrow()
+    expect(await readFile(join(outside, 'keep.txt'), 'utf8')).toBe('KEEP-JUNCTION')
+  } finally {
+    restoreWorktreeSession(previous)
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+function gitHead(cwd: string): string {
+  const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' })
+  expect(result.status).toBe(0)
+  return result.stdout.trim()
+}
+
 test('stale cleanup preserves untracked drafts even when git status hides them', async () => {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'moss-stale-')))
   const git = (...args: string[]) => {
