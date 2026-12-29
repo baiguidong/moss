@@ -321,6 +321,7 @@ export function validateGlobPattern(
 
 const WINDOWS_DRIVE_ROOT_REGEX = /^[A-Za-z]:\/?$/
 const WINDOWS_DRIVE_CHILD_REGEX = /^[A-Za-z]:\/[^/]+$/
+const WINDOWS_USER_DIRECTORY_REGEX = /^(?:[A-Za-z]:\/|\/[A-Za-z]\/)[Uu]sers\/[^/]+$/
 
 /**
  * Checks if a resolved path is dangerous for removal operations (rm/rmdir).
@@ -364,6 +365,10 @@ export function isDangerousRemovalPath(resolvedPath: string): boolean {
   }
 
   if (WINDOWS_DRIVE_CHILD_REGEX.test(normalizedPath)) {
+    return true
+  }
+
+  if (WINDOWS_USER_DIRECTORY_REGEX.test(normalizedPath)) {
     return true
   }
 
