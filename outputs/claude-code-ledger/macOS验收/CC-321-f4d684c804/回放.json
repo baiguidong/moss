@@ -1,0 +1,39 @@
+{
+  "id": "B6554",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "reg483Up",
+      "evidence_id": "ev_981e95308bf812a5bb7b5444dd3cd146d2f634a47118b3bc1129d89621f1c609",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help_mcp",
+          "requests": [],
+          "help": "Usage: claude mcp [options] [command]\n\nConfigure and manage MCP servers\n\nOptions:\n  -h, --help                            Display help for command\n\nCommands:\n  add [options] <name> <commandOrUrl> [args...]\n      Add an MCP server\n  add-from-claude-desktop [options]     Import MCP servers from Claude Desktop\n                                        (Mac and WSL only)\n  add-json [options] <name> <json>      Add an MCP server (stdio, SSE, HTTP, or\n                                        WebSocket) with a JSON string, or - to\n                                        read it from stdin\n  get <name>                            Get details about an MCP server.\n                                        Unapproved .mcp.json servers are shown\n                                        as ⏸ Pending approval and not connected\n                                        to; approved servers are health-checked\n                                        unless disabled for this project. In a\n                                        folder you have not trusted, user,\n                                        plugin, and managed stdio servers are\n                                        not started and show Not checked.\n  help [command]                        display help for command\n  list                                  List configured MCP servers. Unapproved\n                                        .mcp.json servers are shown as ⏸ Pending\n                                        approval and not connected to; approved\n                                        servers are health-checked unless\n                                        disabled for this project. In a folder\n                                        you have not trusted, user, plugin, and\n                                        managed stdio servers are not started\n                                        and show Not checked.\n  login [options] <name>                Authenticate with an MCP server (HTTP,\n                                        SSE, or claude.ai connector)\n  logout <name>                         Clear stored OAuth credentials for an\n                                        MCP server\n  remove [options] <name>               Remove an MCP server\n  reset-project-choices                 Reset all approved and rejected\n                                        project-scoped (.mcp.json) servers\n                                        within this project\n  serve [options]                       Start the Claude Code MCP server\n",
+          "code": 0,
+          "signal": null,
+          "answer": "",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "reg483Old",
+      "evidence_id": "ev_3782c08a01ebe370a5352341767ad6c51a78e2610e6eacc078d3ad580603beec",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "help_mcp",
+          "requests": [],
+          "help": "Usage: moss mcp [options] [command]\n\nConfigure and manage MCP servers\n\nOptions:\n  -h, --help                                     Display help for command\n\nCommands:\n  add [options] <name> <commandOrUrl> [args...]  Add an MCP server. Use -- before a command with flags.\n  add-json [options] <name> <json>               Add an MCP server from JSON. Use - to read stdin outside a session.\n  get <name>                                     Get details about an MCP server. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust.\n  help [command]                                 display help for command\n  list                                           List configured MCP servers. Note: The workspace trust dialog is skipped and stdio servers from .mcp.json are spawned for health checks. Only use this command in directories you trust.\n  remove [options] <name>                        Remove an MCP server\n  reset-project-choices                          Reset all approved and rejected project-scoped (.mcp.json) servers within this project\n  serve [options]                                Start the Moss MCP server\n",
+          "code": 0,
+          "signal": null,
+          "answer": "",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

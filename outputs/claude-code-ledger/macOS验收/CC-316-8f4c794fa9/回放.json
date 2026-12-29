@@ -1,0 +1,278 @@
+{
+  "id": "B6229",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "4c36aabe",
+  "traces": [
+    {
+      "run": "term499Up",
+      "evidence_id": "ev_ca8139fcb26d0773ef18496795ce320d211ba6dfbd499a9922a49332be362fae",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "known",
+          "confirm": "Opus 4.6 API Usage Billing /model claude-opus-4-6 SetmodeltoOpus 4.6andsavedasyourdefaultfornewsessions high /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "claude-opus-4-6",
+            "claude-opus-4-6"
+          ],
+          "ready": true,
+          "initial": "/modelclaude-opus-4-6 Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.SwitchingtoOpus 4.6meansthefullhistorygetsre-read.1. Yes, switch to Opus 4.62. No,goback enter to confirm esc to cancel ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Beaming Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Brewed for 0s done 1:55 PM for agents",
+          "req": 3
+        },
+        {
+          "key": "alias",
+          "confirm": "Haiku 5.5 API Usage Biling /model haiku SetmodeltoHaiku 5.5andsavedasyourdefaultfornewsessions auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "claude-haiku-5-5"
+          ],
+          "ready": true,
+          "initial": "/modelhaiku Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.SwitchingtoHaiku 5.5meansthefullhistorygetsre-read.1. Yes, switch to Haiku 5.52. No,goback enter to confirm esc to cancel ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Zesting Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Worked for 0s done 1:55 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "default",
+          "confirm": "Opus 5. API Usage Billing /model default SetmodeltoOpus 5.5 (default)andsavedasyourdefaultfornewsessions auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "claude-opus-5-5"
+          ],
+          "ready": true,
+          "initial": "/modeldefault Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.SwitchingtoOpus 5.5 (default)meansthefullhistorygetsre-read.1. Yes, switch to Opus 5.5 (default)2. No,goback enter to confirm esc to cancel ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Perusing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Baked for 0s done 1:55 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "long",
+          "confirm": "unkown486[1m] API Usage Billing /model unknown486[1m] Setmodeltounknown486[1m]andsavedasyourdefaultfornewsessions high /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486[1m] Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.Switchingtounknown486[1m]meansthefullhistorygetsre-read.1. Yes, switch to unknown486[1m]2. No,goback enter to confirm esc to cancel~~ ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Hashing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 1:55 PM for agents",
+          "req": 3
+        },
+        {
+          "key": "allow",
+          "confirm": "unkown486 /model unknown486 Setmodeltounknown486andsavedasyourdefaultfornewsessionsClaudeCodedoesn'trecognizethemodel\"unknown486\",soitassumesacontextwindowof1mtokens.UpdateClaudeCode,orseehttps://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-idtosetthewindow. high /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486 Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.Switchingtounknown486meansthefullhistorygetsre-read.1. Yes, switch to unknown4862. No,goback enter to confirm esc to cancel~~ ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Puzzling Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Churned for 0s done 1:56 PM for agents",
+          "req": 3
+        }
+      ]
+    },
+    {
+      "run": "term499Old",
+      "evidence_id": "ev_58332a2e30357e233518804495a7fad5362ca018433475a1fa4c80ee7de877e8",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "known",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-opus-4-6",
+            "claude-opus-4-6"
+          ],
+          "ready": true,
+          "initial": "/modelclaude-opus-4-6 /model claude-opus-4-6 Opus 4.6 SetmodeltoOpus4.6 ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Germinating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        },
+        {
+          "key": "alias",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-4-5-20251001"
+          ],
+          "ready": true,
+          "initial": "/modelhaiku Haiku 4.5 /model haiku SetmodeltoHaiku4.5 ?forshortcutsModelupdatedtoOpus4.6 ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Garnishing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerruptModelupdatedtoOpus4.6 DONE481 ? for shortcutsModel updated to Opus 4.6 ",
+          "req": 5
+        },
+        {
+          "key": "default",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-sonnet-4-6"
+          ],
+          "ready": true,
+          "initial": "/modeldefault /model default SetmodeltoSonnet4.6(default) ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Leavening Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 5
+        },
+        {
+          "key": "long",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "unknown486",
+            "claude-haiku-4-5-20251001",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486[1m] /model unknown486[1m] unkown8[1m] Setmodeltounknown486[1m] ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Cerebrating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        },
+        {
+          "key": "allow",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "unknown486",
+            "claude-haiku-4-5-20251001",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486 /model unknown486 unkown8 Setmodeltounknown486 ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Schlepping Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        }
+      ]
+    },
+    {
+      "run": "term499New",
+      "evidence_id": "ev_a766d631b1b37f1418ece32f5f0d2c84da10f762ebe4f478866be3b4d7e4c63f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "known",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-opus-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-opus-4-6",
+            "claude-opus-4-6"
+          ],
+          "ready": true,
+          "initial": "/modelclaude-opus-4-6 /model claude-opus-4-6 Opus 4.6 SetmodeltoOpus4.6 ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Combobulating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        },
+        {
+          "key": "alias",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-4-5-20251001"
+          ],
+          "ready": true,
+          "initial": "/modelhaiku Haiku 4.5 /model haiku SetmodeltoHaiku4.5 ?forshortcutsModelupdatedtoOpus4.6 ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Processing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerruptModelupdatedtoOpus4.6 DONE481 ? for shortcutsModel updated to Opus 4.6 ",
+          "req": 5
+        },
+        {
+          "key": "default",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "claude-sonnet-4-6"
+          ],
+          "ready": true,
+          "initial": "/modeldefault /model default SetmodeltoSonnet4.6(default) ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Slithering Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 5
+        },
+        {
+          "key": "long",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "unknown486",
+            "claude-haiku-4-5-20251001",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486[1m] /model unknown486[1m] unkown8[1m] Setmodeltounknown486[1m] ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Nucleating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        },
+        {
+          "key": "allow",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "unknown486",
+            "claude-haiku-4-5-20251001",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486 /model unknown486 unkown8 Setmodeltounknown486 Mossdoesn'trecognizethismodel.Auto-compactassumesacontextwindowof200,000tokens.Youcanset thewindowinmodelsettings. ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Discombobulating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        }
+      ]
+    }
+  ]
+}

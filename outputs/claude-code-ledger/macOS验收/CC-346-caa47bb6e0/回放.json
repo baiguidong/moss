@@ -1,0 +1,441 @@
+{
+  "id": "B9529",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "4c1a44ea",
+  "traces": [
+    {
+      "run": "gw482Up",
+      "evidence_id": "ev_fd4d67fc282f3b535a326397eac00fa285f523a0e018ff08d5345776a04d0f1c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "auth403",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "perm403",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "forbidden",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "API Error: 403 Request not allowed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "unauthorized",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "gw482Old",
+      "evidence_id": "ev_193fdbb077152cacc757f5faac1d19a89b2a409ce0e8553c46999b3c8a9bcb6c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "auth403",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "perm403",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "forbidden",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Failed to authenticate. API Error: 403 Request not allowed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "unauthorized",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "gw482New",
+      "evidence_id": "ev_fea935e68cc1e01a7f4f50b24e7036537e099a9d1461585c3ac0b0221fefdd4f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "auth403",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "perm403",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "forbidden",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: 403 Request not allowed",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "unauthorized",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "sdk": [
+            "authentication_failed"
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Invalid API key · Fix external API key",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

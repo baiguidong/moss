@@ -1,0 +1,83 @@
+{
+  "id": "B1386",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term500Up",
+      "evidence_id": "ev_147710ea4883e32b4317421302a1dfdc15819132a734b3a715b94862b9d3955d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "ultra",
+          "confirm": "dee",
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": false,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": false,
+              "size": 30228,
+              "effort": "medium",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortultracode Claude Code v21.346 Sonnet .5 API Usage Billing <tmp> /effort ultracode Ultracodeon(thissessiononly):dynamicworkflowsoneverytask.Effortstaysmedium. medium ultracode ultracode for agents ul ultultr ltratracracoacodcodeode",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Bootstrapping Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 1:58 PM for agents",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term500Old",
+      "evidence_id": "ev_3896fba325c08f81c7f86b3beffd4d72d7ccb47bd8e3ca4a46fc11b39c0ea046",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "ultra",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": false,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": false,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": false,
+              "size": 2319,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": false,
+              "size": 63,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortultracode /effort ultracode Invalidargument:ultracode.Validoptionsare:low,medium,high,max,auto ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Creating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        }
+      ]
+    }
+  ]
+}

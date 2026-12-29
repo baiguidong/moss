@@ -1,0 +1,204 @@
+[
+  {
+    "k": "serve491Up",
+    "evidence_id": "ev_15dff060a442084fff6fc546023fffa1ab656dd9fc26892250ed57e7a27be1b8",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "Explore",
+        "code": 0,
+        "listed": false,
+        "requests": 1,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"completed\\\",\\\"prompt\\\":\\\"Reply DONE481 once.\\\",\\\"agentId\\\":\\\"a1bbc4e18563c68a0\\\",\\\"agentType\\\":\\\"Explore\\\",\\\"harnessNoteCount\\\":0,\\\"harnessTailCount\\\":0,\\\"adviceNotes\\\":[],\\\"harnessSectionHash\\\":\\\"067f80a9ec537c",
+          "fields": [
+            "content"
+          ],
+          "content": false
+        }
+      },
+      {
+        "key": "general-purpose",
+        "code": 0,
+        "listed": false,
+        "requests": 1,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"completed\\\",\\\"prompt\\\":\\\"Reply DONE481 once.\\\",\\\"agentId\\\":\\\"aca95b49ba5314ec5\\\",\\\"agentType\\\":\\\"general-purpose\\\",\\\"harnessNoteCount\\\":0,\\\"harnessTailCount\\\":0,\\\"adviceNotes\\\":[],\\\"harnessSectionHash\\\":\\\"067f80",
+          "fields": [
+            "content"
+          ],
+          "content": false
+        }
+      },
+      {
+        "key": "nonexistent490",
+        "code": 0,
+        "listed": false,
+        "requests": 0,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"Agent type 'nonexistent490' not found. Available agents: claude, claude-code-guide, Explore, general-purpose, Plan, statusline-setup\"}],\"isError\":true}",
+          "fields": [
+            "content",
+            "isError"
+          ],
+          "content": false,
+          "error": true
+        }
+      }
+    ]
+  },
+  {
+    "k": "serve491Old",
+    "evidence_id": "ev_c2ee364d809551b5466c629c93895ee4c52b7edf9ad915dd816c9cd72db77dcf",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "Explore",
+        "code": 0,
+        "listed": false,
+        "requests": 0,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"Agent type 'Explore' not found. Available agents:\"}],\"isError\":true}",
+          "fields": [
+            "content",
+            "isError"
+          ],
+          "content": false,
+          "error": true
+        }
+      },
+      {
+        "key": "general-purpose",
+        "code": 0,
+        "listed": false,
+        "requests": 0,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"Agent type 'general-purpose' not found. Available agents:\"}],\"isError\":true}",
+          "fields": [
+            "content",
+            "isError"
+          ],
+          "content": false,
+          "error": true
+        }
+      },
+      {
+        "key": "nonexistent490",
+        "code": 0,
+        "listed": false,
+        "requests": 0,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"Agent type 'nonexistent490' not found. Available agents:\"}],\"isError\":true}",
+          "fields": [
+            "content",
+            "isError"
+          ],
+          "content": false,
+          "error": true
+        }
+      }
+    ]
+  },
+  {
+    "k": "serve491New",
+    "evidence_id": "ev_7b3619ae7e9cf3f534699d6686e6b6c828a7db7a6935c90b5adaf2c0d1861ac1",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "Explore",
+        "code": 0,
+        "listed": true,
+        "requests": 1,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"completed\\\",\\\"prompt\\\":\\\"Reply DONE481 once.\\\",\\\"agentId\\\":\\\"a91ebcec049310bc3\\\",\\\"agentType\\\":\\\"Explore\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"DONE481\\\"}],\\\"totalDurationMs\\\":67,\\\"totalTokens\\\":112,\\\"tota",
+          "fields": [
+            "content"
+          ],
+          "content": false
+        }
+      },
+      {
+        "key": "general-purpose",
+        "code": 0,
+        "listed": true,
+        "requests": 1,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"completed\\\",\\\"prompt\\\":\\\"Reply DONE481 once.\\\",\\\"agentId\\\":\\\"ad98f0df5493fe84c\\\",\\\"agentType\\\":\\\"general-purpose\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"DONE481\\\"}],\\\"totalDurationMs\\\":56,\\\"totalTokens\\\":11",
+          "fields": [
+            "content"
+          ],
+          "content": false
+        }
+      },
+      {
+        "key": "nonexistent490",
+        "code": 0,
+        "listed": true,
+        "requests": 0,
+        "result": {
+          "answer": "{\"content\":[{\"type\":\"text\",\"text\":\"Agent type 'nonexistent490' not found. Available agents: general-purpose, Explore, Plan\"}],\"isError\":true}",
+          "fields": [
+            "content",
+            "isError"
+          ],
+          "content": false,
+          "error": true
+        }
+      }
+    ]
+  },
+  {
+    "k": "serve488Up",
+    "evidence_id": "ev_675b5ac8a5b98238fd0418e7904be4d1f6ff7c7f6d14a2af42992de36ca3a9b6",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "serve",
+        "code": 0,
+        "listed": false,
+        "result": {
+          "fields": [
+            "content"
+          ],
+          "content": true
+        }
+      }
+    ]
+  },
+  {
+    "k": "serve488Old",
+    "evidence_id": "ev_422d9ad49041aa8088587b13da94ebe7fa718599277286a526b7e9e6599302db",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "serve",
+        "code": 0,
+        "listed": false,
+        "result": {
+          "fields": [
+            "content"
+          ],
+          "content": true
+        }
+      }
+    ]
+  },
+  {
+    "k": "serve488New",
+    "evidence_id": "ev_a068aad5ff50a4d76420581a99f231acb12d57dc165977d422d9fa5756f64798",
+    "exit": 0,
+    "cases": [
+      {
+        "key": "serve",
+        "code": 0,
+        "listed": true,
+        "result": {
+          "fields": [
+            "content"
+          ],
+          "content": true
+        }
+      }
+    ]
+  }
+]

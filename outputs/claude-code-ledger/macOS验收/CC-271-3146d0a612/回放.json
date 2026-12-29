@@ -1,0 +1,54 @@
+{
+  "id": "B3636",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term498Up",
+      "evidence_id": "ev_80ebb305fc8e924bbbbed68db0d7f7d38999a1f90d7fc97389c8aa4ee730bfa6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "allow",
+          "confirm": "unkown486 /model unknown486 Setmodeltounknown486andsavedasyourdefaultfornewsessionsClaudeCodedoesn'trecognizethemodel\"unknown486\",soitassumesacontextwindowof1mtokens.UpdateClaudeCode,orseehttps://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-idtosetthewindow. high /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            "claude-sonnet-5-5",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486 Switch model?Your next response will be slower and use more tokensThisconversationiscachedforthecurrentmodel.Switchingtounknown486meansthefullhistorygetsre-read.1. Yes, switch to unknown4862. No,goback enter to confirm esc to cancel",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Calculating Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Brewed for 0s done 1:53 PM for agents",
+          "req": 3
+        }
+      ]
+    },
+    {
+      "run": "term498Old",
+      "evidence_id": "ev_3290ceaf520591634a9e7355c61a1c2a85c78c1caf99efa5da5fc4f7594241eb",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "allow",
+          "confirm": "",
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-sonnet-4-6",
+            "unknown486",
+            "claude-haiku-4-5-20251001",
+            "unknown486",
+            "unknown486"
+          ],
+          "ready": true,
+          "initial": "/modelunknown486 /model unknown486 unkown8 Setmodeltounknown486 ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Prestidigitating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 6
+        }
+      ]
+    }
+  ]
+}

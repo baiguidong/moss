@@ -1,0 +1,206 @@
+{
+  "id": "B3697",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "vendor487Up",
+      "evidence_id": "ev_06892d9f9e9509adc605dadf59ae7b1e2aae8e1c6f09b5bbac7956f81e813818",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "foundry_403",
+          "requests": [
+            {
+              "path": "/v1/messages",
+              "other": false,
+              "duplicate": false,
+              "dedicated": true,
+              "output": true,
+              "diagnostics": false,
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": false,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "web-search-2025-03-05",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 25
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Microsoft Foundry authentication failed · refresh your Foundry credential (ANTHROPIC_FOUNDRY_AUTH_TOKEN, ANTHROPIC_FOUNDRY_API_KEY, Azure sign-in for Entra, or your proxy token) and retry · if credentials are current, check access to the Foundry resource · API Error: 403 Fixture provider denied",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "bedrock_403",
+          "requests": [
+            {
+              "path": "/model/us.anthropic.claude-sonnet-4-6/invoke-with-response-stream",
+              "other": false,
+              "duplicate": false,
+              "dedicated": true,
+              "output": true,
+              "diagnostics": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 24
+            },
+            {
+              "path": "/model/us.anthropic.claude-sonnet-4-6/invoke-with-response-stream",
+              "other": false,
+              "duplicate": false,
+              "dedicated": true,
+              "output": true,
+              "diagnostics": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 24
+            },
+            {
+              "path": "/model/us.anthropic.claude-sonnet-4-6/invoke-with-response-stream",
+              "other": false,
+              "duplicate": false,
+              "dedicated": true,
+              "output": true,
+              "diagnostics": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 24
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "AWS authentication failed · refresh your AWS credentials (SSO sign-in, access keys, API key or proxy token) and retry · if credentials are current, check AWS permissions and model access · API Error: 403 Fixture provider denied",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "vertex_403",
+          "requests": [
+            {
+              "path": "/projects/project-fixture/locations/us-east5/publishers/anthropic/models/claude-sonnet-4-6:streamRawPredict",
+              "other": false,
+              "duplicate": false,
+              "dedicated": false,
+              "output": true,
+              "diagnostics": false,
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "web-search-2025-03-05",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 25
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Google Cloud authentication failed · refresh the gateway token provided via ANTHROPIC_AUTH_TOKEN/ANTHROPIC_CUSTOM_HEADERS and retry · if credentials are current, check GCP IAM permissions and Vertex AI model access · API Error: 403 Fixture provider denied",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "vendor487Old",
+      "evidence_id": "ev_a6b0da26ad206aa29dac5f069efb48af65871559d61fe28a4880d736f8d3ae6a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "foundry_403",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: AnthropicFoundry2 is not a constructor",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "bedrock_403",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: AnthropicBedrock2 is not a constructor",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "vertex_403",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: AnthropicVertex2 is not a constructor",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

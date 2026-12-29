@@ -1,0 +1,39 @@
+{
+  "id": "B4736",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "confirm",
+          "ready": true,
+          "initial": " /rewind Restore earlier code, conversation, or both/rewind RewindRestorethecodeand/orconversationtothepointbeforeBEGIN495 (current)/ to navigate enter tocntinu esc to cancelNo code changes",
+          "code": 129,
+          "signal": 0,
+          "screen": "BEGIN495 (current)RewindRestoretothepointbeforeyousentthismessage: BEGIN495(2s ago)The conversation goes back to before this message.The code will be unchanged.1. Restore conversation2. Summarizefromhere3. Summarizeuptohere4. Nevermindenter to confirm esc to go back",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "confirm",
+          "ready": true,
+          "initial": "/rewind /rewind Restore the code and/or conversation to a previous point Rewind Restore the code and/or conversation to the point before BEGIN495 Nocodechanges (current) EntertocontinueEsctoexit ",
+          "code": 129,
+          "signal": 0,
+          "screen": " BEGIN495 (current) Confimyouwantto restore to the point bfore you sent thismessage: BEGIN495(2s ago) The conversation will be forked.The code will be unchanged.1. Restore conversation 2. Summarize from here 3.Nevermind ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

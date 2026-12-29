@@ -1,0 +1,151 @@
+{
+  "id": "B6935",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "gw481Up",
+      "evidence_id": "ev_b82110ad1055a7e1f2c234d105853d6ee3c946eb7ab034e1d2a2f49bdb860ba1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "context",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "Prompt is too long · the provider said: This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "overflow",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "Prompt is too long · the request is ~1001 tokens (limit 1000) and this conversation's own content is most of it. A single-exchange conversation cannot be compacted; start with less content (smaller files or pasted text).",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "gw481Old",
+      "evidence_id": "ev_999e2702e642fbf6bbedcdf587c82284c578fe006fac02d45e8242ff1c8f5222",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "context",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: 400 This model’s maximum context length is 8192 tokens. However, you requested 9102 tokens.",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        },
+        {
+          "key": "overflow",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Prompt is too long",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

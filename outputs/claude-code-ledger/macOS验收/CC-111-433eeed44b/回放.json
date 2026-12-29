@@ -1,0 +1,41 @@
+{
+  "id": "B446",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tab",
+          "ready": true,
+          "initial": " /resume Resume a previous session /deep-research [dynamic workflow] Deep research harness fan-out web searches, fetchsources, adversarially verify claims, synthesize a cited /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/resu medium /effort/resume [session ID or search term]",
+          "seed": 65,
+          "code": 0,
+          "signal": 0,
+          "screen": "",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tab",
+          "ready": true,
+          "initial": "odeforreuse,quality,andefficiency,thenfixanyissuesfound.( /batchResearchandplanalarge-scalechange,thenexecuteitinparallelacross530isol /loopRunapromptorslashcommandonarecurringinterval(e.g./loop5m/foo,defaults /resume 高强度 /effort SESSION496-65 in 0 sec. HEAD 1.4KB SESSION496-64in0sec.HEAD1.4KB SESSION496-63in0sec.HEAD1.4KB SESSION496-57in0sec.HEAD1.4KB SESSION496-61in0sec.HEAD1.4KB SESSION496-56in0sec.HEAD1.4KB 6157 ",
+          "seed": 65,
+          "code": 129,
+          "signal": 0,
+          "screen": "",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

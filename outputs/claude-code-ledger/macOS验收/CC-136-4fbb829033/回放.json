@@ -1,0 +1,225 @@
+{
+  "id": "B858",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "mcp493Up",
+      "evidence_id": "ev_840d9b422dcc9b0c3ef3510b3212bc2e8fe0d37b979fb2b006d65470505f9f68",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "clear",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 123,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 470,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 495,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "",
+              "turns": 0,
+              "stop": null
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "other"
+            ],
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "received": true,
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "mcp493Old",
+      "evidence_id": "ev_6331b131192623ca22d1699e15b40daecb29ce9a68b1efc439a9397b57811d53",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "clear",
+          "calls": 1,
+          "starts": 1,
+          "events": [
+            {
+              "time": 148,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 454,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            },
+            {
+              "time": 473,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": false
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "",
+              "turns": 1,
+              "stop": null
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "other"
+            ],
+            [
+              "notifications/initialized",
+              "other"
+            ],
+            [
+              "GET",
+              "other"
+            ],
+            [
+              "tools/list",
+              "other"
+            ],
+            [
+              "prompts/list",
+              "other"
+            ],
+            [
+              "tools/call",
+              "other"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "received": true,
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

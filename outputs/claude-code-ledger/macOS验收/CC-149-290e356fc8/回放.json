@@ -1,0 +1,39 @@
+{
+  "id": "B1214",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "configexit",
+          "ready": true,
+          "initial": "inking can't be turned off for Sonnet 5.5SessionrecaponRewindcode(checkpoints)onDynamicworkflowsonUltracodekeywordtriggeronDynamicworkflowsizemedium(default)VerboseoutputoffTerminalprogressbaronShowturndurationonTimeformatauto DefaultpermissionmodeAuto(default)WorktreebasereffreshUseautomodeduringplanonRespect.gitignoreinfilepickeronSkipthe/copypickeroffCopyonselecton 20 more to navigate to switch tabs esc to go back",
+          "code": 0,
+          "signal": 0,
+          "screen": " SAuto-compacton/ to navigatespace o toggle / to search esc to close Claude Code v2.1.346 Sonnet 5.5 API Usage Billing <tmp>/cwdAuto mode is now Claude Code's default permission mode.Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Baked for 0s done 1:49 PM auto mode on(shift+tab cycle) for agents",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "configexit",
+          "ready": true,
+          "initial": "rueReducemotionfalseThinkingmodeadaptivePromptsuggestionstrueRewindcode(checkpoints)trueVerboseoutputfalseTerminalprogressbartrueShowstatusinterminaltabfalseShowturndurationtrueDefaultpermissionmodeDefaultRespect.gitignoreinfilepickertrueAlwayscopyfullresponse(skip/copyfalsepicker)ThemeDarkmodeNotificationsAutoOutputstyledefaultLanguageDefault(English) 7 more belowType to filter Enter/ to select to tabs Esc to clear ",
+          "code": 129,
+          "signal": 0,
+          "screen": " S Auto-compacttrueSpace to change Enter to save / tosearch Esc to cancel MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd BEGIN495 DONE481 /config Statusdialogdismissed ?forshortcuts高强度/effort ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

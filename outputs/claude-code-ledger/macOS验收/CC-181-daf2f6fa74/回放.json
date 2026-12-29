@@ -1,0 +1,39 @@
+{
+  "id": "B1655",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "zone",
+          "ready": true,
+          "initial": "done 9:49 PM Settings Status Config Usage Stats Loading your Claude Code stats / to switch esc to lose Overview ModesJanFebMarAprMayJunJulAugSepOctNovDecMonWedFriLessMoreAll time Last 7 days Last 30 daysFavoritemodel:Sonnet 5.5Totaltokens:112Sessions:1Longestsession:0sActivedays:1/1Longeststreak:1dayMostactiveday:Dec 28Currentstreak:1dayInput 100 Output 12 Cache read 0 Cache write 0 to navigate/ to switchesc to close",
+          "code": 0,
+          "signal": 0,
+          "screen": "",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "zone",
+          "ready": true,
+          "initial": "usage statistics and activity /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /stats Loading your Moss stats Overview Models JanFebMarAprMayJunJulAugSepOctNovDec Mon Wed Fri LessMore Alltime Last7daysLast30days Favoritemodel:Sonnet4.6Totaltokens:112 Sessions:1Longestsession:0s Activedays:1/1Longeststreak:1day Mostactiveday:Dec28Currentstreak:0days Esctocancelrtocycledatesctrl+stocopy ",
+          "code": 129,
+          "signal": 0,
+          "screen": "",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "B7773",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "mcp484Up",
+      "evidence_id": "ev_0ca70b217a6ec151dfe31c52d1fb9791eca643a603ebf3b59b45d7e0cad1c3b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "listfail-0-100",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": 1790,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 1904,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 2065,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "expanded"
+            ],
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "result": [],
+          "listWarn": false,
+          "second": false,
+          "empty": false,
+          "status": [
+            [
+              "sample261",
+              "connected",
+              0
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "mcp484Old",
+      "evidence_id": "ev_77f2fbad5ba48f8c6876881419d9792d52a4418cfad0bb28676e83f31f5c54cc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "listfail-0-100",
+          "calls": 0,
+          "starts": 1,
+          "events": [
+            {
+              "time": 1910,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 2060,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 2236,
+              "count": false,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "result": [],
+          "listWarn": false,
+          "second": false,
+          "empty": false,
+          "status": [
+            [
+              "sample261",
+              "failed",
+              null
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              false,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "id": "B261",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "2398d4b5",
+  "traces": [
+    {
+      "run": "term501Up",
+      "evidence_id": "ev_434d9a43c5729ff95386ed8af9bd6d1885d85ac606745af4ea65745add751e8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "maxunknown",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 10909,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 11694,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel~~ ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Puzzling Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 1:59 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "gpt",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 10906,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 11691,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Unfurling Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Sauted for 0s done 1:59 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "future",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 10910,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 11695,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Ruminating Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Cogitated for 0s done 1:59 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "opus",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "models": [
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 12561,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 13487,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel ~~ ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Boogieing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Baked for 0s done 1:59 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "sonnet",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 11884,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": " /effortmax with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max for agents ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Combobulating Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Brewed for 0s done 1:59 PM for agents",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term501Old",
+      "evidence_id": "ev_37db3ea943e5303ad5824d2c20699463b82c4404d4f15cbd87b7a12cb818f567",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "maxunknown",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 2323,
+              "effort": "high",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Pouncing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "gpt",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Hullaballooing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "future",
+          "confirm": " ",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 2323,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcutsModelupdatedtoOpus4.6 ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Generating Tip:UsePlanModetoprepareforacomplexrequestbeforemakingchanges.Pressshift+tabtwiceto enable. esctointerrupt DONE481 ? for shortcuts ",
+          "req": 4
+        },
+        {
+          "key": "opus",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Accomplishing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "sonnet",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "high",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Beaming Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        }
+      ]
+    },
+    {
+      "run": "term501New",
+      "evidence_id": "ev_71e944e729f790f8b5fe2553abbec89735bcb9dfae9d2dedbe829b09b25cbacd",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "maxunknown",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "custom-new-486",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Roosting Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "future",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-9-8",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Deliberating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "gpt",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "gpt-6.1-sol",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Architecting Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "opus",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Blanching Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "sonnet",
+          "confirm": "",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "high",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Sublimating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        }
+      ]
+    },
+    {
+      "run": "term502Up",
+      "evidence_id": "ev_6edb63f17391f646985e6d4a253ae3b4d71c515a3deecd3e84372a4f292446a5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "oldsonnet",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 12570,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 13496,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Ionizing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Crunched for 0s done 2:01 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "oldopus",
+          "confirm": "",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "claude-opus-5-5",
+              "grid": 0,
+              "size": 11484,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-opus-5-5",
+              "grid": 0,
+              "size": 12333,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. Opus 4.1 remaps to Opus 5.5. CLAUDE_CODE_DISABLE_LEGACY_MODEL_REMAP=1 opts out for agents ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Fermenting Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Cooked for 0s done 2:01 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "oldgpt",
+          "confirm": "with max effort API Usage Billing /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning.Mayuseexcessivetokensresultinginlongresponsetimesoroverthinking.Usesparinglyforthehardesttasks. max /effort auto mode on (shift+tab to cycle) for agents",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "gpt-5.2",
+              "grid": 0,
+              "size": 10902,
+              "effort": "high",
+              "stream": true
+            },
+            {
+              "model": "gpt-5.2",
+              "grid": 0,
+              "size": 11687,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax Change effort level?Your next response will be slower and use more tokensThisconversationiscachedforthecurrenteffortlevel.Switchingtomaxmeansthefullhistorygetsre-read. 1. Yes, switch to max 2. No, go backenter to confirm esc o cancel ",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Sprouting Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Baked for 0s done 2:01 PM for agents",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term502Old",
+      "evidence_id": "ev_47e384a842758bce6145a001632ba4ea58a37dcc8a91fa02b065635d3a04a371",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "oldsonnet",
+          "confirm": "",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "high",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax high强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Sublimating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "oldopus",
+          "confirm": "",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-opus-4-6",
+              "grid": 0,
+              "size": 2323,
+              "effort": "max",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax max强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Ideating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        },
+        {
+          "key": "oldgpt",
+          "confirm": "",
+          "glyphs": {},
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "gpt-5.2",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "gpt-5.2",
+              "grid": 0,
+              "size": 2323,
+              "effort": "xhigh",
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/effortmax xhigh强度 /effort max Seteffortleveltomax(thissessiononly):Maximumcapabilitywithdeepestreasoning ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Moseying Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        }
+      ]
+    }
+  ],
+  "desktop": {
+    "before": {
+      "exit": 1,
+      "error": "agent:set-session-effort 当前模型不支持此推理档位。"
+    },
+    "after": {
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal",
+          "events": [
+            {
+              "phase": 0,
+              "effort": "max",
+              "model": "custom-new-486"
+            },
+            {
+              "phase": 1,
+              "effort": "max",
+              "model": "custom-new-486"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "visible": true
+            },
+            {
+              "phase": 1,
+              "visible": true
+            }
+          ],
+          "disk": [
+            {
+              "model": "custom-new-486",
+              "configured": "max",
+              "applied": "max",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "overridden": false
+            },
+            {
+              "model": "custom-new-486",
+              "configured": "max",
+              "applied": "max",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "overridden": false
+            }
+          ],
+          "done": true
+        },
+        {
+          "key": "reject",
+          "events": [
+            {
+              "phase": 0,
+              "effort": "max",
+              "model": "custom-new-486"
+            },
+            {
+              "phase": 0,
+              "effort": "high",
+              "model": "custom-new-486"
+            },
+            {
+              "phase": 1,
+              "effort": "high",
+              "model": "custom-new-486"
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "visible": true
+            },
+            {
+              "phase": 1,
+              "visible": true
+            }
+          ],
+          "disk": [
+            {
+              "model": "custom-new-486",
+              "configured": "max",
+              "applied": "max",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "overridden": false
+            },
+            {
+              "model": "custom-new-486",
+              "configured": "max",
+              "applied": "max",
+              "levels": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "overridden": false
+            }
+          ],
+          "done": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "B2820",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "slash489Up",
+      "evidence_id": "ev_2eaefb3c5fc738b47dc9ee4411a22cc2f2dde0b84719eb625a7f8c95014ed532",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "/status",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "/status isn't available in this environment.",
+          "error": false,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "slash489Old",
+      "evidence_id": "ev_46469d02c1d2215bee24eadf5faac0bb7a2a75a497de7a45ab82316fa5968196",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "/status",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "Status:\n  Model:  default\n  CWD:    <tmp>/cwd\n  Theme:  dark\n\nTip: For detailed diagnostics, use /doctor",
+          "error": false,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "term495Up",
+      "evidence_id": "ev_580bdaed7b23b9c5d5de76f76cda9e0dfba5c3d404b2ad40aca9d10cbc9f4de4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "status",
+          "ready": true,
+          "code": 0,
+          "signal": 0,
+          "screen": "-bTJTXz/cwdAuth token:none API key:ANTHROPIC_API_KEYAnthropic base URL:<gateway> Model:sonnet(claude-sonnet-5-5)Setting sources:Managed settings (remote):notfetchednotavailablewithacustomANTHROPIC_BASE_URLOrganization policy:notfetchedwithacustomANTHROPIC_BASE_URLAuto mode server:Notreachingthissession(noresultcameback):https://code.claude.com/docs/en/permission-modes#server-side-classifier-reviewFeatures:somearen'tavailablewhileCLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFICisset,suchas/advisor,/artifact-diagramming,/design,/design-login,/design-sync,/import,/skill-doctor:https://code.claude.com/docs/en/env-vars/ to switch esc to closeSystem diagnosticsNative installation exists but ~/.local/bin is not in your PATH. Run:echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc && source ~/.zshrcRunning native installation but config install method is 'not set'Run `claude install` to update configurationclaude command at <tmp>/home/.local/bin/claude missing or broken (<tmp>/home/.local/bin does not exist)",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term495Old",
+      "evidence_id": "ev_1c0bfdda0f3def6aeaaf8bc11687701a92b08bf7e597b33b122e866b93e7e4c5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "status",
+          "ready": true,
+          "code": 129,
+          "signal": 0,
+          "screen": "/status /status Show Moss status including version, model, account, API connectivity, and tool statu /statsShowyourMossusagestatisticsandactivity /status Status Config Version:0.1.75 Sessionname:/renametoaddaname SessionID:b04fcf03-615b-403c-9506-19a27d36c347 cwd:<tmp>/cwd Authtoken:MOSS_MODEL_AUTH_TOKEN APIkey:ANTHROPIC_API_KEY MossmodelbaseURL:<gateway> Model:sonnet(claude-sonnet-4-6) Settingsources: Esctocancel ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

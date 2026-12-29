@@ -1,0 +1,577 @@
+{
+  "id": "B905",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "mcp484Up",
+      "evidence_id": "ev_0ca70b217a6ec151dfe31c52d1fb9791eca643a603ebf3b59b45d7e0cad1c3b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal-0-100",
+          "calls": 2,
+          "starts": 1,
+          "events": [
+            {
+              "time": 149,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 283,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 326,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 490,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 498,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "expanded"
+            ],
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "schema": {
+            "type": "object",
+            "properties": {}
+          },
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]",
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "listWarn": false,
+          "second": true,
+          "empty": false,
+          "received": true,
+          "status": [
+            [
+              "sample261",
+              "connected",
+              1
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "structured-0-100",
+          "calls": 2,
+          "starts": 1,
+          "events": [
+            {
+              "time": 27,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 148,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 158,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 317,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 326,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "server/discover",
+              "expanded"
+            ],
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "schema": {
+            "type": "object",
+            "properties": {}
+          },
+          "result": [
+            "\"{\\\"unique\\\":\\\"STRUCTURED484\\\"}\"",
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "listWarn": false,
+          "second": true,
+          "empty": false,
+          "status": [
+            [
+              "sample261",
+              "connected",
+              1
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "mcp484Old",
+      "evidence_id": "ev_77f2fbad5ba48f8c6876881419d9792d52a4418cfad0bb28676e83f31f5c54cc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "normal-0-100",
+          "calls": 2,
+          "starts": 1,
+          "events": [
+            {
+              "time": 156,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 272,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 293,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 455,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 468,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "schema": {
+            "type": "object",
+            "properties": {}
+          },
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]",
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "listWarn": false,
+          "second": true,
+          "empty": false,
+          "received": true,
+          "status": [
+            [
+              "sample261",
+              "connected",
+              1
+            ]
+          ],
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        },
+        {
+          "key": "structured-0-100",
+          "calls": 2,
+          "starts": 1,
+          "events": [
+            {
+              "time": 163,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 287,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 304,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 471,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            },
+            {
+              "time": 485,
+              "count": true,
+              "greet": false,
+              "raw": false,
+              "arg": true
+            }
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ],
+          "disk": [
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 1,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            },
+            {
+              "subtype": "success",
+              "fail": false,
+              "done": "DONE221",
+              "turns": 2,
+              "stop": "end_turn"
+            }
+          ],
+          "headerLog": [
+            [
+              "initialize",
+              "expanded"
+            ],
+            [
+              "notifications/initialized",
+              "expanded"
+            ],
+            [
+              "GET",
+              "expanded"
+            ],
+            [
+              "tools/list",
+              "expanded"
+            ],
+            [
+              "prompts/list",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ],
+            [
+              "tools/call",
+              "expanded"
+            ]
+          ],
+          "at": [
+            0
+          ],
+          "get": 1,
+          "list": 1,
+          "schema": {
+            "type": "object",
+            "properties": {}
+          },
+          "result": [
+            "\"{\\\"unique\\\":\\\"STRUCTURED484\\\"}\"",
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "listWarn": false,
+          "second": true,
+          "empty": false,
+          "status": [
+            [
+              "sample261",
+              "connected",
+              1
+            ]
+          ],
+          "received": true,
+          "persisted": [
+            [
+              false,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "B6142",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "gw481Up486",
+      "evidence_id": "ev_398ba93637a0d1a1e304dfa628ea5f8efa4587f32a4c54be014170181f729134",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "model_claude-opus-4.8",
+          "requests": [
+            {
+              "model": "claude-opus-4.8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 64000,
+              "count": 21
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4.8",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4.8"
+          ]
+        },
+        {
+          "key": "model_claude-opus-4-8",
+          "requests": [
+            {
+              "model": "claude-opus-4-8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 64000,
+              "count": 21
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4-8",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4-8"
+          ]
+        },
+        {
+          "key": "model_claude-opus-4.8[1m]",
+          "requests": [
+            {
+              "model": "claude-opus-4.8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "high",
+              "limit": 64000,
+              "count": 21
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4.8",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4.8"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "gw481Old486",
+      "evidence_id": "ev_857194090efaa9bb163f6e2d82a525363d0855155ebf9ae597c52f403823819c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "model_claude-opus-4.8",
+          "requests": [
+            {
+              "model": "claude-opus-4.8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4.8",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4.8"
+          ]
+        },
+        {
+          "key": "model_claude-opus-4-8",
+          "requests": [
+            {
+              "model": "claude-opus-4-8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4-8",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4-8"
+          ]
+        },
+        {
+          "key": "model_claude-opus-4.8[1m]",
+          "requests": [
+            {
+              "model": "claude-opus-4.8",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "context-1m-2025-08-07",
+                "interleaved-thinking-2025-05-14"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-opus-4.8[1m]",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-opus-4.8[1m]"
+          ]
+        }
+      ]
+    }
+  ]
+}

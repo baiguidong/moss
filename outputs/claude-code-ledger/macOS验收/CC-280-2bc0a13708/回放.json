@@ -1,0 +1,39 @@
+{
+  "id": "B4017",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "end",
+          "ready": true,
+          "initial": "inking can't be turned off for Sonnet 5.5SessionrecaponRewindcode(checkpoints)onDynamicworkflowsonUltracodekeywordtriggeronDynamicworkflowsizemedium(default)VerboseoutputoffTerminalprogressbaronShowturndurationonTimeformatauto DefaultpermissionmodeAuto(default)WorktreebasereffreshUseautomodeduringplanonRespect.gitignoreinfilepickeronSkipthe/copypickeroffCopyonselecton 20 more to navigate to switch tabs esc to go back",
+          "code": 129,
+          "signal": 0,
+          "screen": "",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "end",
+          "ready": true,
+          "initial": "rueReducemotionfalseThinkingmodeadaptivePromptsuggestionstrueRewindcode(checkpoints)trueVerboseoutputfalseTerminalprogressbartrueShowstatusinterminaltabfalseShowturndurationtrueDefaultpermissionmodeDefaultRespect.gitignoreinfilepickertrueAlwayscopyfullresponse(skip/copyfalsepicker)ThemeDarkmodeNotificationsAutoOutputstyledefaultLanguageDefault(English) 7 more belowType to filter Enter/ to select to tabs Esc to clear ",
+          "code": 129,
+          "signal": 0,
+          "screen": "",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

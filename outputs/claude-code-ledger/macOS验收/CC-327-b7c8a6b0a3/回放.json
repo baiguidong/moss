@@ -1,0 +1,39 @@
+{
+  "id": "B7495",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "project",
+          "ready": true,
+          "initial": " 5.5) $4/$20 per Mtok 2. Opus Opus 5.5 For complex work and everyday tasks $4/$20 per Mtok 3. Fable Fable 5.2 For your toughest challenges $8/$40 per Mtok 4. Sonnet Sonnet 5.5 Mosticient for simpler tasks $2/$10 per Mtok 5. Haiku Haiku 5.5 Fastest fr quick anwer $0.10/$0.50 per Mtok ($0.50/$2.50 for prompts over100k) Medium effort (default) / to adjust/ to navigate s to usehis session only enter to save esc to cancel",
+          "code": 0,
+          "signal": 0,
+          "screen": "",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "project",
+          "ready": true,
+          "initial": "is session and future Moss sessions. For other/previous model names, specifywith--model. 1.Default (recommended) Use thedefaultmdel (curretly Sonnet 4.6) $3/$15 per Mtok 2. Sonnet (1M context) Sonet 4.6 for long sessions $3/$15er Mtok 3.Opus(1Mcontext)Opus4.6with1McontextMostcapableforcomplexwork 4.HaikuHaiku4.5Fastestforquickanswers$1/$5perMtok 5.sonnetCustommodel Higheffort(default)toadjust EntertoconfirmEsctoexit ",
+          "code": 129,
+          "signal": 0,
+          "screen": "",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

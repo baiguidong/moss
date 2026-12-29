@@ -1,0 +1,277 @@
+{
+  "cdp": {
+    "Old": {
+      "key": "ok",
+      "calls": 1,
+      "starts": 0,
+      "events": [],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "text": [
+        "Failed to authenticate. API Error: 403 Your IP address is not allowed."
+      ],
+      "visible": true
+    },
+    "New": {
+      "key": "ok",
+      "calls": 1,
+      "starts": 0,
+      "events": [],
+      "cli": [
+        {
+          "phase": 0,
+          "visible": true
+        }
+      ],
+      "disk": [],
+      "text": [
+        "API Error: 403 Your IP address is not allowed."
+      ],
+      "visible": true
+    }
+  },
+  "rea": [
+    {
+      "source": "Up",
+      "evidence_id": "ev_fd4d67fc282f3b535a326397eac00fa285f523a0e018ff08d5345776a04d0f1c",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "auth403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "code": 1
+        },
+        {
+          "key": "perm403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "denied403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 model configured-model not found",
+          "code": 1
+        },
+        {
+          "key": "blocked",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Your request was blocked due to network restrictions",
+          "code": 1
+        },
+        {
+          "key": "country",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 This service is not available in your region.",
+          "code": 1
+        },
+        {
+          "key": "ip",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Your IP address is not allowed.",
+          "code": 1
+        },
+        {
+          "key": "forbidden",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Request not allowed",
+          "code": 1
+        },
+        {
+          "key": "unauthorized",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "expired",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 401 OAuth token has expired. Please obtain a new token or refresh your existing token.",
+          "code": 1
+        }
+      ]
+    },
+    {
+      "source": "Old",
+      "evidence_id": "ev_193fdbb077152cacc757f5faac1d19a89b2a409ce0e8553c46999b3c8a9bcb6c",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "auth403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "code": 1
+        },
+        {
+          "key": "perm403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "denied403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 model configured-model not found",
+          "code": 1
+        },
+        {
+          "key": "blocked",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Your request was blocked due to network restrictions",
+          "code": 1
+        },
+        {
+          "key": "country",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 This service is not available in your region.",
+          "code": 1
+        },
+        {
+          "key": "ip",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Your IP address is not allowed.",
+          "code": 1
+        },
+        {
+          "key": "forbidden",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Request not allowed",
+          "code": 1
+        },
+        {
+          "key": "unauthorized",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "expired",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 401 OAuth token has expired. Please obtain a new token or refresh your existing token.",
+          "code": 1
+        }
+      ]
+    },
+    {
+      "source": "New",
+      "evidence_id": "ev_fea935e68cc1e01a7f4f50b24e7036537e099a9d1461585c3ac0b0221fefdd4f",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "auth403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 403 Authentication failed",
+          "code": 1
+        },
+        {
+          "key": "perm403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "denied403",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 model configured-model not found",
+          "code": 1
+        },
+        {
+          "key": "blocked",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Your request was blocked due to network restrictions",
+          "code": 1
+        },
+        {
+          "key": "country",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 This service is not available in your region.",
+          "code": 1
+        },
+        {
+          "key": "ip",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Your IP address is not allowed.",
+          "code": 1
+        },
+        {
+          "key": "forbidden",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "API Error: 403 Request not allowed",
+          "code": 1
+        },
+        {
+          "key": "unauthorized",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Invalid API key · Fix external API key",
+          "code": 1
+        },
+        {
+          "key": "expired",
+          "sdk": [
+            "authentication_failed"
+          ],
+          "answer": "Failed to authenticate. API Error: 401 OAuth token has expired. Please obtain a new token or refresh your existing token.",
+          "code": 1
+        }
+      ]
+    }
+  ]
+}

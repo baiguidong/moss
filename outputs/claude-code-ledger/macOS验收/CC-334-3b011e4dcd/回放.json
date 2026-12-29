@@ -1,0 +1,41 @@
+{
+  "id": "B8658",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term496Up",
+      "evidence_id": "ev_73d07740a555303436050f936924cc6ecc48de1ac9ff4029fe62b7686cd297b5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "history",
+          "ready": true,
+          "initial": "e sssio (1 of 50) ype to seach SESSION496-1415 minutes ago HEAD 2KBSESSION496-17 18 minutes ago HEAD 2KBSESSION496-1819 minutes ago HEAD 2KBSESSION496-1920 minutes ago HEAD 2KBSESSION496-2021 minutes ago HEAD 2KBSESSION496-2122 minutes ago HEAD 2KB SESSION496-22 23 minutes ago HEAD 2KB 43 morespace to preview enter to resume ctrl+a to show all projects ctrl+b to only show current branch ctrl+rto rname esc to closecwd",
+          "seed": 65,
+          "code": 0,
+          "signal": 0,
+          "screen": "041526377928293504152637486403935041526374859514504152637485961 hour ago HEAD 2KB425152637485961 hour ago HEAD 2KB73362637485961 hour ago HEAD 2KB7824737485961 hour ago HEAD 2KB789158485961 hour ago HEAD 2KB789600695961 hour ago HEAD 2KB7896011974061 hour ago HEAD 2KB78960128817896012379289601234650396012345514601234501minute ago HEAD 2KB4251234501minute ago HEAD 2KB22s ago HEAD 2KB336234501minute ago HEAD 2KB22s ago HEAD 2KB3324734501minute ago HEAD 2KB22s ago HEAD 2KB33441584501minute ago HEAD 2KB22s ago HEAD 2KB334455069501minute ago HEAD 2KB22s ago HEAD 2KB334455669 more75001minute ago HEAD 2KB22s ago HEAD 2KB334455667788122s ago HEAD 2KB334455667788792334455667788996",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term496Old",
+      "evidence_id": "ev_214efd2251bf55cecc1a9c1039740b2c5e9dd086db5ac19d24359956e4a3380a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "history",
+          "ready": true,
+          "initial": "e Loadingconversations ResumeSession (1of50) Search SESSION496-65 in0sec.HEAD1.4KB SESSION496-64 in0sec.HEAD1.4KB SESSION496-60 in0sec.HEAD1.4KB SESSION496-63 in0sec.HEAD1.4KB SESSION496-59 in0sec.HEAD1.4KB SESSION496-58 in0sec.HEAD1.4KB SESSION496-61 in0sec.HEAD1.4KB Ctrl+AtoshowallprojectsCtrl+VtopreviewCtrl+RtorenameTypetosearchEsctocancel Btoggl branch Crl+V to preview Ctrl+R torename Typeto search Esc to cancel ",
+          "seed": 65,
+          "code": 129,
+          "signal": 0,
+          "screen": "5326 3 25753264 4 57532641 5 53264149 6 32641497 7 26414978 8 641497850 9 4149785046 20 1497850463 1 4978504634 2 785046345 3 850463452 4 504634521 5 463452138 6 345213840 7 4521384039 8 5213840395 9 2138403954 30 1384039546 1 3840395467 2 403954672 3 39546723 4 5467231 5 4672310 6 67231029 7 72310298 8 23102987 9 31029876 40 10298765 1 02987653 2 29876534 3 8765342 4 7653421 5 6534210 6 53421019 7 34210198 8 42101987 9 21019876 50 SESSION496-65646635958SESSION496-61 1 of 50) SESSION496-65SESSION496-64 2 SESSION496-64SESSION496-60 3 SESSION496-60SESSION496-63 4 SESSION496-63SESSION496-59 5 SESSION496-59SESSION496-58 6 SESSION496-58SESSION496-61 7 403598612 8 0359861257 9 ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

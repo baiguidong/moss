@@ -1,0 +1,37 @@
+{
+  "id": "B9437",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term495Up",
+      "evidence_id": "ev_580bdaed7b23b9c5d5de76f76cda9e0dfba5c3d404b2ad40aca9d10cbc9f4de4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "model",
+          "ready": true,
+          "code": 0,
+          "signal": 0,
+          "screen": " /model Switch model (currently Sonnet 5.5) /auto-mode-setup Teach auto mode about your environment /effort Set the model's effort level /update-config Change settings: hooks, permissions, environment variables /code-review Review the current diff or a PR for bugs/model Select modelYour pick is the default for new sessions. For other models, use --model.1. Default(recommended)Use the default model (currently Opus 5.5) $4/$20 per Mtok 2. Opus Opus 5.5 For complex work and everyday tasks $4/$20 per Mtok 3. Fable Fable 5.2 For your toughest challenges $8/$40 per Mtok 4. Sonnet Sonnet 5.5 Mosticient for simpler tasks $2/$10 per Mtok 5. Haiku Haiku 5.5 Fastest fr quick anwer $0.10/$0.50 per Mtok ($0.50/$2.50 for prompts over100k) Medium effort (default) / to adjust/ to navigate s to usehis session only enter to save esc to cancel",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term495Old",
+      "evidence_id": "ev_1c0bfdda0f3def6aeaaf8bc11687701a92b08bf7e597b33b122e866b93e7e4c5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "model",
+          "ready": true,
+          "code": 129,
+          "signal": 0,
+          "screen": "/model /model Set the AI model for Moss (currently Sonnet 4.6) /effortSeteffortlevelformodelusage /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /update-configUsethisskilltoconfiguretheClaudeCodeharnessviasettings.json.Automatedbeh /vimTogglebetweenVimandNormaleditingmodes /planEnableplanmodeorviewthecurrentsessionplan /model Select model Switch betweenmodels. Applies to this session and future Moss sessions. For other/previous model names, specifywith--model. 1.Default (recommended) Use thedefaultmdel (curretly Sonnet 4.6) $3/$15 per Mtok 2. Sonnet (1M context) Sonet 4.6 for long sessions $3/$15er Mtok 3.Opus(1Mcontext)Opus4.6with1McontextMostcapableforcomplexwork 4.HaikuHaiku4.5Fastestforquickanswers$1/$5perMtok 5.sonnetCustommodel Higheffort(default)toadjust EntertoconfirmEsctoexit ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

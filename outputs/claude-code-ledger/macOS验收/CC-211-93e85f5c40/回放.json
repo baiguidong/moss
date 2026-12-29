@@ -1,0 +1,99 @@
+{
+  "id": "B2107",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "63d95d67",
+  "traces": [
+    {
+      "run": "term501Up",
+      "evidence_id": "ev_434d9a43c5729ff95386ed8af9bd6d1885d85ac606745af4ea65745add751e8b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "cost",
+          "confirm": "de.claude.com/docs/en/permission-modes BEGIN495 DONE481Cogitated for 0s done 1:58 PM STATUS501 auto mode on (shift+tab to cycle) for agents /clear Start a new session with empty context; loops carry over, and the old onestays in /resume/clear Befuddling Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents /clear for agents",
+          "usage": "{\"id\":\"e3bf0d99-e003-4841-a3a0-e4997af50cac\",\"usd\":0}\n{\"id\":\"e3bf0d99-e003-4841-a3a0-e4997af50cac\",\"usd\":0.03612}\n{\"id\":\"e3bf0d99-e003-4841-a3a0-e4997af50cac\",\"usd\":0.03612}\n{\"id\":\"42d08af4-a7b1-49e4-873c-342a265ccd0d\",\"usd\":0}\n",
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": " /usage (cost) Show session cost, plan usage, and activity stats /context Show what fills the context /resume Resume a previous session /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, perissions/cost Cogitated for 0s done :58 PM Settings Status Config Usage Stats Session Estimated cost: $0.0361 Total duration (API): 0s Total duration (wall): 1sTotal code changes:0linesadded,0linesremoved Usage by model:claude-sonnet-5-5:18.0kinput,12output,0cacheread,0cachewrite($0.0361) Prompt cache (main):1request0%ofinputtokensfromcachenomissesnopromptcachingreportedbytheAPI/ to switch esc to close",
+          "code": 0,
+          "signal": 0,
+          "screen": " /usage (cost) Show session cost, plan usage, and activity stats /context Show what fills the context /resume Resume a previous session /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions/cost /clear Settings Status Config Usage Stats Session Estimated cost: $0.0000 Total duration (API): 0s Total duration (wall): 1sTotal code changes:0linesadded,0linesremoved Usage: 0 input, 0 output, 0 cache read, 0 cache write/ to switch esc to close",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term501Old",
+      "evidence_id": "ev_37db3ea943e5303ad5824d2c20699463b82c4404d4f15cbd87b7a12cb818f567",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "cost",
+          "confirm": "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort ",
+          "usage": "{\"id\":\"7490af36-fcae-459a-9d6b-3abc0d15c111\",\"usd\":0}\n{\"id\":\"7490af36-fcae-459a-9d6b-3abc0d15c111\",\"usd\":0.07224}\n{\"id\":\"7490af36-fcae-459a-9d6b-3abc0d15c111\",\"usd\":0.07224}\n{\"id\":\"7490af36-fcae-459a-9d6b-3abc0d15c111\",\"usd\":0.07224}\n{\"id\":\"8a7bbb94-958b-4b83-8c1c-efcfde53e44b\",\"usd\":0.07224}\n{\"id\":\"8a7bbb94-958b-4b83-8c1c-efcfde53e44b\",\"usd\":0.07224}\n",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/cost /cost Show the total cost and duration of the current session /contextVisualizecurrentcontextusageasacoloredgrid /resumeResumeapreviousconversation /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /cost Total cost: $0.0722 Total duration (API): 0s Total duration (wall): 1s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0181) claude-sonnet-4-6: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0542) STATUS501高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "/cost /cost Show the total cost and duration of the current session /contextVisualizecurrentcontextusageasacoloredgrid /resumeResumeapreviousconversation /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /cost Total cost: $0.0722 Total duration (API): 0s Total duration (wall): 4s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0181) claude-sonnet-4-6: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0542) STATUS501高强度/effort ",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term501NewCost",
+      "evidence_id": "ev_04692367b7333f56ed51209bb7c7da20b154e8648568d7bd5c4b8c672cf41f32",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "cost",
+          "confirm": "/clear /clear Clear conversation history and free up context /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /clear (no content) STATUS501 高强度 /effort ",
+          "usage": "{\"id\":\"03bc8621-86b9-4bc3-99b5-b48662e278c9\",\"usd\":0}\n{\"id\":\"03bc8621-86b9-4bc3-99b5-b48662e278c9\",\"usd\":0.07224}\n{\"id\":\"03bc8621-86b9-4bc3-99b5-b48662e278c9\",\"usd\":0.07224}\n{\"id\":\"03bc8621-86b9-4bc3-99b5-b48662e278c9\",\"usd\":0.07224}\n{\"id\":\"c3a6ed02-10df-46dd-99fa-fd1e40744564\",\"usd\":0}\n{\"id\":\"c3a6ed02-10df-46dd-99fa-fd1e40744564\",\"usd\":0}\n",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/cost /cost Show the total cost and duration of the current session /contextVisualizecurrentcontextusageasacoloredgrid /resumeResumeapreviousconversation /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /cost Total cost: $0.0722 Total duration (API): 0s Total duration (wall): 1s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0181) claude-sonnet-4-6: 18.0k input, 12 output, 0 cache read, 0 cache write ($0.0542) STATUS501高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "/cost /cost Show the total cost and duration of the current session /contextVisualizecurrentcontextusageasacoloredgrid /resumeResumeapreviousconversation /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /cost Total cost: $0.0000 Total duration (API): 0s Total duration (wall): 1s Total code changes: 0 lines added, 0 lines removed Usage: 0 input, 0 output, 0 cache read, 0 cache write STATUS501高强度/effort ",
+          "req": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "cdp": {
+    "Old": [
+      {
+        "key": "oneOf",
+        "calls": 0,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                true,
+                "\"MCP tool 'count' changed or was removed. Refresh the tool list before calling it again.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "anyOf",
+        "calls": 0,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                true,
+                "\"MCP tool 'count' changed or was removed. Refresh the tool list before calling it again.\""
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      }
+    ],
+    "New": [
+      {
+        "key": "oneOf",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      },
+      {
+        "key": "anyOf",
+        "calls": 1,
+        "starts": 2,
+        "events": [
+          {
+            "has": true,
+            "result": []
+          },
+          {
+            "has": true,
+            "result": [
+              [
+                false,
+                "[{\"type\":\"text\",\"text\":\"CALLED261\"}]"
+              ]
+            ]
+          }
+        ],
+        "cli": [
+          {
+            "phase": 0,
+            "visible": true
+          }
+        ],
+        "disk": [],
+        "get": 2,
+        "visible": true
+      }
+    ]
+  },
+  "rea": [
+    {
+      "source": "Up",
+      "evidence_id": "ev_7fd16dd960afa87e2e0ed62f71ab9a6cd99eef26ca000a01992036a127303471",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "oneOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 1,
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        },
+        {
+          "key": "anyOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 1,
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 17,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Old",
+      "evidence_id": "ev_299d7ef9fb721c3b232f955ab9052aaadadfa0496aaa1d82b6fe7591b4e5470c",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "oneOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 0,
+          "result": [
+            "\"MCP tool 'count' changed or was removed. Refresh the tool list before calling it again.\""
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        },
+        {
+          "key": "anyOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 0,
+          "result": [
+            "\"MCP tool 'count' changed or was removed. Refresh the tool list before calling it again.\""
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "New",
+      "evidence_id": "ev_f1014ecbad628d5cb50b41a9a9f96b5ea1a39051c2b5e9121e27bf508f586a63",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "oneOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 1,
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        },
+        {
+          "key": "anyOf-0-100",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "param"
+            ],
+            "additionalProperties": true
+          },
+          "calls": 1,
+          "result": [
+            "[{\"type\":\"text\",\"text\":\"CALLED408\"},{\"type\":\"text\",\"text\":\"SECOND484\"}]"
+          ],
+          "cli": [
+            {
+              "phase": 0,
+              "switch": "success",
+              "skills": 12,
+              "code": 0,
+              "signal": null,
+              "done": "DONE221",
+              "error": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

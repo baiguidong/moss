@@ -1,0 +1,85 @@
+{
+  "id": "B617",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "term500Up",
+      "evidence_id": "ev_147710ea4883e32b4317421302a1dfdc15819132a734b3a715b94862b9d3955d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "exp",
+          "confirm": "",
+          "file": " ▐▛███▛█   Claude Code v2.1.346\n▝▜██████▀  Sonnet 5.5 · API Usage Billing\n ▝▝   ▝▝   <tmp>\n\n\n❯ BEGIN495                                                                      \n\n⏺ DONE481\n\n✻ Cooked for 0s · done 1:57 PM",
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": false,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": false,
+              "size": 11740,
+              "effort": "medium",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/exportcheck500.txt /export check500.txt Finagling Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents Conversationexportedto<tmp>/cwd/check500.txt for agents",
+          "code": 0,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Proofing Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Crunched for 0s done 1:57 PM for agents",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term500Old",
+      "evidence_id": "ev_3896fba325c08f81c7f86b3beffd4d72d7ccb47bd8e3ca4a46fc11b39c0ea046",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "exp",
+          "confirm": "",
+          "file": "M  M  OOO  SSS  SSS\n                    Moss v0.1.75\nMMMM O   O S    S   Sonnet 4.6\nM  M  OOO  SSS  SSS <tmp>\n                    wd\n\n❯ BEGIN495                                                                      \n\n⏺ DONE481",
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": false,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": false,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": false,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": false,
+              "size": 2357,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/exportcheck500.txt /export check500.txt Marinating Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Conversationexportedto: <tmp>/cwd/check500.txt ? for shortcuts 高强度 /effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Billowing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 4
+        }
+      ]
+    }
+  ]
+}

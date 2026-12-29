@@ -1,0 +1,65 @@
+{
+  "id": "B6108",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "vendor487Up",
+      "evidence_id": "ev_06892d9f9e9509adc605dadf59ae7b1e2aae8e1c6f09b5bbac7956f81e813818",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bedrock_key",
+          "requests": [
+            {
+              "path": "/model/us.anthropic.claude-sonnet-4-6/invoke-with-response-stream",
+              "other": false,
+              "duplicate": false,
+              "dedicated": true,
+              "output": true,
+              "diagnostics": false,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "effort": "high",
+              "limit": 32000,
+              "count": 24
+            }
+          ],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "vnd.amazon.eventstream\". A gateway or proxy between Claude Code and Bedrock is likely transforming the response body — Bedrock's binary event-stream format must be passed through unmodified. Set CLAUDE_CODE_DISABLE_BEDROCK_CONTENT_TYPE_GUARD=1 to suppress this check while the gateway is being fixed.",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "vendor487Old",
+      "evidence_id": "ev_a6b0da26ad206aa29dac5f069efb48af65871559d61fe28a4880d736f8d3ae6a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "bedrock_key",
+          "requests": [],
+          "code": 1,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "API Error: AnthropicBedrock2 is not a constructor",
+          "error": true,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    }
+  ]
+}

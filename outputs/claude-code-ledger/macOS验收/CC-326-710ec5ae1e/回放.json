@@ -1,0 +1,93 @@
+{
+  "id": "B7148",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "slash489Up",
+      "evidence_id": "ev_2eaefb3c5fc738b47dc9ee4411a22cc2f2dde0b84719eb625a7f8c95014ed532",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "/mcp",
+          "requests": [],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "No MCP servers are configured. Add one with `claude mcp add`.\nUsage: /mcp [reconnect|enable|disable [<server>|all]]. With no server name, applies to all.",
+          "error": false,
+          "subtype": "success",
+          "usage": []
+        }
+      ]
+    },
+    {
+      "run": "slash489Old",
+      "evidence_id": "ev_46469d02c1d2215bee24eadf5faac0bb7a2a75a497de7a45ab82316fa5968196",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "/mcp",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "term495Up",
+      "evidence_id": "ev_580bdaed7b23b9c5d5de76f76cda9e0dfba5c3d404b2ad40aca9d10cbc9f4de4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mcp",
+          "ready": true,
+          "code": 0,
+          "signal": 0,
+          "screen": " /mcp Manage MCP servers /fewer-permission-prompts Pre-approve safe read-only commands based on your usage /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions /claude-api Build and debug apps that use the Claude API/mcp /mcp NoMCPserversloaded.Ifyoujustaddedone,restartClaudeCode.Ifyoudeclinedaproject'sserver,runclaude mcp reset-project-choicesfirst.claude doctorfindsconfigproblems.Toaddone,runclaude mcp --helporseehttps://code.claude.com/docs/en/mcp auto mode on (shift+tab to cycle) for agents",
+          "req": 1
+        }
+      ]
+    },
+    {
+      "run": "term495Old",
+      "evidence_id": "ev_1c0bfdda0f3def6aeaaf8bc11687701a92b08bf7e597b33b122e866b93e7e4c5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mcp",
+          "ready": true,
+          "code": 129,
+          "signal": 0,
+          "screen": "/mcp /mcp Whirlpooling Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Unknown skill: mcp ? for shortcuts 高强度 /effort ",
+          "req": 3
+        }
+      ]
+    }
+  ]
+}

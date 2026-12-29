@@ -1,0 +1,847 @@
+{
+  "id": "B797",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "8e9cd585",
+  "traces": [
+    {
+      "run": "term502Up",
+      "evidence_id": "ev_6edb63f17391f646985e6d4a253ae3b4d71c515a3deecd3e84372a4f292446a5",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "off",
+          "confirm": "",
+          "glyphs": {
+            "⛀": 3,
+            "⛁": 7,
+            "⛶": 193,
+            "⛝": 2
+          },
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 12137,
+              "effort": "medium",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": " /context Show what fills the context /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions /autocompact Set how full the context gets before auto-summarizing /subtask Send a subagent off with your full context; its result comes back here/context ~~ /context Tinkering Tip: Start small,askClaude for aplan, and check its edits medium /effort esc to interrupt for agentsSonnet 5.5 API Usage Billing <tmp>/cwd Auto mode is now Claude Code's default permission mode.Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Crunched for 0s done 2:00 PM /context Context usage Sonnet 5.5 claude-sonnet-5-5 27.3k/1m tokens (3%) Estimated tokens by category Systemprompt:2.4k (0.2%) Systemtools:22.8k (2%) Skills:2.1k (0.2%) Freespace:969.7k (97%) Compact buffer: 3k (0.3%) 13 skills /context all to expand for agents",
+          "code": 0,
+          "signal": 0,
+          "screen": "//code.claude.com/docs/en/permission-modes BEGIN495 DONE481Crunched for 0s done 2:00 PM /context Context usage Sonnet5.5 claude-sonnet-5-5 27.3k/1m tokens (3%) Estimated tokens by category Sysem prompt:2.4k (0.2%) System tools: 22.8k (2%) Skills: 2.1k (0.2%)Freespace:969.7k (97%) Copactbuffer: 3k (0.3%)13 skills/context all toexpand AFTER498 Flummoxing Tip: UsePan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agents BEGIN495 DONE481Crunched for 0s done 2:00 PM /context Context usage Sonnet5.5 claude-sonnet-5-527.3k/1m tokens (3%)Estimated tokens by category System prompt: 2.4k (0.2%)tols: 282%)kills: 2.1k (0.2%)Free pace: 9697k (97%)Compact buffer: 30.3%)13 skills/context all to expand AFTER498 DONE481 Brewed for 0s done 2:01 PM for agents",
+          "req": 2
+        },
+        {
+          "key": "grid",
+          "confirm": "",
+          "glyphs": {
+            "⛀": 2,
+            "⛁": 9,
+            "⛶": 85,
+            "⛝": 9
+          },
+          "models": [
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 11035,
+              "effort": "medium",
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "grid": 0,
+              "size": 12144,
+              "effort": "medium",
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": " /context Show what fills the context /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions /autocompact Set how full the context gets before auto-summarizing /subtask Send a subagent off with your full context; its result comes back here/context /context Deliberating Tip: Start small,askClaude for aplan, and check its edits medium /effort esc to interrupt for agents Auto mode is now Claude Code's default permission mode. Auto mode lets Claudehandle prmsson prompts automatically. Claude checks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481 Crunched for 0s done 2:01 PM /context Context usage Sonnet5.5 claude-sonnet-5-5 27.3k/400k tokens (7%) Estimated tokens by category Systemprompt:2.4k (0.6%) Systemtools:22.8k (6%) Skills:2.1k (0.5%) Freespace:339.7k (85%) Autocompact buffer: 33k (8%)Auto-compact window:auto(400ktokens) 13 skills /context all to expand for agents",
+          "code": 0,
+          "signal": 0,
+          "screen": "2:01 PM /context Context usage Sonnet5.5 claude-sonnet-5-5 27.3k/400k tokens (7%) Estimated tokens by category Sysem prompt:2.4k (0.6%) System tools: 22.8k (6%) Skills: 2.1 (0.5%)Freespace:339.7k (85%) Autocompact buffer: 33k (8%)Auto-compact window:auto (400k tokens)13 skills/context all toexpand AFTER498 Fermenting Tip: UsePan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Crunched for 0s done 2:01 PM /context Context usage Sonnet5.5 claude-sonnet-5-527.3k/400k tokens (7%)Estimated tokens by category System prompt: 2.4k (0.6%)tols: 286%)kills: 2.1k (0.5%)Free pace: 3397k (85%)Autocompact buffer: 33k (8%)Auto-compact window:auto(400ktokens)13 skills/context all to expand AFTER498 DONE481 Cogitated for 0s one 2:01 PM for agents",
+          "req": 2
+        }
+      ]
+    },
+    {
+      "run": "term502Old",
+      "evidence_id": "ev_47e384a842758bce6145a001632ba4ea58a37dcc8a91fa02b065635d3a04a371",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "off",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 106
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 106,
+              "size": 3941,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Twisting Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Compactbuffer:3ktokens(1.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Whisking Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        },
+        {
+          "key": "grid",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 105,
+            "⛝": 1
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 106,
+              "size": 3921,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Zigzagging Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Autocompactbuffer:33ktokens(16.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Flibbertigibbeting Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        }
+      ]
+    },
+    {
+      "run": "term502NewChart",
+      "evidence_id": "ev_4b33a889b2cad549ba0a99b45d75492ecfb913ca925bed92ce538a75b62ce1e9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "off",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 106
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 106,
+              "size": 3668,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Wibbling Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Compactbuffer:3ktokens(1.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Puzzling Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        },
+        {
+          "key": "grid",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 105,
+            "⛝": 1
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 106,
+              "size": 3648,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Befuddling Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Autocompactbuffer:33ktokens(16.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Grooving Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        }
+      ]
+    },
+    {
+      "run": "term502NewLocal",
+      "evidence_id": "ev_6a20e7e4ad4eefed225cbf8c91546843e06435f0fa8348ba47b593ae2e9507b2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "off",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 106
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 2163,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Calculating Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Compactbuffer:3ktokens(1.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Germinating Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        },
+        {
+          "key": "grid",
+          "confirm": "",
+          "glyphs": {
+            "⛁": 105,
+            "⛝": 1
+          },
+          "models": [
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 1598,
+              "stream": true
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 868
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1661
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 3310
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 2872
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1677
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 733
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 771
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1117
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 12789
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 944
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 187
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 372
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 1287
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 35
+            },
+            {
+              "model": "claude-haiku-4-5-20251001",
+              "grid": 0,
+              "size": 63,
+              "stream": true
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "grid": 0,
+              "size": 2163,
+              "stream": true
+            }
+          ],
+          "ready": true,
+          "initial": "/context /context Visualize current context usage as a colored grid /clearClearconversationhistoryandfreeupcontext /compactClearconversationhistorybutkeepasummaryincontext.Optional:/compact[instru /statusShowMossstatusincludingversion,model,account,APIconnectivity,andtoolstatu /context Skedaddling Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits esctointerrupt高强度/effort Context Usage claude-sonnet-4-6 18k/200k tokens (9%) Estimated usage by category System prompt: 216k tokens (108.0%) Systemtools:35.7k tokens (17.9%) MCP tools: 17.5k tokens (8.8%) Skills:296 tokens (0.1%) Messages:18ktokens(9.0%) Autocompactbuffer:33ktokens(16.5%) Skills /skills Bundled remember:100tokens loop:77tokens skill-creator:29tokens skill-installer:29tokens simplify:23tokens imagegen:21tokens verify:17tokens ?forshortcuts高强度/effort ",
+          "code": 129,
+          "signal": 0,
+          "screen": "AFTER498 AFTER498 Harmonizing Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. esctointerrupt高强度/effort DONE481 ? for shortcuts 高强度 /effort ",
+          "req": 21
+        }
+      ]
+    }
+  ]
+}
