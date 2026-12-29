@@ -15,7 +15,7 @@ import { resetMicrocompactState } from '../../services/compact/microCompact.js';
 import type { Progress as AgentProgress } from '../../tools/AgentTool/AgentTool.js';
 import { runAgent } from '../../tools/AgentTool/runAgent.js';
 import { renderToolUseProgressMessage } from '../../tools/AgentTool/UI.js';
-import type { CommandResultDisplay } from '../../types/command.js';
+import type { CommandResultDisplay, LocalJSXCommandOnDone } from '../../types/command.js';
 import { getAgentContext } from '../agentContext.js';
 import { createAttachmentMessage, getAttachmentMessages } from '../attachments.js';
 import { logForDebugging } from '../debug.js';
@@ -618,13 +618,7 @@ void command.load().then(mod => mod.call(onDone, {
           }
           return new Promise<SlashCommandResult>(resolve => {
             let doneWasCalled = false;
-            const onDone = (result?: string, options?: {
-              display?: CommandResultDisplay;
-              shouldQuery?: boolean;
-              metaMessages?: string[];
-              nextInput?: string;
-              submitNextInput?: boolean;
-            }) => {
+            const onDone: LocalJSXCommandOnDone = (result, options) => {
               doneWasCalled = true;
               // If display is 'skip', don't add any messages to the conversation
               if (options?.display === 'skip') {
@@ -662,6 +656,7 @@ void command.load().then(mod => mod.call(onDone, {
                     precedingInputBlocks
                   })
                 }), result ? createUserMessage({
+                  isVirtual: options?.localOnlyOutput ? true : undefined,
                   content: `<local-command-stdout>${result}</local-command-stdout>`
                 }) : createUserMessage({
                   content: `<local-command-stdout>${NO_CONTENT_MESSAGE}</local-command-stdout>`

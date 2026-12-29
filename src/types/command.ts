@@ -113,6 +113,8 @@ export type LocalJSXCommandOnDone = (
   result?: string,
   options?: {
     display?: CommandResultDisplay
+    /** Keep rendered output visible in the terminal but out of model requests. */
+    localOnlyOutput?: boolean
     shouldQuery?: boolean
     metaMessages?: string[]
     nextInput?: string

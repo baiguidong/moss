@@ -47,6 +47,6 @@ export async function call(onDone: LocalJSXCommandOnDone, context: LocalJSXComma
 
   // Render to ANSI string to preserve colors and pass to onDone like local commands do
   const output = await renderToAnsiString(<ContextVisualization data={data} />);
-  onDone(output);
+  onDone(output, { localOnlyOutput: true });
   return null;
 }
