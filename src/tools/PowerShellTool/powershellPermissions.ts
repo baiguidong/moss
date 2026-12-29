@@ -657,6 +657,20 @@ export async function powershellToolHasPermission(
     }
   }
 
+  const cmdRemoval = command.match(
+    /^cmd(?:\.exe)?\s+\/c\s+(?:rd|rmdir|del|erase)\b([\s\S]*)$/i,
+  )
+  if (cmdRemoval) {
+    const pathToken = cmdRemoval[1]!
+      .trim()
+      .split(/\s+/)
+      .filter(token => !token.startsWith('/') && !token.startsWith('-'))
+      .at(-1)
+    if (pathToken && isDangerousRemovalRawPath(pathToken)) {
+      return dangerousRemovalDeny(pathToken)
+    }
+  }
+
   // Parse the command once and thread through all sub-functions
   const parsed = await parsePowerShellCommand(command)
 
