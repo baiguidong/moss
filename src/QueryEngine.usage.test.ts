@@ -231,6 +231,29 @@ test('the next print turn sees messages appended after API error recovery', asyn
   })
 })
 
+test('unknown SDK commands reach the model intact, while unavailable built-ins stay local', async () => {
+  const requests: string[] = []
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [] })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    requests.push(JSON.stringify(JSON.parse(String(init?.body)).messages))
+    return toolResponseStream(requests.length, true)
+  })
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+      canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'fixture', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    const input = '/missing-sdk-fixture arg  two'
+    for await (const _ of engine.submitMessage([{ type: 'text', text: input }])) { /* drain */ }
+    for await (const _ of engine.submitMessage('/clear')) { /* command unavailable */ }
+    expect(requests).toHaveLength(1)
+    expect(requests[0]).toContain(input)
+  })
+})
+
 test('local command output is on disk when the SDK reports success', async () => {
   delete process.env.CLAUDE_CODE_EAGER_FLUSH
   const sessionId = asSessionId(randomUUID())

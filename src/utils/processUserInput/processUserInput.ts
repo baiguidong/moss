@@ -8,6 +8,7 @@ import type { QuerySource } from 'src/constants/querySource.js'
 import { logEvent } from 'src/services/analytics/index.js'
 import { getContentText } from 'src/utils/messages.js'
 import {
+  builtInCommandNames,
   findCommand,
   getCommandName,
   type LocalJSXCommandContext,
@@ -455,7 +456,16 @@ async function processUserInputBase(
   }
   queryCheckpoint('query_pasted_image_processing_end')
 
-  const effectiveSkipSlash = skipSlashCommands
+  // SDK clients send arbitrary text. Unknown slash names are ordinary
+  // prompts, but disabled built-ins still need their local explanation.
+  const slash = !skipSlashCommands && context.options.isNonInteractiveSession &&
+    mode === 'prompt' && inputString?.startsWith('/')
+    ? parseSlashCommand(inputString)
+    : null
+  const effectiveSkipSlash = skipSlashCommands || (
+    slash !== null && !builtInCommandNames().has(slash.commandName) &&
+    !findCommand(slash.commandName, context.options.commands)
+  )
 
   // Image-ending SDK prompts still need automatic context, but earlier text
   // blocks are not the trailing prompt used to resolve explicit mentions.
