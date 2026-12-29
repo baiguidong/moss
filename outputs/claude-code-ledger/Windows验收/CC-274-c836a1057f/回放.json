@@ -1,0 +1,18 @@
+{
+  "id": "CC-274-c836a1057f",
+  "commit": "5932c0bc",
+  "rea": {
+    "special425": "ev_9a3f7aa09dae890014d59c0aa2e5c40bdbd87439438064d3a2a1c42831fb46b0"
+  },
+  "scenario": "BASH_ARGV0 和 BASHPID 循环赋值",
+  "settings": {
+    "moss_bash_ast_permissions": true
+  },
+  "before": "BASHPID 返回 ok",
+  "after": "ask",
+  "electron": {
+    "denied": true,
+    "exit": 0
+  },
+  "cliExit": 0
+}
