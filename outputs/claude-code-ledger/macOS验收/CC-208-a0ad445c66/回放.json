@@ -1,0 +1,163 @@
+{
+  "id": "B2033",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574Up",
+      "evidence_id": "ev_57d12bf51fd0b12ccfac325fbb257dfb67edfd322c60f256eae0cbe4d70bc71f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mcp",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "/permission-modes BEGIN495 Crafting medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481Worked for 0s done 5:04 PM for agents ~~ ",
+          "screen": "e /doctor Health-check your setup and fix issues: installation, unused extensions,duplicated or bloated memory files, slow hooks, updates, permissions /claude-api Build and debug apps that use the Claude API/mcp /mcp NoMCPserversloaded.Ifyoujustaddedone,restartClaudeCode.Ifyoudeclinedaproject'sserver,runclaude mcp reset-project-choicesfirst.claude doctorfindsconfigproblems.Toaddone,runclaude mcp --helporseehttps://code.claude.com/docs/en/mcp STATUS501 auto mode on (shift+tab to cycle) for agents",
+          "crash": false,
+          "length": 1879,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "usage",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "ion-modes BEGIN495 Flibbertigibbeting medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agents STATUS501 DONE481Brewed for 0s done 5:04 PM for agents ",
+          "screen": "age, and activity stats /team-onboarding Help teammates ramp on Claude Code with a guide from your usage/usage Brewed for 0s done 5:04 PM Settings Status Config Usage Stats Session Estimated cost: $0.0351 Total duration (API): 0s Total duration (wall): 1sTotal code changes:0linesadded,0linesremoved Usage by model:claude-sonnet-5-5:17.5kinput,12output,0cacheread,0cachewrite($0.0351) Prompt cache (main):1request0%ofinputtokensfromcachenomissesnopromptcachingreportedbytheAPI/ to switch esc to close",
+          "crash": false,
+          "length": 1424,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574Old",
+      "evidence_id": "ev_2c19225ff77416e8a4b54ad498b674d45517456d760d98bb391c6731551668ab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mcp",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"Unknown skill: mcp\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            }
+          ],
+          "ready": true,
+          "before": "O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试how do I log an error? BEGIN495 Sock-hopping STATUS501DONE481 ",
+          "screen": "/mcp /mcp Photosynthesizing Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits Unknown skill: mcp ",
+          "crash": false,
+          "length": 655,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "usage",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": ".1.75MMMM O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试fix lint errors BEGIN495 Boogieing STATUS501DONE481 ",
+          "screen": "nd activity /context Gitifying Tip:Startwithsmall features or bu fixes, ask Mossto propose a plan, and verify its suggested edits 高强度 /effort Systemprompt:210k tokens (105.0%) Systemtools:34.7k tokens (17.3%) MCPtools:17k tokens (8.5%) Skills: 345 tokens (0.2%) Messages:17.5k tokens (8.8%) Autocompact buffer: 33k tokens (16.5%) Skills /skillsBundledremember:100 tokensloop:77 tokensbob:49 tokensskill-creator:29 tokensskill-installer:29 tokenssimplify:23 tokens imagegen:21 tokens verify: 17 okens ",
+          "crash": false,
+          "length": 2490,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

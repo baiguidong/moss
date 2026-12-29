@@ -1,0 +1,1052 @@
+{
+  "id": "B1253",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "6cc285a9",
+  "traces": [
+    {
+      "run": "think572Up",
+      "evidence_id": "ev_437cfae5ffc2e7ebefbda73817d0722e5232bac93c5042f1ffc471fdec47ec79",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "switch",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "thinking-token-count-2026-05-13",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3212,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "6dc851d2-9256-4ad4-8483-61ab5832f046",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3149,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "6dc851d2-9256-4ad4-8483-61ab5832f046",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "same",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3163,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "0dce4dca-c3d5-4ff0-a0a0-24f4ceb68c0d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3242,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "0dce4dca-c3d5-4ff0-a0a0-24f4ceb68c0d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "reject",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "claude-code-20250219",
+                "thinking-token-count-2026-05-13",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3228,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "324d488e-c468-4102-a56c-b37cdf3aaefc",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3244,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "324d488e-c468-4102-a56c-b37cdf3aaefc",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "stale",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            },
+            {
+              "id": 3,
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3207,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "fa9eeec6-c4db-4939-81a2-b092b510d410",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3339,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "fa9eeec6-c4db-4939-81a2-b092b510d410",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "think572Old",
+      "evidence_id": "ev_ba2df62d0ce90a8f1b839019bd1d7848e2e4781b142cfc3e16076f92f706f909",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "switch",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "16c940c215",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3786,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "1c54a4f3-4f11-4275-b575-3eefb294f4d7",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3731,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "1c54a4f3-4f11-4275-b575-3eefb294f4d7",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "same",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3914,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "43299992-1eaa-47b3-bab8-e2401bb8e3aa",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 4080,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "43299992-1eaa-47b3-bab8-e2401bb8e3aa",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "reject",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "16c940c215",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            },
+            {
+              "id": 3,
+              "phase": "resume",
+              "schema": "16c940c215",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3964,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "142c10b1-59df-483f-8a80-22027cb5f5b0",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3831,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "142c10b1-59df-483f-8a80-22027cb5f5b0",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "stale",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            },
+            {
+              "id": 3,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3671,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "a32d0adc-850b-46ec-a32e-ae70609c9656",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3659,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "a32d0adc-850b-46ec-a32e-ae70609c9656",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "think572New",
+      "evidence_id": "ev_7ed47e5aac1b4c018e700bd9de93ca5358a28e9c1fd2cff337b32e70bc04d162",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "switch",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "16c940c215",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3692,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "47f47946-521b-4369-856f-6826a91e976d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3641,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "47f47946-521b-4369-856f-6826a91e976d",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "same",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3629,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "374201c6-51c0-4d9a-bff7-ba54df505fe2",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3627,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "374201c6-51c0-4d9a-bff7-ba54df505fe2",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "reject",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "16c940c215",
+              "model": "claude-haiku-4-5",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "interleaved-thinking-2025-05-14",
+                "claude-code-20250219"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3627,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "2c894f3b-8fb2-4240-b42e-656cf22066c7",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3632,
+            "usage": 12,
+            "cost": 0.00064,
+            "id": "2c894f3b-8fb2-4240-b42e-656cf22066c7",
+            "mode": "default",
+            "model": "claude-haiku-4-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "stale",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            },
+            {
+              "id": 2,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": true,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            },
+            {
+              "id": 3,
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 1
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 3639,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "3cade977-085a-496c-a965-7f210e060c7b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "second": {
+            "code": 0,
+            "signal": null,
+            "ms": 3625,
+            "usage": 12,
+            "cost": 0.0009600000000000001,
+            "id": "3cade977-085a-496c-a965-7f210e060c7b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

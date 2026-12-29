@@ -1,0 +1,159 @@
+{
+  "id": "B6571",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574Up",
+      "evidence_id": "ev_57d12bf51fd0b12ccfac325fbb257dfb67edfd322c60f256eae0cbe4d70bc71f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "permissions",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "ermission-modes BEGIN495 Gusting medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agents STATUS501DONE481Cogitated for 0s done 5:04 PM for agents ~~ ",
+          "screen": " /permissions Manage allow and deny tool permission rules /fewer-permission-prompts Pre-approve safe read-only commands based on your usage /update-config Change settings: hooks, permissions, environment variables/permissions PermissionsRecentlyblocked Allow AskDenyAutomodeWorkspaceClaude Code won't ask for these. Rules off in auto mode aren't listed. type to search Add a new rule to navigate / to switch / to search esc to close",
+          "crash": false,
+          "length": 1057,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "en/permission-modes BEGIN495 Boogieing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Cooked for 0s done 5:04 PM for agents ",
+          "screen": " /tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background No tasks currently running Earlier in this sessionenter to show ec to close (0)sc to close",
+          "crash": false,
+          "length": 964,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574Old",
+      "evidence_id": "ev_2c19225ff77416e8a4b54ad498b674d45517456d760d98bb391c6731551668ab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "permissions",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "75MMMM O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试fix lint errors BEGIN495 Hyperspacing STATUS501DONE481 ",
+          "screen": "/permissions /permissions Manage allow & deny tool permission rules/update-config Use this skill to configure the Claude Code harness via settings.json. Automated behPermissions: Allow AskDenyWorkspace Moss won't ask before using allowed tools. Search 1. Add a new rule / tab switch return Esc cancel",
+          "crash": false,
+          "length": 1196,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试how does <filepath> work? BEGIN495 Clauding STATUS501 DONE481 ",
+          "screen": "/tasks /tasks List and manage background tasks Background tasks No tasks currently running / to select Enter to view /Esc to close",
+          "crash": false,
+          "length": 787,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

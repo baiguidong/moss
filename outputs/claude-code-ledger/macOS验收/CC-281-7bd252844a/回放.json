@@ -1,0 +1,91 @@
+{
+  "id": "B4119",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574UpOpts",
+      "evidence_id": "ev_ae5e2431dec21fe4baaa68c8e9c501220978f26d331d1d51dd42e8e8e134df14",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "managed",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "/en/permission-modes BEGIN495 Ebbing medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Crunched for 0s done 5:04 PM for agents ",
+          "screen": " ",
+          "crash": false,
+          "length": 198,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574OldOpts",
+      "evidence_id": "ev_1e1ca628b4d7b0f60bb3c49b1338f366669eaa583577ce536df77edf5d06434a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "managed",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6",
+              "effort": "low"
+            }
+          ],
+          "ready": true,
+          "before": " 4.6low强度M M OOO SSS SSS<tmp>/cwd 低强度 /effort试试write a test for <filepath> BEGIN495 Transfiguring STATUS501TrDONE481 ",
+          "screen": "",
+          "crash": false,
+          "length": 0,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

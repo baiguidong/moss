@@ -1,0 +1,90 @@
+{
+  "id": "B737",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574UpOpts",
+      "evidence_id": "ev_ae5e2431dec21fe4baaa68c8e9c501220978f26d331d1d51dd42e8e8e134df14",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "last": ", \\\"Any changes before we start?\\\", or similar MUST use ExitPlanMode.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "/<tmp>/cwd BEGIN495 Marinating medium /effort plan mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Worked for 0s done 5:04 PM for agents ~~ ",
+          "screen": " /rewind Restore earlier code, conversation, or both/rewind RewindRestorethecodeand/orconversationtothepointbeforeBEGIN495 (current)/ to navigate ener to continue esc to cancelNo code changes",
+          "crash": false,
+          "length": 701,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574OldOpts",
+      "evidence_id": "ev_1e1ca628b4d7b0f60bb3c49b1338f366669eaa583577ce536df77edf5d06434a",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "plan",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": " SSS<tmp>/cwd 高强度 /effort试试how does <filepath> work? 计划模式 已开启 (shift+tab 可切换模式) BEGIN495 Enchanting STATUS501DONE481 ",
+          "screen": "/rewind /rewind Restore the code and/or conversation to a previous pointRewindRestorethecodeand/orconversationtothepointbeforeBEGIN495 No code changes (current) Enter to continue Esc to exit ",
+          "crash": false,
+          "length": 976,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

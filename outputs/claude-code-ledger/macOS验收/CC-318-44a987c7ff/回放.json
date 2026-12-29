@@ -1,0 +1,348 @@
+{
+  "id": "B6363",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "child576Up",
+      "evidence_id": "ev_7cdbc5cbf71b6ebdf707d8d2d0d14fe36b987870cf4d76ed87ad56c5333f3703",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "fail",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "childReq": false,
+              "worktree": true,
+              "childText": false,
+              "time": 220,
+              "result": []
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "childReq": false,
+              "worktree": true,
+              "childText": false,
+              "time": 252,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentI"
+                ]
+              ]
+            },
+            {
+              "id": 3,
+              "phase": "start",
+              "schema": "683409f5d4",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 14,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 0,
+              "second": 0,
+              "childReq": true,
+              "worktree": true,
+              "childText": false,
+              "time": 333,
+              "result": []
+            },
+            {
+              "id": 4,
+              "phase": "start",
+              "schema": "683409f5d4",
+              "model": "claude-sonnet-4-6",
+              "stream": false,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 14,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 0,
+              "second": 0,
+              "childReq": true,
+              "worktree": true,
+              "childText": false,
+              "time": 347,
+              "result": []
+            },
+            {
+              "id": 5,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "childReq": false,
+              "worktree": true,
+              "childText": false,
+              "time": 372,
+              "result": [
+                [
+                  false,
+                  "[{\"type\":\"text\",\"text\":\"Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\\nagentI"
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 390,
+            "usage": 12,
+            "cost": 0.0014400000000000003,
+            "id": "ac340fc5-bc2a-485e-9bba-c3c79e335c16",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "hooks": [
+            "[\"SubagentStart\",true,\"general-purpose\",null]"
+          ],
+          "logs": 1
+        }
+      ]
+    },
+    {
+      "run": "child576Old",
+      "evidence_id": "ev_1e7b4606f9ab999babb9842e6f0fc384cf3a9ae1e92cc09f07fbd97a8315ff2d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "fail",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "childReq": false,
+              "worktree": true,
+              "childText": false,
+              "time": 652,
+              "result": []
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "dace742ce5",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 27,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 0,
+              "second": 0,
+              "childReq": true,
+              "worktree": true,
+              "childText": false,
+              "time": 723,
+              "result": []
+            },
+            {
+              "id": 3,
+              "phase": "start",
+              "schema": "dace742ce5",
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 27,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 0,
+              "second": 0,
+              "childReq": true,
+              "worktree": true,
+              "childText": false,
+              "time": 748,
+              "result": []
+            },
+            {
+              "id": 4,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "childReq": false,
+              "worktree": true,
+              "childText": false,
+              "time": 758,
+              "result": [
+                [
+                  true,
+                  "\"API Error: 404 model: claude-sonnet-4-6\\nSelect an available model to continue.\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 772,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "791c3191-c45c-4591-99a9-774cef890e23",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "hooks": [
+            "[\"SubagentStart\",true,\"general-purpose\",null]"
+          ],
+          "logs": 1
+        }
+      ]
+    }
+  ]
+}

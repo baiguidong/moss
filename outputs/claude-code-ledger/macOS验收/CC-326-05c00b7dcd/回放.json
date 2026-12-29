@@ -1,0 +1,90 @@
+{
+  "id": "B7172",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574Up",
+      "evidence_id": "ev_57d12bf51fd0b12ccfac325fbb257dfb67edfd322c60f256eae0cbe4d70bc71f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "n/permission-modes BEGIN495 Blanching medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Crunched for 0s done 5:04 PM for agents ",
+          "screen": "each open a PR /claude-api Build and debug apps that use the Claude API /run-skill-generator Create a skill that knows how to run this projects app/agents /agents The/agentswizardhasbeenremoved.AskClaudetocreateorupdatesubagentsforyou(e.g.\"createacode-reviewersubagentthat...\"),oreditthefilesdirectly:.claude/agents/(thisproject)<tmp>/config/agents/(allprojects) Docs: https://code.claude.com/docs/en/sub-agents medium /effort for agents",
+          "crash": false,
+          "length": 1707,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574Old",
+      "evidence_id": "ev_2c19225ff77416e8a4b54ad498b674d45517456d760d98bb391c6731551668ab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": " O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试how does <filepath> work? BEGIN495 Coalescing STATUS501DONE481 ",
+          "screen": "AGENTS.local.md, or /init Initialize a new AGENTS.md file with codebase documentationAgentsNo agents found Create new agentNo agents found. Create specialized subagents that Moss can delegate to.Each subagent has its own context window, custom system prompt, and specific tools.Try creating: Code Reviewer, Code Simplifier, Security Reviewer, Tech Lead, or UX Reviewer. Built-in (always available): Explore inherit general-purpose inherit Plan inherit Press to navigate Enter to select Esc to go back",
+          "crash": false,
+          "length": 1934,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

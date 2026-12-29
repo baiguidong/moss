@@ -1,0 +1,84 @@
+{
+  "id": "B7080",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "tty574Up",
+      "evidence_id": "ev_57d12bf51fd0b12ccfac325fbb257dfb67edfd322c60f256eae0cbe4d70bc71f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "add",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "ission-modes BEGIN495 Cerebrating medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481Crunched for 0s done 5:04 PM for agents ~~ ",
+          "screen": "w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/<tmp>/extraThissessionhasn'tworkedherebefore.Isthisadirectoryyoucreatedoroneyoutrust?ClaudeCode'llbeabletoread,edit,andexecutefileshere.Itsskills,commands,andagentsloadandcanruncommands,andsocanthegitsettingsofitsrepository.Youranswerholdsforthissession.StartingClaudeCodeinthisdirectoryandtrustingittherelasts,andcoversitswholerepositoryor everythingbelowit.Security guide No, leave it out Yes, add it enter to confirm esc tocanelNo, leave it outYes, add it",
+          "crash": false,
+          "length": 2081,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "tty574Old",
+      "evidence_id": "ev_2c19225ff77416e8a4b54ad498b674d45517456d760d98bb391c6731551668ab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "add",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": false,
+          "before": "M M OOO SSS SSSMossv0.1.75MMMM O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试refactor <filepath>",
+          "screen": "ar/folders/w_/g9w8c0r5307c9vwn43kwc7hh0000gn/T/<tmp>/extra Press up to edit queued messages STATUS501adiDONE481 /add-dir <tmp>/extra Kneading Add directory to workspace<tmp>/extra Moss will be able to read files in this directory and make edits when auto-accept edits is on. 1. Yes, for this session 2. Yes,andrememberthisdirectory 3. No Enter to confirm Esc to cancel",
+          "crash": false,
+          "length": 2166,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":0,\"total_output_tokens\":0,\"context_window_size\":200000,\"current_usage\":null,\"used_percentage\":null,\"remaining_percentage\":null}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

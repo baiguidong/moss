@@ -1,0 +1,123 @@
+{
+  "id": "B9091",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "log571Up",
+      "evidence_id": "ev_7106c5d5d0bfa1490e47dcc859604a88ad03f64f6e449234c3f69f09ba02d8fa",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "nested",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+            "ms": 3923,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "7f6adf55-e339-43a1-b1aa-107530dc5175",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "bytes": 374712,
+          "log": {
+            "first": true,
+            "second": false,
+            "third": false,
+            "title": false,
+            "plain": false,
+            "bytes": 374712
+          }
+        }
+      ]
+    },
+    {
+      "run": "log571Old",
+      "evidence_id": "ev_fc9f7cca77eb16b8068e4c7c2305485e1fc99b911eecb7658d9d4e03ec43fcd6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "nested",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+            "ms": 5747,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "1ad0f327-765f-445f-8c93-03d5c40fb213",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "bytes": 4449,
+          "log": {
+            "first": true,
+            "second": false,
+            "third": false,
+            "title": false,
+            "plain": false,
+            "bytes": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

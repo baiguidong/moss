@@ -1,0 +1,55 @@
+{
+  "id": "B5629",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "net573Up",
+      "evidence_id": "ev_bd7d6d27af118cac8b912a00860c0919b48d054289890c272b587caffce4c793",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "badca",
+          "requests": [],
+          "tlsErrors": 1,
+          "first": {
+            "code": 1,
+            "signal": null,
+            "ms": 198,
+            "usage": 0,
+            "cost": 0,
+            "id": "884570a6-7b5c-46aa-9f32-c6b6a2f476e2",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "igned by a private CA: set NODE_EXTRA_CA_CERTS to that CA bundle, or add it to the system certificate store · see https://code.claude.com/docs/en/network-config",
+            "error": true
+          }
+        }
+      ]
+    },
+    {
+      "run": "net573Old",
+      "evidence_id": "ev_533fe15aee4b56ab4288709cf629a164783b93ca3532e90248d7b397e6121878",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "badca",
+          "requests": [],
+          "tlsErrors": 2,
+          "first": {
+            "code": 1,
+            "signal": null,
+            "ms": 690,
+            "usage": 0,
+            "cost": 0,
+            "id": "81a3f1aa-8ae9-4856-b0ec-621ddf3eb453",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "API Error: Unable to connect to API: Self-signed certificate detected. Check your proxy or corporate SSL certificates",
+            "error": true
+          }
+        }
+      ]
+    }
+  ]
+}
