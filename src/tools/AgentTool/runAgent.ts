@@ -486,9 +486,11 @@ export async function* runAgent({
     ? uniqBy([...(channel?.channelAppTools ?? []), ...availableTools], 'name')
       .filter(tool => channelToolAllowlist.includes(tool.name))
     : availableTools
-  const resolvedTools = useExactTools
-    ? workerTools.filter(tool => !tool.requiresInteractiveMainSession)
-    : resolveAgentTools(agentDefinition, workerTools, isAsync).resolvedTools
+  const resolution = useExactTools
+    ? undefined
+    : resolveAgentTools(agentDefinition, workerTools, isAsync)
+  const resolvedTools = resolution?.resolvedTools ??
+    workerTools.filter(tool => !tool.requiresInteractiveMainSession)
 
   const additionalWorkingDirectories = Array.from(
     (permissionContextOverride ?? appState.toolPermissionContext)
@@ -760,6 +762,15 @@ export async function* runAgent({
   let structuredOutputSeen = false
 
   try {
+    if (
+      allTools.length === 0 &&
+      resolution?.invalidTools.length &&
+      resolution.validTools.length === 0
+    ) {
+      throw new Error(
+        `Agent '${agentDefinition.agentType}' has no usable tools. Unrecognized tools: ${resolution.invalidTools.join(', ')}. Check the agent's tools list or choose a different subagent_type.`,
+      )
+    }
     let terminalFailure: ReturnType<typeof getAgentExecutionFailure> = null
     for await (const message of query({
       messages: initialMessages,
