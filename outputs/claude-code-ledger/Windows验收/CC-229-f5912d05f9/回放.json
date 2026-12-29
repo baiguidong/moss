@@ -1,0 +1,21 @@
+{
+  "id": "CC-229-f5912d05f9",
+  "official": "2.1.346 win32",
+  "rea": {
+    "watch405": "ev_ffa4f2915865199c5f3e198aa1ae29f3ce5baba4f8e67b2d1fe4ea5aec4df346"
+  },
+  "input": "stream-json",
+  "stdinOpenMs": 15500,
+  "officialFault": false,
+  "mossFault": "fs.watch scheduled_tasks.json ENOSYS",
+  "marker": "WATCH405",
+  "requests": [
+    1,
+    1
+  ],
+  "exit": [
+    0,
+    0
+  ],
+  "handlesMeasured": false
+}

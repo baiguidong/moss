@@ -401,7 +401,7 @@
 | CC-233-c7a37c7b9b B2580 | 待核对 | Win | 2.1.233 · 7917 | `` Fixed Windows paths spelled with the NT `\??\` device prefix bypassing UNC path validation, closing an NTLM credential-leak vector `` | 权限与隐私 |  |
 | CC-331-abe9ae793a B8050 | 待核对 | Win | 2.1.331 · 1680 | `` Windows: Fixed a possible crash when the machine is almost out of memory `` | 主流程阻塞 |  |
 | CC-277-15f7a0fdad B3933 | 待核对 | Win | 2.1.277 · 6312 | `` Fixed a rare case on Windows where a turn could stop with an error such as "Out of memory" right after Claude replied, so that reply's tool calls never ran `` | 主流程阻塞 |  |
-| CC-229-f5912d05f9 B2505 | 待核对 | Win | 2.1.229 · 8003 | `` Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem `` | 主流程阻塞 |  |
+| CC-229-f5912d05f9 B2505 | 待核对 | Win | 2.1.229 · 8003 | `` Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem `` | 主流程阻塞 | Codex（Windows） CLI 监听注入 ENOSYS 后完成请求，真实网络盘和原子替换句柄未验。[验收](Windows验收/CC-229-f5912d05f9/验收记录.md) |
 
 <a id="partial"></a>
 ## 部分覆盖（47）
@@ -1306,7 +1306,7 @@
 | CC-234-b8fa16989e B2599 | 待核对 | 共享 | 2.1.234 · 7862 | `` Fixed markdown rendering becoming extremely slow for some messages containing unusual Unicode sequences `` | 交互呈现 |  |
 | CC-232-3d60a495fd B2547 | 待核对 | 共享 | 2.1.232 · 7956 | `` Fixed content-sized overlays containing truncated text rendering one column too wide, and start-truncated text collapsing to an ellipsis `` | 交互呈现 |  |
 | CC-222-686242bbef B2394 | 待核对 | 共享 | 2.1.222 · 8141 | `` Fixed screen readers re-reading the whole input line on every backspace in `--ax-screen-reader` mode — end-of-line deletions now echo just the deleted characters `` | 交互呈现 |  |
-| CC-216-a09d5f9580 B2240 | 已迁移 | Win | 2.1.216 · 8305 | `` Fixed read-only commands on Windows accessing network paths without a permission prompt `` | 交互呈现 | Codex（Windows） 3cab2f8d 让 Bash UNC 读取在 bypass 模式也走不可绕过安全检查。[验收](Windows验收/CC-216-a09d5f9580/验收记录.md) |
+| CC-216-a09d5f9580 B2240 | 已迁移 | Win | 2.1.216 · 8305 | `` Fixed read-only commands on Windows accessing network paths without a permission prompt `` | 交互呈现 | Codex（Windows） 9d88c890 让 Bash UNC 读取在 bypass 模式也走不可绕过安全检查。[验收](Windows验收/CC-216-a09d5f9580/验收记录.md) |
 | CC-212-073dad617b B2138 | 待核对 | 共享 | 2.1.212 · 8395 | `` Fixed auto-mode denial notifications rendering broken characters when a long denial reason was truncated mid-emoji `` | 交互呈现 |  |
 | CC-211-3062a99f5a B2099 | 待核对 | 共享 | 2.1.211 · 8444 | `` Fixed edits that leave the input as "?" being silently swallowed and toggling the shortcuts panel `` | 交互呈现 |  |
 | CC-211-b9ea6cff87 B2090 | 待核对 | 共享 | 2.1.211 · 8435 | `` Fixed permission previews relayed to chat channels not neutralizing bidirectional-override, zero-width, and look-alike quote characters, so tool inputs cannot visually alter the approval message `` | 交互呈现 |  |
