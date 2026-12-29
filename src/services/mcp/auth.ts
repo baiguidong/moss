@@ -2714,9 +2714,6 @@ function getScopeFromMetadata(
   ) {
     return metadata.default_scope
   }
-  // Fall back to scopes_supported (standard OAuth 2.0 field)
-  if (metadata.scopes_supported && Array.isArray(metadata.scopes_supported)) {
-    return metadata.scopes_supported.join(' ')
-  }
+  // scopes_supported describes capabilities, not a default authorization grant.
   return undefined
 }

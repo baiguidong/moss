@@ -78,3 +78,16 @@ test('an insufficient_scope challenge requires consent even for a granted scope'
   provider.markStepUpPending('read')
   expect((await provider.tokens())?.refresh_token).toBeUndefined()
 })
+
+test('the catalog of supported OAuth scopes is not a default grant', () => {
+  const provider = new McpAuthProvider('scopes', { type: 'http', url: 'http://localhost' })
+  const metadata = {
+    issuer: 'https://example.invalid', authorization_endpoint: 'https://example.invalid/auth',
+    token_endpoint: 'https://example.invalid/token', response_types_supported: ['code'],
+    scopes_supported: ['read', 'write'],
+  }
+  provider.setMetadata(metadata)
+  expect(provider.clientMetadata.scope).toBeUndefined()
+  provider.setMetadata({ ...metadata, default_scope: 'read' })
+  expect(provider.clientMetadata.scope).toBe('read')
+})
