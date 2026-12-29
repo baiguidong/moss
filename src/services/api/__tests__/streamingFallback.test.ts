@@ -523,6 +523,25 @@ describe('independent stream recovery policy', () => {
   ]
 
   const damagedText = { ...toolInput, delta: { type: 'text_delta' } }
+  test.each([
+    new Response('event: content_block_delta\ndata: {"bad":"frame"\n\n', {
+      headers: { 'content-type': 'text/event-stream' },
+    }),
+    sse([{ type: 'message_start' }]),
+    sse([messageStart, { type: 'content_block_start', index: 0 }]),
+    sse([messageStart, text[1]!, { ...toolInput, delta: { text: 'bad' } }, stop]),
+    sse([messageStart, text[1]!, { ...toolInput, delta: { type: 'thinking_delta', thinking: 'bad' } }]),
+  ])('reports unreadable stream events without exposing parser errors when recovery is disabled #%#',
+    async damaged => {
+      const result = await runQuery({ moss_disable_nonstreaming_fallback: true }, damaged)
+      expect(result.requests).toHaveLength(1)
+      expect(result.assistants).toHaveLength(1)
+      expect(result.assistants[0]?.message.content[0]).toMatchObject({
+        type: 'text', text: 'API Error: Stream event unreadable',
+      })
+    },
+  )
+
   const thinkingStart = {
     ...toolStart, content_block: { type: 'thinking', thinking: '', signature: '' },
   }
@@ -540,6 +559,12 @@ describe('independent stream recovery policy', () => {
     expect(result.fallbacks).toBe(1)
     expect(result.assistants).toHaveLength(1)
     expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+  })
+  test('continues completed text when the final message delta is missing', async () => {
+    const result = await runQuery({}, sse([...text, { type: 'message_delta' }]))
+    expect(result.incomplete).toEqual(['malformed'])
+    expect(result.assistants).toHaveLength(1)
+    expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
   })
   test('keeps completed text when the next delta is damaged', async () => {
     const result = await runQuery({}, sse([...text, text[1]!, damagedText, stop]))

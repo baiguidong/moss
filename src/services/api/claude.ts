@@ -2169,6 +2169,7 @@ async function* queryModelAttempt(
       yield { type: 'stream_event', event: { type: 'message_stop' } }
     }
 
+    const unreadableEvent = 'Stream event unreadable'
     startSessionActivity('api_call')
     try {
       // stream in and accumulate state
@@ -2184,9 +2185,20 @@ async function* queryModelAttempt(
 
       for await (const part of stream) {
         resetStreamIdleTimer()
+        if (!part || (part.type === 'message_start' && !part.message)) {
+          throw new Error(unreadableEvent)
+        }
+        if (part.type === 'message_delta' && !part.delta) {
+          if (!newMessages.length) throw new Error(unreadableEvent)
+          malformed = true
+          break
+        }
         if (part.type === 'content_block_start') {
           const previous = contentBlocks[part.index]
           const started = part.content_block
+          if (typeof started?.type !== 'string') {
+            throw new Error(unreadableEvent)
+          }
           // Gateways may reuse an index for a different block. Replaying
           // the same closed tool, however, could repeat a side effect.
           if (previous && closedBlocks.has(previous) &&
@@ -2201,12 +2213,12 @@ async function* queryModelAttempt(
           if (part.type === 'content_block_delta') {
             const delta = part.delta
             // Reject corrupt chunks before concatenation or SDK forwarding.
-            if (!delta ||
+            if (typeof delta?.type !== 'string' ||
                 (delta.type === 'text_delta' && typeof delta.text !== 'string') ||
                 (delta.type === 'input_json_delta' && typeof delta.partial_json !== 'string') ||
                 (delta.type === 'thinking_delta' && typeof delta.thinking !== 'string') ||
                 (delta.type === 'signature_delta' && typeof delta.signature !== 'string')) {
-              if (!newMessages.length) throw new Error('Stream interrupted by an invalid content delta')
+              if (!newMessages.length) throw new Error(unreadableEvent)
               malformed = true
               break
             }
@@ -2381,7 +2393,7 @@ async function* queryModelAttempt(
                     actual_type:
                       contentBlock.type as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
                   })
-                  throw new Error('Content block is not a input_json block')
+                  throw new Error(unreadableEvent)
                 }
                 if (typeof contentBlock.input !== 'string') {
                   logEvent('tengu_streaming_error', {
@@ -2404,7 +2416,7 @@ async function* queryModelAttempt(
                     actual_type:
                       contentBlock.type as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
                   })
-                  throw new Error('Content block is not a text block')
+                  throw new Error(unreadableEvent)
                 }
                 contentBlock.text += delta.text
                 break
@@ -2418,7 +2430,7 @@ async function* queryModelAttempt(
                     actual_type:
                       contentBlock.type as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
                   })
-                  throw new Error('Content block is not a thinking block')
+                  throw new Error(unreadableEvent)
                 }
                 contentBlock.signature = delta.signature
                 break
@@ -2432,7 +2444,7 @@ async function* queryModelAttempt(
                     actual_type:
                       contentBlock.type as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
                   })
-                  throw new Error('Content block is not a thinking block')
+                  throw new Error(unreadableEvent)
                 }
                 contentBlock.thinking += delta.thinking
                 break
@@ -2810,6 +2822,9 @@ async function* queryModelAttempt(
             ? 'watchdog'
             : 'other') as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
         })
+        if (streamingError instanceof SyntaxError) {
+          throw new Error(unreadableEvent)
+        }
         throw streamingError
       }
 
