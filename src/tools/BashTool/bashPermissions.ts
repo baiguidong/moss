@@ -1329,10 +1329,17 @@ function checkSemanticsDeny(
   return null
 }
 
-function substitutionRemovalCommands(root: BashNode): string[] {
+function isSubstitutionArgument(arg: BashNode): boolean {
+  return arg.type === 'command_substitution' ||
+    (arg.type === 'string' && arg.children.length === 3 &&
+      arg.children[1]?.type === 'command_substitution')
+}
+
+function substitutionRemovalCommands(root: BashNode) {
   const pending = [root]
   const commands: string[] = []
   let found = false
+  let workspaceTarget = false
   while (pending.length) {
     const node = pending.pop()!
     for (const child of node.children) pending.push(child)
@@ -1343,22 +1350,26 @@ function substitutionRemovalCommands(root: BashNode): string[] {
     let recursive = false
     let options = true
     let computed = false
+    let fromCwd = false
     for (const arg of node.children.slice(name + 1)) {
       if (options && arg.text === '--') {
         options = false
       } else if (options && (arg.text === '--recursive' || /^-[a-zA-Z]*[rR]/.test(arg.text))) {
         recursive = true
-      } else if (
-        arg.type === 'command_substitution' ||
-        (arg.type === 'string' && arg.children.length === 3 &&
-          arg.children[1]?.type === 'command_substitution')
-      ) {
+      } else if (isSubstitutionArgument(arg)) {
         computed = true
+      } else if (
+        arg.type === 'concatenation' && arg.children.length === 2 &&
+        arg.children[0]?.text === './' && isSubstitutionArgument(arg.children[1]!)
+      ) {
+        // Empty output would leave the working directory as the target.
+        fromCwd = true
       }
     }
     if (recursive && computed) found = true
+    if (recursive && fromCwd) workspaceTarget = true
   }
-  return found ? commands : []
+  return found || workspaceTarget ? { commands, workspaceTarget } : null
 }
 
 /**
@@ -1389,8 +1400,9 @@ export async function bashToolHasPermission(
     : await parseCommandRaw(input.command)
   if (input.command.includes('rm') && /\$\(|`/.test(input.command)) {
     const root = astRoot ?? await parseCommandRaw(input.command, true)
-    const commands = root && typeof root !== 'symbol' ? substitutionRemovalCommands(root) : []
-    if (commands.length > 0) {
+    const removal = root && typeof root !== 'symbol' ? substitutionRemovalCommands(root) : null
+    if (removal) {
+      const { commands, workspaceTarget } = removal
       for (const command of new Set([input.command, ...commands])) {
         const denied = matchingRulesForInput(
           { ...input, command }, appState.toolPermissionContext, 'prefix',
@@ -1403,8 +1415,10 @@ export async function bashToolHasPermission(
           }
         }
       }
-      if (!isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT)) {
-        const reason = 'The recursive rm target comes from a command substitution and cannot be checked before execution.'
+      if (workspaceTarget || !isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT)) {
+        const reason = workspaceTarget
+          ? 'An empty command substitution would leave the working directory as the recursive rm target.'
+          : 'The recursive rm target comes from a command substitution and cannot be checked before execution.'
         return {
           behavior: 'ask',
           message: reason + ' Run the substitution separately to review the paths first.',

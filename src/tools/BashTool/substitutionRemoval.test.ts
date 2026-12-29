@@ -47,6 +47,11 @@ test('the substitution prompt opt-out is scoped to this check', async () => {
   const previous = process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT
   try {
     process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT = '1'
+    for (const target of ['./$(printf fixture)', './"$(printf fixture)"']) {
+      expect((await decision('rm -rf ' + target)).behavior).toBe('ask')
+    }
+    expect((await decision('rm -rf sub/$(printf fixture)')).behavior).toBe('allow')
+    expect((await decision('rm -rf ./fixture')).behavior).toBe('allow')
     expect((await decision('rm -rf "$(printf fixture)"')).behavior).toBe('allow')
     expect((await decision('rm -rf "$(printf fixture)"', 'deny')).behavior).toBe('deny')
   } finally {
