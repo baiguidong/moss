@@ -1039,8 +1039,7 @@ export async function performMCPOAuthFlow(
     return
   }
 
-  // Check for cached step-up scope and resource metadata URL before clearing
-  // tokens. The transport-attached auth provider persists scope when it receives
+  // The transport-attached auth provider persists scope when it receives
   // a step-up 401, so we can use it here instead of making an extra probe request.
   const storage = getSecureStorage()
   const serverKey = getServerKey(serverName, serverConfig)
@@ -1048,11 +1047,6 @@ export async function performMCPOAuthFlow(
   const cachedStepUpScope = cachedEntry?.stepUpScope
   const cachedResourceMetadataUrl =
     cachedEntry?.discoveryState?.resourceMetadataUrl
-
-  // Clear any existing stored credentials to ensure fresh client registration.
-  // Note: this deletes the entire entry (including discoveryState/stepUpScope),
-  // but we already read the cached values above.
-  clearServerTokensFromLocalStorage(serverName, serverConfig)
 
   // Use cached step-up scope and resource metadata URL if available.
   // The transport-attached auth provider caches these when it receives a
@@ -1632,6 +1626,9 @@ export class McpAuthProvider implements OAuthClientProvider {
   private serverConfig: McpSSEServerConfig | McpHTTPServerConfig
   private redirectUri: string
   private handleRedirection: boolean
+  private awaitingGrant: boolean
+  private pendingClient?: OAuthClientInformation
+  private ignoreStoredClient = false
   private _codeVerifier?: string
   private _authorizationUrl?: string
   private _state?: string
@@ -1656,6 +1653,7 @@ export class McpAuthProvider implements OAuthClientProvider {
     this.serverConfig = serverConfig
     this.redirectUri = redirectUri
     this.handleRedirection = handleRedirection
+    this.awaitingGrant = handleRedirection
     this.onAuthorizationUrlCallback = onAuthorizationUrl
     this.skipBrowserOpen = skipBrowserOpen ?? false
   }
@@ -1739,13 +1737,14 @@ export class McpAuthProvider implements OAuthClientProvider {
   }
 
   async clientInformation(): Promise<OAuthClientInformation | undefined> {
+    if (this.pendingClient) return this.pendingClient
     const storage = getSecureStorage()
     const data = storage.read()
     const serverKey = getServerKey(this.serverName, this.serverConfig)
 
     // Check session credentials first (from DCR or previous auth)
     const storedInfo = data?.mcpOAuth?.[serverKey]
-    if (storedInfo?.clientId) {
+    if (!this.ignoreStoredClient && storedInfo?.clientId) {
       logMCPDebug(this.serverName, `Found client info`)
       return {
         client_id: storedInfo.clientId,
@@ -1775,6 +1774,10 @@ export class McpAuthProvider implements OAuthClientProvider {
     const storage = getSecureStorage()
     const existingData = storage.read() || {}
     const serverKey = getServerKey(this.serverName, this.serverConfig)
+    if (this.awaitingGrant && existingData.mcpOAuth?.[serverKey]?.accessToken) {
+      this.pendingClient = clientInformation
+      return
+    }
 
     const updatedData: SecureStorageData = {
       ...existingData,
@@ -1797,6 +1800,8 @@ export class McpAuthProvider implements OAuthClientProvider {
   }
 
   async tokens(): Promise<OAuthTokens | undefined> {
+    // Request a fresh grant without deleting another session's working tokens.
+    if (this.awaitingGrant) return undefined
     // Cross-process token changes (another CC instance refreshed or invalidated)
     // are picked up via the keychain cache TTL (see macOsKeychainStorage.ts).
     // In-process writes already invalidate the cache via storage.update().
@@ -1974,13 +1979,21 @@ export class McpAuthProvider implements OAuthClientProvider {
           serverUrl: this.serverConfig.url,
           accessToken: tokens.access_token,
           refreshToken: tokens.refresh_token,
+          ...(this.pendingClient && {
+            clientId: this.pendingClient.client_id,
+            clientSecret: this.pendingClient.client_secret,
+          }),
           ...tokenTiming(tokens.expires_in),
           scope: tokens.scope,
         },
       },
     }
 
-    storage.update(updatedData)
+    const result = storage.update(updatedData)
+    if (!result.success) throw new Error('Failed to save MCP OAuth credentials')
+    this.awaitingGrant = false
+    this.pendingClient = undefined
+    this.ignoreStoredClient = false
   }
 
   /**
@@ -2213,6 +2226,14 @@ export class McpAuthProvider implements OAuthClientProvider {
   async invalidateCredentials(
     scope: 'all' | 'client' | 'tokens' | 'verifier' | 'discovery',
   ): Promise<void> {
+    if (this.awaitingGrant) {
+      if (scope === 'tokens') return
+      if (scope === 'all' || scope === 'client') {
+        this.pendingClient = undefined
+        this.ignoreStoredClient = true
+        return
+      }
+    }
     const storage = getSecureStorage()
     const existingData = storage.read()
     if (!existingData?.mcpOAuth) return

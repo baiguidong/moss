@@ -160,3 +160,27 @@ test('OAuth POST requests do not forward tokens through redirects', async () => 
   await provider.refreshAuthorization('fixture')
   expect(request.mock.calls[0]?.[1]?.redirect).toBe('error')
 })
+
+test('interactive MCP re-authentication leaves the working grant available until success', async () => {
+  let value = {}
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => value, readAsync: async () => value,
+    update: data => { value = data; return { success: true } },
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  const config = { type: 'http' as const, url: 'https://example.invalid' }
+  const current = new McpAuthProvider('active', config)
+  const login = new McpAuthProvider('active', config, 'http://127.0.0.1/callback', true)
+  await current.saveClientInformation({ client_id: 'existing' })
+  await current.saveTokens({ access_token: 'old', token_type: 'Bearer', expires_in: 3600 })
+  expect(await login.tokens()).toBeUndefined()
+  await login.invalidateCredentials('tokens')
+  await login.invalidateCredentials('client')
+  await login.saveClientInformation({ client_id: 'replacement' })
+  expect((await current.clientInformation())?.client_id).toBe('existing')
+  expect((await login.clientInformation())?.client_id).toBe('replacement')
+  expect((await current.tokens())?.access_token).toBe('old')
+  await login.saveTokens({ access_token: 'new', token_type: 'Bearer', expires_in: 3600 })
+  expect((await current.tokens())?.access_token).toBe('new')
+  expect((await login.tokens())?.access_token).toBe('new')
+  expect((await current.clientInformation())?.client_id).toBe('replacement')
+})
