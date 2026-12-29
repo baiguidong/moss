@@ -17,7 +17,7 @@ async function terminateShellTree(child: ChildProcess): Promise<void> {
   if (!pid) return
   if (process.platform === 'win32') {
     if (await stopGitBashTree(child).catch(() => false)) return
-    if (child.exitCode !== null || child.signalCode !== null) return
+    if (child.exitCode != null || child.signalCode != null) return
   }
   await new Promise<void>((resolve, reject) =>
     treeKill(pid, 'SIGKILL', error => error ? reject(error) : resolve()),
