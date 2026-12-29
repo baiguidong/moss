@@ -2384,7 +2384,7 @@ export class McpAuthProvider implements OAuthClientProvider {
         }
         logMCPDebug(
           this.serverName,
-          `Failed to acquire refresh lock: ${code}, proceeding without lock`,
+          `Failed to acquire refresh lock: ${code}, skipping refresh`,
         )
         break
       }
@@ -2392,8 +2392,9 @@ export class McpAuthProvider implements OAuthClientProvider {
     if (!release) {
       logMCPDebug(
         this.serverName,
-        `Could not acquire refresh lock after ${MAX_LOCK_RETRIES} retries, proceeding without lock`,
+        'Could not acquire refresh lock, skipping refresh',
       )
+      return undefined
     }
 
     try {

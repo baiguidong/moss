@@ -47,3 +47,17 @@ test('MCP refresh waits for half a short lifetime and keeps the five-minute cap'
   await provider.tokens()
   expect(refresh).toHaveBeenCalledTimes(3)
 })
+
+test('MCP refresh does not use the token when the refresh lock fails', async () => {
+  const lockfile = await import('../../utils/lockfile.js')
+  using lock = spyOn(lockfile, 'lock').mockRejectedValue(Object.assign(new Error('locked'), { code: 'EACCES' }))
+  const provider = new McpAuthProvider('lock', { type: 'http', url: 'http://localhost' })
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => ({}),
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  using refresh = spyOn(provider as unknown as { _doRefresh: () => Promise<undefined> }, '_doRefresh')
+    .mockResolvedValue(undefined)
+  await provider.refreshAuthorization('fixture')
+  expect(lock).toHaveBeenCalled()
+  expect(refresh).not.toHaveBeenCalled()
+})
