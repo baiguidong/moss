@@ -20,6 +20,14 @@ test('agent CLI rejects invalid entries together and keeps empty prompts', () =>
   expect(validateAgentsFlag({})).toBeNull()
 })
 
+test('unavailable auto mode inherits session permissions in agent definitions', () => {
+  const entry = { description: 'fixture', prompt: '', permissionMode: 'auto' }
+  expect(validateAgentsFlag({ agent: entry })).toBeNull()
+  expect(parseAgentsFromJson({ agent: entry })[0]).not.toHaveProperty('permissionMode')
+  expect(parseAgentsFromJson({ agent: { ...entry, permissionMode: 'plan' } })[0]?.permissionMode).toBe('plan')
+  expect(validateAgentsFlag({ agent: { ...entry, permissionMode: 'invalid' } })).toContain('permissionMode')
+})
+
 test('agent CLI bounds diagnostics and strips control characters', () => {
   const defs = Object.fromEntries(Array.from({ length: 24 }, (_, i) => ['a\n' + i, {}]))
   const error = validateAgentsFlag(defs)
