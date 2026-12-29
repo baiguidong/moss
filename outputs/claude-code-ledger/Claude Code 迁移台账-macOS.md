@@ -741,7 +741,7 @@
 | CC-339-c4b779c5f9 B9180 | 待核对 | 共享 | 2.1.339 · 383 | `` Fixed `/btw` after a break making your next message pay for the whole conversation again; it now follows `promptCacheTtl`, not `subagentPromptCacheTtl` `` | 功能与兼容 |  |
 | CC-337-bb1a5633d5 B9115 | 待核对 | 共享 | 2.1.337 · 564 | `` Fixed many cases of later messages being blocked because an earlier one in the conversation was flagged `` | 功能与兼容 |  |
 | CC-337-d73b0b0065 B9062 | 待核对 | 共享 | 2.1.337 · 511 | `` Fixed session names splitting Persian, Urdu or Hindi words and joined emoji at a zero-width joiner or non-joiner `` | 功能与兼容 |  |
-| CC-336-9f2523a69f B8941 | 待核对 | 共享 | 2.1.336 · 688 | `` Fixed typed `/mcp__server__prompt` commands going out as plain text in headless sessions while the server was still connecting `` | 功能与兼容 |  |
+| CC-336-9f2523a69f B8941 | 样本一致 | 共享 | 2.1.336 · 688 | `` Fixed typed `/mcp__server__prompt` commands going out as plain text in headless sessions while the server was still connecting `` | 功能与兼容 | macOS · HTTP 服务延迟握手或返回提示词列表时，首条命令均正确展开 · [验收](macOS验收/CC-336-9f2523a69f/验收记录.md) |
 | CC-336-d4d9225b1c B8938 | 待核对 | 共享 | 2.1.336 · 685 | `` Fixed a finished tool call running again when its permission answer was repeated in a session whose transcript is over 5 MB `` | 功能与兼容 |  |
 | CC-336-3c1d0ff33c B8935 | 待核对 | 共享 | 2.1.336 · 682 | `` Fixed the one-time auto-compact prompt coming back at each launch when `~/.claude.json` is read-only or reset between runs, and needing an answer in every terminal when several start together `` | 功能与兼容 |  |
 | CC-336-43b2453693 B8931 | 待核对 | 共享 | 2.1.336 · 678 | `` Fixed one-shot `claude -p` runs started inside a Desktop, cloud or Remote Control session waiting on a background status request before finishing `` | 功能与兼容 |  |
