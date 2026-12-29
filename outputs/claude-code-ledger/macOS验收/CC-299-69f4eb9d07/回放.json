@@ -1,0 +1,130 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "captures": [
+    {
+      "k": "475UpB",
+      "evidence_id": "ev_0be082cce101ffa54718da73d1cd77bc3faba2a8563bafa70d6129a1616ed184",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-680-usrdeny",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrdenyurl",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrallowed",
+          "initialize": [
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrallowedpass",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrpass",
+          "initialize": [
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "k": "475OldB",
+      "evidence_id": "ev_882259e7f02a0157d4ba9444661809144f00b0418158183ab6f6432e0464401f",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-680-usrdeny",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrdenyurl",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrallowed",
+          "initialize": [
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrallowedpass",
+          "initialize": [],
+          "tools": [
+            "",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [ "sample261" ] ], [ "mcp_status", "success", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-680-usrpass",
+          "initialize": [
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}

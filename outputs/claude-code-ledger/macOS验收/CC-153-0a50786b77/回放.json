@@ -1,0 +1,149 @@
+{
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "platform": "macOS arm64",
+  "captures": [
+    {
+      "k": "476Up",
+      "evidence_id": "ev_7f0e598f3dc74bdf2252149f003b8085ea05c22fdc4a979c86f8b7b794153560",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "normal-0-500",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "server/discover", "expanded" ], [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no404-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "server/discover", "expanded" ], [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no405-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "server/discover", "expanded" ], [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "get500-0-1800",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "server/discover", "expanded" ], [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "close-0-3600",
+          "initialize": 1,
+          "get": 4,
+          "headers": [ [ "server/discover", "expanded" ], [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/list", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        }
+      ]
+    },
+    {
+      "k": "476Old",
+      "evidence_id": "ev_35de5d19bf14b65c08abff6255e8c357e56a333a50901fd9ef6712dc171717a2",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "normal-0-500",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no404-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no405-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "get500-0-1800",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "close-0-3600",
+          "initialize": 1,
+          "get": 4,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        }
+      ]
+    },
+    {
+      "k": "476New",
+      "evidence_id": "ev_0b52e15f28734819857e25c4bd2e4b004d67cfacaee1c2930d910f49e919146f",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "normal-0-500",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no404-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "no405-0-1700",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "get500-0-1800",
+          "initialize": 1,
+          "get": 1,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        },
+        {
+          "key": "close-0-3600",
+          "initialize": 1,
+          "get": 4,
+          "headers": [ [ "initialize", "expanded" ], [ "notifications/initialized", "expanded" ], [ "GET", "expanded" ], [ "tools/list", "expanded" ], [ "prompts/list", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "GET", "expanded" ], [ "tools/call", "expanded" ] ], "toolCalls": 1,
+          "received": true,
+          "childExit": 0
+        }
+      ]
+    }
+  ]
+}
