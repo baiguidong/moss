@@ -1,0 +1,34 @@
+{
+  "id": "CC-90-a6cf18d3b3",
+  "official": "2.1.346 win32",
+  "rea": {
+    "common431": "ev_e1e2e1a1e0b0f6f60a71818e5df9ce115d47150272859699f46ec20bdc69fa4b"
+  },
+  "cases": [
+    "plain",
+    "Stop",
+    "Break",
+    ":Break",
+    "trailing ampersand"
+  ],
+  "officialAndFixed": [
+    "READ431",
+    "READ431",
+    "ask",
+    "ask",
+    "parse error"
+  ],
+  "before": [
+    "READ431",
+    "READ431",
+    "parameter binding failed",
+    "parameter binding failed",
+    "parse error"
+  ],
+  "electron": {
+    "approved": false,
+    "contentReturned": false,
+    "exit": 0
+  },
+  "commit": "672fafc0"
+}
