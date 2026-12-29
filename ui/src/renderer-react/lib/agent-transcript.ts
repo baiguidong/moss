@@ -1498,7 +1498,17 @@ function renderTranscript(
         }
       } else if (streamEvent?.type === 'content_block_stop') {
         const item = state.textBlocksByIndex.get(streamEvent.index);
-        if (item) item.streaming = false;
+        // A normal assistant record confirms the block before its stop. A
+        // fallback instead closes the stream first, then replaces the draft.
+        const next = history[index + 1];
+        const reply = history[index + 2];
+        const replacingDraft = item?.type === 'assistant_text' && item.streaming
+          && next?.type === 'stream_event' && next.event?.type === 'message_stop'
+          && reply?.type === 'assistant' && !reply.error
+          && Array.isArray(reply.message?.content)
+          && reply.message.content.some((block: any) =>
+            block?.type === 'text' && typeof block.text === 'string' && block.text.trim());
+        if (item && !replacingDraft) item.streaming = false;
       } else if (streamEvent?.type === 'content_block_delta') {
         const item = state.textBlocksByIndex.get(streamEvent.index);
         if (

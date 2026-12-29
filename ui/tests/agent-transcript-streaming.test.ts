@@ -75,6 +75,24 @@ const toolResult = (id: string, isError = false) => ({
 });
 
 describe('live transcript streaming', () => {
+  it('replaces an unconfirmed draft with the fallback answer after the SDK closes the stream', () => {
+    const events = [
+      user('retry'), startMessage(), startBlock(0, 'text'), delta(0, 'text', 'unfinished'),
+      stopBlock(0), stream({ type: 'message_stop' }),
+    ];
+    const incremental = createStreamingTranscript();
+    expect(incremental(events).at(-1)).toMatchObject({ content: 'unfinished' });
+    const final = [...events, complete('text', 'recovered'), result()];
+    for (const messages of [render(final), incremental(final)]) {
+      expect(messages.filter(item => item.type === 'assistant_text')).toEqual([
+        expect.objectContaining({ content: 'recovered', streaming: false }),
+      ]);
+    }
+    const confirmed = [...events.slice(0, 4), complete('text', 'unfinished'), ...events.slice(4)];
+    const replies = render([...confirmed, complete('text', 'additional'), result()]);
+    expect(replies.filter(item => item.type === 'assistant_text').map(item => item.content).join(' ')).toContain('unfinished');
+  });
+
   it('retains the recorded owner for each call during streaming and after history reload', () => {
     const source = { kind: 'app', appId: 'moss.visualize', appName: '可视化', contributionId: 'moss.visualize/visualize_create' };
     const block = { type: 'tool_use', id: 'visualize-1', name: 'visualize_create', input: {} };

@@ -603,6 +603,22 @@ describe('independent stream recovery policy', () => {
   test('retain interrupted text for continuation', async () => {
     expect((await runQuery({}, sse(text))).incomplete).toEqual(['truncated'])
   })
+  test.each([false, true])('an unclosed first text block respects recovery disabled=%s', async disabled => {
+    const result = await runQuery({ moss_disable_nonstreaming_fallback: disabled }, sse(text.slice(0, 3)))
+    expect(result.incomplete).toEqual([])
+    expect(result.requests).toHaveLength(disabled ? 1 : 2)
+    expect(result.assistants).toHaveLength(disabled ? 2 : 1)
+    if (disabled) {
+      expect(result.assistants[0]?.message.content[0]).toMatchObject({ text: 'partial' })
+      expect(result.assistants[1]?.error).toBe('server_error')
+      expect(result.assistants[1]?.message.content[0]).toMatchObject({
+        type: 'text', text: expect.stringContaining('StreamTruncated'),
+      })
+    } else {
+      expect(result.requests[1]?.stream).toBeFalsy()
+      expect(result.assistants[0]?.message.content).toEqual(responseMessage.content)
+    }
+  })
   for (const type of ['timeout_error', 'api_error']) {
     test(`continue completed text after a mid-stream ${type} timeout`, async () => {
       const timeout = { type: 'error', error: { type, message: 'Request timed out' } }

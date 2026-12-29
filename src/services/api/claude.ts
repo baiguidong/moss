@@ -2170,6 +2170,7 @@ async function* queryModelAttempt(
     }
 
     const unreadableEvent = 'Stream event unreadable'
+    let firstTextTruncated = false
     startSessionActivity('api_call')
     try {
       // stream in and accumulate state
@@ -2613,8 +2614,12 @@ async function* queryModelAttempt(
       // on turn 1, then on turn 2 responds with end_turn and no content blocks.
       // That's a legitimate empty response, not an incomplete stream.
       const incomplete = malformed || (messageOpen && (openBlock !== undefined || !terminalDelta))
-      if (!partialMessage || (newMessages.length === 0 && !stopReason &&
-          !(openBlock !== undefined && contentBlocks[openBlock]?.type === 'text' && options.onIncompleteStream))) {
+      if (!partialMessage || (newMessages.length === 0 && !stopReason)) {
+        // An open block has no complete message for the query loop to continue.
+        if (partialMessage && openBlock !== undefined && contentBlocks[openBlock]?.type === 'text') {
+          firstTextTruncated = true
+          throw new Error('StreamTruncated')
+        }
         logForDebugging(
           !partialMessage
             ? 'Stream completed without receiving message_start event - triggering non-streaming fallback'
@@ -2822,6 +2827,15 @@ async function* queryModelAttempt(
             ? 'watchdog'
             : 'other') as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
         })
+        if (firstTextTruncated) {
+          const text = interruptedSdkText()
+          if (text) yield text
+          yield createAssistantAPIErrorMessage({
+            content: 'API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.',
+            error: 'server_error',
+          })
+          return
+        }
         if (streamingError instanceof SyntaxError) {
           throw new Error(unreadableEvent)
         }
