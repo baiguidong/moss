@@ -1,0 +1,212 @@
+{
+  "long457": {
+    "evidence_id": "ev_53402bf5d345125abd8256b291d6b0aa4cc1fa67991d68048c0f4a6fc761326f",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "default",
+        "requests": [
+          [
+            "claude-sonnet-5-5",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-5-5",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 10m 0s\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "346",
+        "start": 1798513672825,
+        "finish": 0,
+        "elapsed": 600088
+      },
+      {
+        "key": "raised",
+        "requests": [
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 660000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH457\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "moss",
+        "start": 1798513671685,
+        "finish": 1798514277701,
+        "elapsed": 606095
+      },
+      {
+        "key": "default",
+        "requests": [
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH457\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "moss",
+        "start": 1798513671682,
+        "finish": 1798514277699,
+        "elapsed": 606098
+      },
+      {
+        "key": "raised",
+        "requests": [
+          [
+            "claude-sonnet-5-5",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-5-5",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 660000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH457\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "346",
+        "start": 1798513672825,
+        "finish": 1798514278841,
+        "elapsed": 606074
+      }
+    ]
+  },
+  "long460": {
+    "evidence_id": "ev_8d473ca007dcace7b49eb545bed66afb681de84badb1b1061703edf644cb4933",
+    "exit": 0,
+    "rows": [
+      {
+        "key": "default",
+        "requests": [
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+        "receipt": "{\"type\":\"tool_result\",\"content\":\"Exit code 143\\nCommand timed out after 10m 0s\",\"is_error\":true,\"tool_use_id\":\"toolu453\",\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "moss",
+        "start": 1798514362477,
+        "finish": 0,
+        "elapsed": 600025
+      },
+      {
+        "key": "raised",
+        "requests": [
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ],
+          [
+            "claude-sonnet-4-6",
+            true,
+            true
+          ]
+        ],
+        "cli": [
+          {
+            "text": "FIN442"
+          },
+          {
+            "result": "FIN442",
+            "status": "success",
+            "error": false
+          }
+        ],
+        "spec": "Optional timeout in milliseconds (max 660000 for a foreground command)",
+        "receipt": "{\"tool_use_id\":\"toolu453\",\"type\":\"tool_result\",\"content\":\"BASH457\",\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}",
+        "code": 0,
+        "signal": null,
+        "mode": "moss",
+        "start": 1798514362446,
+        "finish": 1798514968450,
+        "elapsed": 606055
+      }
+    ]
+  }
+}

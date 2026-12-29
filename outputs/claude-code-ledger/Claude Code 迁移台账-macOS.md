@@ -726,7 +726,7 @@
 |---|---|---|---|---|---|---|
 | CC-311-e736b6d1b5 [B6017](第二百六十二批验收/验收记录.md) | 待核对 | 共享 | 2.1.311 · 3892 | `` Fixed agent teams sessions showing an empty task list when coming back with `--resume`, `--continue`, `/resume` or `--session-id`, including after `/clear` or a crash, and `/branch` writing to the original session's list `` | 第 248 批后补测，默认分叉均隔离。显式列表号下官方共享而 Moss 隔离，保留当前范围。官方团队恢复分支未命中。 无产品变更 |  |
 | CC-346-538b0178bd B9541 | 待核对 | 共享 | 2.1.346 · 38 | `` Fixed `claude purge` reporting success when it can't read a transcript folder; it now lists the folder and exits with status 1 `` | 功能与兼容 |  |
-| CC-346-e5d36cff20 B9523 | 部分覆盖 | 共享 | 2.1.346 · 16 | `` Fixed commands with a `timeout` over 10 minutes being stopped early in `claude -p`, the Agent SDK and cloud sessions `` | 功能与兼容 | macOS · Bash 遵守显式配置的前台上限，后台保留完成标记。真实十分钟以上待验 · 96c1d91b · [验收](macOS验收/CC-346-e5d36cff20/验收记录.md) |
+| CC-346-e5d36cff20 B9523 | 已迁移 | 共享 | 2.1.346 · 16 | `` Fixed commands with a `timeout` over 10 minutes being stopped early in `claude -p`, the Agent SDK and cloud sessions `` | 功能与兼容 | macOS · 前台默认十分钟，放宽上限后实际完成 606 秒命令，后台标记正常 · 96c1d91b、fbd7385f · [验收](macOS验收/CC-346-e5d36cff20/验收记录.md) |
 | CC-346-fa965a85c1 B9517 | 待核对 | 共享 | 2.1.346 · 10 | `` Fixed Claude often ignoring your next message after you press Esc on `/compact` or a `!` command, or `/rewind` to a command `` | 功能与兼容 |  |
 | CC-345-e30bf28f4e B9456 | 待核对 | 共享 | 2.1.345 · 129 | `` Fixed high memory use at each prompt in sessions where Claude edits very large files `` | 功能与兼容 |  |
 | CC-345-197fb6a792 B9454 | 待核对 | 共享 | 2.1.345 · 127 | `` Fixed Claude still saving memories in an open conversation after you turn auto-memory off `` | 功能与兼容 |  |

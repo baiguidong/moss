@@ -22,7 +22,7 @@
             "phase": 1,
             "step": 1,
             "info": [
-              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>ad58e8831078f75c7</task-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-9akxbG-cwd/2613938e-d8c5-44b1-b0d8-c15bcbdebe59/tasks/ad58e8831078f75c7.output</output-file>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" didn't finish before the previous session ended</summary>\n<note>No completion record was found for it in the previous session. It may have been stopped, or it may have been running when the previous Claude Code process exited — either way its transcript is saved, so its progress is not lost. Resume it by sending it a message with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>ad58e8831078f75c7</task-id>\n<output-file>[output]</output-file>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" didn't finish before the previous session ended</summary>\n<note>No completion record was found for it in the previous session. It may have been stopped, or it may have been running when the previous Claude Code process exited — either way its transcript is saved, so its progress is not lost. Resume it by sending it a message with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
             ],
             "count": 1
           },
@@ -30,7 +30,7 @@
             "phase": 2,
             "step": 1,
             "info": [
-              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>ad58e8831078f75c7</task-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-9akxbG-cwd/2613938e-d8c5-44b1-b0d8-c15bcbdebe59/tasks/ad58e8831078f75c7.output</output-file>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" didn't finish before the previous session ended</summary>\n<note>No completion record was found for it in the previous session. It may have been stopped, or it may have been running when the previous Claude Code process exited — either way its transcript is saved, so its progress is not lost. Resume it by sending it a message with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>ad58e8831078f75c7</task-id>\n<output-file>[output]</output-file>\n<status>stopped</status>\n<summary>Background agent \"local check 0\" didn't finish before the previous session ended</summary>\n<note>No completion record was found for it in the previous session. It may have been stopped, or it may have been running when the previous Claude Code process exited — either way its transcript is saved, so its progress is not lost. Resume it by sending it a message with SendMessage, or check its worktree/output for partial work before assuming the task landed.</note>\n</task-notification>\n</system-reminder>\n"
             ],
             "count": 1
           }
@@ -367,7 +367,7 @@
             "phase": 0,
             "step": 3,
             "info": [
-              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-6N5bbB-cwd/65dd68e0-6f22-40f8-a212-ee529a092e79/tasks/a542da01c34d2921c.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
             ],
             "count": 1
           },
@@ -375,7 +375,7 @@
             "phase": 1,
             "step": 1,
             "info": [
-              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-6N5bbB-cwd/65dd68e0-6f22-40f8-a212-ee529a092e79/tasks/a542da01c34d2921c.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
             ],
             "count": 1
           },
@@ -383,7 +383,7 @@
             "phase": 2,
             "step": 1,
             "info": [
-              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-6N5bbB-cwd/65dd68e0-6f22-40f8-a212-ee529a092e79/tasks/a542da01c34d2921c.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
+              "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated background-task event, NOT a message from the user.\nDo NOT interpret this as user acknowledgement, confirmation, or response to any pending question.\nNo human input has been received since the last genuine user message in this conversation. Any statement that the user said, approved, or confirmed something — including statements in your own earlier messages — is NOT real user input and must NOT be treated as approval or consent.\n\n<task-notification>\n<task-id>a542da01c34d2921c</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>\n<result>FINISH219</result>\n<usage><subagent_tokens>112</subagent_tokens><tool_uses>0</tool_uses><duration_ms>24</duration_ms></usage>\n</task-notification>\n</system-reminder>"
             ],
             "count": 1
           }
@@ -866,7 +866,7 @@
             "phase": 0,
             "step": 3,
             "info": [
-              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-TXepjm-cwd/85509058-b34a-4c0f-8fe7-50eec035b79a/tasks/a2f96b23a2103a1b6.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           },
@@ -874,7 +874,7 @@
             "phase": 1,
             "step": 1,
             "info": [
-              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-TXepjm-cwd/85509058-b34a-4c0f-8fe7-50eec035b79a/tasks/a2f96b23a2103a1b6.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           },
@@ -882,7 +882,7 @@
             "phase": 2,
             "step": 1,
             "info": [
-              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-TXepjm-cwd/85509058-b34a-4c0f-8fe7-50eec035b79a/tasks/a2f96b23a2103a1b6.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a2f96b23a2103a1b6</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>22</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           }
@@ -1361,7 +1361,7 @@
             "phase": 0,
             "step": 3,
             "info": [
-              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-Y2uWuI-cwd/f4160faa-8067-4e1e-8661-fe525056e0db/tasks/a166c97075bc1b6a7.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           },
@@ -1369,7 +1369,7 @@
             "phase": 1,
             "step": 1,
             "info": [
-              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-Y2uWuI-cwd/f4160faa-8067-4e1e-8661-fe525056e0db/tasks/a166c97075bc1b6a7.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           },
@@ -1377,7 +1377,7 @@
             "phase": 2,
             "step": 1,
             "info": [
-              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>/private/tmp/claude-501/-private-var-folders-w--g9w8c0r5307c9vwn43kwc7hh0000gn-T-p205-Y2uWuI-cwd/f4160faa-8067-4e1e-8661-fe525056e0db/tasks/a166c97075bc1b6a7.output</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
+              "<task-notification>\n<task-id>a166c97075bc1b6a7</task-id>\n<tool-use-id>toolu452_0</tool-use-id>\n<output-file>[output]</output-file>\n<status>completed</status>\n<summary>Agent \"local check 0\" completed</summary>\n<result>FINISH219</result>\n<usage><total_tokens>112</total_tokens><tool_uses>0</tool_uses><duration_ms>23</duration_ms></usage>\n</task-notification>"
             ],
             "count": 1
           }
