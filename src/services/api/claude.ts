@@ -880,6 +880,7 @@ export async function* executeNonStreamingRequest(
         retryParams,
         MAX_NON_STREAMING_TOKENS,
       )
+      context.requestedMaxTokens = adjustedParams.max_tokens
 
       // The SDK clears its fetch timeout at headers, before parsing the body.
       const deadline = new AbortController()
@@ -2010,6 +2011,7 @@ async function* queryModelAttempt(
         captureToolRequest(params)
 
         maxOutputTokens = params.max_tokens
+        context.requestedMaxTokens = params.max_tokens
 
         // Fire immediately before the fetch is dispatched. .withResponse() below
         // awaits until response headers arrive, so this MUST be before the await

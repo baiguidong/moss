@@ -343,6 +343,16 @@ async function runQuery(
 }
 
 describe('independent stream recovery policy', () => {
+  test.each([4096, 0, 1, 999999])('honors a smaller reported output limit once: %i', async limit => {
+    process.env.CLAUDE_CODE_MAX_RETRIES = '0'
+    const reject = () => Response.json({ type: 'error', error: {
+      type: 'invalid_request_error',
+      message: `max_tokens: 32000 > ${limit}, which is the maximum allowed number of output tokens for this model`,
+    } }, { status: 400 })
+    const result = await runQuery({}, reject(), reject())
+    expect(result.requests.map(r => r.max_tokens)).toEqual(limit === 4096 ? [32000, 4096] : [32000])
+  })
+
   test('the fallback timeout includes reading the response body', async () => {
     process.env.API_TIMEOUT_MS = '120'
     process.env.CLAUDE_CODE_MAX_RETRIES = '0'

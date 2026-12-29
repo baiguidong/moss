@@ -112,6 +112,7 @@ function isStaleConnectionError(error: unknown): boolean {
 
 export interface RetryContext {
   maxTokensOverride?: number
+  requestedMaxTokens?: number
   model: string
   thinkingConfig: ThinkingConfig
   omitThinking?: boolean
@@ -257,6 +258,24 @@ export async function* withRetry<T>(
         retryContext.context1m.rejected = true
         maxAttempts++
         continue
+      }
+
+      if (
+        retryContext.requestedMaxTokens && retryContext.maxTokensOverride === undefined &&
+        error instanceof APIError && (error.status === 400 || error.status === 403)
+      ) {
+        const body = error.error as { error?: { message?: unknown } } | undefined
+        const message = body?.error?.message
+        const match = typeof message === 'string' &&
+          /^max_tokens: \d+ > (\d+), which is the maximum allowed number of output tokens for /i.exec(message)
+        if (match) {
+          const limit = Number(match[1])
+          if (limit > 1 && limit < retryContext.requestedMaxTokens) {
+            retryContext.maxTokensOverride = limit
+            maxAttempts++
+            continue
+          }
+        }
       }
 
       if (retryContext.omitMcpSchema && error instanceof APIError && error.status === 400) {
