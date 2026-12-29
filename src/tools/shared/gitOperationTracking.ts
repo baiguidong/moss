@@ -51,6 +51,24 @@ const GH_PR_ACTIONS: readonly { re: RegExp; action: PrAction; op: string }[] = [
   { re: /\bgh\s+pr\s+ready\b/, action: 'ready', op: 'pr_ready' },
 ]
 
+function findPrAction(command: string) {
+  const direct = GH_PR_ACTIONS.find(a => a.re.test(command))
+  if (direct) return direct
+  const joined = command.replace(/\\\r?\n/g, ' ')
+  const args = /(?:^|[;&|\n])\s*gh\s+api\s+([^;&|\n]+)/.exec(joined)?.[1]
+  if (!args) return
+  const path = /(?:^|\s)["']?\/?repos\/[\w.{}-]+\/[\w.{}-]+\/pulls(\/\d+\/merge)?["']?(?=\s|$)/.exec(args)
+  if (!path) return
+  const explicit = /(?:^|\s)(?:-X\s*|--method[= ]+)(\w+)/.exec(args)?.[1]
+  const method = explicit?.toUpperCase() ??
+    (/(?:^|\s)(?:--(?:input|field|raw-field)[= ]|-[fF]\s)/.test(args) ? 'POST' : 'GET')
+  if (path[1]) {
+    if (method === 'PUT') return GH_PR_ACTIONS.find(a => a.action === 'merged')
+  } else if (method === 'POST') {
+    return GH_PR_ACTIONS.find(a => a.action === 'created')
+  }
+}
+
 /**
  * Parse PR info from a GitHub PR URL.
  * Returns { prNumber, prUrl, prRepository } or null if not a valid PR URL.
@@ -172,7 +190,7 @@ export function detectGitOperation(
     const ref = parseRefFromCommand(command, 'rebase')
     if (ref) result.branch = { ref, action: 'rebased' }
   }
-  const prAction = GH_PR_ACTIONS.find(a => a.re.test(command))?.action
+  const prAction = findPrAction(command)?.action
   if (prAction) {
     const pr = findPrInStdout(output)
     if (pr) {
@@ -215,7 +233,7 @@ export function trackGitOperations(
         'push' as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
     })
   }
-  const prHit = GH_PR_ACTIONS.find(a => a.re.test(command))
+  const prHit = findPrAction(command)
   if (prHit) {
     logEvent('tengu_git_operation', {
       operation:
