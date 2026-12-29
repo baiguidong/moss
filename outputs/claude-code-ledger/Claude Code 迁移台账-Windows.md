@@ -268,7 +268,7 @@
 
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
-| CC-340-9fdc1d368a B9286 | 待核对 | 共享 | 2.1.340 · 301 | `` Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters `` | 数据丢失 |  |
+| CC-340-9fdc1d368a B9286 | 样本一致 | 共享 | 2.1.340 · 301 | `` Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters `` | 数据丢失 | Codex（Windows） ConPTY 两段连续和间隔 30ms 的中文粘贴均完整。[验收](Windows验收/CC-340-9fdc1d368a/验收记录.md) |
 | CC-336-a00a98d05e B8886 | 待核对 | 共享 | 2.1.336 · 633 | `` Fixed a freeze when an edit or overwrite changed thousands of lines; very long diffs now show their line counts, and ctrl+o shows the whole diff `` | 数据丢失 |  |
 | CC-335-ec639474e9 B8771 | 待核对 | 共享 | 2.1.335 · 827 | `` Fixed code display: syntax highlighting breaking a line before `${` in some CSS template literals, and inline code losing its formatting or turning into a link after a `~` right before a backtick `` | 数据丢失 |  |
 | CC-330-344fefa668 B7897 | 待核对 | 共享 | 2.1.330 · 1804 | `` Fixed the rest of what you were typing being lost when a plan arrived in fullscreen mode `` | 数据丢失 |  |
@@ -280,7 +280,7 @@
 | CC-316-c739643127 B6215 | 待核对 | 共享 | 2.1.316 · 3652 | `` Fixed some network requests hanging when a compressed response was cut off or corrupted `` | 数据丢失 |  |
 | CC-314-e6404c2909 B6153 | 待核对 | 共享 | 2.1.314 · 3750 | `` Fixed pasted text being lost when a row in the prompt footer was selected `` | 数据丢失 |  |
 | CC-314-d26235718e B6152 | 待核对 | 共享 | 2.1.314 · 3749 | `` Fixed pasted text and dragged-in files being lost in Claude's question dialog unless the "Other" row had focus `` | 数据丢失 |  |
-| CC-299-cc39ac1a66 B5488 | 待核对 | 共享 | 2.1.299 · 4535 | `` Fixed long pastes in terminals without bracketed paste losing all text after an invisible control character, such as a mis-decoded curly quote `` | 数据丢失 |  |
+| CC-299-cc39ac1a66 B5488 | 样本一致 | 共享 | 2.1.299 · 4535 | `` Fixed long pastes in terminals without bracketed paste losing all text after an invisible control character, such as a mis-decoded curly quote `` | 数据丢失 | Codex（Windows） ConPTY 无括号长粘贴过滤 U+0092，前后全文完整。[验收](Windows验收/CC-299-cc39ac1a66/验收记录.md) |
 | CC-299-1424b2a073 B5474 | 待核对 | 共享 | 2.1.299 · 4521 | `` Fixed bold, italic and other nested text styles running over table borders or being lost on wrapped rows `` | 数据丢失 |  |
 | CC-295-9cf697ab65 B5295 | 待核对 | 共享 | 2.1.295 · 4815 | `` Fixed a queued message being lost when pulled back into the prompt with `↑` or `Esc` just after `←`: prompt history now keeps it `` | 数据丢失 |  |
 | CC-295-00543fc306 B5290 | 待核对 | 共享 | 2.1.295 · 4809 | `` Fixed text with tabs or bidirectional control characters losing its end at the edge of the screen or drawing over nearby rows `` | 数据丢失 |  |
