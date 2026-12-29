@@ -30,6 +30,7 @@ import { getEnabledSettingSources } from '../../utils/settings/constants.js'
 import { hasUncOrDevicePrefix } from '../../utils/uncPath.js'
 import { getSettingsForSource } from '../../utils/settings/settings.js'
 import type { BashTool } from './BashTool.js'
+import { findGitBashLink } from './gitBashLinks.js'
 import { stripSafeWrappers } from './bashPermissions.js'
 import { sedCommandIsAllowedByAllowlist } from './sedValidation.js'
 import { containsVulnerableUncPath } from '../../utils/shell/readOnlyCommandValidation.js'
@@ -693,6 +694,21 @@ export function checkReadGlobRestrictions(
   }
 }
 
+function validateBashPath(...args: Parameters<typeof validatePath>): ReturnType<typeof validatePath> {
+  const result = validatePath(...args)
+  if (!result.allowed || args[3] === 'read') return result
+  const link = findGitBashLink(result.resolvedPath)
+  if (!link) return result
+  return {
+    allowed: false,
+    resolvedPath: link,
+    decisionReason: {
+      type: 'safetyCheck',
+      reason: `Git Bash may follow a link at ${link}. Check its destination before approving this write.`,
+    },
+  }
+}
+
 function validateCommandPaths(
   command: PathCommand,
   args: string[],
@@ -748,7 +764,7 @@ function validateCommandPaths(
   }
 
   for (const path of paths) {
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       path,
       cwd,
       toolPermissionContext,
@@ -1051,7 +1067,7 @@ function validateOutputRedirections(
     if (target === '/dev/null') {
       continue
     }
-    const { allowed, resolvedPath, decisionReason } = validatePath(
+    const { allowed, resolvedPath, decisionReason } = validateBashPath(
       target,
       cwd,
       toolPermissionContext,
