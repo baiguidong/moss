@@ -128,6 +128,46 @@ test('remote connections distinguish forbidden responses from server failures', 
   }
 })
 
+test('a zero retry delay cannot spin the optional HTTP MCP event stream', async () => {
+  const times: number[] = []
+  const server = createServer(async (req, res) => {
+    if (req.method === 'GET') {
+      times.push(performance.now())
+      if (times.length >= 12) return res.writeHead(405).end()
+      res.writeHead(200, { 'Content-Type': 'text/event-stream' }).end('retry: 0\n\n')
+      return
+    }
+    let raw = ''
+    for await (const chunk of req) raw += chunk
+    const { id, params } = JSON.parse(raw)
+    if (id == null) return res.writeHead(202).end()
+    const result = {
+      protocolVersion: params.protocolVersion, serverInfo: { name: 'events', version: '1' }, capabilities: {},
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Mcp-Session-Id': 'events' })
+    res.end(JSON.stringify({ jsonrpc: '2.0', id, result }))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  const address = server.address()
+  if (!address || typeof address === 'string') throw new Error('Missing port')
+  const config = { type: 'http', scope: 'dynamic', url: `http://127.0.0.1:${address.port}/events` } as const
+  try {
+    const client = await connectToServer('retry-events', config)
+    expect(client.type).toBe('connected')
+    await waitFor(() => times.length >= 10)
+    expect(times[9]! - times[3]!).toBeGreaterThanOrEqual(130)
+    await clearServerCache('retry-events', config)
+    const stopped = times.length
+    await Bun.sleep(60)
+    expect(times.length).toBe(stopped)
+  } finally {
+    await clearServerCache('retry-events', config)
+    server.closeAllConnections()
+    server.close()
+  }
+})
+
 test('an HTTP initialize rejection can negotiate a legacy SSE endpoint without changing the config', async () => {
   let stream: ServerResponse
   const gets: string[] = []

@@ -1,6 +1,7 @@
 import { validateFormContent } from './desktopForm.js'
 import { normalizeToolSchema, toolRejection } from './normalizeToolSchema.js'
 import { AsyncResource } from 'node:async_hooks'
+import { setTimeout as delay } from 'node:timers/promises'
 import { LiveToolCatalog, catalogRevision } from './liveToolCatalog.js'
 import { listChangeHandler } from './listChangeHandler.js'
 import { McpConnectionPool, type ConnectionControls } from './connectionPool.js'
@@ -683,7 +684,20 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
     // Only the configured endpoint can set or clear this challenge.
     let authChallenge = false
     let initializeRejected = false
+    let eventStreamOpens = 0
+    let lastEventStreamOpen = 0
     const fetchRemote: FetchLike = async (url, init) => {
+      // A server can close each event stream with retry: 0. Allow the initial
+      // burst, then space out GETs without delaying any tool POSTs.
+      if (serverRef.type === 'http' && !legacySse && init?.method === 'GET' &&
+          new URL(url).href === new URL(serverRef.url).href &&
+          new Headers(init.headers).get('accept') === 'text/event-stream') {
+        if (++eventStreamOpens > 4) {
+          const waitMs = Math.ceil(lastEventStreamOpen + 25 - performance.now())
+          if (waitMs > 0) await delay(waitMs, undefined, { signal: init.signal ?? controls.signal })
+        }
+        lastEventStreamOpen = performance.now()
+      }
       const response = await fetch(url, init)
       if (
         (serverRef.type === 'http' || serverRef.type === 'sse') &&
