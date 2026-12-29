@@ -1,6 +1,7 @@
 import { runAppAgent, type AppAgentRunParams } from './services/appExecution/runAppAgent.js'
 import { TurnInputQueue, type TurnInputState } from './utils/turnInputQueue.js'
 import { attachToolSources } from './utils/toolSources.js'
+import { stripMemoryTags } from './utils/displayTags.js'
 import { toolSourceMetadata } from '../shared/tool-source.mjs'
 import { createUserMessage, getMessagesAfterCompactBoundary, isSyntheticMessage } from './utils/messages.js'
 import type { CacheSafeParams } from './utils/forkedAgent.js'
@@ -1495,7 +1496,7 @@ export class QueryEngine {
         lastContent?.type === 'text' &&
         !SYNTHETIC_MESSAGES.has(lastContent.text)
       ) {
-        textResult = lastContent.text
+        textResult = stripMemoryTags(lastContent.text)
       }
       isApiError = Boolean(result.isApiErrorMessage)
     }

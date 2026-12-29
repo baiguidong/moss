@@ -1,3 +1,8 @@
+/** Strip memory wrappers from displayed answers without changing the stored conversation. */
+export function stripMemoryTags(text: string): string {
+  return text.replace(/<\/?ccmemory(?:\s[^<>]*)?>/gi, '')
+}
+
 /**
  * Matches any XML-like `<tag>…</tag>` block (lowercase tag names, optional
  * attributes, multi-line content). Used to strip system-injected wrapper tags

@@ -32,6 +32,7 @@ import {
   type FileStateCache,
 } from './fileStateCache.js'
 import { isNotEmptyMessage, normalizeMessages } from './messages.js'
+import { stripMemoryTags } from './displayTags.js'
 import { expandPath } from './path.js'
 import type {
   inputSchema as permissionToolInputSchema,
@@ -104,6 +105,18 @@ const MAX_TOOL_PROGRESS_TRACKING_ENTRIES = 100
 const TOOL_PROGRESS_THROTTLE_MS = 30000
 const toolProgressLastSentTime = new Map<string, number>()
 
+function displayAssistantReply(message: AssistantMessage['message']): AssistantMessage['message'] {
+  if (!message.content.some(block => block.type === 'text' && /ccmemory/i.test(block.text))) {
+    return message
+  }
+  return {
+    ...message,
+    content: message.content.map(block =>
+      block.type === 'text' ? { ...block, text: stripMemoryTags(block.text) } : block,
+    ),
+  }
+}
+
 export function* normalizeMessage(message: Message): Generator<SDKMessage> {
   switch (message.type) {
     case 'assistant':
@@ -115,7 +128,7 @@ export function* normalizeMessage(message: Message): Generator<SDKMessage> {
         yield {
           type: 'assistant',
           ...toolSourceMetadata(message),
-          message: _.message,
+          message: displayAssistantReply(_.message),
           parent_tool_use_id: null,
           session_id: getSessionId(),
           uuid: _.uuid,
@@ -138,7 +151,7 @@ export function* normalizeMessage(message: Message): Generator<SDKMessage> {
               yield {
                 type: 'assistant',
                 ...toolSourceMetadata(message.data.message),
-                message: _.message,
+                message: displayAssistantReply(_.message),
                 parent_tool_use_id: message.parentToolUseID,
                 session_id: getSessionId(),
                 uuid: _.uuid,

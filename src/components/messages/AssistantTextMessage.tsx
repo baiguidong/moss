@@ -12,6 +12,7 @@ import { isMacOsKeychainLocked } from '../../utils/secureStorage/macOsKeychainSt
 import { CtrlOToExpand } from '../CtrlOToExpand.js';
 import { InterruptedByUser } from '../InterruptedByUser.js';
 import { Markdown } from '../Markdown.js';
+import { stripMemoryTags } from '../../utils/displayTags.js';
 import { MessageResponse } from '../MessageResponse.js';
 import { MessageActionsSelectedContext } from '../messageActions.js';
 import { RateLimitMessage } from './RateLimitMessage.js';
@@ -52,9 +53,7 @@ export function AssistantTextMessage(t0) {
     verbose,
     onOpenRateLimitOptions
   } = t0;
-  const {
-    text
-  } = t1;
+  const text = stripMemoryTags(t1.text);
   const isSelected = useContext(MessageActionsSelectedContext);
   if (isEmptyMessageText(text)) {
     return null;
