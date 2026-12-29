@@ -419,6 +419,25 @@ export async function exec(
     // foreground completion path can delete it as redundant.
     if (options?.startInBackground) shellCommand.background(taskId)
 
+    // The original handle remains bound to this task even if its path is
+    // replaced. The kill request can resolve before Windows stops the writer.
+    if (outputHandle && process.platform === 'win32') {
+      const handle = outputHandle
+      childProcess.once('close', () => {
+        void (async () => {
+          try {
+            if (shellCommand.status === 'killed' && (await shellCommand.result).backgroundTaskId) {
+              const { size } = await handle.stat()
+              await handle.write('\n[killed]\n', size)
+            }
+          } finally {
+            await handle.close()
+          }
+        })().catch(error => logForDebugging('Shell output finalization: ' + errorMessage(error)))
+      })
+      outputHandle = undefined
+    }
+
     // Close our copy of the fd — the child has its own dup.
     // Must happen after wrapSpawn attaches 'error' listener, since the await
     // yields and the child's ENOENT 'error' event can fire in that window.

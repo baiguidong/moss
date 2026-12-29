@@ -63,6 +63,26 @@ test.skipIf(!bash)('a fast background command retains output during delayed desc
   }
 })
 
+test.skipIf(!bash || process.platform !== 'win32')('stopped Windows background output keeps the last line and one closing marker', async () => {
+  const { exec } = await import('../Shell.js')
+  const shell = await exec('echo CHECK390; sleep 15', new AbortController().signal, 'bash', {
+    startInBackground: true,
+  })
+  const read = () => readFile(shell.taskOutput.path, 'utf8')
+  try {
+    for (let i = 0; i < 50 && !(await read()).includes('CHECK390'); i++) await Bun.sleep(100)
+    expect(await read()).toContain('CHECK390')
+    shell.kill()
+    await shell.result
+    for (let i = 0; i < 65 && !(await read()).includes('[killed]'); i++) await Bun.sleep(100)
+    expect((await read()).trim()).toMatch(/^CHECK390\s+\[killed\]$/)
+  } finally {
+    if (shell.status === 'backgrounded') shell.kill()
+    shell.cleanup()
+    await rm(shell.taskOutput.path, { force: true })
+  }
+}, 25000)
+
 for (const method of ['mkdir', 'open'] as const) {
   test.skipIf(!bash)(`Bash reports a full disk before running the command on ${method}`, async () => {
     const { exec } = await import('../Shell.js')
