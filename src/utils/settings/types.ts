@@ -408,6 +408,9 @@ export const SettingsSchema = lazySchema(() =>
         .describe('Custom commands to run before/after tool executions'),
       worktree: z
         .object({
+          baseRef: z.literal('head').optional().describe(
+            'Start new worktrees at the current checkout HEAD instead of the default branch.',
+          ),
           symlinkDirectories: z
             .array(z.string())
             .optional()

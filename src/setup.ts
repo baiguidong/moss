@@ -209,7 +209,7 @@ export async function setup(
         getSessionId(),
         slug,
         tmuxSessionName,
-        worktreePRNumber ? { prNumber: worktreePRNumber } : undefined,
+        worktreePRNumber ? { prNumber: worktreePRNumber } : { sourceCwd: cwd },
       )
     } catch (error) {
       process.stderr.write(

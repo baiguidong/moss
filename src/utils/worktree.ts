@@ -299,7 +299,7 @@ async function checkWorktreePath(repoRoot: string, worktreePath: string): Promis
 async function getOrCreateWorktree(
   repoRoot: string,
   slug: string,
-  options?: { prNumber?: number },
+  options?: { prNumber?: number; sourceCwd?: string },
 ): Promise<WorktreeCreateResult> {
   const worktreePath = worktreePathFor(repoRoot, slug)
   const worktreeBranch = worktreeBranchName(slug)
@@ -344,6 +344,16 @@ async function getOrCreateWorktree(
       )
     }
     baseBranch = 'FETCH_HEAD'
+  } else if (getInitialSettings().worktree?.baseRef === 'head') {
+    // Worktrees share a repository but each checkout has its own HEAD.
+    const head = await execFileNoThrowWithCwd(
+      gitExe(), ['rev-parse', '--verify', 'HEAD^{commit}'],
+      { cwd: options?.sourceCwd ?? getCwd() },
+    )
+    if (head.code !== 0 || !head.stdout.trim()) {
+      throw new Error('Cannot resolve HEAD in the current checkout.')
+    }
+    baseBranch = baseSha = head.stdout.trim()
   } else {
     // If origin/<branch> already exists locally, skip fetch. In large repos
     // (210k files, 16M objects) fetch burns ~6-8s on a local commit-graph
@@ -776,7 +786,7 @@ export async function createWorktreeForSession(
   sessionId: string,
   slug: string,
   tmuxSessionName?: string,
-  options?: { prNumber?: number },
+  options?: { prNumber?: number; sourceCwd?: string },
 ): Promise<WorktreeSession> {
   // Must run before the hook branch below — hooks receive the raw slug as an
   // argument, and the git branch builds a path from it via path.join.
