@@ -15,6 +15,7 @@ import type {
   NormalizedUserMessage,
 } from '../types/message.js'
 import { PERMISSION_MODES } from '../types/permissions.js'
+import { isEnvTruthy } from './envUtils.js'
 import {
   copyFileHistoryForResume,
   type FileHistorySnapshot,
@@ -180,6 +181,45 @@ export type TurnInterruptionState =
 export type DeserializeResult = {
   messages: Message[]
   turnInterruptionState: TurnInterruptionState
+}
+
+// A manual resume must preserve the last tool calls without suggesting that
+// they should be run again. Parallel calls may already have some results.
+function completeInterruptedTools(messages: Message[]): Message[] {
+  const resolved = new Set<string>()
+  const missing = new Map<string, UUID>()
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i]!
+    if (m.type === 'user') {
+      const content = m.message.content
+      if (!Array.isArray(content) || !content.some(b => b.type === 'tool_result')) break
+      for (const block of content) {
+        if (block.type === 'tool_result') resolved.add(block.tool_use_id)
+      }
+    } else if (m.type === 'assistant') {
+      for (const block of m.message.content) {
+        if (block.type === 'tool_use' && !resolved.has(block.id)) {
+          missing.set(block.id, m.uuid)
+        }
+      }
+    }
+  }
+  if (!missing.size) return messages
+  return [
+    ...messages,
+    ...Array.from(missing).reverse().map(([id, sourceToolAssistantUUID]) =>
+      createUserMessage({
+        isMeta: true,
+        sourceToolAssistantUUID,
+        content: [{
+          type: 'tool_result',
+          tool_use_id: id,
+          is_error: true,
+          content: 'The session was interrupted. The tool outcome is unknown. Verify before retrying.',
+        }],
+      }),
+    ),
+  ]
 }
 
 /**
@@ -521,7 +561,11 @@ export async function loadConversationForResume(
     restoreSkillStateFromMessages(messages!)
 
     // Deserialize messages to handle unresolved tool uses and ensure proper format
-    const deserialized = deserializeMessagesWithInterruptDetection(messages!)
+    const deserialized = deserializeMessagesWithInterruptDetection(
+      isEnvTruthy(process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN)
+        ? messages!
+        : completeInterruptedTools(messages!),
+    )
     messages = deserialized.messages
 
     // Process session start hooks for resume
