@@ -683,6 +683,7 @@ export const InstructionsLoadedHookInputSchema = lazySchema(() =>
   BaseHookInputSchema().and(
     z.object({
       hook_event_name: z.literal('InstructionsLoaded'),
+      effort: z.object({ level: z.union([z.string(), z.number()]) }).optional(),
       file_path: z.string(),
       memory_type: z.enum(INSTRUCTIONS_MEMORY_TYPES),
       load_reason: z.enum(INSTRUCTIONS_LOAD_REASONS),

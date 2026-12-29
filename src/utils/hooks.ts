@@ -4460,6 +4460,9 @@ export async function executeInstructionsLoadedHooks(
     globs?: string[]
     triggerFilePath?: string
     parentFilePath?: string
+    agentId?: string
+    agentType?: string
+    effort?: { level: string | number }
     timeoutMs?: number
   },
 ): Promise<void> {
@@ -4471,7 +4474,8 @@ export async function executeInstructionsLoadedHooks(
   } = options ?? {}
 
   const hookInput: InstructionsLoadedHookInput = {
-    ...createBaseHookInput(undefined),
+    ...createBaseHookInput(undefined, undefined, options),
+    effort: options?.effort,
     hook_event_name: 'InstructionsLoaded',
     file_path: filePath,
     memory_type: memoryType,

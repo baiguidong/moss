@@ -183,6 +183,7 @@ import {
   isAutoCompactEnabled,
 } from '../services/compact/autoCompact.js'
 import { getFeatureValue_CACHED_MAY_BE_STALE } from '../services/analytics/featureFlags.js'
+import { getDisplayedEffortLevel, modelSupportsEffort } from './effort.js'
 import {
   hasInstructionsLoadedHook,
   executeInstructionsLoadedHooks,
@@ -1496,6 +1497,10 @@ export function memoryFilesToAttachments(
           : memoryFile.parent
             ? 'include'
             : 'nested_traversal'
+        const model = toolUseContext.options.mainLoopModel
+        const effort = modelSupportsEffort(model)
+          ? { level: getDisplayedEffortLevel(model, toolUseContext.getAppState().effortValue) }
+          : undefined
         void executeInstructionsLoadedHooks(
           memoryFile.path,
           memoryFile.type,
@@ -1504,6 +1509,9 @@ export function memoryFilesToAttachments(
             globs: memoryFile.globs,
             triggerFilePath,
             parentFilePath: memoryFile.parent,
+            agentId: toolUseContext.agentId,
+            agentType: toolUseContext.agentType,
+            effort,
           },
         )
       }
