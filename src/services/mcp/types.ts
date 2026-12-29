@@ -223,6 +223,7 @@ export type FailedMCPServer = {
   type: 'failed'
   config: ScopedMcpServerConfig
   error?: string
+  httpStatus?: number
 }
 
 export type NeedsAuthMCPServer = {

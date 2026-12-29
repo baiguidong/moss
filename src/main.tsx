@@ -69,7 +69,8 @@ import { launchInvalidSettingsDialog, launchResumeChooser } from './dialogLaunch
 import { SHOW_CURSOR } from './ink/termio/dec.js';
 import { exitWithError, getRenderContext, renderAndRun, showSetupScreens } from './interactiveHelpers.js';
 /* eslint-enable @typescript-eslint/no-require-imports */
-import { getMcpToolsCommandsAndResources, prefetchAllMcpResources } from './services/mcp/client.js';
+import { getMcpToolsCommandsAndResources, prefetchAllMcpResources, type McpConnectionResult } from './services/mcp/client.js';
+import { retryHeadlessMcpConnection } from './services/mcp/headlessRetry.js';
 import { initBundledSkills } from './skills/bundled/index.js';
 import type { AgentColorName } from './tools/AgentTool/agentColorManager.js';
 import { getActiveAgentsFromList, getAgentDefinitionsWithOverrides, isBuiltInAgent, parseAgentsFromJson } from './tools/AgentTool/loadAgentsDir.js';
@@ -1711,20 +1712,24 @@ async function run(): Promise<CommanderCommand> {
             }))]
           }
         }));
-        return getMcpToolsCommandsAndResources(({
-          client,
-          tools,
-          commands
-        }) => {
+        const publish = ({ client, tools, commands, resources }: McpConnectionResult) => {
           headlessStore.setState(prev => ({
             ...prev,
             mcp: {
               ...prev.mcp,
               clients: prev.mcp.clients.some(c => c.name === client.name) ? prev.mcp.clients.map(c => c.name === client.name ? client : c) : [...prev.mcp.clients, client],
               tools: uniqBy([...prev.mcp.tools, ...tools], 'name'),
-              commands: uniqBy([...prev.mcp.commands, ...commands], 'name')
+              commands: uniqBy([...prev.mcp.commands, ...commands], 'name'),
+              resources: resources ? { ...prev.mcp.resources, [client.name]: resources } : prev.mcp.resources
             }
           }));
+        };
+        return getMcpToolsCommandsAndResources(result => {
+          publish(result);
+          void retryHeadlessMcpConnection(result.client, {
+            current: () => headlessStore.getState().mcp.clients.find(c => c.name === result.client.name),
+            publish
+          }).catch(err => logForDebugging(`[MCP] ${label} retry error: ${err}`));
         }, configs).catch(err => logForDebugging(`[MCP] ${label} connect error: ${err}`));
       };
       // Await all MCP configs — print mode is often single-turn, so

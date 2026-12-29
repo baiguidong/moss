@@ -1507,6 +1507,7 @@ async function openMcpConnection(name: string, serverRef: ScopedMcpServerConfig,
         type: 'failed' as const,
         config: serverRef,
         error: detail,
+        ...(error instanceof StreamableHTTPError && { httpStatus: error.code }),
       }
     } finally {
       unregisterHandshakeCleanup?.()
@@ -2150,13 +2151,15 @@ async function processBatched<T>(
   await pMap(items, processor, { concurrency })
 }
 
+export type McpConnectionResult = {
+  client: MCPServerConnection
+  tools: Tool[]
+  commands: Command[]
+  resources?: ServerResource[]
+}
+
 export async function getMcpToolsCommandsAndResources(
-  onConnectionAttempt: (params: {
-    client: MCPServerConnection
-    tools: Tool[]
-    commands: Command[]
-    resources?: ServerResource[]
-  }) => void,
+  onConnectionAttempt: (params: McpConnectionResult) => void,
   mcpConfigs?: Record<string, ScopedMcpServerConfig>,
 ): Promise<void> {
   let resourceToolsAdded = false
