@@ -16,7 +16,7 @@ import {
   getCommandSubcommandPrefix,
   splitCommand_DEPRECATED,
 } from '../../utils/bash/commands.js'
-import { parseCommandRaw } from '../../utils/bash/parser.js'
+import { type Node as BashNode, parseCommandRaw } from '../../utils/bash/parser.js'
 import { tryParseShellCommand } from '../../utils/bash/shellQuote.js'
 import { getCwd } from '../../utils/cwd.js'
 import { logForDebugging } from '../../utils/debug.js'
@@ -1329,6 +1329,38 @@ function checkSemanticsDeny(
   return null
 }
 
+function substitutionRemovalCommands(root: BashNode): string[] {
+  const pending = [root]
+  const commands: string[] = []
+  let found = false
+  while (pending.length) {
+    const node = pending.pop()!
+    for (const child of node.children) pending.push(child)
+    if (node.type !== 'command') continue
+    commands.push(node.text)
+    const name = node.children.findIndex(child => child.type === 'command_name')
+    if (name < 0 || !/(?:^|\/)rm$/.test(node.children[name]!.text)) continue
+    let recursive = false
+    let options = true
+    let computed = false
+    for (const arg of node.children.slice(name + 1)) {
+      if (options && arg.text === '--') {
+        options = false
+      } else if (options && (arg.text === '--recursive' || /^-[a-zA-Z]*[rR]/.test(arg.text))) {
+        recursive = true
+      } else if (
+        arg.type === 'command_substitution' ||
+        (arg.type === 'string' && arg.children.length === 3 &&
+          arg.children[1]?.type === 'command_substitution')
+      ) {
+        computed = true
+      }
+    }
+    if (recursive && computed) found = true
+  }
+  return found ? commands : []
+}
+
 /**
  * The main implementation to check if we need to ask for user permission to call BashTool with a given input
  */
@@ -1355,6 +1387,33 @@ export async function bashToolHasPermission(
   let astRoot = injectionCheckDisabled
     ? null
     : await parseCommandRaw(input.command)
+  if (input.command.includes('rm') && /\$\(|`/.test(input.command)) {
+    const root = astRoot ?? await parseCommandRaw(input.command, true)
+    const commands = root && typeof root !== 'symbol' ? substitutionRemovalCommands(root) : []
+    if (commands.length > 0) {
+      for (const command of new Set([input.command, ...commands])) {
+        const denied = matchingRulesForInput(
+          { ...input, command }, appState.toolPermissionContext, 'prefix',
+        ).matchingDenyRules[0]
+        if (denied) {
+          return {
+            behavior: 'deny',
+            message: 'Permission to use Bash for this command has been denied.',
+            decisionReason: { type: 'rule', rule: denied },
+          }
+        }
+      }
+      if (!isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT)) {
+        const reason = 'The recursive rm target comes from a command substitution and cannot be checked before execution.'
+        return {
+          behavior: 'ask',
+          message: reason + ' Run the substitution separately to review the paths first.',
+          decisionReason: { type: 'safetyCheck', reason },
+          suggestions: [],
+        }
+      }
+    }
+  }
   let astResult: ParseForSecurityResult = astRoot
     ? parseForSecurityFromAst(input.command, astRoot)
     : { kind: 'parse-unavailable' }
