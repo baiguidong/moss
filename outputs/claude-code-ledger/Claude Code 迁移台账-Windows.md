@@ -183,7 +183,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-337-552577d88a B9053 | 待核对 | 共享 | 2.1.337 · 502 | `` Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow `` | 数据丢失 |  |
-| CC-304-ec171a1225 B5787 | 部分覆盖 | 共享 | 2.1.304 · 4194 | `` Fixed `claude --worktree` removing the worktree and its branch without asking at exit when HEAD was detached or on another branch, which could lose commits `` | 数据丢失 | Codex（Windows） d84063f4 脱离原分支后保留其未合入提交，CLI 和桌面 ExitWorktree 通过，终端退出弹窗待验。[验收](Windows验收/CC-304-ec171a1225/验收记录.md) |
+| CC-304-ec171a1225 B5787 | 已迁移 | 共享 | 2.1.304 · 4194 | `` Fixed `claude --worktree` removing the worktree and its branch without asking at exit when HEAD was detached or on another branch, which could lose commits `` | 数据丢失 | Codex（Windows） d84063f4 脱离原分支后保留其未合入提交，CLI 和桌面 ExitWorktree 通过，补验 ConPTY 两种退出均显示 1 个提交并保留原分支。[验收](Windows验收/CC-304-ec171a1225/验收记录.md) |
 | CC-257-32d99864cf B3132 | 待核对 | 共享 | 2.1.257 · 7329 | `` Fixed sandboxed git commands in a linked worktree losing write access to the repository's common `.git` directory after `cd` into a subdirectory `` | 数据丢失 |  |
 | CC-346-ad2f2fcc16 B9549 | 待核对 | 共享 | 2.1.346 · 46 | `` Fixed Git over SSH failing in the sandbox despite `allowRead` on your key, when `~/.ssh` or its files are symlinks or `allowRead` also lists `~` `` | 权限与隐私 |  |
 | CC-329-eb5ab08ae0 B7787 | 待核对 | 共享 | 2.1.329 · 1969 | `` Fixed a false "Couldn't save this change" warning after adding a permission rule or directory in a subfolder or worktree whose own `.claude/settings.local.json` is unreadable or malformed `` | 权限与隐私 |  |

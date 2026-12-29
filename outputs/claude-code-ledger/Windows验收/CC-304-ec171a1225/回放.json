@@ -1,5 +1,22 @@
 {
   "id": "CC-304-ec171a1225",
+  "interactive421": {
+    "setupREA": {
+      "pty421detach": "ev_ba84712fe09ae6c8f23270396469e94c371a3891b2642fffd5c7ccb5320036d0",
+      "pty421other": "ev_4cf843a175b4ccd663c3cbb2132b84d2c6836a22846a03f0c0c2e13bf3680843"
+    },
+    "terminal": "Windows ConPTY",
+    "conditions": [
+      "detached",
+      "otherBranch"
+    ],
+    "officialAndMoss": {
+      "count": 1,
+      "default": "keep",
+      "terminalExit": 0,
+      "preserved": true
+    }
+  },
   "official": "2.1.346 win32",
   "rea": {
     "tree376branchdetach": "ev_2feabe644bc479826b691e68e8e838d02015f5dd2ecc1a176f872f3e0f870337",
