@@ -41,7 +41,8 @@ import { userFacingName as fileEditUserFacingName } from '../FileEditTool/UI.js'
 import { trackGitOperations } from '../shared/gitOperationTracking.js';
 import { bashToolHasPermission, commandHasAnyCd } from './bashPermissions.js';
 import { interpretCommandResult, singleFileView } from './commandSemantics.js';
-import { getDefaultTimeoutMs, getMaxTimeoutMs, getSimplePrompt } from './prompt.js';
+import { getBashCommandTimeoutMs } from '../../utils/timeouts.js';
+import { getMaxTimeoutMs, getSimplePrompt } from './prompt.js';
 import { checkReadOnlyConstraints } from './readOnlyValidation.js';
 import { parseSedEditCommand } from './sedEditParser.js';
 import { shouldUseSandbox } from './shouldUseSandbox.js';
@@ -234,7 +235,7 @@ const isBackgroundTasksDisabled =
 isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_BACKGROUND_TASKS);
 const fullInputSchema = lazySchema(() => z.strictObject({
   command: z.string().describe('The command to execute'),
-  timeout: semanticNumber(z.number().optional()).describe(`Optional timeout in milliseconds (max ${getMaxTimeoutMs()})`),
+  timeout: semanticNumber(z.number().optional()).describe(`Optional timeout in milliseconds (max ${getMaxTimeoutMs()} for a foreground command)`),
   description: z.string().optional().describe(`Clear, concise description of what this command does in active voice. Write it in the user's current language. Never use words like "complex" or "risk" in the description - just describe what it does.
 
 For simple commands (git, npm, standard CLI tools), keep it brief (5-10 words):
@@ -821,7 +822,6 @@ async function* runShellCommand({
     timeout,
     run_in_background
   } = input;
-  const timeoutMs = timeout || getDefaultTimeoutMs();
   let fullOutput = '';
   let lastProgressOutput = '';
   let lastTotalLines = 0;
@@ -842,6 +842,7 @@ async function* runShellCommand({
   // and when background tasks are not disabled
   const shouldAutoBackground = !isBackgroundTasksDisabled && isAutobackgroundingAllowed(command);
   const startInBackground = run_in_background === true && !isBackgroundTasksDisabled;
+  const timeoutMs = getBashCommandTimeoutMs(timeout, startInBackground);
   const shellCommand = await exec(command, abortController.signal, 'bash', {
     startInBackground,
     timeout: timeoutMs,
