@@ -275,7 +275,7 @@
 | CC-328-d8fe995637 B7616 | 待核对 | 共享 | 2.1.328 · 2075 | `` Fixed Esc often being lost at a permission prompt or question when you typed straight after it; in terminals that send Alt as Esc and a key, an unused Alt or Option key now declines there `` | 数据丢失 |  |
 | CC-327-511bf2897f B7458 | 待核对 | 共享 | 2.1.327 · 2232 | `` Fixed a settings change from `/config` and similar commands failing to save with no warning; a line under the prompt now says so `` | 数据丢失 |  |
 | CC-326-3f804bdcf7 B7213 | 已迁移 | Win | 2.1.326 · 2530 | `` Fixed Windows paths in Claude's responses losing the backslash before folders like `.claude` or `_build` `` | 数据丢失 | Codex（Windows） c3fc4186 正文路径保留分隔符，链接目标、会话搜索、终端和桌面复验通过。[验收](Windows验收/CC-326-3f804bdcf7/验收记录.md) |
-| CC-326-6535636746 B7208 | 待核对 | 共享 | 2.1.326 · 2525 | `` Fixed undo (Ctrl+_) losing the last words typed when pressed after deleting a line or word `` | 数据丢失 |  |
+| CC-326-6535636746 B7208 | 已迁移 | 共享 | 2.1.326 · 2525 | `` Fixed undo (Ctrl+_) losing the last words typed when pressed after deleting a line or word `` | 数据丢失 | Codex（Windows） cfb0bb22 终端删除词或整行后立即撤销恢复完整文字，连续粘贴复测通过。[验收](Windows验收/CC-326-6535636746/验收记录.md) |
 | CC-326-f97137b75e B7090 | 待核对 | 共享 | 2.1.326 · 2406 | `` Fixed a message typed over the startup auto mode offer being lost, and its Enter accepting the offer `` | 数据丢失 |  |
 | CC-316-c739643127 B6215 | 待核对 | 共享 | 2.1.316 · 3652 | `` Fixed some network requests hanging when a compressed response was cut off or corrupted `` | 数据丢失 |  |
 | CC-314-e6404c2909 B6153 | 待核对 | 共享 | 2.1.314 · 3750 | `` Fixed pasted text being lost when a row in the prompt footer was selected `` | 数据丢失 |  |
