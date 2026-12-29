@@ -1,0 +1,19 @@
+{
+  "id": "CC-126-0025910316",
+  "moss": "2212f687",
+  "os": "Windows",
+  "receiver": "mock of execFileNoThrow",
+  "inputBytes": [
+    1024,
+    22528,
+    49152
+  ],
+  "args": [],
+  "stdinMatched": true,
+  "osc52Matched": true,
+  "localCallsOverSSH": 0,
+  "tests": 4,
+  "assertions": 14,
+  "realClipboard": false,
+  "officialVerified": false
+}
