@@ -24,7 +24,9 @@ import {
   getAllCommands,
   getVariablesByScope,
   hasCommandNamed,
+  isPowerShellParameter,
 } from '../../utils/powershell/parser.js'
+import { COMMON_VALUE_PARAMS } from './commonParameters.js'
 import { isClmAllowedType } from './clmTypes.js'
 
 type PowerShellSecurityResult = {
@@ -979,6 +981,26 @@ const RUNTIME_STATE_CMDLETS = new Set([
   'nv',
 ])
 
+const variableParameters = COMMON_VALUE_PARAMS.filter(name => name.endsWith('variable'))
+const variableAliases = new Set(['-ev', '-wv', '-iv', '-ov', '-pv'])
+
+function writesPowerShellDefaults(cmd: ParsedCommandElement): boolean {
+  return cmd.args.some((arg, index) => {
+    if (!isPowerShellParameter(arg, cmd.elementTypes?.[index + 1])) return false
+    const colon = arg.indexOf(':', 1)
+    const name = '-' + arg.slice(1, colon < 0 ? undefined : colon).replaceAll('`', '').toLowerCase()
+    if (name.length < 2 || (!variableAliases.has(name) &&
+        !variableParameters.some(param => param.startsWith(name)))) return false
+
+    // String arguments already use the AST value. A colon-bound argument
+    // retains the original delimiters, and + means append to the variable.
+    const value = colon < 0 ? cmd.args[index + 1] : arg.slice(colon + 1)
+    if (!value) return false
+    const target = value.replace(/^['"]|['"]$/g, '').replaceAll('`', '')
+    return /^\+?(?:(?:global|local|script|private|variable):)?PSDefaultParameterValues$/i.test(target)
+  })
+}
+
 function checkRuntimeStateManipulation(
   parsed: ParsedPowerShellCommand,
 ): PowerShellSecurityResult {
@@ -988,7 +1010,7 @@ function checkRuntimeStateManipulation(
     const lower = raw.includes('\\')
       ? raw.slice(raw.lastIndexOf('\\') + 1)
       : raw
-    if (RUNTIME_STATE_CMDLETS.has(lower)) {
+    if (RUNTIME_STATE_CMDLETS.has(lower) || writesPowerShellDefaults(cmd)) {
       return {
         behavior: 'ask',
         message:
