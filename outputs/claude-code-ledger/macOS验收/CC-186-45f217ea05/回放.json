@@ -1,0 +1,86 @@
+{
+  "id": "B1685",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel583Up",
+      "evidence_id": "ev_e4568aed8b66d984d97c472763f831c339de5e2055befe999d82f4a73dad77f9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [],
+          "ready": false,
+          "before": "78",
+          "dialog": "isky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 Finagling medium /effort auto mode on (shift+tab to cycle) for agents",
+          "screen": "/effort auto mode on (shift+tab to cycle) for agentsx STATUS501 /agents Queued ctrl+x ctrl+s to send now History 1/1 BEGIN495 Razzmatazzing Interrupted What should Claude do instead? /agents The/agentswizardhasbeenremoved.AskClaudetocreateorupdatesubagentsforyou(e.g.\"createacode-reviewersubagentthat...\"),oreditthefilesdirectly:.claude/agents/(thisproject)<tmp>/config/agents/(allprojects)Docs:https://code.claude.com/docs/en/sub-agents",
+          "crash": false,
+          "length": 3129,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":0,\"total_output_tokens\":0,\"context_window_size\":1000000,\"current_usage\":null,\"used_percentage\":null,\"remaining_percentage\":null}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "panel583Old",
+      "evidence_id": "ev_2d070f939e083f22e206b4ba3d71036a1592b31423d16ea9d9351133383dedcc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "agents",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": false,
+          "before": "",
+          "dialog": "M M OOO SSS SSSMossv0.1.75MMMM O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试edit <filepath> to...",
+          "screen": "private<tmp> 高强度 /effort试试edit <filepath> to... BEGIN495 Frosting /agents Manage agent configurations/remember Review auto-memory entries and propose promotions to AGENTS.md, AGENTS.local.md, or /batch Research and plan a large-scale change, then execute it in parallel across 530 isol/init Initialize a new AGENTS.md file with codebase documentation /agents x Frosting ctrl+g to edit in VimSTATUS501 Frosting 高强度 /effort BEGIN495ostDONE481 ",
+          "crash": false,
+          "length": 2700,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":0,\"total_output_tokens\":0,\"context_window_size\":200000,\"current_usage\":null,\"used_percentage\":null,\"remaining_percentage\":null}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "B1686",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "panel583Up",
+      "evidence_id": "ev_e4568aed8b66d984d97c472763f831c339de5e2055befe999d82f4a73dad77f9",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "rmission-modes BEGIN495 Proofing medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481Cogitated for 0s done 5:44 PM for agents ~~ ",
+          "dialog": "tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background No tasks currently running Earlier in this sessionenter to show ec to close (0)sc to close",
+          "screen": " /tasks View and manage this session's background work /subtask Send a subagent off with your full context; its result comes back here/tasks Background No tasks currently running Earlier in this sessionenter to show ec to close (0)sc to close STATUS501 auto mode on (shift+tab to cycle) for agents",
+          "crash": false,
+          "length": 1194,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "panel583Old",
+      "evidence_id": "ev_2d070f939e083f22e206b4ba3d71036a1592b31423d16ea9d9351133383dedcc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "tasks",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": false,
+          "before": "M M OOO SSS SSSMossv0.1.75MMMM O O S SSonnet 4.6M M OOO SSS SSS<tmp>/cwd 高强度 /effort试试refactor <filepath>",
+          "dialog": " BEGIN495 Leavening Leavening /tasks Press up to edit queued messagesSTATUS501",
+          "screen": " BEGIN495 Leavening Leavening /tasks Press up to edit queued messagesSTATUS501DONE481 /tasks Leavening Background tasks No tasks currently running / to select Enter to view /Esc to close 高强度 /effort x STATUS501 ",
+          "crash": false,
+          "length": 2299,
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

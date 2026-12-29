@@ -1,0 +1,234 @@
+{
+  "id": "B232",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "f6a9a418",
+  "traces": [
+    {
+      "run": "matrix579UpMac",
+      "evidence_id": "ev_74a8e5d80d53575cbbcfbb17363eff308cd9531c1f007a109c80e7053e2f4148",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mach",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "a446ec1827",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "available": [
+                "Agent",
+                "Bash",
+                "ListAgents",
+                "Monitor",
+                "SendMessage",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate",
+                "WebSearch",
+                "Workflow"
+              ],
+              "results": []
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "a446ec1827",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 25,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "available": [
+                "Agent",
+                "Bash",
+                "ListAgents",
+                "Monitor",
+                "SendMessage",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskStop",
+                "TaskUpdate",
+                "WebSearch",
+                "Workflow"
+              ],
+              "results": [
+                [
+                  true,
+                  " Code's own with /sandbox. Changing the sandbox's settings is their step, not Claude's.\\n\\n<system-reminder>\\n<total_tokens>14999888 tokens left</total_tokens>\\n</system-reminder>\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 1893,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "1502ea5c-13a7-4813-81e8-47caec916cae",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "files": 3
+        }
+      ]
+    },
+    {
+      "run": "matrix579OldMac",
+      "evidence_id": "ev_f9db5372167708bd3c0fe72dadd4871d863742729c7e6205835bd4fb9e291e44",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "mach",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "aa705a633d",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "available": [
+                "Agent",
+                "Bash",
+                "Monitor",
+                "SendMessage",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate",
+                "WebSearch"
+              ],
+              "results": []
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "aa705a633d",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 33,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "available": [
+                "Agent",
+                "Bash",
+                "Monitor",
+                "SendMessage",
+                "Skill",
+                "TaskCreate",
+                "TaskGet",
+                "TaskList",
+                "TaskOutput",
+                "TaskStop",
+                "TaskUpdate",
+                "WebSearch"
+              ],
+              "results": [
+                [
+                  true,
+                  "\"Exit code 71\\nsandbox-exec: sandbox_apply: Operation not permitted\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "ms": 894,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "a4f27e24-f33a-43ff-9329-fcdd1c91ea7d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "files": 5
+        }
+      ]
+    }
+  ],
+  "localRegression": {
+    "before": "bun test v1.3.10 (30e609e0)\n\nsrc/utils/sandbox/sandboxRules.test.ts:\n 8 | import { convertToSandboxRuntimeConfig } from './sandbox-adapter.js'\n 9 | \n10 | test('sandbox forwards explicitly allowed macOS Mach services', () => {\n11 |   const allowMachLookup = ['com.example.fixture']\n12 |   const config = convertToSandboxRuntimeConfig({ sandbox: { network: { allowMachLookup } } })\n13 |   expect(config.network.allowMachLookup).toEqual(allowMachLookup)\n                                              ^\nerror: expect(received).toEqual(expected)\n\n- [\n-   \"com.example.fixture\",\n- ]\n+ undefined\n\n- Expected  - 3\n+ Received  + 1\n\n      at <anonymous> (<home>/repo/moss/src/utils/sandbox/sandboxRules.test.ts:13:42)\n(fail) sandbox forwards explicitly allowed macOS Mach services [6.45ms]\n(pass) Windows sandbox paths retain UNC separators without changing tool-wide rules [4.88ms]\n(pass) sandbox keeps nested and escaped parentheses in filesystem rules [23.88ms]\n\n 2 pass\n 1 fail\n 10 expect() calls\nRan 3 tests across 1 file. [728.00ms]\n",
+    "after": "bun test v1.3.10 (30e609e0)\n\nsrc/utils/sandbox/sandboxRules.test.ts:\n(pass) sandbox forwards explicitly allowed macOS Mach services [3.76ms]\n(pass) Windows sandbox paths retain UNC separators without changing tool-wide rules [0.22ms]\n(pass) sandbox keeps nested and escaped parentheses in filesystem rules [27.66ms]\n\n 3 pass\n 0 fail\n 10 expect() calls\nRan 3 tests across 1 file. [379.00ms]\n"
+  }
+}

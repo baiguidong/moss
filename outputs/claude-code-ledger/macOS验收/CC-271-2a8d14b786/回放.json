@@ -1,0 +1,195 @@
+{
+  "id": "B3630",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "oauth581Up",
+      "evidence_id": "ev_87f5bd529fe04bcc462cecbb297785bbd677d5c9ecb4fc97727365dce98afdc6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "configured",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "a7a317585b",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user"
+              ],
+              "tools": 29,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "name": "mcp__demo__ping",
+              "pong": false,
+              "failure": false
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "a7a317585b",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "effort": "high",
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 29,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "name": "mcp__demo__ping",
+              "pong": true,
+              "failure": false
+            }
+          ],
+          "rpc": [
+            "server/discover",
+            "initialize",
+            "notifications/initialized",
+            "tools/list",
+            "resources/list",
+            "tools/call"
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "mcp": [
+              {
+                "name": "demo",
+                "status": "connected",
+                "source": "dynamic"
+              }
+            ],
+            "ms": 482,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "d96bfdc0-ff44-4081-8ab7-962cb244c889",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "oauth581Old",
+      "evidence_id": "ev_6d50f814b8fb08271cd0cc71d86c3d6043afb98e0d4d62bb1dca457fb7faf725",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "configured",
+          "requests": [
+            {
+              "id": 1,
+              "phase": "start",
+              "schema": "d6ab0782d1",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user"
+              ],
+              "tools": 36,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "name": "mcp__demo__ping",
+              "pong": false,
+              "failure": false
+            },
+            {
+              "id": 2,
+              "phase": "start",
+              "schema": "d6ab0782d1",
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "thinking": false,
+              "auth": true,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ],
+              "tools": 36,
+              "search": false,
+              "beta": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "ttl": null,
+              "first": 1,
+              "second": 0,
+              "name": "mcp__demo__ping",
+              "pong": true,
+              "failure": false
+            }
+          ],
+          "rpc": [
+            "initialize",
+            "notifications/initialized",
+            "tools/list",
+            "resources/list",
+            "tools/call"
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "mcp": [
+              {
+                "name": "demo",
+                "status": "connected"
+              }
+            ],
+            "ms": 1003,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "99389fdb-5646-4775-b85c-3d2c6b9e846c",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}
