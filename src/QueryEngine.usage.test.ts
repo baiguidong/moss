@@ -95,10 +95,10 @@ async function responseStream(interrupted = false) {
   }), { headers: { 'content-type': 'text/event-stream', 'request-id': 'fixture-http-request' } })
 }
 
-function toolResponseStream(id: number, plain = false) {
+function toolResponseStream(id: number, plain = false, inputTokens = 12) {
   const events = [
     { type: 'message_start', message: { id: 'msg-' + id, type: 'message', role: 'assistant',
-      model: 'gpt-6-sol', content: [], stop_reason: null, usage: { input_tokens: 12, output_tokens: 0 } } },
+      model: 'gpt-6-sol', content: [], stop_reason: null, usage: { input_tokens: inputTokens, output_tokens: 0 } } },
     { type: 'content_block_start', index: 0, content_block: plain ? { type: 'text', text: '' }
       : { type: 'tool_use', id: 'tool-' + id, name: 'StructuredOutput', input: {} } },
     { type: 'content_block_delta', index: 0, delta: plain ? { type: 'text_delta', text: 'ordinary text' }
@@ -110,6 +110,37 @@ function toolResponseStream(id: number, plain = false) {
   return new Response(events.map(e => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''),
     { headers: { 'content-type': 'text/event-stream' } })
 }
+
+test('the compact summary is on disk before the next model request', async () => {
+  delete process.env.CLAUDE_CODE_EAGER_FLUSH
+  const sessionId = asSessionId(randomUUID())
+  let requests = 0
+  let saved = ''
+  fetchSpy = spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const path = new URL(String(input instanceof Request ? input.url : input)).pathname
+    if (path.endsWith('/models')) return Response.json({ data: [] })
+    if (path.endsWith('/count_tokens')) return Response.json({ input_tokens: 100 })
+    if (!path.endsWith('/messages')) throw new Error('Unexpected request')
+    if (++requests === 1) return toolResponseStream(requests, false, 995_000)
+    if (requests === 2) return toolResponseStream(requests, true)
+    if (String(init?.body).includes('ordinary text')) {
+      saved = await readFile(join(root, `${sessionId}.jsonl`), 'utf8')
+    }
+    return toolResponseStream(requests, true)
+  })
+  await runWithSessionIdContext(sessionId, root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [], mcpClients: [], agents: [],
+      canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'gpt-6-sol', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    for await (const _ of engine.submitMessage('history before compression')) { /* drain */ }
+    expect(requests).toBe(3)
+    expect(saved).toContain('"compact_boundary"')
+    expect(saved).toContain('"isCompactSummary":true')
+    expect(saved).toContain('ordinary text')
+  })
+})
 
 test('a validated SDK model switch reaches the next request of the same turn', async () => {
   const models: string[] = []

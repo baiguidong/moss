@@ -1046,9 +1046,12 @@ export class QueryEngine {
         }
         messages.push(message)
         const received = taskInbox && inlineReceipt && inlineReceipt.uuid === message.uuid
-        if (persistSession && (!awaitingFinalUsage || received) && message.type !== 'assistant') {
+        // A compact summary replaces the prior history. Persist it together
+        // with the boundary before the next request can leave the process.
+        const compactSummary = message.type === 'user' && message.isCompactSummary
+        if (persistSession && (!awaitingFinalUsage || received || compactSummary) && message.type !== 'assistant') {
           await recordTranscript(messages)
-          if (received) await flushSessionStorage()
+          if (received || compactSummary) await flushSessionStorage()
         }
         if (received && taskInbox && inlineReceipt) {
           acknowledgeTaskNotification(taskInbox, inlineReceipt)
