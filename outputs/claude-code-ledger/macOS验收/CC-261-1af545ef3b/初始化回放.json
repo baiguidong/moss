@@ -1,0 +1,635 @@
+{
+  "stop421Up": {
+    "id": "ev_47cdb9441d14a6140289de11b677f2dcd5bc5794896febf547f596e58c57482b",
+    "runs": [
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 1106
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1234
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 78
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 99
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 76
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 98
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "sdkstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 79
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 954
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 969
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "sdkcancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 80
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 936
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "plaincancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": false,
+            "at": 79
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "stop421Old": {
+    "id": "ev_e1c95ca49b05a3664c11ce9af98971031d0ec1238552cbc391e6cda54a69cb32",
+    "runs": [
+      {
+        "key": "plainstop",
+        "requests": 1,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 489
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 945
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "plainstop",
+        "requests": 1,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 477
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 929
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "plainstop",
+        "requests": 1,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 484
+          },
+          {
+            "name": "result",
+            "status": "success",
+            "at": 940
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "sdkstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 503
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1363
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1394
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "sdkcancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 502
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1361
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "plaincancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 482
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "stop421New": {
+    "id": "ev_7bba2f16e7d8d19994509c4508f05eda5a23b32443ec94105348b7e83ab32d85",
+    "runs": [
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 511
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 548
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 480
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 514
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "plainstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 473
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 509
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "sdkstop",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "stop",
+            "status": "success",
+            "at": 519
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1381
+          },
+          {
+            "name": "result",
+            "status": "error_during_execution",
+            "at": 1410
+          }
+        ],
+        "code": 1
+      },
+      {
+        "key": "sdkcancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 499
+          },
+          {
+            "name": "model",
+            "status": "success",
+            "at": 1358
+          }
+        ],
+        "code": 0
+      },
+      {
+        "key": "plaincancel",
+        "requests": 0,
+        "cli": [
+          {
+            "name": "cancel",
+            "status": "success",
+            "cancel": true,
+            "at": 482
+          }
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "stop422Up": {
+    "id": "ev_a8d5b47e52c1b8a12ce90902d208ff80f253fbf7788b7579cc7e2ebafb2076e9",
+    "runs": [
+      {
+        "key": "normal",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            1145,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            1151
+          ],
+          [
+            "notifications/initialized",
+            1700,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1704,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1856
+          ]
+        ],
+        "code": 0
+      },
+      {
+        "key": "before",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            79,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            80
+          ],
+          [
+            "stop",
+            "success",
+            82
+          ],
+          [
+            "notifications/initialized",
+            632,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            634,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            666
+          ]
+        ],
+        "code": 0
+      },
+      {
+        "key": "slow",
+        "requests": 0,
+        "cli": [
+          [
+            "initialize",
+            78,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            79
+          ],
+          [
+            "stop",
+            "success",
+            80
+          ],
+          [
+            "notifications/initialized",
+            630,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            632,
+            "probe413"
+          ],
+          [
+            "result",
+            "error_during_execution",
+            650
+          ]
+        ],
+        "code": 1
+      },
+      {
+        "key": "follow",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            78,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            79
+          ],
+          [
+            "stop",
+            "success",
+            79
+          ],
+          [
+            "notifications/initialized",
+            630,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            632,
+            "probe413"
+          ],
+          [
+            "result",
+            "error_during_execution",
+            649
+          ],
+          [
+            "result",
+            "success",
+            663
+          ]
+        ],
+        "code": 0
+      }
+    ]
+  },
+  "stop422New": {
+    "id": "ev_788084361c9109c25aa465c5d1205496b25497a377bee969e6732913390d28da",
+    "runs": [
+      {
+        "key": "normal",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            487,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            488
+          ],
+          [
+            "notifications/initialized",
+            1039,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1043,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1132
+          ]
+        ],
+        "code": 0
+      },
+      {
+        "key": "before",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            477,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            478
+          ],
+          [
+            "stop",
+            "success",
+            478
+          ],
+          [
+            "notifications/initialized",
+            1030,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1033,
+            "probe413"
+          ],
+          [
+            "result",
+            "success",
+            1124
+          ]
+        ],
+        "code": 0
+      },
+      {
+        "key": "slow",
+        "requests": 0,
+        "cli": [
+          [
+            "initialize",
+            471,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            472
+          ],
+          [
+            "stop",
+            "success",
+            474
+          ],
+          [
+            "notifications/initialized",
+            1025,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1028,
+            "probe413"
+          ],
+          [
+            "result",
+            "error_during_execution",
+            1081
+          ]
+        ],
+        "code": 1
+      },
+      {
+        "key": "follow",
+        "requests": 1,
+        "cli": [
+          [
+            "initialize",
+            487,
+            "probe413"
+          ],
+          [
+            "init",
+            "success",
+            488
+          ],
+          [
+            "stop",
+            "success",
+            490
+          ],
+          [
+            "notifications/initialized",
+            1040,
+            "probe413"
+          ],
+          [
+            "tools/list",
+            1044,
+            "probe413"
+          ],
+          [
+            "result",
+            "error_during_execution",
+            1097
+          ],
+          [
+            "result",
+            "success",
+            1138
+          ]
+        ],
+        "code": 0
+      }
+    ]
+  }
+}
