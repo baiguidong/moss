@@ -1,0 +1,189 @@
+{
+  "id": "B488",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "restore560UpMore",
+      "evidence_id": "ev_7104c8f05f982af268b947cf5cb191cc7f06a2a4182a11879362c9aa5df436f0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "long",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "system": "d8a6141d75",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-opus-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "schema": "9686c0ad40",
+              "system": "d8a6141d75",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "m-reminder>\\n<total_tokens>15000000 tokens left</total_tokens>\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-opus-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.0008,
+            "id": "1dd69029-49e8-4f9c-bb6c-3d6c8332f400",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "attachment",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.0016,
+            "id": "1dd69029-49e8-4f9c-bb6c-3d6c8332f400",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "restore560OldMore",
+      "evidence_id": "ev_d0cc7d27c26dcae24882e99e893380e78e614d67c3b8a24a456b6fd96a4ea861",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "long",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "501b17e7ff",
+              "system": "dd80225b80",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-opus-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "schema": "501b17e7ff",
+              "system": "dd80225b80",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-opus-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.0008,
+            "id": "42f3bc77-a3f3-4b90-ad72-e5dc719963a9",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.0016,
+            "id": "42f3bc77-a3f3-4b90-ad72-e5dc719963a9",
+            "mode": "default",
+            "model": "claude-opus-4-6[1m]",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

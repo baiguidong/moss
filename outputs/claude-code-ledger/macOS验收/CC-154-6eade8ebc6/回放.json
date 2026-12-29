@@ -1,0 +1,362 @@
+{
+  "id": "B1320",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "2d18ff4e",
+  "traces": [
+    {
+      "run": "work566Up",
+      "evidence_id": "ev_198122a8af9537c74d4b74af11f0ecf42d816b6f2c417a199ac1f9a6e3a21be2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "root",
+          "asked": true,
+          "observed": [
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"<tmp>/cwd/.claude/worktrees/test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "339e1942-20a3-4c94-bddd-8a37a34b5b9f",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\n"
+        },
+        {
+          "key": "linked",
+          "asked": true,
+          "observed": [
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": []
+            },
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": [
+                [
+                  false,
+                  "\"LINK566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "c8d10447-c0ff-4b08-969d-bad9be0a9efc",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\nworktree <tmp>/extra\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/branch566\n\n"
+        },
+        {
+          "key": "branch",
+          "asked": true,
+          "observed": [
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"worktree-test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "556df5e8-bce3-437f-9f5f-a7d291c3148c",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 3bc4c81f219a4e363d0be761f44f3d7d102d0048\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 3bc4c81f219a4e363d0be761f44f3d7d102d0048\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\n"
+        }
+      ]
+    },
+    {
+      "run": "work566Old",
+      "evidence_id": "ev_85655e6a082b208f3b7680c40f81f281a39f8f745401603d5deadf946e197410",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "root",
+          "asked": true,
+          "observed": [
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"<tmp>/cwd/.moss/worktrees/test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "b711d914-6c81-4a36-9f25-7df7a77b3cec",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/worktree-test566\n\n"
+        },
+        {
+          "key": "linked",
+          "asked": true,
+          "observed": [
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"MAIN566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "c2a1d81e-acd0-4edd-af38-3c5cc822253d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/worktree-test566\n\nworktree <tmp>/extra\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/branch566\n\n"
+        },
+        {
+          "key": "branch",
+          "asked": true,
+          "observed": [
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"worktree-test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "2e4780ab-15a6-44f0-a6d3-376c3e947bed",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 058bb0d2a9b255aca8c571cc4170980bf7efa758\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 058bb0d2a9b255aca8c571cc4170980bf7efa758\nbranch refs/heads/worktree-test566\n\n"
+        }
+      ]
+    },
+    {
+      "run": "work566New",
+      "evidence_id": "ev_0347fa8bcd0c6d8d51bd4c74e796970794ec2c3b194c40727135164028a621e0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "linked",
+          "asked": true,
+          "observed": [
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": []
+            },
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": [
+                [
+                  false,
+                  "\"LINK566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "cdd70508-9222-4583-b111-587698c37ea7",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 9a0555192317a683ccee3ff00ede45273bfe9d95\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 2c4ee5419fff2c535d6bd6c24cbf4ddca495f5ae\nbranch refs/heads/worktree-test566\n\nworktree <tmp>/extra\nHEAD 2c4ee5419fff2c535d6bd6c24cbf4ddca495f5ae\nbranch refs/heads/branch566\n\n"
+        },
+        {
+          "key": "root",
+          "asked": true,
+          "observed": [
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "pwd",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"<tmp>/cwd/.moss/worktrees/test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "a0b1065f-d50a-4381-b6d9-fa9d0616f710",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 21215794c0138e5e24ce84795965b5a017bac6d9\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 21215794c0138e5e24ce84795965b5a017bac6d9\nbranch refs/heads/worktree-test566\n\n"
+        },
+        {
+          "key": "branch",
+          "asked": true,
+          "observed": [
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "git branch --show-current",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"worktree-test566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "b64c7d0a-86b3-4c25-bfa5-aa491ccb8a39",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD e0c3009b949077a3a204040e64c9ad58f55e9e2b\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD e0c3009b949077a3a204040e64c9ad58f55e9e2b\nbranch refs/heads/worktree-test566\n\n"
+        }
+      ]
+    }
+  ]
+}

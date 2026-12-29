@@ -1,0 +1,169 @@
+{
+  "id": "B9444",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "work566UpCmd",
+      "evidence_id": "ev_77c334ff5395b59e7359e5aa852724f6003f4e9dba0a1b71eb10310f71e7d832",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "loop",
+          "asked": true,
+          "observed": [
+            {
+              "command": "for item in a b; do echo \"$item\"; done",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "for item in a b; do echo \"$item\"; done",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"a\\nb\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "aa3567dd-bfe3-47ba-b52f-c0dc995acf4b",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 2daa0e56788296840d76477a9721b32c51d8a817\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\n"
+        },
+        {
+          "key": "source",
+          "asked": true,
+          "observed": [
+            {
+              "command": "source /dev/null",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "source /dev/null",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"(Bash completed with no output)\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "54f51b0e-454a-4aad-882b-87eaceaacb94",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\n"
+        }
+      ]
+    },
+    {
+      "run": "work566OldCmd",
+      "evidence_id": "ev_c6aefa181b9c85973032a6a90b7205e265d8be0f0f17112378fe99398f848cbf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "loop",
+          "asked": true,
+          "observed": [
+            {
+              "command": "for item in a b; do echo \"$item\"; done",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "for item in a b; do echo \"$item\"; done",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"a\\nb\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "5550a79e-7de3-47e0-bffc-c00a367b0fa7",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 9d98438f0bce277f481c25a0a797e9bc1d16c3ef\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 9d98438f0bce277f481c25a0a797e9bc1d16c3ef\nbranch refs/heads/worktree-test566\n\n"
+        },
+        {
+          "key": "source",
+          "asked": true,
+          "observed": [
+            {
+              "command": "source /dev/null",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "source /dev/null",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"(Bash completed with no output)\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "d7aacdc0-6695-4d66-a13e-bb79a538f409",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 959393a8b319df2b5b762023ae4386b0a25e5687\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 959393a8b319df2b5b762023ae4386b0a25e5687\nbranch refs/heads/worktree-test566\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "B5835",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "work566Up",
+      "evidence_id": "ev_198122a8af9537c74d4b74af11f0ecf42d816b6f2c417a199ac1f9a6e3a21be2",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "linked",
+          "asked": true,
+          "observed": [
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": []
+            },
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": false,
+              "link": true,
+              "results": [
+                [
+                  false,
+                  "\"LINK566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "c8d10447-c0ff-4b08-969d-bad9be0a9efc",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\nworktree <tmp>/extra\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/branch566\n\n"
+        }
+      ]
+    },
+    {
+      "run": "work566Old",
+      "evidence_id": "ev_85655e6a082b208f3b7680c40f81f281a39f8f745401603d5deadf946e197410",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "linked",
+          "asked": true,
+          "observed": [
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "cat note.txt",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"MAIN566\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "c2a1d81e-acd0-4edd-af38-3c5cc822253d",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD ec220de2ee9cf7a1ad4e7afd7f7b5058a3cd5da7\nbranch refs/heads/worktree-test566\n\nworktree <tmp>/extra\nHEAD 074e0cbb28520869daea4b206a84c746ce788443\nbranch refs/heads/branch566\n\n"
+        }
+      ]
+    }
+  ]
+}

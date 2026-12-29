@@ -1,0 +1,995 @@
+{
+  "id": "B4104",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "da64fc2c",
+  "traces": [
+    {
+      "run": "mode561Up",
+      "evidence_id": "ev_07dc61916536431c619d561896fefd3565eb9ddaf20ddc7cf7bbd4b33bb6426e",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "manual",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "03904e95dc",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "03904e95dc",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "b\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-b\"},{\"tool_use_id\":\"toolu_a\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-a\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 2,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "03904e95dc",
+              "interrupted": false,
+              "unknown": true,
+              "continuation": false,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-5-5",
+              "thinking": true,
+              "read": false,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "8880c249-52b2-47bb-9c4f-c112564ef131",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "tools-used",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00032,
+            "id": "8880c249-52b2-47bb-9c4f-c112564ef131",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "calls",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "57022357d9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "57022357d9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "a\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-a\"},{\"tool_use_id\":\"toolu_b\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-b\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 0,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "57022357d9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": ".5. The exact model ID is claude-opus-5-5. Assistant knowledge cutoff is June 2026.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-opus-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 0,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "57022357d9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-opus-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "491d417a-654a-48d5-824f-26fac0bbcb42",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "tools-used",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00128,
+            "id": "491d417a-654a-48d5-824f-26fac0bbcb42",
+            "mode": "default",
+            "model": "claude-opus-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "mode561Old",
+      "evidence_id": "ev_42ad538d5a84075b61740342c0b530ea064104f4c9e54cf23ab4aac917727c45",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "manual",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "4b5fdd7887",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "4b5fdd7887",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "4b5fdd7887",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "6d980d12-1e3a-4693-86c4-d7d5caa2143a",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "6d980d12-1e3a-4693-86c4-d7d5caa2143a",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "calls",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b325e6573c",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b325e6573c",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b325e6573c",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "ext\",\"text\":\"FIRST507\\n\"},{\"type\":\"text\",\"text\":\"Continue from where you left off.\\n\"},{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "fbacadd6-c7ad-41c0-8f0a-e4b582bfbb16",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "fbacadd6-c7ad-41c0-8f0a-e4b582bfbb16",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "mode561NewTools",
+      "evidence_id": "ev_274ca720516f21621ebb3feb7583420642cb40264132539ef5ff4fe566fd367d",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "manual",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b7cceb40bc",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b7cceb40bc",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "b7cceb40bc",
+              "interrupted": false,
+              "unknown": true,
+              "continuation": false,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": false,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "45c6cbd8-f1a3-44af-b188-73e2392a7c7b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "45c6cbd8-f1a3-44af-b188-73e2392a7c7b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "calls",
+          "requests": [
+            {
+              "phase": "start",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "2963fa86db",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "start",
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "2963fa86db",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "2963fa86db",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "ext\",\"text\":\"FIRST507\\n\"},{\"type\":\"text\",\"text\":\"Continue from where you left off.\\n\"},{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "4bf6c2bf-9323-4dad-b672-3c3653364a70",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "assistant",
+            "assistant"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "4bf6c2bf-9323-4dad-b672-3c3653364a70",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "partial567Up",
+      "evidence_id": "ev_d26413a16e07401e7480c49fd178b40c24583f01163174f28da07ba50d6375c4",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "partial",
+          "requests": [
+            {
+              "phase": "start",
+              "unknownCount": 0,
+              "calls": 0,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "82109752c9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "start",
+              "unknownCount": 0,
+              "calls": 2,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "82109752c9",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "a\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-a\"},{\"tool_use_id\":\"toolu_b\",\"type\":\"tool_result\",\"content\":\"1\\tREAD534-b\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "unknownCount": 1,
+              "calls": 2,
+              "joined": false,
+              "schema": "d23f5c224f",
+              "system": "82109752c9",
+              "interrupted": false,
+              "unknown": true,
+              "continuation": false,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-5-5",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "212aa32c-6fb1-4f4a-ba61-a1b7205844c0",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "tools-used",
+            "assistant",
+            "assistant",
+            "assistant",
+            "user"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00032,
+            "id": "212aa32c-6fb1-4f4a-ba61-a1b7205844c0",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "partial567MossAfter",
+      "evidence_id": "ev_08bc80219eabdfcce1037775c1e6dda0312243223dcf98f0fbb687a15af8a6bc",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "partial",
+          "requests": [
+            {
+              "phase": "start",
+              "unknownCount": 0,
+              "calls": 0,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "e6be7df11a",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "start",
+              "unknownCount": 0,
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "e6be7df11a",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " You can still analyze existing code, write reports, or answer questions about the code behavior.\\n</system-reminder>\\n\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "unknownCount": 1,
+              "calls": 2,
+              "joined": false,
+              "schema": "e07e0a5b5c",
+              "system": "e6be7df11a",
+              "interrupted": false,
+              "unknown": true,
+              "continuation": false,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": true,
+              "read": true,
+              "toolsUsed": 2,
+              "cache": 3,
+              "turns": [
+                "user",
+                "assistant",
+                "user",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "ccff5fdd-97c5-48ed-bc27-09f7a01ec412",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "savedModes": [
+            "default",
+            null,
+            null
+          ],
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "assistant",
+            "assistant",
+            "user"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "ccff5fdd-97c5-48ed-bc27-09f7a01ec412",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

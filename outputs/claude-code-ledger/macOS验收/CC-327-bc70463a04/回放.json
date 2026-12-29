@@ -1,0 +1,102 @@
+{
+  "id": "B7516",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpView",
+      "evidence_id": "ev_6ddcd55088dd63882f6047d5d2ce2633036ea5d553a8a87176d06ff3db108846",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "search",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": false,
+          "before": "测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcEND541Cogitated for 0s done 4:38 PM for agents",
+          "expanded": "line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试 abc测试abc测试abc测试abc测试abc测试abcEND541 Cogitated for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose ",
+          "thought": 0,
+          "navigation": "c 测试 abc 测试 abc 测试 abc 测试 abc 测试 abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541END541Cogitated for 0s done 4:38 PM130 BEGIN495 04:38 PMclaude-sonnet-5-5DONE481line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试 abc测试abc测试abc测试abc测试abc测试abcline541",
+          "pre": 1,
+          "screen": "测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541END541Cogitated for 0s done 4:38 PM130 BEGIN495 04:38 PMclaude-sonnet-5-5DONE481line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试 abc测试abc测试abc测试abc测试abc测试abcline541",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldView",
+      "evidence_id": "ev_039220d8d6deec67329df162fd3ff447aabbe426678f29ddb81d9b761ca0cd4b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "search",
+          "requests": [
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"Unknown skill: line541\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"nN{}\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "al-command-caveat>\\n\"},{\"type\":\"text\",\"text\":\"Unknown skill: line541\\n\"},{\"type\":\"text\",\"text\":\"nN{}\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 STATUS501高强度/effort ",
+          "expanded": "abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "thought": 0,
+          "navigation": "eabranchofthecurrentconversationatthispoint /btwAskaquicksidequestionwithoutinterruptingthemainconversation /clearClearconversationhistoryandfreeupcontext /colorSetthepromptbarcolorforthissession line541 STATUS501 高强度 /effort /line541 Imagining ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Unkown skill: line541 STATUS501 高强度 /effort n N { } ",
+          "pre": 3,
+          "screen": "bc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 STATUS501高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":87500,\"total_output_tokens\":60,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "B7211",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559Up",
+      "evidence_id": "ev_adaf58a3fb1e42f77ad4b3ae52196711f152ecc9b184f1c978cd686d2a046dd6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "star",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"src/**/*.ts and 2*3*4\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "ge of the session — a stray word or code token in another language doesn't change it, and neither does the English of these instructions.\"}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "/en/permission-modes BEGIN495 Warping medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501 DONE481Churned for 0s done 4:38 PM for agents ",
+          "submitted": "src/**/*.tsand2*3*4 src/**/*.ts and 2*3*4 Processing Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsDONE481Churned for 0s done 4:38 PM for agents",
+          "transcript": " 04:38 PMclaude-sonnet-5-5DONE481Churned for 0s done 4:38 PM src/**/*.ts and 2*3*4 04:38 PMclaude-sonnet-5-5DONE481Churned for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose ",
+          "pre": 4,
+          "screen": "*3*4 04:38 PMclaude-sonnet-5-5DONE481Churned for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose DONE481Churned for 0s done 4:38 PM src/**/*.ts and 2*3*4 DONE481Churned for 0s done 4:38 PM STATUS501 auto mode on (shift+tab toyce) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": true,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": true,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559Old",
+      "evidence_id": "ev_fa494c9055dea14bac0ec1749c403b3934c3e19675b867de9ed1584a30d80bab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "star",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"src/**/*.ts and 2*3*4\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"src/**/*.ts and 2*3*4\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "MMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试howdoIloganerror? 高强度/effort BEGIN495 Effecting 高强度/effort STATUS501 DONE481 ",
+          "submitted": "Pasting text src/**/*.tsand2*3*4 STATUS501 src/**/*.ts and 2*3*4 Precipitating ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "transcript": " 04:39 PMclaude-sonnet-4-6DONE481 src/**/*.ts and 2*3*4 04:39 PMclaude-sonnet-4-6 DONE481 howing detailed transcript ctrl+o to toggle ctrl+e to show all ",
+          "pre": 4,
+          "screen": " 04:39 PMclaude-sonnet-4-6DONE481 src/**/*.ts and 2*3*4 04:39 PMclaude-sonnet-4-6 DONE481 howing detailed transcript ctrl+o to toggle ctrl+e to show all DONE481 src/**/*.ts and 2*3*4 DONE481 TATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": true,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": true,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

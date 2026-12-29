@@ -1,0 +1,473 @@
+{
+  "id": "B5995",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "compact565Up",
+      "evidence_id": "ev_03df70068fed77142debf4253d7a4b598c28f924f13fe278fe1baf0120277a2f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "large",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11452,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 17133,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,system,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 48778,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system",
+              "summary": true,
+              "changed": true
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              " /compact Free up context by summarizing the conversation so far /autocompact Set how full the context gets before auto-summarizing/compact /compact Compacting conversation (0s) Tip: Start small, ask Claude for a plan, and check its edits medium /effort esc to interrupt for agents Compacted (ctrl+o to see full summary) for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Lollygagging Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Cooked for 0s done 4:45 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "05e61316-f248-4577-b628-193fcd028d6f",
+              "agent": false,
+              "bytes": 258149,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "05e61316-f248-4577-b628-193fcd028d6f",
+              "agent": false,
+              "bytes": 630216,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 1
+            }
+          ],
+          "status": [
+            {
+              "id": "05e61316-f248-4577-b628-193fcd028d6f",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "compact565Old",
+      "evidence_id": "ev_f10485509360d12ac209b6ff19b2e5d4b5c49867e79586f457bf4ed7d5a20bd6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "large",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2164,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 7184,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 585,
+              "summarize": true,
+              "custom": false,
+              "roles": "user",
+              "summary": true,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 57473,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,user",
+              "summary": true,
+              "changed": true
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "/compact",
+              "tru /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compact Sketching Tip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort Compacting conversation saio Conversation compacted (ctrl+o for history) /compact Compacted (ctrl+o to see full summary) Tip: You have access to Sonnet 1M with 5x more context Read CLAUDE.md (1 line) STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Mulling ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "b28fdef6-d134-4963-b2cb-6805d20355d3",
+              "agent": false,
+              "bytes": 3991,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "b28fdef6-d134-4963-b2cb-6805d20355d3",
+              "agent": false,
+              "bytes": 32556,
+              "first": true,
+              "last": true,
+              "side": false,
+              "titles": [],
+              "compact": 1
+            },
+            {
+              "id": "agent-acompact-824cc075c463b6b6",
+              "agent": true,
+              "bytes": 9814,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "b28fdef6-d134-4963-b2cb-6805d20355d3",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "nested564Up",
+      "evidence_id": "ev_045dc1cf9fa9d6ba42918faeeb4aad4cb094453a62c77d85d45ceb80867029cb",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "edited",
+          "requests": [
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 0,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 1,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 1,
+              "readCount": 3,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 1,
+              "readCount": 4,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.0009600000000000001,
+            "id": "22d66787-643b-46da-b22f-4a2fef1ac20d",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "tools-used",
+            "assistant",
+            "user",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "user",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.00192,
+            "id": "22d66787-643b-46da-b22f-4a2fef1ac20d",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "nested564Old",
+      "evidence_id": "ev_2fa98ab411d6deb778c6c8d4148d8ab7172999ddd76d10f6faa0fb2801cc1b92",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "edited",
+          "requests": [
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 0,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 1,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 0,
+              "fresh": 1,
+              "readCount": 3,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 0,
+              "fresh": 1,
+              "readCount": 4,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.0014400000000000003,
+            "id": "1b4e8238-8518-4a60-ad0b-73b76464fd70",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.00288,
+            "id": "1b4e8238-8518-4a60-ad0b-73b76464fd70",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

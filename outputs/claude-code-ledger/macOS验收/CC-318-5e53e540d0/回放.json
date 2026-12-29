@@ -1,0 +1,254 @@
+{
+  "id": "B6360",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "large568Up",
+      "evidence_id": "ev_d10795345988e1bb230a6603c3b2e709ca35cb8bc0c5154212d3c99c092c7db1",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "api",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "d23f5c224f",
+              "system": "63c340b5e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "start",
+              "schema": "d23f5c224f",
+              "system": "63c340b5e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "start",
+              "schema": "d23f5c224f",
+              "system": "63c340b5e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": " review of the pending changes on the current branch\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "resume",
+              "schema": "d23f5c224f",
+              "system": "63c340b5e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": ".5. The exact model ID is claude-opus-5-5. Assistant knowledge cutoff is June 2026.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"output_config\":{\"effort\":\"medium\"}}",
+              "old": true,
+              "new": false,
+              "model": "claude-opus-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system"
+              ]
+            },
+            {
+              "phase": "resume",
+              "schema": "d23f5c224f",
+              "system": "63c340b5e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-opus-5-5",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user",
+                "system",
+                "assistant",
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 1,
+            "signal": null,
+            "usage": 0,
+            "cost": 0,
+            "id": "f5c89fa3-9814-475b-9c9f-31fdc7182bd3",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "API Error: 400 fixture failure",
+            "error": true
+          },
+          "bytes": 117139,
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "api-request",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00128,
+            "id": "f5c89fa3-9814-475b-9c9f-31fdc7182bd3",
+            "mode": "default",
+            "model": "claude-opus-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "bytesAfter": 251882
+        }
+      ]
+    },
+    {
+      "run": "large568Old",
+      "evidence_id": "ev_0fb8864203fde171310a79a53db6ae21f24b6f5744aa2a72bf586fc19f3d1d94",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "api",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "system": "4cf3454f56",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            },
+            {
+              "phase": "resume",
+              "schema": "e07e0a5b5c",
+              "system": "4cf3454f56",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": true,
+              "last": "ext\",\"text\":\"FIRST507\\n\"},{\"type\":\"text\",\"text\":\"Continue from where you left off.\\n\"},{\"type\":\"text\",\"text\":\"SECOND507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": true,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 1,
+            "signal": null,
+            "usage": 0,
+            "cost": 0,
+            "id": "f82d75d2-f99d-48f9-a128-e7c6845709b9",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "API Error: 400 fixture failure",
+            "error": true
+          },
+          "bytes": 4850,
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "cost": 0.00048000000000000007,
+            "id": "f82d75d2-f99d-48f9-a128-e7c6845709b9",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "bytesAfter": 8047
+        }
+      ]
+    }
+  ]
+}

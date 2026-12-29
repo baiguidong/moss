@@ -1,0 +1,355 @@
+{
+  "id": "B5976",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "compact565UpLong",
+      "evidence_id": "ev_9153e23b5d64eddf37864cb07e68e5633d553b7236a5f1eb69b2f69f241acebf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "dense",
+          "requests": [
+            {
+              "prev": false,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 2362,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 15951,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 18409,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 20867,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 3280,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 27103,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 27103,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-5-5",
+              "size": 12690,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,system",
+              "summary": true,
+              "changed": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "ASK5050a98gG",
+              "G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481 Cooked for 0s done4:45 PM for agents"
+            ],
+            [
+              "ASK5051a98gG",
+              "gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481 Baked for 0s done 4:45PM for agents"
+            ],
+            [
+              "ASK5052a98gG",
+              "8gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481 Baked for 0s dne4:45 PM for agents"
+            ],
+            [
+              "ASK5053a98gG",
+              "8gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481 Sautedfor0s done4:45 PM for agents"
+            ],
+            [
+              "/compact",
+              "a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a9 8gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481 Sauted for 0s done 4:45 PM /compact Compacted (ctrl+o to see full summary) for agents"
+            ],
+            [
+              "AFTER505",
+              "4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 DONE481Sauted for 0s done 4:45 PM /compact Compacted (ctrl+o to see full summary) AFTER505 DONE481 Baked for 0s done 4:45 PM for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "ea35f651-9b5c-4528-a9b0-2ed9c0b4c296",
+              "agent": false,
+              "bytes": 257214,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "rejected": true,
+          "after": [
+            {
+              "id": "ea35f651-9b5c-4528-a9b0-2ed9c0b4c296",
+              "agent": false,
+              "bytes": 547148,
+              "first": true,
+              "last": true,
+              "side": true,
+              "titles": [],
+              "compact": 1
+            }
+          ],
+          "status": [
+            {
+              "id": "ea35f651-9b5c-4528-a9b0-2ed9c0b4c296",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 0,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "compact565OldLong",
+      "evidence_id": "ev_9119f6b8e0fc9075bf1c6b90ba26adac7fcfc1d4922faec9f6ff466b6a100efa",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "dense",
+          "requests": [
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 8791,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": true,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 2282,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 11113,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 16108,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 15793,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 585,
+              "summarize": true,
+              "custom": false,
+              "roles": "user",
+              "summary": true,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 3000,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": true,
+              "changed": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "ASK5050a98gG",
+              "G4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98g G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG 4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 Hashing Tip:Startwithsmallfeaturesorbugfixes,askMosstoproposeaplan,andverifyitssuggestededits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5051a98gG",
+              "G4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98g G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG 4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 Musing Tip:UsePlanModetoprepareforacomplexrequestbeforemakingchanges.Pressshift+tabtwiceto enable. STATUS501高强度/effort Musing DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5052a98gG",
+              "4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98g G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG 4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 Tinkering Tip:Run/terminal-setuptoenableconvenientterminalintegrationlikeShift+Enterfornewlineand more STATUS501高强度/effort Tin DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5053a98gG",
+              "G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98 gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98g G4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG 4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4a98gG4 Grooving Tip:Use/memorytoviewandmanageMossmemory STATUS501高强度/effort Grooving DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "/compact",
+              "cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compact Forming Tip: Use /theme to change the color theme STATUS501高强度/effort Compacting conversation vs MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd Conversationcompacted(ctrl+oforhistory) /compact Compacted(ctrl+otoseefullsummary) Tip:YouhaveaccesstoSonnet1Mwith5xmorecontext STATUS501高强度/effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Effecting ip: Try setting environment variable COLORTERM=truecolor for richer colors STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "911953e5-6a9e-4e0c-841b-fc37a06ed305",
+              "agent": false,
+              "bytes": 3991,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "rejected": true,
+          "after": [
+            {
+              "id": "911953e5-6a9e-4e0c-841b-fc37a06ed305",
+              "agent": false,
+              "bytes": 30796,
+              "first": true,
+              "last": true,
+              "side": true,
+              "titles": [],
+              "compact": 1
+            },
+            {
+              "id": "agent-acompact-d6c7bb1c1d9608b5",
+              "agent": true,
+              "bytes": 24838,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "911953e5-6a9e-4e0c-841b-fc37a06ed305",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

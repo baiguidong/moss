@@ -1,0 +1,108 @@
+{
+  "id": "B5190",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpShort",
+      "evidence_id": "ev_329098445fd75ff033f7df81e9093076c0bf0eee106943e69123564542028760",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "busy",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"QUEUE559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "n/permission-modes BEGIN495 Combobulating medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Baked for 0s done 4:42 PM for agents",
+          "submitted": "WAIT559 WAIT559 Fluttering Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsQUEUE559 gnirgDONE481Brewed for 1s done 4:42 PM",
+          "pre": 2,
+          "screen": "e for a plan, and check its edits esc to interrupt for agentsQUEUE559 gnirgDONE481Brewed for 1s done 4:42 PM QUEUE559 Ruminating Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Cooked for 0s done 4:42 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldQueue",
+      "evidence_id": "ev_e5f1afa88050abcbec66c5da934d772b45123b8bd1e33948bb9b643153b09f63",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "busy",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"QUEUE559\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"QUEUE559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "OOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Symbioting 高强度/effort STATUS501 DONE481 ",
+          "submitted": "Pasting text WAIT559 STATUS501 WAIT559 Newspapering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort N e w QUEUE559 Ns ep wa sp pe ar pi en rg i n g DONE481 QUEUE559 STATUS501 高强度 /effort ",
+          "pre": 4,
+          "screen": " suggested edits STATUS501高强度/effort N e w QUEUE559 Ns ep wa sp pe ar pi en rg i n g DONE481 QUEUE559 STATUS501 高强度 /effort QUEUE559 Finagling ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":105000,\"total_output_tokens\":72,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

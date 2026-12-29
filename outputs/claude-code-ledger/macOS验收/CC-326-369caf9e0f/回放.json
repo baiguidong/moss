@@ -1,0 +1,163 @@
+{
+  "id": "B7196",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpView",
+      "evidence_id": "ev_6ddcd55088dd63882f6047d5d2ce2633036ea5d553a8a87176d06ff3db108846",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "wide",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": false,
+          "before": "541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcEND541Sauted for 0s done 4:38 PM for agents",
+          "expanded": "试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试abc测试abc测试abc测试abc测试abc测试abcEND541 Sauted for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose ",
+          "thought": 0,
+          "pre": 1,
+          "screen": "测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcEND541Sauted for 0s done 4:38 PMShowing detailed transcript ctrl+o to toggle verbose END541Sauted for 0s done 4:38 PM TATUS501 auto mode on (shift+tab to cycle) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "expand",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": false,
+          "before": "541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abcEND541Worked for 0s done 4:38 PM for agents",
+          "expanded": "试abcline541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试abc测试abc测试abc测试abc测试abc测试abcEND541 Worked for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose ",
+          "thought": 0,
+          "pre": 1,
+          "screen": "bc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541 测试 abc 测试 abc 测试abc测试abc测试abc测试abc测试abc测试abcEND541 Worked for 0s done 4:38 PMShowing detailed transcript tr+oto toggle / to scroll v to open in vi ? for shortcutsverbose END541Worked for 0s done 4:38 PM STATUS501 auto mode on (shift+tab toyce) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldView",
+      "evidence_id": "ev_039220d8d6deec67329df162fd3ff447aabbe426678f29ddb81d9b761ca0cd4b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "wide",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 STATUS501高强度/effort ",
+          "expanded": "abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "thought": 0,
+          "pre": 2,
+          "screen": "ne541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "key": "expand",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 STATUS501高强度/effort ",
+          "expanded": "abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 Showingdetailedtranscriptctrl+ototogglectrl+etoshowall ",
+          "thought": 0,
+          "pre": 2,
+          "screen": "bc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc line541测试abc测试abc测试abc测试abc测试abc测试abc测试abc测试abc END541 STATUS501高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

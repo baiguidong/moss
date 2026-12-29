@@ -1,0 +1,93 @@
+{
+  "id": "B1388",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpView",
+      "evidence_id": "ev_6ddcd55088dd63882f6047d5d2ce2633036ea5d553a8a87176d06ff3db108846",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "focus",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "ked. If you genuinely have nothing useful to tell the user, you may end the turn without calling it.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "sion-modesYouBEGIN495Ideating. auto mode on (shift+tab to cycle) for agents 4:38 PMesc to interrupt for agentsSTATUS501 . DONE481 .DONE481Churned for 0s done 4:38 PM for agents ~~ ",
+          "pre": 2,
+          "screen": "cks each tool call for risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modesYou 4:38 PMBEGIN495DONE481DONE481Churned for 0s done 4:38 PM STATUS501 auto mode on (shift+tab to cycle) for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldView",
+      "evidence_id": "ev_039220d8d6deec67329df162fd3ff447aabbe426678f29ddb81d9b761ca0cd4b",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "focus",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixlinterrors 高强度/effort BEGIN495 Beboppin' 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": "modelbaseURL:<gateway> Model:sonnet(claude-sonnet-4-6) Settingsources:Usersettings Esctocancel MMOOOSSSSSSMossv0.1.75 MMMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd BEGIN495 DONE481 /status Statusdialogdismissed STATUS501高强度/effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

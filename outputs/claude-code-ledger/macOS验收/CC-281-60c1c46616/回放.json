@@ -1,0 +1,435 @@
+{
+  "id": "B4120",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "pdf563Up",
+      "evidence_id": "ev_a60287354ce1e418da28852557f7250760cb0db7c52ea7f2a1f3c589e7a33908",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "pdf",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "pdfSize": 3609417,
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [],
+          "times": [
+            5623,
+            6412
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 1,
+              "images": 0,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "[object Object],[object Object]"
+            ]
+          ],
+          "returns": [
+            [
+              "toolu_pdf550_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 6765,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        {
+          "key": "pdfpages",
+          "requests": [
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            },
+            {
+              "model": "claude-sonnet-5-5",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "context-management-2025-06-27",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+                "thinking-token-count-2026-05-13",
+                "effort-2025-11-24",
+                "thinking-display-updates-2026-08-18"
+              ],
+              "think": {
+                "type": "adaptive",
+                "display": "updates"
+              },
+              "effort": "medium",
+              "limit": 128000,
+              "count": 21
+            }
+          ],
+          "pdfSize": 3609417,
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [
+            [
+              695,
+              695,
+              "jpeg",
+              "srgb"
+            ]
+          ],
+          "times": [
+            5012,
+            5520
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 0,
+              "images": 1,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "[object Object],[object Object]"
+            ]
+          ],
+          "returns": [
+            [
+              "toolu_pdf550_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 5574,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-5-5",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-5-5"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "pdf563Old",
+      "evidence_id": "ev_bd1190793cbda752d37d88306141c54ead1878f459d6d1e07c9008df2c28d789",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "pdf",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "pdfSize": 3609417,
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [],
+          "times": [
+            5924,
+            7186
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 1,
+              "images": 0,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "PDF file read: <tmp>/cwd/fixture550.pdf (3.4MB)"
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "returns": [
+            [
+              "toolu_pdf550_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 7433,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        },
+        {
+          "key": "pdfpages",
+          "requests": [
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            },
+            {
+              "model": "claude-sonnet-4-6",
+              "stream": true,
+              "auth": true,
+              "advisor": false,
+              "artifact": false,
+              "betas": [
+                "claude-code-20250219",
+                "interleaved-thinking-2025-05-14",
+                "effort-2025-11-24"
+              ],
+              "think": {
+                "type": "adaptive"
+              },
+              "limit": 32000,
+              "count": 33
+            }
+          ],
+          "pdfSize": 3609417,
+          "input": [
+            3200,
+            2100
+          ],
+          "sent": [
+            [
+              695,
+              695,
+              "jpeg",
+              "srgb"
+            ]
+          ],
+          "times": [
+            5454,
+            6065
+          ],
+          "counts": [
+            {
+              "docs": 0,
+              "images": 0,
+              "cache": 3
+            },
+            {
+              "docs": 0,
+              "images": 1,
+              "cache": 3
+            }
+          ],
+          "results": [
+            [
+              null,
+              "PDF pages extracted: 1 page(s) from <tmp>/cwd/fixture550."
+            ]
+          ],
+          "shell": "Shell: zsh\\n - OS Version: Darwin 25.3.0\\n - You ar",
+          "returns": [
+            [
+              "toolu_pdf550_0",
+              false,
+              false
+            ]
+          ],
+          "duration": 6170,
+          "files": [],
+          "events": [
+            "init",
+            "assistant",
+            "user",
+            "user",
+            "assistant",
+            "success"
+          ],
+          "code": 0,
+          "signal": null,
+          "init": "claude-sonnet-4-6",
+          "answer": "DONE481",
+          "error": false,
+          "subtype": "success",
+          "usage": [
+            "claude-sonnet-4-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

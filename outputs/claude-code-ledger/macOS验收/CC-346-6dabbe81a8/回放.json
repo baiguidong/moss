@@ -1,0 +1,105 @@
+{
+  "id": "B9518",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559Up",
+      "evidence_id": "ev_adaf58a3fb1e42f77ad4b3ae52196711f152ecc9b184f1c978cd686d2a046dd6",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "on",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"SECOND559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "ssion-modes BEGIN495 Catapulting medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents ~~ DONE481Brewed for 0s done 4:38 PM for agents ~~ ",
+          "submitted": "SECOND559 SECOND559 Drizzling Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsDONE481Sauted for 0s done 4:38 PM for agents",
+          "menu": "esNo code changesSECOND559 (current)Auto mode is now Claude Code's default permission mode.Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky acions and prompt injectionbfore executing, runs the ones it assesses as lower-risk, ndblocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Brewed for 0s done 4:38 PM SECOND559 DONE481Sauted for 0s done 4:38 PM RewindRestoretothepointbeforeyousentthismessage:SECOND559(2s ago)The conversation goes back to before this message.The code will be unchanged.1. Restore conversation2. Summarizefromhere3. Summarizeuptohere4. Nevermindenter to confirm esc to go back",
+          "pre": 2,
+          "screen": " risky actions and prompt injection before executing, runs the ones it assesses as lower-risk, and blocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Brewed for 0s done 4:38 PM SECOND559 DONE481Sauted for 0s done 4:38 PM STATUS501 auto mode on(shift+tabt cycl) foragents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559Old",
+      "evidence_id": "ev_fa494c9055dea14bac0ec1749c403b3934c3e19675b867de9ed1584a30d80bab",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "on",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"SECOND559\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"SECOND559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "onnet4.6 MMOOOSSSSSS<tmp>/cwd 试试howdoes<filepath>work? 高强度/effort BEGIN495 Sock-hopping 高强度/effort STATUS501 DONE481 ",
+          "submitted": "Pasting text SECOND559 STATUS501 SECOND559 Dilly-dallying ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort ",
+          "menu": "Pasting text SECOND559 STATUS501 SECOND559 Dilly-dallying ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort Rewind Restore the code and/or conversation to the point before BEGIN495 SECOND559 (current) EntertocontinueEsctoexit No code changesNo code changes SECOND559 (current) Confimyouwantto restore to the point bfore you sent thismessage:SECOND559(2s ago) The conversation goes back to before this message.The code will b unchanged.1. Restore conversation2. Summarizefromhere3. Nevermind ",
+          "pre": 4,
+          "screen": "(2s ago) The conversation goes back to before this message.The code will b unchanged.1. Restore conversation2. Summarizefromhere3. Nevermind Restoethecodeand/or conversation to th point before BEGIN495 No code changes SECOND559 No code changs (current) EntertocontinueEsctoexit STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":70000,\"total_output_tokens\":48,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

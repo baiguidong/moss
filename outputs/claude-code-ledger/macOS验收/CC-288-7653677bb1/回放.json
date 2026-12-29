@@ -1,0 +1,329 @@
+{
+  "id": "B4807",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "compact565UpLong",
+      "evidence_id": "ev_9153e23b5d64eddf37864cb07e68e5633d553b7236a5f1eb69b2f69f241acebf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "zero",
+          "requests": [
+            {
+              "prev": true,
+              "side": false,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11035,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11137,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11239,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11341,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 11443,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-5-5",
+              "size": 17679,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,system,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "ASK5050",
+              " ASK5050 ASK5050 Pollinating Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agents~~DONE481Cogitated for 0s done 4:45 PM for agents "
+            ],
+            [
+              "ASK5051",
+              "ASK5051 ASK5051 Thundering Tip: Use Plan Mode to prepare for a complex request before making changes shift+tab twice to enable esc to interrupt for agentsDONE481Churned for 0s done 4:45 PM for agents"
+            ],
+            [
+              "ASK5052",
+              "ission mode.Auto mode lets Claude handle permission prompts automatically. Claude checks each tool call for risky acions and prompt injectionbfore executing, runs the ones it assesses as lower-risk, ndblocks the rest.https://code.claude.com/docs/en/permission-modes BEGIN495 DONE481Brewed for 0s done 4:45 PM ASK5050 DONE481Cogitated for 0s done 4:45 PM ASK5051 DONE481Churned for 0s done 4:45 PM ASK5052 DONE481 Brewed for 0s done 4:45 PM for agents"
+            ],
+            [
+              "ASK5053",
+              " done 4:45 PM ASK5050 DONE481Cogitated for 0s done 4:45 PM ASK5051 DONE481Churned for 0s done 4:45 PM ASK5052 DONE481Brewed for 0s done 4:45 PM ASK5053 Pondering Tip: Use /theme to change the color theme esc to interrupt for agentsDONE481Brewed for 0s done 4:45 PM ASK5050 DONE481Cogitated for 0s done 4:45 PM ASK5051 DONE481Churned for 0s done 4:45 PM ASK5052 DONE481Brewed for 0s done 4:45 PM ASK5053 DONE481 Crunched for 0s done 4:45 PM for agents"
+            ],
+            [
+              "/compact",
+              "SK5052 DONE481Brewed for 0s done 4:45 PM ASK5053 DONE481Crunched for 0s done 4:45 PM /compact Compacting conversation (0s) Tip: Set COLORTERM=truecolor for richer colors medium /effort esc to interrupt for agentso ASK5050 DONE481 Cogitated for 0s done 4:45 PM ASK5051 DONE481 Churned for 0s done 4:45 PM ASK5052 DONE481 Brewed for 0s done 4:45 PM ASK5053 DONE481 Crunched for 0s done 4:45 PM /compact Compacted (ctrl+o to see full summary) for agents"
+            ],
+            [
+              "AFTER505",
+              "AFTER505 Cogitated for 0s done 4:45 PM ASK5051 DONE481Churned for 0s done 4:45 PM ASK5052 DONE481Brewed for 0s done 4:45 PM ASK5053 DONE481Crunched for 0s done 4:45 PM /compact Compacted (ctrl+o to see full summary) AFTER505 Burrowing Tip: enter to queue messages while Claude works esc to interrupt for agents"
+            ]
+          ],
+          "before": [
+            {
+              "id": "e6aa324e-0399-4695-8abe-79d1a5785208",
+              "agent": false,
+              "bytes": 257210,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "e6aa324e-0399-4695-8abe-79d1a5785208",
+              "agent": false,
+              "bytes": 301993,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 1
+            }
+          ],
+          "status": [
+            {
+              "id": "e6aa324e-0399-4695-8abe-79d1a5785208",
+              "model": "claude-sonnet-5-5"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    },
+    {
+      "run": "compact565OldLong",
+      "evidence_id": "ev_9119f6b8e0fc9075bf1c6b90ba26adac7fcfc1d4922faec9f6ff466b6a100efa",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "zero",
+          "requests": [
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 3362,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": true,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 62,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 2233,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 3464,
+              "summarize": false,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": true,
+              "side": true,
+              "later": false,
+              "model": "claude-sonnet-4-6",
+              "size": 7228,
+              "summarize": true,
+              "custom": false,
+              "roles": "user,assistant,user,assistant,user,assistant,user,assistant,user,assistant,user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": false,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 585,
+              "summarize": true,
+              "custom": false,
+              "roles": "user",
+              "summary": true,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-haiku-4-5-20251001",
+              "size": 63,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": false,
+              "changed": false
+            },
+            {
+              "prev": false,
+              "side": false,
+              "later": true,
+              "model": "claude-sonnet-4-6",
+              "size": 3000,
+              "summarize": false,
+              "custom": false,
+              "roles": "user",
+              "summary": true,
+              "changed": false
+            }
+          ],
+          "ready": true,
+          "steps": [
+            [
+              "ASK5050",
+              "ASK5050 ASK5050 Mustering ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5051",
+              "ASK5051 ASK5051 Levitating ip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort Levitag DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5052",
+              "ASK5052 ASK5052 Swirling ip: Run /terminal-setup to enable convenient terminal integration like Shift + Enter for newlin and more STATUS501高强度/effort irl DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "ASK5053",
+              "ASK5053 ASK5053 Reticulating ip: Use /memory to view and manage Moss memory STATUS501高强度/effort Reticulating DONE481 STATUS501 高强度 /effort "
+            ],
+            [
+              "/compact",
+              "pact Clear conversation history but keep a summary in context. Optional: /compact [instru /thinking-cacheClearcachedthinkingparametercompatibilitywith/thinking-cacheclear /compact Actioning Tip: Use /theme to change the color theme STATUS501高强度/effort Compacting conversation cove Conversation compacted (ctrl+o for history) /compact Compacted (ctrl+o to see full summary) Tip: You have access to Sonnet 1M with 5x more context STATUS501 高强度 /effort "
+            ],
+            [
+              "AFTER505",
+              "AFTER505 AFTER505 Ebbing ip: Try setting environment variable COLORTERM=truecolor for richer colors STATUS501高强度/effort E bb Ei DONE481 STATUS501 高强度 /effort "
+            ]
+          ],
+          "before": [
+            {
+              "id": "f7a11664-75b7-4a70-8325-8a6b26c8f189",
+              "agent": false,
+              "bytes": 3987,
+              "first": true,
+              "last": false,
+              "side": false,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "compacting": false,
+          "after": [
+            {
+              "id": "f7a11664-75b7-4a70-8325-8a6b26c8f189",
+              "agent": false,
+              "bytes": 21657,
+              "first": true,
+              "last": true,
+              "side": true,
+              "titles": [],
+              "compact": 1
+            },
+            {
+              "id": "agent-acompact-905ae6b7e32ba092",
+              "agent": true,
+              "bytes": 15661,
+              "first": true,
+              "last": false,
+              "side": true,
+              "titles": [],
+              "compact": 0
+            }
+          ],
+          "status": [
+            {
+              "id": "f7a11664-75b7-4a70-8325-8a6b26c8f189",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "code": 129,
+          "signal": 0
+        }
+      ]
+    }
+  ]
+}

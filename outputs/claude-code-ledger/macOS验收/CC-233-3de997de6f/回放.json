@@ -1,0 +1,248 @@
+{
+  "id": "B2578",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "nested564Up",
+      "evidence_id": "ev_045dc1cf9fa9d6ba42918faeeb4aad4cb094453a62c77d85d45ceb80867029cb",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "basic",
+          "requests": [
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 0,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 1,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 3,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 4,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "d23f5c224f"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.0009600000000000001,
+            "id": "31e0d221-11e0-4fa7-8f3d-ff7aad8be073",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "api-request-route",
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "atis-latch",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "attachment",
+            "api-request-shape",
+            "api-request-blob",
+            "api-request-blob",
+            "api-request",
+            "tools-used",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "user",
+            "attachment",
+            "attachment",
+            "api-request-blob",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "atis-latch",
+            "api-request-route",
+            "user",
+            "api-request",
+            "assistant",
+            "last-prompt",
+            "api-request-route",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.00192,
+            "id": "31e0d221-11e0-4fa7-8f3d-ff7aad8be073",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "nested564Old",
+      "evidence_id": "ev_2fa98ab411d6deb778c6c8d4148d8ab7172999ddd76d10f6faa0fb2801cc1b92",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "basic",
+          "requests": [
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 0,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 1,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "start",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 0,
+              "fresh": 0,
+              "readCount": 2,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 3,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            },
+            {
+              "phase": "resume",
+              "root": 1,
+              "nested": 1,
+              "fresh": 0,
+              "readCount": 4,
+              "scratchpad": false,
+              "absolute": true,
+              "schema": "e07e0a5b5c"
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.0014400000000000003,
+            "id": "3d6aa99b-798d-49ae-88a2-1de7d952d293",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "types": [
+            "queue-operation",
+            "queue-operation",
+            "user",
+            "attachment",
+            "assistant",
+            "user",
+            "assistant",
+            "user",
+            "assistant",
+            "last-prompt",
+            "cost-state"
+          ],
+          "second": {
+            "code": 0,
+            "signal": null,
+            "usage": 36,
+            "cost": 0.00288,
+            "id": "3d6aa99b-798d-49ae-88a2-1de7d952d293",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "B995",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpShort",
+      "evidence_id": "ev_329098445fd75ff033f7df81e9093076c0bf0eee106943e69123564542028760",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "cancelled",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            },
+            {
+              "last": "WAIT559\\n\"},{\"type\":\"text\",\"text\":\"[Request interrupted by user]\\n\"},{\"type\":\"text\",\"text\":\"QUEUE559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "cs/en/permission-modes BEGIN495 Warping medium /effort auto mode on (shift+tab to cycle) for agentsesc to interrupt for agentsSTATUS501DONE481Churned for 0s done 4:41 PM for agents",
+          "submitted": "WAIT559 WAIT559 Fermenting Tip: Start small, ask Claude for a plan, and check its edits esc to interrupt for agentsQUEUE559 QUEUE559 Queued ctrl+x ctrl+s to send nowPress up to edit queued messages esc to interrupt for agentsTransmuting Interrupted What should Claude do instead? QUEUE559 Hyperspacing QUEUE559DONE481Brewed for 0s done 4:42 PM for agents",
+          "pre": 3,
+          "screen": "e for a plan, and check its edits esc to interrupt for agentsQUEUE559 QUEUE559 Queued ctrl+x ctrl+s to send nowPress up to edit queued messages esc to interrupt for agentsTransmuting Interrupted What should Claude do instead? QUEUE559 Hyperspacing QUEUE559DONE481Brewed for 0s done 4:42 PM for agents",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 0,
+          "signal": 0,
+          "log": [
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldQueue",
+      "evidence_id": "ev_e5f1afa88050abcbec66c5da934d772b45123b8bd1e33948bb9b643153b09f63",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "cancelled",
+          "requests": [
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"WAIT559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            },
+            {
+              "last": "WAIT559\\n\"},{\"type\":\"text\",\"text\":\"[Request interrupted by user]\\n\"},{\"type\":\"text\",\"text\":\"QUEUE559\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "MMMOOSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试fixlinterrors 高强度/effort BEGIN495 Transfiguring 高强度/effort DONE481 STATUS501 ",
+          "submitted": " WAIT559 STATUS501 WAIT559 Jitterbugging ip: Start with small features or bug fixes, ask Moss to propose a plan, and verify its suggested edits STATUS501高强度/effort QUEUE559 J QUEUE559 Press up to edit queued messages STATUS501高强度/effort it Jt ie Interrupted What should Claude do instead? QUEUE559 Jitterbugging Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort terbug bg DONE481 STATUS501 高强度 /effort ",
+          "pre": 5,
+          "screen": "559 Press up to edit queued messages STATUS501高强度/effort it Jt ie Interrupted What should Claude do instead? QUEUE559 Jitterbugging Tip: Use Plan Mode to prepare for a complex request before making changes. Press shift+tab twice to enable. STATUS501高强度/effort terbug bg DONE481 STATUS501 高强度 /effort ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":52500,\"total_output_tokens\":36,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": true,
+              "wait": true,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

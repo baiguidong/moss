@@ -1,0 +1,95 @@
+{
+  "id": "B9058",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "work566UpCmd",
+      "evidence_id": "ev_77c334ff5395b59e7359e5aa852724f6003f4e9dba0a1b71eb10310f71e7d832",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "names",
+          "asked": true,
+          "observed": [
+            {
+              "command": "echo tests/eval x/source",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "echo tests/eval x/source",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"tests/eval x/source\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.00064,
+            "id": "ee6863bc-226b-4603-8558-2bc9e4292d79",
+            "mode": "default",
+            "model": "claude-sonnet-5-5",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 3bc4c81f219a4e363d0be761f44f3d7d102d0048\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.claude/worktrees/test566\nHEAD 3bc4c81f219a4e363d0be761f44f3d7d102d0048\nbranch refs/heads/worktree-test566\nlocked claude session test566 (pid null)\n\n"
+        }
+      ]
+    },
+    {
+      "run": "work566OldCmd",
+      "evidence_id": "ev_c6aefa181b9c85973032a6a90b7205e265d8be0f0f17112378fe99398f848cbf",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "names",
+          "asked": true,
+          "observed": [
+            {
+              "command": "echo tests/eval x/source",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": []
+            },
+            {
+              "command": "echo tests/eval x/source",
+              "rule": 1,
+              "main": true,
+              "link": false,
+              "results": [
+                [
+                  false,
+                  "\"tests/eval x/source\""
+                ]
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 24,
+            "cost": 0.0009600000000000001,
+            "id": "f3a7b90f-f9a5-4053-acb9-3b1d4464128b",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          },
+          "worktrees": "worktree <tmp>/cwd\nHEAD 058bb0d2a9b255aca8c571cc4170980bf7efa758\nbranch refs/heads/main\n\nworktree <tmp>/cwd/.moss/worktrees/test566\nHEAD 058bb0d2a9b255aca8c571cc4170980bf7efa758\nbranch refs/heads/worktree-test566\n\n"
+        }
+      ]
+    }
+  ]
+}

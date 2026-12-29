@@ -1,0 +1,88 @@
+{
+  "id": "B815",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "traces": [
+    {
+      "run": "input559UpClose",
+      "evidence_id": "ev_0495148622b3e67dfedb90f7830432f75a892f34b1daece9f332fe61d0b26df0",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "close",
+          "requests": [
+            {
+              "last": "y their task or process id, unless the user asks you to stop another.\\n\\nToday's date is 2026-12-29.\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-5-5",
+              "effort": "medium"
+            }
+          ],
+          "ready": true,
+          "before": "permission-modes BEGIN495 Accomplishing medium /effort auto mode on (shift+tab to cycle) for agentsSTATUS501esc to interrupt for agents DONE481Baked for 0s done 4:40 PM for agents ",
+          "pre": 1,
+          "screen": "[<u[<u(B78 Resume this session with: claude --model sonnet --resume 064bb92a-18be-4fd8-bfba-4d06d093199a ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-5-5\",\"usage\":{\"total_input_tokens\":17500,\"total_output_tokens\":12,\"context_window_size\":1000000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":4,\"remaining_percentage\":96}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "input559OldQueue",
+      "evidence_id": "ev_e5f1afa88050abcbec66c5da934d772b45123b8bd1e33948bb9b643153b09f63",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "close",
+          "requests": [
+            {
+              "last": "[{\"type\":\"text\",\"text\":\"BEGIN495\"}]",
+              "model": "claude-haiku-4-5-20251001"
+            },
+            {
+              "last": "unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"BEGIN495\",\"cache_control\":{\"type\":\"ephemeral\"}}]",
+              "model": "claude-sonnet-4-6"
+            }
+          ],
+          "ready": true,
+          "before": "OSSSonnet4.6 MMOOOSSSSSS<tmp>/cwd 试试edit<filepath>to... 高强度/effort BEGIN495 Percolating 高强度/effort STATUS501 DONE481 ",
+          "pre": 2,
+          "screen": " Total cost: $0.0702 Total duration (API): 0s Total duration (wall): 1s Total code changes: 0 lines added, 0 lines removed Usage by model: claude-haiku-4-5: 17.5k input, 12 output, 0 cache read, 0 cache write ($0.0176) claude-sonnet-4-6: 17.5k input, 12 output, 0 cache read, 0 cache write ($0.0527) ",
+          "edited": null,
+          "status": "{\"model\":\"claude-sonnet-4-6\",\"usage\":{\"total_input_tokens\":35000,\"total_output_tokens\":24,\"context_window_size\":200000,\"current_usage\":{\"input_tokens\":17500,\"output_tokens\":12,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0},\"used_percentage\":9,\"remaining_percentage\":91}}",
+          "code": 129,
+          "signal": 0,
+          "log": [
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            },
+            {
+              "queue": false,
+              "wait": false,
+              "literal": false,
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

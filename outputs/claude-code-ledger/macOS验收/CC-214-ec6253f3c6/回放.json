@@ -1,0 +1,323 @@
+{
+  "id": "B2211",
+  "platform": "macOS arm64",
+  "upstream": "Claude Code 2.1.346",
+  "commit": "3c9e58e3",
+  "traces": [
+    {
+      "run": "cost569Up",
+      "evidence_id": "ev_a779e1cfb05ba4d58fcff142a3bf097d12077e993c131862e3bebd0a7224e68c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "single",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "system": "b34e6303e8",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 100,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00048000000000000007,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-sonnet-4-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "cost": 0.00048000000000000007,
+            "id": "c213c3ef-e32e-4c19-a88a-32014f542918",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "9686c0ad40",
+              "system": "dec6ad8f32",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "🤖 Generated with [Claude Code](https://claude.com/claude-code)\\n</system-reminder>\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 100,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00048000000000000007,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000,
+                "thinkingTokens": 0,
+                "cacheCreationEphemeral5mInputTokens": 0,
+                "cacheCreationEphemeral1hInputTokens": 0,
+                "canonicalModel": "claude-sonnet-4-6",
+                "provider": "firstParty",
+                "costBasis": "list"
+              }
+            },
+            "cost": 0.00048000000000000007,
+            "id": "ec9fe92c-4f2b-45b4-a604-6986ba13e570",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "cost569Old",
+      "evidence_id": "ev_67658ff0dec7b7916b567c3d8bd1396a9181bdccdb9cd1b403b4a522e242567f",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "single",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "system": "2b90e20b3c",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 100,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00048000000000000007,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000
+              }
+            },
+            "cost": 0.00048000000000000007,
+            "id": "10a42859-26b2-4286-96ae-a977411f7408",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "system": "adbfeecd3b",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 400,
+                "outputTokens": 32,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00168,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000
+              }
+            },
+            "cost": 0.00168,
+            "id": "c8057bab-5fdd-4f60-93b3-e730bd771ce1",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    },
+    {
+      "run": "cost569New",
+      "evidence_id": "ev_d3fdf88e6a2568d3141121fc6a8d3a6f6ffa5dc7a5db6ae7ce0959b02e97832c",
+      "exit": 0,
+      "rows": [
+        {
+          "key": "single",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "system": "e245a5b142",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 100,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00048000000000000007,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000
+              }
+            },
+            "cost": 0.00048000000000000007,
+            "id": "52605a2c-42b4-4dd9-a0d7-bbda4edaab8c",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        },
+        {
+          "key": "delta",
+          "requests": [
+            {
+              "phase": "start",
+              "schema": "e07e0a5b5c",
+              "system": "dc33d7768c",
+              "interrupted": false,
+              "unknown": false,
+              "continuation": false,
+              "last": "nd to this context unless it is highly relevant to your task.\\n</system-reminder>\\n\\n\"},{\"type\":\"text\",\"text\":\"FIRST507\",\"cache_control\":{\"type\":\"ephemeral\"}}]}",
+              "old": true,
+              "new": false,
+              "model": "claude-sonnet-4-6",
+              "thinking": false,
+              "read": false,
+              "toolsUsed": 0,
+              "cache": 3,
+              "turns": [
+                "user"
+              ]
+            }
+          ],
+          "first": {
+            "code": 0,
+            "signal": null,
+            "usage": 12,
+            "modelUsage": {
+              "claude-sonnet-4-6": {
+                "inputTokens": 100,
+                "outputTokens": 12,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0,
+                "webSearchRequests": 0,
+                "costUSD": 0.00048000000000000007,
+                "contextWindow": 200000,
+                "maxOutputTokens": 32000
+              }
+            },
+            "cost": 0.00048000000000000007,
+            "id": "788f6b2d-822d-4db2-93c0-e9279773c728",
+            "mode": "default",
+            "model": "claude-sonnet-4-6",
+            "answer": "DONE481",
+            "error": false
+          }
+        }
+      ]
+    }
+  ]
+}
