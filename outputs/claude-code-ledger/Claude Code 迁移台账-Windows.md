@@ -112,7 +112,7 @@
 | CC-214-3a54491c45 B2194 | 已迁移 | Win | 2.1.214 · 8353 | `` Fixed PowerShell tool commands hanging until timeout when a child process waited on standard input (Windows) `` | 主流程阻塞 | Codex（Windows） f6fe0f84 修复无输入时子进程挂起，CLI、文件和流模式、桌面通过。[验收](Windows验收/CC-214-3a54491c45/验收记录.md) |
 | CC-166-a06245a41c B1479 | 待核对 | Win | 2.1.166 · 9197 | `` Fixed PowerShell command validation occasionally hanging far past its time budget on Windows when a killed process's children held its output pipes `` | 主流程阻塞 |  |
 | CC-163-396274b9f3 B1452 | 待核对 | 共享 | 2.1.163 · 9220 | `` Fixed `claude -p` hanging forever after its final result when a backgrounded command never exits — background shells are now stopped ~5s after the result once stdin closes `` | 主流程阻塞 |  |
-| CC-140-7745cc91d7 B969 | 待核对 | Win | 2.1.140 · 9780 | `` Fixed a recurring event-loop stall on Windows when a missing executable (e.g. `gh`) triggered synchronous `where.exe` re-spawns on every check `` | 主流程阻塞 |  |
+| CC-140-7745cc91d7 B969 | 已迁移 | Win | 2.1.140 · 9780 | `` Fixed a recurring event-loop stall on Windows when a missing executable (e.g. `gh`) triggered synchronous `where.exe` re-spawns on every check `` | 主流程阻塞 | Codex（Windows） 385c767c Node 同步查询 12 次缺失命令，where.exe 从 12 次降至 0 次，安装后立即可见。[验收](Windows验收/CC-140-7745cc91d7/验收记录.md) |
 | CC-317-4d2c3136cc B6318 | 待核对 | Win | 2.1.317 · 3619 | `` Windows: Fixed every tool call being refused on some volumes where the native path lookup fails; the working-directory check now compares the folder's identity instead `` | 请求失败 |  |
 
 <a id="priority-6"></a>
