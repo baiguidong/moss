@@ -72,6 +72,16 @@ test('isolated side question uses one model request with no tools or executor ev
   expect(requests[0].tools || []).toHaveLength(0)
   expect(result.status).toBe('tool_unavailable')
 })
+test('a side question keeps the lead-in and explains the unavailable tool', async () => {
+  fetchMock = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () => stream([
+    { type: 'text', text: 'Let me check.' },
+    { type: 'tool_use', id: 'unexpected', name: 'Read', input: {} },
+  ], 'tool_use'), { preconnect: () => {} }))
+  const result = await runSideQuestion({ question: 'why?', cacheSafeParams: params(), isolated: true })
+  expect(result.status).toBe('tool_unavailable')
+  expect(result.response).toContain('Let me check.')
+  expect(result.response).toContain('tried to call Read')
+})
 test('isolated answers report output limits and use their own abort signal', async () => {
   fetchMock = spyOn(globalThis, 'fetch').mockImplementation(Object.assign(async () => stream([{ type: 'text', text: 'Partial answer' }], 'max_tokens'), { preconnect: () => {} }))
   const context = params()

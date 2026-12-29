@@ -219,14 +219,14 @@ function extractSideQuestionResponse(messages: Message[]): string | null {
   if (assistantBlocks.length > 0) {
     // Concatenate all text blocks (there's normally at most one, but be safe).
     const text = extractTextContent(assistantBlocks, '\n\n').trim()
-    if (text) return text
-
-    // No text — check if the model tried to call a tool despite instructions.
+    // A tool request may follow a short lead-in instead of an answer.
     const toolUse = assistantBlocks.find(b => b.type === 'tool_use')
     if (toolUse) {
       const toolName = 'name' in toolUse ? toolUse.name : 'a tool'
-      return `(The model tried to call ${toolName} instead of answering directly. Try rephrasing or ask in the main conversation.)`
+      const notice = `(The model tried to call ${toolName} instead of answering directly. Try rephrasing or ask in the main conversation.)`
+      return text ? `${text}\n\n${notice}` : notice
     }
+    if (text) return text
   }
 
   // No assistant content — likely API error exhausted retries. Surface the
