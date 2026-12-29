@@ -1,0 +1,430 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "captures": [
+    {
+      "k": "480Up",
+      "evidence_id": "ev_45c137ac98ea683eb2a0fa7622df30c2833211459bd9177feb9d781ebdf1c6e2",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-1900-settings",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool,count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-settings-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool,count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool,count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool,count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "k": "480Old",
+      "evidence_id": "ev_65333cf4271154cb2d8a9da4cf7fa69b0aaca1b5355a64cf17b48444e8dcf97d",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-1900-settings",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count,new_tool"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "user", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "user", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-settings-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "user", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ], [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count,new_tool"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "dynamic", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "dynamic", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool", "count" ], "dynamic", "/local261?replacement" ], [ "connected", [ "new_tool", "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ], [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "k": "480New",
+      "evidence_id": "ev_91cfbf53c6822d5fc965cb28f4aec18465384083765d0d83b48a585384313fcd",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-1900-settings",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-settings-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1900-cli-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_reconnect", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "k": "473NewC",
+      "evidence_id": "ev_50cdfd90d033f3ef86689cd5724b6533a7f9d642438283c15d6065e4228af802",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-1050-settings-base",
+          "initialize": [
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-settings-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-settings-toggle",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_toggle", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-settings-only",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-strictsettings-manual",
+          "initialize": [
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-cli-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-cli-toggle",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_toggle", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-cli-only",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-manual",
+          "initialize": [
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-toggle",
+          "initialize": [
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_toggle", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "k": "474NewC",
+      "evidence_id": "ev_dd80ef87b9a94d185fb48630bbe0c5928c88c5cce62d28ab6965a25a7ec5c0f9",
+      "exit": 0,
+      "cases": [
+        {
+          "key": "200-0-1050-settings-remove-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-cli-remove-manual",
+          "initialize": [
+            "/local261?replacement",
+            "/local261"
+          ],
+          "tools": [
+            "new_tool",
+            ""
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [] ], [ "mcp_reconnect", "error", [] ], [ "mcp_status", "success", [] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-settings-remove-toggle",
+          "initialize": [
+            "/local261?replacement",
+            "/local261",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-strictsettings-only",
+          "initialize": [
+            "/local261?replacement"
+          ],
+          "tools": [
+            "",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_status", "success", [] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "user", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-strictsettings-toggle",
+          "initialize": [
+            "/local261",
+            "/local261"
+          ],
+          "tools": [
+            "",
+            "count"
+          ],
+          "control": [ [ "mcp_set_servers", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ], [ "mcp_toggle", "success", [] ], [ "mcp_toggle", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "count" ], "dynamic", "/local261" ] ] ] ],
+          "exit": 0
+        },
+        {
+          "key": "200-0-1050-settingscli-only",
+          "initialize": [
+            "/local261?replacement",
+            "/local261?replacement"
+          ],
+          "tools": [
+            "new_tool",
+            "new_tool"
+          ],
+          "control": [ [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ] ] ], [ "mcp_reconnect", "success", [] ], [ "mcp_status", "success", [ [ "connected", [ "new_tool" ], "dynamic", "/local261?replacement" ] ] ] ],
+          "exit": 0
+        }
+      ]
+    }
+  ]
+}

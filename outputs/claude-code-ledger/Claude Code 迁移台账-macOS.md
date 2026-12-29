@@ -608,7 +608,7 @@
 | CC-299-76ab4a0e06 B5453 | 待核对 | 共享 | 2.1.299 · 4500 | `` Fixed MCP servers named `constructor` or `prototype` in an MCP config never being connected `` | 功能与兼容 |  |
 | CC-296-9224a0b537 B5373 | 待核对 | 共享 | 2.1.296 · 4681 | `` Fixed `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` re-running a finished turn after a restart when an MCP tool result had ended that turn `` | 功能与兼容 |  |
 | CC-296-25a2aefb61 B5352 | 待核对 | 共享 | 2.1.296 · 4660 | `` Fixed headless sessions starting a folder's `.mcp.json` or plugin MCP server that was switched off for that folder, after changing directory or reloading plugins `` | 功能与兼容 |  |
-| CC-295-833c56cbe3 B5310 | 待核对 | 共享 | 2.1.295 · 4831 | `` Fixed an MCP sign-in or reconnect that finishes late in headless and SDK sessions relisting a server set with `setMcpServers()` as your own `` | 功能与兼容 |  |
+| CC-295-833c56cbe3 B5310 | 部分覆盖 | 共享 | 2.1.295 · 4831 | `` Fixed an MCP sign-in or reconnect that finishes late in headless and SDK sessions relisting a server set with `setMcpServers()` as your own `` | 功能与兼容 | macOS · c4dd75f9 · 延迟重连后同名 SDK 替换仅保留一台服务，真实登录未验 · [验收](macOS验收/CC-295-833c56cbe3/验收记录.md) |
 | CC-295-e37c85fde7 B5298 | 待核对 | 共享 | 2.1.295 · 4818 | `` Fixed non-interactive sessions telling you about MCP servers that need authentication when your request doesn't use them `` | 功能与兼容 |  |
 | CC-295-c707640a40 B5267 | 待核对 | 共享 | 2.1.295 · 4786 | `` Fixed the notification for an MCP tool call that moved to the background showing a shortened task id `` | 功能与兼容 |  |
 | CC-295-7445faa604 B5262 | 待核对 | 共享 | 2.1.295 · 4781 | `` Fixed Claude not being told when you stop a long-running MCP tool call from the tasks panel or a connected client `` | 功能与兼容 |  |
