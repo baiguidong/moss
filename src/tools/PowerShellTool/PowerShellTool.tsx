@@ -36,6 +36,7 @@ import { trackGitOperations } from '../shared/gitOperationTracking.js';
 import { interpretCommandResult } from './commandSemantics.js';
 import { parsePowerShellCommand } from '../../utils/powershell/parser.js';
 import { powershellToolHasPermission } from './powershellPermissions.js';
+import { matchWildcardPattern, permissionRuleExtractPrefix } from '../../utils/permissions/shellRuleMatching.js';
 import { getDefaultTimeoutMs, getMaxTimeoutMs, getPrompt } from './prompt.js';
 import { hasSyncSecurityConcerns, isReadOnlyCommand, resolveToCanonical } from './readOnlyValidation.js';
 import { POWERSHELL_TOOL_NAME } from './toolName.js';
@@ -328,6 +329,15 @@ export const PowerShellTool = buildTool({
     }
     return {
       result: true
+    };
+  },
+  async preparePermissionMatcher({ command }) {
+    const text = command.trim();
+    const lower = text.toLowerCase();
+    return (pattern: string) => {
+      const prefix = permissionRuleExtractPrefix(pattern)?.toLowerCase();
+      if (prefix === undefined) return matchWildcardPattern(pattern, text, true);
+      return lower === prefix || lower.startsWith(prefix + ' ');
     };
   },
   async checkPermissions(input: PowerShellToolInput, context: Parameters<Tool['checkPermissions']>[1]): Promise<PermissionResult> {
