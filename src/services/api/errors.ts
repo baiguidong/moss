@@ -624,6 +624,18 @@ export function getAssistantMessageFromError(
     })
   }
 
+  // A gateway can refuse a request by policy even when the credentials are valid.
+  // Keep the SDK error category stable while displaying the provider's reason.
+  if (error instanceof APIError && error.status === 403 &&
+      (error.error as { error?: { type?: string } } | undefined)?.error?.type === 'permission_error') {
+    const upstreamError = formatAPIError(error)
+    return createAssistantAPIErrorMessage({
+      error: 'authentication_failed',
+      content: `${API_ERROR_MESSAGE_PREFIX}: ${upstreamError}`,
+      errorDetails: sanitizeAPIError(error) || upstreamError,
+    })
+  }
+
   // Generic handler for other 401/403 authentication errors
   if (
     error instanceof APIError &&

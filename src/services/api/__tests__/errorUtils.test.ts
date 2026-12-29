@@ -23,6 +23,18 @@ function assistantText(message: ReturnType<typeof getAssistantMessageFromError>)
 }
 
 describe('model API error formatting', () => {
+  test('a gateway permission refusal keeps its reason without suggesting a credential failure', () => {
+    const refusal = (status: number, type: string) => getAssistantMessageFromError(
+      APIError.generate(status, { error: { type, message: 'IP not allowed' } }, undefined, new Headers()),
+      'configured-model',
+    )
+    const denied = refusal(403, 'permission_error')
+    expect(assistantText(denied)).toBe('API Error: 403 IP not allowed')
+    expect(denied.error).toBe('authentication_failed')
+    expect(assistantText(refusal(403, 'authentication_error'))).toMatch(/credentials|authenticate/)
+    expect(assistantText(refusal(401, 'permission_error'))).toMatch(/credentials|authenticate/)
+  })
+
   test.each([
     [400, '400 Bad Request'],
     [403, '403 Forbidden'],
