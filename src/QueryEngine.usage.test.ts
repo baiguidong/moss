@@ -315,6 +315,33 @@ test('headless reset replaces history in place and retains MCP without an empty 
   }
 })
 
+test('headless skill failures return an explanation and respect user invocation limits', async () => {
+  const calls: string[] = []
+  const commands = ['restricted', 'broken'].map(name => ({
+    name, type: 'prompt' as const, description: 'Fixture skill', source: 'builtin' as const,
+    progressMessage: 'Fixture', contentLength: 10, userInvocable: name !== 'restricted',
+    async getPromptForCommand(): Promise<never> {
+      calls.push(name)
+      throw new Error('Fixture expansion failed')
+    },
+  }))
+  await runWithSessionIdContext(asSessionId(randomUUID()), root, async () => {
+    const store = createStore(getDefaultAppState())
+    const engine = new QueryEngine({ cwd: root, tools: [], commands, mcpClients: [], agents: [],
+      canUseTool: async () => ({ behavior: 'deny', message: 'Unavailable' }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'fixture', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    const results = []
+    for (const command of commands) {
+      for await (const message of engine.submitMessage('/' + command.name)) {
+        if (message.type === 'result' && message.subtype === 'success') results.push(message.result)
+      }
+    }
+    expect(calls).toEqual(['broken'])
+    expect(results).toEqual([expect.stringContaining('only be invoked by Moss'), 'Fixture expansion failed'])
+  })
+})
+
 test('local command output is on disk when the SDK reports success', async () => {
   delete process.env.CLAUDE_CODE_EAGER_FLUSH
   const sessionId = asSessionId(randomUUID())

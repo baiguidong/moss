@@ -256,7 +256,7 @@ import {
 } from 'src/utils/messages/mappers.js'
 import { createModelSwitchBreadcrumbs } from 'src/utils/messages.js'
 import { collectContextData } from 'src/commands/context/context-noninteractive.js'
-import { LOCAL_COMMAND_STDOUT_TAG } from 'src/constants/xml.js'
+import { LOCAL_COMMAND_STDERR_TAG, LOCAL_COMMAND_STDOUT_TAG } from 'src/constants/xml.js'
 import {
   statusListeners,
   type ClaudeAILimits,
@@ -956,6 +956,7 @@ export async function runHeadless(
     : undefined
   const messages: SDKMessage[] = []
   let lastMessage: SDKMessage | undefined
+  let localCommandFailed = false
   // Streamlined mode transforms messages when CLAUDE_CODE_STREAMLINED_OUTPUT=true and using stream-json
   // Build flag gates this out of external builds; env var is the runtime opt-in for ant builds
   const transformToStreamlined =
@@ -1022,6 +1023,14 @@ export async function runHeadless(
       if (needsFullArray) {
         messages.push(message)
       }
+      // One-shot commands report local stderr via the process exit code.
+      // The SDK result itself stays successful for a handled local command.
+      if (message.type === 'result') {
+        localCommandFailed = options.outputFormat !== 'stream-json' &&
+          lastMessage?.type === 'user' && 'isReplay' in lastMessage && lastMessage.isReplay === true &&
+          typeof lastMessage.message.content === 'string' &&
+          lastMessage.message.content.startsWith(`<${LOCAL_COMMAND_STDERR_TAG}>`)
+      }
       lastMessage = message
     }
   }
@@ -1060,7 +1069,7 @@ export async function runHeadless(
     await extractMemoriesModule.drainPendingExtraction()
   }
 
-  let exitCode = lastMessage?.type === 'result' && lastMessage?.is_error ? 1 : 0
+  let exitCode = lastMessage?.type === 'result' && (lastMessage.is_error || localCommandFailed) ? 1 : 0
   if (printWriteFailures && !isUsingSdkUrl) {
     await flushSessionStorage()
     const report = printWriteFailures.report(

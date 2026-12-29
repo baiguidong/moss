@@ -20,7 +20,7 @@ import { getAgentContext } from '../agentContext.js';
 import { createAttachmentMessage, getAttachmentMessages } from '../attachments.js';
 import { logForDebugging } from '../debug.js';
 import { isEnvTruthy } from '../envUtils.js';
-import { AbortError, MalformedCommandError } from '../errors.js';
+import { AbortError, errorMessage, MalformedCommandError } from '../errors.js';
 import { extractResultText, prepareForkedCommandContext } from '../forkedAgent.js';
 import { getFsImplementation } from '../fsOperations.js';
 import { isFullscreenEnvEnabled } from '../fullscreen.js';
@@ -515,6 +515,7 @@ async function getMessagesForSlashCommand(commandName: string, args: string, set
   // Check if the command is user-invocable
   // Skills with userInvocable === false can only be invoked by the model via SkillTool
   if (command.userInvocable === false) {
+    const resultText = `This skill can only be invoked by Moss, not directly by users. Ask Moss to use the "${commandName}" skill for you.`;
     return {
       messages: [createUserMessage({
         content: prepareUserContent({
@@ -522,9 +523,10 @@ async function getMessagesForSlashCommand(commandName: string, args: string, set
           precedingInputBlocks
         })
       }), createUserMessage({
-        content: `This skill can only be invoked by Moss, not directly by users. Ask Moss to use the "${commandName}" skill for you.`
+        content: resultText
       })],
       shouldQuery: false,
+      resultText,
       command
     };
   }
@@ -813,7 +815,7 @@ void command.load().then(mod => mod.call(onDone, {
                 content: `<local-command-stderr>${String(e)}</local-command-stderr>`
               })],
               shouldQuery: false,
-              ...(command.isMcp && { resultText: String(e) }),
+              resultText: command.isMcp ? String(e) : errorMessage(e),
               command
             };
           }
