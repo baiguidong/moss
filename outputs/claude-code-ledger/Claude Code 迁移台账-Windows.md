@@ -113,7 +113,7 @@
 | CC-166-a06245a41c B1479 | 已迁移 | Win | 2.1.166 · 9197 | `` Fixed PowerShell command validation occasionally hanging far past its time budget on Windows when a killed process's children held its output pipes `` | 主流程阻塞 | Codex（Windows） 88975697 解析超时后限时释放输出管道。子进程持有时重试间隔从 4691 降至 860 毫秒，桌面 827 毫秒。[验收](Windows验收/CC-166-a06245a41c/验收记录.md) |
 | CC-163-396274b9f3 B1452 | 待核对 | 共享 | 2.1.163 · 9220 | `` Fixed `claude -p` hanging forever after its final result when a backgrounded command never exits — background shells are now stopped ~5s after the result once stdin closes `` | 主流程阻塞 |  |
 | CC-140-7745cc91d7 B969 | 已迁移 | Win | 2.1.140 · 9780 | `` Fixed a recurring event-loop stall on Windows when a missing executable (e.g. `gh`) triggered synchronous `where.exe` re-spawns on every check `` | 主流程阻塞 | Codex（Windows） 385c767c Node 同步查询 12 次缺失命令，where.exe 从 12 次降至 0 次，安装后立即可见。[验收](Windows验收/CC-140-7745cc91d7/验收记录.md) |
-| CC-317-4d2c3136cc B6318 | 待核对 | Win | 2.1.317 · 3619 | `` Windows: Fixed every tool call being refused on some volumes where the native path lookup fails; the working-directory check now compares the folder's identity instead `` | 请求失败 |  |
+| CC-317-4d2c3136cc B6318 | 待核对 | Win | 2.1.317 · 3619 | `` Windows: Fixed every tool call being refused on some volumes where the native path lookup fails; the working-directory check now compares the folder's identity instead `` | 请求失败 | Codex（Windows） 模拟路径查询失败四项工具正常，真实特殊卷待验。[验收](Windows验收/CC-317-4d2c3136cc/验收记录.md) |
 
 <a id="priority-6"></a>
 ### 文件与搜索（19）
@@ -388,7 +388,7 @@
 | 编号与依据 | 状态 | 环境 | 版本 · 原文行 | 官方症状 | 原注与已有证据 | 负责人 · 结论 · 提交 · 验收 |
 |---|---|---|---|---|---|---|
 | CC-118-1c53272d7e B569 | 待核对 | Win+Linux | 2.1.118 · 10230 | `` Fixed credential save crash on Linux/Windows corrupting `~/.claude/.credentials.json` `` | 数据丢失 |  |
-| CC-265-e7985e6480 B3379 | 待核对 | Win | 2.1.265 · 7060 | `` Windows: Fixed Read, Write and Edit refusing every file ("symlink resolution changed after permission was checked") when running inside an AppContainer or restricted-token sandbox `` | 权限与隐私 |  |
+| CC-265-e7985e6480 B3379 | 待核对 | Win | 2.1.265 · 7060 | `` Windows: Fixed Read, Write and Edit refusing every file ("symlink resolution changed after permission was checked") when running inside an AppContainer or restricted-token sandbox `` | 权限与隐私 | Codex（Windows） 文件工具在模拟 realpath 错误下正常，未验受限令牌。[验收](Windows验收/CC-265-e7985e6480/验收记录.md) |
 | CC-281-9630c0e607 B4139 | 待核对 | Win | 2.1.281 · 6036 | `` Fixed `gcpAuthRefresh`/`awsAuthRefresh` login processes being left running (and holding their localhost callback port on Windows) when Claude Code exits or the refresh times out `` | 中断与重复执行 |  |
 | CC-290-23522e6231 B4998 | 待核对 | Win+Linux | 2.1.290 · 5133 | `` Fixed a freeze before the first request and in the `/sandbox` Config tab on Linux and WSL when a sandbox read rule such as `~/**/.env` covers a large folder `` | 主流程阻塞 |  |
 | CC-214-51cfcf4403 B2191 | 待核对 | Win | 2.1.214 · 8350 | `` Fixed streaming turns failing with "Socket is closed" behind corporate proxies on Windows `` | 请求失败 |  |
