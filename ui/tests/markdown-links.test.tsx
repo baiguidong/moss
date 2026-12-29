@@ -77,6 +77,18 @@ test('bare path candidates do not alter web links, existing links or code blocks
   expect(tree.children[1]).toEqual({ type: 'code', value: '/tmp/c' });
 });
 
+test('bare Windows path separators survive in conversation text and file targets', () => {
+  const path = 'C:\\notes\\.claude\\_build\\settings.json';
+  const source = 'Files ' + path + ' and \\_literal\\_';
+  const html = renderToStaticMarkup(<MarkdownRenderer content={source} />);
+  expect(html).toContain(path);
+  expect(html).toContain(' and _literal_');
+  const value = 'Files C:\\notes.claude_build\\settings.json and _literal_';
+  const tree: any = { type: 'root', children: [{ type: 'text', value, position: { start: { offset: 0 }, end: { offset: source.length } } }] };
+  remarkFileReferences()(tree, { value: source });
+  expect(tree.children.find((node: any) => node.type === 'link')?.url).toBe(path);
+});
+
 test('recognizes fullwidth home paths in conversation text', () => {
   const tree: any = { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: '图片：～/Downloads/123.jpeg' }] }] };
   remarkFileReferences()(tree);
