@@ -1,0 +1,28 @@
+{
+  "id": "CC-323-2e2e6d70bb",
+  "reaSeed": "ev_e3265eb3e3280a285cb380bf0bdd48ddf4444a08f7dfc3e2cbe3b3b4cacf97b9",
+  "terminal": {
+    "official": "memory selector",
+    "moss": "no equivalent selector observed"
+  },
+  "cdp": {
+    "action": [
+      "更多功能",
+      "概览",
+      "全局记忆"
+    ],
+    "opened": [
+      [
+        "work/item.md",
+        "FIRST401"
+      ],
+      [
+        "work-extra/item.md",
+        "SECOND401"
+      ]
+    ],
+    "diskMatches": true,
+    "exit": 0
+  },
+  "status": "partial-coverage"
+}

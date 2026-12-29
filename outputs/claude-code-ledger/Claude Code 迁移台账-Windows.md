@@ -122,7 +122,7 @@
 |---|---|---|---|---|---|---|
 | CC-332-aa056fe626 B8197 | 待核对 | 共享 | 2.1.332 · 1542 | `` Fixed a long README in a design system moved from standalone Claude Design losing its list of files to load when Claude starts a deck or design `` | 数据丢失 |  |
 | CC-325-09da6ea42b B6938 | 待核对 | 共享 | 2.1.325 · 2761 | `` Fixed an approved plan edit being lost when the `plansDirectory` folder can't take it: the plan is now saved in the default plans folder, and a warning says where and why `` | 数据丢失 |  |
-| CC-323-2e2e6d70bb B6762 | 待核对 | Win | 2.1.323 · 2990 | `` Fixed `/memory` showing wrong or roundabout paths for folders whose names start with the working directory's or home folder's name, and losing slashes in the file path on Windows `` | 数据丢失 |  |
+| CC-323-2e2e6d70bb B6762 | 部分覆盖 | Win | 2.1.323 · 2990 | `` Fixed `/memory` showing wrong or roundabout paths for folders whose names start with the working directory's or home folder's name, and losing slashes in the file path on Windows `` | 数据丢失 | Codex（Windows） 桌面同名前缀目录的同名文件路径及正文对应。CLI 未打开同类 /memory 菜单。[验收](Windows验收/CC-323-2e2e6d70bb/验收记录.md) |
 | CC-212-90f7dd80d2 B2154 | 待核对 | 共享 | 2.1.212 · 8411 | `` Fixed diff previews losing their line numbers and +/- markers in narrow layouts `` | 数据丢失 |  |
 | CC-345-2fe8d0a64d B9455 | 待核对 | 共享 | 2.1.345 · 128 | `` Fixed `claude purge` reporting success while leaving data behind when `~/.claude/projects`, or a project's folder in it, is a symlink; it now exits with status 1 and lists what to delete by hand `` | 权限与隐私 |  |
 | CC-334-353b37bec2 B8594 | 待核对 | 共享 | 2.1.334 · 969 | `` Fixed `claude purge` reporting success when the history file is a symlink: it now reports that item as not deleted and says where to remove the prompts `` | 权限与隐私 |  |
@@ -274,7 +274,7 @@
 | CC-330-344fefa668 B7897 | 待核对 | 共享 | 2.1.330 · 1804 | `` Fixed the rest of what you were typing being lost when a plan arrived in fullscreen mode `` | 数据丢失 |  |
 | CC-328-d8fe995637 B7616 | 待核对 | 共享 | 2.1.328 · 2075 | `` Fixed Esc often being lost at a permission prompt or question when you typed straight after it; in terminals that send Alt as Esc and a key, an unused Alt or Option key now declines there `` | 数据丢失 |  |
 | CC-327-511bf2897f B7458 | 待核对 | 共享 | 2.1.327 · 2232 | `` Fixed a settings change from `/config` and similar commands failing to save with no warning; a line under the prompt now says so `` | 数据丢失 |  |
-| CC-326-3f804bdcf7 B7213 | 待核对 | Win | 2.1.326 · 2530 | `` Fixed Windows paths in Claude's responses losing the backslash before folders like `.claude` or `_build` `` | 数据丢失 |  |
+| CC-326-3f804bdcf7 B7213 | 已迁移 | Win | 2.1.326 · 2530 | `` Fixed Windows paths in Claude's responses losing the backslash before folders like `.claude` or `_build` `` | 数据丢失 | Codex（Windows） c3fc4186 正文路径保留分隔符，链接目标、会话搜索、终端和桌面复验通过。[验收](Windows验收/CC-326-3f804bdcf7/验收记录.md) |
 | CC-326-6535636746 B7208 | 待核对 | 共享 | 2.1.326 · 2525 | `` Fixed undo (Ctrl+_) losing the last words typed when pressed after deleting a line or word `` | 数据丢失 |  |
 | CC-326-f97137b75e B7090 | 待核对 | 共享 | 2.1.326 · 2406 | `` Fixed a message typed over the startup auto mode offer being lost, and its Enter accepting the offer `` | 数据丢失 |  |
 | CC-316-c739643127 B6215 | 待核对 | 共享 | 2.1.316 · 3652 | `` Fixed some network requests hanging when a compressed response was cut off or corrupted `` | 数据丢失 |  |
