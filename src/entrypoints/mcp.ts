@@ -16,6 +16,7 @@ import {
   type ToolUseContext,
 } from '../Tool.js'
 import { getTools } from '../tools.js'
+import { getAgentDefinitionsWithOverrides } from '../tools/AgentTool/loadAgentsDir.js'
 import { BASH_TOOL_NAME } from '../tools/BashTool/toolName.js'
 import { getSimplePrompt } from '../tools/BashTool/prompt.js'
 import { getTaskOutputPath } from '../utils/task/diskOutput.js'
@@ -48,6 +49,7 @@ export async function startMCPServer(
     READ_FILE_STATE_CACHE_SIZE,
   )
   setCwd(cwd)
+  const agentDefinitions = await getAgentDefinitionsWithOverrides(cwd)
   const server = new Server(
     {
       name: 'claude/tengu',
@@ -98,7 +100,7 @@ export async function startMCPServer(
               description: tool.name === BASH_TOOL_NAME ? getSimplePrompt('mcp') : await tool.prompt({
                 getToolPermissionContext: async () => toolPermissionContext,
                 tools,
-                agents: [],
+                agents: agentDefinitions.activeAgents,
               }),
               inputSchema: zodToJsonSchema(tool.inputSchema) as ToolInput,
               outputSchema,
@@ -134,9 +136,9 @@ export async function startMCPServer(
           isNonInteractiveSession: true,
           debug,
           verbose,
-          agentDefinitions: { activeAgents: [], allAgents: [] },
+          agentDefinitions,
         },
-        getAppState: () => getDefaultAppState(),
+        getAppState: () => ({ ...getDefaultAppState(), agentDefinitions }),
         setAppState: () => {},
         messages: [],
         readFileState: readFileStateCache,
