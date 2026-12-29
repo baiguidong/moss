@@ -2183,7 +2183,13 @@ export function isNormalizedCdCommand(command: string): boolean {
   const stripped = stripSafeWrappers(command)
   const parsed = tryParseShellCommand(stripped)
   if (parsed.success && parsed.tokens.length > 0) {
-    const cmd = parsed.tokens[0]
+    // Bash's builtin executes in the current shell, so its cd persists.
+    let index = 0
+    while (parsed.tokens[index] === 'builtin') {
+      index++
+      if (parsed.tokens[index] === '--') index++
+    }
+    const cmd = parsed.tokens[index]
     return cmd === 'cd' || cmd === 'pushd' || cmd === 'popd'
   }
   return /^(?:cd|pushd|popd)(?:\s|$)/.test(stripped)

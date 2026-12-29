@@ -5,7 +5,7 @@ import { join } from 'path'
 import { getEmptyToolPermissionContext, type ToolUseContext } from '../../Tool.js'
 import { resetCurrentSessionSettingsCache } from '../../utils/settings/settingsCache.js'
 import { checkCommandOperatorPermissions } from './bashCommandHelpers.js'
-import { bashToolHasPermission } from './bashPermissions.js'
+import { bashToolHasPermission, isNormalizedCdCommand } from './bashPermissions.js'
 import { checkReadGlobRestrictions } from './pathValidation.js'
 import { BashTool } from './BashTool.js'
 import { hasPermissionsToUseTool } from '../../utils/permissions/permissions.js'
@@ -53,6 +53,25 @@ const checkers = {
   isNormalizedCdCommand: (cmd: string) => cmd.startsWith('cd '),
   isNormalizedGitCommand: (cmd: string) => cmd.startsWith('git '),
 }
+
+test('granting builtin cd does not grant a following git command in the new directory', async () => {
+  const context = {
+    getAppState: () => ({
+      toolPermissionContext: {
+        ...getEmptyToolPermissionContext(),
+        alwaysAllowRules: { session: ['Bash(builtin cd *)'] },
+      },
+    }),
+    options: { isNonInteractiveSession: true },
+    abortController: new AbortController(),
+  } as ToolUseContext
+  const result = await bashToolHasPermission(
+    { command: 'builtin cd src && git status --short' }, context,
+  )
+  expect(result.behavior).toBe('ask')
+  expect(isNormalizedCdCommand('builtin cd src')).toBe(true)
+  expect(isNormalizedCdCommand('echo builtin cd src')).toBe(false)
+})
 
 for (const command of ['cd sub | cd sub | echo ok', 'cd sub | git --version']) {
   test('pipeline deny precedes the directory change prompt for ' + command, async () => {
