@@ -3049,14 +3049,16 @@ function runHeadlessStreaming(
             }
             elicitationRegistered.delete(serverName)
             const result = await reconnectMcpServerImpl(serverName, config)
+            // A reconnect must not register a settings server as an SDK-owned server.
+            dynamicMcpState = updateDynamicMcpServer(dynamicMcpState, result.client, result.tools)
             // Update appState.mcp with the new client, tools, commands, and resources
             setAppState(prev => ({
               ...prev,
               mcp: {
                 ...prev.mcp,
-                clients: prev.mcp.clients.map(c =>
-                  c.name === serverName ? result.client : c,
-                ),
+                clients: prev.mcp.clients.some(c => c.name === serverName)
+                  ? prev.mcp.clients.map(c => c.name === serverName ? result.client : c)
+                  : [...prev.mcp.clients, result.client],
                 tools: [
                   ...reject(prev.mcp.tools, t => toolBelongsToMcpServer(t, serverName)),
                   ...result.tools,
@@ -3073,21 +3075,6 @@ function runHeadlessStreaming(
                     : omit(prev.mcp.resources, serverName),
               },
             }))
-            // Also update dynamicMcpState so run() picks up the new tools
-            // on the next turn (run() reads dynamicMcpState, not appState)
-            dynamicMcpState = {
-              ...dynamicMcpState,
-              clients: [
-                ...dynamicMcpState.clients.filter(c => c.name !== serverName),
-                result.client,
-              ],
-              tools: [
-                ...dynamicMcpState.tools.filter(
-                  t => !toolBelongsToMcpServer(t, serverName),
-                ),
-                ...result.tools,
-              ],
-            }
             if (result.client.type === 'connected') {
               registerElicitationHandlers([result.client])
               sendControlResponseSuccess(message)
