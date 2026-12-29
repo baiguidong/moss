@@ -393,7 +393,7 @@ function getRestoreOptionConversationText(option: RestoreOption): string {
       return 'Messages after this point will be summarized.';
     case 'both':
     case 'conversation':
-      return 'The conversation will be forked.';
+      return 'The conversation goes back to before this message.';
     case 'code':
     case 'nevermind':
       return 'The conversation will be unchanged.';
