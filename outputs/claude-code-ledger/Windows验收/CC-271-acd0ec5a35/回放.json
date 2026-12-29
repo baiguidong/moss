@@ -1,0 +1,43 @@
+{
+  "id": "CC-271-acd0ec5a35",
+  "official": "2.1.346 win32",
+  "rea": {
+    "outside414": "ev_77437b74ff79599dcddeeb4c424ffff9942f3e5d2694e2053cc1887b3f14af21",
+    "outside414off": "ev_06a3798121d427062bc12acfed12250087ba6e9eb13f26328e212041cb4cfc26",
+    "outside415": "ev_0caed3c831c52ed1602f7e1a73cc3b5315c605b0caa18d2dd4c56318af5383f8"
+  },
+  "beforeOutsideRead": true,
+  "enabled": [
+    "inside",
+    "deny",
+    "ask",
+    "ask",
+    "ask",
+    "ask",
+    "safetyCheck"
+  ],
+  "disabled": [
+    "inside",
+    "outside",
+    "outside",
+    "outside",
+    "gitVersion",
+    "missingAfterCd",
+    "safetyCheck"
+  ],
+  "electron": {
+    "default": [
+      "denied",
+      "promptRejected"
+    ],
+    "bypass": [
+      "denied"
+    ],
+    "outsideMarker": false,
+    "exit": [
+      0,
+      0
+    ]
+  },
+  "commit": "f1eec684"
+}
