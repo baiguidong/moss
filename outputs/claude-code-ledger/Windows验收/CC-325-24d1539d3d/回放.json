@@ -1,0 +1,10 @@
+{
+  "id": "CC-325-24d1539d3d",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "evidence_id": "ev_4c5218f77179b789e51f02bf15e264bb43f5ebb18ef7403838a1d64a28f9ad01",
+  "pathEntry": "C:\\System Volume Information",
+  "official": {"exit": 0, "elapsedMs": 2168, "error": false},
+  "mossBaseline": {"exit": 0, "elapsedMs": [6978, 6921]},
+  "mossInaccessiblePath": {"exit": 0, "elapsedMs": [6717, 6634]},
+  "status": "sample-consistent"
+}
