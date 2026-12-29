@@ -143,6 +143,38 @@ test('background config writes respect another process holding the lock, includi
   expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual({ numStartups: 77, projects: { keep: {} } })
 })
 
+test('read-only config keeps optional changes in memory and rejects required writes', () => {
+  const source = '{"numStartups":17,"projects":{"keep":{}}}'
+  writeFileSync(file, source)
+  const child = spawnSync(process.execPath, ['-e', `
+    import { mock } from 'bun:test'
+    import assert from 'node:assert/strict'
+    mock.module('color-diff-napi', () => ({ ColorDiff: {}, ColorFile: {}, getSyntaxTheme: () => ({}) }))
+    const { getFsImplementation } = await import('./src/utils/fsOperations.ts')
+    const { enableConfigs, getGlobalConfig, saveGlobalConfig, saveCurrentProjectConfig } = await import('./src/utils/config.ts')
+    enableConfigs()
+    const fs = getFsImplementation()
+    const mkdir = fs.mkdirSync
+    fs.mkdirSync = (dir, ...args) => {
+      if (dir === process.env.MOSS_CONFIG_DIR) {
+        throw Object.assign(new Error('read only'), { code: 'EROFS' })
+      }
+      return mkdir.call(fs, dir, ...args)
+    }
+    const update = current => ({ ...current, numStartups: current.numStartups + 1 })
+    saveGlobalConfig(update)
+    saveCurrentProjectConfig(current => ({ ...current, lastCost: 1 }))
+    saveGlobalConfig(update)
+    assert.equal(getGlobalConfig().numStartups, 19)
+    assert(getGlobalConfig().projects.keep)
+    assert(Object.values(getGlobalConfig().projects).some(p => p.lastCost === 1))
+    assert.throws(() => saveGlobalConfig(update, { requireLock: true }))
+  `], { env: { ...process.env, NODE_ENV: 'production', MOSS_CONFIG_DIR: root }, encoding: 'utf8' })
+  expect(child.status).toBe(0)
+  expect(child.stderr.match(/Moss cannot write/g)).toHaveLength(1)
+  expect(readFileSync(file, 'utf8')).toBe(source)
+})
+
 test('a failed config re-read skips the save and allows a later retry', () => {
   const source = '{"numStartups":17,"projects":{"keep":{}}}'
   writeFileSync(file, source)

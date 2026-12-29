@@ -579,6 +579,10 @@ export function saveGlobalConfig(
     return
   }
 
+  if (memoryOnlyConfigFile && memoryOnlyConfigFile === getGlobalMossFile() && !options?.requireLock) {
+    writeThroughGlobalConfigCache(updater(getGlobalConfig()))
+    return
+  }
   let written: GlobalConfig | null = null
   try {
     const didWrite = saveConfigWithLock(
@@ -817,12 +821,20 @@ export function getCustomApiKeyStatus(
   return 'new'
 }
 
+let memoryOnlyConfigFile: string | undefined
+
 function saveFallbackConfig(config: GlobalConfig): void {
   const file = getGlobalMossFile()
   try {
     saveConfig(file, config, DEFAULT_GLOBAL_CONFIG)
   } catch (error) {
     const code = getErrnoCode(error)
+    if (code === 'EACCES' || code === 'EROFS' || code === 'EPERM') {
+      memoryOnlyConfigFile = file
+      writeThroughGlobalConfigCache(config)
+      process.stderr.write(`Moss cannot write ${file} (${code}). Configuration changes will only last for this session.\n`)
+      return
+    }
     if (!printWriteFailures || (code !== 'EIO' && code !== 'ENOSPC' && code !== 'EDQUOT')) throw error
     printWriteFailures.record('global_config', code, file)
     logForDebugging(`Config fallback write also failed; continuing without persisting: ${code}`, { level: 'error' })
@@ -1364,6 +1376,15 @@ export function saveCurrentProjectConfig(
   }
   const absolutePath = getProjectPathForConfig()
 
+  if (memoryOnlyConfigFile && memoryOnlyConfigFile === getGlobalMossFile() && !options?.requireLock) {
+    const current = getGlobalConfig()
+    const project = updater(current.projects?.[absolutePath] ?? DEFAULT_PROJECT_CONFIG)
+    writeThroughGlobalConfigCache({
+      ...current,
+      projects: { ...current.projects, [absolutePath]: project },
+    })
+    return
+  }
   let written: GlobalConfig | null = null
   try {
     const didWrite = saveConfigWithLock(
