@@ -46,6 +46,7 @@ import { getCurrentWorktreeSession } from '../../utils/worktree.js'
 import { clearSessionCaches } from './caches.js'
 
 export async function clearConversation({
+  options,
   setMessages,
   readFileState,
   discoveredSkillNames,
@@ -54,6 +55,7 @@ export async function clearConversation({
   setAppState,
   setConversationId,
 }: {
+  options?: { isNonInteractiveSession?: boolean }
   setMessages: (updater: (prev: Message[]) => Message[]) => void
   readFileState: FileStateCache
   discoveredSkillNames?: Set<string>
@@ -176,8 +178,9 @@ export async function clearConversation({
           trackedFiles: new Set(),
           snapshotSequence: 0,
         },
-        // Reset MCP state to default to trigger re-initialization.
-        mcp: {
+        // The REPL reconnects on reset. Headless hosts retain their
+        // existing connections and tool catalog across conversation IDs.
+        mcp: options?.isNonInteractiveSession ? prev.mcp : {
           clients: [],
           tools: [],
           commands: [],

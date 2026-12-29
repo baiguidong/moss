@@ -548,7 +548,11 @@ export class QueryEngine {
       // slash-command processing) keeps the no-op — nothing else calls
       // setMessages past that point.
       setMessages: fn => {
-        this.mutableMessages = fn(this.mutableMessages)
+        // The next print turn reuses the caller's original history array.
+        const next = fn(this.mutableMessages)
+        if (next !== this.mutableMessages) {
+          this.mutableMessages.splice(0, this.mutableMessages.length, ...next)
+        }
       },
       onChangeAPIKey: () => {},
       handleElicitation: this.config.handleElicitation,

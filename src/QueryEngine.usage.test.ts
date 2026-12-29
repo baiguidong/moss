@@ -254,6 +254,36 @@ test('unknown SDK commands reach the model intact, while unavailable built-ins s
   })
 })
 
+test('headless reset replaces history in place and retains MCP without an empty assistant turn', async () => {
+  const { default: clear } = await import('./commands/clear/index.js')
+  const { createUserMessage } = await import('./utils/messages.js')
+  const { getSessionId, getSessionEngineDir, switchSession } = await import('./bootstrap/state.js')
+  const original = getSessionId()
+  const dir = getSessionEngineDir()
+  const before = asSessionId(randomUUID())
+  const store = createStore(getDefaultAppState())
+  const mcp = store.getState().mcp
+  const history = [createUserMessage({ content: 'before reset' })]
+  expect(clear.supportsNonInteractive).toBe(true)
+  switchSession(before, root)
+  try {
+    const engine = new QueryEngine({ cwd: root, tools: [], commands: [clear], mcpClients: [], agents: [],
+      initialMessages: history, canUseTool: async (_, input) => ({ behavior: 'allow', updatedInput: input }),
+      getAppState: store.getState, setAppState: store.setState, readFileCache: new Map() as any,
+      userSpecifiedModel: 'fixture', customSystemPrompt: 'Fixture', thinkingConfig: { type: 'disabled' } })
+    const events = []
+    for await (const event of engine.submitMessage('/reset')) events.push(event)
+    expect(getSessionId()).not.toBe(before)
+    expect(events.at(-1)).toMatchObject({ type: 'result', subtype: 'success', result: '', session_id: getSessionId() })
+    expect(events.some(event => event.type === 'assistant')).toBe(false)
+    expect(JSON.stringify(history)).not.toContain('before reset')
+    expect(JSON.stringify(history)).toContain('<command-name>/clear</command-name>')
+    expect(store.getState().mcp).toBe(mcp)
+  } finally {
+    switchSession(original, dir)
+  }
+})
+
 test('local command output is on disk when the SDK reports success', async () => {
   delete process.env.CLAUDE_CODE_EAGER_FLUSH
   const sessionId = asSessionId(randomUUID())

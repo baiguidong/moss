@@ -367,6 +367,16 @@ export async function processSlashCommand(inputString: string, precedingInputBlo
         fallbackText = formatMcpText(context)
       } else if (commandName === 'config') {
         fallbackText = formatConfigText()
+      } else if (['clear', 'reset', 'new'].includes(commandName)) {
+        fallbackText = `/${commandName} isn't available in this environment.`
+        return {
+          messages: [
+            createCommandInputMessage(inputString),
+            createCommandInputMessage(`<local-command-stdout>${fallbackText}</local-command-stdout>`),
+          ],
+          shouldQuery: false,
+          resultText: fallbackText,
+        }
       } else {
         fallbackText = `/${commandName} is not available in this mode.`
       }
@@ -752,7 +762,9 @@ void command.load().then(mod => mod.call(onDone, {
 
             // Text result — use system message so it doesn't render as a user bubble
             return {
-              messages: [userMessage, createCommandInputMessage(`<local-command-stdout>${result.value}</local-command-stdout>`)],
+              messages: context.options.isNonInteractiveSession && !result.value
+                ? [userMessage]
+                : [userMessage, createCommandInputMessage(`<local-command-stdout>${result.value}</local-command-stdout>`)],
               shouldQuery: false,
               command,
               resultText: result.value
