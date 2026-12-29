@@ -1295,8 +1295,9 @@ function runHeadlessStreaming(
 
   // Auto-resume interrupted turns on restart so CC continues from where it
   // left off without requiring the SDK to re-send the prompt.
-  const resumeInterruptedTurnEnv =
-    process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN
+  const resumeInterruptedTurnEnv = isEnvTruthy(
+    process.env.CLAUDE_CODE_RESUME_INTERRUPTED_TURN,
+  )
   // The transcript can contain a prompt for which no response was saved.
   // Synthetic continuations after tool calls are not client prompts.
   const unansweredUuid = turnInterruptionState?.kind === 'interrupted_prompt' &&
