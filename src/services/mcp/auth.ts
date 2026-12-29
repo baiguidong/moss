@@ -203,6 +203,8 @@ function createAuthFetch(): FetchLike {
   return async (url: string | URL, init?: RequestInit) => {
     const timeoutSignal = AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS)
     const isPost = init?.method?.toUpperCase() === 'POST'
+    // OAuth POST bodies contain credentials even if fetch strips Authorization.
+    if (isPost) init = { ...init, redirect: 'error' }
 
     // No existing signal - just use timeout
     if (!init?.signal) {
@@ -499,7 +501,7 @@ async function revokeToken({
   }
 
   try {
-    await axios.post(endpoint, params, { headers })
+    await axios.post(endpoint, params, { headers, maxRedirects: 0 })
     logMCPDebug(serverName, `Successfully revoked ${tokenTypeHint}`)
   } catch (error: unknown) {
     // Fallback for non-RFC-7009-compliant servers that require Bearer auth
@@ -517,6 +519,7 @@ async function revokeToken({
       params.delete('client_id')
       params.delete('client_secret')
       await axios.post(endpoint, params, {
+        maxRedirects: 0,
         headers: { ...headers, Authorization: `Bearer ${accessToken}` },
       })
       logMCPDebug(
@@ -1416,6 +1419,7 @@ export async function performMCPOAuthFlow(
           // Pass the scope and resource_metadata from WWW-Authenticate header if available
           const result = await sdkAuth(provider, {
             serverUrl: serverConfig.url,
+            fetchFn: createAuthFetch(),
             scope: wwwAuthParams.scope,
             resourceMetadataUrl: wwwAuthParams.resourceMetadataUrl,
           })
@@ -1460,6 +1464,7 @@ export async function performMCPOAuthFlow(
     logMCPDebug(serverName, `Completing auth flow with authorization code`)
     const result = await sdkAuth(provider, {
       serverUrl: serverConfig.url,
+      fetchFn: createAuthFetch(),
       authorizationCode,
       resourceMetadataUrl: wwwAuthParams.resourceMetadataUrl,
     })

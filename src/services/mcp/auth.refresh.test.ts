@@ -135,3 +135,28 @@ test('clearing MCP credentials during refresh discards the late response', async
   expect(result).toBeUndefined()
   expect(value).toEqual({})
 })
+
+test('OAuth POST requests do not forward tokens through redirects', async () => {
+  const lockfile = await import('../../utils/lockfile.js')
+  using lock = spyOn(lockfile, 'lock').mockResolvedValue(async () => {})
+  let value = {}
+  using storage = spyOn(secureStorage, 'getSecureStorage').mockReturnValue({
+    read: () => value, readAsync: async () => value,
+    update: data => { value = data; return { success: true } },
+  } as ReturnType<typeof secureStorage.getSecureStorage>)
+  const provider = new McpAuthProvider('redirect', {
+    type: 'http', url: 'https://example.invalid', oauth: { clientId: 'fixture' },
+  })
+  provider.setMetadata({
+    issuer: 'https://example.invalid', authorization_endpoint: 'https://example.invalid/auth',
+    token_endpoint: 'https://example.invalid/token', response_types_supported: ['code'],
+  })
+  await provider.saveTokens({
+    access_token: 'old', refresh_token: 'fixture', token_type: 'Bearer', expires_in: 0,
+  })
+  using request = spyOn(globalThis, 'fetch').mockResolvedValue(
+    Response.json({ access_token: 'next', token_type: 'Bearer' }),
+  )
+  await provider.refreshAuthorization('fixture')
+  expect(request.mock.calls[0]?.[1]?.redirect).toBe('error')
+})
