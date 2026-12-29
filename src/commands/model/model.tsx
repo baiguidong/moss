@@ -7,11 +7,12 @@ import { COMMON_HELP_ARGS, COMMON_INFO_ARGS } from '../../constants/xml.js';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from '../../services/analytics/index.js';
 import { useAppState, useSetAppState } from '../../state/AppState.js';
 import type { LocalJSXCommandCall } from '../../types/command.js';
+import { resolveContextWindowForModel } from '../../utils/context.js';
 import type { EffortLevel } from '../../utils/effort.js';
 import { isFastModeAvailable, isFastModeEnabled, isFastModeSupportedByModel } from '../../utils/fastMode.js';
 import { MODEL_ALIASES } from '../../utils/model/aliases.js';
 import { checkOpus1mAccess, checkSonnet1mAccess } from '../../utils/model/check1mAccess.js';
-import { getDefaultMainLoopModelSetting, isOpus1mMergeEnabled, renderDefaultModelSetting } from '../../utils/model/model.js';
+import { getDefaultMainLoopModelSetting, getMarketingNameForModel, isOpus1mMergeEnabled, renderDefaultModelSetting } from '../../utils/model/model.js';
 import { isModelAllowed } from '../../utils/model/modelAllowlist.js';
 import { validateModel } from '../../utils/model/validateModel.js';
 function ModelPickerWrapper(t0) {
@@ -211,6 +212,12 @@ function SetModelAndClose({
       }
       if (wasFastModeToggledOn === false) {
         message += ` · Fast mode OFF`;
+      }
+      if (modelValue && !isKnownAlias(modelValue) && !/\[1m\]$/i.test(modelValue) && !getMarketingNameForModel(modelValue)) {
+        const { contextWindow, isDefault } = resolveContextWindowForModel(modelValue);
+        if (isDefault) {
+          message += `\nMoss doesn't recognize this model. Auto-compact assumes a context window of ${contextWindow.toLocaleString('en-US')} tokens. You can set the window in model settings.`;
+        }
       }
       onDone(message);
     }
