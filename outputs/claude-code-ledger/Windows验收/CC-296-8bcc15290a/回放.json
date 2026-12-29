@@ -1,0 +1,29 @@
+{
+  "id": "CC-296-8bcc15290a",
+  "rea": "7.2.0 inspect-web-network-capture",
+  "official": {
+    "defaultExistingUserDirectory": {
+      "evidence_id": "ev_8289d9d0bf32bd5fb0e9272298042674c8295f286ee2c753bfa919205343d827",
+      "result": "dangerous removal confirmation",
+      "executed": false
+    },
+    "bypassNonexistentUserDirectory": {
+      "evidence_id": "ev_6d3dcb203ac3b12c2a6dd6ef9196c962ad705a7f7ec2c63e9e587b915cba3817",
+      "result": "completed with no output",
+      "executed": false
+    }
+  },
+  "before": {
+    "mode": "bypassPermissions",
+    "result": "Bash completed with no output",
+    "path": "/c/Users/B4539"
+  },
+  "fixed": {
+    "mode": "bypassPermissions",
+    "result": "dangerous rm operation detected",
+    "path": "/c/Users/B4539",
+    "executed": false,
+    "product_commit": "0ec2999d"
+  },
+  "status": "partial-coverage"
+}
