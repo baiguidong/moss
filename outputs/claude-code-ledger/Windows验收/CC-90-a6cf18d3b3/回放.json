@@ -1,5 +1,13 @@
 {
   "id": "CC-90-a6cf18d3b3",
+  "parserEncoding": {
+    "commit": "b035dbe9",
+    "sample": "common431",
+    "containsReplacementCharacter": { "official": false, "before": true, "fixed": false },
+    "electronRead": "READ432",
+    "electronExit": 0,
+    "testsPassed": 17
+  },
   "official": "2.1.346 win32",
   "rea": {
     "common431": "ev_e1e2e1a1e0b0f6f60a71818e5df9ce115d47150272859699f46ec20bdc69fa4b"
