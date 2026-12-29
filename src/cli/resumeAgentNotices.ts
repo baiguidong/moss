@@ -19,10 +19,11 @@ export async function resumeAgentNotices(
     if (message.type !== 'user') continue
     const content = message.message?.content
     if (typeof content === 'string' && content.startsWith('<task-notification>')) {
-      const id = content.match(/<task-id>([^<]+)<\/task-id>/)?.[1]
-      const agent = id && toAgentId(id)
-      if (agent && /<status>(completed|failed|stopped|killed)<\/status>/.test(content)) {
-        launched.delete(agent)
+      if (/<status>(completed|failed|stopped|killed)<\/status>/.test(content)) {
+        for (const match of content.matchAll(/<task-id>([^<]+)<\/task-id>/g)) {
+          const agent = toAgentId(match[1]!)
+          if (agent) launched.delete(agent)
+        }
       }
     }
     const result = message.toolUseResult
@@ -39,23 +40,28 @@ export async function resumeAgentNotices(
     launched.set(id, chars.length > 256 ? chars.slice(0, 255).join('') + '\u2026' : clean || id)
   }
 
-  const notices = []
+  const unfinished = []
   for (const [id, description] of launched) {
     // A missing or malformed sidecar must not prevent resuming the main session.
     const metadata = await readMetadata(id).catch(() => null)
     if (metadata?.status !== 'running' || metadata.teamName) continue
-    notices.push(createUserMessage({
-      isMeta: true,
-      origin: { kind: 'task-notification' },
-      content: [
-        '<task-notification>',
-        `<task-id>${escapeXml(id)}</task-id>`,
-        '<status>stopped</status>',
-        `<summary>Background agent "${escapeXml(description)}" has no completion record from the previous session.</summary>`,
-        '<note>Check the saved work before assuming the task finished. To resume the agent, use SendMessage with its task ID.</note>',
-        '</task-notification>',
-      ].join('\n'),
-    }))
+    unfinished.push({ id: escapeXml(id), description: escapeXml(description) })
   }
-  return notices
+  if (!unfinished.length) return []
+  const summary = unfinished.length === 1
+    ? `Background agent "${unfinished[0]!.description}" has no completion record from the previous session.`
+    : `${unfinished.length} background agents didn't finish before the previous session ended: ` +
+      unfinished.map(({ id, description }) => `"${description}" (${id})`).join(', ') + '.'
+  return [createUserMessage({
+    isMeta: true,
+    origin: { kind: 'task-notification' },
+    content: [
+      '<task-notification>',
+      ...unfinished.map(({ id }) => `<task-id>${id}</task-id>`),
+      '<status>stopped</status>',
+      `<summary>${summary}</summary>`,
+      '<note>Check the saved work before assuming a task finished. To resume an agent, use SendMessage with its task ID.</note>',
+      '</task-notification>',
+    ].join('\n'),
+  })]
 }

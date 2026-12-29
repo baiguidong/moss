@@ -12,6 +12,21 @@ function launch(agentId = id, description = 'one <two>') {
 }
 const running = async () => ({ agentType: 'general-purpose', status: 'running' as const })
 
+test('multiple unfinished agents share a notice and every id is acknowledged on resume', async () => {
+  const second = 'a234567890abcdef1'
+  const done = 'a34567890abcdef12'
+  const initial = [launch(), launch(second, 'three & four'), launch(done)]
+  const notices = await resumeAgentNotices(initial, async agentId => agentId === done ? null : running())
+  assert.equal(notices.length, 1)
+  const content = String(notices[0]!.message.content)
+  assert.deepEqual([...content.matchAll(/<task-id>([^<]+)<\/task-id>/g)].map(match => match[1]), [id, second])
+  assert.match(content, /2 background agents/)
+  assert.match(content, /one &lt;two&gt;/)
+  assert.match(content, /three &amp; four/)
+  assert.match(content, /SendMessage/)
+  assert.deepEqual(await resumeAgentNotices([...initial.slice(0, 2), ...notices], running), [])
+})
+
 test('resuming twice reports one unfinished agent as a task notice', async () => {
   const initial = [launch(), launch()]
   const notices = await resumeAgentNotices(initial, running)
