@@ -1,0 +1,1373 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "key": "HTTP status[-failure count-wait ms-action], _ separates successive statuses. 461 has one rejection except 200.",
+  "captures": [
+    {
+      "name": "467Up",
+      "evidence_id": "ev_da03440abadc0a389e06586d3c78fcbe0f581481d6ea4bd9f39bf923e6a5f60e",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200-0-860-order",
+          "urls": [
+            "/local261?a=1&b=2"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 748],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-duplicate",
+          "urls": [
+            "/local261?b=1&b=2",
+            "/local261?b=2&b=1"
+          ],
+          "initialize_ms": [0, 220],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 848],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-value",
+          "urls": [
+            "/local261?a=1&b=2",
+            "/local261?b=2&a=3"
+          ],
+          "initialize_ms": [0, 176],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 789],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-encoding",
+          "urls": [
+            "/local261?a=hi%20hi&b=1",
+            "/local261?b=1&a=hi+hi"
+          ],
+          "initialize_ms": [0, 219],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 831],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-single",
+          "urls": [
+            "/local261?b=1&a=2&b=3"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 827],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-empty",
+          "urls": [
+            "/local261?a&b=1",
+            "/local261?a=&b=1"
+          ],
+          "initialize_ms": [0, 198],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 812],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-hash",
+          "urls": [
+            "/local261?a=1",
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0, 185],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 772],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-path",
+          "urls": [
+            "/local261?a=1",
+            "/local261/other?a=1"
+          ],
+          "initialize_ms": [0, 217],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 834],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-same",
+          "urls": [
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 858],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-slash",
+          "urls": [
+            "/local261",
+            "/local261/"
+          ],
+          "initialize_ms": [0, 211],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 818],
+          "tool_calls": 0,
+          "prompts_list": 2,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "467Old",
+      "evidence_id": "ev_c6f95a12b648121530e5640a0de84615744e7c34e95fd4156039deee8c841894",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200-0-860-order",
+          "urls": [
+            "/local261?a=1&b=2",
+            "/local261?b=2&a=1"
+          ],
+          "initialize_ms": [0, 183],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 801],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-duplicate",
+          "urls": [
+            "/local261?b=1&b=2",
+            "/local261?b=2&b=1"
+          ],
+          "initialize_ms": [0, 190],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 791],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-value",
+          "urls": [
+            "/local261?a=1&b=2",
+            "/local261?b=2&a=3"
+          ],
+          "initialize_ms": [0, 187],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 799],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-encoding",
+          "urls": [
+            "/local261?a=hi%20hi&b=1",
+            "/local261?b=1&a=hi+hi"
+          ],
+          "initialize_ms": [0, 350],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 812],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-single",
+          "urls": [
+            "/local261?b=1&a=2&b=3",
+            "/local261?a=2&b=1&b=3"
+          ],
+          "initialize_ms": [0, 215],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 798],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-empty",
+          "urls": [
+            "/local261?a&b=1",
+            "/local261?a=&b=1"
+          ],
+          "initialize_ms": [0, 245],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 814],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-hash",
+          "urls": [
+            "/local261?a=1",
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0, 217],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 808],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-path",
+          "urls": [
+            "/local261?a=1",
+            "/local261/other?a=1"
+          ],
+          "initialize_ms": [0, 234],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 820],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-same",
+          "urls": [
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 844],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-slash",
+          "urls": [
+            "/local261",
+            "/local261/"
+          ],
+          "initialize_ms": [0, 198],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 816],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "467New",
+      "evidence_id": "ev_3e8ac660c8d1e6cf2ab5f89354b91d3fe10e08f02c0e642bedc0708eb1f2b836",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200-0-860-order",
+          "urls": [
+            "/local261?a=1&b=2"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 818],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-duplicate",
+          "urls": [
+            "/local261?b=1&b=2",
+            "/local261?b=2&b=1"
+          ],
+          "initialize_ms": [0, 236],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 821],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-value",
+          "urls": [
+            "/local261?a=1&b=2",
+            "/local261?b=2&a=3"
+          ],
+          "initialize_ms": [0, 236],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 826],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-encoding",
+          "urls": [
+            "/local261?a=hi%20hi&b=1",
+            "/local261?b=1&a=hi+hi"
+          ],
+          "initialize_ms": [0, 247],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 821],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-single",
+          "urls": [
+            "/local261?b=1&a=2&b=3"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 822],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-empty",
+          "urls": [
+            "/local261?a&b=1",
+            "/local261?a=&b=1"
+          ],
+          "initialize_ms": [0, 224],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 808],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-hash",
+          "urls": [
+            "/local261?a=1",
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0, 261],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 844],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-path",
+          "urls": [
+            "/local261?a=1",
+            "/local261/other?a=1"
+          ],
+          "initialize_ms": [0, 200],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 814],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-same",
+          "urls": [
+            "/local261?a=1"
+          ],
+          "initialize_ms": [0],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 809],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              []
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "200-0-860-slash",
+          "urls": [
+            "/local261",
+            "/local261/"
+          ],
+          "initialize_ms": [0, 237],
+          "prompt_get": 0,
+          "expanded": [false, false],
+          "tools_in_model_request": [
+            "",
+            "count"
+          ],
+          "model_ms": [null, 815],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_set_servers",
+              "success",
+              ["sample261"]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    }
+  ]
+}

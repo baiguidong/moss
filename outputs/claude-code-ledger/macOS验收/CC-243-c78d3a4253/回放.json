@@ -1,0 +1,2183 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "key": "HTTP status[-failure count-wait ms-action], _ separates successive statuses. 461 has one rejection except 200.",
+  "captures": [
+    {
+      "name": "461Up",
+      "evidence_id": "ev_d506cc901b74c8b549c0261ab171d0045b694fc99e90d9f0e0c0d721d1881744",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0, 505],
+          "tools_in_model_request": [false, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "461Old",
+      "evidence_id": "ev_07a63de97e4ebfe6b3aabc4247dd7de4b9ce28c7dfa5e6217f72fc3062f124be",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "461New",
+      "evidence_id": "ev_deb87265b78c77fbf8d3b8343ffaafe7cf2df023a2a7a23362845227d809de93",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0, 518],
+          "tools_in_model_request": [false, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462Up",
+      "evidence_id": "ev_70ed6cf05b5fa93d26b683a2c4edfccacf58b52076b705681c381208c1e3a118",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503-2-2400",
+          "initialize_ms": [0, 506, 2010],
+          "tools_in_model_request": [false, true],
+          "model_ms": [94, 2520],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-8-16500",
+          "initialize_ms": [0, 504, 2008, 6013],
+          "tools_in_model_request": [false, false],
+          "model_ms": [17, 16531],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "500-1-1800",
+          "initialize_ms": [0, 505],
+          "tools_in_model_request": [false, true],
+          "model_ms": [17, 1833],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [5019, 6833],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [27, 1845],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462Old",
+      "evidence_id": "ev_e9b21ed95b860f4909abf3e5415a1492e81bffcf6bc6961fcdbbd51e2d8375e7",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503-2-2400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [139, 2561],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-8-16500",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [120, 16644],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "500-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [111, 1934],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [114, 1930],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [105, 1923],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462New",
+      "evidence_id": "ev_91df43dae0ea9e94699b302788b3834f4966fbf0986d016edfd619d61e48df15",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503-2-2400",
+          "initialize_ms": [0, 548, 2071],
+          "tools_in_model_request": [false, true],
+          "model_ms": [441, 2877],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-8-16500",
+          "initialize_ms": [0, 575, 2097, 6182],
+          "tools_in_model_request": [false, false],
+          "model_ms": [594, 17263],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "500-1-1800",
+          "initialize_ms": [0, 523],
+          "tools_in_model_request": [false, true],
+          "model_ms": [245, 2087],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [244, 2081],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [139, 1979],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "463Up2",
+      "evidence_id": "ev_cb9c96f04bb6e1bcc87ab059ef5c116d6c359ade2bfa71591269557c9f55ca69",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503-9-35000",
+          "initialize_ms": [0, 507, 2012, 6019],
+          "tools_in_model_request": [false, false],
+          "model_ms": [28, 35064],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-3-7300",
+          "initialize_ms": [0, 507, 2011, 6016],
+          "tools_in_model_request": [false, true],
+          "model_ms": [20, 7337],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "463New",
+      "evidence_id": "ev_1bd4021fc01864cc5e47702f7dd92ffc505f99624dae08142598d42d6746f967",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503-9-35000",
+          "initialize_ms": [0, 549, 2076, 6089],
+          "tools_in_model_request": [false, false],
+          "model_ms": [396, 35437],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-3-7300",
+          "initialize_ms": [0, 517, 2022, 6028],
+          "tools_in_model_request": [false, true],
+          "model_ms": [216, 7549],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464Up",
+      "evidence_id": "ev_d82eed293473b92391545260c23469e92e0fbaa1ef8ec0fba8729778e0bbf2d3",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503_404-2-2600",
+          "initialize_ms": [0, 511],
+          "tools_in_model_request": [false, false],
+          "model_ms": [173, 2821],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503_403-2-2600",
+          "initialize_ms": [0, 506],
+          "tools_in_model_request": [false, false],
+          "model_ms": [42, 2674],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                [
+                  "needs-auth",
+                  null
+                ]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-disable",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [26, 1649],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-manual",
+          "initialize_ms": [0, 145],
+          "tools_in_model_request": [false, true],
+          "model_ms": [20, 1641],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            ["mcp_reconnect", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1800-inflight",
+          "initialize_ms": [0, 504],
+          "tools_in_model_request": [false, false],
+          "model_ms": [19, 1836],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-0-exit",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false],
+          "model_ms": [18],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success"]
+        },
+        {
+          "key": "599-1-1450",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [20, 1486],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464Old",
+      "evidence_id": "ev_b08990e5ba1dfce2c49745b64b9de02e7fe76bb27a4fcd080ed8e08f70f1a959",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503_404-2-2600",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [148, 2778],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503_403-2-2600",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [150, 2779],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-disable",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [107, 1732],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-manual",
+          "initialize_ms": [0, 238],
+          "tools_in_model_request": [false, true],
+          "model_ms": [106, 1728],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            ["mcp_reconnect", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1800-inflight",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [101, 1919],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-0-exit",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false],
+          "model_ms": [96],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success"]
+        },
+        {
+          "key": "599-1-1450",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [96, 1560],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464New",
+      "evidence_id": "ev_053882c2db38646cc24a05575618b1e04a4f3f1006efc753ba320fe02fb18252",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503_404-2-2600",
+          "initialize_ms": [0, 517],
+          "tools_in_model_request": [false, false],
+          "model_ms": [188, 2892],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503_403-2-2600",
+          "initialize_ms": [0, 517],
+          "tools_in_model_request": [false, false],
+          "model_ms": [260, 2905],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                [
+                  "needs-auth",
+                  null
+                ]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-disable",
+          "initialize_ms": [0, 651],
+          "tools_in_model_request": [false, false],
+          "model_ms": [815, 2833],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-manual",
+          "initialize_ms": [0, 433],
+          "tools_in_model_request": [false, true],
+          "model_ms": [273, 1920],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            ["mcp_reconnect", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1800-inflight",
+          "initialize_ms": [0, 512],
+          "tools_in_model_request": [false, false],
+          "model_ms": [170, 1996],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-0-exit",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false],
+          "model_ms": [230],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success"]
+        },
+        {
+          "key": "599-1-1450",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [305, 1826],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464NewB",
+      "evidence_id": "ev_21e4eb99444607d5249f3e82568c2878a6af3591039d1cd4004dd33d484db004",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "503_404-2-2600",
+          "initialize_ms": [0, 511],
+          "tools_in_model_request": [false, false],
+          "model_ms": [94, 2710],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503_403-2-2600",
+          "initialize_ms": [0, 510],
+          "tools_in_model_request": [false, false],
+          "model_ms": [90, 2707],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                [
+                  "needs-auth",
+                  null
+                ]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-disable",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [92, 1707],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1600-manual",
+          "initialize_ms": [0, 221],
+          "tools_in_model_request": [false, true],
+          "model_ms": [94, 1710],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            ["mcp_reconnect", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-1800-inflight",
+          "initialize_ms": [0, 510],
+          "tools_in_model_request": [false, false],
+          "model_ms": [92, 1907],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            ["mcp_toggle", "success", null],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["disabled", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503-1-0-exit",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false],
+          "model_ms": [93],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success"]
+        },
+        {
+          "key": "599-1-1450",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [89, 1554],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464Up5",
+      "evidence_id": "ev_3b126299d62f4405d46c8204b99ebae7c1b4920db10aa320ccae779866b492cc",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "501-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [128, 1205],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "502-1-1040",
+          "initialize_ms": [0, 505],
+          "tools_in_model_request": [false, true],
+          "model_ms": [22, 1077],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "504-1-1040",
+          "initialize_ms": [0, 504],
+          "tools_in_model_request": [false, true],
+          "model_ms": [20, 1079],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "505-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [27, 1081],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "506-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [19, 1075],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "507-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [25, 1089],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "508-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [40, 1119],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "510-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [40, 1102],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "511-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [50, 1114],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "520-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [24, 1092],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "522-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [30, 1088],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "524-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [18, 1080],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "529-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [36, 1096],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464Old5",
+      "evidence_id": "ev_c673b5029061514be0b35ecfa1f506f2c68779f4671d3735a93c9f8c60c4d1c6",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "501-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [123, 1185],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "502-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [110, 1165],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "504-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [115, 1171],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "505-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [111, 1171],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "506-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [143, 1211],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "507-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [172, 1253],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "508-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [176, 1242],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "510-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [120, 1183],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "511-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [127, 1189],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "520-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [147, 1216],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "522-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [382, 1454],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "524-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [113, 1176],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "529-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [111, 1179],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "464New5",
+      "evidence_id": "ev_80db279d03c9b9857024b3ad65a407624aff9f8273c35d991254171cc858d88f",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "501-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [171, 1257],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "502-1-1040",
+          "initialize_ms": [0, 525],
+          "tools_in_model_request": [false, true],
+          "model_ms": [252, 1332],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "504-1-1040",
+          "initialize_ms": [0, 516],
+          "tools_in_model_request": [false, true],
+          "model_ms": [183, 1261],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["connected", 1]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "505-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [353, 1513],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "506-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [276, 1347],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "507-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [196, 1263],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "508-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [660, 1741],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "510-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [192, 1266],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "511-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [152, 1220],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "520-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [200, 1278],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "522-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [208, 1278],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "524-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [232, 1311],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "529-1-1040",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [164, 1235],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "control": [
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ],
+            [
+              "mcp_status",
+              "success",
+              [
+                ["failed", null]
+              ]
+            ]
+          ],
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    }
+  ]
+}

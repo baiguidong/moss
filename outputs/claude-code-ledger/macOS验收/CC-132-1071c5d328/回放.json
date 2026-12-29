@@ -1,0 +1,291 @@
+{
+  "platform": "macOS arm64",
+  "Up": "Claude Code 2.1.346",
+  "Old": "Moss before",
+  "New": "Moss after",
+  "key": "HTTP status[-failure count-wait ms-action], _ separates successive statuses. 461 has one rejection except 200.",
+  "captures": [
+    {
+      "name": "461Up",
+      "evidence_id": "ev_d506cc901b74c8b549c0261ab171d0045b694fc99e90d9f0e0c0d721d1881744",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0, 505],
+          "tools_in_model_request": [false, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "461Old",
+      "evidence_id": "ev_07a63de97e4ebfe6b3aabc4247dd7de4b9ce28c7dfa5e6217f72fc3062f124be",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "461New",
+      "evidence_id": "ev_deb87265b78c77fbf8d3b8343ffaafe7cf2df023a2a7a23362845227d809de93",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "200",
+          "initialize_ms": [0],
+          "tools_in_model_request": [true, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "400",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "403",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "404",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "422",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "503",
+          "initialize_ms": [0, 518],
+          "tools_in_model_request": [false, true],
+          "model_ms": [null, null],
+          "tool_calls": 0,
+          "prompts_list": 1,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462Up",
+      "evidence_id": "ev_70ed6cf05b5fa93d26b683a2c4edfccacf58b52076b705681c381208c1e3a118",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [5019, 6833],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [27, 1845],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462Old",
+      "evidence_id": "ev_e9b21ed95b860f4909abf3e5415a1492e81bffcf6bc6961fcdbbd51e2d8375e7",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [114, 1930],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [105, 1923],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    },
+    {
+      "name": "462New",
+      "evidence_id": "ev_91df43dae0ea9e94699b302788b3834f4966fbf0986d016edfd619d61e48df15",
+      "exit": 0,
+      "scenarios": [
+        {
+          "key": "408-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [244, 2081],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        },
+        {
+          "key": "429-1-1800",
+          "initialize_ms": [0],
+          "tools_in_model_request": [false, false],
+          "model_ms": [139, 1979],
+          "tool_calls": 0,
+          "prompts_list": 0,
+          "child_exit": 0,
+          "turns": ["success", "success"]
+        }
+      ]
+    }
+  ]
+}
