@@ -90,7 +90,7 @@
 | CC-214-e84e01a3e1 B2175 | 待核对 | Win | 2.1.214 · 8334 | `` Fixed a permission-check bypass affecting commands run in Windows PowerShell 5.1 sessions `` | 权限与隐私 |  |
 | CC-203-d990eaae49 B1908 | 待核对 | 共享 | 2.1.203 · 8658 | `` Fixed background and agent-view sessions dropping a shell-exported `ANTHROPIC_BASE_URL`, which sent API keys to the default endpoint and failed with 401 `` | 权限与隐私 |  |
 | CC-149-368bd2b806 B1199 | 待核对 | Win | 2.1.149 · 9503 | `` Fixed a PowerShell permission bypass: built-in `cd` functions (`cd..`, `cd\`, `cd~`, `X:`) changed the working directory undetected, letting a later command read outside the workspace `` | 权限与隐私 |  |
-| CC-145-9e3cd79bd8 B1151 | 待核对 | Win | 2.1.145 · 9578 | `` Fixed the cross-project resume hint failing in default Windows PowerShell 5.1 — Windows now uses `;` as the command separator `` | 权限与隐私 |  |
+| CC-145-9e3cd79bd8 B1151 | 已迁移 | Win | 2.1.145 · 9578 | `` Fixed the cross-project resume hint failing in default Windows PowerShell 5.1 — Windows now uses `;` as the command separator `` | 权限与隐私 | Codex（Windows） 279ebca3 跨项目提示兼容 PowerShell 5.1，实测切换成功后才恢复。[验收](Windows验收/CC-145-9e3cd79bd8/验收记录.md) |
 | CC-145-8a7bafa175 B1148 | 待核对 | 共享 | 2.1.145 · 9575 | `` Fixed a permission-prompt bypass where bare variable assignments to non-allowlisted environment variables in Bash commands were auto-approved `` | 权限与隐私 |  |
 | CC-139-30675dd308 B928 | 待核对 | 共享 | 2.1.139 · 9805 | `` Fixed `autoAllowBashIfSandboxed` not auto-approving commands with shell expansions like `$VAR` and `$(cmd)` `` | 权限与隐私 |  |
 | CC-98-117e10304a B250 | 待核对 | 共享 | 2.1.98 · 10562 | `` Fixed compound Bash commands bypassing forced permission prompts for safety checks and explicit ask rules in auto and bypass-permissions modes `` | 权限与隐私 |  |
@@ -1465,8 +1465,8 @@
 | CC-341-18f527a717 B9375 | 待核对 | Win | 2.1.341 · 237 | `` Windows: Fixed commands that Claude runs continuing after you quit the app, and background commands after you rewind `` | 功能与兼容 |  |
 | CC-339-7944b6d7e4 B9185 | 待核对 | Win | 2.1.339 · 388 | `` Fixed more menus, lists and forms ignoring keys and clicks just after they open, and background sessions on Windows doing the same `` | 功能与兼容 |  |
 | CC-333-438ee624e0 B8362 | 待核对 | Win | 2.1.333 · 1289 | `` Windows: Fixed an idle session using a full CPU core after a folder it watched was deleted `` | 功能与兼容 |  |
-| CC-325-2d20eae57c B7009 | 待核对 | Win | 2.1.325 · 2832 | `` Fixed an in-session `/resume` on Windows dropping a project's saved trust when the session was recorded with a different drive-letter case `` | 功能与兼容 |  |
-| CC-325-02b5e1ea10 B7008 | 待核对 | Win | 2.1.325 · 2831 | `` Fixed `/resume` on Windows refusing or hiding sessions whose folder was recorded with a different drive-letter case or slashes `` | 功能与兼容 |  |
+| CC-325-2d20eae57c B7009 | 样本一致 | Win | 2.1.325 · 2832 | `` Fixed an in-session `/resume` on Windows dropping a project's saved trust when the session was recorded with a different drive-letter case `` | 功能与兼容 | Codex（Windows） B7008 修后会话内 /resume 保留原项目信任，未生成新盘符键。[验收](Windows验收/CC-325-2d20eae57c/验收记录.md) |
+| CC-325-02b5e1ea10 B7008 | 已迁移 | Win | 2.1.325 · 2831 | `` Fixed `/resume` on Windows refusing or hiding sessions whose folder was recorded with a different drive-letter case or slashes `` | 功能与兼容 | Codex（Windows） 20083ddc 修复全项目选择时同目录盘符大小写、斜杠误判，终端恢复通过。[验收](Windows验收/CC-325-02b5e1ea10/验收记录.md) |
 | CC-217-143991cb0f B2272 | 待核对 | Win | 2.1.217 · 8274 | `` Fixed background shells sometimes becoming impossible to stop after a session is sent to the background (`/background` or `←`) or when the session exits on a heavily loaded machine, most visible on Windows `` | 功能与兼容 |  |
 
 <a id="pending-2"></a>
