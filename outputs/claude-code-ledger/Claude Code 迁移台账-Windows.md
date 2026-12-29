@@ -558,7 +558,7 @@
 | CC-325-798c99a058 B7004 | 待核对 | 共享 | 2.1.325 · 2827 | `` Fixed a case where the Bash sandbox did not fully protect a worktree's settings and hooks `` | 功能与兼容 |  |
 | CC-325-694ea73b92 B6997 | 待核对 | 共享 | 2.1.325 · 2820 | `` Fixed a case where a Bash allow rule could run a different program than the one it names `` | 功能与兼容 |  |
 | CC-325-d5d9959dc1 B6995 | 待核对 | 共享 | 2.1.325 · 2818 | `` Fixed some deny and ask rules not applying to certain Bash commands `` | 功能与兼容 |  |
-| CC-323-b0a094ce99 B6838 | 待核对 | Win | 2.1.323 · 3066 | `` Windows: Fixed shell commands failing with "Working directory was deleted" on drives where a folder's real path can't be resolved `` | 功能与兼容 |  |
+| CC-323-b0a094ce99 B6838 | 部分覆盖 | Win | 2.1.323 · 3066 | `` Windows: Fixed shell commands failing with "Working directory was deleted" on drives where a folder's real path can't be resolved `` | 功能与兼容 | Codex（Windows） 466270e5 Windows 用 stat 检查 Shell 工作目录。模拟 realpath 失败通过，未测特殊卷。[验收](Windows验收/CC-323-b0a094ce99/验收记录.md) |
 | CC-323-82d1ed0c70 B6836 | 待核对 | Win | 2.1.323 · 3064 | `` Windows: Fixed some file-reading Bash commands running without a permission prompt when given a wildcard or a list of files `` | 功能与兼容 |  |
 | CC-323-472e75ea38 B6743 | 待核对 | 共享 | 2.1.323 · 2971 | `` Fixed a stopped MCP call, or a stopped shell command in fullscreen, reading as "Called" or "Ran" in a collapsed tool group: it now says no result was recorded and shows its input `` | 功能与兼容 |  |
 | CC-323-6dbe0d9a59 B6726 | 待核对 | 共享 | 2.1.323 · 2954 | `` Fixed the Bash sandbox not fully protecting Claude Code's own config on installs still using the legacy config file `` | 功能与兼容 |  |

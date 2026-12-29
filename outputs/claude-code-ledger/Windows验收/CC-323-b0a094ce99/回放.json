@@ -1,0 +1,25 @@
+{
+  "id": "CC-323-b0a094ce99",
+  "rea": "ev_50438cad3d25dd4550cc3ba152095c9c46ad7c0a854063bee3becec57b86bbc2",
+  "ordinaryVolume": {
+    "official": [
+      "SOURCE388",
+      true
+    ],
+    "cdp": [
+      "SOURCE388",
+      "RAN388"
+    ]
+  },
+  "windowsRealpathENOSYS": {
+    "before": [
+      "working directory unavailable",
+      false
+    ],
+    "fixed": [
+      "SOURCE388",
+      true
+    ]
+  },
+  "commit": "466270e5"
+}
