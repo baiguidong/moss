@@ -547,7 +547,7 @@ export async function computeEnvInfo(
 Working directory: ${getCwd()}
 Is directory a git repo: ${isGit ? 'Yes' : 'No'}
 ${additionalDirsInfo}Platform: ${env.platform}
-${getShellInfoLine()}
+${await getShellInfoLine()}
 OS Version: ${unameSR}
 </env>
 ${modelDescription}${knowledgeCutoffMessage}`
@@ -586,7 +586,7 @@ export async function computeSimpleEnvInfo(
       ? additionalWorkingDirectories
       : null,
     `Platform: ${env.platform}`,
-    getShellInfoLine(),
+    await getShellInfoLine(),
     `OS Version: ${unameSR}`,
     modelDescription,
     knowledgeCutoffMessage,
@@ -622,7 +622,7 @@ function getKnowledgeCutoff(modelId: string): string | null {
   return null
 }
 
-function getShellInfoLine(): string {
+async function getShellInfoLine(): Promise<string> {
   const shell = process.env.SHELL || 'unknown'
   const shellName = shell.includes('zsh')
     ? 'zsh'
@@ -631,6 +631,18 @@ function getShellInfoLine(): string {
       : shell
   if (env.platform === 'win32') {
     return `Shell: ${shellName} (use Unix shell syntax, not Windows — e.g., /dev/null not NUL, forward slashes in paths)`
+  }
+  const login = shell.split('/').pop() || 'unknown'
+  try {
+    const { findSuitableShell } = await import('../utils/Shell.js')
+    const actual = (await findSuitableShell()).split('/').pop()
+    if (actual) {
+      return login === 'unknown' || login === actual
+        ? `Shell: ${actual}`
+        : `Shell: ${actual} (login shell: ${login})`
+    }
+  } catch {
+    // The prompt must still work on hosts without a usable Bash tool.
   }
   return `Shell: ${shellName}`
 }
